@@ -164,8 +164,8 @@
         </div>
         <div v-if="showControls" class="pt-2 border-t border-[#232938] text-[11px] text-slate-300 space-y-1 leading-relaxed">
           <div><b class="text-[#98fb98]">WASD / 方向键</b> 移动 · <b class="text-[#98fb98]">左键 / J</b> 攻击与投掷 · <b class="text-[#98fb98]">R</b> 换弹</div>
-          <div><b class="text-[#98fb98]">Shift / Space</b> 社团位移 · <b class="text-[#98fb98]">右键 / K</b> 社团主动 · <b class="text-[#98fb98]">Z / X / C</b> 怒气技</div>
-          <div><b class="text-[#98fb98]">Ctrl</b> 切换姿态 · <b class="text-[#98fb98]">F</b> 开箱/拾取/附近 · <b class="text-[#98fb98]">E</b> 手动引爆地雷</div>
+          <div><b class="text-[#98fb98]">Shift / Space</b> 社团位移 · <b class="text-[#98fb98]">E</b> 战术主动（斩偏折 / 爆烟雾）· <b class="text-[#98fb98]">Z / X / C</b> 怒气技</div>
+          <div><b class="text-[#98fb98]">Ctrl</b> 切换姿态 · <b class="text-[#98fb98]">F</b> 开箱/拾取/附近 · <b class="text-[#98fb98]">鼠标右键</b> 爆系起爆地雷（其余武器暂空）</div>
           <div><b class="text-[#98fb98]">Tab / M</b> 战术背包/商店/合成 · <b class="text-[#98fb98]">2~7</b> 使用/装弹 · <b class="text-[#98fb98]">- / +</b> 镜头缩放</div>
           <div><b class="text-[#98fb98]">槽位拖动条 ⋮⋮</b> 可拖入指定 `[2~7]` 槽位合并/替换，或直接拖到地图空白处丢弃</div>
         </div>

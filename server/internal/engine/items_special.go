@@ -129,8 +129,66 @@ func (w *SimWorld) UseBagSlotWithTarget(id uint64, hotbarSlot int, targetSlot in
 	}
 
 	switch it.BehaviorID {
+	case config.BehaviorEndingKey:
+		w.useEndingKeyLocked(a, hotbarSlot, itemPtr)
+
+	case config.BehaviorEndingButton:
+		w.useStrangeButtonLocked(a, hotbarSlot, itemPtr)
+
+	case config.BehaviorDuelCard:
+		w.activateDuelModeLocked(a, hotbarSlot, itemPtr)
+
+	case config.BehaviorStorySummonEnforcers:
+		w.useChallengerSealLocked(a, hotbarSlot, itemPtr)
+
+	case config.BehaviorStorySummonRedBlue:
+		w.useRedKillChallengeLocked(a, hotbarSlot, itemPtr)
+
+	case config.BehaviorStorySummonDF:
+		w.useBlackShardLocked(a, hotbarSlot, itemPtr)
+
+	case config.BehaviorStoryPoemOfRuin:
+		w.usePoemOfRuinLocked(a, hotbarSlot, itemPtr)
+
+	case config.BehaviorFireseedData:
+		w.useFireseedDataLocked(a, hotbarSlot, itemPtr)
+
+	case config.BehaviorFireseedBox:
+		w.useFireseedBoxLocked(a, hotbarSlot, itemPtr)
+
+	case config.BehaviorStoryKeyFragment, config.BehaviorStoryNPCKey1, config.BehaviorStoryNPCKey2,
+		config.BehaviorStoryFireseedKey, config.BehaviorUtilSummonDianche:
+		w.useSummonKeyLocked(a, hotbarSlot, itemPtr)
+
+	case config.BehaviorUtilFireseedWarp:
+		w.useFireseedWarpLocked(a, hotbarSlot, itemPtr)
+
+	case config.BehaviorUtilFireseedGather:
+		w.useFireseedGatherLocked(a, hotbarSlot, itemPtr)
+
+	case config.BehaviorUtilH173:
+		w.useH173SyringeLocked(a, hotbarSlot, itemPtr)
+
+	case config.BehaviorUtilSCP294:
+		w.useSCP294SolventLocked(a, hotbarSlot, itemPtr)
+
+	case config.BehaviorStoryEscapeTrigger:
+		w.useEscapeTriggerLocked(a, hotbarSlot, itemPtr)
+
+	case config.BehaviorStorySoloEscape:
+		w.useSoloEscapeLocked(a, hotbarSlot, itemPtr)
+
+	case config.BehaviorUtilRelocateHeroines:
+		w.useRelocateHeroinesLocked(a, hotbarSlot, itemPtr)
+
+	case config.BehaviorUtilRngBlessing:
+		w.useRngBlessingLocked(a, hotbarSlot, itemPtr)
+
+	case config.BehaviorUtilSelfDestructCool:
+		w.useSelfDestructCoolLocked(a, hotbarSlot, itemPtr)
+
 	case config.BehaviorDeferredStory:
-		w.pushLog(id, "system", fmt.Sprintf("「%s」属于剧情/结局/后续 DLC 道具，当前版本暂未开放使用。", it.Name))
+		w.pushLog(id, "system", fmt.Sprintf("「%s」当前暂未开放使用（待确认机制/尚未实装前置系统）。", it.Name))
 
 	case config.BehaviorNone:
 		w.pushLog(id, "loot", fmt.Sprintf("「%s」(%s) 暂无直接使用效果，可用于合成配方。", it.Name, it.Kind))
@@ -185,6 +243,9 @@ func (w *SimWorld) UseBagSlotWithTarget(id uint64, hotbarSlot int, targetSlot in
 
 	case config.BehaviorUtilMobilePC:
 		w.useMobilePCLocked(a, hotbarSlot, itemPtr)
+
+	case config.BehaviorUtilModem:
+		w.useModemLocked(a, hotbarSlot, itemPtr)
 
 	case config.BehaviorUtilBattery:
 		w.useBatteryLocked(a, hotbarSlot, itemPtr)
@@ -331,6 +392,9 @@ func (w *SimWorld) useWhetstoneLocked(a *Actor, hotbarSlot int, stone *config.It
 		}
 		_ = wep.Compile()
 		w.pushLog(a.ID, "loot", fmt.Sprintf("使用「%s」成功打磨，「%s」攻击力提升至 %d！", stoneName, wep.Name, wep.Effect))
+		if !a.IsBot && a.Player != nil {
+			w.emitGameEventLocked(GameEvent{Type: GameEventEnhanceItem, UserID: a.Player.UserID, ActorID: a.ID, Name: a.Name, EnhanceKind: "whetstone", DeltaEffect: eff, ItemName: stoneName})
+		}
 		return
 	}
 
@@ -369,6 +433,9 @@ func (w *SimWorld) useNailLocked(a *Actor, hotbarSlot int, nail *config.ItemSpec
 		}
 		_ = wep.Compile()
 		w.pushLog(a.ID, "loot", fmt.Sprintf("使用「%s」改造成功，「%s」攻击力提升至 %d！", nailName, wep.Name, wep.Effect))
+		if !a.IsBot && a.Player != nil {
+			w.emitGameEventLocked(GameEvent{Type: GameEventEnhanceItem, UserID: a.Player.UserID, ActorID: a.ID, Name: a.Name, EnhanceKind: "nail", DeltaEffect: eff, ItemName: nailName})
+		}
 		return
 	}
 
@@ -401,8 +468,12 @@ func (w *SimWorld) useArmorPatchLocked(a *Actor, hotbarSlot int, patch *config.I
 	gain := patch.Effect + w.rng.Intn(3)
 	eq.Effect += gain
 	pName := patch.Name
+	pBeh := patch.BehaviorID
 	consumeOneItemStack(w, a, hotbarSlot, patch)
 	w.pushLog(a.ID, "loot", fmt.Sprintf("用「%s」给「%s」%s（+%d），防御力变为 %d！", pName, eq.Name, verb, gain, eq.Effect))
+	if !a.IsBot && a.Player != nil && pBeh == config.BehaviorModNeedle {
+		w.emitGameEventLocked(GameEvent{Type: GameEventEnhanceItem, UserID: a.Player.UserID, ActorID: a.ID, Name: a.Name, EnhanceKind: "needle", DeltaEffect: gain, ItemName: pName})
+	}
 }
 
 func (w *SimWorld) useSilencerLocked(a *Actor, hotbarSlot int, sil *config.ItemSpec) {
@@ -660,6 +731,34 @@ func (w *SimWorld) useRenameEquipLocked(a *Actor, hotbarSlot int, tagItem *confi
 	if len(runes) > 24 {
 		clean = string(runes[:24])
 	}
+	switch clean {
+	case "琉璃血", "社员专用的ID卡", "游戏解除钥匙", "冰炎钥匙·炎", "冰炎钥匙·冰":
+		consumeOneItemStack(w, a, hotbarSlot, tagItem)
+		if clean == "社员专用的ID卡" {
+			w.pushLog(a.ID, "combat", "呵呵，你知道的太少了。你头晕脑胀地躺到了地上，失去了意识……")
+		} else {
+			w.pushLog(a.ID, "combat", "呵呵，你知道的太多了。你头晕脑胀地躺到了地上，失去了意识……")
+		}
+		a.Inventory = nil
+		a.HP = 0
+		if w.Mode == "demo" {
+			a.HP = a.MaxHP
+			a.SP = a.MaxSP
+			a.X, a.Y = MapCenter, MapCenter
+			a.Alive = true
+			w.pushLog(a.ID, "combat", "（更名禁忌触发惩罚，沙盒模式下已在广场复活重置）")
+			return
+		}
+		a.Alive = false
+		if a.Player != nil {
+			a.Player.Eliminated = true
+		}
+		w.broadcastGlobalLog("broadcast", fmt.Sprintf("【系统救济】「%s」试图将装备改名为「%s」，被幻境机制当场抹消意识！", a.Name, clean))
+		w.triggerKillAndLastWordSpeechLocked(nil, a)
+		w.recountPlayersLocked()
+		w.checkSurvivalEndingLocked()
+		return
+	}
 	targetPtr, _, ok := w.resolveTargetEquipOrBagLocked(a, targetSlot)
 	if !ok || !IsEquipmentKind(targetPtr.Kind) {
 		w.pushLog(a.ID, "loot", "请指定一件武器或防具进行更名。")
@@ -822,6 +921,12 @@ func (w *SimWorld) useMobilePCLocked(a *Actor, hotbarSlot int, pc *config.ItemSp
 		} else {
 			w.pushLog(a.ID, "system", fmt.Sprintf("入侵禁区控制系统成功！全图全部禁区（含无月之影商店区等原禁区）已被解除！（剩余电力 %d）", remPower))
 			w.broadcastGlobalLog("broadcast", fmt.Sprintf("【禁区解除】「%s」使用「%s」成功黑入系统！全部禁区封锁（包含商店禁区）现已解除！", a.Name, pcName))
+			w.broadcastChatEventLocked("chat_system", "", "", fmt.Sprintf("「%s」使用%s解除了全部禁区封锁！", a.Name, pcName))
+			w.storyPutChatLocked("hack")
+		}
+		if !a.IsBot && a.Player != nil {
+			a.Player.UsedMobilePC = true
+			w.emitGameEventLocked(GameEvent{Type: GameEventMobilePCHack, UserID: a.Player.UserID, ActorID: a.ID, Name: a.Name, ItemName: pcName})
 		}
 	} else {
 		w.pushLog(a.ID, "system", fmt.Sprintf("使用「%s」尝试入侵禁区控制系统失败了……（消耗 1 点电力，剩余 %d 点）", pcName, remPower))
@@ -843,7 +948,9 @@ func (w *SimWorld) useMobilePCLocked(a *Actor, hotbarSlot int, pc *config.ItemSp
 		}
 		w.spawnCorpseLocked(a)
 		w.broadcastGlobalLog("broadcast", fmt.Sprintf("【战况快报】「%s」擅自使用%s入侵禁区系统，被防火墙远程反制消灭！", a.Name, pcName))
+		w.triggerKillAndLastWordSpeechLocked(nil, a)
 		w.recountPlayersLocked()
+		w.checkSurvivalEndingLocked()
 		return
 	}
 	if remPower <= 0 {
@@ -1019,6 +1126,9 @@ func (w *SimWorld) useWeatherControllerLocked(a *Actor, hotbarSlot int, dev *con
 		}
 	}
 	w.Match.WeatherID = nextW
+	if !a.IsBot && a.Player != nil {
+		a.Player.ChangedWeather = true
+	}
 	consumeOneItemStack(w, a, hotbarSlot, dev)
 	w.pushLog(a.ID, "system", fmt.Sprintf("启动了「%s」，当前天气转变为【%s】！", devName, WeatherName(nextW)))
 	w.broadcastGlobalLog("broadcast", fmt.Sprintf("【气象异变】「%s」使用「%s」，战场天气突变为了【%s】！", a.Name, devName, WeatherName(nextW)))
@@ -1079,6 +1189,9 @@ func (w *SimWorld) useCorpseSweepLocked(a *Actor, hotbarSlot int, fish *config.I
 	}
 	consumeOneItemStack(w, a, hotbarSlot, fish)
 	w.pushLog(a.ID, "loot", fmt.Sprintf("使用了「%s」，一阵怪风吹走了战场上的 %d 具尸体！", fish.Name, cleared))
+	if !a.IsBot && a.Player != nil {
+		w.emitGameEventLocked(GameEvent{Type: GameEventCorpseSweep, UserID: a.Player.UserID, ActorID: a.ID, Name: a.Name, ItemName: fish.Name, SweepCount: cleared})
+	}
 }
 
 func (w *SimWorld) useDeployTrapLocked(a *Actor, hotbarSlot int, trapItem *config.ItemSpec) {

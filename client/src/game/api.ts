@@ -1,9 +1,11 @@
 import type {
+  AchievementsCatalog,
   AdminCatalogItemEntry,
   AdminOverview,
   AuthUser,
   CatalogHealthReport,
   ClubInfoSummary,
+  DailyChallengeState,
   DevLootRebalanceRequest,
   DevLootRebalanceResult,
   DevMapDetail,
@@ -15,8 +17,13 @@ import type {
   ItemSpec,
   ItemTemplate,
   LobbyOverview,
+  MapListEntry,
+  PlayerProfileResponse,
   RoomSummary,
   SessionStatusResponse,
+  TitleSpec,
+  TitlesCatalogResponse,
+  UserRewardLog,
 } from './types';
 
 async function requestJSON<T>(url: string, opts: RequestInit = {}, token?: string): Promise<T> {
@@ -83,6 +90,17 @@ export function apiCreateRoom(
   body: { name: string; mode?: string },
 ): Promise<{ room: RoomSummary }> {
   return requestJSON('/api/rooms', { method: 'POST', body: JSON.stringify(body) }, token);
+}
+
+export function apiCloseRoom(
+  token: string,
+  roomId: string,
+): Promise<{ closed: string }> {
+  return requestJSON(`/api/rooms/${encodeURIComponent(roomId)}/close`, { method: 'POST' }, token);
+}
+
+export function apiRoomMaps(roomId: string): Promise<{ room: RoomSummary; maps: MapListEntry[] }> {
+  return requestJSON(`/api/rooms/${encodeURIComponent(roomId)}/maps`);
 }
 
 export function apiPrepareEntry(
@@ -350,4 +368,63 @@ export function apiDevDeleteItem(
     { method: 'DELETE' },
     token,
   );
+}
+
+export function apiTitlesCatalog(): Promise<TitlesCatalogResponse> {
+  return requestJSON('/api/config/titles');
+}
+
+export function apiAchievementsCatalog(token?: string): Promise<AchievementsCatalog> {
+  return requestJSON('/api/config/achievements', {}, token);
+}
+
+export function apiProfileMe(token: string): Promise<PlayerProfileResponse> {
+  return requestJSON('/api/profile/me', {}, token);
+}
+
+export function apiProfileByUsername(username: string, token?: string): Promise<PlayerProfileResponse> {
+  return requestJSON(`/api/profile/${encodeURIComponent(username)}`, {}, token);
+}
+
+export function apiSaveProfile(
+  token: string,
+  body: {
+    displayName?: string;
+    avatar?: string;
+    gender?: string;
+    motto?: string;
+    killMsg?: string;
+    lastWord?: string;
+    activeTitleId?: number;
+    oldPassword?: string;
+    newPassword?: string;
+  },
+): Promise<{ user: AuthUser; activeTitle: TitleSpec | null }> {
+  return requestJSON('/api/profile', {
+    method: 'PUT',
+    body: JSON.stringify(body),
+  }, token);
+}
+
+export function apiRefreshDailyChallenges(token: string): Promise<{ daily: DailyChallengeState }> {
+  return requestJSON('/api/profile/daily/refresh', { method: 'POST' }, token);
+}
+
+export function apiExchangeCredits(
+  token: string,
+  direction: 'credits_to_qiegao' | 'qiegao_to_credits',
+  amount: number,
+): Promise<{
+  user: AuthUser;
+  credits: number;
+  credits2: number;
+  deltaCredits: number;
+  deltaCredits2: number;
+  message: string;
+  rewardLogs: UserRewardLog[];
+}> {
+  return requestJSON('/api/profile/credits/exchange', {
+    method: 'POST',
+    body: JSON.stringify({ direction, amount }),
+  }, token);
 }

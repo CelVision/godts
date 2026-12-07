@@ -16,14 +16,16 @@
             class="flex items-center gap-2.5 group shrink-0"
             @click.prevent="go('/')"
           >
-            <div class="w-8 h-8 rounded-xs border border-teal-300/60 bg-teal-950/60 flex items-center justify-center shadow-[0_0_12px_rgba(94,234,212,0.2)] group-hover:border-teal-200 transition-colors">
-              <span class="text-teal-300 font-black text-sm tracking-tighter">常</span>
-            </div>
+            <img
+              src="/favicon.svg"
+              alt="ACFUN大逃杀2D"
+              class="w-8 h-8 rounded-xs shadow-[0_0_12px_rgba(253,76,93,0.28)]"
+            />
             <div class="leading-tight">
               <div class="text-[15px] font-extrabold tracking-wide text-slate-100 group-hover:text-teal-200 transition-colors">
-                常磐大逃杀 <span class="text-teal-300 font-mono text-xs">2D</span>
+                ACFUN大逃杀 <span class="text-teal-300 font-mono text-xs">2D</span>
               </div>
-              <div class="neo-eyebrow text-[9px] text-teal-300/75">TOKIWA // TACTICAL ARENA</div>
+              <div class="neo-eyebrow text-[9px] text-teal-300/75">ACFUN BATTLE ROYALE // 2D</div>
             </div>
           </a>
 
@@ -216,13 +218,13 @@
             />
           </a>
           <span>
-            Powered by DTS · PHPDTS-2D |
+            Powered by ACFUN大逃杀2D · PHPDTS-2D |
             Developed by <span class="text-amber-300 font-medium">无名机关</span> |
             Based on <span class="text-rose-300">BRA V3.0.2</span> &amp; <span class="text-rose-300">BRU V0.22</span>
           </span>
         </div>
         <div class="text-slate-500 text-[11px]">
-          部分图像资源采用了 JewelSaviorFREE 素材 | 当前前端：Vue 3 + PixiJS 2D 实时版 · 常磐战术终端 UI
+          部分图像资源采用了 JewelSaviorFREE 素材 | 当前前端：Vue 3 + PixiJS 2D 实时版 · ACFUN大逃杀2D 战术终端 UI
         </div>
       </div>
     </footer>
@@ -240,7 +242,7 @@
       <!-- Classic header.htm Title + headlink.htm Navigation Bar -->
       <header id="header">
         <div class="title">
-          常 磐 大 逃 杀 · 2D
+          ACFUN 大 逃 杀 2D
         </div>
 
         <nav class="headerlink" aria-label="主导航">
@@ -378,7 +380,7 @@
             />
           </a>
           <span>
-            Powered by DTS · PHPDTS-2D |
+            Powered by ACFUN大逃杀2D · PHPDTS-2D |
             Developed by <span class="yellow">无名机关</span> |
             Based on <span class="red">BRA V3.0.2</span> &amp; <span class="red">BRU V0.22</span>
           </span>

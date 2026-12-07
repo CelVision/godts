@@ -21,6 +21,7 @@ type Server struct {
 	Store    store.Repository
 	Rooms    *engine.RoomManager
 	Auth     *AuthService
+	Eval     *AchievementEvaluator
 	WS       WSConfig
 	ImgDir   string
 	WebDir   string
@@ -42,7 +43,7 @@ func (s *Server) swapGameData(next *config.GameData) {
 }
 
 func NewServer(gd *config.GameData, repo store.Repository, rooms *engine.RoomManager, imgDir, webDir string) *Server {
-	return &Server{
+	s := &Server{
 		GameData: gd,
 		Store:    repo,
 		Rooms:    rooms,
@@ -50,6 +51,20 @@ func NewServer(gd *config.GameData, repo store.Repository, rooms *engine.RoomMan
 		WS:       LoadWSConfigFromEnv(),
 		ImgDir:   imgDir,
 		WebDir:   webDir,
+	}
+	if repo != nil {
+		s.Eval = NewAchievementEvaluator(s)
+		if rooms != nil {
+			rooms.SetEventSink(s.Eval.Enqueue)
+		}
+	}
+	return s
+}
+
+// Close gracefully flushes and shuts down background lobby workers.
+func (s *Server) Close() {
+	if s != nil && s.Eval != nil {
+		s.Eval.Close()
 	}
 }
 
@@ -62,11 +77,15 @@ func (s *Server) Routes() http.Handler {
 	mux.HandleFunc("/api/config/shops", s.handleShops)
 	mux.HandleFunc("/api/config/clubs", s.handleClubs)
 	mux.HandleFunc("/api/config/audio", s.handleAudio)
+	mux.HandleFunc("/api/config/titles", s.handleConfigTitles)
+	mux.HandleFunc("/api/config/achievements", s.handleConfigAchievements)
 
 	mux.HandleFunc("/api/auth/register", s.handleRegister)
 	mux.HandleFunc("/api/auth/login", s.handleLogin)
 	mux.HandleFunc("/api/auth/me", s.handleMe)
 	mux.HandleFunc("/api/auth/profile", s.handleUpdateProfile)
+	mux.HandleFunc("/api/profile", s.handleProfileRoot)
+	mux.HandleFunc("/api/profile/", s.handleProfileDispatch)
 
 	mux.HandleFunc("/api/lobby/overview", s.handleLobbyOverview)
 	mux.HandleFunc("/api/rooms", s.handleRooms)
@@ -161,11 +180,12 @@ func (s *Server) handleLobbyOverview(w http.ResponseWriter, r *http.Request) {
 		}
 	}
 	writeJSON(w, http.StatusOK, map[string]any{
-		"version":       "PHPDTS-2D v0.2.0-beta.4",
+		"version":       "ACFUN大逃杀2D v0.2.0-beta.4",
 		"adminNotice":   s.Rooms.AdminNotice(),
 		"rooms":         s.Rooms.ListRooms(),
 		"recentMatches": recent,
 		"onlinePlayers": s.Rooms.OnlinePlayerCount(),
+		"maxSmallRooms": engine.MaxActiveRooms - 1,
 	})
 }
 
@@ -190,10 +210,16 @@ func (s *Server) handleRooms(w http.ResponseWriter, r *http.Request) {
 			return
 		}
 		mode := strings.TrimSpace(req.Mode)
-		if mode != "demo" || user.Role != "admin" {
+		if user.Role != "admin" {
+			mode = "quick"
+		} else if mode != "demo" {
 			mode = "quick"
 		}
-		room, err := s.Rooms.CreateRoom(req.Name, mode, user.DisplayName)
+		room, err := s.Rooms.CreateRoomWithOwner(req.Name, mode, user.DisplayName, user.ID, user.Role == "admin")
+		if errors.Is(err, engine.ErrUserRoomLimit) {
+			writeJSON(w, http.StatusBadRequest, map[string]any{"error": "每位玩家同时最多可创建 2 个小房间"})
+			return
+		}
 		if errors.Is(err, engine.ErrTooManyRooms) {
 			writeJSON(w, http.StatusBadRequest, map[string]any{"error": "已达到最大同时开启房间数上限"})
 			return
@@ -253,7 +279,61 @@ func (s *Server) handleRoomAction(w http.ResponseWriter, r *http.Request) {
 	}
 	rest := strings.TrimPrefix(r.URL.Path, "/api/rooms/")
 	parts := strings.Split(strings.Trim(rest, "/"), "/")
-	if len(parts) != 2 || parts[1] != "entry-prepare" {
+	if len(parts) != 2 {
+		writeJSON(w, http.StatusNotFound, map[string]any{"error": "未知房间接口"})
+		return
+	}
+	roomID := parts[0]
+	action := parts[1]
+
+	if action == "maps" {
+		if r.Method != http.MethodGet {
+			writeJSON(w, http.StatusMethodNotAllowed, map[string]any{"error": "method not allowed"})
+			return
+		}
+		room, ok := s.Rooms.GetRoom(roomID)
+		if !ok || room == nil {
+			writeJSON(w, http.StatusNotFound, map[string]any{"error": "房间不存在"})
+			return
+		}
+		writeJSON(w, http.StatusOK, map[string]any{
+			"room": room.Summary(),
+			"maps": room.Sim.MapsStatusSnapshot(),
+		})
+		return
+	}
+
+	if action == "close" {
+		if r.Method != http.MethodPost {
+			writeJSON(w, http.StatusMethodNotAllowed, map[string]any{"error": "method not allowed"})
+			return
+		}
+		if s.Auth == nil {
+			writeJSON(w, http.StatusServiceUnavailable, map[string]any{"error": "auth unavailable"})
+			return
+		}
+		user, err := s.Auth.ExtractUser(r)
+		if err != nil || user == nil {
+			writeJSON(w, http.StatusUnauthorized, map[string]any{"error": "请先登录账号"})
+			return
+		}
+		err = s.Rooms.CloseSmallRoom(roomID, user.ID, user.Role == "admin")
+		switch {
+		case errors.Is(err, engine.ErrRoomNotFound):
+			writeJSON(w, http.StatusNotFound, map[string]any{"error": "房间不存在或已解散"})
+		case errors.Is(err, engine.ErrPermanentRoomGuard):
+			writeJSON(w, http.StatusBadRequest, map[string]any{"error": "常驻公共大房间不可关闭或解散"})
+		case errors.Is(err, engine.ErrRoomForbidden):
+			writeJSON(w, http.StatusForbidden, map[string]any{"error": "仅房主或管理员可解散此小房间"})
+		case err != nil:
+			writeJSON(w, http.StatusInternalServerError, map[string]any{"error": "解散小房间失败"})
+		default:
+			writeJSON(w, http.StatusOK, map[string]any{"closed": roomID})
+		}
+		return
+	}
+
+	if action != "entry-prepare" {
 		writeJSON(w, http.StatusNotFound, map[string]any{"error": "未知房间接口"})
 		return
 	}
@@ -261,9 +341,17 @@ func (s *Server) handleRoomAction(w http.ResponseWriter, r *http.Request) {
 		writeJSON(w, http.StatusMethodNotAllowed, map[string]any{"error": "method not allowed"})
 		return
 	}
-	room, ok := s.Rooms.GetRoom(parts[0])
+	room, ok := s.Rooms.GetRoom(roomID)
 	if !ok || room == nil {
 		writeJSON(w, http.StatusNotFound, map[string]any{"error": "房间不存在"})
+		return
+	}
+	if okOpen, reason := room.CanAcceptNewEntry(); !okOpen {
+		writeJSON(w, http.StatusConflict, map[string]any{
+			"error":       reason,
+			"entryClosed": true,
+			"room":        room.Summary(),
+		})
 		return
 	}
 

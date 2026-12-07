@@ -19,7 +19,7 @@ import {
   type SpriteRegistry,
 } from './assets';
 import { weaponShortLabel } from './itemMeta';
-import type { ActorView, CombatFloatView, GroundItemView, ObstacleView, ProjectileView, SlashView, WorldSnapshot } from './types';
+import type { ActorView, CombatFloatView, GroundItemView, ObstacleView, ProjectileView, SlashView, SpeechEvent, WorldSnapshot } from './types';
 
 export const MAP_SIZE = 90.0;
 const BASE_PPM = 28;
@@ -740,6 +740,7 @@ export class ArenaRenderer {
   private vfxGfx = new Graphics();
   private fxLayer = new Container();
   private floatLayer = new Container();
+  private speechLayer = new Container();
   private fogCanvas: HTMLCanvasElement | null = null;
   private fogTex: Texture | null = null;
   private fogSprite: Sprite | null = null;
@@ -824,6 +825,16 @@ export class ArenaRenderer {
   private reticleSpreadPx = 0;
   private reticleSpreadInit = false;
   private reticleLastWepKey = '';
+  private speechBubbles = new Map<number, {
+    id: number;
+    actorId: number;
+    mapId: number;
+    x: number;
+    y: number;
+    expiresAtMs: number;
+    fadeStartMs: number;
+    text: Text;
+  }>();
 
   constructor() {
     this.app = new Application();
@@ -871,6 +882,7 @@ export class ArenaRenderer {
       this.vfxGfx,
       this.fxLayer,
       this.floatLayer,
+      this.speechLayer,
       this.smokeGfx,
       this.fogSprite,
       this.fogGfx,
@@ -893,6 +905,7 @@ export class ArenaRenderer {
     this.obstacleDecorSprites.clear();
     this.sceneryTileSprites.clear();
     this.sceneryDecorSprites.clear();
+    this.clearSpeechBubbles();
     this.fogTex?.destroy(true);
     this.fogTex = null;
     this.fogCanvas = null;
@@ -1380,6 +1393,7 @@ export class ArenaRenderer {
       renderBurstVfxAnim(anim, p, toScreenX(anim.x), toScreenY(anim.y), ppm);
     }
     this.syncCombatFloats(snap.combatFloats ?? [], toScreenX, toScreenY);
+    this.syncSpeechBubbles(snap.mapId, toScreenX, toScreenY);
 
     this.smokeGfx.clear();
     for (const sm of snap.smokes ?? []) {
@@ -2466,13 +2480,14 @@ export class ArenaRenderer {
         const portraitMask = new Graphics();
         portraitMask.circle(0, 0, 14).fill({ color: 0xffffff });
         const hpBg = new Graphics();
+        const isSelf = a.id === selfId;
         const label = new Text({
           text: a.name,
           style: new TextStyle({
             fontFamily: 'Microsoft YaHei, Tahoma, sans-serif',
-            fontSize: 12,
+            fontSize: isSelf ? 11 : 10,
             fill: 0xf1f5f9,
-            stroke: { color: 0x020617, width: 3 },
+            stroke: { color: 0x020617, width: isSelf ? 2.5 : 2 },
           }),
         });
         label.anchor.set(0.5, 1);
@@ -2481,10 +2496,10 @@ export class ArenaRenderer {
           text: '',
           style: new TextStyle({
             fontFamily: 'Microsoft YaHei, Tahoma, sans-serif',
-            fontSize: 11,
+            fontSize: isSelf ? 11 : 10,
             fontWeight: 'bold',
             fill: 0xf87171,
-            stroke: { color: 0x020617, width: 3 },
+            stroke: { color: 0x020617, width: isSelf ? 2.5 : 2 },
           }),
         });
         statusLabel.anchor.set(0.5, 0);
@@ -2919,6 +2934,105 @@ export class ArenaRenderer {
       if (!active.has(id)) {
         this.floatLayer.removeChild(node.root);
         this.floatNodes.delete(id);
+      }
+    }
+  }
+
+  public pushSpeechBubble(ev: SpeechEvent): void {
+    const raw = (ev.text || '').replace(/\s+/g, ' ').trim();
+    if (!raw || ev.global) return;
+
+    // Replace existing line from the same speaker so rapid lines stay clean.
+    for (const [id, existing] of this.speechBubbles.entries()) {
+      if (existing.actorId === ev.actorId) {
+        this.speechLayer.removeChild(existing.text);
+        existing.text.destroy();
+        this.speechBubbles.delete(id);
+      }
+    }
+    while (this.speechBubbles.size >= 4) {
+      const oldest = this.speechBubbles.keys().next();
+      if (oldest.done) break;
+      const oldNode = this.speechBubbles.get(oldest.value);
+      if (oldNode) {
+        this.speechLayer.removeChild(oldNode.text);
+        oldNode.text.destroy();
+      }
+      this.speechBubbles.delete(oldest.value);
+    }
+
+    const snippet = raw.length > 26 ? `${raw.slice(0, 25)}…` : raw;
+    const textColorMap: Record<string, number> = {
+      yellow: 0xfde68a,
+      evergreen: 0xa7f3d0,
+      lime: 0x86efac,
+      red: 0xfca5a5,
+      crimson: 0xfca5a5,
+      ltcrimson: 0xfda4af,
+      cyan: 0xa5f3fc,
+      clan: 0xa5f3fc,
+      violet: 0xf0abfc,
+    };
+    const colorKey = ev.color ?? '';
+    const fillHex = ev.kind === 'lastword' ? 0xfef08a : (textColorMap[colorKey] ?? 0xf1f5f9);
+
+    const txt = new Text({
+      text: snippet,
+      style: new TextStyle({
+        fontFamily: 'Microsoft YaHei, Tahoma, sans-serif',
+        fontSize: 10,
+        fill: fillHex,
+        stroke: { color: 0x020617, width: 2.5 },
+      }),
+    });
+    txt.anchor.set(0.5, 1);
+    txt.alpha = 0.88;
+    this.speechLayer.addChild(txt);
+
+    const nowMs = performance.now();
+    const durMs = Math.max(1600, Math.min(3600, Math.round((ev.durationS || 2.6) * 1000)));
+    this.speechBubbles.set(ev.id, {
+      id: ev.id,
+      actorId: ev.actorId,
+      mapId: ev.mapId,
+      x: ev.x,
+      y: ev.y,
+      expiresAtMs: nowMs + durMs,
+      fadeStartMs: nowMs + Math.max(700, durMs - 600),
+      text: txt,
+    });
+  }
+
+  public clearSpeechBubbles(): void {
+    for (const b of this.speechBubbles.values()) {
+      this.speechLayer.removeChild(b.text);
+      b.text.destroy();
+    }
+    this.speechBubbles.clear();
+  }
+
+  private syncSpeechBubbles(mapId: number, toScreenX: (x: number) => number, toScreenY: (y: number) => number): void {
+    if (this.speechBubbles.size === 0) return;
+    const nowMs = performance.now();
+    for (const [id, b] of this.speechBubbles.entries()) {
+      if (nowMs >= b.expiresAtMs || b.mapId !== mapId) {
+        this.speechLayer.removeChild(b.text);
+        b.text.destroy();
+        this.speechBubbles.delete(id);
+        continue;
+      }
+      const actorNode = this.actorNodes.get(b.actorId);
+      if (actorNode) {
+        b.text.position.set(actorNode.root.x, actorNode.root.y - 34);
+      } else {
+        b.text.position.set(toScreenX(b.x), toScreenY(b.y) - 32);
+      }
+      if (nowMs > b.fadeStartMs) {
+        const left = b.expiresAtMs - nowMs;
+        const span = Math.max(1, b.expiresAtMs - b.fadeStartMs);
+        b.text.alpha = 0.88 * Math.max(0, Math.min(1, left / span));
+      } else {
+        b.text.alpha = 0.88;
       }
     }
   }

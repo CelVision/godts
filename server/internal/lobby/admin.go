@@ -88,6 +88,8 @@ func (s *Server) handleAdminRoomDispatch(w http.ResponseWriter, r *http.Request)
 		switch {
 		case errors.Is(err, engine.ErrRoomNotFound):
 			writeJSON(w, http.StatusNotFound, map[string]any{"error": "房间不存在"})
+		case errors.Is(err, engine.ErrPermanentRoomGuard):
+			writeJSON(w, http.StatusBadRequest, map[string]any{"error": "常驻公共大房间不可销毁，请使用重置功能"})
 		case errors.Is(err, engine.ErrLastRoomGuard):
 			writeJSON(w, http.StatusBadRequest, map[string]any{"error": "至少保留 1 个运行中的房间"})
 		case err != nil:
@@ -153,6 +155,8 @@ func (s *Server) handleAdminRoomDispatch(w http.ResponseWriter, r *http.Request)
 			err = s.Rooms.AdvanceRoom(roomID)
 		case "reset":
 			err = s.Rooms.ResetRoom(roomID)
+		case "abort":
+			err = s.Rooms.AbortRoom(roomID, "")
 		default:
 			writeJSON(w, http.StatusNotFound, map[string]any{"error": "未知房间操作"})
 			return

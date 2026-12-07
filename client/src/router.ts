@@ -54,7 +54,39 @@ function normalizePath(raw: string): AppRoutePath {
   return '/';
 }
 
+const BASE_TITLE = 'ACFUN大逃杀2D';
+
+const ROUTE_TITLES: Record<AppRoutePath, string> = {
+  '/': BASE_TITLE,
+  '/entry': '进入战场',
+  '/game': '实时战场',
+  '/register': '账号注册',
+  '/profile': '账号资料',
+  '/map': '地图总览',
+  '/news': '进行状况',
+  '/alive': '生存者名单',
+  '/winner': '历代优胜',
+  '/rank': '玩家排行榜',
+  '/messages': '站内信',
+  '/help/intro': '游戏帮助',
+  '/help/mix': '合成表',
+  '/help/map': '地图说明',
+  '/help/npc': 'NPC 图鉴',
+  '/help/items': '物品目录',
+  '/help/calculator': '伤害计算器',
+  '/vnworld': '平行世界',
+  '/record': '历史战绩',
+  '/admin': '管理后台',
+  '/dev': '开发者工坊',
+};
+
+function syncDocumentTitle(path: AppRoutePath): void {
+  const pageTitle = ROUTE_TITLES[path];
+  document.title = !pageTitle || pageTitle === BASE_TITLE ? BASE_TITLE : `${pageTitle} · ${BASE_TITLE}`;
+}
+
 export const currentPath = ref<AppRoutePath>(normalizePath(window.location.pathname));
+syncDocumentTitle(currentPath.value);
 
 export function navigateTo(path: AppRoutePath): void {
   const normalized = normalizePath(path);
@@ -62,8 +94,11 @@ export function navigateTo(path: AppRoutePath): void {
     window.history.pushState({}, '', normalized);
   }
   currentPath.value = normalized;
+  syncDocumentTitle(normalized);
 }
 
 window.addEventListener('popstate', () => {
-  currentPath.value = normalizePath(window.location.pathname);
+  const normalized = normalizePath(window.location.pathname);
+  currentPath.value = normalized;
+  syncDocumentTitle(normalized);
 });

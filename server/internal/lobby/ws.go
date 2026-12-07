@@ -129,12 +129,14 @@ func (s *Server) handleWS(w http.ResponseWriter, r *http.Request) {
 	}
 
 	var userID int64
+	var activeTitleID int
 	wsIsAdmin := false
 	name := strings.TrimSpace(q.Get("name"))
 	avatar := strings.TrimSpace(q.Get("avatar"))
 	if s.Auth != nil {
 		if user, err := s.Auth.ExtractUser(r); err == nil && user != nil {
 			userID = user.ID
+			activeTitleID = user.ActiveTitleID
 			wsIsAdmin = user.Role == "admin"
 			if name == "" {
 				name = user.DisplayName
@@ -150,9 +152,11 @@ func (s *Server) handleWS(w http.ResponseWriter, r *http.Request) {
 	if avatar == "" {
 		avatar = "f_0.gif"
 	}
-	clubID := 2
-	if c, err := strconv.Atoi(q.Get("club")); err == nil {
-		clubID = c
+	clubID := 0
+	if room.Mode == "demo" {
+		if c, err := strconv.Atoi(q.Get("club")); err == nil && c > 0 {
+			clubID = c
+		}
 	}
 	sessionToken := strings.TrimSpace(q.Get("sessionToken"))
 	ticketID := strings.TrimSpace(q.Get("ticketId"))
@@ -162,6 +166,16 @@ func (s *Server) handleWS(w http.ResponseWriter, r *http.Request) {
 	spawnMapID := 0
 	if sm, err := strconv.Atoi(q.Get("spawnMapId")); err == nil {
 		spawnMapID = sm
+	}
+
+	if sessionToken == "" || !room.HasActiveSession(sessionToken) {
+		if okOpen, reason := room.CanAcceptNewEntry(); !okOpen {
+			writeJSON(w, http.StatusConflict, map[string]any{
+				"error":       reason,
+				"entryClosed": true,
+			})
+			return
+		}
 	}
 
 	wsCfg := s.effectiveWSConfig()
@@ -177,9 +191,18 @@ func (s *Server) handleWS(w http.ResponseWriter, r *http.Request) {
 	}
 	defer conn.CloseNow()
 
-	sub, resumed := room.JoinOrResumeWithEntry(sessionToken, userID, name, avatar, clubID, ticketID, spawnMapID)
+	sub, resumed, joinErr := room.TryJoinOrResumeWithEntry(sessionToken, userID, name, avatar, clubID, ticketID, spawnMapID)
+	if joinErr != nil {
+		return
+	}
 	if !resumed && (motto != "" || killMsg != "" || lastWord != "") {
 		room.Sim.SetPlayerDeclarations(sub.ActorID, motto, killMsg, lastWord)
+	}
+	if activeTitleID > 0 {
+		gdCur := s.currentGameData()
+		if tSpec := gdCur.TitlesByID[activeTitleID]; tSpec != nil && strings.TrimSpace(tSpec.Name) != "" {
+			room.Sim.SetPlayerTitle(sub.ActorID, tSpec.Name, tSpec.CSSClass)
+		}
 	}
 	explicitLeave := false
 	detachedToLobby := false
@@ -290,6 +313,13 @@ func (s *Server) handleWS(w http.ResponseWriter, r *http.Request) {
 			if err := json.Unmarshal(env.Payload, &frame); err == nil {
 				room.Sim.SetInput(sub.ActorID, frame)
 			}
+		case "select_club":
+			var p struct {
+				ClubID int `json:"clubId"`
+			}
+			if err := json.Unmarshal(env.Payload, &p); err == nil {
+				room.Sim.SelectClub(sub.ActorID, p.ClubID)
+			}
 		case "switch_club":
 			if room.Mode != "demo" {
 				continue
@@ -391,6 +421,34 @@ func (s *Server) handleWS(w http.ResponseWriter, r *http.Request) {
 			if err := json.Unmarshal(env.Payload, &p); err == nil {
 				room.Sim.StartTeleport(sub.ActorID, p.MapID)
 			}
+		case "console_weather":
+			var p struct {
+				WeatherID int `json:"weatherId"`
+			}
+			if err := json.Unmarshal(env.Payload, &p); err == nil {
+				room.Sim.ConsoleChangeWeather(sub.ActorID, p.WeatherID)
+			}
+		case "console_search":
+			var p struct {
+				Kind    int    `json:"kind"`
+				Query   string `json:"query"`
+				NpcType int    `json:"npcType"`
+			}
+			p.NpcType = -1
+			if err := json.Unmarshal(env.Payload, &p); err == nil {
+				room.Sim.ConsoleSearch(sub.ActorID, p.Kind, p.Query, p.NpcType)
+			}
+		case "console_radar":
+			room.Sim.ConsoleRadar(sub.ActorID)
+		case "console_area":
+			var p struct {
+				Action string `json:"action"`
+			}
+			if err := json.Unmarshal(env.Payload, &p); err == nil {
+				room.Sim.ConsoleAreaControl(sub.ActorID, p.Action)
+			}
+		case "console_dbutton":
+			room.Sim.ConsoleDangerButton(sub.ActorID)
 		case "demo_inflict":
 			if room.Mode == "demo" {
 				room.Sim.ApplyDemoStatus(sub.ActorID)

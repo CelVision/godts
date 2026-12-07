@@ -75,8 +75,8 @@ func TestQuickMode10MinIntervalLegacySpawnsNoRandomMap0(t *testing.T) {
 	if pCopy.Equipment["body"] == nil || pCopy.Equipment["body"].Name != "男生校服" {
 		t.Fatalf("expected male avatar to start with 男生校服, got %+v", pCopy.Equipment["body"])
 	}
-	if len(pCopy.Inventory) != 6 || pCopy.Inventory[3].Kind != "p1W" || pCopy.Inventory[4].Kind != "p1E" || pCopy.Inventory[5].Kind != "p1I" {
-		t.Fatalf("expected 6 authentic starter bag slots ending with p1W/p1E/p1I, got %+v", pCopy.Inventory)
+	if len(pCopy.Inventory) != 3 || pCopy.Inventory[0].Name != "面包" || pCopy.Inventory[1].Name != "矿泉水" {
+		t.Fatalf("expected 3 authentic starter consumables leaving 3 empty bag slots, got %+v", pCopy.Inventory)
 	}
 
 	// Verify natural traps & ground items spacing on player's open map (traps keep clear of supplies)
@@ -185,4 +185,57 @@ func TestSpecialItemsAndBehaviorIDsRegistry(t *testing.T) {
 	}
 	_ = protocol.WorldSnapshot{}
 	_ = gd
+}
+
+func TestNoClubSpawnAndInMatchSelectClub(t *testing.T) {
+	gd := loadTestData(t)
+	w := engine.NewSimWorldWithMode(gd, 20261207, "quick")
+
+	pid := w.AddPlayer("noClubPlayer", "f_0.gif", 0)
+	snap0, _, ok := w.BuildSnapshotFor(1, pid)
+	if !ok {
+		t.Fatalf("expected snapshot for noClubPlayer")
+	}
+	if snap0.Self.ClubID != 0 || snap0.Self.ClubName != "无社团" || snap0.Self.WeaponMatched {
+		t.Fatalf("expected ClubID=0 (无社团) & WeaponMatched=false, got club=%d name=%q matched=%v",
+			snap0.Self.ClubID, snap0.Self.ClubName, snap0.Self.WeaponMatched)
+	}
+	starterWeapon := snap0.Self.WeaponName
+
+	// Pressing Shift/E while clubless should not panic and should produce helpful log
+	w.SetInput(pid, protocol.InputFrame{Seq: 1, ActionBit: protocol.ActionMobilityTap | protocol.ActionActive})
+	w.Step(1)
+	_, logs0, _ := w.BuildSnapshotFor(1, pid)
+	foundNoClubHint := false
+	for _, lg := range logs0 {
+		if strings.Contains(lg.Text, "尚未加入社团") {
+			foundNoClubHint = true
+			break
+		}
+	}
+	if !foundNoClubHint {
+		t.Fatalf("expected hint when using club action before selecting a club, got logs=%+v", logs0)
+	}
+
+	// Select Club 2 in-match -> succeeds, keeps starter weapon intact, grants +50 WK proficiency
+	if !w.SelectClub(pid, 2) {
+		t.Fatalf("expected SelectClub(2) to succeed when ClubID == 0")
+	}
+	snap1, _, _ := w.BuildSnapshotFor(1, pid)
+	if snap1.Self.ClubID != 2 || snap1.Self.ClubName != "见敌必斩" || snap1.Self.Proficiencies["WK"] != 70 {
+		t.Fatalf("expected ClubID=2 (见敌必斩) with WK=70, got club=%d name=%q WK=%d",
+			snap1.Self.ClubID, snap1.Self.ClubName, snap1.Self.Proficiencies["WK"])
+	}
+	if snap1.Self.WeaponName != starterWeapon {
+		t.Fatalf("expected SelectClub to preserve starter weapon %q, got %q", starterWeapon, snap1.Self.WeaponName)
+	}
+
+	// Second base SelectClub must be rejected once a club is already attached
+	if w.SelectClub(pid, 1) {
+		t.Fatalf("expected duplicate SelectClub(1) to return false once club attached")
+	}
+	snap2, _, _ := w.BuildSnapshotFor(1, pid)
+	if snap2.Self.ClubID != 2 {
+		t.Fatalf("expected ClubID to remain 2, got %d", snap2.Self.ClubID)
+	}
 }

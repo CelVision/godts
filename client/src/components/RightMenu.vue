@@ -76,7 +76,14 @@
                       :title="`原名: ${eq.originName}`"
                     >原:{{ eq.originName }}</span>
                     <span
-                      v-if="eq.slot === 'weapon' && !snap.self.weaponMatched"
+                      v-if="eq.slot === 'weapon' && snap.self.clubId === 0"
+                      class="px-1 py-0.2 text-[10px] bg-cyan-950/80 text-cyan-200 border border-cyan-500/60 cursor-pointer"
+                      @click="$emit('update:activeTab', 'skills')"
+                    >
+                      未选社团 · 去技能页挂载
+                    </span>
+                    <span
+                      v-else-if="eq.slot === 'weapon' && !snap.self.weaponMatched"
                       class="px-1 py-0.2 text-[10px] bg-rose-950/90 text-amber-300 border border-amber-500/60"
                     >
                       非本系(需{{ weaponKeyLabel(snap.self.clubWeaponKey) }})
@@ -409,44 +416,94 @@
         </div>
       </template>
 
-      <!-- 3. 11图传送 (3s+1s) -->
+      <!-- 3. 区域传送 (3s+1s) -->
       <template v-else-if="activeTab === 'teleport'">
-        <div class="text-xs text-slate-300 bg-[#0c0f15] p-2.5 border border-[#2c3342]" :class="snap.self.hacked ? 'border-cyan-500/60 bg-cyan-950/20 text-cyan-200' : ''">
-          <template v-if="snap.self.hacked">
-            <b>【移动PC 已黑入解除禁区】</b>全部禁区限制（含无月之影商店区等原禁区）已解除，可自由传送进入！
-          </template>
-          <template v-else>
-            快速模式已从全图池随机抽取 11 张图（固定无月之影+雏菊之丘+9图）。传送耗时 <b>3s + 1s</b>（前 1s 移动或受击打断；使用「移动PC」可黑入解除禁区）。
-          </template>
-        </div>
-        <div class="space-y-2">
-          <div
-            v-for="m in snap.maps"
-            :key="m.id"
-            class="flex items-center gap-3 p-2.5 border"
-            :class="m.id === snap.mapId ? 'bg-[#13221c] border-[#98fb98]/70' : 'bg-[#0e1118] border-[#2c3342]'"
-          >
-            <img :src="`/img/location/${m.id}.jpg`" alt="loc" class="w-18 h-12 object-cover border border-[#495264] shrink-0" />
-            <div class="flex-1 min-w-0">
-              <div class="flex items-center gap-1.5 flex-wrap">
-                <span class="font-bold text-[#cceafa]">{{ m.name }}</span>
-                <span v-if="m.isShop" class="px-1 py-0.2 text-[11px] bg-amber-950 text-amber-300 border border-amber-700">商店</span>
-                <span v-if="m.restricted && !snap.self.hacked" class="px-1 py-0.2 text-[11px] bg-rose-950 text-rose-300 border border-rose-700">已禁区</span>
-                <span v-else-if="m.restricted && snap.self.hacked" class="px-1 py-0.2 text-[11px] bg-cyan-950 text-cyan-300 border border-cyan-600">已黑入解禁</span>
-                <span v-else-if="m.nextRestricted" class="px-1 py-0.2 text-[11px] bg-amber-950/90 text-amber-300 border border-amber-500/70">即将禁区</span>
-                <span v-else-if="m.isDeepZone" class="px-1 py-0.2 text-[11px] bg-slate-900 text-slate-400 border border-slate-700">深区</span>
-              </div>
-              <div class="text-xs text-slate-400 truncate">{{ m.description }}</div>
-              <div class="text-xs text-slate-400 mt-0.5">NPC: {{ m.npcCount }} | 玩家: {{ m.playerCount }}</div>
-            </div>
+        <div class="text-xs text-slate-300 bg-[#0c0f15] p-2.5 border border-[#2c3342] flex items-start justify-between gap-2" :class="snap.self.hacked ? 'border-cyan-500/60 bg-cyan-950/20 text-cyan-200' : ''">
+          <div class="min-w-0 flex-1 leading-relaxed">
+            <template v-if="snap.self.hacked">
+              <b>【移动PC 已黑入解除禁区】</b>全部禁区限制（含无月之影商店区等原禁区）已解除，可自由传送进入！
+            </template>
+            <template v-else>
+              {{ (snap.maps?.length ?? 0) > 15 ? '公共大房间开放全量 35 张地图（30 分钟一禁，3 禁连斗）。' : '小房间已从全图池随机抽取 11 张地图（10 分钟一禁）。' }}传送耗时 <b>3s + 1s</b>（前 1s 移动或受击打断；使用「移动PC」可黑入解除禁区）。
+            </template>
+          </div>
+          <div class="flex items-center gap-1 shrink-0">
             <button
-              v-if="m.id !== snap.mapId && (!m.restricted || snap.self.hacked)"
-              class="dts-btn shrink-0"
-              @click="$emit('cmd', 'teleport', { mapId: m.id })"
-            >传送</button>
-            <span v-else-if="m.id === snap.mapId" class="text-[#98fb98] text-xs shrink-0 font-bold">当前所在</span>
+              type="button"
+              class="px-2 py-0.5 text-[11px] border cursor-pointer"
+              :class="teleportViewMode === 'board' ? 'border-[#98fb98] bg-[#13291d] text-[#98fb98] font-bold' : 'border-[#2c3342] bg-[#0e1118] text-slate-300'"
+              @click="teleportViewMode = 'board'"
+            >
+              棋盘视图
+            </button>
+            <button
+              type="button"
+              class="px-2 py-0.5 text-[11px] border cursor-pointer"
+              :class="teleportViewMode === 'list' ? 'border-[#98fb98] bg-[#13291d] text-[#98fb98] font-bold' : 'border-[#2c3342] bg-[#0e1118] text-slate-300'"
+              @click="teleportViewMode = 'list'"
+            >
+              列表视图
+            </button>
           </div>
         </div>
+
+        <ChessboardMap
+          v-if="teleportViewMode === 'board'"
+          :maps="snap.maps ?? []"
+          :current-map-id="snap.mapId"
+          :hacked="Boolean(snap.self.hacked)"
+          :interactive="true"
+          :compact="true"
+          :teleport-target-name="snap.self.teleportPhase ? snap.self.teleportTarget : ''"
+          @select="onTeleportMapSelect"
+        />
+
+        <template v-else>
+          <div class="flex flex-wrap gap-1.5">
+            <button
+              v-for="ft in mapFilterTabs"
+              :key="ft.id"
+              type="button"
+              class="px-2 py-0.5 text-[11px] border cursor-pointer"
+              :class="mapFilter === ft.id ? 'border-[#98fb98] bg-[#13291d] text-[#98fb98] font-bold' : 'border-[#2c3342] bg-[#0e1118] text-slate-300'"
+              @click="mapFilter = ft.id"
+            >
+              {{ ft.label }}
+            </button>
+          </div>
+          <div class="space-y-2 max-h-[540px] overflow-y-auto pr-1">
+            <div
+              v-for="m in filteredTeleportMaps"
+              :key="m.id"
+              class="flex items-center gap-3 p-2.5 border"
+              :class="m.id === snap.mapId ? 'bg-[#13221c] border-[#98fb98]/70' : 'bg-[#0e1118] border-[#2c3342]'"
+            >
+              <img :src="`/img/location/${m.id}.jpg`" alt="loc" class="w-18 h-12 object-cover border border-[#495264] shrink-0" />
+              <div class="flex-1 min-w-0">
+                <div class="flex items-center gap-1.5 flex-wrap">
+                  <span class="font-bold text-[#cceafa]">[{{ m.id }}] {{ m.name }}</span>
+                  <span v-if="m.gridCoord" class="font-mono text-[11px] text-slate-400">({{ m.gridCoord }})</span>
+                  <span v-if="m.isShop" class="px-1 py-0.2 text-[11px] bg-amber-950 text-amber-300 border border-amber-700">商店</span>
+                  <span v-if="m.restricted && !snap.self.hacked" class="px-1 py-0.2 text-[11px] bg-rose-950 text-rose-300 border border-rose-700">已禁区</span>
+                  <span v-else-if="m.restricted && snap.self.hacked" class="px-1 py-0.2 text-[11px] bg-cyan-950 text-cyan-300 border border-cyan-600">已黑入解禁</span>
+                  <span v-else-if="m.nextRestricted" class="px-1 py-0.2 text-[11px] bg-amber-950/90 text-amber-300 border border-amber-500/70">即将禁区</span>
+                  <span v-else-if="m.isDeepZone" class="px-1 py-0.2 text-[11px] bg-slate-900 text-slate-400 border border-slate-700">深区</span>
+                </div>
+                <div class="text-xs text-slate-400 truncate">{{ m.description }}</div>
+                <div class="text-xs text-slate-400 mt-0.5">NPC: {{ m.npcCount }} | 玩家: {{ m.playerCount }}</div>
+              </div>
+              <button
+                v-if="m.id !== snap.mapId && (!m.restricted || snap.self.hacked)"
+                class="dts-btn shrink-0"
+                @click="$emit('cmd', 'teleport', { mapId: m.id })"
+              >传送</button>
+              <span v-else-if="m.id === snap.mapId" class="text-[#98fb98] text-xs shrink-0 font-bold">当前所在</span>
+            </div>
+          </div>
+        </template>
+
+        <!-- Isolated Sub-Panel: Battlefield Control Module (locked initially until Poem of Ruin) -->
+        <ConsoleSubPanel :snap="snap" @cmd="(t, p) => $emit('cmd', t, p)" />
       </template>
 
       <!-- 4. 技能树 -->
@@ -519,7 +576,14 @@
         </div>
 
         <template v-if="currentClub">
-          <div class="font-bold text-[#cceafa] pt-1">社团技能树 ({{ currentClub.name }} · {{ weaponShortLabel(currentClub.primaryWeaponKey) }})</div>
+          <div class="flex items-center justify-between gap-2 pt-1">
+            <div class="font-bold text-[#cceafa]">
+              社团技能树 ({{ currentClub.name }} · {{ weaponShortLabel(currentClub.primaryWeaponKey) }})
+            </div>
+            <span class="px-1.5 py-0.2 text-[10px] border border-emerald-500/60 bg-emerald-950/50 text-emerald-300">
+              {{ clubTierLabel(currentClub.tier) }}
+            </span>
+          </div>
           <div
             v-if="!snap.self.weaponMatched"
             class="p-2.5 bg-rose-950/60 border border-amber-500/60 text-xs text-amber-200 leading-relaxed"
@@ -627,10 +691,10 @@
             </div>
           </div>
 
-          <div class="font-bold text-slate-400 text-xs pt-2">2D 基础动作模块 (Shift 移动 / 右键·K 主动)</div>
+          <div class="font-bold text-slate-400 text-xs pt-2">2D 基础动作模块 (Shift 位移 / E 战术技)</div>
           <div class="space-y-1.5">
             <div
-              v-for="s in [currentClub.mobility, currentClub.active]"
+              v-for="s in [currentClub.mobility, currentClub.active].filter((x): x is NonNullable<typeof x> => Boolean(x?.id))"
               :key="s.id"
               class="flex items-center justify-between p-2 bg-[#0b0e14] border border-[#232936] text-xs"
             >
@@ -646,6 +710,91 @@
             </div>
           </div>
         </template>
+
+        <!-- Club Selection Dropdown when ClubID == 0 (Legacy No-Club Entry) -->
+        <template v-else>
+          <div class="p-3 bg-[#0e141f] border border-cyan-500/50 space-y-2.5 text-xs">
+            <div class="flex items-center justify-between gap-2">
+              <span class="font-bold text-cyan-200 text-[13px]">社团挂载选择（当前：无社团）</span>
+              <span class="px-1.5 py-0.2 text-[10px] bg-slate-900 border border-slate-600 text-slate-300">
+                可依据当前武器或战局需求挂载
+              </span>
+            </div>
+            <div class="text-slate-300 leading-relaxed">
+              进场默认不锁定社团；请从下方下拉菜单中选择要挂载的社团并确认。基础社团挂载后即可获得对应系别熟练度加成并解锁专属技能树与动作模块（留有上级/特殊社团扩展位）。
+            </div>
+
+            <div class="flex flex-wrap items-center gap-2">
+              <select
+                v-model.number="pendingClubId"
+                class="flex-1 min-w-[220px] bg-[#090d14] border border-cyan-600/70 px-2.5 py-1.5 text-xs text-slate-100 outline-none focus:border-[#98fb98]"
+              >
+                <option :value="0">-- 请选择要挂载的社团（无社团）--</option>
+                <optgroup label="基础社团（六系武器专精）">
+                  <option v-for="c in selectableBaseClubs" :key="'base-club-' + c.id" :value="c.id">
+                    [{{ weaponShortLabel(c.primaryWeaponKey) }}] {{ c.name }}{{ isSuggestedClub(c) ? ' ★契合当前主手' : '' }}
+                  </option>
+                </optgroup>
+                <optgroup label="上级 / 特殊社团">
+                  <option
+                    v-for="c in selectableSpecialClubs"
+                    :key="'sp-club-' + c.id"
+                    :value="c.id"
+                  >
+                    [{{ clubTierLabel(c.tier) }}] {{ c.name }}
+                  </option>
+                  <option v-if="selectableSpecialClubs.length === 0" disabled value="-1">
+                    上级 / 特殊社团（预留扩展槽 · 局内特定条件或道具解锁）
+                  </option>
+                </optgroup>
+              </select>
+
+              <button
+                type="button"
+                class="dts-btn active shrink-0 px-3 py-1.5"
+                :disabled="pendingClubId <= 0 || !pendingPreviewClub"
+                @click="confirmSelectClub"
+              >
+                确认挂载社团
+              </button>
+            </div>
+
+            <!-- Selected Dropdown Club Preview -->
+            <div v-if="pendingPreviewClub" class="p-2.5 bg-[#0b0e15] border border-[#2c364a] space-y-1.5">
+              <div class="flex items-center justify-between gap-2">
+                <div class="font-bold text-[#98fb98]">
+                  {{ pendingPreviewClub.name }}
+                  <span class="text-amber-300 font-normal ml-1">({{ weaponShortLabel(pendingPreviewClub.primaryWeaponKey) }}系 · 克制 {{ pendingPreviewClub.countersTarget }})</span>
+                </div>
+                <span v-if="isSuggestedClub(pendingPreviewClub)" class="px-1.5 py-0.2 text-[10px] bg-emerald-950 border border-emerald-400 text-emerald-200">
+                  与主手「{{ snap.self.weaponName }}」契合
+                </span>
+              </div>
+              <div v-if="pendingPreviewClub.summary" class="text-slate-200">
+                {{ pendingPreviewClub.summary }}
+              </div>
+              <div class="text-[11px] text-slate-300">
+                动作模块：Shift {{ pendingPreviewClub.mobility.name }}
+                <template v-if="pendingPreviewClub.active?.id"> / E {{ pendingPreviewClub.active.name }}</template>
+                <template v-if="pendingPreviewClub.primaryWeaponKey === 'WD'"> / 右键 起爆</template>
+                ｜ 被动：{{ pendingPreviewClub.passive.name }}
+              </div>
+              <div v-if="pendingPreviewClub.skillTree?.length" class="flex flex-wrap gap-1 pt-1 border-t border-[#1e2636]">
+                <span
+                  v-for="psk in pendingPreviewClub.skillTree"
+                  :key="'prev-' + psk.id"
+                  class="px-1.5 py-0.5 text-[10px] bg-[#131926] border border-[#2c3548] text-slate-300"
+                  :title="psk.description"
+                >
+                  <b v-if="psk.slotKey" class="text-cyan-300 mr-0.5">[{{ psk.slotKey }}]</b>{{ psk.name }}<template v-if="psk.unlockLevel">(Lv{{ psk.unlockLevel }})</template>
+                </span>
+              </div>
+            </div>
+          </div>
+        </template>
+
+        <!-- Isolated Sub-Panel: Battlefield Control Module (locked initially until Poem of Ruin) -->
+        <ConsoleSubPanel :snap="snap" @cmd="(t, p) => $emit('cmd', t, p)" />
       </template>
 
       <!-- 5. 商店 (0.6s 读条购买) -->
@@ -956,13 +1105,16 @@
             </div>
           </div>
         </template>
+
+        <!-- Isolated Sub-Panel: Battlefield Control Module (locked initially until Poem of Ruin) -->
+        <ConsoleSubPanel :snap="snap" @cmd="(t, p) => $emit('cmd', t, p)" />
       </template>
     </div>
   </aside>
 </template>
 
 <script setup lang="ts">
-import { computed, onMounted, ref } from 'vue';
+import { computed, onMounted, ref, watch } from 'vue';
 import {
   evaluateBagSelection,
   extractStar,
@@ -975,7 +1127,9 @@ import {
 import { canMergeItemsPreview, dragState, startDragImmediate, torusDist, type DragSource, type DropTarget } from '../game/dragDrop';
 import { formatDurability, formatItemFlags, itemKindLabel, weaponKeyLabel, weaponShortLabel } from '../game/itemMeta';
 import { isNeoUi } from '../game/uiTheme';
-import type { BagItemView, ChestView, ClubInfoSummary, CorpseView, EquipSlotView, GroundItemView, RecipeDef, ShopCatalog, SpecialCraftCatalog, WorldSnapshot } from '../game/types';
+import ChessboardMap from './ChessboardMap.vue';
+import ConsoleSubPanel from './ConsoleSubPanel.vue';
+import type { BagItemView, ChestView, ClubInfoSummary, CorpseView, EquipSlotView, GroundItemView, MapListEntry, RecipeDef, ShopCatalog, SpecialCraftCatalog, WorldSnapshot } from '../game/types';
 
 export type MenuTabId = 'equip' | 'craft' | 'teleport' | 'skills' | 'shop' | 'nearby' | 'team';
 
@@ -997,12 +1151,38 @@ const emit = defineEmits<{
 const tabs: Array<{ id: MenuTabId; label: string }> = [
   { id: 'equip', label: '装备状态' },
   { id: 'craft', label: '自动合成' },
-  { id: 'teleport', label: '11图传送' },
+  { id: 'teleport', label: '区域传送' },
   { id: 'skills', label: '技能树' },
   { id: 'shop', label: '商店' },
   { id: 'nearby', label: '附近' },
   { id: 'team', label: '队伍' },
 ];
+
+const teleportViewMode = ref<'board' | 'list'>('board');
+const mapFilter = ref<'all' | 'open' | 'shop' | 'next' | 'restricted'>('all');
+const mapFilterTabs: Array<{ id: 'all' | 'open' | 'shop' | 'next' | 'restricted'; label: string }> = [
+  { id: 'all', label: '全部' },
+  { id: 'open', label: '开放中' },
+  { id: 'shop', label: '商店' },
+  { id: 'next', label: '即将禁区' },
+  { id: 'restricted', label: '已禁区' },
+];
+const filteredTeleportMaps = computed(() => {
+  const list = props.snap.maps ?? [];
+  switch (mapFilter.value) {
+    case 'open': return list.filter((m) => !m.restricted);
+    case 'shop': return list.filter((m) => m.isShop);
+    case 'next': return list.filter((m) => m.nextRestricted);
+    case 'restricted': return list.filter((m) => m.restricted);
+    default: return list;
+  }
+});
+
+function onTeleportMapSelect(m: MapListEntry): void {
+  if (m.id === props.snap.mapId) return;
+  if (m.restricted && !props.snap.self.hacked) return;
+  emit('cmd', 'teleport', { mapId: m.id });
+}
 
 const recipes = ref<RecipeDef[]>([]);
 const specialCraft = ref<SpecialCraftCatalog | null>(null);
@@ -1015,6 +1195,7 @@ const teamCreateName = ref('');
 const teamCreatePass = ref('');
 const teamJoinName = ref('');
 const teamJoinPass = ref('');
+const pendingClubId = ref<number>(0);
 
 function submitCreateTeam(): void {
   if (!teamCreateName.value.trim() || !teamCreatePass.value.trim()) return;
@@ -1306,6 +1487,61 @@ const readyRecipes = computed(() => categorizedRecipes.value.ready);
 const partialRecipes = computed(() => categorizedRecipes.value.partial);
 
 const currentClub = computed(() => props.clubs.find((c) => c.id === props.snap.self.clubId) ?? null);
+
+const selectableBaseClubs = computed(() =>
+  props.clubs.filter((c) => (c.tier === undefined || c.tier === '' || c.tier === 'base') && c.selectable !== false),
+);
+
+const selectableSpecialClubs = computed(() =>
+  props.clubs.filter((c) => (c.tier === 'advanced' || c.tier === 'special') && c.selectable === true),
+);
+
+const pendingPreviewClub = computed(() =>
+  props.clubs.find((c) => c.id === pendingClubId.value) ?? null,
+);
+
+function isSuggestedClub(c: ClubInfoSummary): boolean {
+  const wk = props.snap.self.weaponKey || '';
+  if (!wk || !c.primaryWeaponKey) return false;
+  if (wk === c.primaryWeaponKey) return true;
+  if (c.primaryWeaponKey === 'WP' && wk === 'WN') return true;
+  if (c.primaryWeaponKey === 'WC' && wk === 'WB') return true;
+  if (c.primaryWeaponKey === 'WG' && wk === 'WJ') return true;
+  return false;
+}
+
+function clubTierLabel(tier?: string): string {
+  switch (tier) {
+    case 'advanced':
+      return '上级社团';
+    case 'special':
+      return '特殊社团';
+    default:
+      return '基础社团';
+  }
+}
+
+function confirmSelectClub(): void {
+  if (pendingClubId.value <= 0 || !pendingPreviewClub.value) return;
+  emit('cmd', 'select_club', { clubId: pendingClubId.value });
+}
+
+watch(
+  () => [props.open, props.activeTab, props.snap.self.clubId, props.snap.self.weaponKey, props.clubs.length],
+  () => {
+    if (props.snap.self.clubId > 0) {
+      pendingClubId.value = 0;
+      return;
+    }
+    if (pendingClubId.value === 0 && props.clubs.length > 0) {
+      const sug = selectableBaseClubs.value.find((c) => isSuggestedClub(c));
+      if (sug) {
+        pendingClubId.value = sug.id;
+      }
+    }
+  },
+  { immediate: true },
+);
 
 const profDisplayList = [
   { key: 'WP', label: '殴熟' },

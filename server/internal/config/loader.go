@@ -24,8 +24,12 @@ func LoadAll(dataDir string) (*GameData, error) {
 		},
 		MapsByID:       make(map[int]*MapDef),
 		NPCsByID:       make(map[int]*NpcDef),
-		ClubsByID:      make(map[int]*ClubSpec),
-		ClubSkillsByID: make(map[int]map[string]*ClubTreeSkill),
+		ClubsByID:        make(map[int]*ClubSpec),
+		ClubSkillsByID:   make(map[int]map[string]*ClubTreeSkill),
+		NpcChatByKey:     make(map[string]*NpcChatProfile),
+		TitlesByID:       make(map[int]*TitleSpec),
+		TitlesByName:     make(map[string]*TitleSpec),
+		AchievementsByID: make(map[int]*AchievementSpec),
 	}
 
 	if err := loadItemCatalog(dataDir, gd); err != nil {
@@ -247,6 +251,48 @@ func LoadAll(dataDir string) (*GameData, error) {
 	}
 	if err := readJSON(filepath.Join(dataDir, "items_behavior.json"), &gd.Items); err != nil {
 		return nil, fmt.Errorf("load items_behavior.json: %w", err)
+	}
+	if err := readJSON(filepath.Join(dataDir, "dialogues.json"), &gd.Dialogues); err != nil {
+		if !os.IsNotExist(err) {
+			return nil, fmt.Errorf("load dialogues.json: %w", err)
+		}
+	} else {
+		for k, prof := range gd.Dialogues.NpcChat {
+			cp := prof
+			gd.NpcChatByKey[k] = &cp
+		}
+	}
+	if err := readJSON(filepath.Join(dataDir, "titles.json"), &gd.Titles); err != nil {
+		if !os.IsNotExist(err) {
+			return nil, fmt.Errorf("load titles.json: %w", err)
+		}
+	} else {
+		if gd.Titles.Title2Qiegao <= 0 {
+			gd.Titles.Title2Qiegao = 50
+		}
+		for i := range gd.Titles.Titles {
+			t := &gd.Titles.Titles[i]
+			gd.TitlesByID[t.ID] = t
+			if name := strings.TrimSpace(t.Name); name != "" {
+				gd.TitlesByName[name] = t
+			}
+		}
+	}
+	if err := readJSON(filepath.Join(dataDir, "achievements.json"), &gd.Achievements); err != nil {
+		if !os.IsNotExist(err) {
+			return nil, fmt.Errorf("load achievements.json: %w", err)
+		}
+	} else {
+		if gd.Achievements.DailyRefreshHours <= 0 {
+			gd.Achievements.DailyRefreshHours = 6
+		}
+		for i := range gd.Achievements.Achievements {
+			a := &gd.Achievements.Achievements[i]
+			if a.MaxStage <= 0 {
+				a.MaxStage = len(a.Stages)
+			}
+			gd.AchievementsByID[a.ID] = a
+		}
 	}
 
 	computeCatalogHealth(gd)

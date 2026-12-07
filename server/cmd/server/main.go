@@ -46,6 +46,7 @@ func main() {
 	rooms := engine.NewRoomManager(ctx, gd, repo)
 	defaultRoom := rooms.DefaultRoom()
 	lobbySrv := lobby.NewServer(gd, repo, rooms, *imgDir, *webDir)
+	defer lobbySrv.Close()
 
 	originPolicy := "any (InsecureSkipVerify)"
 	if !lobbySrv.WS.InsecureSkipVerify {

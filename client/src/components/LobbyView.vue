@@ -1,8 +1,8 @@
 <template>
   <!-- ====================================================================
-       NEO MODE: Tactical Command Center Dashboard
+       NEO MODE: Public Big Room Hero + Small Rooms Command Deck
        ==================================================================== -->
-  <div v-if="isNeoUi" class="mx-auto max-w-[1140px] space-y-5 text-left">
+  <div v-if="isNeoUi" class="mx-auto max-w-[1160px] space-y-5 text-left">
     <!-- Active Battle Resume Alert Banner -->
     <div
       v-if="activeSession"
@@ -37,18 +37,27 @@
       </div>
     </div>
 
-    <!-- Hero 2-Column Command Grid -->
+    <!-- Hero 2-Column Command Grid (Big Room + Operator Terminal) -->
     <div class="grid grid-cols-1 lg:grid-cols-12 gap-4 items-stretch">
-      <!-- Left (7 cols): World Telemetry Card -->
+      <!-- Left (7 cols): Permanent 35-Map Public Big Room Telemetry -->
       <section class="lg:col-span-7 neo-card p-4 md:p-5 flex flex-col justify-between gap-4">
         <div>
           <div class="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-teal-400/20">
             <div>
-              <div class="neo-eyebrow">TOKIWA SECTOR // 11区 2D 实时战术模式</div>
-              <div class="flex items-center gap-2 mt-1">
-                <span class="text-base font-bold text-slate-100">{{ overview?.version || 'PHPDTS-2D v0.2.0-beta.2' }}</span>
-                <span v-if="primaryRoom" class="px-2 py-0.5 text-[11px] font-mono rounded-xs bg-teal-950/70 border border-teal-400/40 text-teal-200">
-                  {{ primaryRoom.id }}
+              <div class="neo-eyebrow">PUBLIC MAIN ARENA // 35图常驻公共大房间</div>
+              <div class="flex flex-wrap items-center gap-2 mt-1">
+                <span class="text-base font-bold text-slate-100">
+                  {{ bigRoom?.name || '公共大房间 · 常磐全图模式' }}
+                </span>
+                <span class="px-2 py-0.5 text-[11px] font-mono rounded-xs bg-teal-950/70 border border-teal-400/40 text-teal-200">
+                  第 {{ bigRoom?.roundNum ?? 1 }} 回
+                </span>
+                <span
+                  v-if="bigRoom"
+                  class="px-2 py-0.5 text-[11px] font-bold rounded-xs border"
+                  :class="phaseBadgeClass(bigRoom)"
+                >
+                  {{ phaseLabel(bigRoom) }}
                 </span>
               </div>
             </div>
@@ -58,55 +67,114 @@
             </div>
           </div>
 
-          <!-- Default Room Phase Ribbon -->
-          <div class="mt-3 px-3 py-2 rounded-xs bg-[#070b13]/85 border border-slate-700/60 flex flex-wrap items-center justify-between gap-2 text-xs">
-            <div class="flex items-center gap-2">
-              <span class="text-slate-400">默认战区状态</span>
-              <span v-if="primaryRoom" class="font-bold text-amber-300">{{ phaseLabel(primaryRoom) }}</span>
-              <span v-else class="text-slate-500">读取中…</span>
+          <!-- Elapsed / Next Round & Damage Telemetry -->
+          <div class="mt-3 px-3 py-2.5 rounded-xs bg-[#070b13]/85 border border-slate-700/60 flex flex-wrap items-center justify-between gap-2 text-xs">
+            <div class="space-y-0.5">
+              <div v-if="bigRoom && bigRoom.phase !== 'ended'">
+                <span class="text-slate-400">本局已经进行 </span>
+                <b class="font-mono neo-tabular text-sky-300">{{ formatHMS(liveBigElapsedSec) }}</b>
+                <span v-if="bigRoom.highPlayer" class="ml-3 text-slate-300">
+                  当前最高伤害：<b class="text-amber-300">{{ bigRoom.highPlayer }}</b> ({{ bigRoom.highDamage ?? 0 }})
+                </span>
+              </div>
+              <div v-else-if="bigRoom">
+                <span class="text-slate-400">下局开启倒计时 </span>
+                <b class="font-mono neo-tabular text-amber-300">{{ formatMS(liveBigNextStartSec) }}</b>
+                <span v-if="bigRoom.lastHighPlayer" class="ml-3 text-slate-300">
+                  上局最高伤害：<b class="text-amber-300">{{ bigRoom.lastHighPlayer }}</b> ({{ bigRoom.lastHighDamage ?? 0 }})
+                </span>
+              </div>
+              <div class="text-[11px] text-slate-400">
+                <template v-if="lastBigResultText">
+                  上局结果：<span class="text-teal-200">{{ lastBigResultText }}</span>
+                  <span v-if="lastBigWinnerText" class="ml-2">· 优胜者：<b class="text-amber-300">{{ lastBigWinnerText }}</b></span>
+                </template>
+                <template v-else>常驻大房间每 30 分钟一禁，3 禁后停激活进入连斗、强制散队并关闭自动躲避</template>
+              </div>
             </div>
-            <div v-if="primaryRoom" class="text-slate-300 font-mono neo-tabular">
-              天气 <b class="text-cyan-200">{{ primaryRoom.weatherName }}</b> · 下一禁 <b class="text-amber-300">{{ Math.max(0, Math.ceil(primaryRoom.nextRestrictSec)) }}s</b>
+            <div v-if="bigRoom" class="text-right font-mono neo-tabular">
+              <div class="text-cyan-200">{{ bigRoom.weatherName }}</div>
+              <div class="text-[11px] text-amber-300">
+                {{ bigRoom.phase === 'ended' ? '终局休整中' : `下一禁 ${formatMS(liveBigNextRestrictSec)}` }}
+              </div>
             </div>
           </div>
 
           <!-- 4 KPI Telemetry Tiles -->
           <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5 mt-3">
             <div class="p-2.5 rounded-xs bg-[#080d17]/90 border border-slate-700/60">
-              <div class="neo-eyebrow text-slate-400">ACTIVE ROOMS</div>
-              <div class="text-xl font-black font-mono neo-tabular text-amber-300 mt-1">{{ overview?.rooms.length ?? 0 }}</div>
-              <div class="text-[11px] text-slate-400">开放战房间</div>
-            </div>
-            <div class="p-2.5 rounded-xs bg-[#080d17]/90 border border-slate-700/60">
-              <div class="neo-eyebrow text-slate-400">ALIVE / DEFAULT</div>
-              <div class="text-xl font-black font-mono neo-tabular text-[#98fb98] mt-1">{{ primaryRoom?.alivePlayers ?? 0 }}</div>
-              <div class="text-[11px] text-slate-400">默认房幸存</div>
-            </div>
-            <div class="p-2.5 rounded-xs bg-[#080d17]/90 border border-slate-700/60">
-              <div class="neo-eyebrow text-slate-400">ONLINE OPERATORS</div>
-              <div class="text-xl font-black font-mono neo-tabular text-sky-300 mt-1">{{ overview?.onlinePlayers ?? 0 }}</div>
-              <div class="text-[11px] text-slate-400">全服实时在线</div>
-            </div>
-            <div class="p-2.5 rounded-xs bg-[#080d17]/90 border border-slate-700/60">
               <div class="neo-eyebrow text-slate-400">RESTRICTED</div>
               <div class="text-xl font-black font-mono neo-tabular text-rose-400 mt-1">
-                {{ primaryRoom?.restrictedCount ?? 2 }}<span class="text-xs text-slate-400">/{{ primaryRoom?.totalMaps ?? 11 }}</span>
+                {{ bigRoom?.restrictedCount ?? 1 }}<span class="text-xs text-slate-400">/{{ bigRoom?.totalMaps ?? 35 }}</span>
               </div>
-              <div class="text-[11px] text-slate-400">初2禁·每+3·3禁强封</div>
+              <div class="text-[11px] text-slate-400">30分/禁 · 每次+3区</div>
+            </div>
+            <div class="p-2.5 rounded-xs bg-[#080d17]/90 border border-slate-700/60">
+              <div class="neo-eyebrow text-slate-400">AUTO ESCAPE</div>
+              <div
+                class="text-base font-black mt-1.5"
+                :class="bigRoom?.autoEscape !== false ? 'text-[#98fb98]' : 'text-rose-400'"
+              >
+                {{ bigRoom?.autoEscape !== false ? '开放' : '已关闭' }}
+              </div>
+              <div class="text-[11px] text-slate-400">3禁连斗后关闭</div>
+            </div>
+            <div class="p-2.5 rounded-xs bg-[#080d17]/90 border border-slate-700/60">
+              <div class="neo-eyebrow text-slate-400">ALIVE / VALID</div>
+              <div class="text-xl font-black font-mono neo-tabular text-[#98fb98] mt-1">
+                {{ bigRoom?.alivePlayers ?? 0 }}<span class="text-xs text-slate-400">/{{ bigRoom?.validPlayers ?? 0 }}</span>
+              </div>
+              <div class="text-[11px] text-slate-400">阵亡 {{ bigRoom?.deadPlayers ?? 0 }}</div>
+            </div>
+            <div class="p-2.5 rounded-xs bg-[#080d17]/90 border border-slate-700/60">
+              <div class="neo-eyebrow text-slate-400">ONLINE / SMALL</div>
+              <div class="text-xl font-black font-mono neo-tabular text-sky-300 mt-1">
+                {{ overview?.onlinePlayers ?? 0 }}<span class="text-xs text-slate-400"> / {{ smallRooms.length }}房</span>
+              </div>
+              <div class="text-[11px] text-slate-400">全服在线 / 小房间</div>
+            </div>
+          </div>
+
+          <!-- Upcoming 3-wave restriction schedule & big room CTA -->
+          <div class="mt-3 space-y-2 text-xs">
+            <div
+              v-if="bigRoom?.upcomingRestrictNames?.length"
+              class="px-3 py-2 rounded-xs bg-[#09101b] border border-slate-700/60 text-[11px] text-slate-300 space-y-1"
+            >
+              <div class="text-amber-300 font-bold">未来禁区预告：</div>
+              <div v-for="(wave, wi) in bigRoom.upcomingRestrictNames" :key="wi" class="truncate">
+                <span class="text-slate-400 font-mono">第 {{ (bigRoom.restrictStage ?? 0) + wi + 1 }} 禁：</span>
+                <span class="text-slate-200">{{ wave.join('、') }}</span>
+              </div>
+            </div>
+
+            <div class="flex flex-wrap items-center gap-2">
+              <button
+                v-if="activeSession && bigRoom && activeSession.roomId === bigRoom.id"
+                type="button"
+                class="neo-cta-primary text-xs"
+                @click="$emit('resume-game')"
+              >
+                ▶ 回到大房间战局 [{{ formatAfkCountdown(activeSession.disconnectLeftSec) }}]
+              </button>
+              <button
+                v-else-if="bigRoom"
+                type="button"
+                class="neo-cta-primary text-xs disabled:opacity-45 disabled:cursor-not-allowed"
+                :disabled="bigRoom.entryOpen === false"
+                @click="selectEntryRoom(bigRoom)"
+              >
+                {{ bigRoomEnterLabel }}
+              </button>
+              <span v-if="bigRoom && bigRoom.entryOpen === false" class="text-[11px] text-rose-300">
+                当前大房间已停止新玩家激活进场（可等待下回开局或前往右侧小房间）
+              </span>
             </div>
           </div>
         </div>
 
-        <!-- Settlement + Admin Notice Footer -->
-        <div class="space-y-2 pt-2 border-t border-slate-700/50 text-xs">
-          <div class="flex flex-wrap items-center justify-between gap-2 text-slate-300">
-            <span class="text-slate-400">近期结算档案：</span>
-            <span v-if="latestMatch">
-              <b class="text-slate-100">{{ latestMatchSummary.roomName || latestMatch.roomId }}</b>
-              <span class="text-amber-300 ml-2">{{ latestMatchSummary.winnerName ? `胜者: ${latestMatchSummary.winnerName}` : latestMatch.endingType }}</span>
-            </span>
-            <span v-else class="text-slate-500">尚无已结算战局记录</span>
-          </div>
+        <!-- Admin Notice Footer -->
+        <div class="pt-2 border-t border-slate-700/50 text-xs">
           <div class="px-3 py-2 rounded-xs bg-teal-950/35 border border-teal-400/25 flex items-start gap-2 leading-relaxed">
             <span class="px-1.5 py-0.5 text-[10px] font-bold rounded-xs bg-amber-400/15 border border-amber-400/40 text-amber-300 shrink-0">站长公告</span>
             <span class="text-teal-100/90">{{ overview?.adminNotice || '加载公告中...' }}</span>
@@ -172,6 +240,7 @@
             <button
               type="button"
               class="dts-classic-btn w-full py-2 !text-teal-200 !border-teal-400/40 hover:!border-teal-300"
+              :disabled="bigRoom?.entryOpen === false && smallRooms.length === 0"
               @click="go('/entry')"
             >
               免登录 · 游客快捷入场
@@ -196,7 +265,9 @@
                   {{ user.role === 'admin' ? '管理员' : '参展者' }}
                 </span>
               </div>
-              <div class="text-xs text-slate-400 font-mono truncate">ID: {{ user.username }}</div>
+              <div class="text-xs text-slate-400 font-mono truncate">
+                ID: {{ user.username }} · 积分 {{ user.credits ?? 0 }} · 切糕 {{ user.credits2 ?? 0 }}
+              </div>
             </div>
           </div>
 
@@ -213,9 +284,9 @@
               v-else
               type="button"
               class="neo-cta-primary w-full py-2.5 text-sm"
-              @click="go('/entry')"
+              @click="bigRoom && bigRoom.entryOpen !== false ? selectEntryRoom(bigRoom) : go('/entry')"
             >
-              ▶ 参加游戏 · 整备入场
+              ▶ 参加大房间 · 整备入场
             </button>
 
             <div class="flex flex-wrap gap-2">
@@ -243,15 +314,15 @@
       </section>
     </div>
 
-    <!-- Room Operations Deck -->
+    <!-- Small Rooms Operations Deck -->
     <section class="neo-card p-4 md:p-5 space-y-3">
       <div class="flex flex-wrap items-center justify-between gap-3 pb-3 border-b border-teal-400/20">
         <div>
-          <div class="neo-eyebrow">OPERATIONS // ACTIVE ROOMS</div>
+          <div class="neo-eyebrow">SMALL ROOMS // 11图快速模式（局末自动解散销毁）</div>
           <div class="flex items-center gap-2 mt-0.5">
-            <h2 class="text-base font-bold text-slate-100">游戏房间列表</h2>
+            <h2 class="text-base font-bold text-slate-100">玩家自建小房间列表</h2>
             <span class="px-2 py-0.5 text-[11px] font-mono rounded-xs bg-slate-800/90 border border-slate-600 text-teal-200">
-              {{ overview?.rooms.length ?? 0 }} 个独立房间开放
+              {{ smallRooms.length }} / {{ maxSmallRooms }} 间运行中
             </span>
           </div>
         </div>
@@ -262,7 +333,7 @@
             v-model="newRoomName"
             type="text"
             maxlength="32"
-            placeholder="输入新房间名称..."
+            placeholder="输入小房间名称..."
             class="w-44"
           />
           <button
@@ -272,9 +343,9 @@
             :disabled="createBusy"
             @click="createNewRoom"
           >
-            {{ createBusy ? '创建中…' : '+ 创建新房间' }}
+            {{ createBusy ? '创建中…' : '+ 创建小房间 (11图)' }}
           </button>
-          <button type="button" class="dts-classic-btn" @click="refreshLobby">↻ 刷新列表</button>
+          <button type="button" class="dts-classic-btn" @click="refreshLobby">↻ 刷新</button>
         </div>
       </div>
 
@@ -282,20 +353,22 @@
         <table class="w-full text-xs border-collapse">
           <thead>
             <tr class="text-[11px] text-slate-400 border-b border-slate-700/60 bg-[#080d17]/75">
-              <th class="py-2 px-3 text-left font-mono w-24">房间编号</th>
-              <th class="py-2 px-3 text-left">房间名称 / 房主</th>
-              <th class="py-2 px-3 text-left w-40">阶段 / 天气</th>
+              <th class="py-2 px-3 text-left font-mono w-24">编号</th>
+              <th class="py-2 px-3 text-left">小房间名称 / 房主</th>
+              <th class="py-2 px-3 text-left w-44">阶段 / 天气</th>
               <th class="py-2 px-3 text-center w-28">禁区进度</th>
-              <th class="py-2 px-3 text-center w-32">存活 / 在线</th>
-              <th class="py-2 px-3 text-right w-32">部署操作</th>
+              <th class="py-2 px-3 text-center w-28">存活 / 在线</th>
+              <th class="py-2 px-3 text-right w-44">操作</th>
             </tr>
           </thead>
           <tbody class="divide-y divide-slate-800/80">
-            <tr v-if="!(overview?.rooms?.length)">
-              <td class="py-8 text-center text-slate-400" colspan="6">正在等待房管模块同步房间列表…</td>
+            <tr v-if="smallRooms.length === 0">
+              <td class="py-6 text-center text-slate-400" colspan="6">
+                暂无额外小房间，可直接进入上方「35图公共大房间」或由已登录玩家新建 11 图小房间。
+              </td>
             </tr>
             <tr
-              v-for="rm in overview?.rooms ?? []"
+              v-for="rm in smallRooms"
               :key="rm.id"
               class="hover:bg-teal-950/20 transition-colors"
             >
@@ -306,7 +379,7 @@
                   <span
                     class="px-1.5 py-0.5 text-[10px] font-bold rounded-xs border"
                     :class="rm.mode === 'demo' ? 'border-amber-400/60 bg-amber-950/50 text-amber-300' : 'border-teal-400/50 bg-teal-950/50 text-teal-200'"
-                  >{{ rm.mode === 'demo' ? '练习房间' : '快速模式' }}</span>
+                  >{{ rm.mode === 'demo' ? '练习房' : '11图小房间' }}</span>
                 </div>
                 <div class="text-[11px] text-slate-400 mt-0.5">房主: {{ rm.createdBy }}</div>
               </td>
@@ -322,24 +395,23 @@
                   >{{ phaseLabel(rm) }}</span>
                 </div>
                 <div class="text-[11px] text-slate-400 font-mono neo-tabular mt-0.5">
-                  {{ rm.weatherName }} · {{ Math.max(0, Math.ceil(rm.nextRestrictSec)) }}s
+                  <template v-if="rm.phase === 'ended' && (rm.autoCloseSec ?? 0) > 0">
+                    约 {{ Math.max(1, Math.ceil(rm.autoCloseSec ?? 0)) }}s 后自动销毁
+                  </template>
+                  <template v-else>
+                    {{ rm.weatherName }} · 下一禁 {{ formatMS(rm.nextRestrictSec) }}
+                  </template>
                 </div>
               </td>
-              <td class="py-2.5 px-3 text-center">
-                <div class="font-mono neo-tabular text-slate-200">{{ rm.restrictedCount }}/{{ rm.totalMaps }}</div>
-                <div class="w-16 h-1.5 mx-auto mt-1 bg-slate-800 rounded-full overflow-hidden">
-                  <div
-                    class="h-full bg-rose-400/85"
-                    :style="{ width: `${Math.min(100, Math.round((rm.restrictedCount / Math.max(1, rm.totalMaps || 11)) * 100))}%` }"
-                  ></div>
-                </div>
+              <td class="py-2.5 px-3 text-center font-mono neo-tabular">
+                {{ rm.restrictedCount }}/{{ rm.totalMaps }}
               </td>
               <td class="py-2.5 px-3 text-center font-mono neo-tabular">
                 <span class="text-[#98fb98] font-bold">{{ rm.alivePlayers }}</span>
                 <span class="text-slate-400">/{{ rm.validPlayers }}</span>
                 <div class="text-[11px] text-slate-400">{{ rm.onlineSubscribers }} 在线</div>
               </td>
-              <td class="py-2.5 px-3 text-right">
+              <td class="py-2.5 px-3 text-right space-x-1.5">
                 <button
                   v-if="activeSession && activeSession.roomId === rm.id"
                   type="button"
@@ -351,10 +423,19 @@
                 <button
                   v-else
                   type="button"
-                  class="dts-classic-btn !border-teal-400/60 !text-teal-200 font-bold hover:!bg-teal-950/60"
+                  class="dts-classic-btn !border-teal-400/60 !text-teal-200 font-bold hover:!bg-teal-950/60 disabled:opacity-45"
+                  :disabled="rm.entryOpen === false"
                   @click="selectEntryRoom(rm)"
                 >
-                  {{ rm.phase === 'ended' ? '等待重开/入场' : '整备入场 →' }}
+                  {{ rm.entryOpen === false ? '已停止进场' : '整备入场 →' }}
+                </button>
+                <button
+                  v-if="canCloseSmallRoom(rm)"
+                  type="button"
+                  class="dts-classic-btn !border-rose-500/60 !text-rose-300"
+                  @click="closeSmallRoom(rm.id)"
+                >
+                  解散
                 </button>
               </td>
             </tr>
@@ -383,166 +464,11 @@
   </div>
 
   <!-- ====================================================================
-       CLASSIC MODE: Preserved Original Lobby Layout
+       CLASSIC MODE: Legacy index.php + roomlist.htm Redesigned Start Page
        ==================================================================== -->
-  <div v-else class="mx-auto max-w-[980px] space-y-4">
-    <!-- Classic index.htm 2-Column Top Grid -->
-    <div class="flex flex-wrap justify-center items-start gap-4">
-      <!-- Left Game World Summary Table -->
-      <table class="dts-table text-left" style="width: 470px; max-width: 100%;">
-        <tbody>
-          <tr>
-            <td class="b1" colspan="2">
-              <span class="clan">{{ overview?.version || 'PHPDTS-2D v0.2.0-beta.2' }}</span> ·
-              <span class="yellow">11区 2D 实时战术模式</span>
-              <span v-if="primaryRoom" class="evergreen ml-1">[{{ primaryRoom.id }}]</span>
-            </td>
-          </tr>
-          <tr>
-            <td class="b2" style="width: 135px;">服务器时间</td>
-            <td class="b3 clan">{{ serverClockStr }}</td>
-          </tr>
-          <tr>
-            <td class="b2">默认房间状态</td>
-            <td class="b3">
-              <template v-if="primaryRoom">
-                <span class="yellow b">{{ phaseLabel(primaryRoom) }}</span>
-                <span class="grey ml-2">({{ primaryRoom.weatherName }} · 下一禁 {{ Math.max(0, Math.ceil(primaryRoom.nextRestrictSec)) }}s)</span>
-              </template>
-              <span v-else class="grey">读取中…</span>
-            </td>
-          </tr>
-          <tr>
-            <td class="b2">禁区与地图</td>
-            <td class="b3">
-              初始 <span class="yellow">2</span> 禁 / 每禁 <span class="yellow">+3</span> 区 / 3禁强封 ·
-              当前已禁 <span class="red">{{ primaryRoom?.restrictedCount ?? 2 }}</span> / {{ primaryRoom?.totalMaps ?? 11 }} 区
-            </td>
-          </tr>
-          <tr>
-            <td class="b2">参加 / 生存 / 死亡</td>
-            <td class="b3">
-              活跃房间 <span class="yellow">{{ overview?.rooms.length ?? 0 }}</span> 间 ·
-              默认房存活 <span class="lime">{{ primaryRoom?.alivePlayers ?? 0 }}</span> 人 ·
-              全服在线 <span class="clan">{{ overview?.onlinePlayers ?? 0 }}</span> 人
-            </td>
-          </tr>
-          <tr>
-            <td class="b2">近期结算档案</td>
-            <td class="b3">
-              <template v-if="latestMatch">
-                <span class="linen">{{ latestMatchSummary.roomName || latestMatch.roomId }}</span>
-                <span class="yellow ml-2">{{ latestMatchSummary.winnerName ? `胜者: ${latestMatchSummary.winnerName}` : latestMatch.endingType }}</span>
-              </template>
-              <span v-else class="grey">尚无已结算战局记录</span>
-            </td>
-          </tr>
-        </tbody>
-      </table>
-
-      <!-- Right Account Login / Control Box -->
-      <table class="dts-table text-left" style="width: 360px; max-width: 100%;">
-        <tbody>
-          <tr>
-            <td class="b1" colspan="2">
-              {{ user ? `参展者控制台 (${user.displayName})` : '参展者登录' }}
-            </td>
-          </tr>
-
-          <template v-if="!user">
-            <tr>
-              <td class="b2" style="width: 90px;">账号名</td>
-              <td class="b3">
-                <input
-                  v-model="usernameInput"
-                  type="text"
-                  size="20"
-                  maxlength="24"
-                  placeholder="username"
-                  @keyup.enter="submitLogin"
-                />
-              </td>
-            </tr>
-            <tr>
-              <td class="b2">密码</td>
-              <td class="b3">
-                <input
-                  v-model="passwordInput"
-                  type="password"
-                  size="20"
-                  maxlength="32"
-                  placeholder="••••••"
-                  @keyup.enter="submitLogin"
-                />
-              </td>
-            </tr>
-            <tr>
-              <td class="b3 text-center" colspan="2" style="padding: 8px;">
-                <div class="flex justify-center gap-2">
-                  <button type="button" class="dts-classic-btn" :disabled="authBusy" @click="submitLogin">
-                    {{ authBusy ? '登录中…' : '登录游戏' }}
-                  </button>
-                  <button type="button" class="dts-classic-btn" @click="go('/register')">
-                    账号注册
-                  </button>
-                  <button type="button" class="dts-classic-btn evergreen" @click="go('/entry')">
-                    游客入场
-                  </button>
-                </div>
-              </td>
-            </tr>
-          </template>
-
-          <template v-else>
-            <tr>
-              <td class="b2" style="width: 100px;">身份 / 头像</td>
-              <td class="b3">
-                <div class="flex items-center justify-center gap-2">
-                  <img :src="`/img/${user.avatar}`" alt="avatar" class="w-8 h-8 object-cover border border-[#555]" />
-                  <span>{{ user.displayName }}</span>
-                  <span :class="user.role === 'admin' ? 'yellow b' : 'evergreen'">
-                    [{{ user.role === 'admin' ? '管理员' : '参展者' }}]
-                  </span>
-                </div>
-              </td>
-            </tr>
-            <tr>
-              <td class="b2">账号名</td>
-              <td class="b3 clan">{{ user.username }}</td>
-            </tr>
-            <tr>
-              <td class="b3 text-center" colspan="2" style="padding: 8px;">
-                <div class="flex flex-wrap justify-center gap-2">
-                  <button
-                    v-if="activeSession"
-                    type="button"
-                    class="b_button bc_black lime b"
-                    @click="$emit('resume-game')"
-                  >
-                    &gt;&gt; 回到游戏 [{{ formatAfkCountdown(activeSession.disconnectLeftSec) }}]
-                  </button>
-                  <button v-else type="button" class="b_button bc_black lime b" @click="go('/entry')">
-                    &gt;&gt; 参加游戏 (整备入场)
-                  </button>
-                  <button type="button" class="dts-classic-btn" @click="go('/profile')">账号资料</button>
-                  <button v-if="user.role === 'admin'" type="button" class="dts-classic-btn yellow" @click="go('/admin')">
-                    管理后台
-                  </button>
-                  <button type="button" class="dts-classic-btn red" @click="$emit('logout')">退出登录</button>
-                </div>
-              </td>
-            </tr>
-          </template>
-
-          <tr v-if="authError">
-            <td class="b3 text-center red" colspan="2">{{ authError }}</td>
-          </tr>
-        </tbody>
-      </table>
-    </div>
-
+  <div v-else class="mx-auto max-w-[1000px] space-y-4">
     <!-- Active Battle Resume Card (when AFK in lobby) -->
-    <table v-if="activeSession" class="dts-table w-full max-w-[846px] text-left">
+    <table v-if="activeSession" class="dts-table w-full text-left">
       <tbody>
         <tr>
           <td class="b1 text-left">
@@ -580,118 +506,324 @@
       </tbody>
     </table>
 
-    <!-- Admin Notice Box -->
-    <table class="dts-table w-full max-w-[846px] text-left">
-      <tbody>
-        <tr>
-          <td class="b1 text-left">站长公告 &amp; 系统信息</td>
-        </tr>
-        <tr>
-          <td class="b3 text-left leading-relaxed" style="padding: 8px 12px;">
-            <span class="yellow">[公告]</span>
-            <span class="evergreen ml-1.5">{{ overview?.adminNotice || '加载公告中...' }}</span>
-          </td>
-        </tr>
-      </tbody>
-    </table>
-
-    <!-- Room Management Table -->
-    <table class="dts-table w-full max-w-[846px]">
-      <thead>
-        <tr>
-          <td class="b1" colspan="6">
-            <div class="flex flex-wrap items-center justify-between gap-2 px-1">
-              <span>游戏房间列表（当前开放 {{ overview?.rooms.length ?? 0 }} 个独立房间）</span>
-              <div class="flex flex-wrap items-center gap-2 font-normal">
-                <input
-                  v-if="user"
-                  v-model="newRoomName"
-                  type="text"
-                  maxlength="32"
-                  placeholder="新房间名称"
-                  class="w-40"
-                />
-                <button
-                  v-if="user"
-                  type="button"
-                  class="dts-classic-btn"
-                  :disabled="createBusy"
-                  @click="createNewRoom"
-                >
-                  {{ createBusy ? '创建中…' : '+ 创建新房间' }}
-                </button>
-                <button type="button" class="dts-classic-btn" @click="refreshLobby">刷新列表</button>
+    <!-- Legacy index.htm Two-Column Start Grid -->
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-4 items-start">
+      <!-- Left Column (7 cols): Permanent Big Room Core Information & Entry (mirroring index.htm left side) -->
+      <table class="dts-table text-left lg:col-span-7 w-full">
+        <tbody>
+          <tr>
+            <td class="b1" colspan="2">
+              <div class="flex flex-wrap items-center justify-between gap-2 px-1">
+                <span>
+                  <span class="yellow b">游戏版本：</span>
+                  <span class="evergreen">{{ overview?.version || 'ACFUN大逃杀2D' }}</span>
+                </span>
+                <span class="clan font-mono">公共大房间 [{{ bigRoom?.id || 'room-1' }} · 35图]</span>
               </div>
-            </div>
-          </td>
-        </tr>
-        <tr>
-          <td class="b2" style="width: 100px;">房间编号</td>
-          <td class="b2">房间名称 / 房主</td>
-          <td class="b2" style="width: 140px;">阶段 / 天气</td>
-          <td class="b2" style="width: 90px;">禁区进度</td>
-          <td class="b2" style="width: 110px;">存活 / 在线</td>
-          <td class="b2" style="width: 130px;">操作</td>
-        </tr>
-      </thead>
-      <tbody>
-        <tr v-if="!(overview?.rooms?.length)">
-          <td class="b3 grey py-4" colspan="6">正在等待房管模块同步房间列表…</td>
-        </tr>
-        <tr v-for="rm in overview?.rooms ?? []" :key="rm.id">
-          <td class="b3 yellow b">{{ rm.id }}</td>
-          <td class="b3 text-left">
-            <span class="evergreen b">{{ rm.name }}</span>
-            <span
-              class="ml-1 px-1 py-0.2 text-[10px] border"
-              :class="rm.mode === 'demo' ? 'border-amber-500/70 text-amber-300' : 'border-emerald-500/60 text-[#98fb98]'"
-            >{{ rm.mode === 'demo' ? '练习房间' : '快速模式' }}</span>
-            <span class="grey text-[11px] ml-1">(房主: {{ rm.createdBy }})</span>
-          </td>
-          <td class="b3">
-            <span :class="rm.phase === 'ended' ? 'red b' : (rm.phase === 'combo' ? 'yellow b' : 'clan b')">
-              {{ phaseLabel(rm) }}
-            </span>
-            <div class="grey text-[11px]">{{ rm.weatherName }} · {{ Math.max(0, Math.ceil(rm.nextRestrictSec)) }}s</div>
-          </td>
-          <td class="b3 font-mono">{{ rm.restrictedCount }}/{{ rm.totalMaps }}</td>
-          <td class="b3 font-mono">
-            <span class="lime">{{ rm.alivePlayers }}</span>/{{ rm.validPlayers }}
-            <span class="grey">({{ rm.onlineSubscribers }}在线)</span>
-          </td>
-          <td class="b3">
-            <button
-              v-if="activeSession && activeSession.roomId === rm.id"
-              type="button"
-              class="dts-classic-btn !border-[#98fb98] !text-[#98fb98] b"
-              @click="$emit('resume-game')"
-            >
-              &gt;&gt; 回到游戏
-            </button>
-            <button v-else type="button" class="dts-classic-btn evergreen b" @click="selectEntryRoom(rm)">
-              {{ rm.phase === 'ended' ? '等待重开/入场' : '&gt;&gt; 整备入场' }}
-            </button>
-          </td>
-        </tr>
-      </tbody>
-    </table>
+            </td>
+          </tr>
+          <tr>
+            <td class="b2" style="width: 120px;">当前时间</td>
+            <td class="b3 evergreen font-mono">{{ serverClockStr }}</td>
+          </tr>
+          <tr>
+            <td class="b2">战局状态</td>
+            <td class="b3">
+              <span class="evergreen2 b">
+                第 {{ bigRoom?.roundNum ?? 1 }} 回 · {{ bigRoom ? phaseLabel(bigRoom) : '读取中...' }}
+              </span>
+              <span v-if="bigRoom" class="grey ml-2">({{ bigRoom.weatherName }})</span>
+            </td>
+          </tr>
+          <tr>
+            <td class="b2">计时与战况</td>
+            <td class="b3 leading-relaxed">
+              <template v-if="bigRoom && bigRoom.phase !== 'ended'">
+                本局游戏已经进行 <span class="yellow b font-mono">{{ formatHMS(liveBigElapsedSec) }}</span><br />
+                <span v-if="bigRoom.highPlayer">
+                  当前最高伤害：<span class="lime b">{{ bigRoom.highPlayer }}</span> ({{ bigRoom.highDamage ?? 0 }})
+                </span>
+                <span v-else class="grey">当前暂无最高伤害记录</span>
+              </template>
+              <template v-else-if="bigRoom">
+                下局游戏开始于 <span class="yellow b font-mono">{{ formatMS(liveBigNextStartSec) }}</span> 后<br />
+                <span v-if="bigRoom.lastHighPlayer">
+                  上局最高伤害：<span class="lime b">{{ bigRoom.lastHighPlayer }}</span> ({{ bigRoom.lastHighDamage ?? 0 }})
+                </span>
+              </template>
+            </td>
+          </tr>
+          <tr>
+            <td class="b2">上局结果</td>
+            <td class="b3">
+              <span class="linen">{{ lastBigResultText || '尚无上局结算' }}</span>
+              <template v-if="lastBigWinnerText">
+                ，优胜者：<span class="yellow b">{{ lastBigWinnerText }}</span>
+              </template>
+            </td>
+          </tr>
+          <tr>
+            <td class="b2">禁区设置</td>
+            <td class="b3 leading-relaxed">
+              禁区间隔时间：<span class="yellow b">30 分钟</span> ， <span class="yellow b">3 禁</span>后停止激活并进入连斗<br />
+              每次增加禁区：<span class="yellow b">{{ bigRoom?.areaAdd ?? 3 }}</span> 个 ，
+              当前禁区数：<span class="red b">{{ bigRoom?.restrictedCount ?? 1 }}</span> / {{ bigRoom?.totalMaps ?? 35 }}
+              <span v-if="bigRoom && bigRoom.phase !== 'ended'" class="clan ml-2 font-mono">
+                (距下禁 {{ formatMS(liveBigNextRestrictSec) }})
+              </span>
+              <div v-if="bigRoom?.upcomingRestrictNames?.length" class="mt-1 text-[11px] grey space-y-0.5">
+                <div v-for="(wave, wi) in bigRoom.upcomingRestrictNames" :key="wi">
+                  <b class="evergreen">下{{ wi === 0 ? '一' : wi === 1 ? '二' : '三' }}禁预告：</b>{{ wave.join('、') }}
+                </div>
+              </div>
+            </td>
+          </tr>
+          <tr>
+            <td class="b2">自动躲避禁区</td>
+            <td class="b3 leading-relaxed">
+              自动逃避禁区功能：
+              <span v-if="bigRoom?.autoEscape !== false" class="yellow b">开放</span>
+              <span v-else class="red b">关闭</span><br />
+              <span class="red">注意：进入连斗（3 禁）后，自动逃避功能自动关闭，所有队伍强制解散且停止新玩家进场。</span>
+            </td>
+          </tr>
+          <tr>
+            <td class="b2">参战统计</td>
+            <td class="b3 font-mono">
+              激活人数：<span class="yellow b">{{ bigRoom?.validPlayers ?? 0 }}</span>
+              <span class="mx-2 text-slate-600">|</span>
+              生存人数：<span class="lime b">{{ bigRoom?.alivePlayers ?? 0 }}</span>
+              <span class="mx-2 text-slate-600">|</span>
+              死亡总数：<span class="red b">{{ bigRoom?.deadPlayers ?? 0 }}</span>
+              <span class="mx-2 text-slate-600">|</span>
+              全服在线：<span class="clan">{{ overview?.onlinePlayers ?? 0 }}</span>
+            </td>
+          </tr>
 
-    <div v-if="roomError" class="red text-xs">{{ roomError }}</div>
+          <!-- Classic Login OR Player Action Area -->
+          <template v-if="!user">
+            <tr>
+              <td class="b1" colspan="2">参展者账号登录</td>
+            </tr>
+            <tr>
+              <td class="b2">用户名 / 密码</td>
+              <td class="b3">
+                <div class="flex flex-wrap items-center gap-2">
+                  <input
+                    v-model="usernameInput"
+                    type="text"
+                    size="14"
+                    maxlength="24"
+                    placeholder="用户名"
+                    @keyup.enter="submitLogin"
+                  />
+                  <input
+                    v-model="passwordInput"
+                    type="password"
+                    size="14"
+                    maxlength="32"
+                    placeholder="密码"
+                    @keyup.enter="submitLogin"
+                  />
+                  <button type="button" class="dts-classic-btn evergreen b" :disabled="authBusy" @click="submitLogin">
+                    {{ authBusy ? '登录中…' : '登录' }}
+                  </button>
+                  <button type="button" class="dts-classic-btn" @click="go('/register')">注册</button>
+                  <button
+                    type="button"
+                    class="dts-classic-btn yellow"
+                    :disabled="bigRoom?.entryOpen === false"
+                    @click="bigRoom ? selectEntryRoom(bigRoom) : go('/entry')"
+                  >
+                    {{ bigRoom?.entryOpen === false ? '大房间停激活' : '游客进大房间' }}
+                  </button>
+                </div>
+                <div v-if="authError" class="red text-xs mt-1">{{ authError }}</div>
+              </td>
+            </tr>
+          </template>
 
-    <!-- Classic Newcomer Hint Line -->
-    <div class="pt-1">
-      <span class="evergreen text-[15px] b">
-        新手玩家或初次游玩玩家，建议先阅读
-        <a href="/help/intro" class="yellow underline" @click.prevent="go('/help/intro')">游戏帮助 &amp; 2D 操作指南</a>
-        ！
-      </span>
+          <template v-else>
+            <tr>
+              <td class="b2">当前登录账号</td>
+              <td class="b3">
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                  <div class="flex items-center gap-2">
+                    <img :src="`/img/${user.avatar}`" alt="avatar" class="w-7 h-7 object-cover border border-[#555]" />
+                    <span class="clan b">{{ user.displayName }}</span>
+                    <span class="grey text-xs">({{ user.username }})</span>
+                    <span :class="user.role === 'admin' ? 'yellow b' : 'evergreen'">
+                      [{{ user.role === 'admin' ? '管理员' : '参展者' }}]
+                    </span>
+                  </div>
+                  <div class="flex items-center gap-1.5">
+                    <button type="button" class="dts-classic-btn" @click="go('/profile')">资料/成就</button>
+                    <button v-if="user.role === 'admin'" type="button" class="dts-classic-btn yellow" @click="go('/admin')">管理后台</button>
+                    <button type="button" class="dts-classic-btn red" @click="$emit('logout')">退出登录</button>
+                  </div>
+                </div>
+              </td>
+            </tr>
+            <tr>
+              <td class="b3 text-center" colspan="2" style="padding: 10px;">
+                <div class="flex flex-wrap justify-center items-center gap-3">
+                  <button
+                    v-if="activeSession && bigRoom && activeSession.roomId === bigRoom.id"
+                    type="button"
+                    class="b_button bc_black lime b"
+                    @click="$emit('resume-game')"
+                  >
+                    &gt;&gt; 回到公共大房间
+                  </button>
+                  <button
+                    v-else
+                    type="button"
+                    class="b_button bc_black lime b disabled:opacity-45 disabled:cursor-not-allowed"
+                    :disabled="bigRoom?.entryOpen === false"
+                    @click="bigRoom ? selectEntryRoom(bigRoom) : go('/entry')"
+                  >
+                    {{ bigRoomEnterLabel }}
+                  </button>
+                  <span v-if="bigRoom?.entryOpen === false" class="red text-xs">
+                    (大房间当前已停止新玩家进场，请等待下局或加入右侧小房间)
+                  </span>
+                </div>
+              </td>
+            </tr>
+          </template>
+
+          <tr>
+            <td class="b3 text-center" colspan="2" style="padding: 6px;">
+              <span class="evergreen2 b">
+                新手玩家或初次游玩玩家，务必先阅读
+                <a href="/help/intro" class="clit underline yellow" @click.prevent="go('/help/intro')">游戏帮助与2D操作指南</a> ！！！！
+              </span>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+
+      <!-- Right Column (5 cols): Admin Notice + Small Rooms (mirroring index.htm right side + roomlist.htm) -->
+      <div class="lg:col-span-5 space-y-4">
+        <table class="dts-table text-left w-full">
+          <tbody>
+            <tr>
+              <td class="b1"><span class="yellow">站长留言 &amp; 系统公告</span></td>
+            </tr>
+            <tr>
+              <td class="b3 leading-relaxed" style="padding: 8px 10px;">
+                <span class="evergreen">{{ overview?.adminNotice || '加载公告中...' }}</span>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+
+        <table class="dts-table w-full text-left">
+          <thead>
+            <tr>
+              <td class="b1" colspan="4">
+                <div class="flex flex-wrap items-center justify-between gap-2 px-1">
+                  <span class="yellow b">当前小房间列表（{{ smallRooms.length }}/{{ maxSmallRooms }}）</span>
+                  <button type="button" class="dts-classic-btn text-[11px]" @click="refreshLobby">刷新列表</button>
+                </div>
+              </td>
+            </tr>
+            <tr>
+              <td class="b3 text-[11px] leading-snug" colspan="4" style="padding: 6px 8px;">
+                <span class="clan">玩家额外新建的房间统一为 11 图快速小房间（10 分钟一禁，游戏结束后自动解散并销毁）。</span>
+                <div v-if="user" class="flex flex-wrap items-center gap-1.5 mt-2">
+                  <input
+                    v-model="newRoomName"
+                    type="text"
+                    maxlength="32"
+                    placeholder="输入小房间名称（可留空）"
+                    class="flex-1 min-w-[140px]"
+                  />
+                  <button
+                    type="button"
+                    class="dts-classic-btn evergreen b"
+                    :disabled="createBusy"
+                    @click="createNewRoom"
+                  >
+                    {{ createBusy ? '创建中…' : '+ 创建小房间' }}
+                  </button>
+                </div>
+                <div v-if="roomError" class="red text-xs mt-1">{{ roomError }}</div>
+              </td>
+            </tr>
+            <tr>
+              <td class="b2">编号 / 房间</td>
+              <td class="b2">状态</td>
+              <td class="b2 text-center">人数</td>
+              <td class="b2 text-right">操作</td>
+            </tr>
+          </thead>
+          <tbody>
+            <tr v-if="smallRooms.length === 0">
+              <td class="b3 grey text-center py-4" colspan="4">当前暂无开放的玩家小房间</td>
+            </tr>
+            <tr v-for="rm in smallRooms" :key="rm.id">
+              <td class="b3">
+                <div class="yellow b font-mono text-xs">{{ rm.id }} · {{ rm.name }}</div>
+                <div class="grey text-[11px]">
+                  {{ rm.mode === 'demo' ? '练习房' : '11图快速' }} · 房主: {{ rm.createdBy }}
+                </div>
+              </td>
+              <td class="b3 text-[11px]">
+                <span :class="rm.phase === 'ended' ? 'red b' : rm.phase === 'combo' ? 'yellow b' : 'clan b'">
+                  {{ phaseLabel(rm) }}
+                </span>
+                <div class="grey font-mono">
+                  <template v-if="rm.phase === 'ended' && (rm.autoCloseSec ?? 0) > 0">
+                    {{ Math.max(1, Math.ceil(rm.autoCloseSec ?? 0)) }}s后销毁
+                  </template>
+                  <template v-else>
+                    {{ rm.restrictedCount }}/{{ rm.totalMaps }}区 · {{ formatMS(rm.nextRestrictSec) }}
+                  </template>
+                </div>
+              </td>
+              <td class="b3 text-center font-mono text-xs">
+                <span class="lime">{{ rm.alivePlayers }}</span>/{{ rm.validPlayers }}
+                <div class="grey text-[10px]">({{ rm.onlineSubscribers }}在线)</div>
+              </td>
+              <td class="b3 text-right space-x-1">
+                <button
+                  v-if="activeSession && activeSession.roomId === rm.id"
+                  type="button"
+                  class="dts-classic-btn !border-[#98fb98] !text-[#98fb98] b"
+                  @click="$emit('resume-game')"
+                >
+                  回到
+                </button>
+                <button
+                  v-else
+                  type="button"
+                  class="dts-classic-btn evergreen b disabled:opacity-45"
+                  :disabled="rm.entryOpen === false"
+                  @click="selectEntryRoom(rm)"
+                >
+                  {{ rm.entryOpen === false ? '停入' : '加入' }}
+                </button>
+                <button
+                  v-if="canCloseSmallRoom(rm)"
+                  type="button"
+                  class="dts-classic-btn red"
+                  @click="closeSmallRoom(rm.id)"
+                >
+                  解散
+                </button>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
     </div>
   </div>
 </template>
 
 <script setup lang="ts">
 import { computed, onBeforeUnmount, onMounted, ref } from 'vue';
-import { apiCreateRoom, apiLobbyOverview, apiLogin } from '../game/api';
+import { apiCloseRoom, apiCreateRoom, apiLobbyOverview, apiLogin } from '../game/api';
 import { formatAfkCountdown, type ActiveBattleSession } from '../game/session';
 import { isNeoUi } from '../game/uiTheme';
 import type { AuthUser, LobbyOverview, RoomSummary } from '../game/types';
@@ -715,6 +847,7 @@ const emit = defineEmits<{
 }>();
 
 const overview = ref<LobbyOverview | null>(null);
+const lastOverviewFetchedMs = ref(Date.now());
 const usernameInput = ref('');
 const passwordInput = ref('');
 const authBusy = ref(false);
@@ -728,8 +861,22 @@ const nowTs = ref(Date.now());
 let pollTimer: number | null = null;
 let clockTimer: number | null = null;
 
-const primaryRoom = computed(() => overview.value?.rooms?.[0] ?? null);
-const latestMatch = computed(() => overview.value?.recentMatches?.[0] ?? null);
+const maxSmallRooms = computed(() => overview.value?.maxSmallRooms ?? 15);
+const bigRoom = computed<RoomSummary | null>(() => {
+  const list = overview.value?.rooms ?? [];
+  return list.find((r) => r.permanent || r.mode === 'standard') ?? list[0] ?? null;
+});
+const smallRooms = computed<RoomSummary[]>(() => {
+  const list = overview.value?.rooms ?? [];
+  const mainId = bigRoom.value?.id;
+  return list.filter((r) => r.id !== mainId);
+});
+
+const latestMatch = computed(() => {
+  const mainId = bigRoom.value?.id;
+  const list = overview.value?.recentMatches ?? [];
+  return list.find((m) => !mainId || m.roomId === mainId) ?? list[0] ?? null;
+});
 const latestMatchSummary = computed(() => {
   if (!latestMatch.value?.summaryJson) return {};
   try {
@@ -739,11 +886,76 @@ const latestMatchSummary = computed(() => {
   }
 });
 
+const driftSec = computed(() => Math.max(0, (nowTs.value - lastOverviewFetchedMs.value) / 1000));
+const liveBigElapsedSec = computed(() => {
+  const base = bigRoom.value?.elapsedSec ?? 0;
+  return Math.max(0, Math.floor(base + driftSec.value));
+});
+const liveBigNextRestrictSec = computed(() => {
+  const base = bigRoom.value?.nextRestrictSec ?? 0;
+  return Math.max(0, Math.ceil(base - driftSec.value));
+});
+const liveBigNextStartSec = computed(() => {
+  const base = bigRoom.value?.nextStartSec ?? 0;
+  return Math.max(0, Math.ceil(base - driftSec.value));
+});
+
+const lastBigResultText = computed(() => {
+  if (bigRoom.value?.lastEndingTitle) return bigRoom.value.lastEndingTitle;
+  const tp = latestMatch.value?.endingType;
+  if (!tp) return '';
+  switch (tp) {
+    case 'end1_all_restricted': return '全部禁死';
+    case 'end1_all_dead': return '全部阵亡';
+    case 'end2_last_survivor': return '最后幸存';
+    case 'end3_key_unlock': return '锁定解除';
+    case 'end4_no_participants': return '无人参战';
+    case 'end5_nuke_detonate': return '核爆全灭';
+    case 'end6_gm_abort': return 'GM 中止';
+    case 'end7_chaos_dissolve': return '幻境解离';
+    default: return tp;
+  }
+});
+
+const lastBigWinnerText = computed(() => {
+  if (bigRoom.value?.lastWinnerName) return bigRoom.value.lastWinnerName;
+  return latestMatchSummary.value?.winnerName || '';
+});
+
+const bigRoomEnterLabel = computed(() => {
+  const rm = bigRoom.value;
+  if (!rm) return '>> 进入公共大房间';
+  if (rm.phase === 'ended') {
+    return `本回已结束 (下局 ${formatMS(liveBigNextStartSec.value)})`;
+  }
+  if (rm.entryOpen === false) {
+    return `>> 停止激活进场 (${rm.restrictStage}禁连斗)`;
+  }
+  return '>> 进入公共大房间 (35图)';
+});
+
 const serverClockStr = computed(() => {
   const d = new Date(nowTs.value);
   const pad = (n: number) => String(n).padStart(2, '0');
   return `${d.getFullYear()}年${d.getMonth() + 1}月${d.getDate()}日 ${pad(d.getHours())}:${pad(d.getMinutes())}:${pad(d.getSeconds())}`;
 });
+
+function formatHMS(totalSec: number): string {
+  const s = Math.max(0, Math.floor(totalSec));
+  const h = Math.floor(s / 3600);
+  const m = Math.floor((s % 3600) / 60);
+  const sec = s % 60;
+  const pad = (n: number) => String(n).padStart(2, '0');
+  return `${pad(h)}:${pad(m)}:${pad(sec)}`;
+}
+
+function formatMS(totalSec: number): string {
+  const s = Math.max(0, Math.ceil(totalSec));
+  const m = Math.floor(s / 60);
+  const sec = s % 60;
+  const pad = (n: number) => String(n).padStart(2, '0');
+  return `${m}分${pad(sec)}秒`;
+}
 
 function go(target: AppRoutePath): void {
   navigateTo(target);
@@ -751,13 +963,29 @@ function go(target: AppRoutePath): void {
 
 function phaseLabel(rm: RoomSummary): string {
   if (rm.phase === 'ended') return '已结束';
+  if (rm.phase === 'duel') return `${rm.restrictStage}/${rm.maxRestrictStages}禁 · 死斗`;
   if (rm.phase === 'combo') return `${rm.restrictStage}/${rm.maxRestrictStages}禁 · 连斗`;
-  return `${rm.restrictStage}/${rm.maxRestrictStages}禁 · 正常`;
+  if (rm.phase === 'stop_entry') return `${rm.restrictStage}/${rm.maxRestrictStages}禁 · 停激活`;
+  return `${rm.restrictStage}/${rm.maxRestrictStages}禁 · 开放`;
+}
+
+function phaseBadgeClass(rm: RoomSummary): string {
+  if (rm.phase === 'ended') return 'border-rose-500/60 bg-rose-950/60 text-rose-300';
+  if (rm.phase === 'duel') return 'border-rose-400/70 bg-rose-950/70 text-rose-200';
+  if (rm.phase === 'combo' || rm.phase === 'stop_entry') return 'border-amber-400/60 bg-amber-950/60 text-amber-200';
+  return 'border-emerald-400/50 bg-emerald-950/50 text-[#98fb98]';
+}
+
+function canCloseSmallRoom(rm: RoomSummary): boolean {
+  if (!props.user || rm.permanent) return false;
+  if (props.user.role === 'admin') return true;
+  return rm.ownerUserId !== undefined && rm.ownerUserId === props.user.id;
 }
 
 async function refreshLobby(): Promise<void> {
   try {
     overview.value = await apiLobbyOverview();
+    lastOverviewFetchedMs.value = Date.now();
   } catch {
     // Keep existing overview snapshot if temporary fetch fails
   }
@@ -793,13 +1021,28 @@ async function createNewRoom(): Promise<void> {
     newRoomName.value = '';
     await refreshLobby();
   } catch (e: any) {
-    roomError.value = e?.message || '新建房间失败';
+    roomError.value = e?.message || '新建小房间失败';
   } finally {
     createBusy.value = false;
   }
 }
 
+async function closeSmallRoom(roomId: string): Promise<void> {
+  if (!props.token) return;
+  roomError.value = '';
+  try {
+    await apiCloseRoom(props.token, roomId);
+    await refreshLobby();
+  } catch (e: any) {
+    roomError.value = e?.message || '解散小房间失败';
+  }
+}
+
 function selectEntryRoom(rm: RoomSummary): void {
+  if (rm.entryOpen === false) {
+    roomError.value = `房间 ${rm.name} 当前已停止激活进场`;
+    return;
+  }
   emit('select-entry-room', rm.id);
 }
 

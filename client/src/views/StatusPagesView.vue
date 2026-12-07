@@ -14,27 +14,18 @@
       <table class="dts-table w-full">
         <tbody>
           <tr>
-            <td class="b1" colspan="6">
+            <td class="b1">
               房间概况: <span class="yellow">{{ selectedRoom?.name || selectedRoomId }}</span>
               <span class="clan ml-2">{{ selectedRoom ? `${selectedRoom.restrictStage}/${selectedRoom.maxRestrictStages}禁 · ${selectedRoom.weatherName}` : '' }}</span>
               <span class="grey ml-2">({{ selectedRoom ? `${selectedRoom.restrictedCount}/${selectedRoom.totalMaps} 区封闭` : '-' }})</span>
             </td>
           </tr>
           <tr>
-            <td class="b2">区域编号</td>
-            <td class="b2">区域名称</td>
-            <td class="b2">地图标签</td>
-            <td class="b2">封禁状态</td>
-            <td class="b2">存活玩家</td>
-            <td class="b2">NPC 数量</td>
-          </tr>
-          <tr v-for="slot in 11" :key="slot">
-            <td class="b3 font-mono grey">#{{ slot - 1 }}</td>
-            <td class="b3 evergreen">11 区快速模式区域槽位 #{{ slot }}</td>
-            <td class="b3 grey">发育 / 装备 / 补给</td>
-            <td class="b3 grey">待接入实时房间分区域快照</td>
-            <td class="b3 font-mono grey">-</td>
-            <td class="b3 font-mono grey">-</td>
+            <td class="b3 p-3 text-left">
+              <div v-if="loadingMaps" class="py-6 text-center yellow text-xs">正在读取实时棋盘地图分布...</div>
+              <ChessboardMap v-else-if="roomMaps.length > 0" :maps="roomMaps" :interactive="false" :compact="false" />
+              <div v-else class="py-6 text-center grey text-xs">暂无地图分布数据。</div>
+            </td>
           </tr>
         </tbody>
       </table>
@@ -216,7 +207,7 @@
           </div>
           <hr class="message_hr" />
           <div class="text-xs leading-relaxed">
-            欢迎使用新版常磐大逃杀 2D 站内信模块。当前为框架占位，后续将对接用户私信与结算奖励附件领取功能。
+            欢迎使用 ACFUN大逃杀2D 站内信模块。当前为框架占位，后续将对接用户私信与结算奖励附件领取功能。
           </div>
         </div>
       </div>
@@ -246,17 +237,20 @@
 </template>
 
 <script setup lang="ts">
-import { computed, onMounted, ref } from 'vue';
-import { apiLobbyOverview } from '../game/api';
-import type { MatchRecord, RoomSummary } from '../game/types';
+import { computed, onMounted, ref, watch } from 'vue';
+import ChessboardMap from '../components/ChessboardMap.vue';
+import { apiLobbyOverview, apiRoomMaps } from '../game/api';
+import type { MapListEntry, MatchRecord, RoomSummary } from '../game/types';
 
-defineProps<{
+const props = defineProps<{
   mode: 'map' | 'news' | 'alive' | 'winner' | 'rank' | 'messages';
 }>();
 
 const rooms = ref<RoomSummary[]>([]);
 const recentMatches = ref<MatchRecord[]>([]);
 const selectedRoomId = ref('room-1');
+const roomMaps = ref<MapListEntry[]>([]);
+const loadingMaps = ref(false);
 
 const newsTabs = ['全部战报', '禁区广播', '击杀速报', '系统事件'];
 const newsTab = ref(newsTabs[0]);
@@ -266,6 +260,19 @@ const mailTab = ref<'inbox' | 'compose'>('inbox');
 
 const selectedRoom = computed(() => rooms.value.find((r) => r.id === selectedRoomId.value) ?? rooms.value[0] ?? null);
 
+async function loadRoomMaps(): Promise<void> {
+  if (props.mode !== 'map' || !selectedRoomId.value) return;
+  loadingMaps.value = true;
+  try {
+    const res = await apiRoomMaps(selectedRoomId.value);
+    roomMaps.value = res.maps ?? [];
+  } catch {
+    roomMaps.value = [];
+  } finally {
+    loadingMaps.value = false;
+  }
+}
+
 async function loadOverview(): Promise<void> {
   try {
     const ov = await apiLobbyOverview();
@@ -274,6 +281,7 @@ async function loadOverview(): Promise<void> {
     if (rooms.value.length && !rooms.value.some((r) => r.id === selectedRoomId.value)) {
       selectedRoomId.value = rooms.value[0].id;
     }
+    await loadRoomMaps();
   } catch {
     // ignore transient error
   }
@@ -291,6 +299,10 @@ function formatTime(iso?: string): string {
   if (!iso) return '-';
   return iso.replace('T', ' ').slice(0, 19);
 }
+
+watch([selectedRoomId, () => props.mode], () => {
+  void loadRoomMaps();
+});
 
 onMounted(() => {
   void loadOverview();

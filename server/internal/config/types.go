@@ -672,14 +672,36 @@ type ClubTreeSkill struct {
 }
 
 type ClubSpec struct {
-	ID               int              `json:"id"`
-	Name             string           `json:"name"`
-	PrimaryWeaponKey string           `json:"primaryWeaponKey"`
-	CountersTarget   string           `json:"countersTarget,omitempty"`
-	Mobility         ClubMobilitySpec `json:"mobility"`
-	Passive          ClubSkillSpec    `json:"passive"`
-	Active           ClubSkillSpec    `json:"active"`
-	SkillTree        []ClubTreeSkill  `json:"skillTree,omitempty"`
+	ID                  int              `json:"id"`
+	Name                string           `json:"name"`
+	Tier                string           `json:"tier,omitempty"` // "base" | "advanced" | "special"
+	Selectable          *bool            `json:"selectable,omitempty"`
+	Tags                []string         `json:"tags,omitempty"`
+	PrerequisiteClubIDs []int            `json:"prerequisiteClubIds,omitempty"`
+	Summary             string           `json:"summary,omitempty"`
+	PrimaryWeaponKey    string           `json:"primaryWeaponKey"`
+	CountersTarget      string           `json:"countersTarget,omitempty"`
+	Mobility            ClubMobilitySpec `json:"mobility"`
+	Passive             ClubSkillSpec    `json:"passive"`
+	Active              ClubSkillSpec    `json:"active"`
+	SkillTree           []ClubTreeSkill  `json:"skillTree,omitempty"`
+}
+
+func (c *ClubSpec) EffectiveTier() string {
+	if c == nil || c.Tier == "" {
+		return "base"
+	}
+	return c.Tier
+}
+
+func (c *ClubSpec) IsBaseSelectable() bool {
+	if c == nil {
+		return false
+	}
+	if c.Selectable != nil {
+		return *c.Selectable
+	}
+	return c.Tier == "" || c.Tier == "base"
 }
 
 type ClubMobilitySpec struct {
@@ -732,6 +754,124 @@ type ItemBehavior struct {
 	EffectSummary  string  `json:"effectSummary"`
 }
 
+type StoryLine struct {
+	Speaker string `json:"speaker,omitempty"`
+	Color   string `json:"color,omitempty"`
+	Text    string `json:"text"`
+}
+
+type StoryPage struct {
+	ID             string      `json:"id"`
+	Title          string      `json:"title,omitempty"`
+	Image          string      `json:"image,omitempty"`
+	BannerTitle    string      `json:"bannerTitle,omitempty"`
+	BannerSubtitle string      `json:"bannerSubtitle,omitempty"`
+	Lines          []StoryLine `json:"lines"`
+}
+
+type EntryStoryBundle struct {
+	LiangliangWelcome []string    `json:"liangliangWelcome,omitempty"`
+	LiangliangConfirm []string    `json:"liangliangConfirm,omitempty"`
+	OpeningClassic    []StoryPage `json:"openingClassic,omitempty"`
+	OpeningModern     []StoryPage `json:"openingModern,omitempty"`
+}
+
+type NpcChatProfile struct {
+	TypeID     int      `json:"typeId"`
+	Name       string   `json:"name"`
+	Color      string   `json:"color"`
+	Meet       string   `json:"meet"`
+	AttackFine []string `json:"attackFine"`
+	AttackHurt []string `json:"attackHurt"`
+	DefendFine []string `json:"defendFine"`
+	DefendHurt []string `json:"defendHurt"`
+	Death      string   `json:"death"`
+	Escape     string   `json:"escape"`
+	OutOfRange string   `json:"outOfRange"`
+	Critical   string   `json:"critical"`
+	Kill       string   `json:"kill"`
+}
+
+type NpcLastWordsTable struct {
+	ByName map[string]string `json:"byName"`
+	ByType map[string]string `json:"byType"`
+}
+
+type NpcKillMsgsTable struct {
+	ByType map[string]string `json:"byType"`
+}
+
+type DialoguesFile struct {
+	Version       string                    `json:"version"`
+	NpcChat       map[string]NpcChatProfile `json:"npcChat"`
+	NpcLastWords  NpcLastWordsTable         `json:"npcLastWords"`
+	NpcKillMsgs   NpcKillMsgsTable          `json:"npcKillMsgs"`
+	EntryStories  EntryStoryBundle          `json:"entryStories"`
+	EndingStories map[string][]StoryPage    `json:"endingStories,omitempty"`
+}
+
+// --- Titles & Achievements Catalogs ---
+
+type TitleSpec struct {
+	ID              int            `json:"id"`
+	Name            string         `json:"name"`
+	Rarity          string         `json:"rarity"` // "grey" | "lime" | "clan" | "magenta" | "orange" | "rainbow"
+	CSSClass        string         `json:"cssClass,omitempty"`
+	Flavor          string         `json:"flavor,omitempty"`
+	UnlockDesc      string         `json:"unlockDesc,omitempty"`
+	EntryRewardDesc string         `json:"entryRewardDesc,omitempty"`
+	Tooltip         string         `json:"tooltip,omitempty"`
+	Img             string         `json:"img,omitempty"`
+	EntryBonus      map[string]any `json:"entryBonus,omitempty"`
+}
+
+type TitlesFile struct {
+	Version      string      `json:"version"`
+	Title2Qiegao int         `json:"title2qiegao,omitempty"`
+	Titles       []TitleSpec `json:"titles"`
+}
+
+type AchievementCategorySpec struct {
+	Key  string `json:"key"`
+	Name string `json:"name"`
+	Desc string `json:"desc"`
+}
+
+type AchievementStageSpec struct {
+	Stage           int    `json:"stage"`
+	Name            string `json:"name"`
+	Desc            string `json:"desc"`
+	Target          int    `json:"target"`
+	RewardTitleID   int    `json:"rewardTitleId,omitempty"`
+	RewardTitleName string `json:"rewardTitleName,omitempty"`
+	RewardCredits   int    `json:"rewardCredits,omitempty"`
+	RewardCredits2  int    `json:"rewardCredits2,omitempty"`
+}
+
+type AchievementSpec struct {
+	ID                int                    `json:"id"`
+	Category          string                 `json:"category"`
+	Name              string                 `json:"name"`
+	MaxStage          int                    `json:"maxStage,omitempty"`
+	CompletedName     string                 `json:"completedName,omitempty"`
+	Hidden            bool                   `json:"hidden,omitempty"`
+	Daily             bool                   `json:"daily,omitempty"`
+	CountInCompletion bool                   `json:"countInCompletion"`
+	JudgeReady        bool                   `json:"judgeReady"`
+	RequestTemplates  []string               `json:"requestTemplates,omitempty"`
+	LvlNames          []string               `json:"lvlNames,omitempty"`
+	Icons             []string               `json:"icons,omitempty"`
+	Stages            []AchievementStageSpec `json:"stages"`
+}
+
+type AchievementsFile struct {
+	Version           string                    `json:"version"`
+	DailyRefreshHours int                       `json:"dailyRefreshHours"`
+	Categories        []AchievementCategorySpec `json:"categories"`
+	DiaryCategories   []AchievementCategorySpec `json:"diaryCategories"`
+	Achievements      []AchievementSpec         `json:"achievements"`
+}
+
 // --- Loaded GameData Container + Runtime Indexes ---
 
 type GameData struct {
@@ -762,6 +902,13 @@ type GameData struct {
 	ClubsByID      map[int]*ClubSpec
 	ClubSkillsByID map[int]map[string]*ClubTreeSkill
 	Items          ItemsBehaviorCatalog
+	Dialogues        DialoguesFile
+	NpcChatByKey     map[string]*NpcChatProfile
+	Titles           TitlesFile
+	TitlesByID       map[int]*TitleSpec
+	TitlesByName     map[string]*TitleSpec
+	Achievements     AchievementsFile
+	AchievementsByID map[int]*AchievementSpec
 }
 
 // NewItem instantiates a deep-cloned runtime ItemSpec from the central catalog by templateId.

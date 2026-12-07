@@ -68,7 +68,7 @@ func (w *SimWorld) SendChat(id uint64, scope, rawText string) {
 	}
 }
 
-// CreateTeam creates a password-protected squad (blocked once 2禁+ combo phase begins).
+// CreateTeam creates a password-protected squad (blocked once combo/duel phase begins).
 func (w *SimWorld) CreateTeam(id uint64, rawName, rawPass string) {
 	w.mu.Lock()
 	defer w.mu.Unlock()
@@ -76,8 +76,8 @@ func (w *SimWorld) CreateTeam(id uint64, rawName, rawPass string) {
 	if !ok || !a.Alive {
 		return
 	}
-	if w.Match.IsEnded() || w.Match.Phase == MatchPhaseCombo {
-		w.pushLog(id, "system", "连斗阶段（2禁+）禁止新建队伍。")
+	if w.Match.IsEnded() || w.Match.Phase == MatchPhaseCombo || w.Match.Phase == MatchPhaseDuel {
+		w.pushLog(id, "system", "连斗阶段禁止新建队伍。")
 		return
 	}
 	if a.TeamID != "" {
@@ -108,6 +108,9 @@ func (w *SimWorld) CreateTeam(id uint64, rawName, rawPass string) {
 
 	a.SP -= TeamCreateSPCost
 	a.TeamID = name
+	if a.Player != nil {
+		a.Player.UsedTeam = true
+	}
 	w.Match.Teams[name] = pass
 	w.pushLog(id, "system", fmt.Sprintf("消耗 %d 体力创建了队伍「%s」。", TeamCreateSPCost, name))
 	w.broadcastGlobalLog("broadcast", fmt.Sprintf("【组队】%s 创建了队伍「%s」。", a.Name, name))
@@ -121,8 +124,8 @@ func (w *SimWorld) JoinTeam(id uint64, rawName, rawPass string) {
 	if !ok || !a.Alive {
 		return
 	}
-	if w.Match.IsEnded() || w.Match.Phase == MatchPhaseCombo {
-		w.pushLog(id, "system", "连斗阶段（2禁+）禁止加入队伍。")
+	if w.Match.IsEnded() || w.Match.Phase == MatchPhaseCombo || w.Match.Phase == MatchPhaseDuel {
+		w.pushLog(id, "system", "连斗阶段禁止加入队伍。")
 		return
 	}
 	if a.TeamID != "" {
@@ -161,6 +164,9 @@ func (w *SimWorld) JoinTeam(id uint64, rawName, rawPass string) {
 
 	a.SP -= TeamJoinSPCost
 	a.TeamID = name
+	if a.Player != nil {
+		a.Player.UsedTeam = true
+	}
 	w.pushLog(id, "system", fmt.Sprintf("消耗 %d 体力加入了队伍「%s」。", TeamJoinSPCost, name))
 	w.broadcastGlobalLog("broadcast", fmt.Sprintf("【组队】%s 加入了队伍「%s」。", a.Name, name))
 }
@@ -171,6 +177,10 @@ func (w *SimWorld) LeaveTeam(id uint64) {
 	defer w.mu.Unlock()
 	a, ok := w.actors[id]
 	if !ok {
+		return
+	}
+	if w.Match.IsEnded() || w.Match.Phase == MatchPhaseCombo || w.Match.Phase == MatchPhaseDuel {
+		w.pushLog(id, "system", "连斗阶段无法主动退出队伍。")
 		return
 	}
 	if a.TeamID == "" {
@@ -194,4 +204,21 @@ func (w *SimWorld) cleanupEmptyTeamLocked(teamID string) {
 		}
 	}
 	delete(w.Match.Teams, teamID)
+}
+
+func (w *SimWorld) disbandAllTeamsLocked(broadcast bool) int {
+	disbanded := 0
+	for _, a := range w.actors {
+		if a == nil || a.IsBot || a.TeamID == "" {
+			continue
+		}
+		oldTeam := a.TeamID
+		a.TeamID = ""
+		disbanded++
+		if broadcast {
+			w.pushLog(a.ID, "system", fmt.Sprintf("进入连斗阶段，原队伍「%s」已被强制解散！", oldTeam))
+		}
+	}
+	w.Match.Teams = make(map[string]string)
+	return disbanded
 }

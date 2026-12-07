@@ -16,6 +16,8 @@ export interface EquipSlotView {
 export interface ActorView {
   id: number;
   name: string;
+  activeTitle?: string;
+  activeTitleCss?: string;
   isBot: boolean;
   tier: string;
   npcType?: number;
@@ -26,6 +28,8 @@ export interface ActorView {
   clubId: number;
   clubName: string;
   clubWeaponKey: string;
+  clubTier?: string;
+  clubTags?: string[];
   teamId?: string;
   weaponKey: string;
   weaponClass?: string;
@@ -66,6 +70,9 @@ export interface ActorView {
   money?: number;
   skillPoints?: number;
   hacked?: boolean;
+  consoleUnlocked?: boolean;
+  consoleNoButton?: boolean;
+  consoleLastResult?: string;
   proficiencies?: Record<string, number>;
   equipment?: EquipSlotView[];
   skillLevels?: Record<string, number>;
@@ -140,6 +147,7 @@ export interface MapListEntry {
   name: string;
   tag: string;
   description: string;
+  gridCoord?: string;
   isDeepZone: boolean;
   restricted: boolean;
   nextRestricted?: boolean;
@@ -308,6 +316,44 @@ export interface CombatFloatView {
   ttl: number;
 }
 
+export interface SpeechEvent {
+  id: number;
+  actorId: number;
+  speaker: string;
+  avatar?: string;
+  kind: 'meet' | 'combat' | 'critical' | 'kill' | 'lastword' | string;
+  color?: string;
+  text: string;
+  mapId: number;
+  mapName?: string;
+  x: number;
+  y: number;
+  durationS: number;
+  global?: boolean;
+}
+
+export interface StoryLine {
+  speaker?: string;
+  color?: string;
+  text: string;
+}
+
+export interface StoryPage {
+  id: string;
+  title?: string;
+  image?: string;
+  bannerTitle?: string;
+  bannerSubtitle?: string;
+  lines: StoryLine[];
+}
+
+export interface EntryStoryBundle {
+  liangliangWelcome?: string[];
+  liangliangConfirm?: string[];
+  openingClassic?: StoryPage[];
+  openingModern?: StoryPage[];
+}
+
 export interface BagItemView {
   slot: number;
   templateId?: string;
@@ -325,6 +371,22 @@ export interface BagItemView {
   isAmmo?: boolean;
   needsTarget?: boolean;
   targetKind?: string;
+}
+
+export interface MatchEndingView {
+  endingType: string;
+  title: string;
+  winMode: number;
+  isWinner: boolean;
+  winnerNames?: string[];
+  reason?: string;
+  pages?: StoryPage[];
+}
+
+export interface EventStoryView {
+  badgeText: string;
+  finishLabel?: string;
+  pages: StoryPage[];
 }
 
 export interface WorldSnapshot {
@@ -350,6 +412,7 @@ export interface WorldSnapshot {
   smokes?: SmokeView[];
   soundPings?: SoundPingView[];
   combatFloats?: CombatFloatView[];
+  speeches?: SpeechEvent[];
   inventory?: BagItemView[];
   teammates?: TeammateView[];
   maps?: MapListEntry[];
@@ -364,6 +427,12 @@ export interface WorldSnapshot {
   nextRestrictMapIds?: number[];
   endingType?: string;
   endingReason?: string;
+  winMode?: number;
+  winnerNames?: string[];
+  ending?: MatchEndingView;
+  consoleApi?: number;
+  consoleApiMax?: number;
+  eventStory?: EventStoryView;
   lastInputSeq: number;
   serverTimeMs?: number;
 }
@@ -496,6 +565,11 @@ export interface ClubTreeSkill {
 export interface ClubInfoSummary {
   id: number;
   name: string;
+  tier?: 'base' | 'advanced' | 'special' | string;
+  selectable?: boolean;
+  tags?: string[];
+  prerequisiteClubIds?: number[];
+  summary?: string;
   primaryWeaponKey: string;
   countersTarget: string;
   mobility: {
@@ -504,7 +578,7 @@ export interface ClubInfoSummary {
     type: string;
   };
   passive: { id: string; name: string; description: string };
-  active: { id: string; name: string; description: string };
+  active?: { id: string; name: string; description?: string; cooldownSec?: number; staminaCost?: number } | null;
   skillTree?: ClubTreeSkill[];
 }
 
@@ -524,7 +598,20 @@ export interface TeammateView {
 }
 
 export interface LogEntry {
-  channel: 'combat' | 'loot' | 'system' | 'chat_public' | 'chat_team' | 'broadcast';
+  channel:
+    | 'combat'
+    | 'loot'
+    | 'system'
+    | 'dialogue'
+    | 'lastword'
+    | 'chat_public'
+    | 'chat_team'
+    | 'chat_story'
+    | 'chat_lastword'
+    | 'chat_notice'
+    | 'chat_system'
+    | 'achievement'
+    | 'broadcast';
   sender?: string;
   teamId?: string;
   text: string;
@@ -537,17 +624,173 @@ export interface AuthUser {
   displayName: string;
   role: 'admin' | 'player';
   avatar: string;
+  gender?: 'f' | 'm' | string;
+  motto?: string;
+  killMsg?: string;
+  lastWord?: string;
+  activeTitleId?: number;
+  credits?: number;
+  credits2?: number;
   createdAt: string;
+}
+
+export interface TitleSpec {
+  id: number;
+  name: string;
+  rarity: 'grey' | 'lime' | 'clan' | 'magenta' | 'orange' | 'rainbow' | string;
+  cssClass?: string;
+  flavor?: string;
+  unlockDesc?: string;
+  entryRewardDesc?: string;
+  tooltip?: string;
+  img?: string;
+  entryBonus?: Record<string, unknown>;
+}
+
+export interface TitlesCatalogResponse {
+  version: string;
+  title2qiegao: number;
+  titles: TitleSpec[];
+}
+
+export interface AchievementCategorySpec {
+  key: string;
+  name: string;
+  desc: string;
+}
+
+export interface AchievementStageSpec {
+  stage: number;
+  name: string;
+  desc: string;
+  target: number;
+  rewardTitleId?: number;
+  rewardTitleName?: string;
+  rewardCredits?: number;
+  rewardCredits2?: number;
+}
+
+export interface AchievementSpec {
+  id: number;
+  category: string;
+  name: string;
+  maxStage?: number;
+  completedName?: string;
+  hidden?: boolean;
+  daily?: boolean;
+  countInCompletion: boolean;
+  judgeReady: boolean;
+  requestTemplates?: string[];
+  lvlNames?: string[];
+  icons?: string[];
+  stages: AchievementStageSpec[];
+}
+
+export interface AchievementsCatalog {
+  version: string;
+  dailyRefreshHours: number;
+  categories: AchievementCategorySpec[];
+  diaryCategories: AchievementCategorySpec[];
+  achievements: AchievementSpec[];
+}
+
+export interface UserCareerStats {
+  totalMatches: number;
+  wins: number;
+  winRate: number;
+  totalKills: number;
+  totalDamage: number;
+  maxDamage: number;
+  totalSurvivalSec: number;
+  favoriteClubId: number;
+}
+
+export interface UserMatchRecord {
+  matchId: number;
+  roomId: string;
+  mode: string;
+  endingType: string;
+  clubId: number;
+  kills: number;
+  damageDealt: number;
+  survivalSec: number;
+  placement: number;
+  isWinner: boolean;
+  startedAt: string;
+  endedAt?: string;
+}
+
+export interface UserAchievementRecord {
+  userId: number;
+  achId: number;
+  stage: number;
+  progressNum: number;
+  progressJson?: string;
+  completedAt?: string;
+  updatedAt: string;
+}
+
+export interface UserTitleRecord {
+  userId: number;
+  titleId: number;
+  source: string;
+  unlockedAt: string;
+}
+
+export interface DailyChallengeState {
+  activeIds: number[];
+  refreshedAt: number;
+  nextRefreshAt: number;
+  cooldownSec: number;
+  canRefresh: boolean;
+}
+
+export interface UserRewardLog {
+  id: number;
+  userId: number;
+  kind: string;
+  deltaCredits: number;
+  deltaCredits2: number;
+  titleId?: number;
+  achId?: number;
+  achStage?: number;
+  note: string;
+  createdAt: string;
+}
+
+export interface PlayerProfileResponse {
+  user: AuthUser;
+  isSelf: boolean;
+  stats: UserCareerStats;
+  recentMatches: UserMatchRecord[];
+  activeTitle: TitleSpec | null;
+  unlockedTitles: UserTitleRecord[];
+  achievements: UserAchievementRecord[];
+  daily: DailyChallengeState;
+  title2qiegao?: number;
+  rewardLogs?: UserRewardLog[];
 }
 
 export interface RoomSummary {
   id: string;
   name: string;
-  mode: string;
+  mode: 'standard' | 'quick' | 'demo' | string;
+  permanent?: boolean;
+  ownerUserId?: number;
+  roundNum?: number;
   phase: string;
+  entryOpen?: boolean;
+  autoEscape?: boolean;
   restrictStage: number;
   maxRestrictStages: number;
+  restrictIntervalSec?: number;
+  areaAdd?: number;
+  stopEntryStage?: number;
+  comboStage?: number;
   nextRestrictSec: number;
+  elapsedSec?: number;
+  nextStartSec?: number;
+  autoCloseSec?: number;
   weatherName: string;
   restrictedCount: number;
   totalMaps: number;
@@ -555,8 +798,17 @@ export interface RoomSummary {
   validPlayers: number;
   deadPlayers: number;
   onlineSubscribers: number;
+  highDamage?: number;
+  highPlayer?: string;
   endingType?: string;
   endingReason?: string;
+  lastWinMode?: number;
+  lastEndingType?: string;
+  lastEndingTitle?: string;
+  lastWinnerName?: string;
+  lastHighDamage?: number;
+  lastHighPlayer?: string;
+  upcomingRestrictNames?: string[][];
   createdBy: string;
   createdAt: string;
 }
@@ -578,6 +830,7 @@ export interface LobbyOverview {
   rooms: RoomSummary[];
   recentMatches: MatchRecord[] | null;
   onlinePlayers: number;
+  maxSmallRooms?: number;
 }
 
 export interface AdminOverview {
@@ -613,6 +866,7 @@ export interface EntryRoomPreviewResponse {
   maps: MapListEntry[];
   clubs: ClubInfoSummary[];
   storyLines: string[];
+  entryStories?: EntryStoryBundle;
 }
 
 export interface SessionStatusResponse {

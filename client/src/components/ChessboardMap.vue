@@ -1,0 +1,323 @@
+<template>
+  <div class="space-y-2.5">
+    <!-- Legend Strip -->
+    <div class="flex flex-wrap items-center justify-between gap-2 text-[11px] bg-[#0b0e14] px-2.5 py-1.5 border border-[#2c3342]">
+      <div class="flex flex-wrap items-center gap-x-3 gap-y-1">
+        <span class="inline-flex items-center gap-1 text-[#7dff7d] font-bold">
+          <span class="inline-block w-2.5 h-2.5 bg-[#173628] border border-[#4ade80]/70"></span>
+          开放安全区
+        </span>
+        <span class="inline-flex items-center gap-1 text-[#ffea33] font-bold">
+          <span class="inline-block w-2.5 h-2.5 bg-[#4d3b07] border border-amber-400"></span>
+          下轮即将禁区
+        </span>
+        <span class="inline-flex items-center gap-1 text-[#ff5252] font-bold">
+          <span class="inline-block w-2.5 h-2.5 bg-[#4a0e16] border border-rose-500"></span>
+          已禁区（不可传 / PC黑入可进）
+        </span>
+        <span v-if="hacked" class="inline-flex items-center gap-1 text-cyan-200 font-bold">
+          <span class="inline-block w-2.5 h-2.5 bg-cyan-950 border border-cyan-400"></span>
+          已黑入解禁
+        </span>
+        <span v-if="currentMapId >= 0" class="inline-flex items-center gap-1 text-[#98fb98]">
+          <span class="inline-block w-2.5 h-2.5 border-2 border-[#98fb98]"></span>
+          当前所在
+        </span>
+      </div>
+      <span class="text-slate-400 font-mono">
+        开放 {{ openCount }}/{{ maps.length }} 区
+      </span>
+    </div>
+
+    <!-- 10x10 Classic Chessboard Map over /img/map/neomap.jpg -->
+    <div class="overflow-x-auto pb-0.5">
+      <table
+        class="mx-auto border-collapse select-none"
+        :style="tableStyle"
+      >
+        <thead>
+          <tr>
+            <th
+              class="border border-[#334155] bg-[#185138]/75 text-[#eee] font-bold text-center p-0"
+              :class="compact ? 'w-6 h-6 text-[10px]' : 'w-[52px] h-[36px] text-xs'"
+            >
+              坐标
+            </th>
+            <th
+              v-for="col in COLS"
+              :key="col"
+              class="border border-[#334155] bg-[#185138]/75 text-[#eee] font-bold text-center font-mono p-0"
+              :class="compact ? 'h-6 text-[10px]' : 'w-[52px] h-[36px] text-xs'"
+            >
+              {{ col }}
+            </th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr v-for="rowChar in ROWS" :key="rowChar">
+            <td
+              class="border border-[#334155] bg-[#185138]/75 text-[#eee] font-bold text-center font-mono p-0"
+              :class="compact ? 'w-6 h-[46px] text-[10px]' : 'w-[52px] h-[52px] text-xs'"
+            >
+              {{ rowChar }}
+            </td>
+            <td
+              v-for="col in COLS"
+              :key="`${rowChar}-${col}`"
+              class="border p-0 align-middle relative"
+              :class="[
+                compact ? 'h-[46px]' : 'w-[52px] h-[52px]',
+                cellBorderClass(cellLookup.get(`${rowChar}-${col}`)),
+              ]"
+            >
+              <template v-if="cellLookup.get(`${rowChar}-${col}`)">
+                <button
+                  type="button"
+                  class="w-full h-full relative flex flex-col items-center justify-center px-0.5 py-0.5 text-center transition-colors focus:outline-none"
+                  :class="cellButtonClass(cellLookup.get(`${rowChar}-${col}`)!)"
+                  :disabled="!isCellClickable(cellLookup.get(`${rowChar}-${col}`)!)"
+                  :title="cellTooltip(cellLookup.get(`${rowChar}-${col}`)!)"
+                  @mouseenter="hoveredMapId = cellLookup.get(`${rowChar}-${col}`)!.id"
+                  @focus="hoveredMapId = cellLookup.get(`${rowChar}-${col}`)!.id"
+                  @click="onCellClick(cellLookup.get(`${rowChar}-${col}`)!)"
+                >
+                  <!-- Top-left micro tags (商 / 殿) -->
+                  <span
+                    v-if="cellLookup.get(`${rowChar}-${col}`)!.isShop || cellLookup.get(`${rowChar}-${col}`)!.id === 34"
+                    class="absolute top-0 left-0 px-0.5 text-[8px] leading-tight font-bold bg-black/65"
+                    :class="cellLookup.get(`${rowChar}-${col}`)!.id === 34 ? 'text-violet-300' : 'text-amber-300'"
+                  >
+                    {{ cellLookup.get(`${rowChar}-${col}`)!.id === 34 ? '殿' : '商' }}
+                  </span>
+
+                  <!-- Top-right current location badge -->
+                  <span
+                    v-if="cellLookup.get(`${rowChar}-${col}`)!.id === currentMapId"
+                    class="absolute top-0 right-0 px-0.5 text-[8px] leading-tight font-bold bg-[#98fb98] text-[#051b11]"
+                  >
+                    我
+                  </span>
+
+                  <!-- Map Name -->
+                  <span
+                    class="block w-full break-words leading-[1.12] px-0.5"
+                    :class="[
+                      compact ? 'text-[10px]' : 'text-[11px]',
+                      cellTextClass(cellLookup.get(`${rowChar}-${col}`)!),
+                    ]"
+                  >
+                    {{ cellLookup.get(`${rowChar}-${col}`)!.name }}
+                  </span>
+
+                  <!-- Subtle bottom actor presence pill -->
+                  <span
+                    v-if="cellLookup.get(`${rowChar}-${col}`)!.playerCount > 0 || cellLookup.get(`${rowChar}-${col}`)!.npcCount > 0"
+                    class="mt-0.5 px-1 text-[8px] leading-tight font-mono bg-black/55 text-slate-300 rounded-xs"
+                  >
+                    <template v-if="cellLookup.get(`${rowChar}-${col}`)!.playerCount > 0">玩{{ cellLookup.get(`${rowChar}-${col}`)!.playerCount }}</template>
+                    <template v-if="cellLookup.get(`${rowChar}-${col}`)!.playerCount > 0 && cellLookup.get(`${rowChar}-${col}`)!.npcCount > 0">/</template>
+                    <template v-if="cellLookup.get(`${rowChar}-${col}`)!.npcCount > 0">N{{ cellLookup.get(`${rowChar}-${col}`)!.npcCount }}</template>
+                  </span>
+                </button>
+              </template>
+              <div
+                v-else
+                class="w-full h-full bg-[#090d12]/35"
+              ></div>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <!-- Hover / Current Map Detail Strip -->
+    <div
+      v-if="inspectedMap"
+      class="flex items-center gap-3 p-2.5 border border-[#2c3342] bg-[#0c0f15] text-xs"
+    >
+      <img
+        :src="`/img/location/${inspectedMap.id}.jpg`"
+        :alt="inspectedMap.name"
+        class="w-16 h-11 object-cover border border-[#495264] shrink-0 bg-[#05070c]"
+      />
+      <div class="flex-1 min-w-0 space-y-0.5">
+        <div class="flex items-center gap-1.5 flex-wrap">
+          <span class="font-bold text-[#cceafa]">
+            [{{ inspectedMap.id }}] {{ inspectedMap.name }}
+          </span>
+          <span v-if="inspectedMap.gridCoord" class="font-mono text-[11px] text-slate-400">
+            ({{ inspectedMap.gridCoord }})
+          </span>
+          <span v-if="inspectedMap.isShop" class="px-1 text-[10px] bg-amber-950 text-amber-300 border border-amber-700">商店</span>
+          <span v-if="inspectedMap.id === 34" class="px-1 text-[10px] bg-violet-950 text-violet-300 border border-violet-600">英灵殿</span>
+          <span v-if="inspectedMap.restricted && !hacked" class="px-1 text-[10px] bg-rose-950 text-rose-300 border border-rose-700">已禁区</span>
+          <span v-else-if="inspectedMap.restricted && hacked" class="px-1 text-[10px] bg-cyan-950 text-cyan-300 border border-cyan-600">已黑入解禁</span>
+          <span v-else-if="inspectedMap.nextRestricted" class="px-1 text-[10px] bg-amber-950/90 text-amber-300 border border-amber-500/70">下轮即将禁区</span>
+          <span v-else-if="inspectedMap.isDeepZone" class="px-1 text-[10px] bg-slate-900 text-slate-300 border border-slate-700">深区</span>
+          <span v-else class="px-1 text-[10px] bg-emerald-950 text-[#98fb98] border border-emerald-700/70">开放安全区</span>
+        </div>
+        <div class="text-[11px] text-slate-400 truncate">
+          {{ inspectedMap.description || '暂无区域说明。' }}
+        </div>
+        <div class="flex items-center justify-between gap-2 text-[11px] text-slate-300">
+          <span class="font-mono">NPC: {{ inspectedMap.npcCount }} | 玩家: {{ inspectedMap.playerCount }}</span>
+          <span v-if="interactive" class="font-bold" :class="actionHintClass(inspectedMap)">
+            {{ actionHintText(inspectedMap) }}
+          </span>
+        </div>
+      </div>
+    </div>
+  </div>
+</template>
+
+<script setup lang="ts">
+import { computed, ref } from 'vue';
+import type { MapListEntry } from '../game/types';
+
+const ROWS = ['A', 'B', 'C', 'D', 'E', 'F', 'G', 'H', 'I', 'J'] as const;
+const COLS = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10] as const;
+
+const props = withDefaults(
+  defineProps<{
+    maps: MapListEntry[];
+    currentMapId?: number;
+    hacked?: boolean;
+    interactive?: boolean;
+    teleportTargetName?: string;
+    compact?: boolean;
+  }>(),
+  {
+    currentMapId: -1,
+    hacked: false,
+    interactive: true,
+    teleportTargetName: '',
+    compact: false,
+  },
+);
+
+const emit = defineEmits<{
+  (e: 'select', map: MapListEntry): void;
+}>();
+
+const hoveredMapId = ref<number | null>(null);
+
+const tableStyle = computed(() => ({
+  backgroundImage: "url('/img/map/neomap.jpg')",
+  backgroundRepeat: 'no-repeat',
+  backgroundPosition: 'right bottom',
+  backgroundSize: 'cover',
+  tableLayout: props.compact ? ('fixed' as const) : ('auto' as const),
+  width: props.compact ? '100%' : 'auto',
+}));
+
+const cellLookup = computed(() => {
+  const map = new Map<string, MapListEntry>();
+  for (const m of props.maps) {
+    const coord = (m.gridCoord ?? '').trim().toUpperCase();
+    if (coord) {
+      map.set(coord, m);
+    }
+  }
+  return map;
+});
+
+const openCount = computed(() => props.maps.filter((m) => !m.restricted).length);
+
+const inspectedMap = computed<MapListEntry | null>(() => {
+  if (!props.maps.length) return null;
+  if (hoveredMapId.value !== null) {
+    const hovered = props.maps.find((m) => m.id === hoveredMapId.value);
+    if (hovered) return hovered;
+  }
+  if (props.currentMapId >= 0) {
+    const cur = props.maps.find((m) => m.id === props.currentMapId);
+    if (cur) return cur;
+  }
+  return props.maps[0] ?? null;
+});
+
+function isCellClickable(m: MapListEntry): boolean {
+  if (!props.interactive) return false;
+  if (m.id === props.currentMapId) return false;
+  return !m.restricted || props.hacked;
+}
+
+function cellBorderClass(m?: MapListEntry): string {
+  if (!m) return 'border-[#25303f]/80';
+  if (props.teleportTargetName && props.teleportTargetName === m.name) {
+    return 'border-sky-400 animate-pulse';
+  }
+  if (m.restricted && !props.hacked) return 'border-rose-500/80';
+  if (m.restricted && props.hacked) return 'border-cyan-400/80';
+  if (m.nextRestricted) return 'border-amber-400/90';
+  return 'border-[#2c3f36]';
+}
+
+function cellButtonClass(m: MapListEntry): string[] {
+  const classes: string[] = [];
+  if (m.restricted && !props.hacked) {
+    classes.push('bg-[#4a0e16]/82');
+  } else if (m.restricted && props.hacked) {
+    classes.push('bg-cyan-950/75');
+    if (isCellClickable(m)) classes.push('hover:bg-cyan-900/85');
+  } else if (m.nextRestricted) {
+    classes.push('bg-[#4d3b07]/80');
+    if (isCellClickable(m)) classes.push('hover:bg-[#664e09]/90');
+  } else {
+    classes.push('bg-[#0c1412]/72');
+    if (isCellClickable(m)) classes.push('hover:bg-[#173628]/88');
+  }
+
+  if (m.id === props.currentMapId) {
+    classes.push('ring-2 ring-inset ring-[#98fb98] shadow-[inset_0_0_10px_rgba(152,251,152,0.45)]');
+  } else if (props.teleportTargetName && props.teleportTargetName === m.name) {
+    classes.push('ring-2 ring-inset ring-sky-400');
+  }
+
+  if (isCellClickable(m)) {
+    classes.push('cursor-pointer');
+  } else if (props.interactive && m.restricted && !props.hacked) {
+    classes.push('cursor-not-allowed');
+  } else {
+    classes.push('cursor-default');
+  }
+  return classes;
+}
+
+function cellTextClass(m: MapListEntry): string {
+  if (m.restricted && !props.hacked) return 'text-[#ff5252] line-through font-bold';
+  if (m.restricted && props.hacked) return 'text-cyan-200 font-bold';
+  if (m.nextRestricted) return 'text-[#ffea33] font-bold';
+  return 'text-[#7dff7d] font-bold';
+}
+
+function cellTooltip(m: MapListEntry): string {
+  const status = m.restricted
+    ? (props.hacked ? '已黑入解禁' : '已禁区')
+    : m.nextRestricted
+      ? '下轮即将禁区'
+      : '开放安全区';
+  return `[${m.id}] ${m.name} (${m.gridCoord || '-'}) · ${status} · 玩家${m.playerCount}/NPC${m.npcCount}`;
+}
+
+function actionHintText(m: MapListEntry): string {
+  if (m.id === props.currentMapId) return '当前所在区域';
+  if (m.restricted && !props.hacked) return '禁区已封闭';
+  if (m.restricted && props.hacked) return '已黑入：点击传送 (3s+1s)';
+  if (m.nextRestricted) return '警告下轮禁区：点击传送 (3s+1s)';
+  return '点击棋盘格立即传送 (3s+1s)';
+}
+
+function actionHintClass(m: MapListEntry): string {
+  if (m.id === props.currentMapId) return 'text-[#98fb98]';
+  if (m.restricted && !props.hacked) return 'text-rose-400';
+  if (m.restricted && props.hacked) return 'text-cyan-300';
+  if (m.nextRestricted) return 'text-amber-300';
+  return 'text-[#98fb98]';
+}
+
+function onCellClick(m: MapListEntry): void {
+  if (!isCellClickable(m)) return;
+  emit('select', m);
+}
+</script>

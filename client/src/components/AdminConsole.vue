@@ -1,6 +1,6 @@
 <template>
   <div class="mx-auto max-w-[920px] space-y-4">
-    <div class="subtitle">PHPDTS-2D 管理员控制台</div>
+    <div class="subtitle">ACFUN大逃杀2D 管理员控制台</div>
 
     <table v-if="!token || user?.role !== 'admin'" class="dts-table w-full max-w-[540px]">
       <tbody>
@@ -103,18 +103,26 @@
           <tr v-for="rm in data?.rooms ?? []" :key="rm.id">
             <td class="b3 text-left">
               <span class="yellow b">{{ rm.name }}</span>
-              <span class="grey ml-1">({{ rm.id }} · {{ rm.mode === 'demo' ? '练习训练房' : '快速模式' }})</span>
+              <span class="grey ml-1">
+                ({{ rm.id }} · 第 {{ rm.roundNum ?? 1 }} 回 · {{ rm.mode === 'standard' ? '35图常驻大房间' : (rm.mode === 'demo' ? '练习训练房' : '11图快速小房间') }})
+              </span>
             </td>
             <td class="b3">
               <span :class="rm.phase === 'ended' ? 'red b' : 'clan'">{{ rm.restrictStage }}/{{ rm.maxRestrictStages }}禁 ({{ rm.phase }})</span>
               · {{ rm.weatherName }}
+              <span v-if="rm.phase === 'ended' && (rm.nextStartSec ?? 0) > 0" class="yellow ml-1">
+                (下局 {{ Math.ceil(rm.nextStartSec ?? 0) }}s)
+              </span>
+              <span v-else-if="rm.phase === 'ended' && (rm.autoCloseSec ?? 0) > 0" class="red ml-1">
+                (自动销毁 {{ Math.ceil(rm.autoCloseSec ?? 0) }}s)
+              </span>
             </td>
             <td class="b3 font-mono">{{ rm.restrictedCount }}/{{ rm.totalMaps }}</td>
             <td class="b3 font-mono">{{ rm.alivePlayers }}/{{ rm.validPlayers }} ({{ rm.onlineSubscribers }}在线)</td>
             <td class="b3 space-x-1">
               <button type="button" class="dts-classic-btn yellow" :disabled="rm.phase === 'ended'" @click="advanceRoom(rm.id)">推进禁区</button>
               <button type="button" class="dts-classic-btn" @click="resetRoom(rm.id)">重置 0禁</button>
-              <button type="button" class="dts-classic-btn red" :disabled="(data?.rooms.length ?? 0) <= 1" @click="deleteRoom(rm.id)">销毁</button>
+              <button type="button" class="dts-classic-btn red" :disabled="rm.permanent || (data?.rooms.length ?? 0) <= 1" @click="deleteRoom(rm.id)">销毁</button>
             </td>
           </tr>
         </tbody>

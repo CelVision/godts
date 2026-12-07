@@ -147,7 +147,7 @@
         "n",
         "v"
       ],
-      "behaviorId": "passive_misc",
+      "behaviorId": "util_trap_deploy",
       "tags": [
         "name:❀矢车菊的回忆❀"
       ]
@@ -164,7 +164,7 @@
         "n",
         "v"
       ],
-      "behaviorId": "passive_misc",
+      "behaviorId": "util_trap_deploy",
       "tags": [
         "name:♪臻蓝之愿♪"
       ]
@@ -181,7 +181,7 @@
         "n",
         "v"
       ],
-      "behaviorId": "passive_misc",
+      "behaviorId": "util_trap_deploy",
       "tags": [
         "name:♫钴蓝之灵♫"
       ]

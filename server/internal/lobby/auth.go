@@ -291,35 +291,5 @@ func (s *Server) handleMe(w http.ResponseWriter, r *http.Request) {
 }
 
 func (s *Server) handleUpdateProfile(w http.ResponseWriter, r *http.Request) {
-	if r.Method != http.MethodPost {
-		writeJSON(w, http.StatusMethodNotAllowed, map[string]any{"error": "method not allowed"})
-		return
-	}
-	user, err := s.Auth.ExtractUser(r)
-	if err != nil {
-		writeJSON(w, http.StatusUnauthorized, map[string]any{"error": "未登录或令牌已失效"})
-		return
-	}
-	var req struct {
-		DisplayName string `json:"displayName"`
-		Avatar      string `json:"avatar"`
-	}
-	if err := json.NewDecoder(r.Body).Decode(&req); err != nil {
-		writeJSON(w, http.StatusBadRequest, map[string]any{"error": "请求格式错误"})
-		return
-	}
-	dn := strings.TrimSpace(req.DisplayName)
-	if dn == "" {
-		dn = user.DisplayName
-	}
-	av := strings.TrimSpace(req.Avatar)
-	if av == "" {
-		av = user.Avatar
-	}
-	if err := s.Store.UpdateUserProfile(r.Context(), user.ID, dn, av); err != nil {
-		writeJSON(w, http.StatusInternalServerError, map[string]any{"error": "保存资料失败"})
-		return
-	}
-	updated, _ := s.Store.GetUserByID(r.Context(), user.ID)
-	writeJSON(w, http.StatusOK, map[string]any{"user": updated})
+	s.saveProfileFromRequest(w, r)
 }

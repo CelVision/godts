@@ -44,7 +44,7 @@
       <template v-if="section === 'intro'">
         <div class="subtitle2 border-b border-[#2e5946] pb-1">一、游戏基础介绍与 2D 实时操纵指南</div>
         <p class="text-[13px]">
-          常磐大逃杀 2D 实时版保留原版多区探索、补给合成、禁区推进、社团专精与 NPC 首领对抗机制，并将战斗升级为 30Hz 实时 60m×60m 环形拓扑微操战场。
+          ACFUN大逃杀2D 保留原版多区探索、补给合成、禁区推进、社团专精与 NPC 首领对抗机制，并将战斗升级为 30Hz 实时 90m×90m 环形拓扑微操战场。
         </p>
 
         <table class="dts-table w-full text-center">
@@ -55,14 +55,14 @@
             <tr>
               <td class="b2">移动与位移</td>
               <td class="b3">WASD / 方向键移动；Space / Shift 触发社团身法位移</td>
-              <td class="b2">攻击与主动技</td>
-              <td class="b3">鼠标左键 / J 普攻（投系长按引导）；右键 / K 社团主动技</td>
+              <td class="b2">攻击与战术技</td>
+              <td class="b3">鼠标左键 / J 普攻（投系长按引导）；E 触发斩系偏折 / 爆系烟雾弹</td>
             </tr>
             <tr>
               <td class="b2">换弹与起爆</td>
-              <td class="b3">R 手动换弹；E 同步引爆已就绪遥控爆炸物</td>
+              <td class="b3">R 手动换弹；爆系鼠标右键同步起爆已就绪遥控爆炸物（其余五系右键暂空）</td>
               <td class="b2">探索与姿态</td>
-              <td class="b3">Q 切换四种战术姿态；F 开箱 / 拾取 / 摸尸；2~7 快捷使用</td>
+              <td class="b3">Ctrl 切换四种战术姿态；F 开箱 / 拾取 / 摸尸；2~7 快捷使用</td>
             </tr>
           </tbody>
         </table>
@@ -77,14 +77,14 @@
               <td class="b2">武器系</td>
               <td class="b2">代表社团</td>
               <td class="b2">身法位移</td>
-              <td class="b2">特殊主动</td>
+              <td class="b2">特殊操作 (E / 右键)</td>
               <td class="b2">武器匹配说明</td>
             </tr>
             <tr>
               <td class="b3 yellow b">殴 / 斩 / 投 / 射 / 爆 / 灵</td>
               <td class="b3">拳 / 剑 / 投 / 射 / 爆 / 灵 六大社团</td>
-              <td class="b3">冲刺 / 突进 / 疾跑 / 翻滚 / 潜行 / 相位</td>
-              <td class="b3">震晕 / 偏折 / 三连抛 / 狙击 / 烟幕 / 灵波</td>
+              <td class="b3">冲撞 / 突进 / 疾跑 / 翻滚 / 潜行 / 相位</td>
+              <td class="b3">斩：E 偏折；爆：E 烟雾弹 + 右键起爆；其余暂留空</td>
               <td class="b3 text-left">装备与本社团不匹配系别武器时，仍可使用基础攻击与基础地雷，但所有社团主动与被动将暂时禁用。</td>
             </tr>
           </tbody>
@@ -232,7 +232,7 @@
 
       <!-- 6. 伤害计算器 (/help/calculator) -->
       <template v-else-if="section === 'calculator'">
-        <div class="subtitle2 border-b border-[#2e5946] pb-1">PHPDTS-2D 战斗伤害预估计算器（页面框架）</div>
+        <div class="subtitle2 border-b border-[#2e5946] pb-1">ACFUN大逃杀2D 战斗伤害预估计算器（页面框架）</div>
         <table class="dts-table w-full max-w-[700px]">
           <tbody>
             <tr><td class="b1" colspan="4">攻防参数输入面板</td></tr>

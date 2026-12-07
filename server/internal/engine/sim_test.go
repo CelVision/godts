@@ -1215,3 +1215,43 @@ func TestFixedBagSlotsSmartPickupSwapAndAfkKill(t *testing.T) {
 		t.Fatalf("expected session status inactive after AFK execution, got %+v", stEnd)
 	}
 }
+
+func TestClubActiveSkillsRefactoredOnlyWKAndWD(t *testing.T) {
+	gd := loadTestData(t)
+
+	// Clubs 1 (WP), 3 (WC), 4 (WG), 9 (WF) must have no active skill and ignore ActionActive cleanly
+	for _, cid := range []int{1, 3, 4, 9} {
+		w := engine.NewSimWorld(gd)
+		p := w.AddPlayer("noactive", "f_0.gif", cid)
+		before, _ := w.GetActorCopy(p)
+		w.SetInput(p, protocol.InputFrame{ActionBit: protocol.ActionActive})
+		w.Step(1)
+		after, _ := w.GetActorCopy(p)
+		snap, _, _ := w.BuildSnapshotFor(1, p)
+		if after.ActiveCD != 0 || after.SP != before.SP || len(snap.Projectiles) != 0 || len(snap.Slashes) != 0 {
+			t.Fatalf("club %d should have empty active skill, got actCD=%v sp=%d/%d proj=%d slash=%d",
+				cid, after.ActiveCD, after.SP, before.SP, len(snap.Projectiles), len(snap.Slashes))
+		}
+	}
+
+	// Club 2 (WK) active on E triggers deflect stance
+	wWK := engine.NewSimWorld(gd)
+	pWK := wWK.AddPlayer("slasher", "m_0.gif", 2)
+	wWK.SetInput(pWK, protocol.InputFrame{ActionBit: protocol.ActionActive})
+	wWK.Step(1)
+	wkCopy, _ := wWK.GetActorCopy(pWK)
+	if wkCopy.DeflectLeft <= 0 || wkCopy.ActiveCD <= 0 {
+		t.Fatalf("expected Club 2 WK active to trigger deflect and ActiveCD, got deflect=%v cd=%v", wkCopy.DeflectLeft, wkCopy.ActiveCD)
+	}
+
+	// Club 5 (WD) active on E spawns smoke bomb, while DetonateMines still detonates armed mines
+	wWD := engine.NewSimWorld(gd)
+	pWD := wWD.AddPlayer("bomber", "f_1.gif", 5)
+	wWD.SetInput(pWD, protocol.InputFrame{ActionBit: protocol.ActionActive})
+	wWD.Step(1)
+	wdCopy, _ := wWD.GetActorCopy(pWD)
+	snapWD, _, _ := wWD.BuildSnapshotFor(1, pWD)
+	if len(snapWD.Smokes) != 1 || wdCopy.ActiveCD <= 0 {
+		t.Fatalf("expected Club 5 WD active to spawn smoke bomb and trigger ActiveCD, got smokes=%d cd=%v", len(snapWD.Smokes), wdCopy.ActiveCD)
+	}
+}

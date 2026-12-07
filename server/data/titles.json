@@ -1,0 +1,1069 @@
+{
+    "version": "2.0",
+    "title2qiegao": 50,
+    "titles": [
+        {
+            "id": 0,
+            "name": "参展者",
+            "rarity": "grey",
+            "cssClass": "tgrey",
+            "flavor": "“参展者就是参加会展的人。你还记得自己是来参加动漫展的吧？”",
+            "unlockDesc": "开局自带",
+            "entryRewardDesc": "获得参加会展用的背包，替代校服",
+            "tooltip": "“参展者就是参加会展的人。你还记得自己是来参加动漫展的吧？”\n- 入场奖励：获得参加会展用的背包，替代校服\n- 获取方式：开局自带",
+            "entryBonus": {
+                "arb": "二次元漫展背包",
+                "arbk": "DB",
+                "arbe": 5,
+                "arbs": 5,
+                "arbsk": "^"
+            }
+        },
+        {
+            "id": 1,
+            "name": "幻想",
+            "rarity": "lime",
+            "cssClass": "tlime",
+            "flavor": "“……”",
+            "unlockDesc": "完成成就「永恒世界的住人」的阶段二「幻想世界的往人」",
+            "entryRewardDesc": "暂无",
+            "tooltip": "“……”\n- 入场奖励：暂无\n- 获取方式：完成成就「永恒世界的住人」的阶段二「幻想世界的往人」"
+        },
+        {
+            "id": 2,
+            "name": "流星",
+            "rarity": "clan",
+            "cssClass": "tclan",
+            "flavor": "“……”",
+            "unlockDesc": "完成成就「永恒世界的住人」的阶段三「永恒的覆唱」",
+            "entryRewardDesc": "暂无",
+            "tooltip": "“……”\n- 入场奖励：暂无\n- 获取方式：完成成就「永恒世界的住人」的阶段三「永恒的覆唱」"
+        },
+        {
+            "id": 3,
+            "name": "黑客",
+            "rarity": "grey",
+            "cssClass": "tgrey"
+        },
+        {
+            "id": 4,
+            "name": "最后一步",
+            "rarity": "grey",
+            "cssClass": "tgrey"
+        },
+        {
+            "id": 5,
+            "name": "越红者",
+            "rarity": "lime",
+            "cssClass": "tlime",
+            "flavor": "“……”",
+            "unlockDesc": "完成成就「冒烟突火」的阶段二「红杀将军」",
+            "entryRewardDesc": "获得一把红杀训练用的铁剑",
+            "tooltip": "“……”\n- 入场奖励：获得一把红杀训练用的铁剑\n- 获取方式：完成成就「冒烟突火」的阶段二「红杀将军」",
+            "entryBonus": {
+                "itm6": "红杀铁剑",
+                "itmk6": "WK",
+                "itme6": 60,
+                "itms6": 30,
+                "itmsk6": "N"
+            }
+        },
+        {
+            "id": 6,
+            "name": "跨过彩虹",
+            "rarity": "clan",
+            "cssClass": "tclan",
+            "flavor": "“……”",
+            "unlockDesc": "完成成就「深度冻结」的阶段二「跨过彩虹」",
+            "entryRewardDesc": "获得一本奇怪的书，蓝凝似乎很喜欢它",
+            "tooltip": "“……”\n- 入场奖励：获得一本奇怪的书，蓝凝似乎很喜欢它\n- 获取方式：完成成就「深度冻结」的阶段二「跨过彩虹」",
+            "entryBonus": {
+                "itm6": "AZURE RONDO模样的杏仁豆腐",
+                "itmk6": "WF",
+                "itme6": 233,
+                "itms6": 9,
+                "itmsk6": "d"
+            }
+        },
+        {
+            "id": 7,
+            "name": "树形图",
+            "rarity": "grey",
+            "cssClass": "tgrey"
+        },
+        {
+            "id": 8,
+            "name": "TERRA",
+            "rarity": "lime",
+            "cssClass": "tlime",
+            "flavor": "“……”",
+            "unlockDesc": "完成成就「篝火的引导」的阶段二「世界的树形图」",
+            "entryRewardDesc": "获得篝酱曾经用过的奇妙武器",
+            "tooltip": "“……”\n- 入场奖励：获得篝酱曾经用过的奇妙武器\n- 获取方式：完成成就「篝火的引导」的阶段二「世界的树形图」",
+            "entryBonus": {
+                "itm6": "篝酱的奇迹☆胶带～棍",
+                "itmk6": "WP",
+                "itme6": 42,
+                "itms6": 300,
+                "itmsk6": "dej"
+            }
+        },
+        {
+            "id": 9,
+            "name": "素描本",
+            "rarity": "grey",
+            "cssClass": "tgrey"
+        },
+        {
+            "id": 10,
+            "name": "未来战士",
+            "rarity": "grey",
+            "cssClass": "tgrey"
+        },
+        {
+            "id": 11,
+            "name": "寻星者",
+            "rarity": "magenta",
+            "cssClass": "tmagenta",
+            "flavor": "“过去的寻星者，今日的领航星。”",
+            "unlockDesc": "完成成就「寻星急袭」",
+            "entryRewardDesc": "获得额外斩系熟练，装备武器『寻星勇者』",
+            "tooltip": "“过去的寻星者，今日的领航星。”\n- 入场奖励：获得额外斩系熟练，装备武器『寻星勇者』\n- 获取方式：完成成就「寻星急袭」",
+            "entryBonus": {
+                "wk": "[:+=:]50",
+                "wep": "『寻星勇者』",
+                "wepk": "WK",
+                "wepe": 90,
+                "weps": 35,
+                "wepsk": "d"
+            }
+        },
+        {
+            "id": 12,
+            "name": "寂静洪流",
+            "rarity": "grey",
+            "cssClass": "tgrey"
+        },
+        {
+            "id": 13,
+            "name": "l33t",
+            "rarity": "magenta",
+            "cssClass": "tmagenta",
+            "flavor": "“l33t是什么意思？”",
+            "unlockDesc": "完成成就「233MAX」",
+            "entryRewardDesc": "获得KEY弹大礼包，可以通过合成来获得真货",
+            "tooltip": "“l33t是什么意思？”\n- 入场奖励：获得KEY弹大礼包，可以通过合成来获得真货\n- 获取方式：完成成就「233MAX」",
+            "entryBonus": {
+                "itm1": "键 希望弹模样的杏仁豆腐",
+                "itmk1": "WC",
+                "itme1": 500,
+                "itms1": 1,
+                "itmsk1": "z",
+                "itm2": "键 燃烧弹模样的杏仁豆腐",
+                "itmk2": "WF",
+                "itme2": 500,
+                "itms2": 1,
+                "itmsk2": "z",
+                "itm3": "键 生命弹模样的杏仁豆腐",
+                "itmk3": "WG",
+                "itme3": 500,
+                "itms3": 1,
+                "itmsk3": "z",
+                "itm4": "键 未来弹模样的杏仁豆腐",
+                "itmk4": "WP",
+                "itme4": 500,
+                "itms4": 1,
+                "itmsk4": "z",
+                "itm5": "键 催泪弹模样的杏仁豆腐",
+                "itmk5": "WD",
+                "itme5": 500,
+                "itms5": 1,
+                "itmsk5": "z",
+                "itm6": "键 旅途弹模样的杏仁豆腐",
+                "itmk6": "WK",
+                "itme6": 500,
+                "itms6": 1,
+                "itmsk6": "z"
+            }
+        },
+        {
+            "id": 14,
+            "name": "赌玉狂魔",
+            "rarity": "magenta",
+            "cssClass": "tmagenta",
+            "flavor": "“马有四条腿，少一条不打紧。”",
+            "unlockDesc": "完成成就「真名解放」",
+            "entryRewardDesc": "牺牲了腿，获得了更多金钱",
+            "tooltip": "“马有四条腿，少一条不打紧。”\n- 入场奖励：牺牲了腿，获得了更多金钱\n- 获取方式：完成成就「真名解放」",
+            "entryBonus": {
+                "money": "[:+=:]3210",
+                "wep": "增殖之腿",
+                "wepk": "WCP",
+                "wepe": 10,
+                "weps": "∞",
+                "wepsk": "d",
+                "arf": "腿？",
+                "arfk": "DF",
+                "arfe": 9,
+                "arfs": 19,
+                "arfsk": "VxK"
+            }
+        },
+        {
+            "id": 15,
+            "name": "时代眼泪",
+            "rarity": "grey",
+            "cssClass": "tgrey"
+        },
+        {
+            "id": 16,
+            "name": "卸腿者",
+            "rarity": "grey",
+            "cssClass": "tgrey"
+        },
+        {
+            "id": 17,
+            "name": "吉祥物",
+            "rarity": "grey",
+            "cssClass": "tgrey"
+        },
+        {
+            "id": 18,
+            "name": "替天行道",
+            "rarity": "grey",
+            "cssClass": "tgrey"
+        },
+        {
+            "id": 19,
+            "name": "美食家",
+            "rarity": "lime",
+            "cssClass": "tlime",
+            "flavor": "“虽然他吃的大部分都是糊糊。”",
+            "unlockDesc": "完成成就「及时补给」的阶段二「衣食无忧」",
+            "entryRewardDesc": "开局携带更好的补给……应该是这样吧？",
+            "tooltip": "“虽然他吃的大部分都是糊糊。”\n- 入场奖励：开局携带更好的补给……应该是这样吧？\n- 获取方式：完成成就「及时补给」的阶段二「衣食无忧」",
+            "entryBonus": {
+                "itm1": "裱花布里欧修",
+                "itmk1": "HH",
+                "itme1": 255,
+                "itms1": 10,
+                "itmsk1": "z",
+                "itm2": "埃斯卡依云斐济水",
+                "itmk2": "HS",
+                "itme2": 255,
+                "itms2": 20,
+                "itmsk2": "z",
+                "itm5": "强效西柚汁",
+                "itmk5": "HB",
+                "itme5": 127,
+                "itms5": 15,
+                "itmsk5": "z"
+            }
+        },
+        {
+            "id": 20,
+            "name": "补给掠夺者",
+            "rarity": "clan",
+            "cssClass": "tclan",
+            "flavor": "“糊糊不能吃吗？”",
+            "unlockDesc": "完成成就「及时补给」的阶段三「奥义很爽」",
+            "entryRewardDesc": "暂无",
+            "tooltip": "“糊糊不能吃吗？”\n- 入场奖励：暂无\n- 获取方式：完成成就「及时补给」的阶段三「奥义很爽」"
+        },
+        {
+            "id": 21,
+            "name": "神农",
+            "rarity": "grey",
+            "cssClass": "tgrey"
+        },
+        {
+            "id": 22,
+            "name": "贝爷",
+            "rarity": "grey",
+            "cssClass": "tgrey"
+        },
+        {
+            "id": 23,
+            "name": "热血机师",
+            "rarity": "grey",
+            "cssClass": "tgrey"
+        },
+        {
+            "id": 24,
+            "name": "殴系爱好者",
+            "rarity": "lime",
+            "cssClass": "tlime",
+            "flavor": "“殴系到底有什么武器用？冰棍棒吗？”",
+            "unlockDesc": "暂无",
+            "entryRewardDesc": "获得额外的殴系熟练度，并自带称号卡",
+            "tooltip": "“殴系到底有什么武器用？冰棍棒吗？”\n- 入场奖励：获得额外的殴系熟练度，并自带称号卡\n- 获取方式：暂无",
+            "entryBonus": {
+                "wp": "[:+=:]50",
+                "itm6": "「街头霸王」称号卡",
+                "itmk6": "ZB",
+                "itme6": 1,
+                "itms6": 1,
+                "itmsk6": ""
+            }
+        },
+        {
+            "id": 25,
+            "name": "苍蓝之光",
+            "rarity": "grey",
+            "cssClass": "tgrey"
+        },
+        {
+            "id": 26,
+            "name": "斩系爱好者",
+            "rarity": "lime",
+            "cssClass": "tlime",
+            "flavor": "“斩系爱好者已经濒临灭绝。”",
+            "unlockDesc": "暂无",
+            "entryRewardDesc": "获得额外的斩系熟练度，并自带称号卡",
+            "tooltip": "“斩系爱好者已经濒临灭绝。”\n- 入场奖励：获得额外的斩系熟练度，并自带称号卡\n- 获取方式：暂无",
+            "entryBonus": {
+                "wk": "[:+=:]50",
+                "itm6": "「见敌必斩」称号卡",
+                "itmk6": "ZB",
+                "itme6": 2,
+                "itms6": 1,
+                "itmsk6": ""
+            }
+        },
+        {
+            "id": 27,
+            "name": "合二为一",
+            "rarity": "grey",
+            "cssClass": "tgrey"
+        },
+        {
+            "id": 28,
+            "name": "钥刃大师",
+            "rarity": "grey",
+            "cssClass": "tgrey"
+        },
+        {
+            "id": 29,
+            "name": "勇闯仙境",
+            "rarity": "grey",
+            "cssClass": "tgrey"
+        },
+        {
+            "id": 30,
+            "name": "射系爱好者",
+            "rarity": "lime",
+            "cssClass": "tlime",
+            "flavor": "“「掠夺」使红暮获得了997元！”",
+            "unlockDesc": "暂无",
+            "entryRewardDesc": "获得额外的射系熟练度，并自带称号卡",
+            "tooltip": "“「掠夺」使红暮获得了997元！”\n- 入场奖励：获得额外的射系熟练度，并自带称号卡\n- 获取方式：暂无",
+            "entryBonus": {
+                "wg": "[:+=:]50",
+                "itm6": "「狙击鹰眼」称号卡",
+                "itmk6": "ZB",
+                "itme6": 4,
+                "itms6": 1,
+                "itmsk6": ""
+            }
+        },
+        {
+            "id": 31,
+            "name": "黑洞边缘",
+            "rarity": "grey",
+            "cssClass": "tgrey"
+        },
+        {
+            "id": 32,
+            "name": "重枪爱好者",
+            "rarity": "grey",
+            "cssClass": "tgrey"
+        },
+        {
+            "id": 33,
+            "name": "光的道路",
+            "rarity": "grey",
+            "cssClass": "tgrey"
+        },
+        {
+            "id": 34,
+            "name": "决斗者",
+            "rarity": "grey",
+            "cssClass": "tgrey"
+        },
+        {
+            "id": 35,
+            "name": "加速同调",
+            "rarity": "grey",
+            "cssClass": "tgrey"
+        },
+        {
+            "id": 36,
+            "name": "聚集的祈愿",
+            "rarity": "grey",
+            "cssClass": "tgrey"
+        },
+        {
+            "id": 37,
+            "name": "平和之心",
+            "rarity": "grey",
+            "cssClass": "tgrey"
+        },
+        {
+            "id": 38,
+            "name": "投系爱好者",
+            "rarity": "lime",
+            "cssClass": "tlime",
+            "flavor": "“小黄有点弱了，削下红莲龙吧！”",
+            "unlockDesc": "暂无",
+            "entryRewardDesc": "获得额外的投系熟练度，并自带称号卡",
+            "tooltip": "“小黄有点弱了，削下红莲龙吧！”\n- 入场奖励：获得额外的投系熟练度，并自带称号卡\n- 获取方式：暂无",
+            "entryBonus": {
+                "wc": "[:+=:]50",
+                "itm6": "「灌篮高手」称号卡",
+                "itmk6": "ZB",
+                "itme6": 3,
+                "itms6": 1,
+                "itmsk6": ""
+            }
+        },
+        {
+            "id": 39,
+            "name": "红烧天堂",
+            "rarity": "grey",
+            "cssClass": "tgrey"
+        },
+        {
+            "id": 40,
+            "name": "爆系爱好者",
+            "rarity": "lime",
+            "cssClass": "tlime",
+            "flavor": "“体力恢复\t桔黄色的果酱 150/249”",
+            "unlockDesc": "暂无",
+            "entryRewardDesc": "获得额外的爆系熟练度，并自带称号卡",
+            "tooltip": "“体力恢复\t桔黄色的果酱 150/249”\n- 入场奖励：获得额外的爆系熟练度，并自带称号卡\n- 获取方式：暂无",
+            "entryBonus": {
+                "wd": "[:+=:]50",
+                "itm6": "「拆弹专家」称号卡",
+                "itmk6": "ZB",
+                "itme6": 5,
+                "itms6": 1,
+                "itmsk6": ""
+            }
+        },
+        {
+            "id": 41,
+            "name": "★刷刷刷★",
+            "rarity": "grey",
+            "cssClass": "tgrey"
+        },
+        {
+            "id": 42,
+            "name": "★啪啪啪★",
+            "rarity": "grey",
+            "cssClass": "tgrey"
+        },
+        {
+            "id": 43,
+            "name": "皇家烈焰",
+            "rarity": "grey",
+            "cssClass": "tgrey"
+        },
+        {
+            "id": 44,
+            "name": "灵系爱好者",
+            "rarity": "lime",
+            "cssClass": "tlime",
+            "flavor": "“其实他没有超能力。”",
+            "unlockDesc": "暂无",
+            "entryRewardDesc": "获得额外的灵系熟练度，并自带称号卡",
+            "tooltip": "“其实他没有超能力。”\n- 入场奖励：获得额外的灵系熟练度，并自带称号卡\n- 获取方式：暂无",
+            "entryBonus": {
+                "wf": "[:+=:]50",
+                "itm6": "「超能力者」称号卡",
+                "itmk6": "ZB",
+                "itme6": 9,
+                "itms6": 1,
+                "itmsk6": ""
+            }
+        },
+        {
+            "id": 45,
+            "name": "五行大师",
+            "rarity": "grey",
+            "cssClass": "tgrey"
+        },
+        {
+            "id": 46,
+            "name": "贤者之石",
+            "rarity": "grey",
+            "cssClass": "tgrey"
+        },
+        {
+            "id": 47,
+            "name": "知地利",
+            "rarity": "grey",
+            "cssClass": "tgrey"
+        },
+        {
+            "id": 48,
+            "name": "知人和",
+            "rarity": "grey",
+            "cssClass": "tgrey"
+        },
+        {
+            "id": 49,
+            "name": "混沌爱好者",
+            "rarity": "grey",
+            "cssClass": "tgrey"
+        },
+        {
+            "id": 50,
+            "name": "混沌的深渊",
+            "rarity": "grey",
+            "cssClass": "tgrey"
+        },
+        {
+            "id": 51,
+            "name": "棍棒爱好者",
+            "rarity": "grey",
+            "cssClass": "tgrey"
+        },
+        {
+            "id": 52,
+            "name": "无情打钉者",
+            "rarity": "grey",
+            "cssClass": "tgrey"
+        },
+        {
+            "id": 53,
+            "name": "磨刀爱好者",
+            "rarity": "grey",
+            "cssClass": "tgrey"
+        },
+        {
+            "id": 54,
+            "name": "无情磨刀者",
+            "rarity": "grey",
+            "cssClass": "tgrey"
+        },
+        {
+            "id": 55,
+            "name": "补丁爱好者",
+            "rarity": "grey",
+            "cssClass": "tgrey"
+        },
+        {
+            "id": 56,
+            "name": "无情补丁",
+            "rarity": "grey",
+            "cssClass": "tgrey"
+        },
+        {
+            "id": 57,
+            "name": "都市传说",
+            "rarity": "grey",
+            "cssClass": "tgrey"
+        },
+        {
+            "id": 58,
+            "name": "除错大师",
+            "rarity": "grey",
+            "cssClass": "tgrey"
+        },
+        {
+            "id": 59,
+            "name": "风驰电掣",
+            "rarity": "grey",
+            "cssClass": "tgrey"
+        },
+        {
+            "id": 60,
+            "name": "暴雷骤雨",
+            "rarity": "grey",
+            "cssClass": "tgrey"
+        },
+        {
+            "id": 61,
+            "name": "生存者",
+            "rarity": "grey",
+            "cssClass": "tgrey"
+        },
+        {
+            "id": 62,
+            "name": "生存大师",
+            "rarity": "grey",
+            "cssClass": "tgrey"
+        },
+        {
+            "id": 63,
+            "name": "实用主义者",
+            "rarity": "lime",
+            "cssClass": "tlime",
+            "flavor": "“润！”",
+            "unlockDesc": "完成成就「逃避可耻？」的阶段一",
+            "entryRewardDesc": "获得额外的全系熟练度，并自带能开出防具等物品的福袋",
+            "tooltip": "“润！”\n- 入场奖励：获得额外的全系熟练度，并自带能开出防具等物品的福袋\n- 获取方式：完成成就「逃避可耻？」的阶段一",
+            "entryBonus": {
+                "wp": "[:+=:]25",
+                "wk": "[:+=:]25",
+                "wc": "[:+=:]25",
+                "wd": "[:+=:]25",
+                "wg": "[:+=:]25",
+                "wf": "[:+=:]25",
+                "itm6": "SPECIAL TECH 「特选科技」",
+                "itmk6": "p0O1",
+                "itme6": 1,
+                "itms6": 1,
+                "itmsk6": ""
+            }
+        },
+        {
+            "id": 64,
+            "name": "现实主义者",
+            "rarity": "grey",
+            "cssClass": "tgrey"
+        },
+        {
+            "id": 65,
+            "name": "脚底抹油",
+            "rarity": "grey",
+            "cssClass": "tgrey"
+        },
+        {
+            "id": 66,
+            "name": "叶子钦定！",
+            "rarity": "lime",
+            "cssClass": "tlime",
+            "flavor": "“小叶子认为你做得对！”",
+            "unlockDesc": "完成成就「核爆全灭」的阶段二「麻烦制造机？」",
+            "entryRewardDesc": "获得「核子补给」",
+            "tooltip": "“小叶子认为你做得对！”\n- 入场奖励：获得「核子补给」\n- 获取方式：完成成就「核爆全灭」的阶段二「麻烦制造机？」",
+            "entryBonus": {
+                "itm5": "核子面包",
+                "itmk5": "HH",
+                "itme5": 237,
+                "itms5": 5,
+                "itmsk5": "",
+                "itm6": "核子矿泉水",
+                "itmk6": "HS",
+                "itme6": 237,
+                "itms6": 5,
+                "itmsk6": ""
+            }
+        },
+        {
+            "id": 67,
+            "name": "最后的荣光",
+            "rarity": "grey",
+            "cssClass": "tgrey"
+        },
+        {
+            "id": 68,
+            "name": "执念的焰火",
+            "rarity": "grey",
+            "cssClass": "tgrey"
+        },
+        {
+            "id": 69,
+            "name": "奇迹的篝火",
+            "rarity": "clan",
+            "cssClass": "tclan",
+            "flavor": "“这是我们的使命。”",
+            "unlockDesc": "完成成就「幻境解离」的阶段一",
+            "entryRewardDesc": "可以看见游戏中大部分骰子的结果",
+            "tooltip": "“这是我们的使命。”\n- 入场奖励：可以看见游戏中大部分骰子的结果\n- 获取方式：完成成就「幻境解离」的阶段一"
+        },
+        {
+            "id": 70,
+            "name": "开路的明火",
+            "rarity": "grey",
+            "cssClass": "tgrey"
+        },
+        {
+            "id": 71,
+            "name": "挑战者",
+            "rarity": "grey",
+            "cssClass": "tgrey"
+        },
+        {
+            "id": 72,
+            "name": "超越自我",
+            "rarity": "grey",
+            "cssClass": "tgrey"
+        },
+        {
+            "id": 73,
+            "name": "超越人类",
+            "rarity": "grey",
+            "cssClass": "tgrey"
+        },
+        {
+            "id": 74,
+            "name": "元素大师",
+            "rarity": "grey",
+            "cssClass": "tgrey"
+        },
+        {
+            "id": 75,
+            "name": "二度打",
+            "rarity": "grey",
+            "cssClass": "tgrey"
+        },
+        {
+            "id": 76,
+            "name": "G.D.M",
+            "rarity": "grey",
+            "cssClass": "tgrey"
+        },
+        {
+            "id": 77,
+            "name": "黄雀在此",
+            "rarity": "grey",
+            "cssClass": "tgrey"
+        },
+        {
+            "id": 78,
+            "name": "猫咪在这！",
+            "rarity": "grey",
+            "cssClass": "tgrey"
+        },
+        {
+            "id": 79,
+            "name": "大侠无名",
+            "rarity": "grey",
+            "cssClass": "tgrey"
+        },
+        {
+            "id": 80,
+            "name": "极轻很轻",
+            "rarity": "grey",
+            "cssClass": "tgrey"
+        },
+        {
+            "id": 81,
+            "name": "下毒党的希望",
+            "rarity": "grey",
+            "cssClass": "tgrey"
+        },
+        {
+            "id": 82,
+            "name": "下毒党的荣光",
+            "rarity": "grey",
+            "cssClass": "tgrey"
+        },
+        {
+            "id": 83,
+            "name": "下雷党的希望",
+            "rarity": "grey",
+            "cssClass": "tgrey"
+        },
+        {
+            "id": 84,
+            "name": "下雷党的荣光",
+            "rarity": "grey",
+            "cssClass": "tgrey"
+        },
+        {
+            "id": 85,
+            "name": "删除！",
+            "rarity": "grey",
+            "cssClass": "tgrey"
+        },
+        {
+            "id": 86,
+            "name": "风纪委员",
+            "rarity": "grey",
+            "cssClass": "tgrey"
+        },
+        {
+            "id": 87,
+            "name": "风卷的象征",
+            "rarity": "grey",
+            "cssClass": "tgrey"
+        },
+        {
+            "id": 88,
+            "name": "勤奋好学",
+            "rarity": "grey",
+            "cssClass": "tgrey"
+        },
+        {
+            "id": 89,
+            "name": "提高水平",
+            "rarity": "grey",
+            "cssClass": "tgrey"
+        },
+        {
+            "id": 90,
+            "name": "复仇者",
+            "rarity": "grey",
+            "cssClass": "tgrey"
+        },
+        {
+            "id": 91,
+            "name": "裁决者",
+            "rarity": "grey",
+            "cssClass": "tgrey"
+        },
+        {
+            "id": 92,
+            "name": "城堡",
+            "rarity": "grey",
+            "cssClass": "tgrey"
+        },
+        {
+            "id": 93,
+            "name": "海豹杀手",
+            "rarity": "grey",
+            "cssClass": "tgrey"
+        },
+        {
+            "id": 94,
+            "name": "上帝之鞭",
+            "rarity": "grey",
+            "cssClass": "tgrey"
+        },
+        {
+            "id": 95,
+            "name": "键·四季赞歌",
+            "rarity": "grey",
+            "cssClass": "tgrey"
+        },
+        {
+            "id": 96,
+            "name": "★一发逆转！★",
+            "rarity": "grey",
+            "cssClass": "tgrey"
+        },
+        {
+            "id": 97,
+            "name": "『ＥＸ』",
+            "rarity": "grey",
+            "cssClass": "tgrey"
+        },
+        {
+            "id": 98,
+            "name": "剑圣",
+            "rarity": "grey",
+            "cssClass": "tgrey"
+        },
+        {
+            "id": 99,
+            "name": "R.T.S",
+            "rarity": "grey",
+            "cssClass": "tgrey"
+        },
+        {
+            "id": 100,
+            "name": "✦约定的铁胃✦",
+            "rarity": "grey",
+            "cssClass": "tgrey"
+        },
+        {
+            "id": 101,
+            "name": "✦空真理✦",
+            "rarity": "grey",
+            "cssClass": "tgrey"
+        },
+        {
+            "id": 102,
+            "name": "✦光坂最强✦",
+            "rarity": "grey",
+            "cssClass": "tgrey"
+        },
+        {
+            "id": 103,
+            "name": "✦ＬＢ的羁绊✦",
+            "rarity": "grey",
+            "cssClass": "tgrey"
+        },
+        {
+            "id": 104,
+            "name": "✦莫非无敌✦",
+            "rarity": "grey",
+            "cssClass": "tgrey"
+        },
+        {
+            "id": 105,
+            "name": "KEY男",
+            "rarity": "grey",
+            "cssClass": "tgrey"
+        },
+        {
+            "id": 106,
+            "name": "哲学家",
+            "rarity": "grey",
+            "cssClass": "tgrey"
+        },
+        {
+            "id": 107,
+            "name": "铁头",
+            "rarity": "grey",
+            "cssClass": "tgrey"
+        },
+        {
+            "id": 108,
+            "name": "神触",
+            "rarity": "grey",
+            "cssClass": "tgrey"
+        },
+        {
+            "id": 109,
+            "name": "银之键",
+            "rarity": "grey",
+            "cssClass": "tgrey"
+        },
+        {
+            "id": 110,
+            "name": "前向星",
+            "rarity": "grey",
+            "cssClass": "tgrey"
+        },
+        {
+            "id": 111,
+            "name": "百变魔法使",
+            "rarity": "grey",
+            "cssClass": "tgrey"
+        },
+        {
+            "id": 112,
+            "name": "换装迷宫",
+            "rarity": "grey",
+            "cssClass": "tgrey"
+        },
+        {
+            "id": 113,
+            "name": "四面骰",
+            "rarity": "grey",
+            "cssClass": "tgrey"
+        },
+        {
+            "id": 114,
+            "name": "大只佬",
+            "rarity": "grey",
+            "cssClass": "tgrey"
+        },
+        {
+            "id": 115,
+            "name": "草木飞花",
+            "rarity": "grey",
+            "cssClass": "tgrey"
+        },
+        {
+            "id": 116,
+            "name": "手下留情",
+            "rarity": "grey",
+            "cssClass": "tgrey"
+        },
+        {
+            "id": 117,
+            "name": "LOOP",
+            "rarity": "grey",
+            "cssClass": "tgrey"
+        },
+        {
+            "id": 118,
+            "name": "虚拟体",
+            "rarity": "grey",
+            "cssClass": "tgrey"
+        },
+        {
+            "id": 119,
+            "name": "Daemon",
+            "rarity": "grey",
+            "cssClass": "tgrey"
+        },
+        {
+            "id": 120,
+            "name": "弱子",
+            "rarity": "magenta",
+            "cssClass": "tmagenta",
+            "img": "/img/nicktest.png",
+            "entryBonus": {
+                "clbpara": {
+                    "cheater": 1
+                }
+            }
+        },
+        {
+            "id": 6001,
+            "name": "Lv.1 柠檬水",
+            "rarity": "lime",
+            "cssClass": "tlime",
+            "flavor": "“这个游戏以前其实有过留言板系统。”",
+            "unlockDesc": "在官方讨论区参与了第一期意见征询活动",
+            "entryRewardDesc": "暂无",
+            "tooltip": "“这个游戏以前其实有过留言板系统。”\n- 入场奖励：暂无\n- 获取方式：在官方讨论区参与了第一期意见征询活动"
+        },
+        {
+            "id": 6002,
+            "name": "Lv.2 柠檬水",
+            "rarity": "lime",
+            "cssClass": "tlime",
+            "flavor": "“后来它变成了小广告系统。”",
+            "unlockDesc": "在官方讨论区参与了第一期意见征询活动，并提供了被采纳的建议",
+            "entryRewardDesc": "暂无",
+            "tooltip": "“后来它变成了小广告系统。”\n- 入场奖励：暂无\n- 获取方式：在官方讨论区参与了第一期意见征询活动，并提供了被采纳的建议"
+        },
+        {
+            "id": 7771,
+            "name": "Lv.1 昆虫学者",
+            "rarity": "lime",
+            "cssClass": "tlime",
+            "flavor": "“他很擅长鉴定网络热门昆虫。”",
+            "unlockDesc": "帮助开发团队捉住了 1 只 bug",
+            "entryRewardDesc": "暂无",
+            "tooltip": "“他很擅长鉴定网络热门昆虫。”\n- 入场奖励：暂无\n- 获取方式：帮助开发团队捉住了 1 只 bug"
+        },
+        {
+            "id": 7772,
+            "name": "Lv.2 昆虫专家",
+            "rarity": "clan",
+            "cssClass": "tclan",
+            "flavor": "“他已经不再满足于只鉴定昆虫了。”",
+            "unlockDesc": "帮助开发团队捉住了 5 只 bug",
+            "entryRewardDesc": "暂无",
+            "tooltip": "“他已经不再满足于只鉴定昆虫了。”\n- 入场奖励：暂无\n- 获取方式：帮助开发团队捉住了 5 只 bug"
+        },
+        {
+            "id": 7773,
+            "name": "Lv.3 鸟类学者",
+            "rarity": "lime",
+            "cssClass": "tlime",
+            "flavor": "“鸽子汤就是用鸽子做的汤，要做鸽子汤，首先要将生姜切成……”",
+            "unlockDesc": "帮助开发团队捉住了 10 只 bug",
+            "entryRewardDesc": "暂无",
+            "tooltip": "“鸽子汤就是用鸽子做的汤，要做鸽子汤，首先要将生姜切成……”\n- 入场奖励：暂无\n- 获取方式：帮助开发团队捉住了 10 只 bug"
+        },
+        {
+            "id": 7774,
+            "name": "Lv.4 鸟类专家",
+            "rarity": "clan",
+            "cssClass": "tclan",
+            "flavor": "“我是小八哥、我是你……”",
+            "unlockDesc": "帮助开发团队捉住了 15 只 bug",
+            "entryRewardDesc": "暂无",
+            "tooltip": "“我是小八哥、我是你……”\n- 入场奖励：暂无\n- 获取方式：帮助开发团队捉住了 15 只 bug"
+        },
+        {
+            "id": 7775,
+            "name": "Lv.5 语言学者",
+            "rarity": "magenta",
+            "cssClass": "tmagenta",
+            "flavor": "“文字，是句读的韵律，是魔法的咒语。”",
+            "unlockDesc": "帮助开发团队捉住了 30 只 bug",
+            "entryRewardDesc": "暂无",
+            "tooltip": "“文字，是句读的韵律，是魔法的咒语。”\n- 入场奖励：暂无\n- 获取方式：帮助开发团队捉住了 30 只 bug"
+        },
+        {
+            "id": 7776,
+            "name": "Lv.6 语言学家",
+            "rarity": "magenta",
+            "cssClass": "tmagenta",
+            "flavor": "“文字，使愚者千虑，供智者隐喻。”",
+            "unlockDesc": "帮助开发团队捉住了 50 只 bug",
+            "entryRewardDesc": "暂无",
+            "tooltip": "“文字，使愚者千虑，供智者隐喻。”\n- 入场奖励：暂无\n- 获取方式：帮助开发团队捉住了 50 只 bug"
+        }
+    ]
+}

@@ -31,6 +31,98 @@ func applyClubStarterProficiency(a *Actor) {
 	}
 }
 
+// AttachClubLocked mounts clubID onto actor a without replacing equipped gear.
+// Shared by base in-match dropdown selection and future advanced/special club transitions.
+func (w *SimWorld) AttachClubLocked(a *Actor, clubID int, source string) error {
+	if a == nil {
+		return fmt.Errorf("actor is nil")
+	}
+	club := w.gd.ClubsByID[clubID]
+	if club == nil {
+		return fmt.Errorf("未知社团 ID: %d", clubID)
+	}
+	a.ClubID = clubID
+	a.IsCharging = false
+	a.ChargeElapsed = 0
+	a.DashLeft = 0
+	a.PhaseLeft = 0
+	a.PhaseWindup = 0
+	a.RollLeft = 0
+	a.SprintAccel = 0
+	a.IsSprinting = false
+	a.IsStealthing = false
+	a.ArmedSkillID = ""
+	a.PendingAtkSkill = ""
+	initActorSkillDefaults(a)
+	applyClubStarterProficiency(a)
+
+	bonusText := ""
+	switch clubID {
+	case 1:
+		bonusText = "殴熟 +50"
+	case 2:
+		bonusText = "斩熟 +50"
+	case 3:
+		bonusText = "投熟 +50"
+	case 4:
+		bonusText = "射熟 +50"
+	case 5:
+		bonusText = "爆熟 +50"
+	case 9:
+		bonusText = "灵熟 +40"
+	}
+
+	wepKey := w.equippedWeaponKey(a)
+	matchHint := ""
+	if club.PrimaryWeaponKey != "" {
+		if w.isClubWeaponMatched(a) {
+			matchHint = fmt.Sprintf("当前主手（%s）完全契合，社团技能树已激活！", WeaponKeyLabel(wepKey))
+		} else {
+			matchHint = fmt.Sprintf("提示：该社团专精%s（当前主手为%s，切换契合武器即可激活社团技）。", WeaponKeyLabel(club.PrimaryWeaponKey), WeaponKeyLabel(wepKey))
+		}
+	}
+	tierLabel := "基础社团"
+	switch club.EffectiveTier() {
+	case "advanced":
+		tierLabel = "上级社团"
+	case "special":
+		tierLabel = "特殊社团"
+	}
+	if !a.IsBot {
+		if bonusText != "" {
+			w.pushLog(a.ID, "system", fmt.Sprintf("成功挂载%s「%s」（%s）。%s", tierLabel, club.Name, bonusText, matchHint))
+		} else {
+			w.pushLog(a.ID, "system", fmt.Sprintf("成功挂载%s「%s」。%s", tierLabel, club.Name, matchHint))
+		}
+	}
+	_ = source
+	return nil
+}
+
+// SelectClub attaches a base selectable club to an unclubbed actor (ClubID == 0) in-match.
+func (w *SimWorld) SelectClub(id uint64, clubID int) bool {
+	w.mu.Lock()
+	defer w.mu.Unlock()
+	a, ok := w.actors[id]
+	if !ok || !a.Alive {
+		return false
+	}
+	if a.ClubID != 0 {
+		w.pushLog(id, "system", "社团选择失败：已挂载社团后无法直接更改（上级或特殊社团需通过局内特定条件或道具转换）。")
+		return false
+	}
+	if clubID <= 0 {
+		w.pushLog(id, "system", "请选择一个有效的社团。")
+		return false
+	}
+	club := w.gd.ClubsByID[clubID]
+	if club == nil || !club.IsBaseSelectable() {
+		w.pushLog(id, "system", "社团选择非法或当前不可直接挂载该社团！")
+		return false
+	}
+	return w.AttachClubLocked(a, clubID, "select") == nil
+}
+
 func initActorSkillDefaults(a *Actor) {
 	if a == nil {
 		return
@@ -239,7 +331,7 @@ func (w *SimWorld) UpgradeSkill(id uint64, skillID string) {
 	if club == nil {
 		return
 	}
-	if skillID != club.Mobility.ID && skillID != club.Passive.ID && skillID != club.Active.ID {
+	if skillID == "" || (skillID != club.Mobility.ID && skillID != club.Passive.ID && (club.Active.ID == "" || skillID != club.Active.ID)) {
 		w.pushLog(id, "system", fmt.Sprintf("技能 %s 不属于当前社团。", skillID))
 		return
 	}

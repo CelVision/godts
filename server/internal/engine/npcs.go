@@ -70,7 +70,7 @@ func NpcTypeName(typeID int) string {
 
 func isSentinelNpcType(typeID int) bool {
 	switch typeID {
-	case 1, 4, 7, 9, 13, 20, 21, 22, 26, 88, 92:
+	case 1, 4, 7, 9, 13, 19, 20, 21, 22, 26, 88, 92:
 		return true
 	default:
 		return false
@@ -283,10 +283,10 @@ func (w *SimWorld) spawnNpcFromDef(mapID int, def *config.NpcDef, x, y float64) 
 		att = 20
 		defStat = 18
 	default:
-		if def.AIProfile.Tier != "" {
-			tier = def.AIProfile.Tier
-		} else if def.TypeID == 1 || def.TypeID == 88 {
+		if def.TypeID == 1 || def.TypeID == 4 || def.TypeID == 7 || def.TypeID == 9 || def.TypeID == 12 || def.TypeID == 19 || def.TypeID == 88 {
 			tier = "boss"
+		} else if def.AIProfile.Tier != "" {
+			tier = def.AIProfile.Tier
 		}
 		if def.Stats.MaxHP > 0 {
 			hp = def.Stats.MaxHP
@@ -454,10 +454,10 @@ func (w *SimWorld) randNpcOpenMapLocked(avoidDeep, onlyCurrentlyOpen bool) (int,
 }
 
 // spawnInitialWave seeds Stage 0 (0禁):
-// - In quick mode: mirrors legacy npcdict spawn_npc_all (map_plan + spawn_rules init, Type 92 fireseeds deferred to DLC).
+// - In standard/quick mode: mirrors legacy npcdict spawn_npc_all (map_plan + spawn_rules init, Type 92 fireseeds deferred to DLC).
 // - In demo mode: preserves lightweight deterministic Map 0 & open-map training targets.
 func (w *SimWorld) spawnInitialWave() {
-	if w.Mode == "quick" {
+	if w.Mode == "quick" || w.Mode == "standard" {
 		w.spawnInitialWaveLegacy()
 		return
 	}
@@ -690,7 +690,7 @@ func (w *SimWorld) advanceAreasLocked() (closedNames []string, allClosed bool) {
 	w.Match.RestrictedCount = end
 
 	open := w.openMapIDsLocked()
-	if len(open) == 0 || w.Match.RestrictStage >= w.Match.Rules.MaxRestrictStages {
+	if len(open) == 0 || (w.Mode != "standard" && w.Match.RestrictStage >= w.Match.Rules.MaxRestrictStages) {
 		return closedNames, true
 	}
 
@@ -717,6 +717,7 @@ func (w *SimWorld) advanceAreasLocked() (closedNames []string, allClosed bool) {
 	}
 
 	// Evacuate all live players & non-sentinel NPCs from any restricted map (including Map 0)
+	autoEsc := w.Match.AutoEscapeEnabled()
 	for _, a := range w.actors {
 		if !a.Alive {
 			continue
@@ -729,6 +730,22 @@ func (w *SimWorld) advanceAreasLocked() (closedNames []string, allClosed bool) {
 			continue
 		}
 		if a.IsBot && isSentinelNpcType(a.NpcType) {
+			continue
+		}
+		if !a.IsBot && !autoEsc {
+			a.HP = 0
+			a.Alive = false
+			if a.Player != nil {
+				a.Player.Eliminated = true
+			}
+			w.spawnCorpseLocked(a)
+			w.pushLog(a.ID, "combat", fmt.Sprintf("连斗阶段自动躲避已关闭，你停留在新禁区「%s」中未能逃离，已被禁区消灭！", az.Meta.Name))
+			lw := ""
+			if a.Player != nil {
+				lw = a.Player.LastWord
+			}
+			w.broadcastLastWordToChatLocked(a, lw)
+			w.broadcastGlobalLog("broadcast", fmt.Sprintf("【禁区死亡】「%s」未能离开禁区「%s」，已死于禁区！", a.Name, az.Meta.Name))
 			continue
 		}
 		var destID int
@@ -782,8 +799,22 @@ func (w *SimWorld) advanceRestrictionStageLocked(broadcast bool) {
 	if w.Match.WeatherID <= 9 {
 		w.Match.WeatherID = w.rng.Intn(10)
 	}
+	if w.Match.ConsoleAPIMax > 0 && w.Match.ConsoleAPI < w.Match.ConsoleAPIMax {
+		w.Match.ConsoleAPI++
+	}
 	if wasHacked && broadcast {
 		w.broadcastGlobalLog("broadcast", "【禁区重锁】新一轮禁区推进开始，此前「移动PC」的禁区解除效果已失效！")
+	}
+
+	enteredComboNow := false
+	disbandedCnt := 0
+	if w.Match.Phase != MatchPhaseDuel && w.Match.Phase != MatchPhaseCombo &&
+		w.Match.Rules.ComboStage > 0 && w.Match.RestrictStage >= w.Match.Rules.ComboStage {
+		w.Match.Phase = MatchPhaseCombo
+		enteredComboNow = true
+		if w.Match.Rules.DisbandTeamsOnCombo {
+			disbandedCnt = w.disbandAllTeamsLocked(broadcast)
+		}
 	}
 
 	closedNames, allClosed := w.advanceAreasLocked()
@@ -800,24 +831,47 @@ func (w *SimWorld) advanceRestrictionStageLocked(broadcast bool) {
 			}
 			if !a.IsBot {
 				w.pushLog(a.ID, "combat", "全图已沦为最终禁区，你未能逃离，已于禁区中死亡！")
+				lw := ""
+				if a.Player != nil {
+					lw = a.Player.LastWord
+				}
+				w.broadcastLastWordToChatLocked(a, lw)
 			}
 		}
-		w.recountPlayersLocked()
-		w.Match.Phase = MatchPhaseEnded
-		w.Match.RestrictSec = 0
-		w.Match.EndingType = "end1_all_restricted"
-		w.Match.EndingReason = fmt.Sprintf("第 %d 禁（%s）关闭后，全图 11 区已全部沦为禁区，全员均在禁区中死亡（全部禁死），本局强制结束！", w.Match.RestrictStage, closedStr)
+		reason := fmt.Sprintf("第 %d 禁（%s）关闭后，全图 %d 区已全部沦为禁区，全员均在禁区中死亡（全部禁死），本局强制结束！", w.Match.RestrictStage, closedStr, len(w.Match.AreaOrder))
+		w.tryConcludeMatchLocked(MatchEndRequest{
+			EndingType: "end1_all_restricted",
+			WinMode:    1,
+			Reason:     reason,
+			Broadcast:  broadcast,
+		})
 		if broadcast {
-			w.broadcastGlobalLog("broadcast", "【终局 · 禁区全部禁死】"+w.Match.EndingReason)
+			w.broadcastChatEventLocked("chat_system", "", "", "游戏结束！全图已全部沦为禁区，全员禁死。")
 		}
 		return
 	}
 
-	if w.Match.RestrictStage >= 2 {
-		w.Match.Phase = MatchPhaseCombo
+	w.recountPlayersLocked()
+	if w.Mode == "standard" && w.Match.Rules.StopEntryStage > 0 && w.Match.RestrictStage >= w.Match.Rules.StopEntryStage && w.Match.ValidPlayers <= 0 {
+		reason := fmt.Sprintf("第 %d 禁（%s）开启且无人激活参战，本局以无人参加结束并进入下局倒计时。", w.Match.RestrictStage, closedStr)
+		w.tryConcludeMatchLocked(MatchEndRequest{
+			EndingType: "end4_no_participants",
+			WinMode:    4,
+			Reason:     reason,
+			Broadcast:  broadcast,
+		})
+		return
 	}
-	if w.Mode == "quick" {
+	if w.Mode == "quick" || w.Mode == "standard" {
 		w.spawnStageLootAndTrapsLocked(w.Match.RestrictStage)
+	}
+	if w.Match.Phase == MatchPhaseDuel {
+		if broadcast {
+			w.broadcastGlobalLog("broadcast", fmt.Sprintf("【%d禁 · 死斗禁区推进｜新增禁区: %s｜天气: %s】死斗模式持续中，不补充任何 NPC！", w.Match.RestrictStage, closedStr, WeatherName(w.Match.WeatherID)))
+			w.broadcastChatEventLocked("chat_system", "", "", fmt.Sprintf("增加禁区：%s（死斗模式）", closedStr))
+		}
+		w.checkSurvivalEndingLocked()
+		return
 	}
 	openMaps := w.openMapIDsLocked()
 
@@ -837,9 +891,12 @@ func (w *SimWorld) advanceRestrictionStageLocked(broadcast bool) {
 		}
 		if broadcast {
 			w.broadcastGlobalLog("broadcast", fmt.Sprintf("【1禁开启 · 新增禁区: %s｜天气: %s】全息幻象与真职人（1/2 移速）及循环使者已部署！", closedStr, WeatherName(w.Match.WeatherID)))
+			w.broadcastChatEventLocked("chat_system", "", "", fmt.Sprintf("增加禁区：%s（天气：%s）", closedStr, WeatherName(w.Match.WeatherID)))
+			w.storyPutChatLocked("areaadd20")
 		}
+		w.checkSurvivalEndingLocked()
 
-	case 2: // 2禁（连斗）：杏仁豆腐 (Type 5) + 黑幕 (Type 6) + 数据碎片三女主 (Type 14 Phase-1)
+	case 2: // 2禁：杏仁豆腐 (Type 5) + 黑幕 (Type 6) + 数据碎片三女主 (Type 14 Phase-1)；quick 模式同步进连斗
 		tofus := w.npcDefsByType(5)
 		idx := 0
 		for round := 0; round < 2; round++ {
@@ -878,8 +935,31 @@ func (w *SimWorld) advanceRestrictionStageLocked(broadcast bool) {
 			}
 		}
 		if broadcast {
-			w.broadcastGlobalLog("broadcast", fmt.Sprintf("【2禁 · 连斗开启｜新增禁区: %s｜天气: %s】杏仁豆腐、黑幕(Acg_Xilin)（2/3 移速）与 数据碎片·三女主（二段进化）已降临剩余安全区！", closedStr, WeatherName(w.Match.WeatherID)))
+			comboTag := ""
+			if enteredComboNow {
+				comboTag = " · 连斗开启"
+			}
+			w.broadcastGlobalLog("broadcast", fmt.Sprintf("【2禁%s｜新增禁区: %s｜天气: %s】杏仁豆腐、黑幕(Acg_Xilin)（2/3 移速）与 数据碎片·三女主（二段进化）已降临剩余安全区！", comboTag, closedStr, WeatherName(w.Match.WeatherID)))
+			w.broadcastChatEventLocked("chat_system", "", "", fmt.Sprintf("增加禁区：%s（天气：%s）", closedStr, WeatherName(w.Match.WeatherID)))
+			if enteredComboNow {
+				w.broadcastChatEventLocked("chat_system", "", "", "游戏进入连斗阶段！禁止新建或加入队伍。")
+			}
+			w.storyPutChatLocked("areaadd40")
 		}
+		w.checkSurvivalEndingLocked()
+
+	default: // 3禁及以上（35图大房间长局持续推进禁区）
+		if broadcast {
+			if enteredComboNow {
+				w.broadcastGlobalLog("broadcast", fmt.Sprintf("【%d禁 · 停激活与连斗开启｜新增禁区: %s｜天气: %s】已停止新玩家进场，强制解散全部队伍（%d 人离队），关闭自动躲避禁区，正式开启胜负判定！", w.Match.RestrictStage, closedStr, WeatherName(w.Match.WeatherID), disbandedCnt))
+				w.broadcastChatEventLocked("chat_system", "", "", fmt.Sprintf("增加禁区：%s（天气：%s）", closedStr, WeatherName(w.Match.WeatherID)))
+				w.broadcastChatEventLocked("chat_system", "", "", "第 3 禁已至：停止激活入场，全员进入生死连斗！自动躲避已关闭，队伍已强制解散！")
+			} else {
+				w.broadcastGlobalLog("broadcast", fmt.Sprintf("【%d禁推进｜新增禁区: %s｜天气: %s】连斗持续进行中（剩余 %d 个安全区域）。", w.Match.RestrictStage, closedStr, WeatherName(w.Match.WeatherID), len(openMaps)))
+				w.broadcastChatEventLocked("chat_system", "", "", fmt.Sprintf("增加禁区：%s（天气：%s）", closedStr, WeatherName(w.Match.WeatherID)))
+			}
+		}
+		w.checkSurvivalEndingLocked()
 	}
 }
 
@@ -933,6 +1013,8 @@ func (w *SimWorld) tryEvolveHeroine(target *Actor) bool {
 	target.Ailments = ""
 	target.StunLeft = 0
 	target.SlowLeft = 0
+	target.DialogueMet = false
+	target.DialogueHalfHP = false
 	if evoDef.Stats.Money >= 0 {
 		target.Money = evoDef.Stats.Money
 	}
@@ -1516,12 +1598,15 @@ func (w *SimWorld) driveBot(b *Actor) {
 				return
 			}
 		}
-		if (b.Tier == "artisan" || b.Tier == "boss") && b.ActiveCD == 0 && w.isClubWeaponMatched(b) && !strings.HasPrefix(wepKey, "WD") {
+		bClub := w.gd.ClubsByID[b.ClubID]
+		if (b.Tier == "artisan" || b.Tier == "boss") && b.ActiveCD == 0 && bClub != nil && bClub.Active.ID != "" && w.isClubWeaponMatched(b) && !strings.HasPrefix(wepKey, "WD") {
 			actionBit |= protocol.ActionActive
 		} else {
 			actionBit |= protocol.ActionAttack
 		}
 		b.BotThinkTimer = cadence / rate
+	} else if dist > atkRange+0.5 && nearest != nil {
+		w.triggerNpcOutOfRangeSpeechLocked(b, nearest)
 	}
 
 	// WD bots detonate armed mines when target comes within blast radius

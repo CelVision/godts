@@ -354,7 +354,7 @@
       "kind": "🎆B",
       "effect": 1,
       "stack": 1,
-      "behaviorId": "story_deferred",
+      "behaviorId": "fireseed_box",
       "tags": [
         "name:✦ЦВЙΨХЩΗЖФ✦"
       ]
@@ -365,7 +365,7 @@
       "kind": "🎆D",
       "effect": 1,
       "stack": 1,
-      "behaviorId": "story_deferred",
+      "behaviorId": "fireseed_data",
       "tags": [
         "name:◆残火"
       ]
@@ -376,7 +376,7 @@
       "kind": "🎆D",
       "effect": 2000,
       "stack": 1,
-      "behaviorId": "story_deferred",
+      "behaviorId": "fireseed_data",
       "tags": [
         "name:☾意念数据☽"
       ]
@@ -387,7 +387,7 @@
       "kind": "🎆D",
       "effect": 250,
       "stack": 1,
-      "behaviorId": "story_deferred",
+      "behaviorId": "fireseed_data",
       "tags": [
         "name:◆◆◆意念数据"
       ]
@@ -398,7 +398,7 @@
       "kind": "🎆D",
       "effect": 10,
       "stack": 1,
-      "behaviorId": "story_deferred",
+      "behaviorId": "fireseed_data",
       "tags": [
         "name:◆意念数据"
       ]
@@ -409,7 +409,7 @@
       "kind": "🎆D",
       "effect": 500,
       "stack": 1,
-      "behaviorId": "story_deferred",
+      "behaviorId": "fireseed_data",
       "tags": [
         "name:✦意念数据"
       ]
@@ -420,7 +420,7 @@
       "kind": "🎆D",
       "effect": 1000,
       "stack": 1,
-      "behaviorId": "story_deferred",
+      "behaviorId": "fireseed_data",
       "tags": [
         "name:★意念数据★"
       ]
@@ -431,7 +431,7 @@
       "kind": "🎆D",
       "effect": 1000,
       "stack": -1,
-      "behaviorId": "story_deferred",
+      "behaviorId": "fireseed_data",
       "tags": [
         "name:☼残火·无畏的观念"
       ]
@@ -442,7 +442,7 @@
       "kind": "🎆H",
       "effect": 350,
       "stack": -1,
-      "behaviorId": "story_deferred",
+      "behaviorId": "fireseed_data",
       "tags": [
         "name:★愈合数据★"
       ]
@@ -453,7 +453,7 @@
       "kind": "🎆H",
       "effect": 5,
       "stack": -1,
-      "behaviorId": "story_deferred",
+      "behaviorId": "fireseed_data",
       "tags": [
         "name:◆愈合数据"
       ]
@@ -464,7 +464,7 @@
       "kind": "🎆H",
       "effect": 120,
       "stack": -1,
-      "behaviorId": "story_deferred",
+      "behaviorId": "fireseed_data",
       "tags": [
         "name:✦愈合数据"
       ]
@@ -475,7 +475,7 @@
       "kind": "🎆H",
       "effect": 1,
       "stack": 1,
-      "behaviorId": "story_deferred",
+      "behaviorId": "fireseed_data",
       "tags": [
         "name:◆篝火"
       ]
@@ -486,7 +486,7 @@
       "kind": "🎆H",
       "effect": 60,
       "stack": -1,
-      "behaviorId": "story_deferred",
+      "behaviorId": "fireseed_data",
       "tags": [
         "name:◆◆◆愈合数据"
       ]
@@ -497,7 +497,7 @@
       "kind": "🎆H",
       "effect": 1500,
       "stack": -1,
-      "behaviorId": "story_deferred",
+      "behaviorId": "fireseed_data",
       "tags": [
         "name:☼篝火·永昼的加护"
       ]
@@ -508,7 +508,7 @@
       "kind": "🎆H",
       "effect": 500,
       "stack": -1,
-      "behaviorId": "story_deferred",
+      "behaviorId": "fireseed_data",
       "tags": [
         "name:☾愈合数据☽"
       ]
@@ -519,7 +519,7 @@
       "kind": "🎆O",
       "effect": 1,
       "stack": 1,
-      "behaviorId": "story_deferred",
+      "behaviorId": "fireseed_data",
       "tags": [
         "name:◆永火"
       ]
@@ -530,7 +530,7 @@
       "kind": "🎆O",
       "effect": 1000,
       "stack": -1,
-      "behaviorId": "story_deferred",
+      "behaviorId": "fireseed_data",
       "tags": [
         "name:☼永火·不灭的意志"
       ]
@@ -541,7 +541,7 @@
       "kind": "🎆O",
       "effect": 100,
       "stack": 1,
-      "behaviorId": "story_deferred",
+      "behaviorId": "fireseed_data",
       "tags": [
         "name:✦生命数据"
       ]
@@ -552,7 +552,7 @@
       "kind": "🎆O",
       "effect": 3,
       "stack": 1,
-      "behaviorId": "story_deferred",
+      "behaviorId": "fireseed_data",
       "tags": [
         "name:◆生命数据"
       ]
@@ -563,7 +563,7 @@
       "kind": "🎆O",
       "effect": 50,
       "stack": 1,
-      "behaviorId": "story_deferred",
+      "behaviorId": "fireseed_data",
       "tags": [
         "name:◆◆◆生命数据"
       ]
@@ -574,7 +574,7 @@
       "kind": "🎆O",
       "effect": 250,
       "stack": 1,
-      "behaviorId": "story_deferred",
+      "behaviorId": "fireseed_data",
       "tags": [
         "name:★生命数据★"
       ]
@@ -585,7 +585,7 @@
       "kind": "🎆O",
       "effect": 500,
       "stack": 1,
-      "behaviorId": "story_deferred",
+      "behaviorId": "fireseed_data",
       "tags": [
         "name:☾生命数据☽"
       ]
@@ -596,7 +596,7 @@
       "kind": "🎆V",
       "effect": 75,
       "stack": 1,
-      "behaviorId": "story_deferred",
+      "behaviorId": "fireseed_data",
       "tags": [
         "name:✦熟练数据"
       ]
@@ -607,7 +607,7 @@
       "kind": "🎆V",
       "effect": 400,
       "stack": 1,
-      "behaviorId": "story_deferred",
+      "behaviorId": "fireseed_data",
       "tags": [
         "name:★熟练数据★"
       ]
@@ -618,7 +618,7 @@
       "kind": "🎆V",
       "effect": 100,
       "stack": 1,
-      "behaviorId": "story_deferred",
+      "behaviorId": "fireseed_data",
       "tags": [
         "name:◆◆◆熟练数据"
       ]
@@ -629,7 +629,7 @@
       "kind": "🎆V",
       "effect": 5,
       "stack": 1,
-      "behaviorId": "story_deferred",
+      "behaviorId": "fireseed_data",
       "tags": [
         "name:◆熟练数据"
       ]
@@ -640,7 +640,7 @@
       "kind": "🎆V",
       "effect": 1000,
       "stack": -1,
-      "behaviorId": "story_deferred",
+      "behaviorId": "fireseed_data",
       "tags": [
         "name:☼埋火·无尽的知识"
       ]
@@ -651,7 +651,7 @@
       "kind": "🎆V",
       "effect": 1000,
       "stack": 1,
-      "behaviorId": "story_deferred",
+      "behaviorId": "fireseed_data",
       "tags": [
         "name:☾熟练数据☽"
       ]
@@ -662,7 +662,7 @@
       "kind": "🎆V",
       "effect": 1,
       "stack": 1,
-      "behaviorId": "story_deferred",
+      "behaviorId": "fireseed_data",
       "tags": [
         "name:◆埋火"
       ]
@@ -857,7 +857,7 @@
       "flags": [
         "V"
       ],
-      "behaviorId": "passive_misc",
+      "behaviorId": "poison_food",
       "tags": [
         "name:■饱含篝酱怨念的音波搅拌特制篝酱■"
       ]
@@ -2367,7 +2367,7 @@
       "kind": "Y",
       "effect": 1,
       "stack": 1,
-      "behaviorId": "story_deferred",
+      "behaviorId": "util_fireseed_warp",
       "tags": [
         "name:✦种火定点移位装置✦"
       ]
@@ -2550,7 +2550,7 @@
       "effect": 1,
       "stack": 1,
       "meta": "95",
-      "behaviorId": "passive_misc",
+      "behaviorId": "story_poem_of_ruin",
       "params": {
         "legacyMeta": "95"
       },
@@ -2619,7 +2619,7 @@
       "kind": "Y",
       "effect": 1,
       "stack": 1,
-      "behaviorId": "story_deferred",
+      "behaviorId": "story_key_fragment",
       "tags": [
         "name:✦钥匙碎片"
       ]
@@ -2648,7 +2648,7 @@
       "flags": [
         "x"
       ],
-      "behaviorId": "passive_misc",
+      "behaviorId": "ending_key",
       "tags": [
         "name:游戏解除钥匙"
       ]
@@ -2915,7 +2915,7 @@
       "kind": "Y",
       "effect": 1,
       "stack": 1,
-      "behaviorId": "story_deferred",
+      "behaviorId": "util_modem",
       "tags": [
         "name:调制解调器"
       ]
@@ -2937,7 +2937,7 @@
       "kind": "Y",
       "effect": 1,
       "stack": 1,
-      "behaviorId": "story_deferred",
+      "behaviorId": "story_fireseed_key",
       "tags": [
         "name:✦种火钥匙"
       ]
@@ -2970,7 +2970,7 @@
       "kind": "Y",
       "effect": 1,
       "stack": 1,
-      "behaviorId": "passive_misc",
+      "behaviorId": "story_summon_red_blue",
       "tags": [
         "name:【我想要领略真正的红杀之力】"
       ]
@@ -3062,7 +3062,7 @@
         "x",
         "X"
       ],
-      "behaviorId": "passive_misc",
+      "behaviorId": "util_self_destruct_cool",
       "tags": [
         "name:😂我太酷啦！😂"
       ]
@@ -3128,7 +3128,7 @@
       "kind": "Y",
       "effect": 1,
       "stack": 1,
-      "behaviorId": "passive_misc",
+      "behaviorId": "util_fireseed_gather",
       "tags": [
         "name:✦种火聚集装置✦"
       ]
@@ -3164,7 +3164,7 @@
       "flags": [
         "v"
       ],
-      "behaviorId": "passive_misc",
+      "behaviorId": "ending_key",
       "tags": [
         "name:游戏解除钥匙"
       ]
@@ -3204,7 +3204,7 @@
       "flags": [
         "z"
       ],
-      "behaviorId": "passive_misc",
+      "behaviorId": "story_deferred",
       "tags": [
         "name:四面亲手制作的■DeathNote■"
       ]
@@ -3255,7 +3255,7 @@
         "Z",
         "v"
       ],
-      "behaviorId": "passive_misc",
+      "behaviorId": "ending_key",
       "tags": [
         "name:游戏解除钥匙"
       ]
@@ -3299,7 +3299,7 @@
       "kind": "Y",
       "effect": 1,
       "stack": 1,
-      "behaviorId": "passive_misc",
+      "behaviorId": "story_solo_escape",
       "tags": [
         "name:【E.S.C.A.P.E】"
       ]
@@ -3310,7 +3310,7 @@
       "kind": "Y",
       "effect": 1,
       "stack": 1,
-      "behaviorId": "passive_misc",
+      "behaviorId": "story_summon_enforcers",
       "tags": [
         "name:挑战者之印"
       ]
@@ -3354,7 +3354,7 @@
       "kind": "Y",
       "effect": 1,
       "stack": 1,
-      "behaviorId": "passive_misc",
+      "behaviorId": "story_summon_df",
       "tags": [
         "name:黑色碎片"
       ]
@@ -3412,7 +3412,7 @@
       "kind": "Y",
       "effect": 1,
       "stack": 1,
-      "behaviorId": "story_deferred",
+      "behaviorId": "util_h173",
       "tags": [
         "name:装有H173的注射器"
       ]
@@ -3500,7 +3500,7 @@
       "kind": "Y",
       "effect": 1,
       "stack": 1,
-      "behaviorId": "story_deferred",
+      "behaviorId": "story_npc_key_1",
       "tags": [
         "name:✦NPC钥匙·一阶段"
       ]
@@ -3511,7 +3511,7 @@
       "kind": "Y",
       "effect": 1,
       "stack": 1,
-      "behaviorId": "story_deferred",
+      "behaviorId": "story_npc_key_2",
       "tags": [
         "name:✦✦NPC钥匙·二阶段"
       ]
@@ -3577,7 +3577,7 @@
       "kind": "Y",
       "effect": 1,
       "stack": 1,
-      "behaviorId": "story_deferred",
+      "behaviorId": "util_scp294",
       "tags": [
         "name:溶剂SCP-294_PT_Arnval"
       ]
@@ -3588,7 +3588,7 @@
       "kind": "Y",
       "effect": 1,
       "stack": 1,
-      "behaviorId": "story_deferred",
+      "behaviorId": "util_scp294",
       "tags": [
         "name:溶剂SCP-294_PT_ErulTron"
       ]
@@ -3599,7 +3599,7 @@
       "kind": "Y",
       "effect": 1,
       "stack": 1,
-      "behaviorId": "story_deferred",
+      "behaviorId": "util_scp294",
       "tags": [
         "name:溶剂SCP-294_PT_Poini_Kune"
       ]
@@ -3610,7 +3610,7 @@
       "kind": "Y",
       "effect": 1,
       "stack": 1,
-      "behaviorId": "story_deferred",
+      "behaviorId": "util_scp294",
       "tags": [
         "name:溶剂SCP-294_PT_Strarf"
       ]
@@ -3734,7 +3734,7 @@
       "kind": "Z",
       "effect": 1,
       "stack": 1,
-      "behaviorId": "story_deferred",
+      "behaviorId": "story_fireseed_key",
       "tags": [
         "name:✦种火钥匙"
       ]
@@ -3773,7 +3773,7 @@
       "kind": "Z",
       "effect": 1,
       "stack": 1,
-      "behaviorId": "story_deferred",
+      "behaviorId": "ending_button",
       "tags": [
         "name:奇怪的按钮"
       ]
@@ -3843,7 +3843,7 @@
         "Z",
         "z"
       ],
-      "behaviorId": "passive_misc",
+      "behaviorId": "util_rng_blessing",
       "tags": [
         "name:随机数之神的庇佑"
       ]
@@ -3854,7 +3854,7 @@
       "kind": "Z",
       "effect": 1,
       "stack": 1,
-      "behaviorId": "passive_misc",
+      "behaviorId": "util_summon_dianche",
       "tags": [
         "name:电掣召唤仪"
       ]
@@ -3879,7 +3879,7 @@
       "flags": [
         "Z"
       ],
-      "behaviorId": "passive_misc",
+      "behaviorId": "util_relocate_heroines",
       "tags": [
         "name:群青多面体"
       ]
@@ -3923,7 +3923,7 @@
       "kind": "Z",
       "effect": 1,
       "stack": 1,
-      "behaviorId": "passive_misc",
+      "behaviorId": "duel_card",
       "tags": [
         "name:杏仁豆腐的ID卡"
       ]
@@ -3934,7 +3934,7 @@
       "kind": "Z",
       "effect": 1,
       "stack": 1,
-      "behaviorId": "story_deferred",
+      "behaviorId": "story_npc_key_2",
       "tags": [
         "name:✦✦NPC钥匙·二阶段"
       ]
@@ -3945,7 +3945,7 @@
       "kind": "Z",
       "effect": 1,
       "stack": 1,
-      "behaviorId": "story_deferred",
+      "behaviorId": "story_npc_key_1",
       "tags": [
         "name:✦NPC钥匙·一阶段"
       ]
@@ -3978,7 +3978,7 @@
       "kind": "ZA",
       "effect": 1,
       "stack": 1,
-      "behaviorId": "story_deferred",
+      "behaviorId": "story_escape_trigger",
       "tags": [
         "name:→【神器任意门】←"
       ]
@@ -3989,7 +3989,7 @@
       "kind": "ZA",
       "effect": 1,
       "stack": 1,
-      "behaviorId": "story_deferred",
+      "behaviorId": "story_escape_trigger",
       "tags": [
         "name:→【单兵撤退按钮】←"
       ]

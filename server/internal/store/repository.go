@@ -4,23 +4,103 @@ import (
 	"context"
 	"database/sql"
 	_ "embed"
+	"errors"
 	"fmt"
+	"strings"
 	"time"
 
 	_ "modernc.org/sqlite"
 )
 
+// ErrExchangeValidation marks user-input validation errors on currency exchange.
+var ErrExchangeValidation = errors.New("exchange validation")
+
 //go:embed schema.sql
 var schemaSQL string
 
 type User struct {
-	ID           int64     `json:"id"`
-	Username     string    `json:"username"`
-	PasswordHash string    `json:"-"`
-	DisplayName  string    `json:"displayName"`
-	Role         string    `json:"role"`
-	Avatar       string    `json:"avatar"`
-	CreatedAt    time.Time `json:"createdAt"`
+	ID            int64     `json:"id"`
+	Username      string    `json:"username"`
+	PasswordHash  string    `json:"-"`
+	DisplayName   string    `json:"displayName"`
+	Role          string    `json:"role"`
+	Avatar        string    `json:"avatar"`
+	Gender        string    `json:"gender"`
+	Motto         string    `json:"motto"`
+	KillMsg       string    `json:"killMsg"`
+	LastWord      string    `json:"lastWord"`
+	ActiveTitleID int       `json:"activeTitleId"`
+	Credits       int       `json:"credits"`
+	Credits2      int       `json:"credits2"`
+	DailyJSON     string    `json:"-"`
+	CreatedAt     time.Time `json:"createdAt"`
+}
+
+type UserProfileUpdate struct {
+	DisplayName   string
+	Avatar        string
+	Gender        string
+	Motto         string
+	KillMsg       string
+	LastWord      string
+	ActiveTitleID int
+	PasswordHash  string
+}
+
+type UserCareerStats struct {
+	TotalMatches     int     `json:"totalMatches"`
+	Wins             int     `json:"wins"`
+	WinRate          float64 `json:"winRate"`
+	TotalKills       int     `json:"totalKills"`
+	TotalDamage      int     `json:"totalDamage"`
+	MaxDamage        int     `json:"maxDamage"`
+	TotalSurvivalSec int     `json:"totalSurvivalSec"`
+	FavoriteClubID   int     `json:"favoriteClubId"`
+}
+
+type UserMatchRecord struct {
+	MatchID     int64      `json:"matchId"`
+	RoomID      string     `json:"roomId"`
+	Mode        string     `json:"mode"`
+	EndingType  string     `json:"endingType"`
+	ClubID      int        `json:"clubId"`
+	Kills       int        `json:"kills"`
+	DamageDealt int        `json:"damageDealt"`
+	SurvivalSec int        `json:"survivalSec"`
+	Placement   int        `json:"placement"`
+	IsWinner    bool       `json:"isWinner"`
+	StartedAt   time.Time  `json:"startedAt"`
+	EndedAt     *time.Time `json:"endedAt,omitempty"`
+}
+
+type UserAchievementRecord struct {
+	UserID       int64      `json:"userId"`
+	AchID        int        `json:"achId"`
+	Stage        int        `json:"stage"`
+	ProgressNum  int        `json:"progressNum"`
+	ProgressJSON string     `json:"progressJson,omitempty"`
+	CompletedAt  *time.Time `json:"completedAt,omitempty"`
+	UpdatedAt    time.Time  `json:"updatedAt"`
+}
+
+type UserTitleRecord struct {
+	UserID     int64     `json:"userId"`
+	TitleID    int       `json:"titleId"`
+	Source     string    `json:"source"`
+	UnlockedAt time.Time `json:"unlockedAt"`
+}
+
+type UserRewardLog struct {
+	ID            int64     `json:"id"`
+	UserID        int64     `json:"userId"`
+	Kind          string    `json:"kind"`
+	DeltaCredits  int       `json:"deltaCredits"`
+	DeltaCredits2 int       `json:"deltaCredits2"`
+	TitleID       int       `json:"titleId"`
+	AchID         int       `json:"achId"`
+	AchStage      int       `json:"achStage"`
+	Note          string    `json:"note"`
+	CreatedAt     time.Time `json:"createdAt"`
 }
 
 type Match struct {
@@ -55,6 +135,21 @@ type Repository interface {
 	ListUsers(ctx context.Context) ([]User, error)
 	UpdateUserRole(ctx context.Context, id int64, role string) error
 	UpdateUserProfile(ctx context.Context, id int64, displayName, avatar string) error
+	UpdateUserProfileFull(ctx context.Context, id int64, upd UserProfileUpdate) error
+	GetUserCareerStats(ctx context.Context, userID int64) (UserCareerStats, error)
+	ListUserRecentMatches(ctx context.Context, userID int64, limit int) ([]UserMatchRecord, error)
+	ListUserAchievements(ctx context.Context, userID int64) ([]UserAchievementRecord, error)
+	GetUserAchievement(ctx context.Context, userID int64, achID int) (*UserAchievementRecord, error)
+	UpsertUserAchievement(ctx context.Context, rec UserAchievementRecord) error
+	DeleteUserAchievements(ctx context.Context, userID int64, achIDs []int) error
+	ListUserTitles(ctx context.Context, userID int64) ([]UserTitleRecord, error)
+	GrantUserTitle(ctx context.Context, userID int64, titleID int, source string) error
+	GrantUserTitleWithResult(ctx context.Context, userID int64, titleID int, source string) (bool, error)
+	AddUserCredits(ctx context.Context, userID int64, deltaCredits, deltaCredits2 int) (int, int, error)
+	ExchangeUserCredits(ctx context.Context, userID int64, direction string, amount int) (int, int, int, int, error)
+	AddUserRewardLog(ctx context.Context, log UserRewardLog) error
+	ListUserRewardLogs(ctx context.Context, userID int64, limit int) ([]UserRewardLog, error)
+	UpdateUserDailyJSON(ctx context.Context, userID int64, dailyJSON string) error
 	CreateMatch(ctx context.Context, roomID, mode string) (*Match, error)
 	FinishMatch(ctx context.Context, matchID int64, endingType string, winnerUserID *int64, summaryJSON string) error
 	ListRecentMatches(ctx context.Context, limit int) ([]Match, error)
@@ -107,7 +202,7 @@ func migrateUsersColumns(ctx context.Context, db *sql.DB) error {
 	}
 	defer rows.Close()
 
-	hasRole, hasAvatar := false, false
+	existing := make(map[string]bool)
 	for rows.Next() {
 		var cid int
 		var name, colType string
@@ -116,22 +211,32 @@ func migrateUsersColumns(ctx context.Context, db *sql.DB) error {
 		if err := rows.Scan(&cid, &name, &colType, &notNull, &dflt, &pk); err != nil {
 			return err
 		}
-		if name == "role" {
-			hasRole = true
-		} else if name == "avatar" {
-			hasAvatar = true
-		}
+		existing[name] = true
 	}
 	if err := rows.Err(); err != nil {
 		return err
 	}
-	if !hasRole {
-		if _, err := db.ExecContext(ctx, `ALTER TABLE users ADD COLUMN role TEXT NOT NULL DEFAULT 'player'`); err != nil {
-			return err
-		}
+
+	cols := []struct {
+		name string
+		ddl  string
+	}{
+		{"role", `ALTER TABLE users ADD COLUMN role TEXT NOT NULL DEFAULT 'player'`},
+		{"avatar", `ALTER TABLE users ADD COLUMN avatar TEXT NOT NULL DEFAULT 'f_0.gif'`},
+		{"gender", `ALTER TABLE users ADD COLUMN gender TEXT NOT NULL DEFAULT 'f'`},
+		{"motto", `ALTER TABLE users ADD COLUMN motto TEXT NOT NULL DEFAULT ''`},
+		{"kill_msg", `ALTER TABLE users ADD COLUMN kill_msg TEXT NOT NULL DEFAULT ''`},
+		{"last_word", `ALTER TABLE users ADD COLUMN last_word TEXT NOT NULL DEFAULT ''`},
+		{"active_title_id", `ALTER TABLE users ADD COLUMN active_title_id INTEGER NOT NULL DEFAULT 0`},
+		{"credits", `ALTER TABLE users ADD COLUMN credits INTEGER NOT NULL DEFAULT 0`},
+		{"credits2", `ALTER TABLE users ADD COLUMN credits2 INTEGER NOT NULL DEFAULT 0`},
+		{"daily_json", `ALTER TABLE users ADD COLUMN daily_json TEXT NOT NULL DEFAULT ''`},
 	}
-	if !hasAvatar {
-		if _, err := db.ExecContext(ctx, `ALTER TABLE users ADD COLUMN avatar TEXT NOT NULL DEFAULT 'f_0.gif'`); err != nil {
+	for _, c := range cols {
+		if existing[c.name] {
+			continue
+		}
+		if _, err := db.ExecContext(ctx, c.ddl); err != nil {
 			return err
 		}
 	}
@@ -165,9 +270,13 @@ func (s *SQLiteStore) CreateUserWithMeta(ctx context.Context, username, password
 	if avatar == "" {
 		avatar = "f_0.gif"
 	}
+	gender := "f"
+	if strings.HasPrefix(avatar, "m_") {
+		gender = "m"
+	}
 	res, err := s.db.ExecContext(ctx,
-		`INSERT INTO users (username, password_hash, display_name, role, avatar) VALUES (?, ?, ?, ?, ?)`,
-		username, passwordHash, displayName, role, avatar,
+		`INSERT INTO users (username, password_hash, display_name, role, avatar, gender) VALUES (?, ?, ?, ?, ?, ?)`,
+		username, passwordHash, displayName, role, avatar, gender,
 	)
 	if err != nil {
 		return nil, err
@@ -176,45 +285,46 @@ func (s *SQLiteStore) CreateUserWithMeta(ctx context.Context, username, password
 	if err != nil {
 		return nil, err
 	}
+	_ = s.GrantUserTitle(ctx, id, 0, "default")
 	return &User{
-		ID:           id,
-		Username:     username,
-		PasswordHash: passwordHash,
-		DisplayName:  displayName,
-		Role:         role,
-		Avatar:       avatar,
-		CreatedAt:    time.Now().UTC(),
+		ID:            id,
+		Username:      username,
+		PasswordHash:  passwordHash,
+		DisplayName:   displayName,
+		Role:          role,
+		Avatar:        avatar,
+		Gender:        gender,
+		ActiveTitleID: 0,
+		CreatedAt:     time.Now().UTC(),
 	}, nil
 }
 
-func (s *SQLiteStore) GetUserByUsername(ctx context.Context, username string) (*User, error) {
-	row := s.db.QueryRowContext(ctx,
-		`SELECT id, username, password_hash, display_name, role, avatar, created_at FROM users WHERE username = ?`,
-		username,
-	)
+const userSelectCols = `id, username, password_hash, display_name, role, avatar, gender, motto, kill_msg, last_word, active_title_id, credits, credits2, daily_json, created_at`
+
+func scanUserRow(scanner interface{ Scan(...any) error }) (*User, error) {
 	var u User
-	if err := row.Scan(&u.ID, &u.Username, &u.PasswordHash, &u.DisplayName, &u.Role, &u.Avatar, &u.CreatedAt); err != nil {
+	if err := scanner.Scan(
+		&u.ID, &u.Username, &u.PasswordHash, &u.DisplayName, &u.Role, &u.Avatar,
+		&u.Gender, &u.Motto, &u.KillMsg, &u.LastWord, &u.ActiveTitleID,
+		&u.Credits, &u.Credits2, &u.DailyJSON, &u.CreatedAt,
+	); err != nil {
 		return nil, err
 	}
 	return &u, nil
+}
+
+func (s *SQLiteStore) GetUserByUsername(ctx context.Context, username string) (*User, error) {
+	row := s.db.QueryRowContext(ctx, `SELECT `+userSelectCols+` FROM users WHERE username = ?`, username)
+	return scanUserRow(row)
 }
 
 func (s *SQLiteStore) GetUserByID(ctx context.Context, id int64) (*User, error) {
-	row := s.db.QueryRowContext(ctx,
-		`SELECT id, username, password_hash, display_name, role, avatar, created_at FROM users WHERE id = ?`,
-		id,
-	)
-	var u User
-	if err := row.Scan(&u.ID, &u.Username, &u.PasswordHash, &u.DisplayName, &u.Role, &u.Avatar, &u.CreatedAt); err != nil {
-		return nil, err
-	}
-	return &u, nil
+	row := s.db.QueryRowContext(ctx, `SELECT `+userSelectCols+` FROM users WHERE id = ?`, id)
+	return scanUserRow(row)
 }
 
 func (s *SQLiteStore) ListUsers(ctx context.Context) ([]User, error) {
-	rows, err := s.db.QueryContext(ctx,
-		`SELECT id, username, password_hash, display_name, role, avatar, created_at FROM users ORDER BY id ASC`,
-	)
+	rows, err := s.db.QueryContext(ctx, `SELECT `+userSelectCols+` FROM users ORDER BY id ASC`)
 	if err != nil {
 		return nil, err
 	}
@@ -222,11 +332,11 @@ func (s *SQLiteStore) ListUsers(ctx context.Context) ([]User, error) {
 
 	var out []User
 	for rows.Next() {
-		var u User
-		if err := rows.Scan(&u.ID, &u.Username, &u.PasswordHash, &u.DisplayName, &u.Role, &u.Avatar, &u.CreatedAt); err != nil {
+		u, err := scanUserRow(rows)
+		if err != nil {
 			return nil, err
 		}
-		out = append(out, u)
+		out = append(out, *u)
 	}
 	return out, rows.Err()
 }
@@ -246,6 +356,193 @@ func (s *SQLiteStore) UpdateUserProfile(ctx context.Context, id int64, displayNa
 	_, err := s.db.ExecContext(ctx,
 		`UPDATE users SET display_name = ?, avatar = ?, updated_at = CURRENT_TIMESTAMP WHERE id = ?`,
 		displayName, avatar, id,
+	)
+	return err
+}
+
+func (s *SQLiteStore) UpdateUserProfileFull(ctx context.Context, id int64, upd UserProfileUpdate) error {
+	if upd.Gender != "m" {
+		upd.Gender = "f"
+	}
+	if upd.PasswordHash != "" {
+		_, err := s.db.ExecContext(ctx,
+			`UPDATE users SET display_name = ?, avatar = ?, gender = ?, motto = ?, kill_msg = ?, last_word = ?, active_title_id = ?, password_hash = ?, updated_at = CURRENT_TIMESTAMP WHERE id = ?`,
+			upd.DisplayName, upd.Avatar, upd.Gender, upd.Motto, upd.KillMsg, upd.LastWord, upd.ActiveTitleID, upd.PasswordHash, id,
+		)
+		return err
+	}
+	_, err := s.db.ExecContext(ctx,
+		`UPDATE users SET display_name = ?, avatar = ?, gender = ?, motto = ?, kill_msg = ?, last_word = ?, active_title_id = ?, updated_at = CURRENT_TIMESTAMP WHERE id = ?`,
+		upd.DisplayName, upd.Avatar, upd.Gender, upd.Motto, upd.KillMsg, upd.LastWord, upd.ActiveTitleID, id,
+	)
+	return err
+}
+
+func (s *SQLiteStore) GetUserCareerStats(ctx context.Context, userID int64) (UserCareerStats, error) {
+	var st UserCareerStats
+	row := s.db.QueryRowContext(ctx, `
+		SELECT
+			COUNT(*),
+			COALESCE(SUM(CASE WHEN is_winner != 0 THEN 1 ELSE 0 END), 0),
+			COALESCE(SUM(kills), 0),
+			COALESCE(SUM(damage_dealt), 0),
+			COALESCE(MAX(damage_dealt), 0),
+			COALESCE(SUM(survival_sec), 0)
+		FROM match_participants
+		WHERE user_id = ?`, userID)
+	if err := row.Scan(&st.TotalMatches, &st.Wins, &st.TotalKills, &st.TotalDamage, &st.MaxDamage, &st.TotalSurvivalSec); err != nil {
+		return st, err
+	}
+	if st.TotalMatches > 0 {
+		st.WinRate = float64(st.Wins) * 100.0 / float64(st.TotalMatches)
+		var favClub int
+		err := s.db.QueryRowContext(ctx, `
+			SELECT club_id FROM match_participants
+			WHERE user_id = ?
+			GROUP BY club_id
+			ORDER BY COUNT(*) DESC, SUM(kills) DESC
+			LIMIT 1`, userID).Scan(&favClub)
+		if err == nil {
+			st.FavoriteClubID = favClub
+		}
+	}
+	return st, nil
+}
+
+func (s *SQLiteStore) ListUserRecentMatches(ctx context.Context, userID int64, limit int) ([]UserMatchRecord, error) {
+	if limit <= 0 {
+		limit = 15
+	}
+	rows, err := s.db.QueryContext(ctx, `
+		SELECT mp.match_id, m.room_id, m.mode, m.ending_type, mp.club_id, mp.kills, mp.damage_dealt, mp.survival_sec, mp.placement, mp.is_winner, m.started_at, m.ended_at
+		FROM match_participants mp
+		JOIN matches m ON m.id = mp.match_id
+		WHERE mp.user_id = ?
+		ORDER BY mp.match_id DESC
+		LIMIT ?`, userID, limit)
+	if err != nil {
+		return nil, err
+	}
+	defer rows.Close()
+
+	var out []UserMatchRecord
+	for rows.Next() {
+		var r UserMatchRecord
+		var w int
+		var ended sql.NullTime
+		if err := rows.Scan(
+			&r.MatchID, &r.RoomID, &r.Mode, &r.EndingType, &r.ClubID,
+			&r.Kills, &r.DamageDealt, &r.SurvivalSec, &r.Placement, &w,
+			&r.StartedAt, &ended,
+		); err != nil {
+			return nil, err
+		}
+		r.IsWinner = w != 0
+		if ended.Valid {
+			t := ended.Time
+			r.EndedAt = &t
+		}
+		out = append(out, r)
+	}
+	return out, rows.Err()
+}
+
+func (s *SQLiteStore) ListUserAchievements(ctx context.Context, userID int64) ([]UserAchievementRecord, error) {
+	rows, err := s.db.QueryContext(ctx, `
+		SELECT user_id, ach_id, stage, progress_num, progress_json, completed_at, updated_at
+		FROM user_achievements
+		WHERE user_id = ?
+		ORDER BY ach_id ASC`, userID)
+	if err != nil {
+		return nil, err
+	}
+	defer rows.Close()
+
+	var out []UserAchievementRecord
+	for rows.Next() {
+		var r UserAchievementRecord
+		var completed sql.NullTime
+		if err := rows.Scan(&r.UserID, &r.AchID, &r.Stage, &r.ProgressNum, &r.ProgressJSON, &completed, &r.UpdatedAt); err != nil {
+			return nil, err
+		}
+		if completed.Valid {
+			t := completed.Time
+			r.CompletedAt = &t
+		}
+		out = append(out, r)
+	}
+	return out, rows.Err()
+}
+
+func (s *SQLiteStore) UpsertUserAchievement(ctx context.Context, rec UserAchievementRecord) error {
+	var compVal any
+	if rec.CompletedAt != nil {
+		compVal = rec.CompletedAt.UTC()
+	}
+	_, err := s.db.ExecContext(ctx, `
+		INSERT INTO user_achievements (user_id, ach_id, stage, progress_num, progress_json, completed_at, updated_at)
+		VALUES (?, ?, ?, ?, ?, ?, CURRENT_TIMESTAMP)
+		ON CONFLICT(user_id, ach_id) DO UPDATE SET
+			stage = excluded.stage,
+			progress_num = excluded.progress_num,
+			progress_json = excluded.progress_json,
+			completed_at = COALESCE(user_achievements.completed_at, excluded.completed_at),
+			updated_at = CURRENT_TIMESTAMP`,
+		rec.UserID, rec.AchID, rec.Stage, rec.ProgressNum, rec.ProgressJSON, compVal,
+	)
+	return err
+}
+
+func (s *SQLiteStore) DeleteUserAchievements(ctx context.Context, userID int64, achIDs []int) error {
+	if len(achIDs) == 0 {
+		return nil
+	}
+	placeholders := make([]string, len(achIDs))
+	args := make([]any, 0, len(achIDs)+1)
+	args = append(args, userID)
+	for i, aid := range achIDs {
+		placeholders[i] = "?"
+		args = append(args, aid)
+	}
+	q := `DELETE FROM user_achievements WHERE user_id = ? AND ach_id IN (` + strings.Join(placeholders, ",") + `)`
+	_, err := s.db.ExecContext(ctx, q, args...)
+	return err
+}
+
+func (s *SQLiteStore) ListUserTitles(ctx context.Context, userID int64) ([]UserTitleRecord, error) {
+	rows, err := s.db.QueryContext(ctx, `
+		SELECT user_id, title_id, source, unlocked_at
+		FROM user_titles
+		WHERE user_id = ?
+		ORDER BY title_id ASC`, userID)
+	if err != nil {
+		return nil, err
+	}
+	defer rows.Close()
+
+	var out []UserTitleRecord
+	for rows.Next() {
+		var r UserTitleRecord
+		if err := rows.Scan(&r.UserID, &r.TitleID, &r.Source, &r.UnlockedAt); err != nil {
+			return nil, err
+		}
+		out = append(out, r)
+	}
+	return out, rows.Err()
+}
+
+func (s *SQLiteStore) GrantUserTitle(ctx context.Context, userID int64, titleID int, source string) error {
+	_, err := s.db.ExecContext(ctx,
+		`INSERT OR IGNORE INTO user_titles (user_id, title_id, source) VALUES (?, ?, ?)`,
+		userID, titleID, source,
+	)
+	return err
+}
+
+func (s *SQLiteStore) UpdateUserDailyJSON(ctx context.Context, userID int64, dailyJSON string) error {
+	_, err := s.db.ExecContext(ctx,
+		`UPDATE users SET daily_json = ?, updated_at = CURRENT_TIMESTAMP WHERE id = ?`,
+		dailyJSON, userID,
 	)
 	return err
 }
@@ -352,6 +649,172 @@ func (s *SQLiteStore) ListMatchParticipants(ctx context.Context, matchID int64) 
 		}
 		p.IsWinner = w != 0
 		out = append(out, p)
+	}
+	return out, rows.Err()
+}
+
+func (s *SQLiteStore) GetUserAchievement(ctx context.Context, userID int64, achID int) (*UserAchievementRecord, error) {
+	var r UserAchievementRecord
+	var completed sql.NullTime
+	err := s.db.QueryRowContext(ctx, `
+		SELECT user_id, ach_id, stage, progress_num, progress_json, completed_at, updated_at
+		FROM user_achievements
+		WHERE user_id = ? AND ach_id = ?`,
+		userID, achID,
+	).Scan(&r.UserID, &r.AchID, &r.Stage, &r.ProgressNum, &r.ProgressJSON, &completed, &r.UpdatedAt)
+	if err != nil {
+		if errors.Is(err, sql.ErrNoRows) {
+			return nil, nil
+		}
+		return nil, err
+	}
+	if completed.Valid {
+		t := completed.Time
+		r.CompletedAt = &t
+	}
+	return &r, nil
+}
+
+func (s *SQLiteStore) GrantUserTitleWithResult(ctx context.Context, userID int64, titleID int, source string) (bool, error) {
+	res, err := s.db.ExecContext(ctx,
+		`INSERT OR IGNORE INTO user_titles (user_id, title_id, source) VALUES (?, ?, ?)`,
+		userID, titleID, source,
+	)
+	if err != nil {
+		return false, err
+	}
+	n, err := res.RowsAffected()
+	if err != nil {
+		return false, err
+	}
+	return n > 0, nil
+}
+
+func (s *SQLiteStore) AddUserCredits(ctx context.Context, userID int64, deltaCredits, deltaCredits2 int) (int, int, error) {
+	tx, err := s.db.BeginTx(ctx, nil)
+	if err != nil {
+		return 0, 0, err
+	}
+	defer func() { _ = tx.Rollback() }()
+
+	var c1, c2 int
+	if err := tx.QueryRowContext(ctx, `SELECT credits, credits2 FROM users WHERE id = ?`, userID).Scan(&c1, &c2); err != nil {
+		return 0, 0, err
+	}
+	next1 := c1 + deltaCredits
+	if next1 < 0 {
+		next1 = 0
+	}
+	next2 := c2 + deltaCredits2
+	if next2 < 0 {
+		next2 = 0
+	}
+	if _, err := tx.ExecContext(ctx,
+		`UPDATE users SET credits = ?, credits2 = ?, updated_at = CURRENT_TIMESTAMP WHERE id = ?`,
+		next1, next2, userID,
+	); err != nil {
+		return 0, 0, err
+	}
+	if err := tx.Commit(); err != nil {
+		return 0, 0, err
+	}
+	return next1, next2, nil
+}
+
+func (s *SQLiteStore) ExchangeUserCredits(ctx context.Context, userID int64, direction string, amount int) (int, int, int, int, error) {
+	if amount <= 0 {
+		return 0, 0, 0, 0, fmt.Errorf("%w: 兑换数量必须大于 0", ErrExchangeValidation)
+	}
+	tx, err := s.db.BeginTx(ctx, nil)
+	if err != nil {
+		return 0, 0, 0, 0, err
+	}
+	defer func() { _ = tx.Rollback() }()
+
+	var c1, c2 int
+	if err := tx.QueryRowContext(ctx, `SELECT credits, credits2 FROM users WHERE id = ?`, userID).Scan(&c1, &c2); err != nil {
+		return 0, 0, 0, 0, err
+	}
+
+	var d1, d2 int
+	var note string
+	switch direction {
+	case "credits_to_qiegao":
+		if amount%100 != 0 {
+			return 0, 0, 0, 0, fmt.Errorf("%w: 积分兑换切糕必须为 100 的整数倍", ErrExchangeValidation)
+		}
+		maxAllowed := c1 / 5
+		if amount > c1 || amount > maxAllowed {
+			return 0, 0, 0, 0, fmt.Errorf("%w: 单次最多可兑换当前积分的 20%%（%d 积分）", ErrExchangeValidation, maxAllowed)
+		}
+		d1 = -amount
+		d2 = amount / 100
+		note = fmt.Sprintf("兑换：%d 积分 -> %d 切糕", amount, d2)
+	case "qiegao_to_credits":
+		if amount > c2 {
+			return 0, 0, 0, 0, fmt.Errorf("%w: 切糕余额不足", ErrExchangeValidation)
+		}
+		d1 = amount * 75
+		d2 = -amount
+		note = fmt.Sprintf("兑换：%d 切糕 -> %d 积分", amount, d1)
+	default:
+		return 0, 0, 0, 0, fmt.Errorf("%w: 不支持的兑换方向 %q", ErrExchangeValidation, direction)
+	}
+
+	next1 := c1 + d1
+	next2 := c2 + d2
+	if _, err := tx.ExecContext(ctx,
+		`UPDATE users SET credits = ?, credits2 = ?, updated_at = CURRENT_TIMESTAMP WHERE id = ?`,
+		next1, next2, userID,
+	); err != nil {
+		return 0, 0, 0, 0, err
+	}
+	if _, err := tx.ExecContext(ctx,
+		`INSERT INTO user_reward_logs (user_id, kind, delta_credits, delta_credits2, title_id, ach_id, ach_stage, note)
+		 VALUES (?, ?, ?, ?, 0, 0, 0, ?)`,
+		userID, "exchange", d1, d2, note,
+	); err != nil {
+		return 0, 0, 0, 0, err
+	}
+	if err := tx.Commit(); err != nil {
+		return 0, 0, 0, 0, err
+	}
+	return next1, next2, d1, d2, nil
+}
+
+func (s *SQLiteStore) AddUserRewardLog(ctx context.Context, log UserRewardLog) error {
+	_, err := s.db.ExecContext(ctx,
+		`INSERT INTO user_reward_logs (user_id, kind, delta_credits, delta_credits2, title_id, ach_id, ach_stage, note)
+		 VALUES (?, ?, ?, ?, ?, ?, ?, ?)`,
+		log.UserID, log.Kind, log.DeltaCredits, log.DeltaCredits2, log.TitleID, log.AchID, log.AchStage, log.Note,
+	)
+	return err
+}
+
+func (s *SQLiteStore) ListUserRewardLogs(ctx context.Context, userID int64, limit int) ([]UserRewardLog, error) {
+	if limit <= 0 {
+		limit = 20
+	}
+	rows, err := s.db.QueryContext(ctx, `
+		SELECT id, user_id, kind, delta_credits, delta_credits2, title_id, ach_id, ach_stage, note, created_at
+		FROM user_reward_logs
+		WHERE user_id = ?
+		ORDER BY id DESC
+		LIMIT ?`,
+		userID, limit,
+	)
+	if err != nil {
+		return nil, err
+	}
+	defer rows.Close()
+
+	var out []UserRewardLog
+	for rows.Next() {
+		var r UserRewardLog
+		if err := rows.Scan(&r.ID, &r.UserID, &r.Kind, &r.DeltaCredits, &r.DeltaCredits2, &r.TitleID, &r.AchID, &r.AchStage, &r.Note, &r.CreatedAt); err != nil {
+			return nil, err
+		}
+		out = append(out, r)
 	}
 	return out, rows.Err()
 }

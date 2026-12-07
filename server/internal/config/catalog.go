@@ -40,20 +40,20 @@ func (p *ItemParams) Clone() *ItemParams {
 
 // ItemTemplate represents the single source of truth prototype for an item in server/data/items/*.json.
 type ItemTemplate struct {
-	TemplateID  string      `json:"templateId"`
-	Name        string      `json:"name"`
-	Kind        string      `json:"kind"`
-	Effect      int         `json:"effect"`
-	Stack       int         `json:"stack"`
-	Flags       []string    `json:"flags,omitempty"`
-	Meta        string      `json:"meta,omitempty"`
-	BehaviorID  string      `json:"behaviorId"`
-	Params      *ItemParams `json:"params,omitempty"`
-	Tags        []string    `json:"tags,omitempty"`
-	Deprecated  bool        `json:"deprecated,omitempty"`
+	TemplateID  string       `json:"templateId"`
+	Name        string       `json:"name"`
+	Kind        string       `json:"kind"`
+	Effect      int          `json:"effect"`
+	Stack       int          `json:"stack"`
+	Flags       []string     `json:"flags,omitempty"`
+	Meta        string       `json:"meta,omitempty"`
+	BehaviorID  string       `json:"behaviorId"`
+	Params      *ItemParams  `json:"params,omitempty"`
+	Tags        []string     `json:"tags,omitempty"`
+	Deprecated  bool         `json:"deprecated,omitempty"`
 	WeaponClass string       `json:"weaponClass,omitempty"`
 	Barrage     *BarrageSpec `json:"barrage,omitempty"`
-	FlagsMask   uint64      `json:"-"`
+	FlagsMask   uint64       `json:"-"`
 }
 
 // ItemsCatalogFile represents one domain JSON file under server/data/items/.
@@ -96,7 +96,7 @@ func (t *ItemTemplate) Compile() error {
 		Meta:       t.Meta,
 	}
 	meta := ResolveItemBehavior(&spec)
-	if t.BehaviorID == "" {
+	if t.BehaviorID == "" || ((t.BehaviorID == BehaviorNone || t.BehaviorID == BehaviorDeferredStory) && meta.BehaviorID != BehaviorNone && meta.BehaviorID != BehaviorDeferredStory) {
 		t.BehaviorID = meta.BehaviorID
 	}
 	t.Params = MergeDerivedItemParams(t.Params, DeriveItemParams(t.Name, t.Kind, t.Meta, t.Flags, meta))
@@ -116,17 +116,17 @@ func (t *ItemTemplate) NewInstance() ItemSpec {
 		flags = append([]string(nil), t.Flags...)
 	}
 	return ItemSpec{
-		TemplateID: t.TemplateID,
-		OriginName: t.Name,
-		ItemID:     t.TemplateID,
-		Name:       t.Name,
-		Kind:       t.Kind,
-		Effect:     t.Effect,
-		Stack:      t.Stack,
-		Flags:      flags,
-		Meta:       t.Meta,
-		FlagsMask:  t.FlagsMask,
-		BehaviorID: t.BehaviorID,
+		TemplateID:  t.TemplateID,
+		OriginName:  t.Name,
+		ItemID:      t.TemplateID,
+		Name:        t.Name,
+		Kind:        t.Kind,
+		Effect:      t.Effect,
+		Stack:       t.Stack,
+		Flags:       flags,
+		Meta:        t.Meta,
+		FlagsMask:   t.FlagsMask,
+		BehaviorID:  t.BehaviorID,
 		Params:      t.Params.Clone(),
 		WeaponClass: t.WeaponClass,
 		Barrage:     t.Barrage.Clone(),

@@ -9,41 +9,71 @@ import (
 type MatchPhase string
 
 const (
-	MatchPhaseActive MatchPhase = "active" // 0禁 / 1禁
-	MatchPhaseCombo  MatchPhase = "combo"  // 2禁+ 连斗/死斗
-	MatchPhaseEnded  MatchPhase = "ended"  // 对局结束（全图禁区封闭或胜负已定）
+	MatchPhaseActive    MatchPhase = "active"     // 0禁 / 1禁（正常激活期）
+	MatchPhaseStopEntry MatchPhase = "stop_entry" // 停激活阶段（允许存活胜负判定）
+	MatchPhaseCombo     MatchPhase = "combo"      // 2禁+ 连斗（禁止组队，允许存活胜负判定）
+	MatchPhaseDuel      MatchPhase = "duel"       // 死斗模式（杏仁豆腐ID卡：清退NPC，纯粹PvP终局）
+	MatchPhaseEnded     MatchPhase = "ended"      // 对局结束（全图禁区封闭或胜负已定）
 )
 
 // MatchRules configures the map restriction cadence and ending thresholds for a match mode.
 type MatchRules struct {
-	Mode                string
-	InitialRestricted   int
-	AreaAdd             int
-	MaxRestrictStages   int
-	RestrictIntervalSec float64
+	Mode                  string
+	InitialRestricted     int
+	AreaAdd               int
+	MaxRestrictStages     int
+	StopEntryStage        int
+	ComboStage            int
+	DisbandTeamsOnCombo   bool
+	DisableAreaEscOnCombo bool
+	RestrictIntervalSec   float64
 }
 
-// QuickModeRules returns the canonical 11-map Quick Mode rule set:
-// 2 initial restricted zones + 3 added per stage * 3 stages = 11 total -> forced ending,
-// with 10-minute (600s) restriction interval matching legacy gamecfg_2.php ($areahour = 10).
+// StandardModeRules returns the canonical 35-map Permanent Public Big Room rule set:
+// 1 initial restricted zone (Map 0 无月之影) + 3 added per 30-min stage,
+// entering Stop-Entry & Combo at Stage 3 (disbands all teams, disables auto-escape, closes entry).
+func StandardModeRules() MatchRules {
+	return MatchRules{
+		Mode:                  "standard",
+		InitialRestricted:     1,
+		AreaAdd:               3,
+		MaxRestrictStages:     12,
+		StopEntryStage:        3,
+		ComboStage:            3,
+		DisbandTeamsOnCombo:   true,
+		DisableAreaEscOnCombo: true,
+		RestrictIntervalSec:   1800.0,
+	}
+}
+
+// QuickModeRules returns the canonical 11-map Small Room Quick Mode rule set:
+// 2 initial restricted zones + 3 added per 10-min stage * 3 stages = 11 total -> forced ending.
 func QuickModeRules() MatchRules {
 	return MatchRules{
-		Mode:                "quick",
-		InitialRestricted:   2,
-		AreaAdd:             3,
-		MaxRestrictStages:   3,
-		RestrictIntervalSec: 600.0,
+		Mode:                  "quick",
+		InitialRestricted:     2,
+		AreaAdd:               3,
+		MaxRestrictStages:     3,
+		StopEntryStage:        2,
+		ComboStage:            2,
+		DisbandTeamsOnCombo:   false,
+		DisableAreaEscOnCombo: false,
+		RestrictIntervalSec:   600.0,
 	}
 }
 
 // DemoModeRules returns the isolated developer sandbox rule set (accelerated cadence + dev cheats allowed).
 func DemoModeRules() MatchRules {
 	return MatchRules{
-		Mode:                "demo",
-		InitialRestricted:   2,
-		AreaAdd:             3,
-		MaxRestrictStages:   3,
-		RestrictIntervalSec: 240.0,
+		Mode:                  "demo",
+		InitialRestricted:     2,
+		AreaAdd:               3,
+		MaxRestrictStages:     3,
+		StopEntryStage:        0,
+		ComboStage:            2,
+		DisbandTeamsOnCombo:   false,
+		DisableAreaEscOnCombo: false,
+		RestrictIntervalSec:   240.0,
 	}
 }
 
@@ -62,13 +92,22 @@ type MatchState struct {
 	ValidPlayers int
 	AlivePlayers int
 	DeadPlayers  int
+	PeakPlayers  int
 
 	HighDamage int
 	HighPlayer string
 
-	EndingType   string
-	EndingReason string
-	WinnerName   string
+	WinMode         int // 0=进行中, 1=全灭/全禁死, 2=最后幸存, 3=锁定解除, 4=无参战者, 5=核爆全灭, 6=GM中止, 7=幻境解离
+	EndingType      string
+	EndingReason    string
+	WinnerName      string
+	WinnerIDs       []uint64
+	WinnerNames     []string
+	WinnerUserIDs   []int64
+	StartedAtSimSec float64
+	DuelStarted     bool
+	ConsoleAPI      int
+	ConsoleAPIMax   int
 
 	Teams map[string]string // teamName -> password
 	Vars  map[string]any    // Extensible global event flags (mirroring legacy $gamevars)
@@ -76,6 +115,34 @@ type MatchState struct {
 
 func (m *MatchState) IsEnded() bool {
 	return m.Phase == MatchPhaseEnded
+}
+
+// EntryOpen reports whether new players are allowed to register and enter the match.
+func (m *MatchState) EntryOpen() bool {
+	if m.IsEnded() {
+		return false
+	}
+	if m.Rules.Mode == "demo" {
+		return true
+	}
+	if m.Phase != MatchPhaseActive {
+		return false
+	}
+	if m.Rules.StopEntryStage > 0 && m.RestrictStage >= m.Rules.StopEntryStage {
+		return false
+	}
+	return true
+}
+
+// AutoEscapeEnabled reports whether players caught in newly restricted maps are automatically evacuated.
+func (m *MatchState) AutoEscapeEnabled() bool {
+	if m.IsEnded() {
+		return false
+	}
+	if m.Rules.DisableAreaEscOnCombo && (m.Phase == MatchPhaseCombo || m.Phase == MatchPhaseDuel) {
+		return false
+	}
+	return true
 }
 
 func (m *MatchState) NextRestrictMapIDs() []int {
@@ -88,6 +155,26 @@ func (m *MatchState) NextRestrictMapIDs() []int {
 	}
 	out := make([]int, end-m.RestrictedCount)
 	copy(out, m.AreaOrder[m.RestrictedCount:end])
+	return out
+}
+
+// NextRestrictWaves returns up to `waves` upcoming batches of map IDs scheduled for restriction.
+func (m *MatchState) NextRestrictWaves(waves int) [][]int {
+	if m.IsEnded() || waves <= 0 || m.Rules.AreaAdd <= 0 || m.RestrictedCount >= len(m.AreaOrder) {
+		return nil
+	}
+	var out [][]int
+	cursor := m.RestrictedCount
+	for w := 0; w < waves && cursor < len(m.AreaOrder); w++ {
+		end := cursor + m.Rules.AreaAdd
+		if end > len(m.AreaOrder) {
+			end = len(m.AreaOrder)
+		}
+		batch := make([]int, end-cursor)
+		copy(batch, m.AreaOrder[cursor:end])
+		out = append(out, batch)
+		cursor = end
+	}
 	return out
 }
 
@@ -108,30 +195,45 @@ func (m *MatchState) GetFlag(key string) bool {
 
 // PlayerRuntime isolates human-player session/match counters and extensible clbpara vars.
 type PlayerRuntime struct {
-	UserID            int64
-	SessionToken      string
-	Gender            string // "m" | "f"
-	Motto             string
-	KillMsg           string
-	LastWord          string
-	Disconnected      bool
-	AwayInLobby       bool
-	DisconnectLeftSec float64
-	DamageDealt       int
-	DamageTaken       int
-	SurvivalSec       float64
-	Eliminated        bool
-	OpenedVol1Pack    bool
-	TrapImmuneLeft    float64
-	RadarLeftSec      float64
-	RadarMarkers      []protocol.RadarMarkerView
-	BgmCombatTag      string
-	BgmCombatMapID    int
-	BgmCombatLeft     float64
-	BgmEventBook      []string
-	BgmEventReason    string
-	BgmEventLeft      float64
-	CustomVars        map[string]any // Mirroring legacy player JSON clbpara
+	UserID             int64
+	SessionToken       string
+	Gender             string // "m" | "f"
+	Motto              string
+	KillMsg            string
+	LastWord           string
+	ActiveTitle        string
+	ActiveTitleCss     string
+	JoinSimSec         float64
+	UsedCraft          bool
+	UsedTeam           bool
+	UsedMobilePC       bool
+	ChangedWeather     bool
+	HasPlayerKill      bool
+	KilledMinionOrSeed bool
+	UsedPoemOfRuin     bool
+	Disconnected       bool
+	AwayInLobby        bool
+	DisconnectLeftSec  float64
+	DamageDealt        int
+	DamageTaken        int
+	SurvivalSec        float64
+	Eliminated         bool
+	OpenedVol1Pack     bool
+	TrapImmuneLeft     float64
+	RadarLeftSec       float64
+	RadarMarkers       []protocol.RadarMarkerView
+	BgmCombatTag       string
+	BgmCombatMapID     int
+	BgmCombatLeft      float64
+	BgmEventBook       []string
+	BgmEventReason     string
+	BgmEventLeft       float64
+	PendingSpeeches    []protocol.SpeechEvent
+	ConsoleUnlocked    bool
+	ConsoleNoButton    bool
+	ConsoleLastResult  string
+	PendingEventStory  *protocol.EventStoryView
+	CustomVars         map[string]any // Mirroring legacy player JSON clbpara
 }
 
 // Trap represents either a natural map hazard (TO*) or a player-deployed trap (TN*->TO*).
@@ -150,32 +252,33 @@ type Trap struct {
 
 // EntryRollTicket holds server-rolled valid entry starter stats & gear before club/map choice.
 type EntryRollTicket struct {
-	TicketID   string            `json:"ticketId"`
-	RoomID     string            `json:"roomId"`
-	UserID     int64             `json:"userId"`
-	Gender     string            `json:"gender"`
-	Motto      string            `json:"motto,omitempty"`
-	KillMsg    string            `json:"killMsg,omitempty"`
-	LastWord   string            `json:"lastWord,omitempty"`
-	BaseAtt    int               `json:"baseAtt"`
-	BaseDef    int               `json:"baseDef"`
-	MaxHP      int               `json:"maxHp"`
-	MaxSP      int               `json:"maxSp"`
-	Exp        int               `json:"exp"`
-	Money      int               `json:"money"`
-	Weapon     config.ItemSpec   `json:"weapon"`
-	Body       config.ItemSpec   `json:"body"`
-	Bag        []config.ItemSpec `json:"bag"`
-	ExpiresAt  int64             `json:"expiresAt"`
+	TicketID  string            `json:"ticketId"`
+	RoomID    string            `json:"roomId"`
+	UserID    int64             `json:"userId"`
+	Gender    string            `json:"gender"`
+	Motto     string            `json:"motto,omitempty"`
+	KillMsg   string            `json:"killMsg,omitempty"`
+	LastWord  string            `json:"lastWord,omitempty"`
+	BaseAtt   int               `json:"baseAtt"`
+	BaseDef   int               `json:"baseDef"`
+	MaxHP     int               `json:"maxHp"`
+	MaxSP     int               `json:"maxSp"`
+	Exp       int               `json:"exp"`
+	Money     int               `json:"money"`
+	Weapon    config.ItemSpec   `json:"weapon"`
+	Body      config.ItemSpec   `json:"body"`
+	Bag       []config.ItemSpec `json:"bag"`
+	ExpiresAt int64             `json:"expiresAt"`
 }
 
 // EntryRoomPreviewDTO returns live room map state + rolled starter package for valid confirmation.
 type EntryRoomPreviewDTO struct {
-	Room        RoomSummary             `json:"room"`
-	Ticket      EntryRollTicket         `json:"ticket"`
-	Maps        []protocol.MapListEntry `json:"maps"`
-	Clubs       []config.ClubSpec       `json:"clubs"`
-	StoryLines  []string                `json:"storyLines"`
+	Room         RoomSummary              `json:"room"`
+	Ticket       EntryRollTicket          `json:"ticket"`
+	Maps         []protocol.MapListEntry  `json:"maps"`
+	Clubs        []config.ClubSpec        `json:"clubs"`
+	StoryLines   []string                 `json:"storyLines"`
+	EntryStories *config.EntryStoryBundle `json:"entryStories,omitempty"`
 }
 
 // NPCRuntime isolates AI/aggro/boss-choreography state from base Actor combat structs.

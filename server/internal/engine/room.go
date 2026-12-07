@@ -4,6 +4,7 @@ import (
 	"context"
 	"crypto/rand"
 	"encoding/hex"
+	"errors"
 	"fmt"
 	mrand "math/rand"
 	"strings"
@@ -15,6 +16,8 @@ import (
 	"dts2d/internal/protocol"
 )
 
+var ErrEntryClosed = errors.New("room entry closed")
+
 const (
 	TickRate     = 30
 	TickInterval = 33333 * time.Microsecond
@@ -22,6 +25,7 @@ const (
 
 type Subscriber struct {
 	ActorID      uint64
+	UserID       int64
 	SessionToken string
 	Out          chan protocol.WorldSnapshot
 	Logs         chan protocol.LogEventPayload
@@ -40,41 +44,74 @@ func (s *Subscriber) closeSignal() {
 
 // RoomSummary exposes safe read-only room metadata for lobby & admin views.
 type RoomSummary struct {
-	ID                string    `json:"id"`
-	Name              string    `json:"name"`
-	Mode              string    `json:"mode"`
-	Phase             string    `json:"phase"`
-	RestrictStage     int       `json:"restrictStage"`
-	MaxRestrictStages int       `json:"maxRestrictStages"`
-	NextRestrictSec   float64   `json:"nextRestrictSec"`
-	WeatherName       string    `json:"weatherName"`
-	RestrictedCount   int       `json:"restrictedCount"`
-	TotalMaps         int       `json:"totalMaps"`
-	AlivePlayers      int       `json:"alivePlayers"`
-	ValidPlayers      int       `json:"validPlayers"`
-	DeadPlayers       int       `json:"deadPlayers"`
-	OnlineSubscribers int       `json:"onlineSubscribers"`
-	EndingType        string    `json:"endingType,omitempty"`
-	EndingReason      string    `json:"endingReason,omitempty"`
-	CreatedBy         string    `json:"createdBy"`
-	CreatedAt         time.Time `json:"createdAt"`
+	ID                    string     `json:"id"`
+	Name                  string     `json:"name"`
+	Mode                  string     `json:"mode"`
+	Permanent             bool       `json:"permanent"`
+	OwnerUserID           int64      `json:"ownerUserId,omitempty"`
+	RoundNum              int        `json:"roundNum"`
+	Phase                 string     `json:"phase"`
+	EntryOpen             bool       `json:"entryOpen"`
+	AutoEscape            bool       `json:"autoEscape"`
+	RestrictStage         int        `json:"restrictStage"`
+	MaxRestrictStages     int        `json:"maxRestrictStages"`
+	RestrictIntervalSec   float64    `json:"restrictIntervalSec"`
+	AreaAdd               int        `json:"areaAdd"`
+	StopEntryStage        int        `json:"stopEntryStage"`
+	ComboStage            int        `json:"comboStage"`
+	NextRestrictSec       float64    `json:"nextRestrictSec"`
+	ElapsedSec            float64    `json:"elapsedSec"`
+	NextStartSec          float64    `json:"nextStartSec,omitempty"`
+	AutoCloseSec          float64    `json:"autoCloseSec,omitempty"`
+	WeatherName           string     `json:"weatherName"`
+	RestrictedCount       int        `json:"restrictedCount"`
+	TotalMaps             int        `json:"totalMaps"`
+	AlivePlayers          int        `json:"alivePlayers"`
+	ValidPlayers          int        `json:"validPlayers"`
+	DeadPlayers           int        `json:"deadPlayers"`
+	OnlineSubscribers     int        `json:"onlineSubscribers"`
+	HighDamage            int        `json:"highDamage"`
+	HighPlayer            string     `json:"highPlayer,omitempty"`
+	EndingType            string     `json:"endingType,omitempty"`
+	EndingReason          string     `json:"endingReason,omitempty"`
+	LastWinMode           int        `json:"lastWinMode,omitempty"`
+	LastEndingType        string     `json:"lastEndingType,omitempty"`
+	LastEndingTitle       string     `json:"lastEndingTitle,omitempty"`
+	LastWinnerName        string     `json:"lastWinnerName,omitempty"`
+	LastHighDamage        int        `json:"lastHighDamage,omitempty"`
+	LastHighPlayer        string     `json:"lastHighPlayer,omitempty"`
+	UpcomingRestrictNames [][]string `json:"upcomingRestrictNames,omitempty"`
+	CreatedBy             string     `json:"createdBy"`
+	CreatedAt             time.Time  `json:"createdAt"`
 }
 
 // Room manages a single game room's authoritative 30Hz simulation loop and AOI broadcast.
 type Room struct {
-	ID        string
-	Name      string
-	Mode      string
-	CreatedBy string
-	CreatedAt time.Time
-	GameData  *config.GameData
-	Sim       *SimWorld
-	tick      atomic.Uint64
+	ID          string
+	Name        string
+	Mode        string
+	Permanent   bool
+	OwnerUserID int64
+	CreatedBy   string
+	CreatedAt   time.Time
+	GameData    *config.GameData
+	Sim         *SimWorld
+	tick        atomic.Uint64
 
-	metaMu       sync.RWMutex
-	matchDBID    int64
-	settled      bool
-	onMatchEnded func(*Room)
+	metaMu          sync.RWMutex
+	matchDBID       int64
+	roundNum        int
+	settled         bool
+	endedAt         *time.Time
+	nextStartAt     *time.Time
+	autoCloseAt     *time.Time
+	lastWinMode     int
+	lastEndingType  string
+	lastEndingTitle string
+	lastWinnerName  string
+	lastHighDamage  int
+	lastHighPlayer  string
+	onMatchEnded    func(*Room)
 
 	subMu        sync.RWMutex
 	subs         map[uint64]*Subscriber
@@ -92,23 +129,32 @@ func NewRoom(id string, gd *config.GameData) *Room {
 }
 
 func NewRoomWithMeta(id, name, mode, createdBy string, seed int64, gd *config.GameData) *Room {
+	return NewRoomFull(id, name, mode, createdBy, 0, false, seed, gd)
+}
+
+func NewRoomFull(id, name, mode, createdBy string, ownerUserID int64, permanent bool, seed int64, gd *config.GameData) *Room {
 	if name == "" {
 		name = id
 	}
-	if mode != "quick" && mode != "demo" {
+	if mode != "standard" && mode != "quick" && mode != "demo" {
 		mode = "quick"
 	}
 	if createdBy == "" {
 		createdBy = "系统"
 	}
+	sim := NewSimWorldWithMode(gd, seed, mode)
+	sim.SetRoomID(id)
 	return &Room{
 		ID:           id,
 		Name:         name,
 		Mode:         mode,
+		Permanent:    permanent,
+		OwnerUserID:  ownerUserID,
 		CreatedBy:    createdBy,
 		CreatedAt:    time.Now().UTC(),
 		GameData:     gd,
-		Sim:          NewSimWorldWithMode(gd, seed, mode),
+		Sim:          sim,
+		roundNum:     1,
 		subs:         make(map[uint64]*Subscriber),
 		sessions:     make(map[string]uint64),
 		actorSession: make(map[uint64]string),
@@ -178,27 +224,182 @@ func (r *Room) CheckAndSettle() {
 	}
 }
 
+func (r *Room) RecordEndedMeta(now time.Time, ms MatchState, nextStartAt, autoCloseAt *time.Time) {
+	r.metaMu.Lock()
+	defer r.metaMu.Unlock()
+	t := now.UTC()
+	r.endedAt = &t
+	if nextStartAt != nil {
+		nt := nextStartAt.UTC()
+		r.nextStartAt = &nt
+	} else {
+		r.nextStartAt = nil
+	}
+	if autoCloseAt != nil {
+		ct := autoCloseAt.UTC()
+		r.autoCloseAt = &ct
+	} else {
+		r.autoCloseAt = nil
+	}
+	r.lastWinMode = ms.WinMode
+	r.lastEndingType = ms.EndingType
+	r.lastEndingTitle = EndingTitle(ms.EndingType)
+	winnerName := ms.WinnerName
+	if winnerName == "" && len(ms.WinnerNames) > 0 {
+		winnerName = strings.Join(ms.WinnerNames, "、")
+	}
+	r.lastWinnerName = winnerName
+	r.lastHighDamage = ms.HighDamage
+	r.lastHighPlayer = ms.HighPlayer
+}
+
+func (r *Room) ClearRestartTimers(incrementRound bool) int {
+	r.metaMu.Lock()
+	defer r.metaMu.Unlock()
+	r.endedAt = nil
+	r.nextStartAt = nil
+	r.autoCloseAt = nil
+	if incrementRound {
+		r.roundNum++
+	}
+	return r.roundNum
+}
+
+func (r *Room) LifecycleTimestamps() (nextStartAt, autoCloseAt *time.Time) {
+	r.metaMu.RLock()
+	defer r.metaMu.RUnlock()
+	return r.nextStartAt, r.autoCloseAt
+}
+
+func (r *Room) CanAcceptNewEntry() (bool, string) {
+	ms := r.Sim.MatchSnapshot()
+	if ms.EntryOpen() {
+		return true, ""
+	}
+	if ms.IsEnded() {
+		return false, "本局游戏已结束，请等待下局倒计时开启或选择其他房间"
+	}
+	if ms.Phase == MatchPhaseDuel {
+		return false, "当前房间处于死斗模式，已停止新玩家激活入场"
+	}
+	if ms.Phase == MatchPhaseCombo || ms.Phase == MatchPhaseStopEntry || (ms.Rules.StopEntryStage > 0 && ms.RestrictStage >= ms.Rules.StopEntryStage) {
+		return false, fmt.Sprintf("第 %d 禁已停止新玩家激活进场（连斗进行中）", ms.RestrictStage)
+	}
+	return false, "当前房间暂不允许新玩家激活入场"
+}
+
+func (r *Room) HasActiveSession(sessionToken string) bool {
+	if sessionToken == "" {
+		return false
+	}
+	r.subMu.RLock()
+	actorID, exists := r.sessions[sessionToken]
+	r.subMu.RUnlock()
+	return exists && r.Sim.HasActor(actorID)
+}
+
+func (r *Room) CloseAllSubscribers() {
+	r.subMu.Lock()
+	subs := make([]*Subscriber, 0, len(r.subs))
+	for _, s := range r.subs {
+		if s != nil {
+			subs = append(subs, s)
+		}
+	}
+	r.subs = make(map[uint64]*Subscriber)
+	r.sessions = make(map[string]uint64)
+	r.actorSession = make(map[uint64]string)
+	r.subMu.Unlock()
+	for _, s := range subs {
+		s.closeSignal()
+	}
+}
+
 func (r *Room) Summary() RoomSummary {
 	ms := r.Sim.MatchSnapshot()
+	r.Sim.mu.Lock()
+	elapsedSec := r.Sim.SimTimeSec - ms.StartedAtSimSec
+	if elapsedSec < 0 {
+		elapsedSec = 0
+	}
+	waves := ms.NextRestrictWaves(3)
+	upcomingNames := make([][]string, 0, len(waves))
+	for _, batch := range waves {
+		names := make([]string, 0, len(batch))
+		for _, mid := range batch {
+			if z := r.Sim.zones[mid]; z != nil {
+				names = append(names, z.Meta.Name)
+			}
+		}
+		upcomingNames = append(upcomingNames, names)
+	}
+	r.Sim.mu.Unlock()
+
+	now := time.Now().UTC()
+	r.metaMu.RLock()
+	roundNum := r.roundNum
+	if roundNum <= 0 {
+		roundNum = 1
+	}
+	var nextStartSec, autoCloseSec float64
+	if r.nextStartAt != nil {
+		if d := r.nextStartAt.Sub(now).Seconds(); d > 0 {
+			nextStartSec = d
+		}
+	}
+	if r.autoCloseAt != nil {
+		if d := r.autoCloseAt.Sub(now).Seconds(); d > 0 {
+			autoCloseSec = d
+		}
+	}
+	lastWinMode := r.lastWinMode
+	lastEndingType := r.lastEndingType
+	lastEndingTitle := r.lastEndingTitle
+	lastWinnerName := r.lastWinnerName
+	lastHighDmg := r.lastHighDamage
+	lastHighPlayer := r.lastHighPlayer
+	r.metaMu.RUnlock()
+
 	return RoomSummary{
-		ID:                r.ID,
-		Name:              r.Name,
-		Mode:              r.Mode,
-		Phase:             string(ms.Phase),
-		RestrictStage:     ms.RestrictStage,
-		MaxRestrictStages: ms.Rules.MaxRestrictStages,
-		NextRestrictSec:   ms.RestrictSec,
-		WeatherName:       WeatherName(ms.WeatherID),
-		RestrictedCount:   ms.RestrictedCount,
-		TotalMaps:         len(ms.AreaOrder),
-		AlivePlayers:      ms.AlivePlayers,
-		ValidPlayers:      ms.ValidPlayers,
-		DeadPlayers:       ms.DeadPlayers,
-		OnlineSubscribers: r.SubscriberCount(),
-		EndingType:        ms.EndingType,
-		EndingReason:      ms.EndingReason,
-		CreatedBy:         r.CreatedBy,
-		CreatedAt:         r.CreatedAt,
+		ID:                    r.ID,
+		Name:                  r.Name,
+		Mode:                  r.Mode,
+		Permanent:             r.Permanent,
+		OwnerUserID:           r.OwnerUserID,
+		RoundNum:              roundNum,
+		Phase:                 string(ms.Phase),
+		EntryOpen:             ms.EntryOpen(),
+		AutoEscape:            ms.AutoEscapeEnabled(),
+		RestrictStage:         ms.RestrictStage,
+		MaxRestrictStages:     ms.Rules.MaxRestrictStages,
+		RestrictIntervalSec:   ms.Rules.RestrictIntervalSec,
+		AreaAdd:               ms.Rules.AreaAdd,
+		StopEntryStage:        ms.Rules.StopEntryStage,
+		ComboStage:            ms.Rules.ComboStage,
+		NextRestrictSec:       ms.RestrictSec,
+		ElapsedSec:            elapsedSec,
+		NextStartSec:          nextStartSec,
+		AutoCloseSec:          autoCloseSec,
+		WeatherName:           WeatherName(ms.WeatherID),
+		RestrictedCount:       ms.RestrictedCount,
+		TotalMaps:             len(ms.AreaOrder),
+		AlivePlayers:          ms.AlivePlayers,
+		ValidPlayers:          ms.ValidPlayers,
+		DeadPlayers:           ms.DeadPlayers,
+		OnlineSubscribers:     r.SubscriberCount(),
+		HighDamage:            ms.HighDamage,
+		HighPlayer:            ms.HighPlayer,
+		EndingType:            ms.EndingType,
+		EndingReason:          ms.EndingReason,
+		LastWinMode:           lastWinMode,
+		LastEndingType:        lastEndingType,
+		LastEndingTitle:       lastEndingTitle,
+		LastWinnerName:        lastWinnerName,
+		LastHighDamage:        lastHighDmg,
+		LastHighPlayer:        lastHighPlayer,
+		UpcomingRestrictNames: upcomingNames,
+		CreatedBy:             r.CreatedBy,
+		CreatedAt:             r.CreatedAt,
 	}
 }
 
@@ -270,12 +471,14 @@ func (r *Room) PrepareEntry(userID int64, ticketHint, gender string) EntryRoomPr
 	}
 	r.entryMu.Unlock()
 
+	stories := r.GameData.Dialogues.EntryStories
 	return EntryRoomPreviewDTO{
-		Room:       r.Summary(),
-		Ticket:     ticket,
-		Maps:       r.Sim.MapsStatusSnapshot(),
-		Clubs:      r.GameData.Clubs.Clubs,
-		StoryLines: r.Sim.StoryOpeningLines(),
+		Room:         r.Summary(),
+		Ticket:       ticket,
+		Maps:         r.Sim.MapsStatusSnapshot(),
+		Clubs:        r.GameData.Clubs.Clubs,
+		StoryLines:   r.Sim.StoryOpeningLines(),
+		EntryStories: &stories,
 	}
 }
 
@@ -335,6 +538,13 @@ func (r *Room) JoinOrResume(sessionToken string, userID int64, name, avatar stri
 // JoinOrResumeWithEntry validates & consumes an optional EntryRollTicket + chosen open spawn map
 // on initial player entry, or resumes an active disconnected/AFK session seamlessly.
 func (r *Room) JoinOrResumeWithEntry(sessionToken string, userID int64, name, avatar string, clubID int, ticketID string, spawnMapID int) (*Subscriber, bool) {
+	sub, resumed, _ := r.TryJoinOrResumeWithEntry(sessionToken, userID, name, avatar, clubID, ticketID, spawnMapID)
+	return sub, resumed
+}
+
+// TryJoinOrResumeWithEntry enforces stop-entry / combo / ended room entry locks for new arrivals
+// while allowing existing session holders to reconnect seamlessly.
+func (r *Room) TryJoinOrResumeWithEntry(sessionToken string, userID int64, name, avatar string, clubID int, ticketID string, spawnMapID int) (*Subscriber, bool, error) {
 	if sessionToken != "" {
 		r.subMu.Lock()
 		actorID, exists := r.sessions[sessionToken]
@@ -343,6 +553,7 @@ func (r *Room) JoinOrResumeWithEntry(sessionToken string, userID int64, name, av
 			prevSub = r.subs[actorID]
 			sub := &Subscriber{
 				ActorID:      actorID,
+				UserID:       userID,
 				SessionToken: sessionToken,
 				Out:          make(chan protocol.WorldSnapshot, 4),
 				Logs:         make(chan protocol.LogEventPayload, 16),
@@ -355,13 +566,17 @@ func (r *Room) JoinOrResumeWithEntry(sessionToken string, userID int64, name, av
 				prevSub.closeSignal()
 			}
 			r.Sim.MarkPlayerReconnected(actorID)
-			return sub, true
+			return sub, true, nil
 		}
 		if exists {
 			delete(r.sessions, sessionToken)
 			delete(r.actorSession, actorID)
 		}
 		r.subMu.Unlock()
+	}
+
+	if okOpen, reason := r.CanAcceptNewEntry(); !okOpen {
+		return nil, false, fmt.Errorf("%w: %s", ErrEntryClosed, reason)
 	}
 
 	var ticketPtr *EntryRollTicket
@@ -391,6 +606,7 @@ func (r *Room) JoinOrResumeWithEntry(sessionToken string, userID int64, name, av
 	r.Sim.SetPlayerSessionToken(actorID, tok)
 	sub := &Subscriber{
 		ActorID:      actorID,
+		UserID:       userID,
 		SessionToken: tok,
 		Out:          make(chan protocol.WorldSnapshot, 4),
 		Logs:         make(chan protocol.LogEventPayload, 16),
@@ -401,7 +617,35 @@ func (r *Room) JoinOrResumeWithEntry(sessionToken string, userID int64, name, av
 	r.sessions[tok] = actorID
 	r.actorSession[actorID] = tok
 	r.subMu.Unlock()
-	return sub, false
+	return sub, false, nil
+}
+
+// PushUserLog delivers an out-of-band log/toast event to all active subscribers owned by userID.
+func (r *Room) PushUserLog(userID int64, channel, text string) {
+	if r == nil || userID <= 0 || text == "" {
+		return
+	}
+	r.subMu.RLock()
+	var targets []*Subscriber
+	for _, s := range r.subs {
+		if s != nil && s.UserID == userID {
+			targets = append(targets, s)
+		}
+	}
+	r.subMu.RUnlock()
+	if len(targets) == 0 {
+		return
+	}
+	ev := protocol.LogEventPayload{
+		Channel: channel,
+		Text:    text,
+	}
+	for _, s := range targets {
+		select {
+		case s.Logs <- ev:
+		default:
+		}
+	}
 }
 
 // Disconnect detaches a dropped WebSocket client while keeping its actor alive for DisconnectGraceSec.

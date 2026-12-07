@@ -1,6 +1,10 @@
 package protocol
 
-import "encoding/json"
+import (
+	"encoding/json"
+
+	"dts2d/internal/config"
+)
 
 // ChannelKind distinguishes the two logical WebSocket communication channels.
 type ChannelKind uint8
@@ -39,45 +43,68 @@ type EventEnvelope struct {
 
 // --- M1/M2.1 30Hz Snapshot DTOs ---
 
+type MatchEndingView struct {
+	EndingType  string             `json:"endingType"`
+	Title       string             `json:"title"`
+	WinMode     int                `json:"winMode"`
+	IsWinner    bool               `json:"isWinner"`
+	WinnerNames []string           `json:"winnerNames,omitempty"`
+	Reason      string             `json:"reason,omitempty"`
+	Pages       []config.StoryPage `json:"pages,omitempty"`
+}
+
+type EventStoryView struct {
+	BadgeText   string             `json:"badgeText"`
+	FinishLabel string             `json:"finishLabel,omitempty"`
+	Pages       []config.StoryPage `json:"pages"`
+}
+
 type WorldSnapshot struct {
-	Tick            uint64           `json:"tick"`
-	RoomMode        string           `json:"roomMode"`
-	MapID           int              `json:"mapId"`
-	MapName         string           `json:"mapName"`
-	Self            ActorView        `json:"self"`
-	Actors          []ActorView      `json:"actors"`
-	Items           []GroundItemView `json:"items"`
-	Traps           []TrapView        `json:"traps,omitempty"`
-	RadarMarkers    []RadarMarkerView `json:"radarMarkers,omitempty"`
-	Chests          []ChestView      `json:"chests"`
-	NearChestID     uint64           `json:"nearChestId,omitempty"`
-	Corpses         []CorpseView     `json:"corpses"`
-	NearCorpseID    uint64           `json:"nearCorpseId,omitempty"`
+	Tick               uint64            `json:"tick"`
+	RoomMode           string            `json:"roomMode"`
+	MapID              int               `json:"mapId"`
+	MapName            string            `json:"mapName"`
+	Self               ActorView         `json:"self"`
+	Actors             []ActorView       `json:"actors"`
+	Items              []GroundItemView  `json:"items"`
+	Traps              []TrapView        `json:"traps,omitempty"`
+	RadarMarkers       []RadarMarkerView `json:"radarMarkers,omitempty"`
+	Chests             []ChestView       `json:"chests"`
+	NearChestID        uint64            `json:"nearChestId,omitempty"`
+	Corpses            []CorpseView      `json:"corpses"`
+	NearCorpseID       uint64            `json:"nearCorpseId,omitempty"`
 	Obstacles          []ObstacleView    `json:"obstacles"`
 	Bushes             []ObstacleView    `json:"bushes"`
 	Scenery            []SceneryView     `json:"scenery,omitempty"`
 	Projectiles        []ProjectileView  `json:"projectiles"`
-	Mines           []MineView       `json:"mines"`
+	Mines              []MineView        `json:"mines"`
 	Slashes            []SlashView       `json:"slashes"`
 	Smokes             []SmokeView       `json:"smokes"`
 	SoundPings         []SoundPingView   `json:"soundPings"`
 	CombatFloats       []CombatFloatView `json:"combatFloats,omitempty"`
+	Speeches           []SpeechEvent     `json:"speeches,omitempty"`
 	Inventory          []BagItemView     `json:"inventory"`
-	Teammates          []TeammateView   `json:"teammates,omitempty"`
-	Maps               []MapListEntry   `json:"maps"`
-	MatchPhase         string           `json:"matchPhase"`
-	RestrictStage      int              `json:"restrictStage"`
-	MaxRestrictStages  int              `json:"maxRestrictStages"`
-	NextRestrictSec    float64          `json:"nextRestrictSec"`
-	WeatherID          int              `json:"weatherId"`
-	WeatherName        string           `json:"weatherName"`
-	BgmBooks           []string         `json:"bgmBooks,omitempty"`
-	BgmReason          string           `json:"bgmReason,omitempty"`
-	NextRestrictMapIDs []int            `json:"nextRestrictMapIds,omitempty"`
-	EndingType         string           `json:"endingType,omitempty"`
-	EndingReason       string           `json:"endingReason,omitempty"`
-	LastInputSq        uint32           `json:"lastInputSeq"`
-	ServerTimeMs       int64            `json:"serverTimeMs,omitempty"`
+	Teammates          []TeammateView    `json:"teammates,omitempty"`
+	Maps               []MapListEntry    `json:"maps"`
+	MatchPhase         string            `json:"matchPhase"`
+	RestrictStage      int               `json:"restrictStage"`
+	MaxRestrictStages  int               `json:"maxRestrictStages"`
+	NextRestrictSec    float64           `json:"nextRestrictSec"`
+	WeatherID          int               `json:"weatherId"`
+	WeatherName        string            `json:"weatherName"`
+	BgmBooks           []string          `json:"bgmBooks,omitempty"`
+	BgmReason          string            `json:"bgmReason,omitempty"`
+	NextRestrictMapIDs []int             `json:"nextRestrictMapIds,omitempty"`
+	EndingType         string            `json:"endingType,omitempty"`
+	EndingReason       string            `json:"endingReason,omitempty"`
+	WinMode            int               `json:"winMode,omitempty"`
+	WinnerNames        []string          `json:"winnerNames,omitempty"`
+	Ending             *MatchEndingView  `json:"ending,omitempty"`
+	ConsoleAPI         int               `json:"consoleApi,omitempty"`
+	ConsoleAPIMax      int               `json:"consoleApiMax,omitempty"`
+	EventStory         *EventStoryView   `json:"eventStory,omitempty"`
+	LastInputSq        uint32            `json:"lastInputSeq"`
+	ServerTimeMs       int64             `json:"serverTimeMs,omitempty"`
 }
 
 type CorpseView struct {
@@ -92,16 +119,17 @@ type CorpseView struct {
 }
 
 type MapListEntry struct {
-	ID          int    `json:"id"`
-	Name        string `json:"name"`
-	Tag         string `json:"tag"`
-	Description string `json:"description"`
+	ID             int    `json:"id"`
+	Name           string `json:"name"`
+	Tag            string `json:"tag"`
+	Description    string `json:"description"`
+	GridCoord      string `json:"gridCoord,omitempty"`
 	IsDeepZone     bool   `json:"isDeepZone"`
 	Restricted     bool   `json:"restricted"`
 	NextRestricted bool   `json:"nextRestricted,omitempty"`
 	IsShop         bool   `json:"isShop"`
-	PlayerCount int    `json:"playerCount"`
-	NpcCount    int    `json:"npcCount"`
+	PlayerCount    int    `json:"playerCount"`
+	NpcCount       int    `json:"npcCount"`
 }
 
 type EquipSlotView struct {
@@ -120,32 +148,36 @@ type EquipSlotView struct {
 }
 
 type ActorView struct {
-	ID            uint64 `json:"id"`
-	Name          string `json:"name"`
-	IsBot         bool    `json:"isBot"`
-	Tier          string  `json:"tier"` // "player" | "minion" | "hologram" | "artisan" | "boss"
-	NpcType       int     `json:"npcType,omitempty"`
-	NpcTypeName   string  `json:"npcTypeName,omitempty"`
-	Level         int     `json:"level"`
-	RadiusM       float64 `json:"radiusM"`
-	Avatar        string `json:"avatar"`
-	ClubID        int    `json:"clubId"`
-	ClubName      string `json:"clubName"`
-	ClubWeaponKey string `json:"clubWeaponKey"`
-	TeamID        string `json:"teamId,omitempty"`
-	WeaponKey     string   `json:"weaponKey"`
-	WeaponClass   string   `json:"weaponClass,omitempty"`
-	WeaponName    string   `json:"weaponName"`
-	WeaponMatched bool     `json:"weaponMatched"`
-	OrbitVisual   string   `json:"orbitVisual,omitempty"`
-	ScopeFogRadiusM float64 `json:"scopeFogRadiusM,omitempty"`
-	WeaponEffect  int      `json:"weaponEffect,omitempty"`
-	WeaponStack   int      `json:"weaponStack,omitempty"`
-	WeaponFlags   []string `json:"weaponFlags,omitempty"`
-	Stance        string `json:"stance"`
-	X             float64 `json:"x"`
-	Y             float64 `json:"y"`
-	AimYaw        float64 `json:"aimYaw"`
+	ID              uint64   `json:"id"`
+	Name            string   `json:"name"`
+	ActiveTitle     string   `json:"activeTitle,omitempty"`
+	ActiveTitleCss  string   `json:"activeTitleCss,omitempty"`
+	IsBot           bool     `json:"isBot"`
+	Tier            string   `json:"tier"` // "player" | "minion" | "hologram" | "artisan" | "boss"
+	NpcType         int      `json:"npcType,omitempty"`
+	NpcTypeName     string   `json:"npcTypeName,omitempty"`
+	Level           int      `json:"level"`
+	RadiusM         float64  `json:"radiusM"`
+	Avatar          string   `json:"avatar"`
+	ClubID          int      `json:"clubId"`
+	ClubName        string   `json:"clubName"`
+	ClubWeaponKey   string   `json:"clubWeaponKey"`
+	ClubTier        string   `json:"clubTier,omitempty"`
+	ClubTags        []string `json:"clubTags,omitempty"`
+	TeamID          string   `json:"teamId,omitempty"`
+	WeaponKey       string   `json:"weaponKey"`
+	WeaponClass     string   `json:"weaponClass,omitempty"`
+	WeaponName      string   `json:"weaponName"`
+	WeaponMatched   bool     `json:"weaponMatched"`
+	OrbitVisual     string   `json:"orbitVisual,omitempty"`
+	ScopeFogRadiusM float64  `json:"scopeFogRadiusM,omitempty"`
+	WeaponEffect    int      `json:"weaponEffect,omitempty"`
+	WeaponStack     int      `json:"weaponStack,omitempty"`
+	WeaponFlags     []string `json:"weaponFlags,omitempty"`
+	Stance          string   `json:"stance"`
+	X               float64  `json:"x"`
+	Y               float64  `json:"y"`
+	AimYaw          float64  `json:"aimYaw"`
 
 	// Authentic qualitative enemy intel (safe for all visible actors).
 	HPState   string `json:"hpState"`
@@ -156,48 +188,51 @@ type ActorView struct {
 	Ailments  string `json:"ailments"` // subset of "puiew"
 
 	// Numeric details strictly populated ONLY on Self (0/empty on Actors to prevent leaks).
-	HP             int             `json:"hp"`
-	MaxHP          int             `json:"maxHp"`
-	SP             int             `json:"sp"`
-	MaxSP          int             `json:"maxSp"`
-	Att            int             `json:"att,omitempty"`
-	Def            int             `json:"def,omitempty"`
-	BaseAtt        int             `json:"baseAtt,omitempty"`
-	BaseDef        int             `json:"baseDef,omitempty"`
-	SS             int             `json:"ss"`
-	MaxSS          int             `json:"maxSs"`
-	SingCD         float64         `json:"singCd,omitempty"`
-	RP             int             `json:"rp,omitempty"`
-	Exp            int             `json:"exp,omitempty"`
-	ExpNext        int             `json:"expNext,omitempty"`
-	Rage           int             `json:"rage,omitempty"`
-	Money          int             `json:"money,omitempty"`
-	SkillPoints    int             `json:"skillPoints,omitempty"`
-	Hacked         bool            `json:"hacked,omitempty"`
-	Proficiencies  map[string]int  `json:"proficiencies,omitempty"`
-	Equipment      []EquipSlotView `json:"equipment,omitempty"`
-	SkillLevels    map[string]int     `json:"skillLevels,omitempty"`
-	ArmedSkillID   string             `json:"armedSkillId,omitempty"`
-	SkillCDs       map[string]float64 `json:"skillCds,omitempty"`
-	SkillUses      map[string]int     `json:"skillUses,omitempty"`
-	SkillChoices   map[string]string  `json:"skillChoices,omitempty"`
-	EnchantStacks  map[string]int     `json:"enchantStacks,omitempty"`
-	BuffTimers     map[string]float64 `json:"buffTimers,omitempty"`
-	InShopMap      bool            `json:"inShopMap,omitempty"`
-	TeleportPhase  string          `json:"teleportPhase,omitempty"` // "" | "casting" | "transition" | "materializing" | "ghost"
-	TeleportLeft   float64         `json:"teleportLeft,omitempty"`
-	TeleportTarget string          `json:"teleportTarget,omitempty"`
-	ChannelKind    string          `json:"channelKind,omitempty"`
-	ChannelLabel   string          `json:"channelLabel,omitempty"`
-	ChannelPct     float64         `json:"channelPct,omitempty"`
-	ChannelLeft    float64         `json:"channelLeft,omitempty"`
-	ChannelCanMove bool            `json:"channelCanMove,omitempty"`
-	RecoilFXKind   string          `json:"recoilFxKind,omitempty"` // "recoil_heavy" | "recoil_light"
-	RecoilFXLeft   float64         `json:"recoilFxLeft,omitempty"`
-	FireSlowLeft   float64         `json:"fireSlowLeft,omitempty"`
-	GunSpreadDeg   float64         `json:"gunSpreadDeg,omitempty"`
-	GunMaxSpreadDeg float64        `json:"gunMaxSpreadDeg,omitempty"`
-	GunButtReady   bool            `json:"gunButtReady,omitempty"`
+	HP              int                `json:"hp"`
+	MaxHP           int                `json:"maxHp"`
+	SP              int                `json:"sp"`
+	MaxSP           int                `json:"maxSp"`
+	Att             int                `json:"att,omitempty"`
+	Def             int                `json:"def,omitempty"`
+	BaseAtt         int                `json:"baseAtt,omitempty"`
+	BaseDef         int                `json:"baseDef,omitempty"`
+	SS              int                `json:"ss"`
+	MaxSS           int                `json:"maxSs"`
+	SingCD          float64            `json:"singCd,omitempty"`
+	RP              int                `json:"rp,omitempty"`
+	Exp             int                `json:"exp,omitempty"`
+	ExpNext         int                `json:"expNext,omitempty"`
+	Rage            int                `json:"rage,omitempty"`
+	Money           int                `json:"money,omitempty"`
+	SkillPoints       int                `json:"skillPoints,omitempty"`
+	Hacked            bool               `json:"hacked,omitempty"`
+	ConsoleUnlocked   bool               `json:"consoleUnlocked,omitempty"`
+	ConsoleNoButton   bool               `json:"consoleNoButton,omitempty"`
+	ConsoleLastResult string             `json:"consoleLastResult,omitempty"`
+	Proficiencies     map[string]int     `json:"proficiencies,omitempty"`
+	Equipment       []EquipSlotView    `json:"equipment,omitempty"`
+	SkillLevels     map[string]int     `json:"skillLevels,omitempty"`
+	ArmedSkillID    string             `json:"armedSkillId,omitempty"`
+	SkillCDs        map[string]float64 `json:"skillCds,omitempty"`
+	SkillUses       map[string]int     `json:"skillUses,omitempty"`
+	SkillChoices    map[string]string  `json:"skillChoices,omitempty"`
+	EnchantStacks   map[string]int     `json:"enchantStacks,omitempty"`
+	BuffTimers      map[string]float64 `json:"buffTimers,omitempty"`
+	InShopMap       bool               `json:"inShopMap,omitempty"`
+	TeleportPhase   string             `json:"teleportPhase,omitempty"` // "" | "casting" | "transition" | "materializing" | "ghost"
+	TeleportLeft    float64            `json:"teleportLeft,omitempty"`
+	TeleportTarget  string             `json:"teleportTarget,omitempty"`
+	ChannelKind     string             `json:"channelKind,omitempty"`
+	ChannelLabel    string             `json:"channelLabel,omitempty"`
+	ChannelPct      float64            `json:"channelPct,omitempty"`
+	ChannelLeft     float64            `json:"channelLeft,omitempty"`
+	ChannelCanMove  bool               `json:"channelCanMove,omitempty"`
+	RecoilFXKind    string             `json:"recoilFxKind,omitempty"` // "recoil_heavy" | "recoil_light"
+	RecoilFXLeft    float64            `json:"recoilFxLeft,omitempty"`
+	FireSlowLeft    float64            `json:"fireSlowLeft,omitempty"`
+	GunSpreadDeg    float64            `json:"gunSpreadDeg,omitempty"`
+	GunMaxSpreadDeg float64            `json:"gunMaxSpreadDeg,omitempty"`
+	GunButtReady    bool               `json:"gunButtReady,omitempty"`
 
 	MagAmmo           int     `json:"magAmmo"`
 	MagMax            int     `json:"magMax"`
@@ -205,10 +240,10 @@ type ActorView struct {
 	Unreloadable      bool    `json:"unreloadable,omitempty"`
 	RequiredAmmoKind  string  `json:"requiredAmmoKind,omitempty"`
 	RequiredAmmoLabel string  `json:"requiredAmmoLabel,omitempty"`
-	MobilityCD     float64 `json:"mobilityCd"`
-	ActiveCD       float64 `json:"activeCd"`
-	EnemyVisionM   float64 `json:"enemyVisionM"`
-	ItemSenseM     float64 `json:"itemSenseM"`
+	MobilityCD        float64 `json:"mobilityCd"`
+	ActiveCD          float64 `json:"activeCd"`
+	EnemyVisionM      float64 `json:"enemyVisionM"`
+	ItemSenseM        float64 `json:"itemSenseM"`
 	SectorBonusM      float64 `json:"sectorBonusM"`
 	SectorHalfDeg     float64 `json:"sectorHalfDeg"`
 	DetectRadiusM     float64 `json:"detectRadiusM"`
@@ -224,23 +259,23 @@ type ActorView struct {
 	PhaseWindupPct    float64 `json:"phaseWindupPct,omitempty"`
 	PhaseLeft         float64 `json:"phaseLeft,omitempty"`
 	SpeedMps          float64 `json:"speedMps"`
-	Deflecting     bool    `json:"deflecting"`
-	Staggered      bool    `json:"staggered"`
-	Stunned         bool    `json:"stunned"`
-	Slowed          bool    `json:"slowed"`
-	ShieldFlashLeft float64 `json:"shieldFlashLeft,omitempty"`
-	UnbrokenTalent  bool    `json:"unbrokenTalent"`
-	AimingThrow     bool    `json:"aimingThrow,omitempty"`
-	AimDistM        float64 `json:"aimDistM,omitempty"`
-	AttackCharging  bool    `json:"attackCharging,omitempty"`
-	AttackChargePct float64 `json:"attackChargePct,omitempty"`
-	BrickChaseLeft  float64 `json:"brickChaseLeft,omitempty"`
-	ArmedMines      int     `json:"armedMines"`
-	PendingMines   int     `json:"pendingMines"`
-	MaxMines       int     `json:"maxMines"`
-	Kills          int     `json:"kills"`
-	Alive          bool    `json:"alive"`
-	Disconnected   bool    `json:"disconnected,omitempty"`
+	Deflecting        bool    `json:"deflecting"`
+	Staggered         bool    `json:"staggered"`
+	Stunned           bool    `json:"stunned"`
+	Slowed            bool    `json:"slowed"`
+	ShieldFlashLeft   float64 `json:"shieldFlashLeft,omitempty"`
+	UnbrokenTalent    bool    `json:"unbrokenTalent"`
+	AimingThrow       bool    `json:"aimingThrow,omitempty"`
+	AimDistM          float64 `json:"aimDistM,omitempty"`
+	AttackCharging    bool    `json:"attackCharging,omitempty"`
+	AttackChargePct   float64 `json:"attackChargePct,omitempty"`
+	BrickChaseLeft    float64 `json:"brickChaseLeft,omitempty"`
+	ArmedMines        int     `json:"armedMines"`
+	PendingMines      int     `json:"pendingMines"`
+	MaxMines          int     `json:"maxMines"`
+	Kills             int     `json:"kills"`
+	Alive             bool    `json:"alive"`
+	Disconnected      bool    `json:"disconnected,omitempty"`
 }
 
 type GroundItemView struct {
@@ -390,6 +425,22 @@ type CombatFloatView struct {
 	Color string   `json:"color"` // "phys" | "elem" | "crit" | "shield" | "recoil" | "heal"
 	Tags  []string `json:"tags,omitempty"`
 	TTL   float64  `json:"ttl"`
+}
+
+type SpeechEvent struct {
+	ID        uint64  `json:"id"`
+	ActorID   uint64  `json:"actorId"`
+	Speaker   string  `json:"speaker"`
+	Avatar    string  `json:"avatar,omitempty"`
+	Kind      string  `json:"kind"` // "meet" | "combat" | "critical" | "kill" | "lastword"
+	Color     string  `json:"color,omitempty"`
+	Text      string  `json:"text"`
+	MapID     int     `json:"mapId"`
+	MapName   string  `json:"mapName,omitempty"`
+	X         float64 `json:"x"`
+	Y         float64 `json:"y"`
+	DurationS float64 `json:"durationS"`
+	Global    bool    `json:"global,omitempty"`
 }
 
 type BagItemView struct {

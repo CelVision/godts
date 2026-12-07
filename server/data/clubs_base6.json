@@ -33,6 +33,10 @@
     {
       "id": 2,
       "name": "见敌必斩",
+      "tier": "base",
+      "selectable": true,
+      "tags": ["base", "weapon_line"],
+      "summary": "斩系(WK)专精 · 挂载时斩熟+50 · 三段连斩与主动偏折子弹",
       "primaryWeaponKey": "WK",
       "countersTarget": "WG",
       "mobility": {
@@ -110,6 +114,10 @@
     {
       "id": 1,
       "name": "街头霸王",
+      "tier": "base",
+      "selectable": true,
+      "tags": ["base", "weapon_line"],
+      "summary": "殴系(WP)专精 · 挂载时殴熟+50 · 蓄力冲撞与格挡猛击强控",
       "primaryWeaponKey": "WP",
       "countersTarget": "WK",
       "mobility": {
@@ -132,15 +140,6 @@
         "description": "平 A 抬手携带霸体并常驻提升近身抗性与防御",
         "talentScalable": true,
         "maxLevel": 5
-      },
-      "active": {
-        "id": "wp_charged_stun",
-        "name": "蓄力闷棍",
-        "description": "蓄力挥击造成高额击晕硬直，正面压制高频近战",
-        "talentScalable": true,
-        "maxLevel": 5,
-        "cooldownSec": 8,
-        "staminaCost": 22
       },
       "skillTree": [
         {
@@ -197,6 +196,10 @@
     {
       "id": 9,
       "name": "超能力者",
+      "tier": "base",
+      "selectable": true,
+      "tags": ["base", "weapon_line"],
+      "summary": "灵系(WF)专精 · 挂载时灵熟+40 · 虚化飘飞与无视防御灵伤",
       "primaryWeaponKey": "WF",
       "countersTarget": "WP",
       "mobility": {
@@ -217,15 +220,6 @@
         "description": "额外消耗体力使符札/法器附带无视防御真实伤害与减速",
         "talentScalable": true,
         "maxLevel": 5
-      },
-      "active": {
-        "id": "wf_talismans",
-        "name": "灵符急袭",
-        "description": "释放延伸广域灵能波动并附加冻结减速 Debuff",
-        "talentScalable": true,
-        "maxLevel": 5,
-        "cooldownSec": 6,
-        "staminaCost": 18
       },
       "skillTree": [
         {
@@ -276,6 +270,10 @@
     {
       "id": 3,
       "name": "灌篮高手",
+      "tier": "base",
+      "selectable": true,
+      "tags": ["base", "weapon_line"],
+      "summary": "投系(WC)专精 · 挂载时投熟+50 · 高速疾跑与追踪抛投附魔",
       "primaryWeaponKey": "WC",
       "countersTarget": "WF",
       "mobility": {
@@ -297,15 +295,6 @@
         "description": "投掷物具备落点预判提示与轻微飞行轨迹追踪修正",
         "talentScalable": true,
         "maxLevel": 5
-      },
-      "active": {
-        "id": "wc_burst_throw",
-        "name": "急停急起连投",
-        "description": "快速抛射多发带弧线追踪的投掷物拉开安全距离",
-        "talentScalable": true,
-        "maxLevel": 5,
-        "cooldownSec": 5.5,
-        "staminaCost": 16
       },
       "skillTree": [
         {
@@ -363,6 +352,10 @@
     {
       "id": 4,
       "name": "狙击鹰眼",
+      "tier": "base",
+      "selectable": true,
+      "tags": ["base", "weapon_line"],
+      "summary": "射系(WG)专精 · 挂载时射熟+50 · 鹰眼扇形视野与精密爆头",
       "primaryWeaponKey": "WG",
       "countersTarget": "WC",
       "mobility": {
@@ -381,15 +374,6 @@
         "description": "瞄准方向的扇形区域额外增加索敌视野距离",
         "talentScalable": true,
         "maxLevel": 5
-      },
-      "active": {
-        "id": "wg_suppress",
-        "name": "精密压制",
-        "description": "瞬时高初速射击，压制中远距离投掷与施法前摇",
-        "talentScalable": true,
-        "maxLevel": 5,
-        "cooldownSec": 6.5,
-        "staminaCost": 20
       },
       "skillTree": [
         {
@@ -461,6 +445,10 @@
     {
       "id": 5,
       "name": "拆弹专家",
+      "tier": "base",
+      "selectable": true,
+      "tags": ["base", "weapon_line"],
+      "summary": "爆系(WD)专精 · 挂载时爆熟+50 · 伪装潜行、烟雾弹与多雷起爆",
       "primaryWeaponKey": "WD",
       "countersTarget": "NONE",
       "mobility": {

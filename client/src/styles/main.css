@@ -284,11 +284,133 @@ table.dts-table th {
 .red { color: #f66; }
 .grey { color: #999; }
 .gold { color: #ffd700; }
+.olive { color: #b5b538; }
 .linen { color: #faf0e6; }
 .orange { color: #ffa500; }
 .purple { color: #d87093; }
 .white { color: #fff; }
 .b { font-weight: bold; }
+
+/* Legacy PHPDTS Title Rarities (style_20190718.css) */
+.tgrey { color: rgb(185, 185, 185); font-weight: bold; }
+.tlime { color: rgb(74, 227, 74); font-weight: bold; }
+.tclan { color: rgb(30, 150, 255); font-weight: bold; }
+.tmagenta { color: rgb(221, 30, 255); font-weight: bold; }
+.torange { color: rgb(255, 128, 0); font-weight: bold; }
+.minirainbow {
+  color: rgb(227, 25, 25);
+  font-weight: bold;
+  animation: minirainbowshimmer 2s linear infinite;
+}
+@keyframes minirainbowshimmer {
+  0% { color: #e67b00; }
+  20% { color: #00ff00; }
+  40% { color: #ffff00; }
+  60% { color: #2dcce1; }
+  80% { color: #ff00ff; }
+  100% { color: rgb(227, 25, 25); }
+}
+
+/* Legacy PHPDTS Avatar Portrait Frame (140x80) */
+.iconImg {
+  display: inline-block;
+  width: 140px;
+  height: 80px;
+  border: 1px solid #555;
+  background: #0a0c10;
+  overflow: hidden;
+  vertical-align: middle;
+}
+.iconImg img {
+  width: 140px;
+  height: 80px;
+  object-fit: cover;
+  display: block;
+}
+
+/* Legacy PHPDTS Achievement Card (.ach_box from style_20190718.css + achievement_temp.htm) */
+div.ach_box {
+  background-color: rgba(20, 22, 24, 0.58);
+  display: inline-block;
+  width: 312px;
+  min-height: 106px;
+  text-align: left;
+  vertical-align: top;
+  margin: 4px;
+  padding: 5px 6px;
+  border: 1px solid rgba(225, 124, 226, 0.42);
+  border-radius: 7px;
+  font-size: 12px;
+  line-height: 1.45;
+  color: #ddd;
+}
+div.ach_box.is-completed {
+  border-color: rgba(152, 251, 152, 0.55);
+  background-color: rgba(18, 28, 22, 0.62);
+}
+div.ach_box.is-inprogress {
+  border-color: rgba(30, 150, 255, 0.55);
+}
+div.ach_box table {
+  width: 100%;
+  border-collapse: collapse;
+}
+div.ach_box td {
+  vertical-align: middle;
+}
+div.ach_box img.ach_icon {
+  width: 64px;
+  height: 64px;
+  object-fit: contain;
+  border-radius: 5px;
+  margin-right: 6px;
+  background: rgba(8, 10, 14, 0.7);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+}
+div.ach_box .ach_cont {
+  text-align: left;
+  vertical-align: middle;
+  word-break: break-word;
+}
+span.ach_title {
+  font-weight: bold;
+  font-size: 14px;
+  line-height: 18px;
+  color: #f3f4f6;
+}
+
+/* Legacy Title Hover Popover */
+.dts-title-wrap {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  cursor: help;
+}
+.dts-title-popover {
+  display: none;
+  position: absolute;
+  bottom: calc(100% + 6px);
+  left: 50%;
+  transform: translateX(-50%);
+  min-width: 240px;
+  max-width: 340px;
+  background: rgba(14, 17, 22, 0.97);
+  border: 1px solid #9648be;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.88);
+  padding: 6px 9px;
+  font-size: 11px;
+  line-height: 1.5;
+  font-weight: normal;
+  color: #e5e7eb;
+  white-space: pre-line;
+  text-align: left;
+  z-index: 260;
+  pointer-events: none;
+}
+.dts-title-wrap:hover .dts-title-popover,
+.dts-title-wrap:focus-within .dts-title-popover {
+  display: block;
+}
 
 /* Scoped Help Pages & Navigation Grid */
 .dts-help-intro {

@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" role="img" aria-label="ACFUN大逃杀2D">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0b1220" />
+      <stop offset="100%" stop-color="#14223b" />
+    </linearGradient>
+    <linearGradient id="redAccent" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#fd4c5d" />
+      <stop offset="100%" stop-color="#f43f5e" />
+    </linearGradient>
+  </defs>
+  <!-- Obsidian-navy tactical badge -->
+  <rect x="2" y="2" width="60" height="60" rx="14" fill="url(#bg)" stroke="#334155" stroke-width="2.2" />
+  <!-- ACFUN coral-red top accent arc -->
+  <path d="M16 3.5 H48" stroke="url(#redAccent)" stroke-width="3.2" stroke-linecap="round" />
+  <!-- Tactical radar ring & cardinal ticks -->
+  <circle cx="32" cy="32" r="24" fill="none" stroke="#2dd4bf" stroke-width="1.6" stroke-opacity="0.38" />
+  <line x1="32" y1="6.5" x2="32" y2="11" stroke="#fd4c5d" stroke-width="2.2" stroke-linecap="round" />
+  <line x1="32" y1="53" x2="32" y2="57.5" stroke="#fd4c5d" stroke-width="2.2" stroke-linecap="round" />
+  <line x1="6.5" y1="32" x2="11" y2="32" stroke="#fd4c5d" stroke-width="2.2" stroke-linecap="round" />
+  <line x1="53" y1="32" x2="57.5" y2="32" stroke="#fd4c5d" stroke-width="2.2" stroke-linecap="round" />
+  <!-- Crisp geometric "AC" mark -->
+  <path d="M14.5 34.5 L21.2 17 H25.4 L32.1 34.5 H27.7 L26.4 30.8 H20.2 L18.9 34.5 Z M21.4 27.2 H25.2 L23.3 21.6 Z" fill="#f8fafc" />
+  <path d="M47.8 21.4 C45.8 18.8 42.2 17.6 38.6 18.5 C34.5 19.6 32.4 23.8 33.1 28.1 C33.8 32.4 37.3 35.1 41.8 34.9 C44.7 34.8 46.9 33.4 48.2 31.3 L44.7 29.2 C43.9 30.5 42.6 31.2 41.1 31.2 C38.7 31.2 37.2 29.3 37.2 26.5 C37.2 23.6 38.8 21.7 41.2 21.7 C42.7 21.7 43.9 22.4 44.6 23.7 Z" fill="#f8fafc" />
+  <!-- Bottom "2D" tactical pill -->
+  <rect x="17" y="38.5" width="30" height="13" rx="4" fill="#fd4c5d" stroke="#2dd4bf" stroke-width="1.2" />
+  <path d="M23.5 42.2 C23.5 40.9 24.7 40.2 26.4 40.2 C28.1 40.2 29.2 41.1 29.2 42.4 C29.2 43.6 28.4 44.4 26.5 45.9 L25.6 46.6 H29.4 V48.3 H23.2 V46.8 L25.6 44.8 C26.9 43.7 27.3 43.2 27.3 42.5 C27.3 41.9 26.9 41.6 26.2 41.6 C25.5 41.6 25.1 42.0 25.0 42.6 Z" fill="#ffffff" />
+  <path d="M32.2 40.3 H35.4 C38.2 40.3 39.8 41.8 39.8 44.3 C39.8 46.8 38.2 48.3 35.4 48.3 H32.2 Z M34.2 42.0 V46.6 H35.3 C36.9 46.6 37.8 45.7 37.8 44.3 C37.8 42.9 36.9 42.0 35.3 42.0 Z" fill="#ffffff" />
+</svg>

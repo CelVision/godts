@@ -24,20 +24,77 @@
         : '网络连接已中断（若需重新加入可点击返回大厅）' }}
     </div>
 
+    <!-- Achievement Unlock Toast Stack -->
+    <div
+      v-if="achievementToasts.length > 0"
+      class="fixed top-16 right-4 z-50 flex flex-col gap-2 max-w-sm pointer-events-none"
+    >
+      <div
+        v-for="toast in achievementToasts"
+        :key="toast.id"
+        class="dts-panel px-4 py-2.5 border-amber-400/90 bg-[#1a1408]/95 shadow-lg shadow-black/60 text-left space-y-0.5"
+      >
+        <div class="text-[11px] font-bold tracking-wider uppercase text-amber-300 flex items-center gap-1.5">
+          <span>★ 成就进度达成</span>
+        </div>
+        <div class="text-xs text-slate-100 leading-snug">{{ toast.text }}</div>
+      </div>
+    </div>
+
+    <!-- Multi-Act Event Story Modal (e.g. Poem of Ruin) -->
+    <StoryModal
+      :open="!endingStoryOpen && eventStoryOpen && (activeEventStory?.pages?.length ?? 0) > 0"
+      :pages="activeEventStory?.pages ?? []"
+      :badge-text="activeEventStory?.badgeText || '世界异变'"
+      :finish-label="activeEventStory?.finishLabel || '继续战斗 [Space]'"
+      @close="eventStoryOpen = false"
+    />
+
+    <!-- Multi-Act Ending Story Modal -->
+    <StoryModal
+      :open="endingStoryOpen && (snap?.ending?.pages?.length ?? 0) > 0"
+      :pages="snap?.ending?.pages ?? []"
+      :badge-text="endingTitleLabel(snap?.endingType)"
+      :is-winner="didSelfWin"
+      :winner-names="snap?.winnerNames ?? []"
+      @close="endingStoryOpen = false"
+    />
+
     <!-- Match Ended Settlement Overlay -->
     <div
-      v-if="snap?.matchPhase === 'ended'"
+      v-if="snap?.matchPhase === 'ended' && !endingStoryOpen"
       data-ui-panel="true"
       class="fixed inset-0 z-50 bg-black/75 flex items-center justify-center p-4"
     >
-      <div class="dts-panel max-w-md w-full p-6 border-rose-400/80 text-center space-y-4">
-        <div class="text-2xl font-bold text-rose-300">本局强制结束</div>
+      <div
+        class="dts-panel max-w-md w-full p-6 text-center space-y-4"
+        :class="didSelfWin ? 'border-emerald-400/90' : 'border-rose-400/80'"
+      >
+        <div
+          class="inline-block px-2.5 py-0.5 text-xs font-bold border rounded-xs"
+          :class="didSelfWin ? 'bg-emerald-950/80 border-emerald-400 text-[#98fb98]' : 'bg-rose-950/80 border-rose-500/70 text-rose-200'"
+        >
+          {{ endingTitleLabel(snap.endingType) }}
+        </div>
+        <div class="text-2xl font-bold" :class="didSelfWin ? 'text-[#98fb98]' : 'text-rose-300'">
+          {{ didSelfWin ? '恭喜获胜！' : endingHeadlineLabel(snap.endingType) }}
+        </div>
+        <div v-if="(snap.winnerNames?.length ?? 0) > 0" class="text-sm text-amber-200 bg-amber-950/35 border border-amber-500/40 px-3 py-1.5">
+          优胜者：<b class="text-amber-300">{{ snap.winnerNames!.join('、') }}</b>
+        </div>
         <div class="text-sm text-slate-200 leading-relaxed">{{ snap.endingReason || '全图 11 区均已封闭。' }}</div>
         <div class="grid grid-cols-2 gap-3 bg-[#0c0f15] p-3 border border-[#2c3342] text-sm">
           <div>总击杀: <b class="text-[#98fb98]">{{ snap.self.kills }}</b></div>
           <div>持有金钱: <b class="text-amber-300">￥{{ snap.self.money ?? 0 }}</b></div>
         </div>
         <div class="flex gap-2">
+          <button
+            v-if="(snap.ending?.pages?.length ?? 0) > 0"
+            class="dts-btn py-2 px-3 text-sm font-bold text-amber-300 border-amber-500/60"
+            @click="endingStoryOpen = true"
+          >
+            重看结局剧情
+          </button>
           <button
             class="dts-btn active flex-1 py-2 text-base font-bold"
             @click="onReEntry"
@@ -98,12 +155,24 @@
 
         <div class="flex items-center gap-2 font-mono neo-tabular">
           <span class="text-amber-300 font-bold">{{ snap.restrictStage }}/{{ snap.maxRestrictStages }}禁</span>
+          <span
+            v-if="snap.matchPhase === 'duel'"
+            class="px-1.5 py-0.2 text-[11px] font-bold rounded-xs bg-rose-950/90 border border-rose-400/80 text-rose-200 animate-pulse"
+          >死斗模式</span>
+          <span
+            v-else-if="snap.matchPhase === 'combo'"
+            class="px-1.5 py-0.2 text-[11px] font-bold rounded-xs bg-amber-950/80 border border-amber-500/60 text-amber-200"
+          >连斗</span>
+          <span
+            v-else-if="snap.matchPhase === 'stop_entry'"
+            class="px-1.5 py-0.2 text-[11px] font-bold rounded-xs bg-amber-950/80 border border-amber-500/60 text-amber-200"
+          >停激活</span>
           <span class="text-cyan-200">{{ snap.weatherName }}</span>
           <span
             class="px-1.5 py-0.5 text-[11px] rounded-xs border"
             :class="snap.matchPhase === 'ended' ? 'border-rose-500/50 bg-rose-950/60 text-rose-300' : (snap.nextRestrictSec <= 20 ? 'border-amber-400/60 bg-amber-950/60 text-amber-200 animate-pulse' : 'border-slate-600/70 bg-slate-900/70 text-slate-200')"
           >
-            {{ snap.matchPhase === 'ended' ? '已结束' : `${Math.max(0, Math.ceil(snap.nextRestrictSec))}s` }}
+            {{ snap.matchPhase === 'ended' ? '已结束' : formatRestrictTime(snap.nextRestrictSec) }}
           </span>
         </div>
 
@@ -192,8 +261,18 @@
             <div class="flex-1 min-w-0 space-y-1.5">
               <div class="flex items-center justify-between gap-2">
                 <div class="flex items-center gap-1.5 min-w-0">
+                  <span
+                    v-if="snap.self.activeTitle"
+                    class="px-1.5 py-0.2 text-[10px] rounded-xs bg-amber-950/85 border border-amber-500/60 text-amber-200 shrink-0 font-bold"
+                  >【{{ snap.self.activeTitle }}】</span>
                   <span class="font-bold text-[14px] text-slate-100 truncate">{{ snap.self.name }}</span>
-                  <span class="text-[11px] text-teal-300/85 truncate shrink-0">· {{ snap.self.clubName }}</span>
+                  <button
+                    v-if="snap.self.clubId === 0"
+                    type="button"
+                    class="text-[11px] px-1.5 py-0.2 rounded-xs bg-cyan-950/80 border border-cyan-500/60 text-cyan-200 hover:border-[#98fb98] cursor-pointer shrink-0"
+                    @click="openSkillsTab($event)"
+                  >无社团 · 去技能页选择 [M]</button>
+                  <span v-else class="text-[11px] text-teal-300/85 truncate shrink-0">· {{ snap.self.clubName }}</span>
                   <span
                     v-if="snap.self.teamId"
                     class="px-1.5 py-0.2 text-[10px] bg-cyan-950/90 text-cyan-300 border border-cyan-400/50 rounded-xs shrink-0 font-bold"
@@ -206,7 +285,7 @@
               </div>
 
               <div
-                v-if="!snap.self.weaponMatched"
+                v-if="snap.self.clubId > 0 && !snap.self.weaponMatched"
                 class="px-2 py-0.5 text-[11px] rounded-xs bg-rose-950/80 text-amber-300 border border-amber-500/55 font-bold truncate"
               >
                 武器不匹配(需{{ weaponKeyLabel(snap.self.clubWeaponKey) }}) · 社团技禁用
@@ -455,7 +534,7 @@
             <div class="neo-eyebrow text-[9px]">TACTICAL RADAR // 90M</div>
             <div class="text-slate-100 font-bold text-xs truncate">{{ snap.mapName }}</div>
             <div class="text-[10px] font-mono neo-tabular text-amber-300">
-              {{ snap.restrictStage }}/{{ snap.maxRestrictStages }}禁 · {{ snap.matchPhase === 'ended' ? '结束' : `${Math.max(0, Math.ceil(snap.nextRestrictSec))}s` }}
+              {{ snap.restrictStage }}/{{ snap.maxRestrictStages }}禁 · {{ snap.matchPhase === 'ended' ? '结束' : formatRestrictTime(snap.nextRestrictSec) }}
             </div>
           </div>
         </div>
@@ -495,16 +574,19 @@
             </div>
           </div>
 
-          <div
-            class="px-2 py-1 rounded-xs border text-center min-w-[66px]"
-            :class="!snap.self.weaponMatched ? 'border-slate-700 bg-[#0b0e14] opacity-55' : snap.self.activeCd > 0 ? 'border-slate-600 bg-[#0d111a]' : 'border-teal-500/45 bg-teal-950/35'"
+          <button
+            v-if="activeClub.active?.id"
+            type="button"
+            class="px-2 py-1 rounded-xs border text-center min-w-[66px] cursor-pointer transition-colors"
+            :class="!snap.self.weaponMatched ? 'border-slate-700 bg-[#0b0e14] opacity-55' : snap.self.activeCd > 0 ? 'border-slate-600 bg-[#0d111a]' : 'border-teal-500/45 bg-teal-950/35 hover:border-teal-300'"
+            @click="clickClubActive($event)"
           >
-            <div class="text-[10px] font-mono text-slate-400">右键 / K</div>
+            <div class="text-[10px] font-mono text-slate-400">E</div>
             <div class="text-xs font-bold text-slate-100 truncate max-w-[74px]">{{ activeClub.active.name }}</div>
             <div class="text-[10px] font-mono neo-tabular" :class="snap.self.activeCd > 0 ? 'text-amber-300' : 'text-[#98fb98]'">
               {{ snap.self.activeCd > 0 ? `${snap.self.activeCd.toFixed(1)}s` : '就绪' }}
             </div>
-          </div>
+          </button>
 
           <div class="h-8 w-px bg-teal-400/20 mx-0.5"></div>
 
@@ -567,10 +649,10 @@
           <button
             v-if="snap?.self.weaponKey === 'WD' || ((snap?.self.armedMines ?? 0) + (snap?.self.pendingMines ?? 0)) > 0"
             class="px-2 py-1 rounded-xs border border-orange-500/75 bg-orange-950/45 hover:border-orange-300 text-center cursor-pointer"
-            title="按 E 或点击引爆已部署爆炸物"
+            title="鼠标右键或点击起爆已部署爆炸物"
             @click="sendCmd($event, 'detonate')"
           >
-            <div class="text-[10px] text-orange-300 font-bold">[E] 引爆</div>
+            <div class="text-[10px] text-orange-300 font-bold">[右键] 起爆</div>
             <div class="text-[11px] font-mono neo-tabular text-amber-200">{{ snap?.self.armedMines ?? 0 }} 枚就绪</div>
           </button>
         </div>
@@ -674,7 +756,7 @@
               :class="{ active: logTab === 'news' }"
               @click="switchLogTab($event, 'news')"
             >
-              战况播报
+              进行状况
               <span v-if="unreadNews > 0" class="ml-1 px-1 bg-amber-500 text-black font-bold rounded-xs">{{ unreadNews }}</span>
             </button>
             <button
@@ -708,13 +790,30 @@
           <div v-for="(lg, idx) in visibleLogs" :key="'nlg-' + idx" :class="logClass(lg.channel)">
             <span class="text-slate-500 mr-1.5 font-mono text-[11px]">[{{ lg.ts }}]</span>
             <template v-if="lg.channel === 'chat_public'">
-              <span class="text-slate-400 mr-1">[公频]</span>
-              <b class="text-white mr-1">{{ lg.sender }}:</b>
+              <span class="text-slate-400 mr-1">【全员】</span>
+              <b class="text-white mr-1">{{ lg.sender }}：</b>
               <span>{{ lg.text }}</span>
             </template>
             <template v-else-if="lg.channel === 'chat_team'">
-              <span class="text-cyan-400 mr-1">[队内·{{ lg.teamId }}]</span>
-              <b class="text-cyan-200 mr-1">{{ lg.sender }}:</b>
+              <span class="text-cyan-400 mr-1">【队伍·{{ lg.teamId }}】</span>
+              <b class="text-cyan-200 mr-1">{{ lg.sender }}：</b>
+              <span>{{ lg.text }}</span>
+            </template>
+            <template v-else-if="lg.channel === 'chat_story'">
+              <span class="text-[#86efac] mr-1">【剧情】</span>
+              <b v-if="lg.sender" class="text-[#98fb98] mr-1">{{ lg.sender }}：</b>
+              <span>{{ lg.text }}</span>
+            </template>
+            <template v-else-if="lg.channel === 'chat_lastword'">
+              <span class="text-rose-300 font-semibold mr-1">【遗言】</span>
+              <span>{{ lg.text }}</span>
+            </template>
+            <template v-else-if="lg.channel === 'chat_notice'">
+              <span class="text-amber-300 font-bold mr-1">【公告】</span>
+              <span>{{ lg.text }}</span>
+            </template>
+            <template v-else-if="lg.channel === 'chat_system'">
+              <span class="text-amber-300 mr-1">【系统】</span>
               <span>{{ lg.text }}</span>
             </template>
             <template v-else>
@@ -744,6 +843,8 @@
           />
           <button class="dts-btn active !py-1 !px-2.5 text-xs shrink-0" @click="submitChat">发送</button>
         </div>
+
+        <BattleSpeechBar ref="neoSpeechBarRef" class="mt-1.5 -mx-2.5 -mb-2.5 rounded-b-sm" />
       </div>
     </template>
 
@@ -807,7 +908,19 @@
       <div class="flex-1 min-w-0 space-y-1.5">
         <div class="flex items-center justify-between gap-2 text-[15px]">
           <div class="flex items-center gap-1.5 min-w-0">
+            <span
+              v-if="snap.self.activeTitle"
+              class="px-1.5 py-0.5 text-[10px] bg-amber-950/85 border border-amber-500/60 text-amber-200 shrink-0 font-bold"
+            >【{{ snap.self.activeTitle }}】</span>
             <span class="font-bold text-[#cceafa] truncate">{{ snap.self.name }} · {{ snap.self.clubName }}</span>
+            <button
+              v-if="snap.self.clubId === 0"
+              type="button"
+              class="px-1.5 py-0.5 text-[11px] bg-cyan-950/90 text-cyan-200 border border-cyan-500/60 hover:border-[#98fb98] cursor-pointer shrink-0 font-bold"
+              @click="openSkillsTab($event)"
+            >
+              未选社团 · 点此选择
+            </button>
             <span
               v-if="snap.self.teamId"
               class="px-1.5 py-0.5 text-[11px] bg-cyan-950/90 text-cyan-300 border border-cyan-500/60 shrink-0 font-bold"
@@ -815,7 +928,7 @@
               队:{{ snap.self.teamId }}
             </span>
             <span
-              v-if="!snap.self.weaponMatched"
+              v-if="snap.self.clubId > 0 && !snap.self.weaponMatched"
               class="px-1.5 py-0.5 text-[11px] bg-rose-950/90 text-amber-300 border border-amber-500/60 shrink-0 font-bold"
             >
               武器不匹配(需{{ weaponKeyLabel(snap.self.clubWeaponKey) }})·社团技禁用
@@ -932,7 +1045,7 @@
           <span v-if="(snap.self.buffTimers?.c4_steady ?? 0) > 0" class="px-2 py-0.5 bg-emerald-950/90 border border-emerald-500 text-emerald-200 font-mono">
             静息 +{{ ((snap.self.buffTimers?.c4_steady ?? 0) * 100).toFixed(0) }}%
           </span>
-          <span v-if="!snap.self.weaponMatched" class="px-2 py-1 bg-rose-950/70 border border-amber-500/50 text-amber-300">
+          <span v-if="snap.self.clubId > 0 && !snap.self.weaponMatched" class="px-2 py-1 bg-rose-950/70 border border-amber-500/50 text-amber-300">
             社团技禁用
           </span>
         </div>
@@ -1080,8 +1193,12 @@
         <div class="min-w-0">
           <div class="text-[11px] text-slate-400 truncate">{{ activeRoomName || roomId }}</div>
           <div class="text-[#cceafa] font-bold text-[15px] truncate">{{ snap.mapName }}</div>
-          <div class="text-xs text-amber-300 font-mono">
-            {{ snap.restrictStage }}/{{ snap.maxRestrictStages }}禁 · {{ snap.weatherName }} · {{ snap.matchPhase === 'ended' ? '已结束' : `${Math.max(0, Math.ceil(snap.nextRestrictSec))}s` }}
+          <div class="text-xs text-amber-300 font-mono flex items-center gap-1.5 flex-wrap">
+            <span>{{ snap.restrictStage }}/{{ snap.maxRestrictStages }}禁</span>
+            <span v-if="snap.matchPhase === 'duel'" class="px-1 py-0.2 text-[10px] font-bold bg-rose-950 border border-rose-400 text-rose-200">死斗</span>
+            <span v-else-if="snap.matchPhase === 'combo'" class="px-1 py-0.2 text-[10px] font-bold bg-amber-950 border border-amber-500/70 text-amber-200">连斗</span>
+            <span v-else-if="snap.matchPhase === 'stop_entry'" class="px-1 py-0.2 text-[10px] font-bold bg-amber-950 border border-amber-500/70 text-amber-200">停激活</span>
+            <span>· {{ snap.weatherName }} · {{ snap.matchPhase === 'ended' ? '已结束' : formatRestrictTime(snap.nextRestrictSec) }}</span>
           </div>
         </div>
       </div>
@@ -1100,9 +1217,19 @@
       </div>
     </div>
 
-    <!-- Bottom-Center: Compact Club Skill Hotbar (Shift, RMB/K, Z / X / C, Switch Pill) -->
+    <!-- Bottom-Center: Compact Club Skill Hotbar or No-Club Prompt -->
     <div
-      v-if="snap && activeClub"
+      v-if="snap && !activeClub"
+      data-ui-panel="true"
+      class="dts-panel absolute bottom-3.5 left-1/2 -translate-x-1/2 z-20 px-3 py-1.5 rounded-sm flex items-center gap-2 text-xs"
+    >
+      <span class="text-slate-300">尚未挂载社团</span>
+      <button type="button" class="dts-btn active !py-0.5 !px-2 text-xs" @click="openSkillsTab($event)">
+        打开 [M] 技能页下拉选择社团
+      </button>
+    </div>
+    <div
+      v-else-if="snap && activeClub"
       data-ui-panel="true"
       class="dts-panel absolute bottom-3.5 left-1/2 -translate-x-1/2 z-20 px-2.5 py-2 rounded-sm flex items-center gap-1.5"
     >
@@ -1118,17 +1245,20 @@
         </div>
       </div>
 
-      <!-- RMB/K Active Slot -->
-      <div
-        class="px-2 py-1 border text-center min-w-[68px]"
-        :class="!snap.self.weaponMatched ? 'border-slate-700 bg-[#0b0e14] opacity-55' : snap.self.activeCd > 0 ? 'border-slate-600 bg-[#0d111a]' : 'border-[#3b5244] bg-[#101a15]'"
+      <!-- E Active Slot (WK deflect / WD smoke) -->
+      <button
+        v-if="activeClub.active?.id"
+        type="button"
+        class="px-2 py-1 border text-center min-w-[68px] cursor-pointer transition-colors"
+        :class="!snap.self.weaponMatched ? 'border-slate-700 bg-[#0b0e14] opacity-55' : snap.self.activeCd > 0 ? 'border-slate-600 bg-[#0d111a]' : 'border-[#3b5244] bg-[#101a15] hover:border-[#98fb98]'"
+        @click="clickClubActive($event)"
       >
-        <div class="text-[10px] font-mono text-slate-400">右键 / K</div>
+        <div class="text-[10px] font-mono text-slate-400">E</div>
         <div class="text-xs font-bold text-slate-100 truncate max-w-[74px]">{{ activeClub.active.name }}</div>
         <div class="text-[10px] font-mono" :class="snap.self.activeCd > 0 ? 'text-amber-300' : 'text-[#98fb98]'">
           {{ snap.self.activeCd > 0 ? `${snap.self.activeCd.toFixed(1)}s` : '就绪' }}
         </div>
-      </div>
+      </button>
 
       <div class="h-8 w-px bg-[#2c3342] mx-0.5"></div>
 
@@ -1192,10 +1322,10 @@
       <button
         v-if="snap?.self.weaponKey === 'WD' || ((snap?.self.armedMines ?? 0) + (snap?.self.pendingMines ?? 0)) > 0"
         class="px-2 py-1 border border-orange-500/70 bg-[#1f130a] hover:border-orange-300 text-center cursor-pointer"
-        title="按 E 或点击引爆已部署爆炸物"
+        title="鼠标右键或点击起爆已部署爆炸物"
         @click="sendCmd($event, 'detonate')"
       >
-        <div class="text-[10px] text-orange-300 font-bold">[E] 引爆</div>
+        <div class="text-[10px] text-orange-300 font-bold">[右键] 起爆</div>
         <div class="text-[11px] font-mono text-amber-200">{{ snap?.self.armedMines ?? 0 }} 枚就绪</div>
       </button>
     </div>
@@ -1221,7 +1351,7 @@
             :class="{ active: logTab === 'news' }"
             @click="switchLogTab($event, 'news')"
           >
-            战况播报
+            进行状况
             <span v-if="unreadNews > 0" class="ml-1 px-1 bg-amber-500 text-black font-bold rounded-xs">{{ unreadNews }}</span>
           </button>
           <button
@@ -1251,13 +1381,30 @@
         <div v-for="(lg, idx) in visibleLogs" :key="idx" :class="logClass(lg.channel)">
           <span class="text-slate-500 mr-1.5 font-mono text-xs">[{{ lg.ts }}]</span>
           <template v-if="lg.channel === 'chat_public'">
-            <span class="text-slate-400 mr-1">[公频]</span>
-            <b class="text-white mr-1">{{ lg.sender }}:</b>
+            <span class="text-slate-400 mr-1">【全员】</span>
+            <b class="text-white mr-1">{{ lg.sender }}：</b>
             <span>{{ lg.text }}</span>
           </template>
           <template v-else-if="lg.channel === 'chat_team'">
-            <span class="text-cyan-400 mr-1">[队内·{{ lg.teamId }}]</span>
-            <b class="text-cyan-200 mr-1">{{ lg.sender }}:</b>
+            <span class="text-cyan-400 mr-1">【队伍·{{ lg.teamId }}】</span>
+            <b class="text-cyan-200 mr-1">{{ lg.sender }}：</b>
+            <span>{{ lg.text }}</span>
+          </template>
+          <template v-else-if="lg.channel === 'chat_story'">
+            <span class="text-[#86efac] mr-1">【剧情】</span>
+            <b v-if="lg.sender" class="text-[#98fb98] mr-1">{{ lg.sender }}：</b>
+            <span>{{ lg.text }}</span>
+          </template>
+          <template v-else-if="lg.channel === 'chat_lastword'">
+            <span class="text-rose-300 font-semibold mr-1">【遗言】</span>
+            <span>{{ lg.text }}</span>
+          </template>
+          <template v-else-if="lg.channel === 'chat_notice'">
+            <span class="text-amber-300 font-bold mr-1">【公告】</span>
+            <span>{{ lg.text }}</span>
+          </template>
+          <template v-else-if="lg.channel === 'chat_system'">
+            <span class="text-amber-300 mr-1">【系统】</span>
             <span>{{ lg.text }}</span>
           </template>
           <template v-else>
@@ -1287,6 +1434,8 @@
         />
         <button class="dts-btn active !py-1 !px-2.5 text-xs shrink-0" @click="submitChat">发送</button>
       </div>
+
+      <BattleSpeechBar ref="classicSpeechBarRef" class="mt-1.5 -mx-2 -mb-2" />
     </div>
     </template>
 
@@ -1398,8 +1547,10 @@
 
 <script setup lang="ts">
 import { computed, nextTick, onBeforeUnmount, onMounted, ref } from 'vue';
+import BattleSpeechBar from './BattleSpeechBar.vue';
 import EnemyIntelCard from './EnemyIntelCard.vue';
 import RightMenu, { type MenuTabId } from './RightMenu.vue';
+import StoryModal from './StoryModal.vue';
 import SystemMenuModal from './SystemMenuModal.vue';
 import TacticalRadar from './TacticalRadar.vue';
 import {
@@ -1427,7 +1578,7 @@ import { GameAudioManager } from '../game/audio';
 import { ammoKindLabel, formatDurability, formatItemFlags, itemKindLabel, weaponKeyLabel, weaponShortLabel } from '../game/itemMeta';
 import { getWepChangeInfo, loadSpecialCraftCatalog } from '../game/crafting';
 import { isNeoUi } from '../game/uiTheme';
-import type { ActorView, BagItemView, ChestView, ClubInfoSummary, ClubTreeSkill, GroundItemView, LogEntry, SpecialCraftCatalog, WorldSnapshot } from '../game/types';
+import type { ActorView, BagItemView, ChestView, ClubInfoSummary, ClubTreeSkill, EventStoryView, GroundItemView, LogEntry, SpecialCraftCatalog, WorldSnapshot } from '../game/types';
 
 const props = defineProps<{
   roomId: string;
@@ -1468,6 +1619,8 @@ const emit = defineEmits<{
 const canvasHost = ref<HTMLElement | null>(null);
 const neoRadarRef = ref<InstanceType<typeof TacticalRadar> | null>(null);
 const classicRadarRef = ref<InstanceType<typeof TacticalRadar> | null>(null);
+const neoSpeechBarRef = ref<InstanceType<typeof BattleSpeechBar> | null>(null);
+const classicSpeechBarRef = ref<InstanceType<typeof BattleSpeechBar> | null>(null);
 const logListRef = ref<HTMLElement | null>(null);
 const connected = ref(false);
 const reconnecting = ref(false);
@@ -1483,6 +1636,60 @@ const targetTextArg = ref('');
 const statusLogs = ref<LogEntry[]>([]);
 const newsLogs = ref<LogEntry[]>([]);
 const chatLogs = ref<LogEntry[]>([]);
+const achievementToasts = ref<Array<{ id: number; text: string }>>([]);
+let achievementToastSeq = 0;
+const endingStoryOpen = ref(false);
+const shownEndingKey = ref('');
+const eventStoryOpen = ref(false);
+const activeEventStory = ref<EventStoryView | null>(null);
+
+const didSelfWin = computed(() => {
+  const s = snap.value;
+  if (!s || s.matchPhase !== 'ended') return false;
+  if (s.ending) return Boolean(s.ending.isWinner);
+  const selfName = s.self?.name;
+  return Boolean(selfName && s.winnerNames?.includes(selfName));
+});
+
+function endingTitleLabel(endingType?: string): string {
+  switch (endingType) {
+    case 'end2_last_survivor':
+      return '胜利结局 · 最后幸存';
+    case 'end3_key_unlock':
+      return '胜利结局 · 锁定解除';
+    case 'end5_nuke_detonate':
+      return '特殊结局 · 核爆全灭';
+    case 'end7_chaos_dissolve':
+      return '真结局 · 幻境解离';
+    case 'end1_all_restricted':
+      return '全灭结局 · 全部禁死';
+    case 'end1_all_dead':
+      return '全灭结局 · 全员阵亡';
+    case 'end4_no_participants':
+      return '无人参战结局';
+    case 'end6_gm_abort':
+      return '管理员中止结局';
+    default:
+      return '对局结算';
+  }
+}
+
+function endingHeadlineLabel(endingType?: string): string {
+  switch (endingType) {
+    case 'end2_last_survivor':
+      return '幸存者胜出';
+    case 'end3_key_unlock':
+      return '常磐市锁定已解除';
+    case 'end5_nuke_detonate':
+      return '电子病毒核爆全灭';
+    case 'end7_chaos_dissolve':
+      return '幻境已彻底解离';
+    case 'end6_gm_abort':
+      return '本局已被 GM 中止';
+    default:
+      return '本局游戏结束';
+  }
+}
 const logTab = ref<'status' | 'news' | 'chat'>('status');
 const unreadStatus = ref(0);
 const unreadNews = ref(0);
@@ -1518,8 +1725,8 @@ const visibleLogs = computed(() => {
   return statusLogs.value;
 });
 const emptyLogHint = computed(() => {
-  if (logTab.value === 'news') return '暂无全局战况播报（击杀、高伤、禁区推进与系统公告将在此显示）';
-  if (logTab.value === 'chat') return '暂无聊天消息（可在下方输入公频或队内发言）';
+  if (logTab.value === 'news') return '暂无进行状况（击杀、高伤、禁区推进、组队与终局大事记将在此记录）';
+  if (logTab.value === 'chat') return '暂无聊天消息（全员/队内发言、遗言、剧情喊话与系统公告将在此同步显示）';
   return '暂无个人行动日志（攻击、拾取、合成与受伤详情将在此显示）';
 });
 const sameMapTeammates = computed(() =>
@@ -1824,6 +2031,14 @@ function openSkillsTab(ev: Event): void {
   menuOpen.value = true;
 }
 
+function clickClubActive(ev: Event): void {
+  blurTarget(ev);
+  if (!activeClub.value?.active?.id) return;
+  if ((snap.value?.self.activeCd ?? 0) <= 0) {
+    pendingActive = true;
+  }
+}
+
 const activeClub = computed(() => {
   const s = snap.value;
   if (!s) return null;
@@ -1982,7 +2197,7 @@ function onDetachToLobby(): void {
     sessionToken: tok,
     playerName: snap.value?.self.name || props.playerName,
     avatar: snap.value?.self.avatar || props.avatar,
-    clubId: snap.value?.self.clubId || props.clubId,
+    clubId: snap.value?.self.clubId ?? props.clubId,
     mapName: snap.value?.mapName,
   });
 }
@@ -2071,6 +2286,14 @@ function ailmentTagLabel(ch: string): string {
     case 'w': return '异常:混乱(防↓)';
     default: return ch;
   }
+}
+
+function formatRestrictTime(sec: number): string {
+  const s = Math.max(0, Math.ceil(sec));
+  if (s < 60) return `${s}s`;
+  const m = Math.floor(s / 60);
+  const r = s % 60;
+  return `${m}:${String(r).padStart(2, '0')}`;
 }
 
 function teleportPhaseLabel(ph: string): string {
@@ -2226,15 +2449,26 @@ function onQuickOpenChest(ev: Event): void {
 function logClass(ch: string): string {
   if (ch === 'combat') return 'text-rose-300';
   if (ch === 'loot') return 'text-emerald-300';
+  if (ch === 'achievement') return 'text-amber-300 font-bold';
+  if (ch === 'dialogue') return 'text-amber-100';
+  if (ch === 'lastword') return 'text-amber-300 font-semibold';
   if (ch === 'broadcast') return 'text-amber-300 font-bold';
   if (ch === 'chat_team') return 'text-cyan-200';
   if (ch === 'chat_public') return 'text-slate-100';
+  if (ch === 'chat_story') return 'text-[#98fb98]';
+  if (ch === 'chat_lastword') return 'text-rose-400';
+  if (ch === 'chat_notice') return 'text-amber-300 font-semibold';
+  if (ch === 'chat_system') return 'text-amber-300';
   return 'text-sky-200';
 }
 
 function formatLogText(lg: LogEntry): string {
-  if (lg.channel === 'chat_public' && lg.sender) return `[公频] ${lg.sender}: ${lg.text}`;
-  if (lg.channel === 'chat_team' && lg.sender) return `[队内] ${lg.sender}: ${lg.text}`;
+  if (lg.channel === 'chat_public' && lg.sender) return `【全员】${lg.sender}：${lg.text}`;
+  if (lg.channel === 'chat_team' && lg.sender) return `【队伍】${lg.sender}：${lg.text}`;
+  if (lg.channel === 'chat_story') return lg.sender ? `【剧情】${lg.sender}：${lg.text}` : `【剧情】${lg.text}`;
+  if (lg.channel === 'chat_lastword') return `【遗言】${lg.text}`;
+  if (lg.channel === 'chat_notice') return `【公告】${lg.text}`;
+  if (lg.channel === 'chat_system') return `【系统】${lg.text}`;
   return lg.text;
 }
 
@@ -2426,13 +2660,12 @@ function onKeyDown(e: KeyboardEvent): void {
       if (hasLastMouse) updateAimFromPointer(lastMouseX, lastMouseY);
       return;
     }
-    if (code === 'KeyK') pendingActive = true;
     if (code === 'KeyZ') triggerSkillSlot('Z');
     if (code === 'KeyX') triggerSkillSlot('X');
     if (code === 'KeyC') triggerSkillSlot('C');
     if (code === 'KeyR') net.sendCommand('reload');
     if (code === 'KeyF') handleInteractKey();
-    if (code === 'KeyE') net.sendCommand('detonate');
+    if (code === 'KeyE' && activeClub.value?.active?.id) pendingActive = true;
     if (['Digit2', 'Digit3', 'Digit4', 'Digit5', 'Digit6', 'Digit7'].includes(code)) {
       triggerBagSlotUse(Number(code.replace('Digit', '')));
     }
@@ -2510,10 +2743,8 @@ function onMouseDown(e: MouseEvent): void {
     updateAimFromPointer(e.clientX, e.clientY);
   }
   if (e.button === 2) {
-    if (self?.weaponKey === 'WD' && (self.armedMines + self.pendingMines) > 0) {
+    if (self && (self.weaponKey === 'WD' || (self.armedMines + self.pendingMines) > 0)) {
       net.sendCommand('detonate');
-    } else {
-      pendingActive = true;
     }
   }
 }
@@ -2617,6 +2848,22 @@ onMounted(async () => {
       },
       onSnapshot: (s) => {
         snap.value = s;
+        if (s.eventStory?.pages?.length) {
+          activeEventStory.value = s.eventStory;
+          eventStoryOpen.value = true;
+        }
+        if (s.matchPhase === 'ended') {
+          const endKey = `${s.endingType || 'ended'}:${(s.winnerNames || []).join(',')}`;
+          if (shownEndingKey.value !== endKey) {
+            shownEndingKey.value = endKey;
+            if ((s.ending?.pages?.length ?? 0) > 0) {
+              endingStoryOpen.value = true;
+            }
+          }
+        } else if (shownEndingKey.value !== '') {
+          shownEndingKey.value = '';
+          endingStoryOpen.value = false;
+        }
         predictor.reconcile(s);
         rollbackCount.value = predictor.rollbackCount;
         audioMgr.syncBooks(s.bgmBooks, s.bgmReason, s.mapId);
@@ -2632,14 +2879,35 @@ onMounted(async () => {
             if (!active.has(id)) seenSoundPingIds.delete(id);
           }
         }
+        for (const ev of s.speeches ?? []) {
+          (isNeoUi.value ? neoSpeechBarRef.value : classicSpeechBarRef.value)?.enqueue(ev);
+          if (!ev.global && ev.mapId === s.mapId) {
+            renderer.pushSpeechBubble(ev);
+          }
+        }
       },
       onLog: (entry) => {
+        if (entry.channel === 'achievement') {
+          const tid = ++achievementToastSeq;
+          achievementToasts.value.push({ id: tid, text: entry.text });
+          if (achievementToasts.value.length > 4) achievementToasts.value.shift();
+          window.setTimeout(() => {
+            achievementToasts.value = achievementToasts.value.filter((t) => t.id !== tid);
+          }, 6000);
+        }
         let destTab: 'status' | 'news' | 'chat' = 'status';
         let targetList = statusLogs.value;
         if (entry.channel === 'broadcast') {
           destTab = 'news';
           targetList = newsLogs.value;
-        } else if (entry.channel === 'chat_public' || entry.channel === 'chat_team') {
+        } else if (
+          entry.channel === 'chat_public' ||
+          entry.channel === 'chat_team' ||
+          entry.channel === 'chat_story' ||
+          entry.channel === 'chat_lastword' ||
+          entry.channel === 'chat_notice' ||
+          entry.channel === 'chat_system'
+        ) {
           destTab = 'chat';
           targetList = chatLogs.value;
         }
@@ -2740,6 +3008,8 @@ onBeforeUnmount(() => {
   window.removeEventListener('mouseup', onMouseUp);
   window.removeEventListener('contextmenu', onContextMenu);
   if (rafId !== null) cancelAnimationFrame(rafId);
+  neoSpeechBarRef.value?.clear();
+  classicSpeechBarRef.value?.clear();
   net.disconnect();
   audioMgr.destroy();
   renderer.destroy();

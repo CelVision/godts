@@ -10,60 +10,84 @@ import (
 // Canonical item behavior IDs keep special item handling clean and decoupled
 // from raw localized item names across maps, shops, and loot pools.
 const (
-	BehaviorNone            = "passive_misc"
-	BehaviorEquip           = "equip"
-	BehaviorAmmo            = "ammo"
-	BehaviorBandage         = "bandage"
-	BehaviorHealHP          = "heal_hp"
-	BehaviorHealSP          = "heal_sp"
-	BehaviorHealBoth        = "heal_both"
-	BehaviorHealAilment     = "heal_ailment"
-	BehaviorPoisonFood      = "poison_food"
-	BehaviorStatAtt         = "stat_att"
-	BehaviorStatDef         = "stat_def"
-	BehaviorStatMHP         = "stat_mhp"
-	BehaviorStatMSP         = "stat_msp"
-	BehaviorStatAllProf     = "stat_all_prof"
-	BehaviorStatExp         = "stat_exp"
-	BehaviorBookProf        = "book_prof"
-	BehaviorPackInitWep     = "pack_init_wep"
-	BehaviorPackInitEquip   = "pack_init_equip"
-	BehaviorPackInitItem    = "pack_init_item"
-	BehaviorPackBox         = "pack_box"
-	BehaviorPackPresent     = "pack_present"
-	BehaviorPackVol1        = "pack_vol1"
-	BehaviorPackYGO         = "pack_ygo"
-	BehaviorPackFY          = "pack_fy"
-	BehaviorModWhetstone    = "mod_whetstone"
-	BehaviorModWhetDark     = "mod_whetstone_dark"
-	BehaviorModWhetSilence  = "mod_whetstone_silence"
-	BehaviorModNail         = "mod_nail"
-	BehaviorModNeedle       = "mod_needle"
-	BehaviorModButton       = "mod_button"
-	BehaviorModSilencer     = "mod_silencer"
-	BehaviorModGemBless     = "mod_gem_bless"
-	BehaviorModGemSoul      = "mod_gem_soul"
-	BehaviorModAnya         = "mod_anya"
-	BehaviorModSimian       = "mod_simian"
-	BehaviorModRenameEquip  = "mod_rename_equip"
-	BehaviorUtilPoison      = "util_poison"
-	BehaviorUtilRadar       = "util_radar"
-	BehaviorUtilMobilePC    = "util_mobile_pc"
-	BehaviorUtilBattery     = "util_battery"
-	BehaviorUtilWeather     = "util_weather"
-	BehaviorUtilMinesweeper = "util_minesweeper"
-	BehaviorUtilDivine      = "util_divine"
-	BehaviorUtilCorpseSweep = "util_corpse_sweep"
-	BehaviorUtilTrapDeploy  = "util_trap_deploy"
-	BehaviorUtilHintNote    = "util_hint_note"
-	BehaviorUtilAnyaIce     = "util_anya_ice"
-	BehaviorUtilMirror      = "util_mirror"
-	BehaviorUtilWater       = "util_water"
-	BehaviorUtilKnife       = "util_knife"
-	BehaviorUtilSongMax     = "util_song_max"
-	BehaviorUtilSongHeal    = "util_song_heal"
-	BehaviorUtilSkillBookVS = "book_vs"
-	BehaviorDeferredStory   = "story_deferred"
+	BehaviorNone                 = "passive_misc"
+	BehaviorEquip                = "equip"
+	BehaviorAmmo                 = "ammo"
+	BehaviorBandage              = "bandage"
+	BehaviorHealHP               = "heal_hp"
+	BehaviorHealSP               = "heal_sp"
+	BehaviorHealBoth             = "heal_both"
+	BehaviorHealAilment          = "heal_ailment"
+	BehaviorPoisonFood           = "poison_food"
+	BehaviorStatAtt              = "stat_att"
+	BehaviorStatDef              = "stat_def"
+	BehaviorStatMHP              = "stat_mhp"
+	BehaviorStatMSP              = "stat_msp"
+	BehaviorStatAllProf          = "stat_all_prof"
+	BehaviorStatExp              = "stat_exp"
+	BehaviorBookProf             = "book_prof"
+	BehaviorPackInitWep          = "pack_init_wep"
+	BehaviorPackInitEquip        = "pack_init_equip"
+	BehaviorPackInitItem         = "pack_init_item"
+	BehaviorPackBox              = "pack_box"
+	BehaviorPackPresent          = "pack_present"
+	BehaviorPackVol1             = "pack_vol1"
+	BehaviorPackYGO              = "pack_ygo"
+	BehaviorPackFY               = "pack_fy"
+	BehaviorModWhetstone         = "mod_whetstone"
+	BehaviorModWhetDark          = "mod_whetstone_dark"
+	BehaviorModWhetSilence       = "mod_whetstone_silence"
+	BehaviorModNail              = "mod_nail"
+	BehaviorModNeedle            = "mod_needle"
+	BehaviorModButton            = "mod_button"
+	BehaviorModSilencer          = "mod_silencer"
+	BehaviorModGemBless          = "mod_gem_bless"
+	BehaviorModGemSoul           = "mod_gem_soul"
+	BehaviorModAnya              = "mod_anya"
+	BehaviorModSimian            = "mod_simian"
+	BehaviorModRenameEquip       = "mod_rename_equip"
+	BehaviorUtilPoison           = "util_poison"
+	BehaviorUtilRadar            = "util_radar"
+	BehaviorUtilMobilePC         = "util_mobile_pc"
+	BehaviorUtilModem            = "util_modem"
+	BehaviorUtilBattery          = "util_battery"
+	BehaviorUtilWeather          = "util_weather"
+	BehaviorUtilMinesweeper      = "util_minesweeper"
+	BehaviorUtilDivine           = "util_divine"
+	BehaviorUtilCorpseSweep      = "util_corpse_sweep"
+	BehaviorUtilTrapDeploy       = "util_trap_deploy"
+	BehaviorUtilHintNote         = "util_hint_note"
+	BehaviorUtilAnyaIce          = "util_anya_ice"
+	BehaviorUtilMirror           = "util_mirror"
+	BehaviorUtilWater            = "util_water"
+	BehaviorUtilKnife            = "util_knife"
+	BehaviorUtilSongMax          = "util_song_max"
+	BehaviorUtilSongHeal         = "util_song_heal"
+	BehaviorUtilSkillBookVS      = "book_vs"
+	BehaviorEndingKey            = "ending_key"
+	BehaviorEndingButton         = "ending_button"
+	BehaviorDuelCard             = "duel_card"
+	BehaviorStorySummonEnforcers = "story_summon_enforcers"
+	BehaviorStorySummonRedBlue   = "story_summon_red_blue"
+	BehaviorStorySummonDF        = "story_summon_df"
+	BehaviorStoryPoemOfRuin      = "story_poem_of_ruin"
+	BehaviorFireseedData         = "fireseed_data"
+	BehaviorFireseedBox          = "fireseed_box"
+	BehaviorStoryKeyFragment     = "story_key_fragment"
+	BehaviorStoryNPCKey1         = "story_npc_key_1"
+	BehaviorStoryNPCKey2         = "story_npc_key_2"
+	BehaviorStoryFireseedKey     = "story_fireseed_key"
+	BehaviorUtilFireseedWarp     = "util_fireseed_warp"
+	BehaviorUtilFireseedGather   = "util_fireseed_gather"
+	BehaviorUtilH173             = "util_h173"
+	BehaviorUtilSCP294           = "util_scp294"
+	BehaviorStoryEscapeTrigger   = "story_escape_trigger"
+	BehaviorStorySoloEscape      = "story_solo_escape"
+	BehaviorUtilRelocateHeroines = "util_relocate_heroines"
+	BehaviorUtilSummonDianche    = "util_summon_dianche"
+	BehaviorUtilRngBlessing      = "util_rng_blessing"
+	BehaviorUtilSelfDestructCool = "util_self_destruct_cool"
+	BehaviorDeferredStory        = "story_deferred"
 )
 
 // ItemBehaviorMeta describes how an item behaves when activated from the hotbar or bag.
@@ -75,41 +99,55 @@ type ItemBehaviorMeta struct {
 }
 
 var exactSpecialNameMap = map[string]string{
-	"磨刀石":           BehaviorModWhetstone,
-	"埃克法-融炼-磨刀石":    BehaviorModWhetstone,
-	"贤者之磨刀石":        BehaviorModWhetstone,
-	"黑磨刀石":          BehaviorModWhetDark,
-	"沉默磨刀石":         BehaviorModWhetSilence,
-	"钉":             BehaviorModNail,
-	"钢钉":            BehaviorModNail,
-	"埃克法-冰凌-钉":      BehaviorModNail,
-	"针线包":           BehaviorModNeedle,
-	"纽扣":            BehaviorModButton,
-	"消音器":           BehaviorModSilencer,
-	"『祝福宝石』":        BehaviorModGemBless,
-	"『灵魂宝石』":        BehaviorModGemSoul,
-	"武器师安雅的奖赏":      BehaviorModAnya,
-	"天然呆四面的奖赏":      BehaviorModSimian,
-	"安雅人体冰雕":        BehaviorUtilAnyaIce,
-	"残响兵器":          BehaviorModRenameEquip,
-	"超臆想时空":         BehaviorModRenameEquip,
-	"毒药":            BehaviorUtilPoison,
-	"御神签":           BehaviorUtilDivine,
-	"凸眼鱼":           BehaviorUtilCorpseSweep,
-	"移动PC":          BehaviorUtilMobilePC,
-	"仪水镜":           BehaviorUtilMirror,
-	"人品探测器":         BehaviorUtilMirror,
-	"风祭河水":          BehaviorUtilWater,
-	"水果刀":           BehaviorUtilKnife,
-	"■DeathNote■":   BehaviorDeferredStory,
-	"✦NPC钥匙·一阶段":    BehaviorDeferredStory,
-	"✦✦NPC钥匙·二阶段":   BehaviorDeferredStory,
-	"✦种火定点移位装置✦":   BehaviorDeferredStory,
-	"✦种火钥匙":         BehaviorDeferredStory,
-	"✦钥匙碎片":         BehaviorDeferredStory,
-	"装有H173的注射器":    BehaviorDeferredStory,
-	"调制解调器":         BehaviorDeferredStory,
-	"奇怪的按钮":         BehaviorDeferredStory,
+	"磨刀石":                BehaviorModWhetstone,
+	"埃克法-融炼-磨刀石":         BehaviorModWhetstone,
+	"贤者之磨刀石":             BehaviorModWhetstone,
+	"黑磨刀石":               BehaviorModWhetDark,
+	"沉默磨刀石":              BehaviorModWhetSilence,
+	"钉":                  BehaviorModNail,
+	"钢钉":                 BehaviorModNail,
+	"埃克法-冰凌-钉":           BehaviorModNail,
+	"针线包":                BehaviorModNeedle,
+	"纽扣":                 BehaviorModButton,
+	"消音器":                BehaviorModSilencer,
+	"『祝福宝石』":             BehaviorModGemBless,
+	"『灵魂宝石』":             BehaviorModGemSoul,
+	"武器师安雅的奖赏":           BehaviorModAnya,
+	"天然呆四面的奖赏":           BehaviorModSimian,
+	"安雅人体冰雕":             BehaviorUtilAnyaIce,
+	"残响兵器":               BehaviorModRenameEquip,
+	"超臆想时空":              BehaviorModRenameEquip,
+	"毒药":                 BehaviorUtilPoison,
+	"御神签":                BehaviorUtilDivine,
+	"凸眼鱼":                BehaviorUtilCorpseSweep,
+	"移动PC":               BehaviorUtilMobilePC,
+	"仪水镜":                BehaviorUtilMirror,
+	"人品探测器":              BehaviorUtilMirror,
+	"风祭河水":               BehaviorUtilWater,
+	"水果刀":                BehaviorUtilKnife,
+	"■DeathNote■":        BehaviorDeferredStory,
+	"四面亲手制作的■DeathNote■": BehaviorDeferredStory,
+	"✦NPC钥匙·一阶段":         BehaviorStoryNPCKey1,
+	"✦✦NPC钥匙·二阶段":        BehaviorStoryNPCKey2,
+	"✦种火定点移位装置✦":         BehaviorUtilFireseedWarp,
+	"✦种火聚集装置✦":           BehaviorUtilFireseedGather,
+	"✦呼唤种火✦":             BehaviorUtilFireseedGather,
+	"✦种火钥匙":               BehaviorStoryFireseedKey,
+	"✦钥匙碎片":               BehaviorStoryKeyFragment,
+	"装有H173的注射器":          BehaviorUtilH173,
+	"调制解调器":               BehaviorUtilModem,
+	"【E.S.C.A.P.E】":       BehaviorStorySoloEscape,
+	"群青多面体":               BehaviorUtilRelocateHeroines,
+	"电掣召唤仪":               BehaviorUtilSummonDianche,
+	"随机数之神的庇佑":            BehaviorUtilRngBlessing,
+	"😂我太酷啦！😂":            BehaviorUtilSelfDestructCool,
+	"奇怪的按钮":              BehaviorEndingButton,
+	"游戏解除钥匙":             BehaviorEndingKey,
+	"杏仁豆腐的ID卡":           BehaviorDuelCard,
+	"挑战者之印":              BehaviorStorySummonEnforcers,
+	"【我想要领略真正的红杀之力】": BehaviorStorySummonRedBlue,
+	"黑色碎片": BehaviorStorySummonDF,
+	"破灭之诗": BehaviorStoryPoemOfRuin,
 }
 
 func slugItemID(prefix, name, kind string) string {
@@ -128,8 +166,20 @@ func ResolveItemBehavior(it *ItemSpec) ItemBehaviorMeta {
 	name := strings.TrimSpace(it.Name)
 	kind := strings.TrimSpace(it.Kind)
 
-	// 1. Check deferred/story items by prefix/kind first
-	if strings.HasPrefix(kind, "ZA") || strings.HasPrefix(kind, "ZB") || strings.HasPrefix(kind, "🎆") {
+	// 1. Check deferred/story/fireseed items by prefix/kind first
+	if kind == "P🎆" {
+		return ItemBehaviorMeta{BehaviorID: BehaviorFireseedData, DefaultItemID: slugItemID("fsd", name, kind)}
+	}
+	if strings.HasPrefix(kind, "🎆") {
+		if kind == "🎆B" || kind == "🎆C" {
+			return ItemBehaviorMeta{BehaviorID: BehaviorFireseedBox, DefaultItemID: slugItemID("fsb", name, kind)}
+		}
+		return ItemBehaviorMeta{BehaviorID: BehaviorFireseedData, DefaultItemID: slugItemID("fsd", name, kind)}
+	}
+	if strings.HasPrefix(kind, "ZA") {
+		return ItemBehaviorMeta{BehaviorID: BehaviorStoryEscapeTrigger, DefaultItemID: slugItemID("za", name, kind)}
+	}
+	if strings.HasPrefix(kind, "ZB") {
 		return ItemBehaviorMeta{BehaviorID: BehaviorDeferredStory, DefaultItemID: slugItemID("story", name, kind)}
 	}
 	if strings.HasPrefix(kind, "EE") {
@@ -148,7 +198,7 @@ func ResolveItemBehavior(it *ItemSpec) ItemBehaviorMeta {
 		return ItemBehaviorMeta{BehaviorID: BehaviorUtilHintNote, DefaultItemID: slugItemID("note", name, kind)}
 	}
 	if strings.HasPrefix(name, "溶剂SCP-294") {
-		return ItemBehaviorMeta{BehaviorID: BehaviorDeferredStory, DefaultItemID: slugItemID("story", name, kind)}
+		return ItemBehaviorMeta{BehaviorID: BehaviorUtilSCP294, DefaultItemID: slugItemID("scp294", name, kind)}
 	}
 	if id, ok := exactSpecialNameMap[name]; ok {
 		meta := ItemBehaviorMeta{BehaviorID: id, DefaultItemID: slugItemID(id, name, kind)}
@@ -180,7 +230,7 @@ func ResolveItemBehavior(it *ItemSpec) ItemBehaviorMeta {
 		return ItemBehaviorMeta{BehaviorID: BehaviorHealSP, DefaultItemID: slugItemID("hs", name, kind)}
 	case strings.HasPrefix(kind, "HB") || strings.HasPrefix(kind, "HR"):
 		return ItemBehaviorMeta{BehaviorID: BehaviorHealBoth, DefaultItemID: slugItemID("hb", name, kind)}
-	case strings.HasPrefix(kind, "PH") || strings.HasPrefix(kind, "PS") || strings.HasPrefix(kind, "PB") || strings.HasPrefix(kind, "PR") || kind == "P":
+	case strings.HasPrefix(kind, "P"):
 		return ItemBehaviorMeta{BehaviorID: BehaviorPoisonFood, DefaultItemID: slugItemID("pf", name, kind)}
 	case strings.HasPrefix(kind, "C"):
 		return ItemBehaviorMeta{BehaviorID: BehaviorHealAilment, DefaultItemID: slugItemID("cure", name, kind)}
@@ -222,7 +272,7 @@ func ResolveItemBehavior(it *ItemSpec) ItemBehaviorMeta {
 		return ItemBehaviorMeta{BehaviorID: BehaviorUtilBattery, DefaultItemID: slugItemID("bat", name, kind)}
 	case kind == "U":
 		return ItemBehaviorMeta{BehaviorID: BehaviorUtilMinesweeper, DefaultItemID: slugItemID("sweep", name, kind)}
-	case strings.HasPrefix(kind, "TN"):
+	case kind == "T" || strings.HasPrefix(kind, "TN"):
 		return ItemBehaviorMeta{BehaviorID: BehaviorUtilTrapDeploy, DefaultItemID: slugItemID("trap", name, kind)}
 	case strings.Contains(name, "磨刀石"):
 		return ItemBehaviorMeta{BehaviorID: BehaviorModWhetstone, DefaultItemID: slugItemID("whet", name, kind)}

@@ -241,15 +241,62 @@ func (w *SimWorld) stepTrapsLocked(a *Actor, z *MapZone) {
 				msg += fmt.Sprintf(" —— %s：「%s」", owner.Name, owner.Player.KillMsg)
 			}
 			w.broadcastGlobalLog("broadcast", msg)
+			if !owner.IsBot && owner.Player != nil {
+				if a.IsBot {
+					if a.NpcType == 90 || a.NpcType == 91 || a.NpcType == 92 {
+						owner.Player.KilledMinionOrSeed = true
+					}
+					w.emitGameEventLocked(GameEvent{
+						Type:          GameEventNPCKill,
+						UserID:        owner.Player.UserID,
+						ActorID:       owner.ID,
+						Name:          owner.Name,
+						TeamID:        owner.TeamID,
+						TargetName:    a.Name,
+						TargetNpcType: a.NpcType,
+						TargetTier:    a.Tier,
+						KillCause:     "trap",
+					})
+				} else if a.ID != owner.ID {
+					var tgtUID int64
+					var tgtPK, tgtPC, tgtW, tgtPoem bool
+					var tgtJoin float64
+					if a.Player != nil {
+						tgtUID = a.Player.UserID
+						tgtPK = a.Player.HasPlayerKill
+						tgtPC = a.Player.UsedMobilePC
+						tgtW = a.Player.ChangedWeather
+						tgtPoem = a.Player.UsedPoemOfRuin
+						tgtJoin = a.Player.JoinSimSec
+					}
+					owner.Player.HasPlayerKill = true
+					w.emitGameEventLocked(GameEvent{
+						Type:                 GameEventPlayerKill,
+						UserID:               owner.Player.UserID,
+						ActorID:              owner.ID,
+						Name:                 owner.Name,
+						TeamID:               owner.TeamID,
+						TargetUserID:         tgtUID,
+						TargetName:           a.Name,
+						TargetHasPlayerKill:  tgtPK,
+						TargetUsedMobilePC:   tgtPC,
+						TargetChangedWeather: tgtW,
+						TargetUsedPoemOfRuin: tgtPoem,
+						KillerJoinSimSec:     owner.Player.JoinSimSec,
+						TargetJoinSimSec:     tgtJoin,
+						InDuelPhase:          w.Match.Phase == MatchPhaseDuel,
+						KillCause:            "trap",
+					})
+				}
+			}
 		} else {
 			w.broadcastGlobalLog("broadcast", fmt.Sprintf("【战况快报】「%s」踩中战场陷阱「%s」身亡！", a.Name, triggered.Name))
 		}
-		if a.Player != nil && a.Player.LastWord != "" {
-			w.broadcastGlobalLog("broadcast", fmt.Sprintf("【临终遗言】%s：「%s」", a.Name, a.Player.LastWord))
-		}
+		w.triggerKillAndLastWordSpeechLocked(owner, a)
 		if a.IsBot {
 			w.tryEvolveHeroine(a)
 			delete(w.actors, a.ID)
+			w.recountPlayersLocked()
 		} else if w.Mode == "demo" {
 			a.HP = a.MaxHP
 			a.SP = a.MaxSP
@@ -262,8 +309,11 @@ func (w *SimWorld) stepTrapsLocked(a *Actor, z *MapZone) {
 				a.Player.Eliminated = false
 			}
 			w.pushLog(a.ID, "combat", "生命归零，测试沙盒模式已在广场中心复活重置。")
+			w.recountPlayersLocked()
+		} else {
+			w.recountPlayersLocked()
+			w.checkSurvivalEndingLocked()
 		}
-		w.recountPlayersLocked()
 	}
 }
 

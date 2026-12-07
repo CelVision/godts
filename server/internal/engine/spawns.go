@@ -58,7 +58,7 @@ func newTicketID() string {
 
 // RollEntryStarterLoadout produces an authentic valid.php-derived starter profile:
 // 400 HP/SP, Att = 95+r, Def = 105-r, Money = 20, school uniform, random low weapon,
-// bread, water, random food, and 3 starter supply bags (p1W, p1E x3, p1I).
+// bread, water, and random food (leaving 3 open bag slots).
 func RollEntryStarterLoadout(gd *config.GameData, rng *mrand.Rand, roomID string, userID int64, gender string, restrictStage, areaAdd int) EntryRollTicket {
 	if rng == nil {
 		rng = mrand.New(mrand.NewSource(time.Now().UnixNano()))
@@ -115,9 +115,6 @@ func RollEntryStarterLoadout(gd *config.GameData, rng *mrand.Rand, roomID string
 		gd.NewItemBySpec(config.ItemSpec{Name: "面包", Kind: "HH", Effect: 120, Stack: 15}),
 		gd.NewItemBySpec(config.ItemSpec{Name: "矿泉水", Kind: "HS", Effect: 140, Stack: 15}),
 		extraFood,
-		gd.NewItemBySpec(config.ItemSpec{Name: "武器补给包", Kind: "p1W", Effect: 1, Stack: 1}),
-		gd.NewItemBySpec(config.ItemSpec{Name: "防具补给包", Kind: "p1E", Effect: 1, Stack: 3}),
-		gd.NewItemBySpec(config.ItemSpec{Name: "道具补给包", Kind: "p1I", Effect: 1, Stack: 1}),
 	}
 	for i := range bag {
 		_ = bag[i].Compile()
@@ -475,7 +472,7 @@ func (w *SimWorld) spawnStageLootAndTrapsLocked(stage int) {
 	// 1. Collect per-map fixed branch items (falling back to branch 0 item pool when alternate branch leaves items empty).
 	for _, mid := range w.zoneOrder {
 		z := w.zones[mid]
-		if z == nil {
+		if z == nil || (stage > 0 && mid != 0 && z.Meta.Restricted) {
 			continue
 		}
 		mDef := w.gd.MapsByID[mid]
@@ -507,7 +504,7 @@ func (w *SimWorld) spawnStageLootAndTrapsLocked(stage int) {
 	}
 	for _, mid := range w.zoneOrder {
 		z := w.zones[mid]
-		if z == nil {
+		if z == nil || (stage > 0 && mid != 0 && z.Meta.Restricted) {
 			continue
 		}
 
@@ -593,9 +590,13 @@ func (w *SimWorld) spawnStageLootAndTrapsLocked(stage int) {
 	var dropPool []*MapZone
 	for _, mid := range w.zoneOrder {
 		z := w.zones[mid]
-		if z != nil && !z.Meta.NoRandomDrop {
-			dropPool = append(dropPool, z)
+		if z == nil || z.Meta.NoRandomDrop {
+			continue
 		}
+		if stage > 0 && z.Meta.Restricted {
+			continue
+		}
+		dropPool = append(dropPool, z)
 	}
 	if len(dropPool) > 0 {
 		w.rng.Shuffle(len(dropPool), func(i, j int) { dropPool[i], dropPool[j] = dropPool[j], dropPool[i] })
@@ -701,22 +702,30 @@ func (w *SimWorld) spawnStageLootAndTrapsLocked(stage int) {
 
 func (w *SimWorld) pickDefaultOpenSpawnMapLocked(preferID int) int {
 	if preferID > 0 {
-		if z := w.zones[preferID]; z != nil && !z.Meta.Restricted {
+		if z := w.zones[preferID]; z != nil && !z.Meta.Restricted && !z.Meta.NoEscTP {
 			return preferID
 		}
 	}
+	var candidates []int
 	for _, mid := range w.zoneOrder {
 		if mid == 0 {
 			continue
 		}
-		if z := w.zones[mid]; z != nil && !z.Meta.Restricted {
-			return mid
+		if z := w.zones[mid]; z != nil && !z.Meta.Restricted && !z.Meta.NoEscTP {
+			candidates = append(candidates, mid)
 		}
 	}
+	if len(candidates) > 0 {
+		return candidates[w.rng.Intn(len(candidates))]
+	}
+	var fallback []int
 	for _, mid := range w.zoneOrder {
 		if z := w.zones[mid]; z != nil && !z.Meta.Restricted {
-			return mid
+			fallback = append(fallback, mid)
 		}
+	}
+	if len(fallback) > 0 {
+		return fallback[w.rng.Intn(len(fallback))]
 	}
 	return 0
 }
@@ -769,11 +778,14 @@ func (w *SimWorld) FindOpenActorSpawn(z *MapZone) (float64, float64) {
 }
 
 func (w *SimWorld) StoryOpeningLines() []string {
+	if w != nil && w.gd != nil && len(w.gd.Dialogues.EntryStories.LiangliangWelcome) > 0 {
+		return append([]string(nil), w.gd.Dialogues.EntryStories.LiangliangWelcome...)
+	}
 	return []string{
-		"「欢迎来到常磐大逃杀 · 二维战术演化试验场（快速模式）。」",
-		"「无月之影已在开局化作永久禁区与终局首领试炼之地——只有握持移动PC、突破禁区防火墙的挑战者才能踏足其中。」",
-		"「请先核对配发的初始武器与校服补给，再决定最适合你的六系社团专精，并挑选一处尚处于安全开放状态的目标区域降落。」",
-		"「每 10 分钟禁区都将加速收束。祝你好运，参战者。」",
+		"“欢迎参加本次ACFUN动漫祭。”",
+		"“我是本次ACFUN动漫祭的工作人员，你可以叫我「亮亮」。”",
+		"“本次动漫祭不同于以往，各项活动将采用虚拟现实系统进行。”",
+		"“请参加者如实填写身份资料，以便领取神经接入装置。身份资料请填写在下面。”",
 	}
 }
 
@@ -807,6 +819,7 @@ func (w *SimWorld) MapsStatusSnapshot() []protocol.MapListEntry {
 			Name:           mz.Meta.Name,
 			Tag:            mz.Meta.Tag,
 			Description:    mz.Meta.Description,
+			GridCoord:      mz.Meta.GridCoord,
 			IsDeepZone:     mz.Meta.IsDeepZone,
 			Restricted:     mz.Meta.Restricted,
 			NextRestricted: nextSet[mz.Meta.ID],

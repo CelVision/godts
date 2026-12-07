@@ -138,9 +138,11 @@ func (w *SimWorld) EquipFromBag(id uint64, hotbarSlot int) {
 		wepKey := w.equippedWeaponKey(a)
 		w.resetWeaponRuntimeLocked(a, wepKey)
 		club := w.gd.ClubsByID[a.ClubID]
-		if w.isClubWeaponMatched(a) && club != nil {
+		if club == nil {
+			w.pushLog(id, "loot", fmt.Sprintf("已装备「%s」（%s），可在 [M] 技能页下拉选择并挂载契合社团。", copied.Name, WeaponKeyLabel(wepKey)))
+		} else if w.isClubWeaponMatched(a) {
 			w.pushLog(id, "loot", fmt.Sprintf("已装备「%s」（%s），与社团「%s」契合，社团特殊技能与被动已激活。", copied.Name, WeaponKeyLabel(wepKey), club.Name))
-		} else if club != nil {
+		} else {
 			w.pushLog(id, "system", fmt.Sprintf("已装备「%s」（%s）——与社团「%s」（需%s）不匹配！可使用武器基础攻击，但社团特殊技能与被动已禁用。", copied.Name, WeaponKeyLabel(wepKey), club.Name, WeaponKeyLabel(club.PrimaryWeaponKey)))
 		}
 		return
@@ -406,6 +408,20 @@ func (w *SimWorld) finalizeMixConsumeAndGrantLocked(a *Actor, bagSlots []int, ch
 		} else {
 			w.pushLog(a.ID, "loot", fmt.Sprintf("%s「%s」（%s｜效 %d）因包裹已满掉落在脚下！", prefix, res.Name, res.Kind, res.Effect))
 		}
+	}
+	if !a.IsBot && a.Player != nil {
+		a.Player.UsedCraft = true
+		w.emitGameEventLocked(GameEvent{
+			Type:             GameEventCraftItem,
+			UserID:           a.Player.UserID,
+			ActorID:          a.ID,
+			Name:             a.Name,
+			TeamID:           a.TeamID,
+			ItemName:         res.Name,
+			ItemKind:         res.Kind,
+			ElapsedFromStart: maxFloat(0, w.SimTimeSec-w.Match.StartedAtSimSec),
+			ElapsedFromJoin:  maxFloat(0, w.SimTimeSec-a.Player.JoinSimSec),
+		})
 	}
 }
 
@@ -694,27 +710,54 @@ func (w *SimWorld) finishChannel(a *Actor) {
 		_ = it.Compile()
 		switch {
 		case strings.HasPrefix(it.Kind, "HH"):
-			a.HP = minInt(a.MaxHP, a.HP+it.Effect)
+			if a.HP < a.MaxHP {
+				a.HP = minInt(a.MaxHP, a.HP+it.Effect)
+			}
 			w.pushLog(a.ID, "loot", fmt.Sprintf("服用「%s」回复 +%d 生命！", it.Name, it.Effect))
+			if !a.IsBot && a.Player != nil {
+				w.emitGameEventLocked(GameEvent{Type: GameEventConsumeFood, UserID: a.Player.UserID, ActorID: a.ID, Name: a.Name, ItemName: it.Name, ItemKind: it.Kind, Effect: it.Effect, IsPoisoned: false})
+			}
 		case strings.HasPrefix(it.Kind, "HS"):
-			a.SP = minInt(a.MaxSP, a.SP+it.Effect)
+			if a.SP < a.MaxSP {
+				a.SP = minInt(a.MaxSP, a.SP+it.Effect)
+			}
 			w.pushLog(a.ID, "loot", fmt.Sprintf("饮用「%s」回复 +%d 体力！", it.Name, it.Effect))
+			if !a.IsBot && a.Player != nil {
+				w.emitGameEventLocked(GameEvent{Type: GameEventConsumeFood, UserID: a.Player.UserID, ActorID: a.ID, Name: a.Name, ItemName: it.Name, ItemKind: it.Kind, Effect: it.Effect, IsPoisoned: false})
+			}
 		case strings.HasPrefix(it.Kind, "HB") || strings.HasPrefix(it.Kind, "HR"):
-			a.HP = minInt(a.MaxHP, a.HP+it.Effect)
-			a.SP = minInt(a.MaxSP, a.SP+it.Effect)
+			if a.HP < a.MaxHP {
+				a.HP = minInt(a.MaxHP, a.HP+it.Effect)
+			}
+			if a.SP < a.MaxSP {
+				a.SP = minInt(a.MaxSP, a.SP+it.Effect)
+			}
 			w.pushLog(a.ID, "loot", fmt.Sprintf("使用「%s」回复 +%d HP / +%d SP！", it.Name, it.Effect, it.Effect))
+			if !a.IsBot && a.Player != nil {
+				w.emitGameEventLocked(GameEvent{Type: GameEventConsumeFood, UserID: a.Player.UserID, ActorID: a.ID, Name: a.Name, ItemName: it.Name, ItemKind: it.Kind, Effect: it.Effect, IsPoisoned: false})
+			}
 		case strings.HasPrefix(it.Kind, "P"):
 			dmg := maxInt(20, it.Effect)
+			if len(it.Kind) >= 3 && it.Kind[2] == '2' {
+				dmg *= 2
+			} else if len(it.Kind) >= 3 && it.Kind[2] == '1' {
+				dmg = int(math.Round(float64(dmg) * 1.5))
+			}
 			a.HP = maxInt(0, a.HP-dmg)
 			if !strings.Contains(a.Ailments, "p") {
 				a.Ailments += "p"
 			}
 			poisoner := ""
+			var poisonerID uint64
 			if strings.HasPrefix(it.Meta, "poisoner:") {
 				parts := strings.SplitN(it.Meta, ":", 3)
 				if len(parts) == 3 && parts[2] != "" {
 					poisoner = parts[2]
+					_, _ = fmt.Sscanf(parts[1], "%d", &poisonerID)
 				}
+			}
+			if !a.IsBot && a.Player != nil {
+				w.emitGameEventLocked(GameEvent{Type: GameEventConsumeFood, UserID: a.Player.UserID, ActorID: a.ID, Name: a.Name, ItemName: it.Name, ItemKind: it.Kind, Effect: it.Effect, IsPoisoned: true})
 			}
 			if poisoner != "" {
 				w.pushLog(a.ID, "combat", fmt.Sprintf("糟了！「%s」中被「%s」掺入了毒药，受到 %d 伤害并陷入中毒！", it.Name, poisoner, dmg))
@@ -728,7 +771,34 @@ func (w *SimWorld) finishChannel(a *Actor) {
 				}
 				w.spawnCorpseLocked(a)
 				w.broadcastGlobalLog("broadcast", fmt.Sprintf("【战况快报】「%s」误食剧毒补给「%s」毒发身亡！", a.Name, it.Name))
+				var pActor *Actor
+				if poisonerID != 0 && poisonerID != a.ID {
+					if pa, ok := w.actors[poisonerID]; ok && pa != nil && !pa.IsBot && pa.Player != nil && a.Player != nil {
+						pActor = pa
+						pa.Kills++
+						pa.Player.HasPlayerKill = true
+						w.emitGameEventLocked(GameEvent{
+							Type:                 GameEventPlayerKill,
+							UserID:               pa.Player.UserID,
+							ActorID:              pa.ID,
+							Name:                 pa.Name,
+							TeamID:               pa.TeamID,
+							TargetUserID:         a.Player.UserID,
+							TargetName:           a.Name,
+							TargetHasPlayerKill:  a.Player.HasPlayerKill,
+							TargetUsedMobilePC:   a.Player.UsedMobilePC,
+							TargetChangedWeather: a.Player.ChangedWeather,
+							TargetUsedPoemOfRuin: a.Player.UsedPoemOfRuin,
+							KillerJoinSimSec:     pa.Player.JoinSimSec,
+							TargetJoinSimSec:     a.Player.JoinSimSec,
+							InDuelPhase:          w.Match.Phase == MatchPhaseDuel,
+							KillCause:            "poison",
+						})
+					}
+				}
+				w.triggerKillAndLastWordSpeechLocked(pActor, a)
 				w.recountPlayersLocked()
+				w.checkSurvivalEndingLocked()
 			}
 		case it.BehaviorID == config.BehaviorBandage || strings.HasPrefix(it.Kind, "C") || strings.Contains(it.Name, "绷带"):
 			if len(a.Injuries) > 0 {
@@ -842,6 +912,9 @@ func (w *SimWorld) finishChannel(a *Actor) {
 }
 
 func (w *SimWorld) channelRuleForItem(it config.ItemSpec) (float64, bool, bool, bool) {
+	if it.Kind == "P🎆" {
+		return 0, false, false, false
+	}
 	if it.BehaviorID == config.BehaviorBandage || strings.Contains(it.Name, "绷带") {
 		if r, ok := w.gd.Items.Rules["BANDAGE"]; ok && r.ChannelSec > 0 {
 			return r.ChannelSec, r.MoveCancels, r.DamageCancels, true
@@ -873,7 +946,7 @@ func (w *SimWorld) StartTeleport(id uint64, targetMapID int) {
 	}
 	tz := w.zones[targetMapID]
 	if tz == nil {
-		w.pushLog(id, "system", "目标地图不在本局 11 图开放列表内。")
+		w.pushLog(id, "system", "目标地图不在本局开放列表内。")
 		return
 	}
 	if tz.Meta.Restricted && !w.Match.Hacked && w.Match.HackLeftSec <= 0 {
@@ -1061,6 +1134,15 @@ func (w *SimWorld) Sing(id uint64) {
 	}
 	songName := strings.Trim(strings.TrimSpace(acc.Name), "【】")
 	w.pushLog(id, "combat", fmt.Sprintf("消耗 %d 点歌魂，唱响了「%s」（剩余 %d/%d，已向周围传播声纹）！", cost, songName, a.SS, a.MaxSS))
+	if !a.IsBot && a.Player != nil {
+		w.emitGameEventLocked(GameEvent{
+			Type:     GameEventSing,
+			UserID:   a.Player.UserID,
+			ActorID:  a.ID,
+			Name:     a.Name,
+			ItemName: acc.Name,
+		})
+	}
 
 	songKey := ""
 	if acc.Params != nil && acc.Params.SongKey != "" {

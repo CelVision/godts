@@ -14,6 +14,7 @@ type ActiveMapMeta struct {
 	Name         string
 	Tag          string
 	Description  string
+	GridCoord    string
 	BranchIdx    int
 	IsDeepZone   bool
 	NoRandomDrop bool
@@ -21,6 +22,82 @@ type ActiveMapMeta struct {
 	NoEscTP      bool
 	Restricted   bool
 	IsShop       bool
+}
+
+func buildActiveMapMeta(gd *config.GameData, mid int, rng *rand.Rand) (ActiveMapMeta, bool) {
+	m := gd.MapsByID[mid]
+	if m == nil || len(m.Branches) == 0 {
+		return ActiveMapMeta{}, false
+	}
+	brIdx := 0
+	hasLock := false
+	for _, f := range m.Branches[0].Flags {
+		if f == "lockbranch" {
+			hasLock = true
+			break
+		}
+	}
+	if !hasLock && len(m.Branches) > 1 && rng.Intn(100) >= 50 {
+		b1 := m.Branches[1]
+		if b1.Name != "" && (b1.Name != m.Branches[0].Name || len(b1.ItemSpawns) > 0) {
+			brIdx = 1
+		}
+	}
+	br := m.Branches[brIdx]
+	isDeep, noRandDrop, noRandNpc, noEscTp := false, false, false, false
+	for _, f := range br.Flags {
+		switch f {
+		case "deepzone":
+			isDeep = true
+		case "norandom_drop":
+			noRandDrop = true
+		case "norandom_npc":
+			noRandNpc = true
+		case "noesc_tp":
+			noEscTp = true
+		}
+	}
+	tag := br.Tag
+	if tag == "" {
+		tag = m.Tag
+	}
+	gridCoord := strings.TrimSpace(br.GridCoord)
+	if gridCoord == "" && len(m.Branches) > 0 {
+		gridCoord = strings.TrimSpace(m.Branches[0].GridCoord)
+	}
+	return ActiveMapMeta{
+		ID:           mid,
+		Name:         br.Name,
+		Tag:          tag,
+		Description:  br.Description,
+		GridCoord:    gridCoord,
+		BranchIdx:    brIdx,
+		IsDeepZone:   isDeep,
+		NoRandomDrop: noRandDrop,
+		NoRandomNPC:  noRandNpc,
+		NoEscTP:      noEscTp,
+		Restricted:   false,
+		IsShop:       mid == 0 || tag == "shop",
+	}, true
+}
+
+// DrawStandardModeMaps loads all 35 canonical playable maps (0..34, excluding pool 99) for Permanent Big Room matches.
+func DrawStandardModeMaps(gd *config.GameData, rng *rand.Rand) []ActiveMapMeta {
+	ids := make([]int, 0, len(gd.Maps))
+	for _, m := range gd.Maps {
+		if m.ID == 99 {
+			continue
+		}
+		ids = append(ids, m.ID)
+	}
+	sort.Ints(ids)
+	out := make([]ActiveMapMeta, 0, len(ids))
+	for _, mid := range ids {
+		if meta, ok := buildActiveMapMeta(gd, mid, rng); ok {
+			out = append(out, meta)
+		}
+	}
+	return out
 }
 
 // DrawQuickModeMaps mirrors PHPDTS rs_game_active_maps() while ensuring both
@@ -81,55 +158,9 @@ func DrawQuickModeMaps(gd *config.GameData, rng *rand.Rand) []ActiveMapMeta {
 
 	out := make([]ActiveMapMeta, 0, len(picked))
 	for _, mid := range picked {
-		m := gd.MapsByID[mid]
-		if m == nil || len(m.Branches) == 0 {
-			continue
+		if meta, ok := buildActiveMapMeta(gd, mid, rng); ok {
+			out = append(out, meta)
 		}
-		brIdx := 0
-		hasLock := false
-		for _, f := range m.Branches[0].Flags {
-			if f == "lockbranch" {
-				hasLock = true
-				break
-			}
-		}
-		if !hasLock && len(m.Branches) > 1 && rng.Intn(100) >= 50 {
-			b1 := m.Branches[1]
-			if b1.Name != "" && (b1.Name != m.Branches[0].Name || len(b1.ItemSpawns) > 0) {
-				brIdx = 1
-			}
-		}
-		br := m.Branches[brIdx]
-		isDeep, noRandDrop, noRandNpc, noEscTp := false, false, false, false
-		for _, f := range br.Flags {
-			switch f {
-			case "deepzone":
-				isDeep = true
-			case "norandom_drop":
-				noRandDrop = true
-			case "norandom_npc":
-				noRandNpc = true
-			case "noesc_tp":
-				noEscTp = true
-			}
-		}
-		tag := br.Tag
-		if tag == "" {
-			tag = m.Tag
-		}
-		out = append(out, ActiveMapMeta{
-			ID:           mid,
-			Name:         br.Name,
-			Tag:          tag,
-			Description:  br.Description,
-			BranchIdx:    brIdx,
-			IsDeepZone:   isDeep,
-			NoRandomDrop: noRandDrop,
-			NoRandomNPC:  noRandNpc,
-			NoEscTP:      noEscTp,
-			Restricted:   false,
-			IsShop:       mid == 0 || tag == "shop",
-		})
 	}
 	return out
 }

@@ -14,12 +14,20 @@ import (
 	"dts2d/internal/store"
 )
 
-const MaxActiveRooms = 12
+const (
+	MaxActiveRooms               = 16
+	MaxSmallRoomsPerUser         = 2
+	DefaultBigRoomRestartInterval = 5 * time.Minute
+	DefaultSmallRoomDestroyGrace  = 25 * time.Second
+)
 
 var (
-	ErrRoomNotFound  = errors.New("room not found")
-	ErrTooManyRooms  = errors.New("max active rooms reached")
-	ErrLastRoomGuard = errors.New("cannot delete the last active room")
+	ErrRoomNotFound       = errors.New("room not found")
+	ErrTooManyRooms       = errors.New("max active rooms reached")
+	ErrLastRoomGuard      = errors.New("cannot delete the last active room")
+	ErrPermanentRoomGuard = errors.New("cannot delete permanent big room")
+	ErrUserRoomLimit      = errors.New("user small room limit reached")
+	ErrRoomForbidden      = errors.New("forbidden to close room")
 )
 
 type managedRoom struct {
@@ -29,14 +37,17 @@ type managedRoom struct {
 
 // RoomManager owns isolated concurrent rooms, admin notices, and SQLite match settlement.
 type RoomManager struct {
-	ctx         context.Context
-	gd          *config.GameData
-	repo        store.Repository
-	mu          sync.RWMutex
-	rooms       map[string]*managedRoom
-	order       []string
-	adminNotice string
-	seq         int
+	ctx                   context.Context
+	gd                    *config.GameData
+	repo                  store.Repository
+	mu                    sync.RWMutex
+	rooms                 map[string]*managedRoom
+	order                 []string
+	adminNotice           string
+	seq                   int
+	eventSink             func(GameEvent)
+	bigRoomRestartInterval time.Duration
+	smallRoomDestroyGrace  time.Duration
 }
 
 func NewRoomManager(ctx context.Context, gd *config.GameData, repo store.Repository) *RoomManager {
@@ -44,18 +55,51 @@ func NewRoomManager(ctx context.Context, gd *config.GameData, repo store.Reposit
 		ctx = context.Background()
 	}
 	mgr := &RoomManager{
-		ctx:         ctx,
-		gd:          gd,
-		repo:        repo,
-		rooms:       make(map[string]*managedRoom),
-		adminNotice: "欢迎来到常磐大逃杀 2D 实时版（11 图快速模式：初始 2 禁 / 每禁 +3 图 / 3 禁强制结束）。首个注册的账号将自动成为管理员。",
+		ctx:                    ctx,
+		gd:                     gd,
+		repo:                   repo,
+		rooms:                  make(map[string]*managedRoom),
+		adminNotice:            "欢迎来到常磐大逃杀 2D！公共大房间常驻 35 图（30 分钟一禁 / 3 禁连斗散队 / 终局后 5 分钟重开）；玩家可自建 11 图快速小房间（局末自动解散销毁）。首个注册的账号将自动成为管理员。",
+		bigRoomRestartInterval: DefaultBigRoomRestartInterval,
+		smallRoomDestroyGrace:  DefaultSmallRoomDestroyGrace,
 	}
-	_, _ = mgr.createRoomInternal("room-1", "1号快速房 · 无月之影", "quick", "系统")
+	_, _ = mgr.createRoomInternal("room-1", "公共大房间 · 常磐全图模式", "standard", "系统", 0, true)
+	go mgr.runLifecycleLoop()
 	return mgr
 }
 
+// SetBigRoomRestartInterval overrides the inter-match cooldown for permanent big rooms (testing/tuning).
+func (m *RoomManager) SetBigRoomRestartInterval(d time.Duration) {
+	if d <= 0 {
+		return
+	}
+	m.mu.Lock()
+	m.bigRoomRestartInterval = d
+	m.mu.Unlock()
+}
+
+// SetSmallRoomDestroyGrace overrides how long finished small rooms stay visible before auto-destruction.
+func (m *RoomManager) SetSmallRoomDestroyGrace(d time.Duration) {
+	if d < 0 {
+		return
+	}
+	m.mu.Lock()
+	m.smallRoomDestroyGrace = d
+	m.mu.Unlock()
+}
+
 func (m *RoomManager) CreateRoom(name, mode, createdBy string) (*Room, error) {
-	return m.createRoomInternal("", name, mode, createdBy)
+	return m.CreateRoomWithOwner(name, mode, createdBy, 0, true)
+}
+
+func (m *RoomManager) CreateRoomWithOwner(name, mode, createdBy string, ownerUserID int64, isAdmin bool) (*Room, error) {
+	if !isAdmin {
+		mode = "quick"
+	} else if mode == "standard" {
+		// Prevent spawning duplicate 35-map permanent big rooms via generic create endpoints.
+		mode = "quick"
+	}
+	return m.createRoomInternal("", name, mode, createdBy, ownerUserID, false)
 }
 
 // GameData returns the current baseline config snapshot used for newly created rooms.
@@ -75,11 +119,63 @@ func (m *RoomManager) SetGameData(next *config.GameData) {
 	m.mu.Unlock()
 }
 
-func (m *RoomManager) createRoomInternal(fixedID, name, mode, createdBy string) (*Room, error) {
+// SetEventSink registers a global GameEvent consumer across all current and future rooms.
+func (m *RoomManager) SetEventSink(fn func(GameEvent)) {
+	m.mu.Lock()
+	m.eventSink = fn
+	rooms := make([]*Room, 0, len(m.rooms))
+	for _, mr := range m.rooms {
+		rooms = append(rooms, mr.room)
+	}
+	m.mu.Unlock()
+	for _, r := range rooms {
+		if r != nil && r.Sim != nil {
+			r.Sim.SetEventSink(fn)
+		}
+	}
+}
+
+// PushUserLog sends an out-of-band log/toast event to a user inside a specific room (or all rooms if roomID == "").
+func (m *RoomManager) PushUserLog(roomID string, userID int64, channel, text string) {
+	if m == nil || userID <= 0 || text == "" {
+		return
+	}
+	if roomID != "" {
+		if r, ok := m.GetRoom(roomID); ok && r != nil {
+			r.PushUserLog(userID, channel, text)
+		}
+		return
+	}
+	m.mu.RLock()
+	rooms := make([]*Room, 0, len(m.rooms))
+	for _, mr := range m.rooms {
+		rooms = append(rooms, mr.room)
+	}
+	m.mu.RUnlock()
+	for _, r := range rooms {
+		if r != nil {
+			r.PushUserLog(userID, channel, text)
+		}
+	}
+}
+
+func (m *RoomManager) createRoomInternal(fixedID, name, mode, createdBy string, ownerUserID int64, permanent bool) (*Room, error) {
 	m.mu.Lock()
 	if len(m.rooms) >= MaxActiveRooms {
 		m.mu.Unlock()
 		return nil, ErrTooManyRooms
+	}
+	if !permanent && ownerUserID > 0 {
+		owned := 0
+		for _, mr := range m.rooms {
+			if mr != nil && mr.room != nil && !mr.room.Permanent && mr.room.OwnerUserID == ownerUserID {
+				owned++
+			}
+		}
+		if owned >= MaxSmallRoomsPerUser {
+			m.mu.Unlock()
+			return nil, ErrUserRoomLimit
+		}
 	}
 	m.seq++
 	id := fixedID
@@ -92,7 +188,11 @@ func (m *RoomManager) createRoomInternal(fixedID, name, mode, createdBy string) 
 	}
 	cleanName := strings.TrimSpace(name)
 	if cleanName == "" {
-		cleanName = fmt.Sprintf("%d号快速房", m.seq)
+		if mode == "standard" {
+			cleanName = "公共大房间 · 常磐全图模式"
+		} else {
+			cleanName = fmt.Sprintf("%d号小房间", m.seq)
+		}
 	}
 	if mode == "" {
 		mode = "quick"
@@ -101,7 +201,10 @@ func (m *RoomManager) createRoomInternal(fixedID, name, mode, createdBy string) 
 		createdBy = "系统"
 	}
 	seed := int64(20261128) + int64(m.seq)*7919
-	r := NewRoomWithMeta(id, cleanName, mode, createdBy, seed, m.gd)
+	r := NewRoomFull(id, cleanName, mode, createdBy, ownerUserID, permanent, seed, m.gd)
+	if m.eventSink != nil && r.Sim != nil {
+		r.Sim.SetEventSink(m.eventSink)
+	}
 
 	var matchDBID int64
 	if m.repo != nil {
@@ -184,6 +287,10 @@ func (m *RoomManager) DeleteRoom(id string) error {
 		m.mu.Unlock()
 		return ErrRoomNotFound
 	}
+	if mr.room != nil && mr.room.Permanent {
+		m.mu.Unlock()
+		return ErrPermanentRoomGuard
+	}
 	if len(m.rooms) <= 1 {
 		m.mu.Unlock()
 		return ErrLastRoomGuard
@@ -198,8 +305,81 @@ func (m *RoomManager) DeleteRoom(id string) error {
 	m.order = nextOrder
 	m.mu.Unlock()
 
+	if mr.room != nil {
+		mr.room.CloseAllSubscribers()
+	}
 	mr.cancel()
 	return nil
+}
+
+// CloseSmallRoom lets a room owner or admin explicitly dissolve and destroy a non-permanent small room.
+func (m *RoomManager) CloseSmallRoom(id string, actorUserID int64, isAdmin bool) error {
+	r, ok := m.GetRoom(id)
+	if !ok || r == nil {
+		return ErrRoomNotFound
+	}
+	if r.Permanent {
+		return ErrPermanentRoomGuard
+	}
+	if !isAdmin && (actorUserID <= 0 || r.OwnerUserID != actorUserID) {
+		return ErrRoomForbidden
+	}
+	return m.DeleteRoom(id)
+}
+
+func (m *RoomManager) autoRestartPermanentRoom(r *Room) {
+	if r == nil {
+		return
+	}
+	r.CloseAllSubscribers()
+	r.SetGameData(m.GameData())
+	r.Sim.AdminResetMatchFresh()
+	r.ClearEntryTickets()
+	round := r.ClearRestartTimers(true)
+
+	var matchDBID int64
+	if m.repo != nil {
+		if matchRow, err := m.repo.CreateMatch(m.ctx, r.ID, r.Mode); err == nil {
+			matchDBID = matchRow.ID
+		} else {
+			log.Printf("create auto-restart match record for %s failed: %v", r.ID, err)
+		}
+	}
+	r.MarkUnsettled(matchDBID)
+	log.Printf("permanent big room %s automatically restarted -> Round #%d", r.ID, round)
+}
+
+func (m *RoomManager) runLifecycleLoop() {
+	ticker := time.NewTicker(250 * time.Millisecond)
+	defer ticker.Stop()
+
+	for {
+		select {
+		case <-m.ctx.Done():
+			return
+		case <-ticker.C:
+			m.mu.RLock()
+			rooms := make([]*Room, 0, len(m.rooms))
+			for _, mr := range m.rooms {
+				if mr != nil && mr.room != nil {
+					rooms = append(rooms, mr.room)
+				}
+			}
+			m.mu.RUnlock()
+
+			now := time.Now().UTC()
+			for _, r := range rooms {
+				nextStart, autoClose := r.LifecycleTimestamps()
+				if r.Permanent && nextStart != nil && !now.Before(*nextStart) {
+					m.autoRestartPermanentRoom(r)
+					continue
+				}
+				if !r.Permanent && r.Mode == "quick" && autoClose != nil && !now.Before(*autoClose) {
+					_ = m.DeleteRoom(r.ID)
+				}
+			}
+		}
+	}
 }
 
 func (m *RoomManager) AdvanceRoom(id string) error {
@@ -212,6 +392,16 @@ func (m *RoomManager) AdvanceRoom(id string) error {
 	return nil
 }
 
+func (m *RoomManager) AbortRoom(id, reason string) error {
+	r, ok := m.GetRoom(id)
+	if !ok {
+		return ErrRoomNotFound
+	}
+	r.Sim.AdminAbortMatch(reason)
+	r.CheckAndSettle()
+	return nil
+}
+
 func (m *RoomManager) ResetRoom(id string) error {
 	r, ok := m.GetRoom(id)
 	if !ok {
@@ -220,6 +410,7 @@ func (m *RoomManager) ResetRoom(id string) error {
 	r.SetGameData(m.GameData())
 	r.Sim.AdminResetMatch()
 	r.ClearEntryTickets()
+	r.ClearRestartTimers(r.Permanent)
 	var matchDBID int64
 	if m.repo != nil {
 		if matchRow, err := m.repo.CreateMatch(m.ctx, r.ID, r.Mode); err == nil {
@@ -257,63 +448,123 @@ func (m *RoomManager) SetAdminNotice(text string) string {
 	return clean
 }
 
+func endingCreditBonus(endingType string) int {
+	switch endingType {
+	case "end2_last_survivor":
+		return 200
+	case "end3_key_unlock":
+		return 500
+	case "end5_nuke_detonate":
+		return 100
+	case "end7_chaos_dissolve":
+		return 10000
+	default:
+		return 0
+	}
+}
+
 func (m *RoomManager) settleRoom(r *Room) {
-	if m.repo == nil || r == nil {
+	if r == nil {
 		return
 	}
-	matchID := r.MatchDBID()
-	if matchID <= 0 {
-		return
-	}
-
 	ms := r.Sim.MatchSnapshot()
-	parts := r.Sim.ExportParticipants()
-	var winnerUserID *int64
-	winnerName := ms.WinnerName
-	if len(parts) > 0 {
-		if winnerName == "" {
-			winnerName = parts[0].Name
+	matchID := r.MatchDBID()
+	if m.repo != nil && matchID > 0 {
+		parts := r.Sim.ExportParticipants()
+
+		winnerUserSet := make(map[int64]bool, len(ms.WinnerUserIDs))
+		var primaryWinnerUID *int64
+		for _, uid := range ms.WinnerUserIDs {
+			if uid > 0 {
+				winnerUserSet[uid] = true
+				if primaryWinnerUID == nil {
+					u := uid
+					primaryWinnerUID = &u
+				}
+			}
 		}
-		if parts[0].UserID > 0 {
-			uid := parts[0].UserID
-			winnerUserID = &uid
+		winnerName := ms.WinnerName
+		if winnerName == "" && len(ms.WinnerNames) > 0 {
+			winnerName = strings.Join(ms.WinnerNames, "、")
+		}
+
+		seenUsers := make(map[int64]bool)
+		for i, p := range parts {
+			if p.UserID <= 0 || seenUsers[p.UserID] {
+				continue
+			}
+			seenUsers[p.UserID] = true
+			_ = m.repo.AddMatchParticipant(context.Background(), store.MatchParticipant{
+				MatchID:     matchID,
+				UserID:      p.UserID,
+				ClubID:      p.ClubID,
+				Kills:       p.Kills,
+				DamageDealt: p.DamageDealt,
+				SurvivalSec: p.SurvivalSec,
+				Placement:   i + 1,
+				IsWinner:    winnerUserSet[p.UserID],
+			})
+		}
+
+		endingType := ms.EndingType
+		if endingType == "" {
+			endingType = "ended"
+		}
+		if r.Mode != "demo" {
+			if bonus := endingCreditBonus(endingType); bonus > 0 {
+				for uid := range winnerUserSet {
+					if _, _, err := m.repo.AddUserCredits(context.Background(), uid, bonus, 0); err == nil {
+						_ = m.repo.AddUserRewardLog(context.Background(), store.UserRewardLog{
+							UserID:       uid,
+							Kind:         "match_win",
+							DeltaCredits: bonus,
+							Note:         fmt.Sprintf("达成结局「%s」获得 %d 积分奖励", EndingTitle(endingType), bonus),
+						})
+					}
+				}
+			}
+		}
+
+		summaryMap := map[string]any{
+			"roomId":          r.ID,
+			"roomName":        r.Name,
+			"restrictStage":   ms.RestrictStage,
+			"restrictedCount": ms.RestrictedCount,
+			"endingReason":    ms.EndingReason,
+			"winMode":         ms.WinMode,
+			"winnerName":      winnerName,
+			"winnerNames":     ms.WinnerNames,
+			"winnerUserIds":   ms.WinnerUserIDs,
+			"participantCnt":  len(parts),
+			"endedAt":         time.Now().UTC().Format(time.RFC3339),
+		}
+		summaryBytes, _ := json.Marshal(summaryMap)
+		if err := m.repo.FinishMatch(context.Background(), matchID, endingType, primaryWinnerUID, string(summaryBytes)); err != nil {
+			log.Printf("finish match %d for room %s failed: %v", matchID, r.ID, err)
 		}
 	}
 
-	seenUsers := make(map[int64]bool)
-	for i, p := range parts {
-		if p.UserID <= 0 || seenUsers[p.UserID] {
-			continue
-		}
-		seenUsers[p.UserID] = true
-		_ = m.repo.AddMatchParticipant(context.Background(), store.MatchParticipant{
-			MatchID:     matchID,
-			UserID:      p.UserID,
-			ClubID:      p.ClubID,
-			Kills:       p.Kills,
-			DamageDealt: p.DamageDealt,
-			SurvivalSec: p.SurvivalSec,
-			Placement:   i + 1,
-			IsWinner:    i == 0 && (p.Alive || p.Kills > 0),
-		})
-	}
-
-	summaryMap := map[string]any{
-		"roomId":          r.ID,
-		"roomName":        r.Name,
-		"restrictStage":   ms.RestrictStage,
-		"restrictedCount": ms.RestrictedCount,
-		"endingReason":    ms.EndingReason,
-		"winnerName":      winnerName,
-		"participantCnt":  len(parts),
-		"endedAt":         time.Now().UTC().Format(time.RFC3339),
-	}
-	summaryBytes, _ := json.Marshal(summaryMap)
 	endingType := ms.EndingType
 	if endingType == "" {
 		endingType = "ended"
 	}
-	if err := m.repo.FinishMatch(context.Background(), matchID, endingType, winnerUserID, string(summaryBytes)); err != nil {
-		log.Printf("finish match %d for room %s failed: %v", matchID, r.ID, err)
+	m.mu.RLock()
+	restartDelay := m.bigRoomRestartInterval
+	destroyGrace := m.smallRoomDestroyGrace
+	m.mu.RUnlock()
+
+	now := time.Now().UTC()
+	if r.Permanent {
+		nextStart := now.Add(restartDelay)
+		r.RecordEndedMeta(now, ms, &nextStart, nil)
+		r.Sim.BroadcastAdminNotice(fmt.Sprintf("本回大房间已结束（%s），下一回将于 %d 分 %02d 秒后自动开启！",
+			EndingTitle(endingType), int(restartDelay.Minutes()), int(restartDelay.Seconds())%60))
+	} else if r.Mode == "quick" {
+		closeAt := now.Add(destroyGrace)
+		r.RecordEndedMeta(now, ms, nil, &closeAt)
+		r.Sim.BroadcastAdminNotice(fmt.Sprintf("本小房间对局已结束（%s），将于 %d 秒后自动解散并销毁。",
+			EndingTitle(endingType), int(destroyGrace.Seconds())))
+	} else {
+		r.RecordEndedMeta(now, ms, nil, nil)
 	}
 }

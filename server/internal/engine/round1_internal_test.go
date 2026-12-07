@@ -48,12 +48,20 @@ func TestNaturalTrapSpacingNpcImmunityAndMinesweeper(t *testing.T) {
 	pid := w.AddPlayerWithUser(10, "tester", "f_0.gif", 2)
 	p := w.actors[pid]
 	z := w.zones[p.MapID]
+	tx, ty := p.X, p.Y
+	px, py := tx-2.0, ty
+	for _, off := range [][2]float64{{2.0, 0}, {-2.0, 0}, {0, 2.0}, {0, -2.0}} {
+		if !segmentBlockedByVisionWall(z, tx+off[0], ty+off[1], tx, ty) && !circleHitsAnyObstacle(z, tx+off[0], ty+off[1], ActorRadius) {
+			px, py = tx+off[0], ty+off[1]
+			break
+		}
+	}
 	natID := w.allocID()
 	z.Traps[natID] = &Trap{
-		ID: natID, OwnerID: 0, Name: "野生测试地雷", Kind: "TO", Effect: 500, X: 25, Y: 25, RadiusM: TrapTriggerRadiusM,
+		ID: natID, OwnerID: 0, Name: "野生测试地雷", Kind: "TO", Effect: 500, X: tx, Y: ty, RadiusM: TrapTriggerRadiusM,
 	}
 	botDef := w.npcDefsByType(90)[0]
-	bot := w.spawnNpcFromDef(p.MapID, botDef, 25, 25)
+	bot := w.spawnNpcFromDef(p.MapID, botDef, tx, ty)
 	hpBefore := bot.HP
 	w.mu.Lock()
 	w.stepTrapsLocked(bot, z)
@@ -64,7 +72,7 @@ func TestNaturalTrapSpacingNpcImmunityAndMinesweeper(t *testing.T) {
 
 	// 3. Human holding U minesweeper gets 3.0m discovery radius and sweeps nearby traps cleanly
 	p.ClubID = 2 // unmatched U check
-	p.X, p.Y = 23.0, 25.0 // 2.0m away -> unseen by 1.3m base, seen by 3.0m U detector
+	p.X, p.Y = px, py // 2.0m away -> unseen by 1.3m base, seen by 3.0m U detector
 	w.InventoryClearForTest(p)
 	p.Inventory = []config.ItemSpec{
 		{Name: "☆混沌人肉探雷车★", Kind: "U", Effect: 750, Stack: 2},

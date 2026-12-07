@@ -40,31 +40,31 @@ type CombatOpts struct {
 
 // CombatOutcome summarizes the resolved 8-stage PHPDTS-2D combat exchange for callers and tests.
 type CombatOutcome struct {
-	Skipped           bool
-	PhysicalDmg       int
-	ElemDmg           int
-	FinalDmg          int
-	RecoilDmg         int
-	BaseAtt           float64
-	BaseDef           float64
-	HitRatio          float64
-	Pierced           bool
-	ExPierced         bool
-	Nullified         bool
-	DefHalved         bool
-	ImpactTriggered   bool
-	DamageControlled  bool
-	SkillDrained      bool
-	SoulDrained       bool
-	MindDrained       bool
-	InflictedAilments []string
-	InflictedInjury   string
-	ArmorDamagedSlot  string
+	Skipped            bool
+	PhysicalDmg        int
+	ElemDmg            int
+	FinalDmg           int
+	RecoilDmg          int
+	BaseAtt            float64
+	BaseDef            float64
+	HitRatio           float64
+	Pierced            bool
+	ExPierced          bool
+	Nullified          bool
+	DefHalved          bool
+	ImpactTriggered    bool
+	DamageControlled   bool
+	SkillDrained       bool
+	SoulDrained        bool
+	MindDrained        bool
+	InflictedAilments  []string
+	InflictedInjury    string
+	ArmorDamagedSlot   string
 	ArmorBrokenName    string
 	WeaponBroken       bool
 	MiniBlastTriggered bool
 	Tags               []string
-	SummaryLog        string
+	SummaryLog         string
 }
 
 var injuryNames = map[string]string{
@@ -1256,6 +1256,16 @@ func (w *SimWorld) ResolveCombatHit(att, target *Actor, opts CombatOpts) CombatO
 
 	w.checkDamageRecordLocked(att, target, finalDmg)
 
+	if target.HP > 0 {
+		isCritExchange := out.Pierced || out.ExPierced || out.ImpactTriggered || finalDmg >= 500 || opts.ArmedSkill != ""
+		if att != nil && att.IsBot {
+			w.triggerNpcAttackSpeechLocked(att, target, isCritExchange)
+		}
+		if target.IsBot {
+			w.triggerNpcDefendSpeechLocked(att, target)
+		}
+	}
+
 	if target.HP <= 0 {
 		if target.IsBot && w.tryEvolveHeroine(target) {
 			return out
@@ -1268,6 +1278,10 @@ func (w *SimWorld) ResolveCombatHit(att, target *Actor, opts CombatOpts) CombatO
 			msg := fmt.Sprintf("【击杀播报】%s 使用 [%s] 击杀了 %s！（造成 %d 伤害）", att.Name, srcName, target.Name, finalDmg)
 			if att.Player != nil && att.Player.KillMsg != "" {
 				msg += fmt.Sprintf(" —— %s：「%s」", att.Name, att.Player.KillMsg)
+			} else if att.IsBot {
+				if npcKill := w.lookupNpcKillMsgLocked(att); npcKill != "" {
+					msg += fmt.Sprintf(" —— %s：「%s」", att.Name, npcKill)
+				}
 			}
 			w.broadcastGlobalLog("broadcast", msg)
 			if !att.IsBot {
@@ -1279,11 +1293,64 @@ func (w *SimWorld) ResolveCombatHit(att, target *Actor, opts CombatOpts) CombatO
 					w.pushLog(att.ID, "combat", fmt.Sprintf("击败 %s！（[%s] 最终 %d 伤害｜战利品与金钱已留在尸体上）", target.Name, srcName, finalDmg))
 				}
 			}
+			if !att.IsBot && att.Player != nil {
+				if target.IsBot {
+					if target.NpcType == 90 || target.NpcType == 91 || target.NpcType == 92 {
+						att.Player.KilledMinionOrSeed = true
+					}
+					w.emitGameEventLocked(GameEvent{
+						Type:          GameEventNPCKill,
+						UserID:        att.Player.UserID,
+						ActorID:       att.ID,
+						Name:          att.Name,
+						TeamID:        att.TeamID,
+						TargetName:    target.Name,
+						TargetNpcType: target.NpcType,
+						TargetTier:    target.Tier,
+						KillCause:     "combat",
+					})
+				} else if target.ID != att.ID {
+					var tgtUID int64
+					var tgtPK, tgtPC, tgtW, tgtPoem bool
+					var tgtJoin float64
+					if target.Player != nil {
+						tgtUID = target.Player.UserID
+						tgtPK = target.Player.HasPlayerKill
+						tgtPC = target.Player.UsedMobilePC
+						tgtW = target.Player.ChangedWeather
+						tgtPoem = target.Player.UsedPoemOfRuin
+						tgtJoin = target.Player.JoinSimSec
+					}
+					att.Player.HasPlayerKill = true
+					w.emitGameEventLocked(GameEvent{
+						Type:                 GameEventPlayerKill,
+						UserID:               att.Player.UserID,
+						ActorID:              att.ID,
+						Name:                 att.Name,
+						TeamID:               att.TeamID,
+						TargetUserID:         tgtUID,
+						TargetName:           target.Name,
+						TargetHasPlayerKill:  tgtPK,
+						TargetUsedMobilePC:   tgtPC,
+						TargetChangedWeather: tgtW,
+						TargetUsedPoemOfRuin: tgtPoem,
+						KillerJoinSimSec:     att.Player.JoinSimSec,
+						TargetJoinSimSec:     tgtJoin,
+						InDuelPhase:          w.Match.Phase == MatchPhaseDuel,
+						KillCause:            "combat",
+					})
+				}
+			}
 		} else {
 			w.broadcastGlobalLog("broadcast", fmt.Sprintf("【阵亡播报】%s 倒在了战场中。", target.Name))
 		}
-		if target.Player != nil && target.Player.LastWord != "" {
-			w.broadcastGlobalLog("broadcast", fmt.Sprintf("【临终遗言】%s：「%s」", target.Name, target.Player.LastWord))
+		w.triggerKillAndLastWordSpeechLocked(att, target)
+		if target.IsBot {
+			if strings.Contains(target.Name, "红暮") {
+				w.storyPutChatLocked("rdown")
+			} else if strings.Contains(target.Name, "蓝凝") {
+				w.storyPutChatLocked("bdown")
+			}
 		}
 		if !target.IsBot {
 			if w.Mode == "demo" {
@@ -1301,6 +1368,7 @@ func (w *SimWorld) ResolveCombatHit(att, target *Actor, opts CombatOpts) CombatO
 				}
 				w.pushLog(target.ID, "combat", "你在战场上阵亡了！请返回大厅查看战绩或重新登记参战。")
 				w.recountPlayersLocked()
+				w.checkSurvivalEndingLocked()
 			}
 		} else {
 			w.recountPlayersLocked()

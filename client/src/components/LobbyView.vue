@@ -61,7 +61,7 @@
                 </span>
               </div>
             </div>
-            <div class="text-right">
+            <div class="text-left sm:text-right">
               <div class="neo-eyebrow text-slate-400">SERVER CLOCK</div>
               <div class="text-xs font-mono text-sky-300 neo-tabular mt-0.5">{{ serverClockStr }}</div>
             </div>
@@ -92,11 +92,28 @@
                 <template v-else>常驻大房间每 30 分钟一禁，3 禁后停激活进入连斗、强制散队并关闭自动躲避</template>
               </div>
             </div>
-            <div v-if="bigRoom" class="text-right font-mono neo-tabular">
+            <div
+              v-if="bigRoom"
+              class="w-full sm:w-auto flex sm:block items-center justify-between pt-1.5 sm:pt-0 border-t sm:border-t-0 border-slate-700/40 sm:text-right font-mono neo-tabular"
+            >
               <div class="text-cyan-200">{{ bigRoom.weatherName }}</div>
-              <div class="text-[11px] text-amber-300">
-                {{ bigRoom.phase === 'ended' ? '终局休整中' : `下一禁 ${formatMS(liveBigNextRestrictSec)}` }}
+              <div class="text-sm font-bold text-amber-300">
+                {{ bigRoom.phase === 'ended' ? `下局 ${formatMS(liveBigNextStartSec)}` : `下一禁 ${formatMS(liveBigNextRestrictSec)}` }}
               </div>
+            </div>
+          </div>
+
+          <!-- Visual Prohibition Progress Bar -->
+          <div v-if="bigRoom" class="mt-2.5 space-y-1">
+            <div class="flex items-center justify-between text-[11px] text-slate-300 font-mono neo-tabular">
+              <span>禁区封锁进度</span>
+              <span>{{ bigRoom.restrictedCount }} / {{ bigRoom.totalMaps }} 区 ({{ Math.round((bigRoom.restrictedCount / Math.max(1, bigRoom.totalMaps)) * 100) }}%)</span>
+            </div>
+            <div class="w-full h-1.5 rounded-xs bg-[#060911] border border-slate-700/70 overflow-hidden">
+              <div
+                class="h-full bg-gradient-to-r from-amber-500 to-rose-500 transition-all duration-300"
+                :style="{ width: `${Math.min(100, Math.round((bigRoom.restrictedCount / Math.max(1, bigRoom.totalMaps)) * 100))}%` }"
+              ></div>
             </div>
           </div>
 
@@ -239,11 +256,17 @@
             </div>
             <button
               type="button"
-              class="dts-classic-btn w-full py-2 !text-teal-200 !border-teal-400/40 hover:!border-teal-300"
-              :disabled="bigRoom?.entryOpen === false && smallRooms.length === 0"
-              @click="go('/entry')"
+              class="dts-classic-btn w-full py-2 !text-teal-200 !border-teal-400/40 hover:!border-teal-300 disabled:opacity-45"
+              :disabled="bigRoom?.entryOpen === false && !firstOpenSmallRoom"
+              @click="bigRoom && bigRoom.entryOpen !== false ? selectEntryRoom(bigRoom) : (firstOpenSmallRoom ? selectEntryRoom(firstOpenSmallRoom) : go('/entry'))"
             >
-              免登录 · 游客快捷入场
+              {{
+                bigRoom && bigRoom.entryOpen !== false
+                  ? '免登录 · 游客快捷进入大房间'
+                  : firstOpenSmallRoom
+                    ? `免登录 · 游客进入小房间 (${firstOpenSmallRoom.name})`
+                    : '暂无可进场房间'
+              }}
             </button>
           </div>
         </template>
@@ -265,7 +288,7 @@
                   {{ user.role === 'admin' ? '管理员' : '参展者' }}
                 </span>
               </div>
-              <div class="text-xs text-slate-400 font-mono truncate">
+              <div class="text-xs text-slate-300 font-mono truncate">
                 ID: {{ user.username }} · 积分 {{ user.credits ?? 0 }} · 切糕 {{ user.credits2 ?? 0 }}
               </div>
             </div>
@@ -281,12 +304,28 @@
               ▶ 回到游戏 [{{ formatAfkCountdown(activeSession.disconnectLeftSec) }}]
             </button>
             <button
+              v-else-if="bigRoom && bigRoom.entryOpen !== false"
+              type="button"
+              class="neo-cta-primary w-full py-2.5 text-sm"
+              @click="selectEntryRoom(bigRoom)"
+            >
+              ▶ 参加公共大房间 (35图) · 整备入场
+            </button>
+            <button
+              v-else-if="firstOpenSmallRoom"
+              type="button"
+              class="neo-cta-primary w-full py-2.5 text-sm"
+              @click="selectEntryRoom(firstOpenSmallRoom)"
+            >
+              ▶ 大房间停激活 · 进入小房间 ({{ firstOpenSmallRoom.name }})
+            </button>
+            <button
               v-else
               type="button"
               class="neo-cta-primary w-full py-2.5 text-sm"
-              @click="bigRoom && bigRoom.entryOpen !== false ? selectEntryRoom(bigRoom) : go('/entry')"
+              disabled
             >
-              ▶ 参加大房间 · 整备入场
+              {{ bigRoomEnterLabel }}
             </button>
 
             <div class="flex flex-wrap gap-2">
@@ -396,10 +435,10 @@
                 </div>
                 <div class="text-[11px] text-slate-400 font-mono neo-tabular mt-0.5">
                   <template v-if="rm.phase === 'ended' && (rm.autoCloseSec ?? 0) > 0">
-                    约 {{ Math.max(1, Math.ceil(rm.autoCloseSec ?? 0)) }}s 后自动销毁
+                    约 {{ Math.max(1, liveDriftDown(rm.autoCloseSec)) }}s 后自动销毁
                   </template>
                   <template v-else>
-                    {{ rm.weatherName }} · 下一禁 {{ formatMS(rm.nextRestrictSec) }}
+                    {{ rm.weatherName }} · 下一禁 {{ formatMS(liveDriftDown(rm.nextRestrictSec)) }}
                   </template>
                 </div>
               </td>
@@ -444,6 +483,33 @@
       </div>
 
       <div v-if="roomError" class="text-xs text-rose-400">{{ roomError }}</div>
+    </section>
+
+    <!-- Recent Matches Summary Bar (Neo) -->
+    <section v-if="(overview?.recentMatches?.length ?? 0) > 0" class="neo-card p-4 space-y-2.5">
+      <div class="neo-section-hdr">
+        <div>
+          <div class="neo-eyebrow">ARCHIVE // 近期战局结算</div>
+          <h3 class="text-sm font-bold text-slate-100 mt-0.5">最近终局记录</h3>
+        </div>
+        <button type="button" class="dts-classic-btn text-xs" @click="go('/winner')">查看全部历史优胜 →</button>
+      </div>
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-2.5 text-xs">
+        <div
+          v-for="m in (overview?.recentMatches ?? []).slice(0, 3)"
+          :key="m.id"
+          class="neo-panel-soft p-2.5 space-y-1"
+        >
+          <div class="flex items-center justify-between gap-2">
+            <span class="font-bold text-teal-200 truncate">#{{ m.id }} · {{ parseMatchSummary(m.summaryJson).roomName || m.roomId }}</span>
+            <span class="px-1.5 py-0.2 text-[10px] rounded-xs border border-amber-400/40 bg-amber-950/40 text-amber-300 shrink-0">{{ endingLabel(m.endingType) }}</span>
+          </div>
+          <div class="text-[11px] text-slate-300 truncate">
+            <span v-if="parseMatchSummary(m.summaryJson).winnerName" class="text-[#98fb98] font-bold mr-1">胜者: {{ parseMatchSummary(m.summaryJson).winnerName }} ·</span>
+            {{ parseMatchSummary(m.summaryJson).endingReason || m.endingType }}
+          </div>
+        </div>
+      </div>
     </section>
 
     <!-- Newcomer Quick Briefing Bar -->
@@ -871,6 +937,31 @@ const smallRooms = computed<RoomSummary[]>(() => {
   const mainId = bigRoom.value?.id;
   return list.filter((r) => r.id !== mainId);
 });
+const firstOpenSmallRoom = computed<RoomSummary | null>(() =>
+  smallRooms.value.find((r) => r.entryOpen !== false && r.phase !== 'ended') ?? null,
+);
+
+function parseMatchSummary(raw: string): any {
+  try {
+    return JSON.parse(raw || '{}');
+  } catch {
+    return {};
+  }
+}
+
+function endingLabel(endingType?: string): string {
+  switch (endingType) {
+    case 'end1_all_restricted': return '全部禁死';
+    case 'end1_all_dead': return '全部阵亡';
+    case 'end2_last_survivor': return '最后幸存';
+    case 'end3_key_unlock': return '锁定解除';
+    case 'end4_no_participants': return '无人参战';
+    case 'end5_nuke_detonate': return '核爆全灭';
+    case 'end6_gm_abort': return 'GM 中止';
+    case 'end7_chaos_dissolve': return '幻境解离';
+    default: return endingType || '已结束';
+  }
+}
 
 const latestMatch = computed(() => {
   const mainId = bigRoom.value?.id;
@@ -887,18 +978,15 @@ const latestMatchSummary = computed(() => {
 });
 
 const driftSec = computed(() => Math.max(0, (nowTs.value - lastOverviewFetchedMs.value) / 1000));
+function liveDriftDown(sec?: number): number {
+  return Math.max(0, Math.ceil((sec ?? 0) - driftSec.value));
+}
 const liveBigElapsedSec = computed(() => {
   const base = bigRoom.value?.elapsedSec ?? 0;
   return Math.max(0, Math.floor(base + driftSec.value));
 });
-const liveBigNextRestrictSec = computed(() => {
-  const base = bigRoom.value?.nextRestrictSec ?? 0;
-  return Math.max(0, Math.ceil(base - driftSec.value));
-});
-const liveBigNextStartSec = computed(() => {
-  const base = bigRoom.value?.nextStartSec ?? 0;
-  return Math.max(0, Math.ceil(base - driftSec.value));
-});
+const liveBigNextRestrictSec = computed(() => liveDriftDown(bigRoom.value?.nextRestrictSec));
+const liveBigNextStartSec = computed(() => liveDriftDown(bigRoom.value?.nextStartSec));
 
 const lastBigResultText = computed(() => {
   if (bigRoom.value?.lastEndingTitle) return bigRoom.value.lastEndingTitle;

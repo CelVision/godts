@@ -1,19 +1,22 @@
 <template>
   <div class="mx-auto max-w-[990px] space-y-4 pb-6">
     <!-- Top Subtle Player Lookup Strip -->
-    <div class="flex flex-wrap items-center justify-between gap-2 px-1">
+    <div
+      class="flex flex-wrap items-center justify-between gap-2 px-1"
+      :class="isNeoUi ? 'neo-card px-4 py-2.5' : ''"
+    >
       <div class="text-xs grey">
-        常磐大逃杀 2D ·
+        ACFUN大逃杀 2D ·
         <span class="evergreen b">{{ mode === 'edit' ? '编辑账户资料' : '玩家资料与成就' }}</span>
       </div>
-      <form class="flex items-center gap-1.5 text-xs" @submit.prevent="searchPlayerProfile">
+      <form class="flex flex-wrap items-center gap-1.5 text-xs" @submit.prevent="searchPlayerProfile">
         <span class="grey">查询玩家资料：</span>
         <input
           v-model="searchUsername"
           type="text"
           maxlength="24"
           placeholder="输入用户名..."
-          class="w-40"
+          class="w-36 sm:w-40"
         />
         <button type="submit" class="b_button">查询</button>
         <button
@@ -67,7 +70,7 @@
               </label>
               <label class="inline-flex items-center gap-1 cursor-pointer">
                 <input type="radio" :checked="uiTheme === 'neo'" @change="setUiTheme('neo')" />
-                <span :class="{ 'evergreen b': uiTheme === 'neo' }">新版战术终端界面（实验性）</span>
+                <span :class="{ 'text-[#5eead4] b': uiTheme === 'neo' }">新版战术终端 (Neo)</span>
               </label>
             </td>
           </tr>
@@ -87,7 +90,8 @@
       </div>
 
       <form class="space-y-3" @submit.prevent="saveProfile">
-        <table class="dts-table w-full">
+        <div :class="isNeoUi ? 'neo-card p-3 overflow-x-auto' : 'overflow-x-auto'">
+          <table class="dts-table w-full min-w-[640px]">
           <tbody>
             <tr>
               <td class="b1 w-1/2">基本资料</td>
@@ -108,7 +112,7 @@
                     <tr>
                       <td class="b2">显示昵称</td>
                       <td class="b3">
-                        <input v-model="displayName" type="text" maxlength="20" class="w-48" />
+                        <input v-model="displayName" type="text" maxlength="20" class="w-full sm:w-48" />
                       </td>
                     </tr>
                     <tr>
@@ -120,7 +124,7 @@
                           maxlength="72"
                           autocomplete="current-password"
                           placeholder="不修改密码请留空"
-                          class="w-48"
+                          class="w-full sm:w-48"
                         />
                       </td>
                     </tr>
@@ -132,7 +136,7 @@
                           type="password"
                           maxlength="72"
                           autocomplete="new-password"
-                          class="w-48"
+                          class="w-full sm:w-48"
                         />
                       </td>
                     </tr>
@@ -144,7 +148,7 @@
                           type="password"
                           maxlength="72"
                           autocomplete="new-password"
-                          class="w-48"
+                          class="w-full sm:w-48"
                         />
                       </td>
                     </tr>
@@ -257,14 +261,14 @@
                         </label>
                         <label class="inline-flex items-center gap-1 cursor-pointer">
                           <input type="radio" :checked="uiTheme === 'neo'" @change="setUiTheme('neo')" />
-                          <span :class="{ 'evergreen b': uiTheme === 'neo' }">战术终端（实验性）</span>
+                          <span :class="{ 'text-[#5eead4] b': uiTheme === 'neo' }">新版战术终端 (Neo)</span>
                         </label>
                       </td>
                     </tr>
                     <tr>
                       <td class="b2">内定头衔</td>
                       <td class="b3 space-y-2">
-                        <select v-model.number="activeTitleId" class="w-56">
+                        <select v-model.number="activeTitleId" class="w-full sm:w-56">
                           <option v-for="t in unlockedTitleSpecs" :key="t.id" :value="t.id">
                             {{ t.name }}
                           </option>
@@ -333,6 +337,7 @@
             </tr>
           </tbody>
         </table>
+        </div>
 
         <div class="text-center space-x-3 pt-1">
           <button type="submit" class="b_button px-5 py-1" :disabled="busy">
@@ -352,61 +357,83 @@
     <!-- MODE 1: MAIN PROFILE & ACHIEVEMENTS (Legacy user_profile.htm)     -->
     <!-- ================================================================ -->
     <template v-else>
-      <div class="subtitle !my-1">玩家档案 · {{ profile.user.displayName }}</div>
+      <div v-if="isNeoUi" class="space-y-1 text-center">
+        <div class="neo-eyebrow">PROFILE // OPERATIVE RECORD</div>
+        <h1 class="text-xl font-bold tracking-tight text-slate-100">玩家档案 · {{ profile.user.displayName }}</h1>
+      </div>
+      <div v-else class="subtitle !my-1">玩家档案 · {{ profile.user.displayName }}</div>
 
       <!-- Legacy user_profile.htm Centered Top Summary Row -->
-      <div class="flex flex-wrap items-center justify-center gap-6 py-2">
+      <div
+        class="flex flex-wrap items-center justify-center gap-6 py-2"
+        :class="isNeoUi ? 'neo-card px-4 py-4' : ''"
+      >
         <!-- Left: user_profile_basicdata.htm table -->
-        <table class="dts-table text-xs" style="width: 310px;">
-          <tbody>
-            <tr>
-              <td class="b2" style="width: 85px;">用户名</td>
-              <td class="b3 text-left" style="width: 225px;">
-                <b class="text-white">{{ profile.user.displayName }}</b>
-                <span class="grey font-mono text-[11px] ml-1">(@{{ profile.user.username }})</span>
-              </td>
-            </tr>
-            <tr>
-              <td class="b2">头衔</td>
-              <td class="b3 text-left">
-                <span class="dts-title-wrap" tabindex="0">
-                  <img
-                    v-if="profile.activeTitle?.img"
-                    :src="profile.activeTitle.img"
-                    :alt="profile.activeTitle.name"
-                    class="max-h-5 inline-block align-middle"
-                  />
-                  <span v-else :class="titleCssClass(profile.activeTitle)">
-                    {{ profile.activeTitle?.name || '参展者' }}
+        <div class="overflow-x-auto max-w-full">
+          <table class="dts-table text-xs" style="width: 310px;">
+            <tbody>
+              <tr>
+                <td class="b2" style="width: 85px;">用户名</td>
+                <td class="b3 text-left" style="width: 225px;">
+                  <b class="text-white">{{ profile.user.displayName }}</b>
+                  <span class="grey font-mono text-[11px] ml-1">(@{{ profile.user.username }})</span>
+                </td>
+              </tr>
+              <tr>
+                <td class="b2">头衔</td>
+                <td class="b3 text-left">
+                  <span class="dts-title-wrap" tabindex="0">
+                    <img
+                      v-if="profile.activeTitle?.img"
+                      :src="profile.activeTitle.img"
+                      :alt="profile.activeTitle.name"
+                      class="max-h-5 inline-block align-middle"
+                    />
+                    <span v-else :class="titleCssClass(profile.activeTitle)">
+                      {{ profile.activeTitle?.name || '参展者' }}
+                    </span>
+                    <span v-if="formatTitleTooltip(profile.activeTitle)" class="dts-title-popover">
+                      {{ formatTitleTooltip(profile.activeTitle) }}
+                    </span>
                   </span>
-                  <span v-if="formatTitleTooltip(profile.activeTitle)" class="dts-title-popover">
-                    {{ formatTitleTooltip(profile.activeTitle) }}
-                  </span>
-                </span>
-              </td>
-            </tr>
-            <tr>
-              <td class="b2">参战数</td>
-              <td class="b3 text-left font-mono">{{ profile.stats.totalMatches }}</td>
-            </tr>
-            <tr>
-              <td class="b2">获胜数</td>
-              <td class="b3 text-left font-mono evergreen">{{ profile.stats.wins }}</td>
-            </tr>
-            <tr>
-              <td class="b2">胜率</td>
-              <td class="b3 text-left font-mono">{{ profile.stats.winRate.toFixed(1) }}%</td>
-            </tr>
-            <tr>
-              <td class="b2">积分</td>
-              <td class="b3 text-left font-mono yellow b">{{ profile.user.credits ?? 0 }}</td>
-            </tr>
-            <tr>
-              <td class="b2">切糕</td>
-              <td class="b3 text-left font-mono gold b">{{ profile.user.credits2 ?? 0 }}</td>
-            </tr>
-          </tbody>
-        </table>
+                </td>
+              </tr>
+              <tr>
+                <td class="b2">参战数</td>
+                <td class="b3 text-left font-mono">{{ profile.stats.totalMatches }}</td>
+              </tr>
+              <tr>
+                <td class="b2">获胜数</td>
+                <td class="b3 text-left font-mono evergreen">{{ profile.stats.wins }}</td>
+              </tr>
+              <tr>
+                <td class="b2">胜率</td>
+                <td class="b3 text-left font-mono">{{ profile.stats.winRate.toFixed(1) }}%</td>
+              </tr>
+              <tr>
+                <td class="b2">积分</td>
+                <td class="b3 text-left font-mono yellow b">{{ profile.user.credits ?? 0 }}</td>
+              </tr>
+              <tr>
+                <td class="b2">切糕</td>
+                <td class="b3 text-left font-mono gold b">{{ profile.user.credits2 ?? 0 }}</td>
+              </tr>
+              <tr>
+                <td class="b2">界面风格</td>
+                <td class="b3 text-left space-x-2">
+                  <label class="inline-flex items-center gap-1 cursor-pointer">
+                    <input type="radio" :checked="uiTheme === 'classic'" @change="setUiTheme('classic')" />
+                    <span :class="{ 'evergreen b': uiTheme === 'classic' }">经典</span>
+                  </label>
+                  <label class="inline-flex items-center gap-1 cursor-pointer">
+                    <input type="radio" :checked="uiTheme === 'neo'" @change="setUiTheme('neo')" />
+                    <span :class="{ 'text-[#5eead4] b': uiTheme === 'neo' }">✦ 新版 Neo</span>
+                  </label>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
 
         <!-- Right: Legacy Avatar Frame (140x80) + Stacked Mode Buttons -->
         <div class="flex flex-col items-center gap-2 min-w-[210px]">
@@ -451,17 +478,25 @@
               >
                 头衔一览 ({{ unlockedTitleIds.size }}/{{ titlesCatalog.length }})
               </button>
+                <button
+                  v-if="lowerView !== 'career'"
+                  type="button"
+                  class="b_button"
+                  @click="lowerView = 'career'"
+                >
+                  近期战绩
+                </button>
+              </div>
               <button
-                v-if="lowerView !== 'career'"
                 type="button"
-                class="b_button"
-                @click="lowerView = 'career'"
+                class="b_button w-[176px]"
+                :class="uiTheme === 'classic' ? '!border-[#5eead4]/75 !text-[#5eead4]' : '!border-amber-400/60 !text-amber-200'"
+                @click="toggleUiTheme"
               >
-                近期战绩
+                {{ uiTheme === 'neo' ? '切换为经典旧版界面' : '✦ 切换新版战术终端' }}
               </button>
             </div>
           </div>
-        </div>
       </div>
 
       <div class="w-full border-t border-[#2d3340] my-1"></div>
@@ -474,7 +509,7 @@
           <div class="linen">
             总成就完成进度：<b class="evergreen font-mono">{{ completedCount }}</b> /
             <span class="font-mono">{{ totalCompletionCount }}</span>
-            <span class="grey ml-2">（合成日记不计入总成就完成度；对战局内自动判定将在后续阶段接入）</span>
+            <span class="grey ml-2">（合成日记不计入总成就完成度；已支持 74 项局内实时成就自动判定与奖励发放）</span>
           </div>
           <div class="flex flex-wrap gap-1">
             <button
@@ -536,8 +571,8 @@
             暂未抽取日常任务；下方为可抽取题池（共 {{ achievementsByCategory('daily').length }} 项）或请点击刷新按钮。
           </div>
 
-          <!-- Classic 3-Column .ach_box Grid -->
-          <div class="max-w-[972px] mx-auto flex flex-wrap justify-center">
+          <!-- 3-Column Responsive Achievements Grid -->
+          <div :class="isNeoUi ? 'grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-2.5 text-left' : 'max-w-[972px] mx-auto flex flex-wrap justify-center'">
             <div
               v-for="ach in displayedCategoryAchievements(cat.key)"
               :key="ach.id"
@@ -619,7 +654,10 @@
             >
               {{ showDailyPool ? '收起全部每日挑战题池 ▲' : `展开全部每日挑战题池（${achievementsByCategory('daily').length} 项）▼` }}
             </button>
-            <div v-if="showDailyPool" class="max-w-[972px] mx-auto flex flex-wrap justify-center mt-2">
+            <div
+              v-if="showDailyPool"
+              :class="isNeoUi ? 'grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-2.5 mt-2 text-left' : 'max-w-[972px] mx-auto flex flex-wrap justify-center mt-2'"
+            >
               <div
                 v-for="ach in achievementsByCategory('daily')"
                 :key="'pool-' + ach.id"
@@ -656,114 +694,128 @@
       <!-- LOWER VIEW B: CAREER STATS, RECENT MATCHES & REWARD LEDGER     -->
       <!-- ============================================================== -->
       <div v-else-if="lowerView === 'career'" class="space-y-4">
-        <div class="subtitle !my-0">累计游戏记录与奖惩流水</div>
+        <div v-if="isNeoUi" class="space-y-1 text-center">
+          <div class="neo-eyebrow">CAREER // MATCH LOGS</div>
+          <h2 class="text-lg font-bold text-slate-100">累计游戏记录与奖惩流水</h2>
+        </div>
+        <div v-else class="subtitle !my-0">累计游戏记录与奖惩流水</div>
 
-        <table class="dts-table w-full text-xs">
-          <tbody>
-            <tr>
-              <td class="b1" colspan="6">累计战绩统计</td>
-            </tr>
-            <tr>
-              <td class="b2">参战总数</td>
-              <td class="b3 font-mono">{{ profile.stats.totalMatches }}</td>
-              <td class="b2">历史优胜</td>
-              <td class="b3 font-mono evergreen">{{ profile.stats.wins }}</td>
-              <td class="b2">总胜率</td>
-              <td class="b3 font-mono">{{ profile.stats.winRate.toFixed(1) }}%</td>
-            </tr>
-            <tr>
-              <td class="b2">总击杀数</td>
-              <td class="b3 font-mono text-rose-300">{{ profile.stats.totalKills }}</td>
-              <td class="b2">累计输出伤害</td>
-              <td class="b3 font-mono">{{ profile.stats.totalDamage }}</td>
-              <td class="b2">单局最高伤害</td>
-              <td class="b3 font-mono yellow">{{ profile.stats.maxDamage }}</td>
-            </tr>
-            <tr>
-              <td class="b2">累计生存时长</td>
-              <td class="b3 font-mono">{{ formatDuration(profile.stats.totalSurvivalSec) }}</td>
-              <td class="b2">最常用社团</td>
-              <td class="b3">{{ clubName(profile.stats.favoriteClubId) }}</td>
-              <td class="b2">账户注册时间</td>
-              <td class="b3 font-mono">{{ formatDateTime(profile.user.createdAt) }}</td>
-            </tr>
-          </tbody>
-        </table>
+        <div :class="isNeoUi ? 'neo-card p-2 sm:p-3 overflow-x-auto' : 'overflow-x-auto'">
+          <table class="dts-table w-full min-w-[540px] text-xs">
+            <tbody>
+              <tr>
+                <td class="b1" colspan="6">累计战绩统计</td>
+              </tr>
+              <tr>
+                <td class="b2">参战总数</td>
+                <td class="b3 font-mono">{{ profile.stats.totalMatches }}</td>
+                <td class="b2">历史优胜</td>
+                <td class="b3 font-mono evergreen">{{ profile.stats.wins }}</td>
+                <td class="b2">总胜率</td>
+                <td class="b3 font-mono">{{ profile.stats.winRate.toFixed(1) }}%</td>
+              </tr>
+              <tr>
+                <td class="b2">总击杀数</td>
+                <td class="b3 font-mono text-rose-300">{{ profile.stats.totalKills }}</td>
+                <td class="b2">累计输出伤害</td>
+                <td class="b3 font-mono">{{ profile.stats.totalDamage }}</td>
+                <td class="b2">单局最高伤害</td>
+                <td class="b3 font-mono yellow">{{ profile.stats.maxDamage }}</td>
+              </tr>
+              <tr>
+                <td class="b2">累计生存时长</td>
+                <td class="b3 font-mono">{{ formatDuration(profile.stats.totalSurvivalSec) }}</td>
+                <td class="b2">最常用社团</td>
+                <td class="b3">{{ clubName(profile.stats.favoriteClubId) }}</td>
+                <td class="b2">账户注册时间</td>
+                <td class="b3 font-mono">{{ formatDateTime(profile.user.createdAt) }}</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
 
-        <table class="dts-table w-full text-xs">
-          <thead>
-            <tr>
-              <th class="b1" colspan="8">近期参战记录（最近 15 场）</th>
-            </tr>
-            <tr class="b2">
-              <th>局号</th>
-              <th>模式</th>
-              <th>社团</th>
-              <th>击杀</th>
-              <th>输出伤害</th>
-              <th>存活时长</th>
-              <th>结算结局</th>
-              <th>时间</th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr v-if="!profile.recentMatches.length">
-              <td class="b3 py-5 grey" colspan="8">暂无已记录的对战历史</td>
-            </tr>
-            <tr v-for="m in profile.recentMatches" :key="m.matchId" class="b3">
-              <td class="font-mono">#{{ m.matchId }}</td>
-              <td>{{ m.mode }}</td>
-              <td>{{ clubName(m.clubId) }}</td>
-              <td class="font-mono text-rose-300">{{ m.kills }}</td>
-              <td class="font-mono">{{ m.damageDealt }}</td>
-              <td class="font-mono">{{ formatDuration(m.survivalSec) }}</td>
-              <td>
-                <span :class="m.isWinner ? 'evergreen b' : 'grey'">
-                  {{ endingLabel(m.endingType) }}
-                </span>
-              </td>
-              <td class="font-mono text-[11px] grey">{{ formatDateTime(m.endedAt || m.startedAt) }}</td>
-            </tr>
-          </tbody>
-        </table>
+        <div :class="isNeoUi ? 'neo-card p-2 sm:p-3 overflow-x-auto' : 'overflow-x-auto'">
+          <table class="dts-table w-full min-w-[640px] text-xs">
+            <thead>
+              <tr>
+                <th class="b1" colspan="8">近期参战记录（最近 15 场）</th>
+              </tr>
+              <tr class="b2">
+                <th>局号</th>
+                <th>模式</th>
+                <th>社团</th>
+                <th>击杀</th>
+                <th>输出伤害</th>
+                <th>存活时长</th>
+                <th>结算结局</th>
+                <th>时间</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr v-if="!profile.recentMatches.length">
+                <td class="b3 py-5 grey" colspan="8">暂无已记录的对战历史</td>
+              </tr>
+              <tr v-for="m in profile.recentMatches" :key="m.matchId" class="b3">
+                <td class="font-mono">#{{ m.matchId }}</td>
+                <td>{{ roomModeLabel(m.mode) }}</td>
+                <td>{{ clubName(m.clubId) }}</td>
+                <td class="font-mono text-rose-300">{{ m.kills }}</td>
+                <td class="font-mono">{{ m.damageDealt }}</td>
+                <td class="font-mono">{{ formatDuration(m.survivalSec) }}</td>
+                <td>
+                  <span :class="m.isWinner ? 'evergreen b' : 'grey'">
+                    {{ endingLabel(m.endingType) }}
+                  </span>
+                </td>
+                <td class="font-mono text-[11px] grey">{{ formatDateTime(m.endedAt || m.startedAt) }}</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
 
-        <table v-if="profile.isSelf" class="dts-table w-full text-xs">
-          <thead>
-            <tr>
-              <th class="b1" colspan="5">积分、切糕与头衔获取明细（最近 20 条）</th>
-            </tr>
-            <tr class="b2">
-              <th>类型</th>
-              <th>积分变动</th>
-              <th>切糕变动</th>
-              <th>说明</th>
-              <th>时间</th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr v-if="!profile.rewardLogs?.length">
-              <td class="b3 py-5 grey" colspan="5">暂无积分/切糕/头衔变动流水</td>
-            </tr>
-            <tr v-for="lg in profile.rewardLogs" :key="lg.id" class="b3">
-              <td>{{ rewardLogKindLabel(lg.kind) }}</td>
-              <td class="font-mono" :class="lg.deltaCredits > 0 ? 'yellow' : lg.deltaCredits < 0 ? 'red' : 'grey'">
-                {{ lg.deltaCredits > 0 ? `+${lg.deltaCredits}` : lg.deltaCredits }}
-              </td>
-              <td class="font-mono" :class="lg.deltaCredits2 > 0 ? 'gold' : lg.deltaCredits2 < 0 ? 'red' : 'grey'">
-                {{ lg.deltaCredits2 > 0 ? `+${lg.deltaCredits2}` : lg.deltaCredits2 }}
-              </td>
-              <td class="text-left">{{ lg.note }}</td>
-              <td class="font-mono text-[11px] grey">{{ formatDateTime(lg.createdAt) }}</td>
-            </tr>
-          </tbody>
-        </table>
+        <div v-if="profile.isSelf" :class="isNeoUi ? 'neo-card p-2 sm:p-3 overflow-x-auto' : 'overflow-x-auto'">
+          <table class="dts-table w-full min-w-[540px] text-xs">
+            <thead>
+              <tr>
+                <th class="b1" colspan="5">积分、切糕与头衔获取明细（最近 20 条）</th>
+              </tr>
+              <tr class="b2">
+                <th>类型</th>
+                <th>积分变动</th>
+                <th>切糕变动</th>
+                <th>说明</th>
+                <th>时间</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr v-if="!profile.rewardLogs?.length">
+                <td class="b3 py-5 grey" colspan="5">暂无积分/切糕/头衔变动流水</td>
+              </tr>
+              <tr v-for="lg in profile.rewardLogs" :key="lg.id" class="b3">
+                <td>{{ rewardLogKindLabel(lg.kind) }}</td>
+                <td class="font-mono" :class="lg.deltaCredits > 0 ? 'yellow' : lg.deltaCredits < 0 ? 'red' : 'grey'">
+                  {{ lg.deltaCredits > 0 ? `+${lg.deltaCredits}` : lg.deltaCredits }}
+                </td>
+                <td class="font-mono" :class="lg.deltaCredits2 > 0 ? 'gold' : lg.deltaCredits2 < 0 ? 'red' : 'grey'">
+                  {{ lg.deltaCredits2 > 0 ? `+${lg.deltaCredits2}` : lg.deltaCredits2 }}
+                </td>
+                <td class="text-left">{{ lg.note }}</td>
+                <td class="font-mono text-[11px] grey">{{ formatDateTime(lg.createdAt) }}</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
       </div>
 
       <!-- ============================================================== -->
       <!-- LOWER VIEW C: ALL TITLES CODEX (129 Legacy Titles)             -->
       <!-- ============================================================== -->
       <div v-else-if="lowerView === 'titles'" class="space-y-3">
-        <div class="subtitle !my-0">头衔系统与切糕转化图鉴</div>
+        <div v-if="isNeoUi" class="space-y-1 text-center">
+          <div class="neo-eyebrow">CODEX // TITLES</div>
+          <h2 class="text-lg font-bold text-slate-100">头衔系统与切糕转化图鉴</h2>
+        </div>
+        <div v-else class="subtitle !my-0">头衔系统与切糕转化图鉴</div>
         <div class="olive text-xs">
           头衔稀有度继承原版配色（灰 / 绿 / 蓝 / 紫 / 橙 / 彩），部分头衔标注了入场奖励与获取方式；重复获得已有头衔时将自动转化为
           <span class="gold b">{{ profile.title2qiegao ?? 50 }} 切糕</span>。
@@ -800,14 +852,15 @@
             v-model="titleQuery"
             type="text"
             placeholder="搜索头衔名称/获取方式..."
-            class="w-48 text-xs"
+            class="w-full sm:w-48 text-xs"
           />
         </div>
 
         <div v-if="titleMsg" class="lime text-xs text-center">{{ titleMsg }}</div>
         <div v-if="titleErr" class="red text-xs text-center">{{ titleErr }}</div>
 
-        <table class="dts-table w-full text-xs">
+        <div :class="isNeoUi ? 'neo-card p-2 sm:p-3 overflow-x-auto' : 'overflow-x-auto'">
+          <table class="dts-table w-full min-w-[540px] text-xs">
           <thead>
             <tr class="b1">
               <th style="width: 55px;">ID</th>
@@ -848,6 +901,7 @@
             </tr>
           </tbody>
         </table>
+        </div>
       </div>
     </template>
   </div>
@@ -873,7 +927,7 @@ import type {
   TitleSpec,
   UserAchievementRecord,
 } from '../game/types';
-import { setUiTheme, uiTheme } from '../game/uiTheme';
+import { isNeoUi, setUiTheme, toggleUiTheme, uiTheme } from '../game/uiTheme';
 import { navigateTo, type AppRoutePath } from '../router';
 
 const props = defineProps<{
@@ -1194,8 +1248,23 @@ function endingLabel(ending: string): string {
       return '核爆全灭';
     case 'end7_illusion_dissolve':
       return '幻境解离';
+    case 'end8_poem_destruction':
+      return '破灭之诗';
     default:
       return ending || '常规结束';
+  }
+}
+
+function roomModeLabel(rmMode: string): string {
+  switch (rmMode) {
+    case 'standard':
+      return '35图常驻大房间';
+    case 'quick':
+      return '11图快速小房间';
+    case 'demo':
+      return '训练房';
+    default:
+      return rmMode || '标准房';
   }
 }
 

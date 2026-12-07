@@ -3,7 +3,7 @@
     v-if="enemy"
     class="dts-panel pointer-events-none z-40 p-3 rounded-sm text-[13px] shadow-2xl border-[#6b768f]"
     :class="[
-      docked ? 'relative w-[336px] max-w-[36vw] shrink-0' : 'fixed w-[380px]',
+      docked ? 'relative w-full max-w-[364px] shrink-0' : 'fixed w-[380px]',
       isNeoUi ? 'neo-hud-frame neo-intel-card overflow-hidden' : '',
     ]"
     :style="docked ? undefined : { left: `${clampedX}px`, top: `${clampedY}px` }"
@@ -17,20 +17,32 @@
       <span>{{ enemy.isBot ? (enemy.npcTypeName || 'NPC') : 'OPERATOR' }}</span>
     </div>
     <!-- Header row matching classic battle_rev.htm -->
-    <div class="flex gap-3 items-center border-b border-[#3b4252] pb-2 mb-2">
+    <div
+      class="flex gap-3 items-center border-b pb-2 mb-2"
+      :class="isNeoUi ? 'border-teal-400/20' : 'border-[#3b4252]'"
+    >
       <img
         :src="`/img/${enemy.avatar}`"
         alt="enemy"
-        class="w-16 h-16 object-cover border border-[#606c82] bg-[#0b0d12] shrink-0"
+        class="w-14 h-14 object-cover border bg-[#0b0d12] shrink-0"
+        :class="isNeoUi ? 'border-teal-400/45 rounded-xs' : 'border-[#606c82]'"
       />
       <div class="flex-1 min-w-0">
-        <div class="flex items-center justify-between gap-1">
-          <span class="font-bold text-sm text-[#cceafa] truncate">{{ enemy.name }}</span>
-          <span class="text-[#98fb98] font-mono shrink-0">Lv.{{ enemy.level }}</span>
+        <div class="flex items-center justify-between gap-1.5">
+          <div class="flex items-center gap-1.5 min-w-0">
+            <span
+              v-if="enemy.activeTitle"
+              class="px-1.5 py-0.2 text-[10px] rounded-xs bg-[#060911]/90 border border-slate-600/75 shrink-0 font-bold"
+              :class="enemy.activeTitleCss || 'tgrey'"
+            >【{{ enemy.activeTitle }}】</span>
+            <span class="font-bold text-sm text-[#cceafa] truncate">{{ enemy.name }}</span>
+          </div>
+          <span class="text-[#98fb98] font-mono neo-tabular shrink-0 text-xs">Lv.{{ enemy.level }}</span>
         </div>
-        <div class="text-slate-300 mt-0.5 flex items-center justify-between gap-1">
+        <div class="text-slate-300 mt-0.5 flex items-center justify-between gap-1 text-xs">
           <span class="truncate">
-            <b :class="tierClass(enemy.tier)">{{ enemy.isBot ? (enemy.npcTypeName || '战场 NPC') : '参战者' }}</b> · {{ enemy.clubName }}
+            <b :class="tierClass(enemy.tier)">{{ enemy.isBot ? (enemy.npcTypeName || '战场 NPC') : '参战者' }}</b> · {{ enemy.clubName || '无社团' }}
+            <span v-if="enemy.teamId" class="ml-1 text-cyan-300 font-mono">[{{ enemy.teamId }}]</span>
           </span>
           <span class="text-slate-400 shrink-0">{{ stanceText(enemy.stance) }}</span>
         </div>
@@ -38,7 +50,10 @@
     </div>
 
     <!-- Qualitative-only grid (no exact HP/SP/Att leaked) -->
-    <div class="grid grid-cols-2 gap-x-3 gap-y-1.5 bg-[#0e1118] p-2 border border-[#2c3342]">
+    <div
+      class="grid grid-cols-2 gap-x-3 gap-y-1.5 p-2 text-xs"
+      :class="isNeoUi ? 'neo-panel-soft' : 'bg-[#0e1118] border border-[#2c3342]'"
+    >
       <div>
         <span class="text-slate-400">生命: </span>
         <span :class="hpClass(enemy.hpState)" class="font-bold">{{ enemy.hpState }}</span>

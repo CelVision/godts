@@ -2,13 +2,13 @@
   <Teleport to="body">
     <div
       v-if="open"
-      class="fixed inset-0 z-50 bg-black/80 backdrop-blur-[2px] flex items-center justify-center p-4"
+      class="fixed inset-0 z-[60] bg-black/80 backdrop-blur-[2px] flex items-center justify-center p-4"
       @click.self="skipAndEnter"
     >
       <div
         class="w-full max-w-[740px] max-h-[88vh] flex flex-col border rounded-sm shadow-2xl overflow-hidden"
         :class="isNeoUi
-          ? 'bg-[#090e17]/95 border-teal-400/50 text-slate-100'
+          ? 'neo-hud-frame neo-modal text-slate-100'
           : 'bg-[#10141d] border-[#525f75] text-[#e5e7eb]'"
         @click.stop
       >

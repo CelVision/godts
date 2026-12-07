@@ -2,34 +2,48 @@
   <aside
     v-if="open"
     data-ui-panel="true"
-    class="dts-panel fixed top-0 right-0 bottom-0 z-30 flex flex-col border-l border-[#5b657d] bg-[#10131a]/95 text-[13px]"
-    :class="isNeoUi ? 'neo-drawer w-[600px] max-w-[48vw]' : 'w-[640px] max-w-[56vw]'"
+    class="dts-panel fixed top-0 right-0 bottom-0 z-30 flex flex-col border-l text-[13px]"
+    :class="isNeoUi ? 'neo-drawer border-teal-400/35' : 'border-[#5b657d] bg-[#10131a]/95 w-[640px] max-w-[56vw]'"
   >
     <!-- Header + Tabs -->
-    <div class="flex items-center justify-between px-3.5 py-2.5 border-b border-[#3b4252] bg-[#161b26]">
+    <div
+      class="flex items-center justify-between px-3.5 py-2.5 border-b"
+      :class="isNeoUi ? 'border-teal-400/20 bg-[#080d17]/95' : 'border-[#3b4252] bg-[#161b26]'"
+    >
       <div>
         <div v-if="isNeoUi" class="neo-eyebrow text-teal-300/80 mb-0.5">TERMINAL // TACTICAL LOADOUT</div>
-        <div class="flex items-center gap-3">
+        <div class="flex items-center gap-3 flex-wrap">
           <span class="font-bold text-base text-[#cceafa]">战术终端</span>
-          <span class="text-sm text-amber-300 font-mono">￥{{ snap.self.money ?? 0 }}</span>
-          <span class="text-sm text-[#98fb98] font-mono">技能点 {{ snap.self.skillPoints ?? 0 }}</span>
+          <span class="text-sm text-amber-300 font-mono neo-tabular">￥{{ snap.self.money ?? 0 }}</span>
+          <span class="text-sm text-[#98fb98] font-mono neo-tabular">技能点 {{ snap.self.skillPoints ?? 0 }}</span>
+          <span v-if="snap.self.consoleUnlocked" class="text-[11px] font-mono neo-tabular px-1.5 py-0.2 rounded-xs bg-emerald-950/80 border border-emerald-500/50 text-[#98fb98]">
+            信道 {{ snap.consoleApi ?? 0 }}/{{ snap.consoleApiMax ?? 0 }}
+          </span>
         </div>
       </div>
-      <button class="dts-btn text-xs" @click="$emit('close')">[M / Esc] 收起</button>
+      <button class="dts-btn text-xs shrink-0" @click="$emit('close')">[M / Esc] 收起</button>
     </div>
 
-    <div class="grid grid-cols-7 border-b border-[#3b4252] bg-[#131720] text-xs">
+    <div
+      class="grid grid-cols-7 border-b text-xs"
+      :class="isNeoUi ? 'border-teal-400/20 bg-[#070b14]' : 'border-[#3b4252] bg-[#131720]'"
+    >
       <button
         v-for="t in tabs"
         :key="t.id"
-        class="py-2.5 text-center border-r last:border-r-0 border-[#2c3342] hover:text-[#98fb98] cursor-pointer relative"
-        :class="activeTab === t.id ? 'bg-[#1f2937] text-[#98fb98] font-bold border-b-2 border-b-[#98fb98]' : 'text-slate-300'"
+        class="py-2.5 text-center border-r last:border-r-0 hover:text-[#98fb98] cursor-pointer relative transition-colors"
+        :class="[
+          isNeoUi ? 'border-slate-800/80' : 'border-[#2c3342]',
+          activeTab === t.id
+            ? (isNeoUi ? 'bg-teal-950/45 text-teal-200 font-bold border-b-2 border-b-teal-300' : 'bg-[#1f2937] text-[#98fb98] font-bold border-b-2 border-b-[#98fb98]')
+            : 'text-slate-300',
+        ]"
         @click="$emit('update:activeTab', t.id)"
       >
         {{ t.label }}
         <span
           v-if="t.id === 'nearby' && nearbyCount > 0"
-          class="inline-block px-1 min-w-4 text-[10px] rounded-xs bg-amber-400 text-black font-bold ml-1 align-middle"
+          class="inline-block px-1 min-w-4 text-[10px] rounded-xs bg-amber-400 text-black font-bold ml-0.5 align-middle"
         >{{ nearbyCount }}</span>
       </button>
     </div>
@@ -38,11 +52,25 @@
     <div class="flex-1 overflow-y-auto p-3.5 space-y-3.5 text-[13px]">
       <!-- 1. 装备 / 状态 -->
       <template v-if="activeTab === 'equip'">
-        <div class="grid grid-cols-2 gap-2.5 bg-[#0c0f15] p-3 border border-[#2c3342]">
-          <div>基础+武器攻击: <b class="text-rose-300">{{ snap.self.att }}</b></div>
-          <div>基础+防具防御: <b class="text-sky-300">{{ snap.self.def }}</b></div>
-          <div class="col-span-2 flex flex-wrap gap-2.5 text-xs text-slate-300" v-if="snap.self.proficiencies">
-            <span v-for="(val, key) in snap.self.proficiencies" :key="key">{{ key }}熟: <b class="text-white">{{ val }}</b></span>
+        <div
+          class="p-3 space-y-2"
+          :class="isNeoUi ? 'neo-panel-soft' : 'bg-[#0c0f15] border border-[#2c3342]'"
+        >
+          <div class="grid grid-cols-2 sm:grid-cols-3 gap-2 text-xs font-mono neo-tabular">
+            <div>总攻击: <b class="text-rose-300">{{ snap.self.att }}</b></div>
+            <div>总防御: <b class="text-sky-300">{{ snap.self.def }}</b></div>
+            <div>业力 RP: <b class="text-amber-200">{{ snap.self.rp ?? 0 }}</b></div>
+          </div>
+          <div class="grid grid-cols-3 sm:grid-cols-6 gap-1.5 text-xs font-mono neo-tabular pt-1 border-t border-slate-800/70" v-if="snap.self.proficiencies">
+            <div
+              v-for="pm in profDisplayList"
+              :key="'eqp-' + pm.key"
+              class="px-1.5 py-1 text-center rounded-xs border"
+              :class="pm.key === snap.self.clubWeaponKey ? 'border-amber-400/60 bg-amber-950/25 text-amber-200' : 'border-slate-700/60 bg-[#090d16] text-slate-300'"
+            >
+              <span class="text-slate-400">{{ pm.label }}</span>
+              <b class="ml-1">{{ snap.self.proficiencies[pm.key] ?? 0 }}</b>
+            </div>
           </div>
         </div>
 
@@ -502,14 +530,17 @@
           </div>
         </template>
 
-        <!-- Isolated Sub-Panel: Battlefield Control Module (locked initially until Poem of Ruin) -->
+        <!-- Isolated Sub-Panel: Battlefield Control Module (placed under Map Teleport only, locked initially until Poem of Ruin) -->
         <ConsoleSubPanel :snap="snap" @cmd="(t, p) => $emit('cmd', t, p)" />
       </template>
 
       <!-- 4. 技能树 -->
       <template v-else-if="activeTab === 'skills'">
         <!-- Detailed player metrics & Song Soul panel (not shown in compact HUD) -->
-        <div class="p-2.5 bg-[#0e1118] border border-[#2c3342] space-y-2 text-xs">
+        <div
+          class="p-2.5 space-y-2 text-xs"
+          :class="isNeoUi ? 'neo-panel-soft' : 'bg-[#0e1118] border border-[#2c3342]'"
+        >
           <div class="flex items-center justify-between flex-wrap gap-2">
             <span class="text-slate-300">
               等级 <b class="text-amber-300 font-mono">Lv.{{ snap.self.level }}</b>
@@ -792,15 +823,12 @@
             </div>
           </div>
         </template>
-
-        <!-- Isolated Sub-Panel: Battlefield Control Module (locked initially until Poem of Ruin) -->
-        <ConsoleSubPanel :snap="snap" @cmd="(t, p) => $emit('cmd', t, p)" />
       </template>
 
       <!-- 5. 商店 (0.6s 读条购买) -->
       <template v-else-if="activeTab === 'shop'">
-        <div class="p-2.5 border text-xs" :class="snap.self.inShopMap ? 'bg-[#12221a] border-[#98fb98]/50 text-[#98fb98]' : 'bg-rose-950/40 border-rose-700/60 text-rose-300'">
-          {{ snap.self.inShopMap ? `当前区域已接入常磐补给商店｜持有金钱 ￥${snap.self.money ?? 0}（每次交易耗时 0.6s 短读条）` : '当前地图无商店！请先通过「11图传送」前往无月之影或商店标签地图。' }}
+        <div class="p-2.5 border text-xs rounded-xs" :class="snap.self.inShopMap ? 'bg-[#12221a] border-[#98fb98]/50 text-[#98fb98]' : 'bg-rose-950/40 border-rose-700/60 text-rose-300'">
+          {{ snap.self.inShopMap ? `当前区域已接入常磐补给商店｜持有金钱 ￥${snap.self.money ?? 0}（每次交易耗时 0.6s 短读条）` : '当前地图无商店！请先通过「区域传送」前往无月之影或带有商店标记的区域。' }}
         </div>
         <div class="flex flex-wrap gap-1.5">
           <button
@@ -1105,9 +1133,6 @@
             </div>
           </div>
         </template>
-
-        <!-- Isolated Sub-Panel: Battlefield Control Module (locked initially until Poem of Ruin) -->
-        <ConsoleSubPanel :snap="snap" @cmd="(t, p) => $emit('cmd', t, p)" />
       </template>
     </div>
   </aside>

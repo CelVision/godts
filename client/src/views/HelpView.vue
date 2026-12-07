@@ -1,7 +1,8 @@
 <template>
-  <div class="mx-auto max-w-[940px] space-y-4">
-    <!-- Classic Top Help Sub-Navigation (.menutbl) matching help_intro.htm & frontend Help Views -->
-    <table class="dts-table menutbl w-full">
+  <div class="mx-auto max-w-[960px] space-y-4">
+    <!-- Top Help Sub-Navigation (.menutbl) -->
+    <div class="overflow-x-auto">
+    <table class="dts-table menutbl w-full min-w-[540px]">
       <tbody>
         <tr>
           <td class="b2">
@@ -37,41 +38,45 @@
         </tr>
       </tbody>
     </table>
+    </div>
 
-    <!-- Scoped Classic Help Body -->
+    <!-- Scoped Help Body -->
     <div class="dts-help-intro space-y-4">
       <!-- 1. 玩法介绍 (/help/intro) -->
       <template v-if="section === 'intro'">
         <div class="subtitle2 border-b border-[#2e5946] pb-1">一、游戏基础介绍与 2D 实时操纵指南</div>
-        <p class="text-[13px]">
-          ACFUN大逃杀2D 保留原版多区探索、补给合成、禁区推进、社团专精与 NPC 首领对抗机制，并将战斗升级为 30Hz 实时 90m×90m 环形拓扑微操战场。
+        <p class="text-[13px] leading-relaxed">
+          ACFUN大逃杀2D 保留原版多区探索、补给合成、禁区推进、社团专精与 NPC 首领对抗机制，并将战斗升级为 30Hz 实时 90m×90m 环形拓扑微操战场。进入房间时由系统随机空降到开放安全区，落地后按 <b>[M]</b> 或 <b>[Tab]</b> 打开战术终端挂载社团、合成或进行 2D 棋盘区域传送。
         </p>
 
+        <div class="overflow-x-auto">
         <table class="dts-table w-full text-center">
           <tbody>
             <tr>
               <td class="b1" colspan="4">核心按键与实时交互总览</td>
             </tr>
             <tr>
-              <td class="b2">移动与位移</td>
-              <td class="b3">WASD / 方向键移动；Space / Shift 触发社团身法位移</td>
-              <td class="b2">攻击与战术技</td>
-              <td class="b3">鼠标左键 / J 普攻（投系长按引导）；E 触发斩系偏折 / 爆系烟雾弹</td>
+              <td class="b2 whitespace-nowrap">移动与位移</td>
+              <td class="b3 text-left">WASD / 方向键移动；Space / Shift 触发社团身法位移</td>
+              <td class="b2 whitespace-nowrap">攻击与战术技</td>
+              <td class="b3 text-left">鼠标左键 / J 普攻（投系长按引导）；E 触发斩系偏折 / 爆系烟雾弹；Z/X/C 怒气技</td>
             </tr>
             <tr>
-              <td class="b2">换弹与起爆</td>
-              <td class="b3">R 手动换弹；爆系鼠标右键同步起爆已就绪遥控爆炸物（其余五系右键暂空）</td>
-              <td class="b2">探索与姿态</td>
-              <td class="b3">Ctrl 切换四种战术姿态；F 开箱 / 拾取 / 摸尸；2~7 快捷使用</td>
+              <td class="b2 whitespace-nowrap">换弹与起爆</td>
+              <td class="b3 text-left">R 手动换弹；爆系鼠标右键同步起爆已就绪遥控爆炸物（其余五系右键暂空）</td>
+              <td class="b2 whitespace-nowrap">探索与终端</td>
+              <td class="b3 text-left">Ctrl 切换姿态；F 开箱/拾取/摸尸；M / Tab 战术终端与棋盘传送；2~7 快捷使用</td>
             </tr>
           </tbody>
         </table>
+        </div>
 
-        <div class="subtitle2 border-b border-[#2e5946] pb-1 pt-2">二、六系社团专精与武器匹配规则（框架）</div>
+        <div class="subtitle2 border-b border-[#2e5946] pb-1 pt-2">二、六系社团专精与武器匹配规则</div>
+        <div class="overflow-x-auto">
         <table class="dts-table w-full text-center">
           <tbody>
             <tr>
-              <td class="b1" colspan="5">基础六系社团对应表（后续补充完整技能系数说明）</td>
+              <td class="b1" colspan="5">基础六系社团对应表（进场后在技能树下拉挂载）</td>
             </tr>
             <tr>
               <td class="b2">武器系</td>
@@ -81,7 +86,7 @@
               <td class="b2">武器匹配说明</td>
             </tr>
             <tr>
-              <td class="b3 yellow b">殴 / 斩 / 投 / 射 / 爆 / 灵</td>
+              <td class="b3 yellow b whitespace-nowrap">殴 / 斩 / 投 / 射 / 爆 / 灵</td>
               <td class="b3">拳 / 剑 / 投 / 射 / 爆 / 灵 六大社团</td>
               <td class="b3">冲撞 / 突进 / 疾跑 / 翻滚 / 潜行 / 相位</td>
               <td class="b3">斩：E 偏折；爆：E 烟雾弹 + 右键起爆；其余暂留空</td>
@@ -89,11 +94,13 @@
             </tr>
           </tbody>
         </table>
+        </div>
 
-        <div class="subtitle2 border-b border-[#2e5946] pb-1 pt-2">三、禁区机制与常见问题 FAQ（框架预留）</div>
-        <div class="grey text-xs space-y-1">
-          <div>• 快速模式共 11 张开放区域，初始封闭 2 区，每次禁区更新新增 +3 禁区，第 3 禁全部封闭后触发强制结束。</div>
-          <div>• 后续将补充：合成进阶教学、天气与受伤异常详表、隐藏结局解锁条件与新手 FAQ。</div>
+        <div class="subtitle2 border-b border-[#2e5946] pb-1 pt-2">三、公共大房间与快速小房间规则</div>
+        <div class="text-xs leading-relaxed space-y-1.5 text-slate-300">
+          <div>• <b class="evergreen">常驻公共大房间（35 图全量）</b>：每 <b>30 分钟</b>新增 3 处禁区；第 3 禁起进入<b>停激活与连斗阶段</b>（强制散队、关闭自动躲避禁区并停止新玩家进场）；终局后间隔 <b>5 分钟</b>自动重开下一回。</div>
+          <div>• <b class="clan">玩家自建小房间（11 图快速）</b>：每 <b>10 分钟</b>推进禁区，第 3 禁全部封闭触发强制结束，终局后自动解散并销毁房间。</div>
+          <div>• <b class="yellow">多种胜利与剧情结局</b>：除最后幸存（end2）外，击败无月之影红暮可推进「挑战者之印 → 幻影执行官 → 游戏解除钥匙」实现解锁胜利（end3）；亦可触发破灭之诗解锁战场控制子面板。</div>
         </div>
       </template>
 

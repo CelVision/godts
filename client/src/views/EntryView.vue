@@ -1,18 +1,24 @@
 <template>
-  <div class="mx-auto max-w-[920px] space-y-4">
-    <div class="subtitle">入场登记仪式（VALID · 身份宣言登记 → 全身装备查验与随机空降）</div>
+  <div class="mx-auto max-w-[960px] space-y-4">
+    <div v-if="isNeoUi" class="neo-card p-4">
+      <div class="neo-eyebrow">DEPLOYMENT BRIEFING // 入场整备</div>
+      <div class="text-lg font-bold text-slate-100 mt-0.5">入场登记仪式（参战宣言登记 → 装备核验与随机空降）</div>
+    </div>
+    <div v-else class="subtitle">入场登记仪式（VALID · 身份宣言登记 → 全身装备查验与随机空降）</div>
 
     <!-- Step Progress Indicator -->
-    <div class="grid grid-cols-2 gap-2 text-xs">
+    <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs">
       <button
         type="button"
         @click="step = 1"
-        class="p-2.5 border text-left transition-colors cursor-pointer"
-        :class="step === 1 ? 'border-[#98fb98] bg-[#102418] text-[#98fb98] font-bold' : 'border-[#333] bg-[#0e1118] text-slate-300 hover:border-slate-500'"
+        class="p-2.5 border text-left transition-colors cursor-pointer rounded-xs"
+        :class="step === 1
+          ? (isNeoUi ? 'neo-card border-teal-400/75 text-teal-200 font-bold' : 'border-[#98fb98] bg-[#102418] text-[#98fb98] font-bold')
+          : (isNeoUi ? 'neo-panel-soft text-slate-300 hover:border-teal-400/50' : 'border-[#333] bg-[#0e1118] text-slate-300 hover:border-slate-500')"
       >
         <div class="flex items-center justify-between">
           <span>第一步 · 参战资料与个人宣言</span>
-          <span v-if="step === 1" class="text-[10px] px-1.5 py-0.2 bg-emerald-950 border border-emerald-400">当前步骤</span>
+          <span v-if="step === 1" class="text-[10px] px-1.5 py-0.2 rounded-xs bg-emerald-950 border border-emerald-400">当前步骤</span>
           <span v-else class="text-[10px] text-emerald-300">已完成 ✓</span>
         </div>
         <div class="text-[11px] font-normal text-slate-400 mt-0.5 truncate">
@@ -24,11 +30,11 @@
         type="button"
         :disabled="!preview?.ticket?.ticketId"
         @click="goStep2FromHeader"
-        class="p-2.5 border text-left transition-colors"
+        class="p-2.5 border text-left transition-colors rounded-xs"
         :class="step === 2
-          ? 'border-[#98fb98] bg-[#102418] text-[#98fb98] font-bold cursor-pointer'
+          ? (isNeoUi ? 'neo-card border-teal-400/75 text-teal-200 font-bold cursor-pointer' : 'border-[#98fb98] bg-[#102418] text-[#98fb98] font-bold cursor-pointer')
           : preview?.ticket?.ticketId
-            ? 'border-[#333] bg-[#0e1118] text-slate-300 hover:border-slate-500 cursor-pointer'
+            ? (isNeoUi ? 'neo-panel-soft text-slate-300 hover:border-teal-400/50 cursor-pointer' : 'border-[#333] bg-[#0e1118] text-slate-300 hover:border-slate-500 cursor-pointer')
             : 'border-[#252525] bg-[#0a0c10] text-slate-500 cursor-not-allowed'"
       >
         <div class="flex items-center justify-between">
@@ -128,7 +134,7 @@
             <td class="b2" style="width: 155px;">目标战场房间</td>
             <td class="b3 text-left">
               <div class="flex flex-wrap items-center gap-2">
-                <select v-model="selectedRoomId" class="min-w-[300px]" @change="onRoomChanged">
+                <select v-model="selectedRoomId" class="min-w-0 w-full sm:w-auto sm:min-w-[300px]" @change="onRoomChanged">
                   <option v-for="rm in rooms" :key="rm.id" :value="rm.id">
                     [{{ rm.id }}] {{ rm.name }} [{{ rm.mode === 'standard' ? '35图大房间' : (rm.mode === 'demo' ? '练习房间' : '11图小房间') }}] ({{ rm.restrictStage }}/{{ rm.maxRestrictStages }}禁 · {{ rm.alivePlayers }}存活)
                   </option>
@@ -147,7 +153,7 @@
                   v-model="playerNameInput"
                   type="text"
                   maxlength="20"
-                  class="w-64"
+                  class="w-full sm:w-64"
                   placeholder="请输入战场中显示的昵称"
                 />
                 <span class="text-xs grey">最多 20 字，将在战局地图、广播与排行榜显示</span>
@@ -247,11 +253,11 @@
               <div class="flex flex-wrap justify-center gap-3">
                 <button
                   type="button"
-                  class="b_button bc_black lime b"
+                  :class="isNeoUi ? 'neo-cta-primary text-xs' : 'b_button bc_black lime b'"
                   :disabled="loadingPreview || !selectedRoomId"
                   @click="proceedToStep2"
                 >
-                  {{ loadingPreview ? '正在核验身份与抽取初始装备...' : '>> 下一步：领取配给并查验全身装备' }}
+                  {{ loadingPreview ? '正在核验身份与抽取初始装备...' : '下一步：领取配给并查验全身装备 →' }}
                 </button>
                 <button type="button" class="dts-classic-btn" @click="go('/')">返回大厅首页</button>
               </div>
@@ -449,11 +455,11 @@
                 </button>
                 <button
                   type="button"
-                  class="b_button bc_black lime b"
+                  :class="isNeoUi ? 'neo-cta-primary text-sm' : 'b_button bc_black lime b'"
                   :disabled="!canEnter"
                   @click="confirmEnter"
                 >
-                  &gt;&gt; 确认全身装备并随机空降战场
+                  确认全身装备并随机空降战场 →
                 </button>
               </div>
             </td>
@@ -477,6 +483,7 @@ import OpeningStoryModal, { SKIP_OPENING_STORAGE_KEY } from '../components/Openi
 import { apiClubs, apiLobbyOverview, apiPrepareEntry } from '../game/api';
 import { formatDurability, formatItemFlags, itemKindLabel, weaponShortLabel } from '../game/itemMeta';
 import { formatAfkCountdown, type ActiveBattleSession } from '../game/session';
+import { isNeoUi } from '../game/uiTheme';
 import type { AuthUser, ClubInfoSummary, EntryRoomPreviewResponse, ItemSpec, RoomSummary } from '../game/types';
 import { navigateTo, type AppRoutePath } from '../router';
 

@@ -13,21 +13,21 @@
 
     <!-- Hover Enemy Qualitative Intel Card now docks beside player self card in Neo/Classic top-left bars -->
 
-    <!-- Auto-Reconnect Banner -->
+    <!-- Auto-Reconnect Banner (Classic; Neo renders cleanly inside top-center HUD stack) -->
     <div
-      v-if="reconnecting || (!connected && snap)"
-      class="dts-panel fixed left-1/2 -translate-x-1/2 px-5 py-2 rounded-sm z-40 border-amber-400 bg-amber-950/90 text-amber-200 text-sm font-bold"
-      :class="isNeoUi ? 'top-28' : 'top-16'"
+      v-if="!isNeoUi && (reconnecting || (!connected && snap))"
+      class="dts-panel fixed top-16 left-1/2 -translate-x-1/2 px-5 py-2 rounded-sm z-40 border-amber-400 bg-amber-950/90 text-amber-200 text-sm font-bold"
     >
       {{ reconnecting
         ? `连接已断开，正在自动重连（第 ${reconnectAttempt} 次，角色保留 60 秒）...`
         : '网络连接已中断（若需重新加入可点击返回大厅）' }}
     </div>
 
-    <!-- Achievement Unlock Toast Stack -->
+    <!-- Achievement Unlock Toast Stack (Classic; Neo renders cleanly inside top-center HUD stack) -->
     <div
-      v-if="achievementToasts.length > 0"
-      class="fixed top-16 right-4 z-50 flex flex-col gap-2 max-w-sm pointer-events-none"
+      v-if="!isNeoUi && achievementToasts.length > 0"
+      class="fixed top-16 z-40 flex flex-col gap-2 max-w-sm pointer-events-none transition-all duration-150"
+      :class="menuOpen ? 'right-[656px]' : 'right-4'"
     >
       <div
         v-for="toast in achievementToasts"
@@ -68,7 +68,10 @@
     >
       <div
         class="dts-panel max-w-md w-full p-6 text-center space-y-4"
-        :class="didSelfWin ? 'border-emerald-400/90' : 'border-rose-400/80'"
+        :class="[
+          didSelfWin ? 'border-emerald-400/90' : 'border-rose-400/80',
+          isNeoUi ? 'neo-hud-frame neo-modal' : '',
+        ]"
       >
         <div
           class="inline-block px-2.5 py-0.5 text-xs font-bold border rounded-xs"
@@ -79,15 +82,18 @@
         <div class="text-2xl font-bold" :class="didSelfWin ? 'text-[#98fb98]' : 'text-rose-300'">
           {{ didSelfWin ? '恭喜获胜！' : endingHeadlineLabel(snap.endingType) }}
         </div>
-        <div v-if="(snap.winnerNames?.length ?? 0) > 0" class="text-sm text-amber-200 bg-amber-950/35 border border-amber-500/40 px-3 py-1.5">
+        <div v-if="(snap.winnerNames?.length ?? 0) > 0" class="text-sm text-amber-200 bg-amber-950/35 border border-amber-500/40 px-3 py-1.5 rounded-xs">
           优胜者：<b class="text-amber-300">{{ snap.winnerNames!.join('、') }}</b>
         </div>
-        <div class="text-sm text-slate-200 leading-relaxed">{{ snap.endingReason || '全图 11 区均已封闭。' }}</div>
-        <div class="grid grid-cols-2 gap-3 bg-[#0c0f15] p-3 border border-[#2c3342] text-sm">
+        <div class="text-sm text-slate-200 leading-relaxed">{{ snap.endingReason || '全图均已封闭。' }}</div>
+        <div
+          class="grid grid-cols-2 gap-3 p-3 text-sm font-mono neo-tabular"
+          :class="isNeoUi ? 'neo-panel-soft' : 'bg-[#0c0f15] border border-[#2c3342]'"
+        >
           <div>总击杀: <b class="text-[#98fb98]">{{ snap.self.kills }}</b></div>
           <div>持有金钱: <b class="text-amber-300">￥{{ snap.self.money ?? 0 }}</b></div>
         </div>
-        <div class="flex gap-2">
+        <div class="flex flex-wrap gap-2">
           <button
             v-if="(snap.ending?.pages?.length ?? 0) > 0"
             class="dts-btn py-2 px-3 text-sm font-bold text-amber-300 border-amber-500/60"
@@ -96,7 +102,8 @@
             重看结局剧情
           </button>
           <button
-            class="dts-btn active flex-1 py-2 text-base font-bold"
+            class="flex-1 py-2 text-base font-bold"
+            :class="isNeoUi ? 'neo-cta-primary' : 'dts-btn active'"
             @click="onReEntry"
           >
             前往整备登记
@@ -114,16 +121,26 @@
       data-ui-panel="true"
       class="fixed inset-0 z-50 bg-black/75 flex items-center justify-center p-4"
     >
-      <div class="dts-panel max-w-md w-full p-6 border-rose-500/80 text-center space-y-4">
+      <div
+        class="dts-panel max-w-md w-full p-6 border-rose-500/80 text-center space-y-4"
+        :class="isNeoUi ? 'neo-hud-frame neo-modal' : ''"
+      >
         <div class="text-2xl font-bold text-rose-400">你在战场上阵亡了</div>
         <div class="text-sm text-slate-300">你的遗体与装备已留在了「{{ snap.mapName }}」战场中。</div>
-        <div class="grid grid-cols-3 gap-2 bg-[#0c0f15] p-3 border border-[#2c3342] text-sm">
+        <div
+          class="grid grid-cols-3 gap-2 p-3 text-sm font-mono neo-tabular"
+          :class="isNeoUi ? 'neo-panel-soft' : 'bg-[#0c0f15] border border-[#2c3342]'"
+        >
           <div>击杀: <b class="text-[#98fb98]">{{ snap.self.kills }}</b></div>
           <div>等级: <b class="text-sky-300">Lv.{{ snap.self.level }}</b></div>
           <div>金钱: <b class="text-amber-300">￥{{ snap.self.money ?? 0 }}</b></div>
         </div>
         <div class="flex gap-2">
-          <button class="dts-btn active flex-1 py-2 text-base font-bold" @click="onReEntry">
+          <button
+            class="flex-1 py-2 text-base font-bold"
+            :class="isNeoUi ? 'neo-cta-primary' : 'dts-btn active'"
+            @click="onReEntry"
+          >
             重新登记参战
           </button>
           <button class="dts-btn flex-1 py-2 text-base font-bold" @click="onLeaveRoom">
@@ -134,717 +151,866 @@
     </div>
 
     <!-- ==================================================================
-         NEO MODE: Tokiwa Tactical Noir Battlefield HUD
+         NEO MODE: Tokiwa Tactical Noir Battlefield HUD (Overlap-Free Grid)
          ================================================================== -->
     <template v-if="isNeoUi">
-      <!-- Top-Center: Zone / Weather / Restrict / Coords / Net Telemetry Strip -->
+      <!-- Fallback Toast & Reconnect Strip before initial snapshot arrives -->
+      <div
+        v-if="!snap && (reconnecting || achievementToasts.length > 0)"
+        class="fixed top-3 left-1/2 -translate-x-1/2 z-40 flex flex-col items-center gap-2 pointer-events-none"
+      >
+        <div
+          v-if="reconnecting"
+          class="neo-hud-frame px-5 py-2 border-amber-400 bg-amber-950/90 text-amber-200 text-sm font-bold"
+        >
+          连接已断开，正在自动重连（第 {{ reconnectAttempt }} 次，角色保留 60 秒）...
+        </div>
+        <div
+          v-for="toast in achievementToasts"
+          :key="toast.id"
+          class="neo-hud-frame px-4 py-2 border-amber-400/90 bg-[#1a1408]/95 text-left space-y-0.5 max-w-sm"
+        >
+          <div class="text-[11px] font-bold tracking-wider uppercase text-amber-300">★ 成就进度达成</div>
+          <div class="text-xs text-slate-100 leading-snug">{{ toast.text }}</div>
+        </div>
+      </div>
+
+      <!-- Unified Viewport-Aware HUD Shell (Shrinks cleanly when RightMenu opens; 3-row CSS grid prevents collisions) -->
       <div
         v-if="snap"
-        data-ui-panel="true"
-        class="neo-hud-frame fixed top-3 left-1/2 -translate-x-1/2 z-20 px-3.5 py-1.5 items-center gap-3 text-xs pointer-events-auto whitespace-nowrap"
-        :class="menuOpen ? 'hidden 2xl:flex' : 'hidden md:flex'"
+        class="fixed top-0 bottom-0 left-0 z-20 pointer-events-none transition-[right] duration-150 grid p-2.5 xl:p-3 gap-2"
+        style="grid-template-columns: auto minmax(0, 1fr) auto; grid-template-rows: auto minmax(0, 1fr) auto;"
+        :style="{ right: menuOpen ? 'var(--neo-drawer-w)' : '0px' }"
       >
-        <div class="flex items-center gap-2">
-          <span class="px-1.5 py-0.5 text-[10px] font-mono rounded-xs bg-teal-950/80 border border-teal-400/40 text-teal-200">
-            {{ activeRoomName || roomId }}
-          </span>
-          <span class="font-bold text-slate-100 text-[13px]">{{ snap.mapName }}</span>
-        </div>
+        <!-- 1. TOP-LEFT COLUMN: Pilot Vital Core + Card B Nearby Loot / Docked Target Intel -->
+        <div class="col-start-1 row-start-1 row-span-2 self-start flex items-start gap-2.5 min-w-0">
+          <div class="flex flex-col gap-2 w-[348px] xl:w-[368px] max-w-[calc(100vw-24px)] shrink-0">
+            <!-- Card A: Compact Pilot & Vital Core -->
+            <div data-ui-panel="true" class="pointer-events-auto neo-hud-frame p-2.5 xl:p-3 space-y-1.5">
+              <div class="flex gap-2.5 xl:gap-3 items-start">
+                <!-- Avatar Frame -->
+                <div
+                  class="relative shrink-0 p-0.5 rounded-xs border border-teal-400/45 bg-[#060911] transition-all"
+                  :class="ailmentBorderClass"
+                >
+                  <img
+                    :src="`/img/${snap.self.avatar}`"
+                    alt="avatar"
+                    class="w-[64px] h-[64px] xl:w-[68px] xl:h-[68px] object-cover block bg-[#0b0d12] rounded-xs"
+                  />
+                  <span class="absolute top-0 left-0 px-1.5 py-0.2 text-[10px] bg-black/85 text-sky-200 font-mono font-bold border-r border-b border-slate-700">
+                    Lv.{{ snap.self.level }}
+                  </span>
+                  <span
+                    class="absolute bottom-0 right-0 px-1.5 py-0.2 text-[10px] bg-black/90 border-t border-l font-bold font-mono"
+                    :class="snap.self.weaponMatched || snap.self.clubId === 0 ? 'text-[#98fb98] border-teal-400/40' : 'text-amber-300 border-amber-500/75'"
+                  >
+                    {{ weaponShortLabel(snap.self.weaponKey) }}
+                  </span>
+                </div>
 
-        <span class="h-3.5 w-px bg-slate-700/80"></span>
+                <!-- Identity & Vitals -->
+                <div class="flex-1 min-w-0 space-y-1">
+                  <!-- Row 1: Title Badge + Operator Name + Kills/Money -->
+                  <div class="flex items-center justify-between gap-2">
+                    <div class="flex items-center gap-1.5 min-w-0">
+                      <span
+                        v-if="snap.self.activeTitle"
+                        class="px-1.5 py-0.2 text-[10px] rounded-xs bg-[#060911]/90 border shrink-0 font-bold"
+                        :class="[snap.self.activeTitleCss || 'tgrey', titlePillBorderClass(snap.self.activeTitleCss)]"
+                      >【{{ snap.self.activeTitle }}】</span>
+                      <span class="font-bold text-[14px] text-slate-100 truncate">{{ snap.self.name }}</span>
+                      <span
+                        v-if="snap.self.teamId"
+                        class="px-1.5 py-0.2 text-[10px] bg-cyan-950/90 text-cyan-300 border border-cyan-400/50 rounded-xs shrink-0 font-bold"
+                      >队:{{ snap.self.teamId }}</span>
+                    </div>
+                    <div class="flex items-center gap-2 text-[11px] font-mono neo-tabular shrink-0">
+                      <span class="text-[#98fb98] font-bold">杀 {{ snap.self.kills }}</span>
+                      <span class="text-amber-300 font-bold">￥{{ snap.self.money ?? 0 }}</span>
+                    </div>
+                  </div>
 
-        <div class="flex items-center gap-2 font-mono neo-tabular">
-          <span class="text-amber-300 font-bold">{{ snap.restrictStage }}/{{ snap.maxRestrictStages }}禁</span>
-          <span
-            v-if="snap.matchPhase === 'duel'"
-            class="px-1.5 py-0.2 text-[11px] font-bold rounded-xs bg-rose-950/90 border border-rose-400/80 text-rose-200 animate-pulse"
-          >死斗模式</span>
-          <span
-            v-else-if="snap.matchPhase === 'combo'"
-            class="px-1.5 py-0.2 text-[11px] font-bold rounded-xs bg-amber-950/80 border border-amber-500/60 text-amber-200"
-          >连斗</span>
-          <span
-            v-else-if="snap.matchPhase === 'stop_entry'"
-            class="px-1.5 py-0.2 text-[11px] font-bold rounded-xs bg-amber-950/80 border border-amber-500/60 text-amber-200"
-          >停激活</span>
-          <span class="text-cyan-200">{{ snap.weatherName }}</span>
-          <span
-            class="px-1.5 py-0.5 text-[11px] rounded-xs border"
-            :class="snap.matchPhase === 'ended' ? 'border-rose-500/50 bg-rose-950/60 text-rose-300' : (snap.nextRestrictSec <= 20 ? 'border-amber-400/60 bg-amber-950/60 text-amber-200 animate-pulse' : 'border-slate-600/70 bg-slate-900/70 text-slate-200')"
-          >
-            {{ snap.matchPhase === 'ended' ? '已结束' : formatRestrictTime(snap.nextRestrictSec) }}
-          </span>
-        </div>
+                  <!-- Row 2: Club Attachment / Weapon Match / Hacked / Console Status Pills -->
+                  <div class="flex flex-wrap items-center gap-1.5 text-[11px]">
+                    <button
+                      v-if="snap.self.clubId === 0"
+                      type="button"
+                      class="px-1.5 py-0.2 rounded-xs bg-cyan-950/80 border border-cyan-500/60 text-cyan-200 hover:border-[#98fb98] cursor-pointer font-medium"
+                      @click="openSkillsTab($event)"
+                    >无社团 · 去技能页选择 [M]</button>
+                    <span v-else class="text-teal-300/90 font-medium truncate">
+                      {{ snap.self.clubName }}
+                    </span>
+                    <span
+                      v-if="snap.self.clubId > 0 && !snap.self.weaponMatched"
+                      class="px-1.5 py-0.2 rounded-xs bg-rose-950/85 text-amber-300 border border-amber-500/55 font-bold"
+                    >武器不匹配(需{{ weaponKeyLabel(snap.self.clubWeaponKey) }})</span>
+                    <span
+                      v-if="snap.self.hacked"
+                      class="px-1.5 py-0.2 rounded-xs bg-cyan-950/85 border border-cyan-400/60 text-cyan-200 font-bold"
+                    >已黑入禁区</span>
+                    <button
+                      v-if="snap.self.consoleUnlocked"
+                      type="button"
+                      class="px-1.5 py-0.2 rounded-xs bg-emerald-950/85 border border-emerald-400/60 text-[#98fb98] hover:border-teal-200 font-mono cursor-pointer"
+                      title="点击打开区域传送与战场控制子面板"
+                      @click="openTeleportTab($event)"
+                    >控制台 {{ snap.consoleApi ?? 0 }}/{{ snap.consoleApiMax ?? 0 }}</button>
+                  </div>
 
-        <span class="h-3.5 w-px bg-slate-700/80 hidden xl:inline-block"></span>
+                  <!-- HP Bar -->
+                  <div class="space-y-0.5">
+                    <div class="flex items-center justify-between text-[11px] neo-tabular">
+                      <span class="font-bold text-emerald-300 font-mono">HP {{ snap.self.hp }}/{{ snap.self.maxHp }}</span>
+                      <span class="text-[11px] text-slate-300/85 font-mono">
+                        怒 {{ snap.self.rage ?? 0 }} · EXP {{ snap.self.exp ?? 0 }}/{{ snap.self.expNext ?? 9 }}
+                      </span>
+                    </div>
+                    <div class="w-full h-2.5 bg-[#060911] border border-slate-700/80 rounded-xs overflow-hidden transition-all" :class="ailmentBorderClass">
+                      <div
+                        class="h-full bg-gradient-to-r from-emerald-500 to-teal-300 transition-all duration-75"
+                        :style="{ width: `${pct(snap.self.hp, snap.self.maxHp)}%` }"
+                      ></div>
+                    </div>
+                  </div>
 
-        <div class="hidden xl:flex items-center gap-1.5 font-mono neo-tabular text-slate-300">
-          <span>({{ snap.self.x.toFixed(1) }}, {{ snap.self.y.toFixed(1) }})</span>
-          <span class="text-teal-300">{{ snap.self.speedMps.toFixed(1) }} m/s</span>
-        </div>
+                  <!-- SP Bar (+ Song Soul when available) -->
+                  <div class="space-y-0.5">
+                    <div class="flex items-center justify-between text-[11px] neo-tabular">
+                      <span class="font-bold text-sky-300 font-mono">SP {{ snap.self.sp }}/{{ snap.self.maxSp }}</span>
+                      <span v-if="(snap.self.maxSs ?? 0) > 0" class="text-[11px] text-fuchsia-300 font-mono">
+                        歌魂 {{ snap.self.ss ?? 0 }}/{{ snap.self.maxSs ?? 0 }}
+                      </span>
+                      <span v-else-if="showInlineCardABriefStats" class="text-[11px] text-slate-400 font-mono">
+                        ({{ snap.self.x.toFixed(0) }}, {{ snap.self.y.toFixed(0) }}) · {{ snap.self.speedMps.toFixed(1) }}m/s
+                      </span>
+                    </div>
+                    <div class="w-full h-2 bg-[#060911] border border-slate-700/80 rounded-xs overflow-hidden">
+                      <div
+                        class="h-full bg-gradient-to-r from-sky-500 to-cyan-300 transition-all duration-75"
+                        :style="{ width: `${pct(snap.self.sp, snap.self.maxSp)}%` }"
+                      ></div>
+                    </div>
+                  </div>
+                </div>
+              </div>
 
-        <span class="h-3.5 w-px bg-slate-700/80"></span>
+              <!-- Active Weapon + Combat State Telemetry -->
+              <div class="px-2 py-1.5 neo-panel-soft space-y-1 text-xs">
+                <div class="flex items-center flex-wrap gap-1.5">
+                  <span class="px-1.5 py-0.2 text-[10px] rounded-xs bg-teal-950/80 border border-teal-400/40 text-teal-200">{{ itemKindLabel(snap.self.weaponKey) }}</span>
+                  <span class="font-bold text-slate-100 truncate max-w-[155px]">{{ snap.self.weaponName }}</span>
+                  <span class="font-mono neo-tabular text-[#98fb98]">效{{ snap.self.weaponEffect ?? 0 }}</span>
+                  <span class="font-mono neo-tabular text-amber-200">耐{{ formatDurability(snap.self.weaponStack ?? -1, snap.self.weaponKey) }}</span>
+                  <span
+                    v-if="(snap.self.weaponKey === 'WG' || snap.self.weaponKey === 'WJ') && snap.self.gunSpreadDeg != null"
+                    class="text-[10px] font-mono text-sky-300/90"
+                    title="当前实时弹道散布角"
+                  >±{{ snap.self.gunSpreadDeg.toFixed(1) }}°</span>
+                  <span
+                    v-for="fl in formatItemFlags(snap.self.weaponFlags)"
+                    :key="'nwf-' + fl.code"
+                    class="px-1 py-0.2 text-[10px] rounded-xs bg-slate-800/90 border border-slate-600/70 text-cyan-200"
+                  >{{ fl.label }}</span>
+                </div>
 
-        <div class="flex items-center gap-1.5 font-mono neo-tabular text-[11px]">
-          <span class="w-2 h-2 rounded-full" :class="connected ? 'bg-[#98fb98]' : 'bg-amber-400 animate-pulse'"></span>
-          <span :class="connected ? 'text-emerald-300' : 'text-amber-300'">{{ connected ? 'WS 在线' : '重连中' }}</span>
-          <span class="text-slate-400">RTT {{ rttMs > 0 ? `${rttMs}ms` : '--' }} · 回滚 {{ rollbackCount }}</span>
-        </div>
-      </div>
+                <!-- Live Weapon/Buff/Movement State Row -->
+                <div
+                  v-if="snap.self.weaponKey === 'WG' || snap.self.weaponKey === 'WJ' || snap.self.aimingThrow || snap.self.attackCharging || (snap.self.brickChaseLeft ?? 0) > 0 || snap.self.weaponKey === 'WD' || (snap.self.scopeFogRadiusM ?? 0) > 0.1 || snap.self.sprinting || snap.self.stealth || snap.self.superArmor || (snap.self.phaseLeft ?? 0) > 0 || snap.self.deflecting || snap.self.unbrokenTalent"
+                  class="flex flex-wrap items-center justify-between gap-1.5 text-[11px] pt-0.5 border-t border-slate-800/80"
+                >
+                  <div v-if="snap.self.weaponKey === 'WG' || snap.self.weaponKey === 'WJ'" class="flex items-center gap-1.5 min-w-0">
+                    <span class="font-bold font-mono neo-tabular truncate" :class="snap.self.gunButtReady ? 'text-orange-300' : 'text-amber-300'">
+                      <template v-if="snap.self.reloadLeft > 0">换弹 {{ snap.self.reloadLeft.toFixed(1) }}s (-30%速)</template>
+                      <template v-else-if="snap.self.unreloadable">
+                        <template v-if="snap.self.magAmmo > 0">残弹 {{ snap.self.magAmmo }} 发 [一发·不可装填]</template>
+                        <template v-else>空仓 · 枪托近战 [不可装填]</template>
+                      </template>
+                      <template v-else-if="snap.self.gunButtReady">
+                        空仓 0/{{ snap.self.magMax }} · 枪托近战 [需{{ snap.self.requiredAmmoLabel || ammoKindLabel(snap.self.requiredAmmoKind) }}]
+                      </template>
+                      <template v-else-if="snap.self.magAmmo <= 0">
+                        空仓 0/{{ snap.self.magMax }} [可装填 {{ snap.self.requiredAmmoLabel || ammoKindLabel(snap.self.requiredAmmoKind) }}]
+                      </template>
+                      <template v-else-if="snap.self.magAmmo > snap.self.magMax">
+                        残弹 {{ snap.self.magAmmo }} (上限 {{ snap.self.magMax }} · {{ snap.self.requiredAmmoLabel || ammoKindLabel(snap.self.requiredAmmoKind) }})
+                      </template>
+                      <template v-else>弹药 {{ snap.self.magAmmo }}/{{ snap.self.magMax }} [{{ snap.self.requiredAmmoLabel || ammoKindLabel(snap.self.requiredAmmoKind) }}]</template>
+                    </span>
+                    <button
+                      v-if="snap.self.reloadLeft === 0 && !snap.self.unreloadable && snap.self.magAmmo < snap.self.magMax"
+                      class="dts-btn !py-0.2 !px-1.5 text-[11px] shrink-0"
+                      @click="sendCmd($event, 'reload')"
+                    >[R]装弹</button>
+                  </div>
+                  <span class="text-orange-300 font-bold" v-else-if="snap.self.aimingThrow">
+                    {{ snap.self.weaponClass === 'wc_lob' ? `抛投 2:1 落点 ${Math.max(1.8, Math.min(12.0, (snap.self.aimDistM ?? 0) * 2)).toFixed(1)}m` : `平投引导 ${(snap.self.aimDistM ?? 0).toFixed(1)}m` }}（松手投掷）
+                  </span>
+                  <span class="text-amber-300 font-bold" v-else-if="snap.self.attackCharging">
+                    蓄力 {{ Math.round((snap.self.attackChargePct ?? 0) * 100) }}%（松手出击）
+                  </span>
+                  <span class="text-yellow-300 font-bold" v-else-if="(snap.self.brickChaseLeft ?? 0) > 0">
+                    追击 100% {{ (snap.self.brickChaseLeft ?? 0).toFixed(1) }}s
+                  </span>
+                  <span class="text-lime-300 font-bold" v-else-if="snap.self.weaponKey === 'WD'">
+                    雷 {{ snap.self.armedMines + snap.self.pendingMines }}/{{ snap.self.maxMines }} ({{ snap.self.armedMines }}就绪 · 右键/E引爆)
+                  </span>
+                  <span class="text-sky-300 font-bold" v-else-if="(snap.self.scopeFogRadiusM ?? 0) > 0.1">
+                    窥视镜 1.0m（移速-30%·受击+30%）
+                  </span>
+                  <span class="text-orange-300 font-bold" v-else-if="snap.self.sprinting">
+                    疾跑加速中
+                  </span>
 
-      <!-- Center-Top: 3s+1s Teleport Progress OR Unified Supply/Loot/Shop Channel Bar -->
-      <div
-        v-if="snap?.self.teleportPhase"
-        data-ui-panel="true"
-        class="neo-hud-frame fixed top-14 left-1/2 -translate-x-1/2 px-6 py-2.5 z-30 border-emerald-400/70 text-center min-w-[300px]"
-      >
-        <div class="neo-eyebrow text-emerald-300 mb-0.5">SECTOR TRANSFER</div>
-        <div class="font-bold text-base text-[#98fb98]">
-          {{ teleportPhaseLabel(snap.self.teleportPhase) }} -> {{ snap.self.teleportTarget }}
-        </div>
-        <div class="text-xs text-slate-300 font-mono neo-tabular mt-1">
-          剩余 {{ (snap.self.teleportLeft ?? 0).toFixed(1) }}s {{ snap.self.teleportPhase === 'casting' ? '（移动或受击打断）' : '' }}
-        </div>
-      </div>
+                  <span class="text-violet-300 font-bold" v-if="(snap.self.phaseLeft ?? 0) > 0">相位无敌 {{ (snap.self.phaseLeft ?? 0).toFixed(1) }}s</span>
+                  <span class="text-cyan-300 font-bold" v-else-if="snap.self.deflecting">偏折反制中</span>
+                  <span class="text-lime-300 font-bold" v-else-if="snap.self.stealth">潜行隐身中</span>
+                  <span class="text-yellow-300 font-bold" v-else-if="snap.self.superArmor">霸体中</span>
+                  <span class="text-emerald-300 font-bold" v-if="snap.self.unbrokenTalent">百折不挠</span>
+                </div>
+              </div>
 
-      <div
-        v-else-if="snap?.self.channelKind"
-        data-ui-panel="true"
-        class="neo-hud-frame fixed top-14 left-1/2 -translate-x-1/2 px-6 py-2.5 z-30 border-emerald-400/70 text-center min-w-[320px]"
-      >
-        <div class="flex justify-between items-center gap-4 text-sm font-bold text-emerald-300">
-          <span>{{ snap.self.channelLabel }}</span>
-          <span class="font-mono neo-tabular">{{ (snap.self.channelLeft ?? 0).toFixed(1) }}s</span>
-        </div>
-        <div class="w-full h-2 bg-[#060911] border border-teal-400/35 rounded-xs mt-1.5 overflow-hidden">
-          <div
-            class="h-full bg-gradient-to-r from-emerald-500 to-teal-300 transition-all duration-75"
-            :style="{ width: `${Math.round((snap.self.channelPct ?? 0) * 100)}%` }"
-          ></div>
-        </div>
-        <div class="text-[11px] text-slate-400 mt-1">
-          {{ snap.self.channelCanMove ? '可边移动边读条｜攻击 / 受击 将打断（或按 Esc 取消）' : '移动 / 攻击 / 受击 将打断读条（或按 Esc 取消）' }}
-        </div>
-      </div>
-
-      <!-- Left-Edge Pointer-Safe Row: Pilot Column + Docked Aim Target Intel Card -->
-      <div
-        v-if="snap"
-        class="fixed top-3 left-3 z-20 flex items-start gap-2.5 max-w-[calc(100vw-24px)] pointer-events-none"
-      >
-        <div class="flex flex-col gap-2 w-[372px] max-w-[calc(100vw-24px)] shrink-0">
-        <!-- Card A: Compact Pilot & Vital Core -->
-        <div data-ui-panel="true" class="pointer-events-auto neo-hud-frame p-3 space-y-2">
-          <div class="flex gap-3 items-start">
-            <!-- Avatar Frame -->
-            <div
-              class="relative shrink-0 p-0.5 rounded-xs border border-teal-400/45 bg-[#060911] transition-all"
-              :class="ailmentBorderClass"
-            >
-              <img
-                :src="`/img/${snap.self.avatar}`"
-                alt="avatar"
-                class="w-[68px] h-[68px] object-cover block bg-[#0b0d12] rounded-xs"
-              />
-              <span class="absolute top-0 left-0 px-1.5 py-0.2 text-[10px] bg-black/85 text-sky-200 font-mono font-bold border-r border-b border-slate-700">
-                Lv.{{ snap.self.level }}
-              </span>
-              <span
-                class="absolute bottom-0 right-0 px-1.5 py-0.2 text-[10px] bg-black/90 border-t border-l font-bold font-mono"
-                :class="snap.self.weaponMatched ? 'text-[#98fb98] border-teal-400/40' : 'text-amber-300 border-amber-500/75'"
+              <!-- Injuries, Ailments, Crowd Control & Club Buff Pills -->
+              <div
+                v-if="snap.self.injuries || snap.self.ailments || snap.self.stunned || snap.self.staggered || (snap.self.buffTimers?.c2_annihil ?? 0) > 0 || (snap.self.buffTimers?.c4_steady ?? 0) > 0"
+                class="flex flex-wrap gap-1 text-[11px]"
               >
-                {{ weaponShortLabel(snap.self.weaponKey) }}
-              </span>
+                <span v-if="snap.self.stunned" class="px-1.5 py-0.2 rounded-xs bg-rose-950/90 border border-rose-400 text-rose-200 font-bold">眩晕中</span>
+                <span v-else-if="snap.self.staggered" class="px-1.5 py-0.2 rounded-xs bg-orange-950/90 border border-orange-400 text-orange-200 font-bold">硬直中</span>
+                <span
+                  v-for="inj in (snap.self.injuries || '').split('')"
+                  :key="'ni-' + inj"
+                  class="px-1.5 py-0.2 rounded-xs bg-amber-950/90 border border-amber-500/70 text-amber-200 font-bold"
+                >{{ injuryTagLabel(inj) }}</span>
+                <span
+                  v-for="ail in (snap.self.ailments || '').split('')"
+                  :key="'na-' + ail"
+                  class="px-1.5 py-0.2 rounded-xs bg-purple-950/90 border border-fuchsia-500/70 text-fuchsia-200 font-bold"
+                >{{ ailmentTagLabel(ail) }}</span>
+                <span
+                  v-if="(snap.self.buffTimers?.c2_annihil ?? 0) > 0"
+                  class="px-1.5 py-0.2 rounded-xs bg-rose-950/90 border border-rose-500 text-rose-200 font-mono"
+                >歼灭 {{ snap.self.buffTimers?.c2_annihil?.toFixed(0) }}s</span>
+                <span
+                  v-if="(snap.self.buffTimers?.c4_steady ?? 0) > 0"
+                  class="px-1.5 py-0.2 rounded-xs bg-emerald-950/90 border border-emerald-500 text-emerald-200 font-mono"
+                >静息 +{{ ((snap.self.buffTimers?.c4_steady ?? 0) * 100).toFixed(0) }}%</span>
+              </div>
+
+              <!-- Attached Quick Action Micro-Toolbar -->
+              <div class="flex flex-wrap items-center gap-1.5 pt-0.5 text-xs">
+                <button class="dts-btn !py-1 !px-2 text-xs" @click="sendCmd($event, 'stance_cycle')">
+                  [Ctrl] <b class="text-[#98fb98]">{{ stanceLabel(snap.self.stance) }}</b>
+                </button>
+                <button class="dts-btn !py-1 !px-2 text-xs" :class="{ active: menuOpen }" @click="toggleMenu($event)">
+                  [Tab] 战术背包
+                </button>
+                <button
+                  v-if="(snap.self.skillPoints ?? 0) > 0"
+                  class="dts-btn active !py-1 !px-2 text-xs text-[#98fb98]"
+                  @click="openSkillsTab($event)"
+                >
+                  ✦ 技能点 {{ snap.self.skillPoints }}
+                </button>
+                <button v-if="nearbyCount > 0" class="dts-btn active !py-1 !px-2 text-xs" @click="openNearbyTab($event)">
+                  [F] 附近 ({{ nearbyCount }})
+                </button>
+                <button class="dts-btn !py-1 !px-2 text-xs text-slate-200 ml-auto" @click="openSystemMenu($event)">
+                  ☰ 菜单 [Esc]
+                </button>
+              </div>
             </div>
 
-            <!-- Identity & Vitals -->
-            <div class="flex-1 min-w-0 space-y-1.5">
-              <div class="flex items-center justify-between gap-2">
-                <div class="flex items-center gap-1.5 min-w-0">
-                  <span
-                    v-if="snap.self.activeTitle"
-                    class="px-1.5 py-0.2 text-[10px] rounded-xs bg-amber-950/85 border border-amber-500/60 text-amber-200 shrink-0 font-bold"
-                  >【{{ snap.self.activeTitle }}】</span>
-                  <span class="font-bold text-[14px] text-slate-100 truncate">{{ snap.self.name }}</span>
-                  <button
-                    v-if="snap.self.clubId === 0"
-                    type="button"
-                    class="text-[11px] px-1.5 py-0.2 rounded-xs bg-cyan-950/80 border border-cyan-500/60 text-cyan-200 hover:border-[#98fb98] cursor-pointer shrink-0"
-                    @click="openSkillsTab($event)"
-                  >无社团 · 去技能页选择 [M]</button>
-                  <span v-else class="text-[11px] text-teal-300/85 truncate shrink-0">· {{ snap.self.clubName }}</span>
-                  <span
-                    v-if="snap.self.teamId"
-                    class="px-1.5 py-0.2 text-[10px] bg-cyan-950/90 text-cyan-300 border border-cyan-400/50 rounded-xs shrink-0 font-bold"
-                  >队:{{ snap.self.teamId }}</span>
-                </div>
-                <div class="flex items-center gap-2 text-[11px] font-mono neo-tabular shrink-0">
-                  <span class="text-[#98fb98] font-bold">杀 {{ snap.self.kills }}</span>
-                  <span class="text-amber-300 font-bold">￥{{ snap.self.money ?? 0 }}</span>
+            <!-- When compact or < 2xl, hovered EnemyIntelCard docks neatly RIGHT BELOW Card A (replacing Card B momentarily to avoid vertical overflow) -->
+            <EnemyIntelCard
+              v-if="hoveredEnemy && (menuOpen || viewportW < 1536)"
+              :enemy="hoveredEnemy"
+              docked
+            />
+
+            <!-- Card B: Dynamic Nearby Loot & Chest Drawer (bounded height so it never meets bottom dock) -->
+            <div
+              v-if="nearbyQuickCount > 0 && !(hoveredEnemy && (menuOpen || viewportW < 1536))"
+              data-ui-panel="true"
+              class="pointer-events-auto neo-hud-frame w-[312px] p-2.5 space-y-1.5 border-amber-400/50 max-h-[205px] overflow-y-auto"
+            >
+              <div class="flex items-center justify-between text-[11px]">
+                <span class="text-amber-300 font-bold">附近战利品 ({{ nearbyQuickCount }}) · 可拖入 2~7</span>
+                <button
+                  class="text-teal-300 hover:text-teal-200 underline cursor-pointer"
+                  @click="openNearbyTab($event)"
+                >附近全览</button>
+              </div>
+
+              <button
+                v-if="nearbyUnopenedChest"
+                class="w-full py-1 px-2 text-left text-xs rounded-xs border border-[#98fb98]/75 bg-emerald-950/60 hover:border-[#98fb98] text-[#98fb98] font-bold flex items-center justify-between cursor-pointer"
+                @click="onQuickOpenChest($event)"
+              >
+                <span>[F] 开启{{ (nearbyUnopenedChest.tier || 'large') === 'large' ? '稀有宝箱' : '小型补给箱' }}</span>
+                <span class="text-[11px] font-mono text-amber-200">
+                  {{ (nearbyUnopenedChest.tier || 'large') === 'large' ? '-10体力' : `${nearbyUnopenedChest.itemCount ?? 0}格` }}
+                </span>
+              </button>
+
+              <div
+                v-for="ci in nearbyOpenedChestItems.slice(0, 4)"
+                :key="'nct-' + ci.chestId + '-' + ci.item.slot"
+                class="rounded-xs border border-cyan-400/75 bg-[#0c1a24]/95 hover:border-cyan-200 text-cyan-100 flex items-stretch gap-1 text-xs"
+              >
+                <div
+                  class="w-5 flex items-center justify-center border-r border-cyan-500/40 bg-cyan-950/60 text-amber-300 hover:text-yellow-200 cursor-grab active:cursor-grabbing select-none shrink-0 text-[11px]"
+                  title="按住拖到下方 [2~7] 槽位精准放入或替换"
+                  @pointerdown="onChestHandlePointerDown($event, ci.chestId, ci.item)"
+                >⋮⋮</div>
+                <div
+                  class="flex-1 min-w-0 px-2 py-1 flex justify-between items-center gap-1.5 cursor-pointer"
+                  :title="bagHasEmptySlot ? '点击拿取放入空槽，或按住左侧 ⋮⋮ 拖入指定槽位' : '包裹已满：请按住左侧 ⋮⋮ 拖入 [2~7] 替换'"
+                  @click="onChestTempClick($event, ci.chestId, ci.item)"
+                >
+                  <span class="truncate"><b class="text-cyan-300">[箱]</b> {{ ci.item.name }}</span>
+                  <span class="text-[11px] text-amber-200 font-mono neo-tabular shrink-0">
+                    效{{ ci.item.effect }}/{{ formatDurability(ci.item.stack, ci.item.kind) }}
+                  </span>
                 </div>
               </div>
 
               <div
-                v-if="snap.self.clubId > 0 && !snap.self.weaponMatched"
-                class="px-2 py-0.5 text-[11px] rounded-xs bg-rose-950/80 text-amber-300 border border-amber-500/55 font-bold truncate"
+                v-for="ng in nearbyGroundItems.slice(0, Math.max(1, 5 - Math.min(4, nearbyOpenedChestItems.length)))"
+                :key="'ngt-' + ng.item.id"
+                class="rounded-xs border border-amber-400/80 bg-[#231908]/95 hover:border-yellow-300 text-amber-100 flex items-stretch gap-1 text-xs"
               >
-                武器不匹配(需{{ weaponKeyLabel(snap.self.clubWeaponKey) }}) · 社团技禁用
-              </div>
-
-              <!-- HP Bar -->
-              <div class="space-y-0.5">
-                <div class="flex items-center justify-between text-[11px] neo-tabular">
-                  <span class="font-bold text-emerald-300 font-mono">HP {{ snap.self.hp }}/{{ snap.self.maxHp }}</span>
-                  <span class="text-[11px] text-slate-400 font-mono">怒 {{ snap.self.rage ?? 0 }} · EXP {{ snap.self.exp ?? 0 }}/{{ snap.self.expNext ?? 9 }}</span>
-                </div>
-                <div class="w-full h-2.5 bg-[#060911] border border-slate-700/80 rounded-xs overflow-hidden transition-all" :class="ailmentBorderClass">
-                  <div
-                    class="h-full bg-gradient-to-r from-emerald-500 to-teal-300 transition-all duration-75"
-                    :style="{ width: `${pct(snap.self.hp, snap.self.maxHp)}%` }"
-                  ></div>
-                </div>
-              </div>
-
-              <!-- SP Bar -->
-              <div class="space-y-0.5">
-                <div class="flex items-center justify-between text-[11px] neo-tabular">
-                  <span class="font-bold text-sky-300 font-mono">SP {{ snap.self.sp }}/{{ snap.self.maxSp }}</span>
-                  <span class="text-[11px] text-slate-400 font-mono md:hidden">
-                    ({{ snap.self.x.toFixed(0) }},{{ snap.self.y.toFixed(0) }})
+                <div
+                  class="w-5 flex items-center justify-center border-r border-amber-500/40 bg-amber-950/60 text-amber-300 hover:text-yellow-200 cursor-grab active:cursor-grabbing select-none shrink-0 text-[11px]"
+                  title="按住拖到下方 [2~7] 槽位精准放入或替换"
+                  @pointerdown="onGroundHandlePointerDown($event, ng.item)"
+                >⋮⋮</div>
+                <div
+                  class="flex-1 min-w-0 px-2 py-1 flex justify-between items-center gap-1.5 cursor-pointer"
+                  :title="bagHasEmptySlot ? '点击拾取放入空槽，或按住左侧 ⋮⋮ 拖入指定槽位' : '包裹已满：请按住左侧 ⋮⋮ 拖入 [2~7] 替换'"
+                  @click="onGroundTempClick($event, ng.item)"
+                >
+                  <span class="truncate"><b class="text-amber-300">[地]</b> {{ ng.item.name }}</span>
+                  <span class="text-[11px] text-amber-200 font-mono neo-tabular shrink-0">
+                    效{{ ng.item.effect }}/{{ formatDurability(ng.item.stack, ng.item.kind) }}
                   </span>
                 </div>
-                <div class="w-full h-2 bg-[#060911] border border-slate-700/80 rounded-xs overflow-hidden">
-                  <div
-                    class="h-full bg-gradient-to-r from-sky-500 to-cyan-300 transition-all duration-75"
-                    :style="{ width: `${pct(snap.self.sp, snap.self.maxSp)}%` }"
-                  ></div>
-                </div>
               </div>
+
+              <button
+                v-if="nearbyOpenedChestItems.length + nearbyGroundItems.length > 5"
+                class="w-full py-1 text-[11px] text-amber-200 bg-amber-950/40 border border-amber-500/50 hover:border-amber-300 rounded-xs cursor-pointer"
+                @click="openNearbyTab($event)"
+              >
+                + 打开「附近」栏查看全部 ({{ nearbyOpenedChestItems.length + nearbyGroundItems.length }} 件)
+              </button>
             </div>
           </div>
 
-          <!-- Active Weapon + Combat State Telemetry -->
-          <div class="px-2 py-1.5 rounded-xs bg-[#060a13]/90 border border-slate-700/60 space-y-1 text-xs">
-            <div class="flex items-center flex-wrap gap-1.5">
-              <span class="px-1.5 py-0.2 text-[10px] rounded-xs bg-teal-950/80 border border-teal-400/40 text-teal-200">{{ itemKindLabel(snap.self.weaponKey) }}</span>
-              <span class="font-bold text-slate-100 truncate max-w-[160px]">{{ snap.self.weaponName }}</span>
-              <span class="font-mono neo-tabular text-[#98fb98]">效{{ snap.self.weaponEffect ?? 0 }}</span>
-              <span class="font-mono neo-tabular text-amber-200">耐{{ formatDurability(snap.self.weaponStack ?? -1, snap.self.weaponKey) }}</span>
-              <span
-                v-for="fl in formatItemFlags(snap.self.weaponFlags)"
-                :key="'nwf-' + fl.code"
-                class="px-1 py-0.2 text-[10px] rounded-xs bg-slate-800/90 border border-slate-600/70 text-cyan-200"
-              >{{ fl.label }}</span>
+          <!-- Wide Desktop (2xl+ and drawer closed): Dock EnemyIntelCard beside Card A -->
+          <EnemyIntelCard
+            v-if="hoveredEnemy && !menuOpen && viewportW >= 1536"
+            :enemy="hoveredEnemy"
+            docked
+          />
+        </div>
+
+        <!-- 2. TOP-CENTER STACK: Telemetry Ribbon + Reconnect + Channel/Teleport Bar + Achievement Toasts -->
+        <div class="col-start-2 row-start-1 self-start justify-self-center w-full max-w-[780px] flex flex-col items-center gap-2 z-30">
+          <div
+            v-if="showFullTopTelemetry"
+            data-ui-panel="true"
+            class="neo-hud-frame max-w-full px-3 py-1.5 flex items-center gap-2.5 text-xs pointer-events-auto whitespace-nowrap overflow-hidden"
+          >
+            <div class="flex items-center gap-1.5 min-w-0">
+              <span class="px-1.5 py-0.5 text-[10px] font-mono rounded-xs bg-teal-950/80 border border-teal-400/40 text-teal-200 truncate max-w-[130px]" :title="activeRoomName || roomId">
+                {{ activeRoomName || roomId }}
+              </span>
+              <span class="font-bold text-slate-100 text-[13px] truncate">
+                [{{ snap.mapId }}] {{ snap.mapName }}
+                <span v-if="currentMapEntry?.gridCoord" class="font-mono text-[11px] text-teal-300/80">({{ currentMapEntry.gridCoord }})</span>
+              </span>
             </div>
 
-            <!-- Live Weapon/Buff/Movement State Row -->
-            <div
-              v-if="snap.self.weaponKey === 'WG' || snap.self.weaponKey === 'WJ' || snap.self.aimingThrow || snap.self.attackCharging || (snap.self.brickChaseLeft ?? 0) > 0 || snap.self.weaponKey === 'WD' || (snap.self.scopeFogRadiusM ?? 0) > 0.1 || snap.self.sprinting || snap.self.stealth || snap.self.superArmor"
-              class="flex flex-wrap items-center justify-between gap-1.5 text-[11px] pt-0.5 border-t border-slate-800/80"
-            >
-              <div v-if="snap.self.weaponKey === 'WG' || snap.self.weaponKey === 'WJ'" class="flex items-center gap-1.5">
-                <span class="font-bold font-mono neo-tabular" :class="snap.self.gunButtReady ? 'text-orange-300' : 'text-amber-300'">
-                  <template v-if="snap.self.reloadLeft > 0">换弹 {{ snap.self.reloadLeft.toFixed(1) }}s (-30%速)</template>
-                  <template v-else-if="snap.self.unreloadable">
-                    <template v-if="snap.self.magAmmo > 0">残弹 {{ snap.self.magAmmo }} 发 [一发·不可装填]</template>
-                    <template v-else>空仓 · 枪托近战 [不可装填]</template>
-                  </template>
-                  <template v-else-if="snap.self.gunButtReady">
-                    空仓 0/{{ snap.self.magMax }} · 枪托近战 [需{{ snap.self.requiredAmmoLabel || ammoKindLabel(snap.self.requiredAmmoKind) }}]
-                  </template>
-                  <template v-else-if="snap.self.magAmmo <= 0">
-                    空仓 0/{{ snap.self.magMax }} [可装填 {{ snap.self.requiredAmmoLabel || ammoKindLabel(snap.self.requiredAmmoKind) }}]
-                  </template>
-                  <template v-else-if="snap.self.magAmmo > snap.self.magMax">
-                    残弹 {{ snap.self.magAmmo }} (装填上限 {{ snap.self.magMax }} · {{ snap.self.requiredAmmoLabel || ammoKindLabel(snap.self.requiredAmmoKind) }})
-                  </template>
-                  <template v-else>弹药 {{ snap.self.magAmmo }}/{{ snap.self.magMax }} [{{ snap.self.requiredAmmoLabel || ammoKindLabel(snap.self.requiredAmmoKind) }}]</template>
-                </span>
+            <span class="h-3.5 w-px bg-slate-700/80 shrink-0"></span>
+
+            <div class="flex items-center gap-1.5 font-mono neo-tabular shrink-0">
+              <span class="text-amber-300 font-bold">{{ snap.restrictStage }}/{{ snap.maxRestrictStages }}禁</span>
+              <span
+                v-if="snap.matchPhase === 'duel'"
+                class="px-1.5 py-0.2 text-[11px] font-bold rounded-xs bg-rose-950/90 border border-rose-400/80 text-rose-200 animate-pulse"
+              >死斗模式</span>
+              <span
+                v-else-if="snap.matchPhase === 'combo'"
+                class="px-1.5 py-0.2 text-[11px] font-bold rounded-xs bg-amber-950/80 border border-amber-500/60 text-amber-200"
+              >连斗</span>
+              <span
+                v-else-if="snap.matchPhase === 'stop_entry'"
+                class="px-1.5 py-0.2 text-[11px] font-bold rounded-xs bg-amber-950/80 border border-amber-500/60 text-amber-200"
+              >停激活</span>
+              <span class="text-cyan-200">{{ snap.weatherName }}</span>
+              <span
+                class="px-1.5 py-0.5 text-[11px] rounded-xs border"
+                :class="snap.matchPhase === 'ended' ? 'border-rose-500/50 bg-rose-950/60 text-rose-300' : (snap.nextRestrictSec <= 20 ? 'border-amber-400/60 bg-amber-950/60 text-amber-200 animate-pulse' : 'border-slate-600/70 bg-slate-900/70 text-slate-200')"
+              >
+                {{ snap.matchPhase === 'ended' ? '已结束' : formatRestrictTime(snap.nextRestrictSec) }}
+              </span>
+            </div>
+
+            <span class="h-3.5 w-px bg-slate-700/80 hidden 2xl:inline-block shrink-0"></span>
+
+            <div class="hidden 2xl:flex items-center gap-1.5 font-mono neo-tabular text-slate-300 shrink-0">
+              <span>({{ snap.self.x.toFixed(1) }}, {{ snap.self.y.toFixed(1) }})</span>
+              <span class="text-teal-300">{{ snap.self.speedMps.toFixed(1) }} m/s</span>
+            </div>
+
+            <span class="h-3.5 w-px bg-slate-700/80 shrink-0"></span>
+
+            <div class="flex items-center gap-1.5 font-mono neo-tabular text-[11px] shrink-0">
+              <span class="w-2 h-2 rounded-full" :class="connected ? 'bg-[#98fb98]' : 'bg-amber-400 animate-pulse'"></span>
+              <span :class="connected ? 'text-emerald-300' : 'text-amber-300'">{{ connected ? 'WS' : '重连' }}</span>
+              <span class="text-slate-400">{{ rttMs > 0 ? `${rttMs}ms` : '--' }} · R{{ rollbackCount }}</span>
+            </div>
+          </div>
+
+          <!-- Auto-Reconnect Banner -->
+          <div
+            v-if="reconnecting || !connected"
+            data-ui-panel="true"
+            class="pointer-events-auto neo-hud-frame px-4 py-1.5 border-amber-400/80 bg-amber-950/90 text-amber-200 text-xs font-bold"
+          >
+            {{ reconnecting
+              ? `连接已断开，正在自动重连（第 ${reconnectAttempt} 次，角色保留 60 秒）...`
+              : '网络连接已中断（若需重新加入可点击菜单返回大厅）' }}
+          </div>
+
+          <!-- 3s+1s Teleport Progress OR Unified Supply/Loot/Shop Channel Bar -->
+          <div
+            v-if="snap.self.teleportPhase"
+            data-ui-panel="true"
+            class="pointer-events-auto neo-hud-frame px-5 py-2 border-emerald-400/70 text-center min-w-[280px]"
+          >
+            <div class="neo-eyebrow text-emerald-300 mb-0.5">SECTOR TRANSFER</div>
+            <div class="font-bold text-sm text-[#98fb98]">
+              {{ teleportPhaseLabel(snap.self.teleportPhase) }} → {{ snap.self.teleportTarget }}
+            </div>
+            <div class="text-xs text-slate-300 font-mono neo-tabular mt-0.5">
+              剩余 {{ (snap.self.teleportLeft ?? 0).toFixed(1) }}s {{ snap.self.teleportPhase === 'casting' ? '（移动或受击打断）' : '' }}
+            </div>
+          </div>
+
+          <div
+            v-else-if="snap.self.channelKind"
+            data-ui-panel="true"
+            class="pointer-events-auto neo-hud-frame px-5 py-2 border-emerald-400/70 text-center min-w-[300px]"
+          >
+            <div class="flex justify-between items-center gap-3 text-xs font-bold text-emerald-300">
+              <span>{{ snap.self.channelLabel }}</span>
+              <div class="flex items-center gap-2 shrink-0">
+                <span class="font-mono neo-tabular">{{ (snap.self.channelLeft ?? 0).toFixed(1) }}s</span>
                 <button
-                  v-if="snap.self.reloadLeft === 0 && !snap.self.unreloadable && snap.self.magAmmo < snap.self.magMax"
-                  class="dts-btn !py-0.2 !px-1.5 text-[11px]"
-                  @click="sendCmd($event, 'reload')"
-                >[R]装弹</button>
+                  type="button"
+                  class="dts-btn !py-0.2 !px-1.5 text-[10px] text-rose-200 border-rose-500/50"
+                  @click="sendCmd($event, 'cancel_channel')"
+                >[Esc] 取消</button>
               </div>
-              <span class="text-orange-300 font-bold" v-else-if="snap.self.aimingThrow">
-                🎯 {{ snap.self.weaponClass === 'wc_lob' ? `抛投 2:1 落点 ${Math.max(1.8, Math.min(12.0, (snap.self.aimDistM ?? 0) * 2)).toFixed(1)}m` : `平投引导 ${(snap.self.aimDistM ?? 0).toFixed(1)}m` }}（松手投掷）
-              </span>
-              <span class="text-amber-300 font-bold" v-else-if="snap.self.attackCharging">
-                ⚡ 蓄力 {{ Math.round((snap.self.attackChargePct ?? 0) * 100) }}%（松手出击）
-              </span>
-              <span class="text-yellow-300 font-bold" v-else-if="(snap.self.brickChaseLeft ?? 0) > 0">
-                🧱 追击 100% {{ (snap.self.brickChaseLeft ?? 0).toFixed(1) }}s
-              </span>
-              <span class="text-lime-300 font-bold" v-else-if="snap.self.weaponKey === 'WD'">
-                雷 {{ snap.self.armedMines + snap.self.pendingMines }}/{{ snap.self.maxMines }} ({{ snap.self.armedMines }}就绪 · 右键/E引爆)
-              </span>
-              <span class="text-sky-300 font-bold" v-else-if="(snap.self.scopeFogRadiusM ?? 0) > 0.1">
-                🔭 窥视镜 1.0m（移速-30%·受击+30%）
-              </span>
-              <span class="text-orange-300 font-bold" v-else-if="snap.self.sprinting">
-                ⚡ 疾跑加速中
-              </span>
-
-              <span class="text-lime-300 font-bold" v-if="snap.self.stealth">👁 潜行隐身中</span>
-              <span class="text-yellow-300 font-bold" v-else-if="snap.self.superArmor">🛡 霸体中</span>
+            </div>
+            <div class="w-full h-2 bg-[#060911] border border-teal-400/35 rounded-xs mt-1.5 overflow-hidden">
+              <div
+                class="h-full bg-gradient-to-r from-emerald-500 to-teal-300 transition-all duration-75"
+                :style="{ width: `${Math.round((snap.self.channelPct ?? 0) * 100)}%` }"
+              ></div>
+            </div>
+            <div class="text-[11px] text-slate-400 mt-1">
+              {{ snap.self.channelCanMove ? '可边移动边读条｜攻击 / 受击将打断' : '移动 / 攻击 / 受击将打断读条' }}
             </div>
           </div>
 
-          <!-- Injuries, Ailments & Club Buff Pills -->
+          <!-- Achievement Unlock Toast Stack (always clear of radar and drawer) -->
           <div
-            v-if="snap.self.injuries || snap.self.ailments || (snap.self.buffTimers?.c2_annihil ?? 0) > 0 || (snap.self.buffTimers?.c4_steady ?? 0) > 0"
-            class="flex flex-wrap gap-1.5 text-[11px]"
+            v-if="achievementToasts.length > 0"
+            class="flex flex-col items-center gap-1.5 max-w-sm pointer-events-none"
           >
-            <span
-              v-for="inj in (snap.self.injuries || '').split('')"
-              :key="'ni-' + inj"
-              class="px-1.5 py-0.2 rounded-xs bg-amber-950/90 border border-amber-500/70 text-amber-200 font-bold"
-            >{{ injuryTagLabel(inj) }}</span>
-            <span
-              v-for="ail in (snap.self.ailments || '').split('')"
-              :key="'na-' + ail"
-              class="px-1.5 py-0.2 rounded-xs bg-purple-950/90 border border-fuchsia-500/70 text-fuchsia-200 font-bold"
-            >{{ ailmentTagLabel(ail) }}</span>
-            <span
-              v-if="(snap.self.buffTimers?.c2_annihil ?? 0) > 0"
-              class="px-1.5 py-0.2 rounded-xs bg-rose-950/90 border border-rose-500 text-rose-200 font-mono"
-            >歼灭 {{ snap.self.buffTimers?.c2_annihil?.toFixed(0) }}s</span>
-            <span
-              v-if="(snap.self.buffTimers?.c4_steady ?? 0) > 0"
-              class="px-1.5 py-0.2 rounded-xs bg-emerald-950/90 border border-emerald-500 text-emerald-200 font-mono"
-            >静息 +{{ ((snap.self.buffTimers?.c4_steady ?? 0) * 100).toFixed(0) }}%</span>
-          </div>
-
-          <!-- Attached Quick Action Micro-Toolbar -->
-          <div class="flex flex-wrap items-center gap-1.5 pt-0.5 text-xs">
-            <button class="dts-btn !py-1 !px-2 text-xs" @click="sendCmd($event, 'stance_cycle')">
-              [Ctrl] <b class="text-[#98fb98]">{{ stanceLabel(snap.self.stance) }}</b>
-            </button>
-            <button class="dts-btn !py-1 !px-2 text-xs" :class="{ active: menuOpen }" @click="toggleMenu($event)">
-              [Tab] 战术背包
-            </button>
-            <button
-              v-if="(snap.self.skillPoints ?? 0) > 0"
-              class="dts-btn active !py-1 !px-2 text-xs text-[#98fb98]"
-              @click="openSkillsTab($event)"
+            <div
+              v-for="toast in achievementToasts"
+              :key="toast.id"
+              class="neo-hud-frame px-4 py-2 border-amber-400/90 bg-[#1a1408]/95 shadow-lg shadow-black/60 text-left space-y-0.5"
             >
-              ✦ 技能点 {{ snap.self.skillPoints }}
-            </button>
-            <button v-if="nearbyCount > 0" class="dts-btn active !py-1 !px-2 text-xs" @click="openNearbyTab($event)">
-              [F] 附近 ({{ nearbyCount }})
-            </button>
-            <button class="dts-btn !py-1 !px-2 text-xs text-slate-200 ml-auto" @click="openSystemMenu($event)">
-              ☰ 菜单 [Esc]
-            </button>
+              <div class="text-[11px] font-bold tracking-wider uppercase text-amber-300 flex items-center gap-1.5">
+                <span>★ 成就进度达成</span>
+              </div>
+              <div class="text-xs text-slate-100 leading-snug">{{ toast.text }}</div>
+            </div>
           </div>
         </div>
 
-        <!-- Card B: Dynamic Nearby Loot & Chest Drawer (Only visible when nearbyQuickCount > 0) -->
+        <!-- 3. TOP-RIGHT: Framed Tactical Radar & Zoom Controls (auto-compacts when RightMenu opens on <2xl) -->
         <div
-          v-if="nearbyQuickCount > 0"
           data-ui-panel="true"
-          class="pointer-events-auto neo-hud-frame w-[296px] p-2.5 space-y-1.5 border-amber-400/50"
+          class="col-start-3 row-start-1 self-start justify-self-end pointer-events-auto neo-hud-frame transition-all duration-150"
+          :class="compactHud ? 'p-2 w-[178px] space-y-1.5' : 'p-2.5 w-[220px] space-y-2'"
         >
-          <div class="flex items-center justify-between text-[11px]">
-            <span class="text-amber-300 font-bold">附近战利品 ({{ nearbyQuickCount }}) · 可拖入 2~7</span>
-            <button
-              class="text-teal-300 hover:text-teal-200 underline cursor-pointer"
-              @click="openNearbyTab($event)"
-            >附近全览</button>
+          <div class="flex items-center gap-2">
+            <img
+              :src="`/img/location/${snap.mapId}.jpg`"
+              alt="map"
+              class="object-cover rounded-xs border border-teal-400/40 shrink-0"
+              :class="compactHud ? 'w-9 h-7' : 'w-11 h-8'"
+            />
+            <div class="min-w-0 flex-1">
+              <div class="neo-eyebrow text-[9px] truncate">
+                RADAR {{ currentMapEntry?.gridCoord ? `// ${currentMapEntry.gridCoord}` : '// 90M' }}
+              </div>
+              <div class="text-slate-100 font-bold text-xs truncate">{{ snap.mapName }}</div>
+              <div class="text-[11px] font-mono neo-tabular text-amber-300 truncate">
+                {{ snap.restrictStage }}/{{ snap.maxRestrictStages }}禁 · {{ snap.matchPhase === 'ended' ? '结束' : formatRestrictTime(snap.nextRestrictSec) }}
+              </div>
+            </div>
           </div>
 
-          <button
-            v-if="nearbyUnopenedChest"
-            class="w-full py-1 px-2 text-left text-xs rounded-xs border border-[#98fb98]/75 bg-emerald-950/60 hover:border-[#98fb98] text-[#98fb98] font-bold flex items-center justify-between cursor-pointer"
-            @click="onQuickOpenChest($event)"
+          <TacticalRadar ref="neoRadarRef" neo :size="neoRadarSize" />
+
+          <div class="text-[11px] text-slate-300 flex justify-between items-center gap-1">
+            <span class="font-mono text-slate-400">镜头</span>
+            <div class="flex items-center gap-1">
+              <button class="dts-btn !py-0.2 !px-1.5 text-xs" @click="doZoom($event, -4)">-</button>
+              <button class="dts-btn !py-0.2 !px-1.5 text-[11px] font-mono neo-tabular" @click="doZoomReset($event)">{{ zoomPct }}%</button>
+              <button class="dts-btn !py-0.2 !px-1.5 text-xs" @click="doZoom($event, 4)">+</button>
+            </div>
+          </div>
+
+          <div
+            v-if="!showFullTopTelemetry"
+            class="text-[10px] font-mono neo-tabular text-slate-400 flex items-center justify-between pt-1 border-t border-slate-800/80"
           >
-            <span>[F] 开启{{ (nearbyUnopenedChest.tier || 'large') === 'large' ? '稀有宝箱' : '小型补给箱' }}</span>
-            <span class="text-[11px] font-mono text-amber-200">
-              {{ (nearbyUnopenedChest.tier || 'large') === 'large' ? '-10体力' : `${nearbyUnopenedChest.itemCount ?? 0}格` }}
+            <span class="inline-flex items-center gap-1">
+              <span class="w-1.5 h-1.5 rounded-full" :class="connected ? 'bg-[#98fb98]' : 'bg-amber-400 animate-pulse'"></span>
+              <span :class="connected ? 'text-emerald-300' : 'text-amber-300'">{{ connected ? 'WS' : '重连' }}</span>
+              <span>{{ rttMs > 0 ? `${rttMs}ms` : '--' }}</span>
             </span>
-          </button>
-
-          <div
-            v-for="ci in nearbyOpenedChestItems.slice(0, 4)"
-            :key="'nct-' + ci.chestId + '-' + ci.item.slot"
-            class="rounded-xs border border-cyan-400/75 bg-[#0c1a24]/95 hover:border-cyan-200 text-cyan-100 flex items-stretch gap-1 text-xs"
-          >
-            <div
-              class="w-5 flex items-center justify-center border-r border-cyan-500/40 bg-cyan-950/60 text-amber-300 hover:text-yellow-200 cursor-grab active:cursor-grabbing select-none shrink-0 text-[11px]"
-              title="按住拖到下方 [2~7] 槽位精准放入或替换"
-              @pointerdown="onChestHandlePointerDown($event, ci.chestId, ci.item)"
-            >⋮⋮</div>
-            <div
-              class="flex-1 min-w-0 px-2 py-1 flex justify-between items-center gap-1.5 cursor-pointer"
-              :title="bagHasEmptySlot ? '点击拿取放入空槽，或按住左侧 ⋮⋮ 拖入指定槽位' : '包裹已满：请按住左侧 ⋮⋮ 拖入 [2~7] 替换'"
-              @click="onChestTempClick($event, ci.chestId, ci.item)"
-            >
-              <span class="truncate"><b class="text-cyan-300">[箱]</b> {{ ci.item.name }}</span>
-              <span class="text-[11px] text-amber-200 font-mono neo-tabular shrink-0">
-                效{{ ci.item.effect }}/{{ formatDurability(ci.item.stack, ci.item.kind) }}
-              </span>
-            </div>
-          </div>
-
-          <div
-            v-for="ng in nearbyGroundItems.slice(0, Math.max(1, 5 - Math.min(4, nearbyOpenedChestItems.length)))"
-            :key="'ngt-' + ng.item.id"
-            class="rounded-xs border border-amber-400/80 bg-[#231908]/95 hover:border-yellow-300 text-amber-100 flex items-stretch gap-1 text-xs"
-          >
-            <div
-              class="w-5 flex items-center justify-center border-r border-amber-500/40 bg-amber-950/60 text-amber-300 hover:text-yellow-200 cursor-grab active:cursor-grabbing select-none shrink-0 text-[11px]"
-              title="按住拖到下方 [2~7] 槽位精准放入或替换"
-              @pointerdown="onGroundHandlePointerDown($event, ng.item)"
-            >⋮⋮</div>
-            <div
-              class="flex-1 min-w-0 px-2 py-1 flex justify-between items-center gap-1.5 cursor-pointer"
-              :title="bagHasEmptySlot ? '点击拾取放入空槽，或按住左侧 ⋮⋮ 拖入指定槽位' : '包裹已满：请按住左侧 ⋮⋮ 拖入 [2~7] 替换'"
-              @click="onGroundTempClick($event, ng.item)"
-            >
-              <span class="truncate"><b class="text-amber-300">[地]</b> {{ ng.item.name }}</span>
-              <span class="text-[11px] text-amber-200 font-mono neo-tabular shrink-0">
-                效{{ ng.item.effect }}/{{ formatDurability(ng.item.stack, ng.item.kind) }}
-              </span>
-            </div>
-          </div>
-
-          <button
-            v-if="nearbyOpenedChestItems.length + nearbyGroundItems.length > 5"
-            class="w-full py-1 text-[11px] text-amber-200 bg-amber-950/40 border border-amber-500/50 hover:border-amber-300 rounded-xs cursor-pointer"
-            @click="openNearbyTab($event)"
-          >
-            + 打开「附近」栏查看全部 ({{ nearbyOpenedChestItems.length + nearbyGroundItems.length }} 件)
-          </button>
-        </div>
-        </div>
-
-        <EnemyIntelCard v-if="hoveredEnemy" :enemy="hoveredEnemy" docked />
-      </div>
-
-      <!-- Top-Right: Framed Tactical Radar & Zoom Controls -->
-      <div
-        v-if="snap"
-        data-ui-panel="true"
-        class="neo-hud-frame fixed top-3 z-20 p-2.5 w-[224px] space-y-2 transition-all duration-150"
-        :class="menuOpen ? 'right-[calc(min(48vw,600px)+12px)]' : 'right-3'"
-      >
-        <div class="flex items-center gap-2.5">
-          <img :src="`/img/location/${snap.mapId}.jpg`" alt="map" class="w-11 h-8 object-cover rounded-xs border border-teal-400/40 shrink-0" />
-          <div class="min-w-0 flex-1">
-            <div class="neo-eyebrow text-[9px]">TACTICAL RADAR // 90M</div>
-            <div class="text-slate-100 font-bold text-xs truncate">{{ snap.mapName }}</div>
-            <div class="text-[10px] font-mono neo-tabular text-amber-300">
-              {{ snap.restrictStage }}/{{ snap.maxRestrictStages }}禁 · {{ snap.matchPhase === 'ended' ? '结束' : formatRestrictTime(snap.nextRestrictSec) }}
-            </div>
+            <span>{{ snap.weatherName }}</span>
           </div>
         </div>
 
-        <TacticalRadar ref="neoRadarRef" neo :size="198" />
-
-        <div class="text-[11px] text-slate-300 flex justify-between items-center">
-          <span class="font-mono text-slate-400">镜头 [-/+]</span>
-          <div class="flex items-center gap-1">
-            <button class="dts-btn !py-0.2 !px-1.5 text-xs" @click="doZoom($event, -4)">-</button>
-            <button class="dts-btn !py-0.2 !px-1.5 text-[11px] font-mono neo-tabular" @click="doZoomReset($event)">{{ zoomPct }}%</button>
-            <button class="dts-btn !py-0.2 !px-1.5 text-xs" @click="doZoom($event, 4)">+</button>
-          </div>
-        </div>
-      </div>
-
-      <!-- Bottom-Center Unified Dual-Tier Command Dock: Skills Row + Horizontal Loadout [1 & 2..7] -->
-      <div
-        v-if="snap"
-        class="fixed bottom-3 z-20 transition-all duration-150 flex flex-col items-center gap-1.5 pointer-events-none"
-        :class="menuOpen ? 'left-[calc((100vw-min(48vw,600px))/2)] -translate-x-1/2' : 'left-1/2 -translate-x-1/2'"
-      >
-        <!-- Tier 1: Club Skills & Special Action Strip -->
+        <!-- 4. BOTTOM-CENTER: Unified Dual-Tier Command Dock (Skills Row + Horizontal Loadout [1 & 2..7]) -->
         <div
-          v-if="activeClub"
-          data-ui-panel="true"
-          class="pointer-events-auto neo-hud-frame px-2 py-1.5 flex items-center gap-1.5"
+          class="row-start-3 self-end flex flex-col items-center gap-1.5 pointer-events-none"
+          :class="[
+            compactHud ? 'col-start-1 col-span-3 justify-self-center' : 'col-start-1 col-span-2 justify-self-center',
+            !compactHud && !menuOpen ? '2xl:pl-[260px]' : '',
+          ]"
         >
+          <!-- Tier 1: Club Skills / No-Club Prompt & Standalone Action Strip -->
           <div
-            class="px-2 py-1 rounded-xs border text-center min-w-[66px]"
-            :class="!snap.self.weaponMatched ? 'border-slate-700 bg-[#0b0e14] opacity-55' : snap.self.mobilityCd > 0 ? 'border-slate-600 bg-[#0d111a]' : 'border-teal-500/45 bg-teal-950/35'"
+            v-if="showNeoTier1"
+            data-ui-panel="true"
+            class="pointer-events-auto neo-hud-frame px-2 py-1.5 flex flex-wrap items-center justify-center gap-1.5 max-w-full"
           >
-            <div class="text-[10px] font-mono text-slate-400">Shift</div>
-            <div class="text-xs font-bold text-slate-100 truncate max-w-[74px]">{{ activeClub.mobility.name }}</div>
-            <div class="text-[10px] font-mono neo-tabular" :class="snap.self.mobilityCd > 0 ? 'text-amber-300' : 'text-[#98fb98]'">
-              {{ snap.self.mobilityCd > 0 ? `${snap.self.mobilityCd.toFixed(1)}s` : '就绪' }}
-            </div>
-          </div>
-
-          <button
-            v-if="activeClub.active?.id"
-            type="button"
-            class="px-2 py-1 rounded-xs border text-center min-w-[66px] cursor-pointer transition-colors"
-            :class="!snap.self.weaponMatched ? 'border-slate-700 bg-[#0b0e14] opacity-55' : snap.self.activeCd > 0 ? 'border-slate-600 bg-[#0d111a]' : 'border-teal-500/45 bg-teal-950/35 hover:border-teal-300'"
-            @click="clickClubActive($event)"
-          >
-            <div class="text-[10px] font-mono text-slate-400">E</div>
-            <div class="text-xs font-bold text-slate-100 truncate max-w-[74px]">{{ activeClub.active.name }}</div>
-            <div class="text-[10px] font-mono neo-tabular" :class="snap.self.activeCd > 0 ? 'text-amber-300' : 'text-[#98fb98]'">
-              {{ snap.self.activeCd > 0 ? `${snap.self.activeCd.toFixed(1)}s` : '就绪' }}
-            </div>
-          </button>
-
-          <div class="h-8 w-px bg-teal-400/20 mx-0.5"></div>
-
-          <button
-            v-for="item in hotbarTreeSlots"
-            :key="'nh-' + item.key"
-            class="px-2 py-1 rounded-xs border text-center min-w-[74px] cursor-pointer transition-colors"
-            :class="skillBarSlotClass(item)"
-            @click="handleHotbarClick($event, item)"
-          >
-            <div class="text-[10px] font-mono flex justify-between gap-1 text-slate-300">
-              <span class="font-bold text-cyan-300">[{{ item.key }}]</span>
-              <span v-if="item.skill?.rageCost" :class="(snap.self.rage ?? 0) >= item.skill.rageCost ? 'text-rose-300' : 'text-slate-500'">{{ item.skill.rageCost }}怒</span>
-              <span v-else-if="item.skill?.maxUses" class="text-amber-300">{{ Math.max(0, item.skill.maxUses - (snap.self.skillUses?.[item.skill.id] ?? 0)) }}次</span>
-            </div>
-            <div class="text-xs font-bold truncate max-w-[82px]" :class="item.needsBranchChoice ? 'text-amber-300' : 'text-slate-100'">
-              {{ item.needsBranchChoice ? '抉择路线' : (item.skill?.name ?? '--') }}
-            </div>
-            <div class="text-[10px] font-mono neo-tabular" :class="hotbarSubTextClass(item)">
-              {{ hotbarSubText(item) }}
-            </div>
-          </button>
-
-          <button
-            v-if="quickSwitchSkill"
-            class="px-2 py-1 rounded-xs border border-cyan-500/60 bg-cyan-950/35 hover:border-cyan-300 text-center cursor-pointer"
-            @click="clickQuickSwitch($event, quickSwitchSkill.id)"
-          >
-            <div class="text-[10px] text-cyan-300 font-bold">{{ quickSwitchSkill.name }}</div>
-            <div class="text-[11px] font-mono text-amber-200">{{ quickSwitchLabel(quickSwitchSkill.id) }}</div>
-          </button>
-
-          <button
-            v-if="equippedSongCardHud"
-            class="px-2 py-1 rounded-xs border border-fuchsia-500/70 bg-fuchsia-950/35 hover:border-fuchsia-300 text-center cursor-pointer"
-            :disabled="(snap?.self.singCd ?? 0) > 0 || (snap?.self.ss ?? 0) < (equippedSongCardHud.effect || 1)"
-            @click="clickSingHud($event)"
-          >
-            <div class="text-[10px] text-fuchsia-300 font-bold truncate max-w-[84px]">♪ {{ equippedSongCardHud.name }}</div>
-            <div class="text-[11px] font-mono neo-tabular" :class="(snap?.self.singCd ?? 0) > 0 ? 'text-amber-300' : 'text-fuchsia-200'">
-              {{ (snap?.self.singCd ?? 0) > 0 ? `${(snap?.self.singCd ?? 0).toFixed(1)}s` : `歌唱 -${equippedSongCardHud.effect}` }}
-            </div>
-          </button>
-
-          <button
-            v-if="snap?.self.weaponFlags?.includes('j')"
-            class="px-2 py-1 rounded-xs border bg-[#0d1924] text-center cursor-pointer"
-            :class="equippedWepChangeHud && !equippedWepChangeHud.reversible ? 'border-amber-500/70 hover:border-amber-300' : 'border-cyan-500/70 hover:border-cyan-300'"
-            :title="equippedWepChangeHud ? (equippedWepChangeHud.reversible ? `切换为「${equippedWepChangeHud.result.name}」（可循环切换）` : `不可逆素材化：转为「${equippedWepChangeHud.result.name}」（不可逆转回原卡）`) : '切换当前多重武器形态'"
-            @click="clickWeaponSwapHud($event)"
-          >
-            <div class="text-[10px] font-bold" :class="equippedWepChangeHud && !equippedWepChangeHud.reversible ? 'text-amber-300' : 'text-cyan-300'">
-              {{ equippedWepChangeHud && !equippedWepChangeHud.reversible ? '不可逆素材化' : '多重形态' }}
-            </div>
-            <div class="text-[11px] font-mono text-amber-200">
-              {{ equippedWepChangeHud && !equippedWepChangeHud.reversible ? '转为素材' : '点击切换' }}
-            </div>
-          </button>
-
-          <button
-            v-if="snap?.self.weaponKey === 'WD' || ((snap?.self.armedMines ?? 0) + (snap?.self.pendingMines ?? 0)) > 0"
-            class="px-2 py-1 rounded-xs border border-orange-500/75 bg-orange-950/45 hover:border-orange-300 text-center cursor-pointer"
-            title="鼠标右键或点击起爆已部署爆炸物"
-            @click="sendCmd($event, 'detonate')"
-          >
-            <div class="text-[10px] text-orange-300 font-bold">[右键] 起爆</div>
-            <div class="text-[11px] font-mono neo-tabular text-amber-200">{{ snap?.self.armedMines ?? 0 }} 枚就绪</div>
-          </button>
-        </div>
-
-        <!-- Tier 2: Horizontal 7-Slot Loadout Bar (Slot 1 Weapon + Slots 2..7 Bag) -->
-        <div
-          data-ui-panel="true"
-          class="pointer-events-auto neo-hud-frame px-2 py-1.5 flex items-stretch gap-1.5"
-        >
-          <!-- [1] Equipped Primary Weapon Drop-Zone -->
-          <div
-            data-drop-zone="weapon"
-            class="w-[86px] xl:w-[98px] rounded-xs border px-2 py-1 flex flex-col justify-between transition-colors"
-            :class="weaponSlotDropClass"
-          >
-            <div class="flex items-center justify-between text-[10px] font-mono">
-              <span class="px-1 bg-teal-950/90 text-[#98fb98] border border-teal-400/40 rounded-xs font-bold">1</span>
-              <span class="text-teal-300/80">{{ weaponShortLabel(snap.self.weaponKey) }}</span>
-            </div>
-            <div class="text-[12px] font-bold text-[#98fb98] truncate mt-0.5" :title="snap.self.weaponName">
-              {{ snap.self.weaponName }}
-            </div>
-            <div class="text-[10px] font-mono neo-tabular text-amber-200 truncate">
-              效{{ snap.self.weaponEffect ?? 0 }}/耐{{ formatDurability(snap.self.weaponStack ?? -1, snap.self.weaponKey) }}
-            </div>
-          </div>
-
-          <div class="w-px bg-teal-400/20 my-0.5"></div>
-
-          <!-- [2..7] Fixed 6-Slot Bag Grid -->
-          <div
-            v-for="slotNum in [2, 3, 4, 5, 6, 7]"
-            :key="'nb-' + slotNum"
-            data-drop-zone="bag"
-            :data-slot="slotNum"
-            @pointerdown="onHotbarSlotPointerDown($event, slotNum)"
-            class="w-[78px] xl:w-[92px] rounded-xs border flex flex-col justify-between transition-colors overflow-hidden"
-            :class="hotbarSlotClass(slotNum)"
-          >
-            <div class="flex items-center justify-between px-1.5 py-0.5 border-b border-slate-800/80 bg-[#060911]/80 text-[10px] font-mono">
-              <span class="font-bold" :class="bagItemAt(slotNum) ? 'text-sky-300' : 'text-slate-600'">[{{ slotNum }}]</span>
-              <span
-                v-if="bagItemAt(slotNum)"
-                class="px-1 text-slate-400 hover:text-[#98fb98] cursor-grab active:cursor-grabbing select-none"
-                title="按住拖动到其它槽位、地图(丢弃)或右侧背包"
-                @pointerdown="onHotbarHandlePointerDown($event, slotNum)"
-              >⋮⋮</span>
-              <span v-else class="text-slate-700">·</span>
-            </div>
-
-            <div class="px-1.5 py-1 flex-1 flex flex-col justify-between cursor-pointer min-w-0">
-              <template v-if="bagItemAt(slotNum)">
-                <div class="text-[11px] font-bold text-slate-100 truncate" :title="bagItemAt(slotNum)!.name">
-                  {{ bagItemAt(slotNum)!.name }}
+            <template v-if="activeClub">
+              <div
+                class="px-2 py-1 rounded-xs border text-center min-w-[64px]"
+                :class="!snap.self.weaponMatched ? 'border-slate-700 bg-[#0b0e14] opacity-55' : snap.self.mobilityCd > 0 ? 'border-slate-600 bg-[#0d111a]' : 'border-teal-500/45 bg-teal-950/35'"
+              >
+                <div class="text-[10px] font-mono text-slate-400">Shift</div>
+                <div class="text-xs font-bold text-slate-100 truncate max-w-[72px]">{{ activeClub.mobility.name }}</div>
+                <div class="text-[10px] font-mono neo-tabular" :class="snap.self.mobilityCd > 0 ? 'text-amber-300' : 'text-[#98fb98]'">
+                  {{ snap.self.mobilityCd > 0 ? `${snap.self.mobilityCd.toFixed(1)}s` : '就绪' }}
                 </div>
-                <div
-                  v-if="bagItemAt(slotNum)!.isEquipment"
-                  class="text-[10px] text-amber-300 font-mono neo-tabular truncate"
-                >效{{ bagItemAt(slotNum)!.effect }}/耐{{ formatDurability(bagItemAt(slotNum)!.stack, bagItemAt(slotNum)!.kind) }}</div>
-                <div
-                  v-else-if="bagItemAt(slotNum)!.isAmmo"
-                  class="text-[10px] text-amber-300 font-mono neo-tabular truncate"
-                >{{ ammoKindLabel(bagItemAt(slotNum)!.kind) }} ×{{ formatDurability(bagItemAt(slotNum)!.stack) }}</div>
-                <div
-                  v-else
-                  class="text-[10px] text-emerald-300 font-mono neo-tabular truncate"
-                >效{{ bagItemAt(slotNum)!.effect }} ×{{ formatDurability(bagItemAt(slotNum)!.stack) }}</div>
+              </div>
+
+              <button
+                v-if="activeClub.active?.id"
+                type="button"
+                class="px-2 py-1 rounded-xs border text-center min-w-[64px] cursor-pointer transition-colors"
+                :class="!snap.self.weaponMatched ? 'border-slate-700 bg-[#0b0e14] opacity-55' : snap.self.activeCd > 0 ? 'border-slate-600 bg-[#0d111a]' : 'border-teal-500/45 bg-teal-950/35 hover:border-teal-300'"
+                @click="clickClubActive($event)"
+              >
+                <div class="text-[10px] font-mono text-slate-400">E</div>
+                <div class="text-xs font-bold text-slate-100 truncate max-w-[72px]">{{ activeClub.active.name }}</div>
+                <div class="text-[10px] font-mono neo-tabular" :class="snap.self.activeCd > 0 ? 'text-amber-300' : 'text-[#98fb98]'">
+                  {{ snap.self.activeCd > 0 ? `${snap.self.activeCd.toFixed(1)}s` : '就绪' }}
+                </div>
+              </button>
+
+              <div class="h-8 w-px bg-teal-400/20 mx-0.5"></div>
+
+              <button
+                v-for="item in hotbarTreeSlots"
+                :key="'nh-' + item.key"
+                class="px-2 py-1 rounded-xs border text-center min-w-[72px] cursor-pointer transition-colors"
+                :class="skillBarSlotClass(item)"
+                @click="handleHotbarClick($event, item)"
+              >
+                <div class="text-[10px] font-mono flex justify-between gap-1 text-slate-300">
+                  <span class="font-bold text-cyan-300">[{{ item.key }}]</span>
+                  <span v-if="item.skill?.rageCost" :class="(snap.self.rage ?? 0) >= item.skill.rageCost ? 'text-rose-300' : 'text-slate-500'">{{ item.skill.rageCost }}怒</span>
+                  <span v-else-if="item.skill?.maxUses" class="text-amber-300">{{ Math.max(0, item.skill.maxUses - (snap.self.skillUses?.[item.skill.id] ?? 0)) }}次</span>
+                </div>
+                <div class="text-xs font-bold truncate max-w-[80px]" :class="item.needsBranchChoice ? 'text-amber-300' : 'text-slate-100'">
+                  {{ item.needsBranchChoice ? '抉择路线' : (item.skill?.name ?? '--') }}
+                </div>
+                <div class="text-[10px] font-mono neo-tabular" :class="hotbarSubTextClass(item)">
+                  {{ hotbarSubText(item) }}
+                </div>
+              </button>
+
+              <button
+                v-if="quickSwitchSkill"
+                class="px-2 py-1 rounded-xs border border-cyan-500/60 bg-cyan-950/35 hover:border-cyan-300 text-center cursor-pointer"
+                @click="clickQuickSwitch($event, quickSwitchSkill.id)"
+              >
+                <div class="text-[10px] text-cyan-300 font-bold">{{ quickSwitchSkill.name }}</div>
+                <div class="text-[11px] font-mono text-amber-200">{{ quickSwitchLabel(quickSwitchSkill.id) }}</div>
+              </button>
+            </template>
+
+            <div v-else class="flex items-center gap-2 px-1 py-0.5 text-xs">
+              <span class="text-slate-300">尚未挂载社团</span>
+              <button type="button" class="dts-btn active !py-0.5 !px-2 text-xs" @click="openSkillsTab($event)">
+                打开 [M] 技能页下拉挂载
+              </button>
+            </div>
+
+            <button
+              v-if="equippedSongCardHud"
+              class="px-2 py-1 rounded-xs border border-fuchsia-500/70 bg-fuchsia-950/35 hover:border-fuchsia-300 text-center cursor-pointer disabled:opacity-50"
+              :disabled="(snap?.self.singCd ?? 0) > 0 || (snap?.self.ss ?? 0) < (equippedSongCardHud.effect || 1)"
+              @click="clickSingHud($event)"
+            >
+              <div class="text-[10px] text-fuchsia-300 font-bold truncate max-w-[84px]">♪ {{ equippedSongCardHud.name }}</div>
+              <div class="text-[11px] font-mono neo-tabular" :class="(snap?.self.singCd ?? 0) > 0 ? 'text-amber-300' : 'text-fuchsia-200'">
+                {{ (snap?.self.singCd ?? 0) > 0 ? `${(snap?.self.singCd ?? 0).toFixed(1)}s` : `歌唱 -${equippedSongCardHud.effect}` }}
+              </div>
+            </button>
+
+            <button
+              v-if="snap?.self.weaponFlags?.includes('j')"
+              class="px-2 py-1 rounded-xs border bg-[#0d1924] text-center cursor-pointer"
+              :class="equippedWepChangeHud && !equippedWepChangeHud.reversible ? 'border-amber-500/70 hover:border-amber-300' : 'border-cyan-500/70 hover:border-cyan-300'"
+              :title="equippedWepChangeHud ? (equippedWepChangeHud.reversible ? `切换为「${equippedWepChangeHud.result.name}」（可循环切换）` : `不可逆素材化：转为「${equippedWepChangeHud.result.name}」（不可逆转回原卡）`) : '切换当前多重武器形态'"
+              @click="clickWeaponSwapHud($event)"
+            >
+              <div class="text-[10px] font-bold" :class="equippedWepChangeHud && !equippedWepChangeHud.reversible ? 'text-amber-300' : 'text-cyan-300'">
+                {{ equippedWepChangeHud && !equippedWepChangeHud.reversible ? '不可逆素材化' : '多重形态' }}
+              </div>
+              <div class="text-[11px] font-mono text-amber-200">
+                {{ equippedWepChangeHud && !equippedWepChangeHud.reversible ? '转为素材' : '点击切换' }}
+              </div>
+            </button>
+
+            <button
+              v-if="snap?.self.weaponKey === 'WD' || ((snap?.self.armedMines ?? 0) + (snap?.self.pendingMines ?? 0)) > 0"
+              class="px-2 py-1 rounded-xs border border-orange-500/75 bg-orange-950/45 hover:border-orange-300 text-center cursor-pointer"
+              title="鼠标右键或点击起爆已部署爆炸物"
+              @click="sendCmd($event, 'detonate')"
+            >
+              <div class="text-[10px] text-orange-300 font-bold">[右键] 起爆</div>
+              <div class="text-[11px] font-mono neo-tabular text-amber-200">{{ snap?.self.armedMines ?? 0 }} 枚就绪</div>
+            </button>
+          </div>
+
+          <!-- Tier 2: Horizontal 7-Slot Loadout Bar (Slot 1 Weapon + Slots 2..7 Bag) -->
+          <div
+            data-ui-panel="true"
+            class="pointer-events-auto neo-hud-frame px-2 py-1.5 flex items-stretch gap-1.5 max-w-full"
+          >
+            <!-- [1] Equipped Primary Weapon Drop-Zone -->
+            <div
+              data-drop-zone="weapon"
+              class="rounded-xs border px-2 py-1 flex flex-col justify-between transition-colors shrink-0"
+              :class="[
+                weaponSlotDropClass,
+                compactHud ? 'w-[76px]' : 'w-[84px] xl:w-[92px] 2xl:w-[98px]',
+              ]"
+            >
+              <div class="flex items-center justify-between text-[10px] font-mono">
+                <span class="px-1 bg-teal-950/90 text-[#98fb98] border border-teal-400/40 rounded-xs font-bold">1</span>
+                <span class="text-teal-300/80">{{ weaponShortLabel(snap.self.weaponKey) }}</span>
+              </div>
+              <div class="text-[12px] font-bold text-[#98fb98] truncate mt-0.5" :title="snap.self.weaponName">
+                {{ snap.self.weaponName }}
+              </div>
+              <div class="text-[10px] font-mono neo-tabular text-amber-200 truncate">
+                效{{ snap.self.weaponEffect ?? 0 }}/耐{{ formatDurability(snap.self.weaponStack ?? -1, snap.self.weaponKey) }}
+              </div>
+            </div>
+
+            <div class="w-px bg-teal-400/20 my-0.5"></div>
+
+            <!-- [2..7] Fixed 6-Slot Bag Grid -->
+            <div
+              v-for="slotNum in [2, 3, 4, 5, 6, 7]"
+              :key="'nb-' + slotNum"
+              data-drop-zone="bag"
+              :data-slot="slotNum"
+              @pointerdown="onHotbarSlotPointerDown($event, slotNum)"
+              class="rounded-xs border flex flex-col justify-between transition-colors overflow-hidden shrink-0"
+              :class="[
+                hotbarSlotClass(slotNum),
+                compactHud ? 'w-[66px]' : 'w-[72px] xl:w-[82px] 2xl:w-[92px]',
+              ]"
+            >
+              <div class="flex items-center justify-between px-1.5 py-0.5 border-b border-slate-800/80 bg-[#060911]/80 text-[10px] font-mono">
+                <span class="font-bold" :class="bagItemAt(slotNum) ? 'text-sky-300' : 'text-slate-600'">[{{ slotNum }}]</span>
+                <span
+                  v-if="bagItemAt(slotNum)"
+                  class="px-1 text-slate-400 hover:text-[#98fb98] cursor-grab active:cursor-grabbing select-none"
+                  title="按住拖动到其它槽位、地图(丢弃)或右侧背包"
+                  @pointerdown="onHotbarHandlePointerDown($event, slotNum)"
+                >⋮⋮</span>
+                <span v-else class="text-slate-700">·</span>
+              </div>
+
+              <div class="px-1.5 py-1 flex-1 flex flex-col justify-between cursor-pointer min-w-0">
+                <template v-if="bagItemAt(slotNum)">
+                  <div class="text-[11px] font-bold text-slate-100 truncate" :title="bagItemAt(slotNum)!.name">
+                    {{ bagItemAt(slotNum)!.name }}
+                  </div>
+                  <div
+                    v-if="bagItemAt(slotNum)!.isEquipment"
+                    class="text-[10px] text-amber-300 font-mono neo-tabular truncate"
+                  >效{{ bagItemAt(slotNum)!.effect }}/耐{{ formatDurability(bagItemAt(slotNum)!.stack, bagItemAt(slotNum)!.kind) }}</div>
+                  <div
+                    v-else-if="bagItemAt(slotNum)!.isAmmo"
+                    class="text-[10px] text-amber-300 font-mono neo-tabular truncate"
+                  >{{ ammoKindLabel(bagItemAt(slotNum)!.kind) }} ×{{ formatDurability(bagItemAt(slotNum)!.stack) }}</div>
+                  <div
+                    v-else
+                    class="text-[10px] text-emerald-300 font-mono neo-tabular truncate"
+                  >效{{ bagItemAt(slotNum)!.effect }} ×{{ formatDurability(bagItemAt(slotNum)!.stack) }}</div>
+                </template>
+                <template v-else>
+                  <div class="text-[11px] text-slate-600 my-auto text-center">空位</div>
+                </template>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 5. COMMS & LOG CONSOLE (Single DOM node: sits bottom-right normally, auto-docks compactly under Radar when drawer opens on <2xl) -->
+        <div
+          data-ui-panel="true"
+          class="pointer-events-auto neo-hud-frame px-2.5 py-2 flex flex-col transition-all duration-150 col-start-3 justify-self-end"
+          :class="[
+            compactHud
+              ? 'row-start-2 self-start w-[240px]'
+              : 'row-start-3 self-end ' + (menuOpen ? 'w-[336px] 2xl:w-[376px]' : 'w-[308px] xl:w-[350px] 2xl:w-[416px]'),
+            effectiveNeoLogMinimized ? '' : (compactHud ? 'h-44' : 'h-64 2xl:h-72'),
+          ]"
+        >
+          <div
+            class="flex items-center justify-between gap-1 text-xs"
+            :class="effectiveNeoLogMinimized ? '' : 'border-b border-teal-400/20 pb-1.5 mb-1.5'"
+          >
+            <div class="flex items-center gap-1 min-w-0 flex-1">
+              <button
+                class="dts-btn !py-0.5 text-[11px] shrink-0"
+                :class="[compactHud ? '!px-1.5' : '!px-2 text-xs', { active: logTab === 'status' }]"
+                @click="switchLogTab($event, 'status')"
+              >
+                {{ compactHud ? '战况' : '战场状况' }}
+                <span v-if="unreadStatus > 0" class="ml-0.5 px-1 bg-rose-600 text-white rounded-xs">{{ unreadStatus }}</span>
+              </button>
+              <button
+                class="dts-btn !py-0.5 text-[11px] shrink-0"
+                :class="[compactHud ? '!px-1.5' : '!px-2 text-xs', { active: logTab === 'news' }]"
+                @click="switchLogTab($event, 'news')"
+              >
+                {{ compactHud ? '进行' : '进行状况' }}
+                <span v-if="unreadNews > 0" class="ml-0.5 px-1 bg-amber-500 text-black font-bold rounded-xs">{{ unreadNews }}</span>
+              </button>
+              <button
+                class="dts-btn !py-0.5 text-[11px] shrink-0"
+                :class="[compactHud ? '!px-1.5' : '!px-2 text-xs', { active: logTab === 'chat' }]"
+                @click="switchLogTab($event, 'chat')"
+              >
+                {{ compactHud ? '聊天' : '聊天频道' }}
+                <span v-if="unreadChat > 0" class="ml-0.5 px-1 bg-cyan-500 text-black font-bold rounded-xs">{{ unreadChat }}</span>
+              </button>
+              <span
+                v-if="effectiveNeoLogMinimized && !compactHud"
+                class="truncate text-xs ml-1"
+                :class="visibleLogs.length ? logClass(visibleLogs[visibleLogs.length - 1].channel) : 'text-slate-400'"
+              >
+                <template v-if="visibleLogs.length">
+                  [{{ visibleLogs[visibleLogs.length - 1].ts }}] {{ formatLogText(visibleLogs[visibleLogs.length - 1]) }}
+                </template>
+                <template v-else>暂无消息</template>
+              </span>
+            </div>
+            <div class="flex items-center gap-1 shrink-0">
+              <span v-if="!compactHud" class="text-slate-400 font-mono text-[11px] neo-tabular">T{{ snap.tick ?? 0 }}</span>
+              <button class="dts-btn !py-0.5 !px-1.5 text-[11px]" @click="toggleLogCollapse($event)">
+                {{ effectiveNeoLogMinimized ? '展开' : '收起' }}
+              </button>
+            </div>
+          </div>
+
+          <div v-if="!effectiveNeoLogMinimized" ref="logListRef" class="flex-1 overflow-y-auto space-y-1 text-[13px] leading-snug pr-1">
+            <div v-for="(lg, idx) in visibleLogs" :key="'nlg-' + idx" :class="logClass(lg.channel)">
+              <span class="text-slate-500 mr-1.5 font-mono text-[11px]">[{{ lg.ts }}]</span>
+              <template v-if="lg.channel === 'chat_public'">
+                <span class="text-slate-400 mr-1">【全员】</span>
+                <b class="text-white mr-1">{{ lg.sender }}：</b>
+                <span>{{ lg.text }}</span>
+              </template>
+              <template v-else-if="lg.channel === 'chat_team'">
+                <span class="text-cyan-400 mr-1">【队伍·{{ lg.teamId }}】</span>
+                <b class="text-cyan-200 mr-1">{{ lg.sender }}：</b>
+                <span>{{ lg.text }}</span>
+              </template>
+              <template v-else-if="lg.channel === 'chat_story'">
+                <span class="text-[#86efac] mr-1">【剧情】</span>
+                <b v-if="lg.sender" class="text-[#98fb98] mr-1">{{ lg.sender }}：</b>
+                <span>{{ lg.text }}</span>
+              </template>
+              <template v-else-if="lg.channel === 'chat_lastword'">
+                <span class="text-rose-300 font-semibold mr-1">【遗言】</span>
+                <span>{{ lg.text }}</span>
+              </template>
+              <template v-else-if="lg.channel === 'chat_notice'">
+                <span class="text-amber-300 font-bold mr-1">【公告】</span>
+                <span>{{ lg.text }}</span>
+              </template>
+              <template v-else-if="lg.channel === 'chat_system'">
+                <span class="text-amber-300 mr-1">【系统】</span>
+                <span>{{ lg.text }}</span>
               </template>
               <template v-else>
-                <div class="text-[11px] text-slate-600 my-auto text-center">空位</div>
+                <span>{{ lg.text }}</span>
               </template>
             </div>
+            <div v-if="!visibleLogs.length" class="text-slate-500 text-xs py-2">
+              {{ emptyLogHint }}
+            </div>
           </div>
-        </div>
-      </div>
 
-      <!-- Bottom-Right: Tactical Comms & Log Console -->
-      <div
-        data-ui-panel="true"
-        class="neo-hud-frame fixed z-20 px-3 py-2 flex flex-col transition-all duration-150 w-[300px] xl:w-[375px] 2xl:w-[440px]"
-        :class="[
-          menuOpen ? 'right-[calc(min(48vw,600px)+12px)] bottom-[148px]' : 'right-3 bottom-3',
-          logMinimized ? '' : (menuOpen ? 'h-48 xl:h-56' : 'h-72'),
-        ]"
-      >
-        <div
-          class="flex items-center justify-between gap-1.5 text-xs"
-          :class="logMinimized ? '' : 'border-b border-teal-400/20 pb-2 mb-2'"
-        >
-          <div class="flex items-center gap-1 min-w-0 flex-1">
-            <button
-              class="dts-btn !py-0.5 !px-2 text-xs shrink-0"
-              :class="{ active: logTab === 'status' }"
-              @click="switchLogTab($event, 'status')"
+          <div v-if="!effectiveNeoLogMinimized && logTab === 'chat'" class="flex items-center gap-1.5 pt-1.5 mt-1 border-t border-teal-400/20">
+            <select
+              v-model="chatScope"
+              class="bg-[#060911] border border-slate-700 px-1.5 py-1 text-xs text-slate-200 rounded-xs outline-none focus:border-teal-400"
             >
-              战场状况
-              <span v-if="unreadStatus > 0" class="ml-1 px-1 bg-rose-600 text-white rounded-xs">{{ unreadStatus }}</span>
-            </button>
-            <button
-              class="dts-btn !py-0.5 !px-2 text-xs shrink-0"
-              :class="{ active: logTab === 'news' }"
-              @click="switchLogTab($event, 'news')"
-            >
-              进行状况
-              <span v-if="unreadNews > 0" class="ml-1 px-1 bg-amber-500 text-black font-bold rounded-xs">{{ unreadNews }}</span>
-            </button>
-            <button
-              class="dts-btn !py-0.5 !px-2 text-xs shrink-0"
-              :class="{ active: logTab === 'chat' }"
-              @click="switchLogTab($event, 'chat')"
-            >
-              聊天频道
-              <span v-if="unreadChat > 0" class="ml-1 px-1 bg-cyan-500 text-black font-bold rounded-xs">{{ unreadChat }}</span>
-            </button>
-            <span
-              v-if="logMinimized"
-              class="truncate text-xs ml-1"
-              :class="visibleLogs.length ? logClass(visibleLogs[visibleLogs.length - 1].channel) : 'text-slate-400'"
-            >
-              <template v-if="visibleLogs.length">
-                [{{ visibleLogs[visibleLogs.length - 1].ts }}] {{ formatLogText(visibleLogs[visibleLogs.length - 1]) }}
-              </template>
-              <template v-else>暂无消息</template>
-            </span>
+              <option value="public">公频</option>
+              <option value="team" :disabled="!snap.self.teamId">队内</option>
+            </select>
+            <input
+              v-model="chatInput"
+              type="text"
+              maxlength="120"
+              :placeholder="chatScope === 'team' ? '发送队内消息 (Enter)...' : '发送全服公频消息 (Enter)...'"
+              class="flex-1 min-w-0 bg-[#060911] border border-slate-700 px-2 py-1 text-xs text-slate-100 rounded-xs outline-none focus:border-teal-400"
+              @keydown.enter.prevent="submitChat"
+            />
+            <button class="dts-btn active !py-1 !px-2 text-xs shrink-0" @click="submitChat">发送</button>
           </div>
-          <div class="flex items-center gap-1.5 shrink-0">
-            <span class="text-slate-400 font-mono text-[11px] neo-tabular">T{{ snap?.tick ?? 0 }}</span>
-            <button class="dts-btn !py-0.5 !px-2 text-[11px]" @click="toggleLogCollapse($event)">
-              {{ logMinimized ? '展开' : '收起' }}
-            </button>
-          </div>
-        </div>
 
-        <div v-if="!logMinimized" ref="logListRef" class="flex-1 overflow-y-auto space-y-1.5 text-[13px] leading-snug pr-1">
-          <div v-for="(lg, idx) in visibleLogs" :key="'nlg-' + idx" :class="logClass(lg.channel)">
-            <span class="text-slate-500 mr-1.5 font-mono text-[11px]">[{{ lg.ts }}]</span>
-            <template v-if="lg.channel === 'chat_public'">
-              <span class="text-slate-400 mr-1">【全员】</span>
-              <b class="text-white mr-1">{{ lg.sender }}：</b>
-              <span>{{ lg.text }}</span>
-            </template>
-            <template v-else-if="lg.channel === 'chat_team'">
-              <span class="text-cyan-400 mr-1">【队伍·{{ lg.teamId }}】</span>
-              <b class="text-cyan-200 mr-1">{{ lg.sender }}：</b>
-              <span>{{ lg.text }}</span>
-            </template>
-            <template v-else-if="lg.channel === 'chat_story'">
-              <span class="text-[#86efac] mr-1">【剧情】</span>
-              <b v-if="lg.sender" class="text-[#98fb98] mr-1">{{ lg.sender }}：</b>
-              <span>{{ lg.text }}</span>
-            </template>
-            <template v-else-if="lg.channel === 'chat_lastword'">
-              <span class="text-rose-300 font-semibold mr-1">【遗言】</span>
-              <span>{{ lg.text }}</span>
-            </template>
-            <template v-else-if="lg.channel === 'chat_notice'">
-              <span class="text-amber-300 font-bold mr-1">【公告】</span>
-              <span>{{ lg.text }}</span>
-            </template>
-            <template v-else-if="lg.channel === 'chat_system'">
-              <span class="text-amber-300 mr-1">【系统】</span>
-              <span>{{ lg.text }}</span>
-            </template>
-            <template v-else>
-              <span>{{ lg.text }}</span>
-            </template>
-          </div>
-          <div v-if="!visibleLogs.length" class="text-slate-500 text-xs py-2">
-            {{ emptyLogHint }}
-          </div>
-        </div>
-
-        <div v-if="!logMinimized && logTab === 'chat'" class="flex items-center gap-1.5 pt-2 mt-1.5 border-t border-teal-400/20">
-          <select
-            v-model="chatScope"
-            class="bg-[#060911] border border-slate-700 px-1.5 py-1 text-xs text-slate-200 rounded-xs outline-none focus:border-teal-400"
-          >
-            <option value="public">公频</option>
-            <option value="team" :disabled="!snap?.self.teamId">队内</option>
-          </select>
-          <input
-            v-model="chatInput"
-            type="text"
-            maxlength="120"
-            :placeholder="chatScope === 'team' ? '发送队内消息 (Enter)...' : '发送全服公频消息 (Enter)...'"
-            class="flex-1 min-w-0 bg-[#060911] border border-slate-700 px-2.5 py-1 text-xs text-slate-100 rounded-xs outline-none focus:border-teal-400"
-            @keydown.enter.prevent="submitChat"
+          <BattleSpeechBar
+            v-show="!compactHud || !effectiveNeoLogMinimized"
+            ref="neoSpeechBarRef"
+            class="mt-1.5 -mx-2.5 -mb-2 rounded-b-sm"
           />
-          <button class="dts-btn active !py-1 !px-2.5 text-xs shrink-0" @click="submitChat">发送</button>
         </div>
-
-        <BattleSpeechBar ref="neoSpeechBarRef" class="mt-1.5 -mx-2.5 -mb-2.5 rounded-b-sm" />
       </div>
     </template>
 
@@ -1456,11 +1622,17 @@
     <div
       v-if="pendingTargetItem"
       data-ui-panel="true"
-      class="fixed inset-0 z-50 bg-black/65 flex items-center justify-center p-4"
+      class="fixed inset-0 z-[55] bg-black/65 flex items-center justify-center p-4"
       @click.self="pendingTargetItem = null"
     >
-      <div class="dts-panel max-w-md w-full p-4 border-[#98fb98]/80 space-y-3">
-        <div class="flex items-center justify-between border-b border-[#3b4252] pb-2">
+      <div
+        class="dts-panel max-w-md w-full p-4 border-[#98fb98]/80 space-y-3"
+        :class="isNeoUi ? 'neo-hud-frame neo-modal' : ''"
+      >
+        <div
+          class="flex items-center justify-between border-b pb-2"
+          :class="isNeoUi ? 'border-teal-400/20' : 'border-[#3b4252]'"
+        >
           <div class="font-bold text-[#98fb98]">
             选择「{{ pendingTargetItem.source.name }}」的作用目标
           </div>
@@ -1628,8 +1800,38 @@ const reconnectAttempt = ref(0);
 const rttMs = ref(0);
 const rollbackCount = ref(0);
 const activeRoomName = ref(props.roomName);
-const roomMode = ref<'quick' | 'demo' | string>('quick');
+const roomMode = ref<'standard' | 'quick' | 'demo' | string>('quick');
 const snap = ref<WorldSnapshot | null>(null);
+const viewportW = ref(typeof window !== 'undefined' ? window.innerWidth : 1920);
+const compactHud = computed(() => menuOpen.value && viewportW.value < 1536);
+const neoRadarSize = computed(() => (compactHud.value ? 148 : 194));
+const showFullTopTelemetry = computed(
+  () => (!menuOpen.value && viewportW.value >= 1024) || (menuOpen.value && viewportW.value >= 1536),
+);
+const showInlineCardABriefStats = computed(() => !showFullTopTelemetry.value);
+const currentMapEntry = computed(() => snap.value?.maps?.find((m) => m.id === snap.value?.mapId) ?? null);
+const showNeoTier1 = computed(() => {
+  const s = snap.value;
+  if (!s) return false;
+  return (
+    s.self.clubId === 0 ||
+    Boolean(activeClub.value) ||
+    Boolean(equippedSongCardHud.value) ||
+    Boolean(s.self.weaponFlags?.includes('j')) ||
+    s.self.weaponKey === 'WD' ||
+    ((s.self.armedMines ?? 0) + (s.self.pendingMines ?? 0)) > 0
+  );
+});
+function titlePillBorderClass(css?: string): string {
+  switch (css) {
+    case 'tlime': return 'border-lime-400/60';
+    case 'tclan': return 'border-sky-400/65';
+    case 'tmagenta': return 'border-fuchsia-400/65';
+    case 'torange': return 'border-orange-400/65';
+    case 'minirainbow': return 'border-amber-300/75';
+    default: return 'border-slate-500/65';
+  }
+}
 const clubs = ref<ClubInfoSummary[]>([]);
 const pendingTargetItem = ref<{ source: BagItemView } | null>(null);
 const targetTextArg = ref('');
@@ -1698,6 +1900,8 @@ const chatScope = ref<'public' | 'team'>('public');
 const chatInput = ref('');
 const showRings = ref(false);
 const logMinimized = ref(false);
+const compactLogCollapsed = ref(true);
+const effectiveNeoLogMinimized = computed(() => (compactHud.value ? compactLogCollapsed.value : logMinimized.value));
 const zoomPct = ref(100);
 const audioMgr = new GameAudioManager();
 const audioState = audioMgr.state;
@@ -2028,6 +2232,12 @@ function clearHeldControls(): void {
 function openSkillsTab(ev: Event): void {
   blurTarget(ev);
   menuTab.value = 'skills';
+  menuOpen.value = true;
+}
+
+function openTeleportTab(ev: Event): void {
+  blurTarget(ev);
+  menuTab.value = 'teleport';
   menuOpen.value = true;
 }
 
@@ -2591,6 +2801,17 @@ function handleInteractKey(): void {
 
 function toggleLogCollapse(ev: Event): void {
   blurTarget(ev);
+  if (isNeoUi.value && compactHud.value) {
+    compactLogCollapsed.value = !compactLogCollapsed.value;
+    if (!compactLogCollapsed.value) {
+      nextTick(() => {
+        if (logListRef.value) {
+          logListRef.value.scrollTop = logListRef.value.scrollHeight;
+        }
+      });
+    }
+    return;
+  }
   logMinimized.value = !logMinimized.value;
   if (!logMinimized.value) {
     nextTick(() => {
@@ -2783,7 +3004,12 @@ function onContextMenu(e: MouseEvent): void {
   if ((e.target as HTMLElement)?.tagName === 'CANVAS') e.preventDefault();
 }
 
+function onWindowResize(): void {
+  viewportW.value = window.innerWidth;
+}
+
 onMounted(async () => {
+  onWindowResize();
   renderer.showDebugRings = showRings.value;
   audioMgr.init();
   void loadSpecialCraftCatalog().then((sc) => {
@@ -2793,6 +3019,7 @@ onMounted(async () => {
     await renderer.init(canvasHost.value);
   }
 
+  window.addEventListener('resize', onWindowResize);
   window.addEventListener('keydown', onKeyDown);
   window.addEventListener('keyup', onKeyUp);
   window.addEventListener('blur', onWindowBlur);
@@ -3000,6 +3227,7 @@ onMounted(async () => {
 });
 
 onBeforeUnmount(() => {
+  window.removeEventListener('resize', onWindowResize);
   window.removeEventListener('keydown', onKeyDown);
   window.removeEventListener('keyup', onKeyUp);
   window.removeEventListener('blur', onWindowBlur);

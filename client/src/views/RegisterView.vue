@@ -1,64 +1,81 @@
 <template>
-  <div class="mx-auto max-w-[540px] space-y-4">
-    <div class="subtitle">新参展者账号注册</div>
+  <div :class="isNeoUi ? 'mx-auto max-w-[580px] space-y-4 neo-card p-4 sm:p-5' : 'mx-auto max-w-[540px] space-y-4'">
+    <div v-if="isNeoUi" class="space-y-1">
+      <div class="neo-eyebrow">ACCESS // REGISTER</div>
+      <h1 class="text-xl font-bold tracking-tight text-slate-100">新参展者账号注册</h1>
+      <p class="text-xs text-slate-400">注册常磐通行证并选择默认头像后即可进入大逃杀战局。</p>
+    </div>
+    <div v-else class="subtitle">新参展者账号注册</div>
 
     <form @submit.prevent="submitRegister">
-      <table class="dts-table w-full">
-        <tbody>
-          <tr>
-            <td class="b1" colspan="2">注册常磐通行证</td>
-          </tr>
-          <tr>
-            <td class="b2" style="width: 130px;">用户名 (3~24位)</td>
-            <td class="b3 text-left">
-              <input v-model="username" type="text" required placeholder="字母/数字/下划线" class="w-56" />
-            </td>
-          </tr>
-          <tr>
-            <td class="b2">密码 (至少 4 位)</td>
-            <td class="b3 text-left">
-              <input v-model="password" type="password" required class="w-56" />
-            </td>
-          </tr>
-          <tr>
-            <td class="b2">确认密码</td>
-            <td class="b3 text-left">
-              <input v-model="confirmPassword" type="password" required class="w-56" />
-            </td>
-          </tr>
-          <tr>
-            <td class="b2">参战昵称</td>
-            <td class="b3 text-left">
-              <input v-model="displayName" type="text" maxlength="20" placeholder="可选，默认同用户名" class="w-56" />
-            </td>
-          </tr>
-          <tr>
-            <td class="b2">默认头像</td>
-            <td class="b3 text-left space-y-1.5">
-              <div class="flex items-center gap-2">
-                <img :src="`/img/${avatar}`" alt="avatar" class="w-10 h-10 object-cover border border-[#98fb98]" />
-                <select v-model="avatar">
-                  <option v-for="av in avatarPool" :key="av" :value="av">{{ av }}</option>
-                </select>
-              </div>
-              <div class="text-[11px] yellow">提示：全服首个注册的账号将自动获得管理员权限。</div>
-            </td>
-          </tr>
-          <tr v-if="errorMsg">
-            <td class="b3 red b" colspan="2">{{ errorMsg }}</td>
-          </tr>
-          <tr>
-            <td class="b3 text-center" colspan="2" style="padding: 10px;">
-              <div class="flex justify-center gap-3">
-                <button type="submit" class="dts-classic-btn evergreen b" :disabled="busy">
-                  {{ busy ? '提交中…' : '提交注册并登录' }}
-                </button>
-                <button type="button" class="dts-classic-btn" @click="go('/')">返回首页</button>
-              </div>
-            </td>
-          </tr>
-        </tbody>
-      </table>
+      <div class="overflow-x-auto">
+        <table class="dts-table w-full">
+          <tbody>
+            <tr>
+              <td class="b1" colspan="2">注册常磐通行证</td>
+            </tr>
+            <tr>
+              <td class="b2" style="width: 130px;">用户名 (3~24位)</td>
+              <td class="b3 text-left">
+                <input v-model="username" type="text" required placeholder="字母/数字/下划线" class="w-full sm:w-56" />
+              </td>
+            </tr>
+            <tr>
+              <td class="b2">密码 (至少 4 位)</td>
+              <td class="b3 text-left">
+                <input v-model="password" type="password" required class="w-full sm:w-56" />
+              </td>
+            </tr>
+            <tr>
+              <td class="b2">确认密码</td>
+              <td class="b3 text-left">
+                <input v-model="confirmPassword" type="password" required class="w-full sm:w-56" />
+              </td>
+            </tr>
+            <tr>
+              <td class="b2">参战昵称</td>
+              <td class="b3 text-left">
+                <input v-model="displayName" type="text" maxlength="20" placeholder="可选，默认同用户名" class="w-full sm:w-56" />
+              </td>
+            </tr>
+            <tr>
+              <td class="b2">默认头像</td>
+              <td class="b3 text-left space-y-1.5">
+                <div class="flex flex-wrap items-center gap-2">
+                  <img :src="`/img/${avatar}`" alt="avatar" class="w-10 h-10 object-cover border border-[#98fb98] shrink-0" />
+                  <select v-model="avatar" class="w-full sm:w-auto">
+                    <option v-for="av in avatarPool" :key="av" :value="av">{{ av }}</option>
+                  </select>
+                </div>
+                <div class="text-[11px] yellow">提示：全服首个注册的账号将自动获得管理员权限。</div>
+              </td>
+            </tr>
+            <tr v-if="errorMsg">
+              <td class="b3 red b" colspan="2">{{ errorMsg }}</td>
+            </tr>
+            <tr>
+              <td class="b3 text-center" colspan="2" style="padding: 10px;">
+                <div class="flex flex-wrap justify-center gap-3">
+                  <button
+                    type="submit"
+                    :class="isNeoUi ? 'neo-cta-primary text-xs' : 'dts-classic-btn evergreen b'"
+                    :disabled="busy"
+                  >
+                    {{ busy ? '提交中…' : '提交注册并登录' }}
+                  </button>
+                  <button
+                    type="button"
+                    :class="isNeoUi ? 'neo-pill-btn text-xs' : 'dts-classic-btn'"
+                    @click="go('/')"
+                  >
+                    返回首页
+                  </button>
+                </div>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
     </form>
   </div>
 </template>
@@ -66,6 +83,7 @@
 <script setup lang="ts">
 import { ref } from 'vue';
 import { apiRegister } from '../game/api';
+import { isNeoUi } from '../game/uiTheme';
 import type { AuthUser } from '../game/types';
 import { navigateTo, type AppRoutePath } from '../router';
 

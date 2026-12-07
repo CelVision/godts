@@ -1,16 +1,17 @@
 <template>
-  <div class="mx-auto max-w-[920px] space-y-4">
+  <div class="mx-auto max-w-[980px] space-y-4">
     <!-- /map: 地图状态 -->
     <template v-if="mode === 'map'">
       <div class="subtitle">常磐市 · 实时地图封禁与分布状态</div>
       <div class="flex flex-wrap justify-center items-center gap-2 text-xs">
         <span class="grey">选择观测房间:</span>
-        <select v-model="selectedRoomId">
+        <select v-model="selectedRoomId" class="max-w-full">
           <option v-for="rm in rooms" :key="rm.id" :value="rm.id">{{ rm.name }} ({{ rm.id }})</option>
         </select>
         <button type="button" class="dts-classic-btn" @click="loadOverview">刷新状态</button>
       </div>
 
+      <div :class="isNeoUi ? 'neo-card overflow-x-auto' : 'overflow-x-auto'">
       <table class="dts-table w-full">
         <tbody>
           <tr>
@@ -29,6 +30,7 @@
           </tr>
         </tbody>
       </table>
+      </div>
     </template>
 
     <!-- /news: 进行状况 -->
@@ -46,6 +48,7 @@
           {{ tab }}
         </button>
       </div>
+      <div class="overflow-x-auto">
       <table class="dts-table w-full">
         <tbody>
           <tr>
@@ -63,6 +66,7 @@
           </tr>
         </tbody>
       </table>
+      </div>
     </template>
 
     <!-- /alive: 当前幸存 -->
@@ -70,11 +74,12 @@
       <div class="subtitle">当前幸存者名单</div>
       <div class="flex flex-wrap justify-center items-center gap-2 text-xs">
         <span class="grey">目标房间:</span>
-        <select v-model="selectedRoomId">
+        <select v-model="selectedRoomId" class="max-w-full">
           <option v-for="rm in rooms" :key="rm.id" :value="rm.id">{{ rm.name }} ({{ rm.alivePlayers }}/{{ rm.validPlayers }})</option>
         </select>
         <button type="button" class="dts-classic-btn" @click="loadOverview">刷新人数</button>
       </div>
+      <div class="overflow-x-auto">
       <table class="dts-table w-full">
         <tbody>
           <tr>
@@ -100,11 +105,13 @@
           </tr>
         </tbody>
       </table>
+      </div>
     </template>
 
     <!-- /winner: 历史优胜者 -->
     <template v-else-if="mode === 'winner'">
       <div class="subtitle">历史优胜者与终局档案</div>
+      <div class="overflow-x-auto">
       <table class="dts-table w-full">
         <thead>
           <tr>
@@ -128,14 +135,14 @@
             <td class="b3 font-mono grey">#{{ m.id }}</td>
             <td class="b3 text-left">
               <span class="evergreen b">{{ parseSummary(m.summaryJson).roomName || m.roomId }}</span>
-              <span class="grey text-[11px] ml-1">({{ m.mode }})</span>
+              <span class="grey text-[11px] ml-1">({{ roomModeLabel(m.mode) }})</span>
             </td>
-            <td class="b3 yellow">{{ m.endingType || '-' }}</td>
+            <td class="b3 yellow">{{ endingLabel(m.endingType) }}</td>
             <td class="b3 text-left">
               <span v-if="parseSummary(m.summaryJson).winnerName" class="lime b mr-2">
                 [胜者: {{ parseSummary(m.summaryJson).winnerName }}]
               </span>
-              <span class="linen">{{ parseSummary(m.summaryJson).endingReason || m.endingType }}</span>
+              <span class="linen">{{ parseSummary(m.summaryJson).endingReason || endingLabel(m.endingType) }}</span>
             </td>
             <td class="b3 font-mono grey">{{ formatTime(m.endedAt) }}</td>
           </tr>
@@ -144,6 +151,7 @@
           </tr>
         </tbody>
       </table>
+      </div>
     </template>
 
     <!-- /rank: 排行榜 -->
@@ -161,6 +169,7 @@
           {{ tab }}
         </button>
       </div>
+      <div class="overflow-x-auto">
       <table class="dts-table w-full">
         <tbody>
           <tr>
@@ -179,6 +188,7 @@
           </tr>
         </tbody>
       </table>
+      </div>
     </template>
 
     <!-- /messages: 站内信 -->
@@ -240,6 +250,7 @@
 import { computed, onMounted, ref, watch } from 'vue';
 import ChessboardMap from '../components/ChessboardMap.vue';
 import { apiLobbyOverview, apiRoomMaps } from '../game/api';
+import { isNeoUi } from '../game/uiTheme';
 import type { MapListEntry, MatchRecord, RoomSummary } from '../game/types';
 
 const props = defineProps<{
@@ -298,6 +309,26 @@ function parseSummary(raw: string): any {
 function formatTime(iso?: string): string {
   if (!iso) return '-';
   return iso.replace('T', ' ').slice(0, 19);
+}
+
+function roomModeLabel(mode?: string): string {
+  if (mode === 'standard') return '35图大房间';
+  if (mode === 'demo') return '练习房';
+  return '11图快速';
+}
+
+function endingLabel(endingType?: string): string {
+  switch (endingType) {
+    case 'end1_all_restricted': return '全部禁死';
+    case 'end1_all_dead': return '全部阵亡';
+    case 'end2_last_survivor': return '最后幸存';
+    case 'end3_key_unlock': return '锁定解除';
+    case 'end4_no_participants': return '无人参战';
+    case 'end5_nuke_detonate': return '核爆全灭';
+    case 'end6_gm_abort': return '管理员中止';
+    case 'end7_chaos_dissolve': return '幻境解离';
+    default: return endingType || '-';
+  }
 }
 
 watch([selectedRoomId, () => props.mode], () => {

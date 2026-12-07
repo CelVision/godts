@@ -2,7 +2,7 @@
   <div
     v-if="open"
     data-ui-panel="true"
-    class="fixed inset-0 z-50 bg-black/70 flex items-center justify-center p-4"
+    class="fixed inset-0 z-[60] bg-black/72 flex items-center justify-center p-4"
     @mousedown.stop
   >
     <div
@@ -10,7 +10,10 @@
       class="dts-panel w-full max-w-[500px] max-h-[92vh] overflow-y-auto p-5 space-y-3.5 border-[#6b768f] bg-[#10141d]/98 shadow-2xl"
       :class="isNeoUi ? 'neo-hud-frame neo-modal' : ''"
     >
-      <div class="flex items-center justify-between border-b border-[#3b4252] pb-2.5">
+      <div
+        class="flex items-center justify-between border-b pb-2.5"
+        :class="isNeoUi ? 'border-teal-400/20' : 'border-[#3b4252]'"
+      >
         <div>
           <div v-if="isNeoUi" class="neo-eyebrow text-teal-300/80 mb-0.5">SYSTEM // CONSOLE</div>
           <div class="text-lg font-bold text-[#cceafa]">系统菜单</div>
@@ -20,14 +23,15 @@
       </div>
 
       <!-- Real-time multiplayer non-pause reminder -->
-      <div class="p-2.5 bg-amber-950/55 border border-amber-500/60 text-xs text-amber-200 leading-relaxed">
+      <div class="p-2.5 bg-amber-950/55 border border-amber-500/60 text-xs text-amber-200 leading-relaxed rounded-xs">
         <b>联机实时提醒：</b>战场不会因为打开菜单或返回大厅而暂停。暂离回大厅期间角色仍留在原地（可受毒圈与敌人攻击），并启动 <b>15 分钟挂机离线斩杀</b>倒计时。
       </div>
 
       <!-- Primary Navigation Actions -->
       <div class="space-y-2">
         <button
-          class="dts-btn active w-full py-2.5 text-base font-bold"
+          class="w-full py-2.5 text-base font-bold"
+          :class="isNeoUi ? 'neo-cta-primary' : 'dts-btn active'"
           @click="$emit('close')"
         >
           继续游戏 [Esc]
@@ -42,7 +46,10 @@
       </div>
 
       <!-- UI Style / Preset Switcher (Instant live switch without disconnect) -->
-      <div class="p-3 bg-[#0b0e15] border border-[#2c3342] space-y-2">
+      <div
+        class="p-3 space-y-2"
+        :class="isNeoUi ? 'neo-panel-soft' : 'bg-[#0b0e15] border border-[#2c3342]'"
+      >
         <div class="flex items-center justify-between gap-2">
           <span class="text-xs font-bold text-[#cceafa]">界面风格与布局方案</span>
           <span class="text-[11px] text-slate-400">实时切换 · 不断线</span>
@@ -58,7 +65,7 @@
               <span>✦ 新版战术终端 UI</span>
               <span v-if="uiTheme === 'neo'" class="text-[10px] text-[#98fb98]">当前</span>
             </div>
-            <div class="text-[10px] text-slate-400 font-normal">实验性布局 · 底部横排 1~7 槽位</div>
+            <div class="text-[11px] text-slate-400 font-normal">青绿玻璃终端 · 底部横排 1~7 槽位</div>
           </button>
           <button
             type="button"
@@ -70,13 +77,16 @@
               <span>▤ 经典旧版 UI（默认）</span>
               <span v-if="uiTheme === 'classic'" class="text-[10px] text-[#98fb98]">当前</span>
             </div>
-            <div class="text-[10px] text-slate-400 font-normal">经典稳定布局 · 左侧竖排 1~7 槽位</div>
+            <div class="text-[11px] text-slate-400 font-normal">经典怀旧布局 · 左侧竖排 1~7 槽位</div>
           </button>
         </div>
       </div>
 
       <!-- Audio & Dynamic Event BGM Controls -->
-      <div class="p-3 bg-[#0b0e15] border border-[#2c3342] space-y-2.5">
+      <div
+        class="p-3 space-y-2.5"
+        :class="isNeoUi ? 'neo-panel-soft' : 'bg-[#0b0e15] border border-[#2c3342]'"
+      >
         <div class="flex items-center justify-between gap-2">
           <span class="text-xs font-bold text-[#cceafa]">背景音乐与事件音轨</span>
           <span class="px-1.5 py-0.5 text-[11px] bg-[#142030] border border-cyan-500/40 text-cyan-200 truncate max-w-[230px]">

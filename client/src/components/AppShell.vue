@@ -9,7 +9,7 @@
   >
     <div>
       <header class="neo-topbar">
-        <div class="max-w-[1280px] mx-auto px-3 md:px-5 py-2.5 flex flex-wrap items-center justify-between gap-x-4 gap-y-2">
+        <div class="max-w-[1280px] mx-auto px-3 md:px-5 py-2 flex items-center justify-between gap-3">
           <!-- Brand Emblem -->
           <a
             href="/"
@@ -19,94 +19,65 @@
             <img
               src="/favicon.svg"
               alt="ACFUN大逃杀2D"
-              class="w-8 h-8 rounded-xs shadow-[0_0_12px_rgba(253,76,93,0.28)]"
+              class="w-8 h-8 rounded-xs shadow-[0_0_12px_rgba(253,76,93,0.28)] shrink-0"
             />
             <div class="leading-tight">
-              <div class="text-[15px] font-extrabold tracking-wide text-slate-100 group-hover:text-teal-200 transition-colors">
+              <div class="text-[15px] font-extrabold tracking-wide text-slate-100 group-hover:text-teal-200 transition-colors whitespace-nowrap">
                 ACFUN大逃杀 <span class="text-teal-300 font-mono text-xs">2D</span>
               </div>
-              <div class="neo-eyebrow text-[9px] text-teal-300/75">ACFUN BATTLE ROYALE // 2D</div>
+              <div class="neo-eyebrow text-[9px] text-teal-300/75 hidden sm:block">ACFUN BATTLE ROYALE // 2D</div>
             </div>
           </a>
 
-          <!-- Navigation Links -->
-          <nav class="flex flex-wrap items-center gap-1 text-[12px]" aria-label="主导航">
+          <!-- Desktop Grouped Navigation Links -->
+          <nav class="hidden md:flex items-center gap-1 text-[13px] min-w-0" aria-label="主导航">
             <a
               href="/"
-              class="px-2.5 py-1 rounded-xs font-medium transition-colors"
+              class="px-2.5 py-1 rounded-xs font-medium transition-colors whitespace-nowrap"
               :class="path === '/' ? 'bg-teal-500/20 text-teal-200 border border-teal-400/50' : 'text-slate-300 hover:text-teal-200 hover:bg-white/5'"
               @click.prevent="go('/')"
             >首页</a>
 
             <a
               href="/entry"
-              class="px-2.5 py-1 rounded-xs font-medium transition-colors"
+              class="px-2.5 py-1 rounded-xs font-medium transition-colors whitespace-nowrap"
               :class="path === '/entry' ? 'bg-teal-500/20 text-teal-200 border border-teal-400/50' : 'text-slate-300 hover:text-teal-200 hover:bg-white/5'"
               @click.prevent="go('/entry')"
             >进入游戏</a>
 
             <a
-              v-if="!user"
-              href="/register"
-              class="px-2.5 py-1 rounded-xs font-medium transition-colors"
-              :class="path === '/register' ? 'bg-teal-500/20 text-teal-200 border border-teal-400/50' : 'text-slate-300 hover:text-teal-200 hover:bg-white/5'"
-              @click.prevent="go('/register')"
-            >注册</a>
-            <a
-              v-else
-              href="/profile"
-              class="px-2.5 py-1 rounded-xs font-medium transition-colors"
-              :class="path === '/profile' ? 'bg-teal-500/20 text-teal-200 border border-teal-400/50' : 'text-slate-300 hover:text-teal-200 hover:bg-white/5'"
-              @click.prevent="go('/profile')"
-            >账号资料</a>
-
-            <a
               href="/map"
-              class="px-2.5 py-1 rounded-xs font-medium transition-colors"
+              class="px-2.5 py-1 rounded-xs font-medium transition-colors whitespace-nowrap"
               :class="path === '/map' ? 'bg-teal-500/20 text-teal-200 border border-teal-400/50' : 'text-slate-300 hover:text-teal-200 hover:bg-white/5'"
               @click.prevent="go('/map')"
             >地图状态</a>
 
             <a
-              href="/news"
-              class="px-2.5 py-1 rounded-xs font-medium transition-colors"
-              :class="path === '/news' ? 'bg-teal-500/20 text-teal-200 border border-teal-400/50' : 'text-slate-300 hover:text-teal-200 hover:bg-white/5'"
-              @click.prevent="go('/news')"
-            >进行状况</a>
-
-            <a
-              href="/alive"
-              class="px-2.5 py-1 rounded-xs font-medium transition-colors"
-              :class="path === '/alive' ? 'bg-teal-500/20 text-teal-200 border border-teal-400/50' : 'text-slate-300 hover:text-teal-200 hover:bg-white/5'"
-              @click.prevent="go('/alive')"
-            >幸存者</a>
-
-            <a
-              href="/winner"
-              class="px-2.5 py-1 rounded-xs font-medium transition-colors"
-              :class="path === '/winner' ? 'bg-teal-500/20 text-teal-200 border border-teal-400/50' : 'text-slate-300 hover:text-teal-200 hover:bg-white/5'"
-              @click.prevent="go('/winner')"
-            >历史优胜</a>
-
-            <a
               href="/rank"
-              class="px-2.5 py-1 rounded-xs font-medium transition-colors"
+              class="px-2.5 py-1 rounded-xs font-medium transition-colors whitespace-nowrap"
               :class="path === '/rank' ? 'bg-teal-500/20 text-teal-200 border border-teal-400/50' : 'text-slate-300 hover:text-teal-200 hover:bg-white/5'"
               @click.prevent="go('/rank')"
             >排行榜</a>
 
-            <a
-              v-if="user"
-              href="/messages"
-              class="px-2.5 py-1 rounded-xs font-medium transition-colors"
-              :class="path === '/messages' ? 'bg-teal-500/20 text-teal-200 border border-teal-400/50' : 'text-slate-300 hover:text-teal-200 hover:bg-white/5'"
-              @click.prevent="go('/messages')"
-            >站内信</a>
+            <div class="drop">
+              <a
+                href="/news"
+                class="inline-flex items-center gap-1 px-2.5 py-1 rounded-xs font-medium transition-colors whitespace-nowrap"
+                :class="['/news', '/alive', '/winner', '/messages'].includes(path) ? 'bg-teal-500/20 text-teal-200 border border-teal-400/50' : 'text-slate-300 hover:text-teal-200 hover:bg-white/5'"
+                @click.prevent="go('/news')"
+              >战况档案 <span class="text-[10px] opacity-70">▾</span></a>
+              <div class="dropdown-menu">
+                <a href="/news" @click.prevent="go('/news')">进行状况速报</a>
+                <a href="/alive" @click.prevent="go('/alive')">当前幸存名单</a>
+                <a href="/winner" @click.prevent="go('/winner')">历史优胜档案</a>
+                <a v-if="user" href="/messages" @click.prevent="go('/messages')">站内信箱</a>
+              </div>
+            </div>
 
             <div class="drop">
               <a
                 href="/help/intro"
-                class="inline-flex items-center gap-1 px-2.5 py-1 rounded-xs font-medium transition-colors"
+                class="inline-flex items-center gap-1 px-2.5 py-1 rounded-xs font-medium transition-colors whitespace-nowrap"
                 :class="path.startsWith('/help/') ? 'bg-teal-500/20 text-teal-200 border border-teal-400/50' : 'text-slate-300 hover:text-teal-200 hover:bg-white/5'"
                 @click.prevent="go('/help/intro')"
               >游戏帮助 <span class="text-[10px] opacity-70">▾</span></a>
@@ -123,53 +94,23 @@
             <div class="drop">
               <a
                 href="/vnworld"
-                class="inline-flex items-center gap-1 px-2.5 py-1 rounded-xs font-medium transition-colors"
-                :class="path === '/vnworld' ? 'bg-teal-500/20 text-teal-200 border border-teal-400/50' : 'text-slate-300 hover:text-teal-200 hover:bg-white/5'"
+                class="inline-flex items-center gap-1 px-2.5 py-1 rounded-xs font-medium transition-colors whitespace-nowrap"
+                :class="['/vnworld', '/record', '/admin', '/dev'].includes(path) ? 'bg-teal-500/20 text-teal-200 border border-teal-400/50' : 'text-slate-300 hover:text-teal-200 hover:bg-white/5'"
                 @click.prevent="go('/vnworld')"
-              >虚拟幻境 <span class="text-[10px] opacity-70">▾</span></a>
+              >更多 <span class="text-[10px] opacity-70">▾</span></a>
               <div class="dropdown-menu">
-                <a href="/vnworld" @click.prevent="go('/vnworld')">空想梦境</a>
-                <span class="block px-2.5 py-1.5 text-[11px] text-slate-400">更多剧本敬请期待</span>
-              </div>
-            </div>
-
-            <a
-              href="/record"
-              class="px-2.5 py-1 rounded-xs font-medium transition-colors"
-              :class="path === '/record' ? 'bg-teal-500/20 text-teal-200 border border-teal-400/50' : 'text-slate-300 hover:text-teal-200 hover:bg-white/5'"
-              @click.prevent="go('/record')"
-            >录像</a>
-
-            <a
-              href="/admin"
-              class="px-2.5 py-1 rounded-xs font-medium transition-colors"
-              :class="path === '/admin' ? 'bg-teal-500/20 text-teal-200 border border-teal-400/50' : 'text-slate-300 hover:text-teal-200 hover:bg-white/5'"
-              @click.prevent="go('/admin')"
-            >管理</a>
-
-            <a
-              v-if="user?.role === 'admin'"
-              href="/dev"
-              class="px-2.5 py-1 rounded-xs font-medium transition-colors"
-              :class="path === '/dev' ? 'bg-amber-500/20 text-amber-200 border border-amber-400/50' : 'text-amber-300/90 hover:text-amber-200 hover:bg-white/5'"
-              @click.prevent="go('/dev')"
-            >开发工坊</a>
-
-            <div class="drop">
-              <a
-                href="https://bbs.brdts.online/"
-                target="_blank"
-                rel="noopener"
-                class="inline-flex items-center gap-1 px-2.5 py-1 rounded-xs font-medium text-slate-400 hover:text-teal-200 hover:bg-white/5 transition-colors"
-              >社区 <span class="text-[10px] opacity-70">▾</span></a>
-              <div class="dropdown-menu">
+                <a href="/vnworld" @click.prevent="go('/vnworld')">虚拟幻境 · 空想梦境</a>
+                <a href="/record" @click.prevent="go('/record')">战局录像回放</a>
+                <a href="/admin" @click.prevent="go('/admin')">游戏管理台</a>
+                <a v-if="user?.role === 'admin'" href="/dev" class="!text-amber-300" @click.prevent="go('/dev')">开发者工坊 (/dev)</a>
+                <div class="my-1 border-t border-teal-400/20"></div>
                 <a href="https://bbs.brdts.online/" target="_blank" rel="noopener">官方讨论区 ↗</a>
                 <a href="https://bbs.brdts.online/?thread-2.htm" target="_blank" rel="noopener">鸣谢名单 ↗</a>
               </div>
             </div>
           </nav>
 
-          <!-- Right Controls: AFK Resume Pill + UI Theme Switcher -->
+          <!-- Right Controls: AFK Resume Pill + Profile/Register + Theme Switcher + Mobile Hamburger -->
           <div class="flex items-center gap-2 shrink-0">
             <button
               v-if="activeSession"
@@ -179,8 +120,26 @@
             >
               <span class="w-2 h-2 rounded-full bg-[#98fb98] animate-pulse"></span>
               <span>回到游戏</span>
-              <span class="font-mono text-amber-200">{{ formatAfkCountdown(activeSession.disconnectLeftSec) }}</span>
+              <span class="font-mono text-amber-200 hidden sm:inline">{{ formatAfkCountdown(activeSession.disconnectLeftSec) }}</span>
             </button>
+
+            <a
+              v-if="!user"
+              href="/register"
+              class="hidden sm:inline-flex px-2.5 py-1 rounded-xs text-xs font-medium border border-teal-400/40 text-teal-200 hover:bg-teal-950/50 transition-colors"
+              :class="{ 'bg-teal-500/25 border-teal-300': path === '/register' }"
+              @click.prevent="go('/register')"
+            >注册</a>
+            <a
+              v-else
+              href="/profile"
+              class="hidden sm:inline-flex items-center gap-1.5 px-2.5 py-1 rounded-xs text-xs font-medium border border-teal-400/40 text-slate-100 hover:border-teal-300 hover:text-teal-200 transition-colors"
+              :class="{ 'bg-teal-500/25 border-teal-300 text-teal-200': path === '/profile' }"
+              @click.prevent="go('/profile')"
+            >
+              <img :src="`/img/${user.avatar}`" alt="" class="w-4 h-4 rounded-xs object-cover" />
+              <span class="max-w-[96px] truncate">{{ user.displayName }}</span>
+            </a>
 
             <div
               class="inline-flex items-center p-0.5 rounded-xs border border-teal-400/30 bg-[#070b13]/90 text-[11px]"
@@ -193,10 +152,43 @@
               >新版UI</button>
               <button
                 type="button"
-                class="px-2 py-0.5 rounded-xs text-slate-400 hover:text-slate-100 transition-colors cursor-pointer"
+                class="px-2 py-0.5 rounded-xs text-slate-300 hover:text-slate-100 transition-colors cursor-pointer"
                 @click="setUiTheme('classic')"
               >经典</button>
             </div>
+
+            <button
+              type="button"
+              class="md:hidden px-2 py-1 rounded-xs border border-teal-400/40 text-teal-200 text-xs font-bold cursor-pointer"
+              aria-label="展开导航菜单"
+              @click="mobileNavOpen = !mobileNavOpen"
+            >
+              {{ mobileNavOpen ? '✕' : '☰' }}
+            </button>
+          </div>
+        </div>
+
+        <!-- Mobile Slide-Down Drawer (< md) -->
+        <div
+          v-if="mobileNavOpen"
+          class="md:hidden border-t border-teal-400/20 bg-[#070b13]/96 px-3 py-3 space-y-2.5 text-xs"
+        >
+          <div class="grid grid-cols-3 gap-1.5">
+            <button type="button" class="dts-classic-btn py-1.5" @click="goMobile('/')">首页</button>
+            <button type="button" class="dts-classic-btn py-1.5" @click="goMobile('/entry')">进入游戏</button>
+            <button type="button" class="dts-classic-btn py-1.5" @click="goMobile('/map')">地图状态</button>
+            <button type="button" class="dts-classic-btn py-1.5" @click="goMobile('/news')">进行状况</button>
+            <button type="button" class="dts-classic-btn py-1.5" @click="goMobile('/alive')">当前幸存</button>
+            <button type="button" class="dts-classic-btn py-1.5" @click="goMobile('/winner')">历史优胜</button>
+            <button type="button" class="dts-classic-btn py-1.5" @click="goMobile('/rank')">排行榜</button>
+            <button type="button" class="dts-classic-btn py-1.5" @click="goMobile('/help/intro')">游戏帮助</button>
+            <button v-if="user" type="button" class="dts-classic-btn py-1.5" @click="goMobile('/profile')">个人档案</button>
+            <button v-else type="button" class="dts-classic-btn py-1.5" @click="goMobile('/register')">账号注册</button>
+            <button v-if="user" type="button" class="dts-classic-btn py-1.5" @click="goMobile('/messages')">站内信</button>
+            <button type="button" class="dts-classic-btn py-1.5" @click="goMobile('/vnworld')">虚拟幻境</button>
+            <button type="button" class="dts-classic-btn py-1.5" @click="goMobile('/record')">录像回放</button>
+            <button type="button" class="dts-classic-btn py-1.5" @click="goMobile('/admin')">游戏管理</button>
+            <button v-if="user?.role === 'admin'" type="button" class="dts-classic-btn py-1.5 !text-amber-300" @click="goMobile('/dev')">开发工坊</button>
           </div>
         </div>
       </header>
@@ -357,6 +349,12 @@
 
           <a href="https://bbs.brdts.online/" target="_blank" rel="noopener">&gt;&gt;官方讨论区</a>
           <a href="https://bbs.brdts.online/?thread-2.htm" target="_blank" rel="noopener">&gt;&gt;鸣谢名单</a>
+          <button
+            type="button"
+            class="ml-1 px-1.5 py-0.2 border border-teal-500/50 bg-[#0c1d1f] text-teal-200 text-[11px] font-bold hover:border-teal-300 cursor-pointer"
+            title="切换新版战术终端风格 UI"
+            @click="setUiTheme('neo')"
+          >✦ 切换新版UI</button>
         </nav>
       </header>
 
@@ -394,6 +392,7 @@
 </template>
 
 <script setup lang="ts">
+import { ref } from 'vue';
 import { navigateTo, type AppRoutePath } from '../router';
 import { formatAfkCountdown, type ActiveBattleSession } from '../game/session';
 import { isNeoUi, setUiTheme } from '../game/uiTheme';
@@ -401,6 +400,7 @@ import type { AuthUser } from '../game/types';
 
 const pbBgUrl = '/img/PB.gif';
 const ccBadgeUrl = '/img/cc-by-sa.png';
+const mobileNavOpen = ref(false);
 
 defineProps<{
   path: AppRoutePath;
@@ -413,6 +413,12 @@ defineEmits<{
 }>();
 
 function go(target: AppRoutePath): void {
+  mobileNavOpen.value = false;
+  navigateTo(target);
+}
+
+function goMobile(target: AppRoutePath): void {
+  mobileNavOpen.value = false;
   navigateTo(target);
 }
 </script>

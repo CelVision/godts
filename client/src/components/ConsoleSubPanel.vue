@@ -1,15 +1,14 @@
 <template>
   <section
-    class="border-t-2 pt-3 mt-3 space-y-2.5"
-    :class="isNeoUi ? 'border-teal-400/25' : 'border-[#3b4252]'"
+    class="space-y-2"
+    :class="isNeoUi ? 'border-t border-teal-400/25 pt-2 mt-2' : 'border-t-2 border-[#3b4252] pt-3 mt-3 space-y-2.5'"
   >
     <div
-      class="flex items-center justify-between gap-2 px-3 py-2 border"
-      :class="isNeoUi ? 'neo-panel-soft border-teal-400/30 bg-[#08101c]' : 'bg-[#161b26] border-[#3b4252]'"
+      class="flex items-center justify-between gap-2 border"
+      :class="isNeoUi ? 'px-2 py-1 border-teal-400/25 bg-[#08101c]' : 'px-3 py-2 bg-[#161b26] border-[#3b4252]'"
     >
       <div class="flex items-center gap-2">
-        <span v-if="isNeoUi" class="neo-eyebrow text-[9px] text-teal-300/75 hidden sm:inline">MODULE //</span>
-        <span class="text-xs font-bold tracking-wider text-[#cceafa]">子面板 · 战场控制模块</span>
+        <span class="text-xs font-bold tracking-wider text-[#cceafa]">子面板 · 战场控制</span>
         <span
           v-if="unlocked"
           class="px-1.5 py-0.2 text-[10px] font-mono rounded-xs bg-emerald-950/80 border border-emerald-500/60 text-[#98fb98]"
@@ -24,7 +23,7 @@
         </span>
       </div>
       <div v-if="unlocked" class="text-[11px] font-mono neo-tabular text-slate-300">
-        可用信道
+        信道
         <b :class="apiCur > 0 ? 'text-[#98fb98]' : 'text-rose-400'">{{ apiCur }}/{{ apiMax }}</b>
       </div>
     </div>
@@ -32,17 +31,18 @@
     <!-- Locked State -->
     <div
       v-if="!unlocked"
-      class="flex items-center gap-3 p-3 border text-xs text-slate-400"
-      :class="isNeoUi ? 'neo-panel-soft border-slate-700/70' : 'border-[#3b4252] bg-[#0b0e14]/90'"
+      class="flex items-center gap-2.5 border text-xs text-slate-400"
+      :class="isNeoUi ? 'p-2 bg-[#060a12] border-slate-700/70' : 'p-3 border-[#3b4252] bg-[#0b0e14]/90'"
     >
       <img
         src="/img/lock.png"
         alt="已锁定"
-        class="w-10 h-10 object-contain border border-[#495264] bg-[#07090e] p-1 shrink-0 rounded-xs"
+        class="object-contain border border-[#495264] bg-[#07090e] p-1 shrink-0 rounded-xs"
+        :class="isNeoUi ? 'w-7 h-7' : 'w-10 h-10'"
       />
-      <div class="space-y-1 min-w-0">
-        <div class="text-rose-300 font-bold">[LOCKED · 权限未解锁]</div>
-        <div class="leading-relaxed">
+      <div class="space-y-0.5 min-w-0">
+        <div class="text-rose-300 font-bold">[已锁定]</div>
+        <div v-if="!isNeoUi" class="leading-relaxed">
           战场控制模块初始锁定，当前仅开放区域传送地图。需先触发特定世界异变突破防火墙重载权限后方可使用（天气覆写 / 数据检索 / 生命探测 / 禁区控制）。
         </div>
       </div>

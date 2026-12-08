@@ -61,7 +61,9 @@ CREATE TABLE IF NOT EXISTS matches (
     winner_user_id INTEGER NULL REFERENCES users(id),
     started_at     DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
     ended_at       DATETIME NULL,
-    summary_json   TEXT NOT NULL DEFAULT '{}'
+    summary_json   TEXT NOT NULL DEFAULT '{}',
+    winner_json    TEXT NOT NULL DEFAULT '{}',
+    news_json      TEXT NOT NULL DEFAULT '[]'
 );
 
 CREATE INDEX IF NOT EXISTS idx_matches_room_id ON matches(room_id);

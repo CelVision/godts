@@ -1,37 +1,40 @@
 <template>
-  <div class="space-y-2.5">
+  <div :class="dense ? 'space-y-1.5' : 'space-y-2.5'">
     <!-- Legend Strip -->
     <div
-      class="flex flex-wrap items-center justify-between gap-2 text-[11px] px-2.5 py-1.5 border"
-      :class="isNeoUi ? 'neo-panel-soft' : 'bg-[#0b0e14] border-[#2c3342]'"
+      class="flex flex-wrap items-center justify-between gap-1.5 border"
+      :class="[
+        dense ? 'px-1.5 py-0.5 text-[10px]' : 'px-2.5 py-1.5 text-[11px] gap-2',
+        isNeoUi ? 'neo-panel-soft' : 'bg-[#0b0e14] border-[#2c3342]',
+      ]"
     >
-      <div class="flex flex-wrap items-center gap-x-3 gap-y-1">
+      <div class="flex flex-wrap items-center gap-y-0.5" :class="dense ? 'gap-x-2' : 'gap-x-3 gap-y-1'">
         <span class="inline-flex items-center gap-1 text-[#7dff7d] font-bold">
-          <span class="inline-block w-2.5 h-2.5 bg-[#173628] border border-[#4ade80]/70"></span>
-          开放安全区
+          <span class="inline-block w-2 h-2 bg-[#173628] border border-[#4ade80]/70"></span>
+          {{ dense ? '开放' : '开放安全区' }}
         </span>
         <span class="inline-flex items-center gap-1 text-[#ffea33] font-bold">
-          <span class="inline-block w-2.5 h-2.5 bg-[#4d3b07] border border-dashed border-amber-300"></span>
-          下轮即将禁区
+          <span class="inline-block w-2 h-2 bg-[#4d3b07] border border-dashed border-amber-300"></span>
+          {{ dense ? '下轮禁' : '下轮即将禁区' }}
         </span>
         <span class="inline-flex items-center gap-1 text-[#ff6b6b] font-bold">
           <span
-            class="inline-block w-2.5 h-2.5 border border-rose-500"
+            class="inline-block w-2 h-2 border border-rose-500"
             style="background: repeating-linear-gradient(-45deg, rgba(244,63,94,0.45) 0 2px, rgba(74,14,22,0.9) 2px 4px);"
           ></span>
-          已禁区（斜纹·不可传）
+          {{ dense ? '已禁' : '已禁区（斜纹·不可传）' }}
         </span>
         <span v-if="hacked" class="inline-flex items-center gap-1 text-cyan-200 font-bold">
-          <span class="inline-block w-2.5 h-2.5 bg-cyan-950 border border-cyan-400"></span>
-          已黑入解禁
+          <span class="inline-block w-2 h-2 bg-cyan-950 border border-cyan-400"></span>
+          {{ dense ? '解禁' : '已黑入解禁' }}
         </span>
         <span v-if="currentMapId >= 0" class="inline-flex items-center gap-1 text-[#98fb98]">
-          <span class="inline-block w-2.5 h-2.5 border-2 border-[#98fb98]"></span>
-          当前所在
+          <span class="inline-block w-2 h-2 border-2 border-[#98fb98]"></span>
+          {{ dense ? '当前' : '当前所在' }}
         </span>
       </div>
-      <span class="text-slate-300 font-mono">
-        开放 {{ openCount }}/{{ maps.length }} 区
+      <span class="text-slate-300 font-mono shrink-0">
+        {{ dense ? `${openCount}/${maps.length}` : `开放 ${openCount}/${maps.length} 区` }}
       </span>
     </div>
 
@@ -45,15 +48,15 @@
           <tr>
             <th
               class="border border-[#334155] bg-[#185138]/75 text-[#eee] font-bold text-center p-0"
-              :class="compact ? 'w-6 h-6 text-[10px]' : 'w-[52px] h-[36px] text-xs'"
+              :class="dense ? 'w-5 h-[18px] text-[9px]' : compact ? 'w-6 h-6 text-[10px]' : 'w-[52px] h-[36px] text-xs'"
             >
-              坐标
+              {{ dense ? '图' : '坐标' }}
             </th>
             <th
               v-for="col in COLS"
               :key="col"
               class="border border-[#334155] bg-[#185138]/75 text-[#eee] font-bold text-center font-mono p-0"
-              :class="compact ? 'h-6 text-[10px]' : 'w-[52px] h-[36px] text-xs'"
+              :class="dense ? 'h-[18px] text-[9px]' : compact ? 'h-6 text-[10px]' : 'w-[52px] h-[36px] text-xs'"
             >
               {{ col }}
             </th>
@@ -63,7 +66,7 @@
           <tr v-for="rowChar in ROWS" :key="rowChar">
             <td
               class="border border-[#334155] bg-[#185138]/75 text-[#eee] font-bold text-center font-mono p-0"
-              :class="compact ? 'w-6 h-[52px] text-[10px]' : 'w-[52px] h-[58px] text-xs'"
+              :class="dense ? 'w-5 h-[31px] xl:h-[35px] 2xl:h-[40px] text-[9px]' : compact ? 'w-6 h-[52px] text-[10px]' : 'w-[52px] h-[58px] text-xs'"
             >
               {{ rowChar }}
             </td>
@@ -72,15 +75,18 @@
               :key="`${rowChar}-${col}`"
               class="border p-0 align-middle relative"
               :class="[
-                compact ? 'h-[52px]' : 'w-[52px] h-[58px]',
+                dense ? 'h-[31px] xl:h-[35px] 2xl:h-[40px]' : compact ? 'h-[52px]' : 'w-[52px] h-[58px]',
                 cellBorderClass(cellLookup.get(`${rowChar}-${col}`)),
               ]"
             >
               <template v-if="cellLookup.get(`${rowChar}-${col}`)">
                 <button
                   type="button"
-                  class="w-full h-full relative flex flex-col items-center justify-between px-0.5 py-0.5 text-center transition-colors focus:outline-none"
-                  :class="cellButtonClass(cellLookup.get(`${rowChar}-${col}`)!)"
+                  class="w-full h-full relative flex flex-col items-center justify-between text-center transition-colors focus:outline-none"
+                  :class="[
+                    dense ? 'px-0.5 py-0' : 'px-0.5 py-0.5',
+                    cellButtonClass(cellLookup.get(`${rowChar}-${col}`)!),
+                  ]"
                   :disabled="!isCellClickable(cellLookup.get(`${rowChar}-${col}`)!)"
                   :title="cellTooltip(cellLookup.get(`${rowChar}-${col}`)!)"
                   @mouseenter="hoveredMapId = cellLookup.get(`${rowChar}-${col}`)!.id"
@@ -88,11 +94,17 @@
                   @click="onCellClick(cellLookup.get(`${rowChar}-${col}`)!)"
                 >
                   <!-- In-flow Top Tag Strip (prevents badge overlap over map title) -->
-                  <span class="w-full flex items-center justify-between gap-0.5 leading-none shrink-0 min-h-[11px]">
+                  <span
+                    class="w-full flex items-center justify-between gap-0.5 leading-none shrink-0"
+                    :class="dense ? 'min-h-[8px]' : 'min-h-[11px]'"
+                  >
                     <span
                       v-if="cellLookup.get(`${rowChar}-${col}`)!.isShop || cellLookup.get(`${rowChar}-${col}`)!.id === 34"
-                      class="px-0.5 text-[9px] leading-tight font-bold bg-black/80 rounded-[2px]"
-                      :class="cellLookup.get(`${rowChar}-${col}`)!.id === 34 ? 'text-violet-300' : 'text-amber-300'"
+                      class="px-0.5 leading-none font-bold bg-black/80 rounded-[2px]"
+                      :class="[
+                        dense ? 'text-[8px]' : 'text-[9px] leading-tight',
+                        cellLookup.get(`${rowChar}-${col}`)!.id === 34 ? 'text-violet-300' : 'text-amber-300',
+                      ]"
                     >
                       {{ cellLookup.get(`${rowChar}-${col}`)!.id === 34 ? '殿' : '商' }}
                     </span>
@@ -100,19 +112,22 @@
 
                     <span
                       v-if="cellLookup.get(`${rowChar}-${col}`)!.id === currentMapId"
-                      class="px-0.5 text-[9px] leading-tight font-bold bg-[#98fb98] text-[#051b11] rounded-[2px]"
+                      class="px-0.5 leading-none font-bold bg-[#98fb98] text-[#051b11] rounded-[2px]"
+                      :class="dense ? 'text-[8px]' : 'text-[9px] leading-tight'"
                     >
                       我
                     </span>
                     <span
                       v-else-if="cellLookup.get(`${rowChar}-${col}`)!.restricted && !hacked"
-                      class="px-0.5 text-[9px] leading-tight font-bold bg-rose-950/90 text-rose-300 rounded-[2px]"
+                      class="px-0.5 leading-none font-bold bg-rose-950/90 text-rose-300 rounded-[2px]"
+                      :class="dense ? 'text-[8px]' : 'text-[9px] leading-tight'"
                     >
                       禁
                     </span>
                     <span
                       v-else-if="cellLookup.get(`${rowChar}-${col}`)!.nextRestricted"
-                      class="px-0.5 text-[9px] leading-tight font-bold bg-amber-950/90 text-amber-300 rounded-[2px]"
+                      class="px-0.5 leading-none font-bold bg-amber-950/90 text-amber-300 rounded-[2px]"
+                      :class="dense ? 'text-[8px]' : 'text-[9px] leading-tight'"
                     >
                       预
                     </span>
@@ -120,25 +135,42 @@
 
                   <!-- Map Name -->
                   <span
-                    class="block w-full break-words leading-[1.1] px-0.5 my-auto"
+                    class="block w-full break-words px-0.5 my-auto"
                     :class="[
-                      compact ? 'text-[10px]' : 'text-[11px]',
+                      dense ? 'text-[9px] xl:text-[10px] leading-[1.05] line-clamp-2' : compact ? 'text-[10px] leading-[1.1]' : 'text-[11px] leading-[1.1]',
                       cellTextClass(cellLookup.get(`${rowChar}-${col}`)!),
                     ]"
                   >
                     {{ cellLookup.get(`${rowChar}-${col}`)!.name }}
                   </span>
 
-                  <!-- Subtle bottom actor presence pill -->
-                  <span
-                    v-if="cellLookup.get(`${rowChar}-${col}`)!.playerCount > 0 || cellLookup.get(`${rowChar}-${col}`)!.npcCount > 0"
-                    class="px-1 text-[9px] leading-tight font-mono bg-black/65 text-slate-200 rounded-xs shrink-0"
-                  >
-                    <template v-if="cellLookup.get(`${rowChar}-${col}`)!.playerCount > 0">玩{{ cellLookup.get(`${rowChar}-${col}`)!.playerCount }}</template>
-                    <template v-if="cellLookup.get(`${rowChar}-${col}`)!.playerCount > 0 && cellLookup.get(`${rowChar}-${col}`)!.npcCount > 0">/</template>
-                    <template v-if="cellLookup.get(`${rowChar}-${col}`)!.npcCount > 0">N{{ cellLookup.get(`${rowChar}-${col}`)!.npcCount }}</template>
-                  </span>
-                  <span v-else class="min-h-[4px]"></span>
+                  <!-- Subtle bottom actor presence dot (dense) or pill -->
+                  <template v-if="dense">
+                    <span
+                      v-if="cellLookup.get(`${rowChar}-${col}`)!.playerCount > 0 || cellLookup.get(`${rowChar}-${col}`)!.npcCount > 0"
+                      class="absolute bottom-0.5 right-0.5 flex items-center gap-0.5 pointer-events-none"
+                    >
+                      <span
+                        v-if="cellLookup.get(`${rowChar}-${col}`)!.playerCount > 0"
+                        class="w-1.5 h-1.5 rounded-full bg-cyan-300"
+                      ></span>
+                      <span
+                        v-if="cellLookup.get(`${rowChar}-${col}`)!.npcCount > 0"
+                        class="w-1 h-1 rounded-full bg-slate-400"
+                      ></span>
+                    </span>
+                  </template>
+                  <template v-else>
+                    <span
+                      v-if="cellLookup.get(`${rowChar}-${col}`)!.playerCount > 0 || cellLookup.get(`${rowChar}-${col}`)!.npcCount > 0"
+                      class="px-1 text-[9px] leading-tight font-mono bg-black/65 text-slate-200 rounded-xs shrink-0"
+                    >
+                      <template v-if="cellLookup.get(`${rowChar}-${col}`)!.playerCount > 0">玩{{ cellLookup.get(`${rowChar}-${col}`)!.playerCount }}</template>
+                      <template v-if="cellLookup.get(`${rowChar}-${col}`)!.playerCount > 0 && cellLookup.get(`${rowChar}-${col}`)!.npcCount > 0">/</template>
+                      <template v-if="cellLookup.get(`${rowChar}-${col}`)!.npcCount > 0">N{{ cellLookup.get(`${rowChar}-${col}`)!.npcCount }}</template>
+                    </span>
+                    <span v-else class="min-h-[4px]"></span>
+                  </template>
                 </button>
               </template>
               <div
@@ -154,36 +186,40 @@
     <!-- Hover / Current Map Detail Strip -->
     <div
       v-if="inspectedMap"
-      class="flex items-center gap-3 p-2.5 border text-xs"
-      :class="isNeoUi ? 'neo-panel-soft' : 'border-[#2c3342] bg-[#0c0f15]'"
+      class="flex items-center border text-xs"
+      :class="[
+        dense ? 'gap-2 p-1.5' : 'gap-3 p-2.5',
+        isNeoUi ? 'neo-panel-soft' : 'border-[#2c3342] bg-[#0c0f15]',
+      ]"
     >
       <img
         :src="`/img/location/${inspectedMap.id}.jpg`"
         :alt="inspectedMap.name"
-        class="w-16 h-11 object-cover border border-[#495264] shrink-0 bg-[#05070c]"
+        class="object-cover border border-[#495264] shrink-0 bg-[#05070c]"
+        :class="dense ? 'w-11 h-8' : 'w-16 h-11'"
       />
       <div class="flex-1 min-w-0 space-y-0.5">
         <div class="flex items-center gap-1.5 flex-wrap">
-          <span class="font-bold text-[#cceafa]">
+          <span class="font-bold text-[#cceafa] truncate">
             [{{ inspectedMap.id }}] {{ inspectedMap.name }}
           </span>
-          <span v-if="inspectedMap.gridCoord" class="font-mono text-[11px] text-slate-400">
+          <span v-if="inspectedMap.gridCoord" class="font-mono text-[10px] text-slate-400">
             ({{ inspectedMap.gridCoord }})
           </span>
           <span v-if="inspectedMap.isShop" class="px-1 text-[10px] bg-amber-950 text-amber-300 border border-amber-700">商店</span>
           <span v-if="inspectedMap.id === 34" class="px-1 text-[10px] bg-violet-950 text-violet-300 border border-violet-600">英灵殿</span>
           <span v-if="inspectedMap.restricted && !hacked" class="px-1 text-[10px] bg-rose-950 text-rose-300 border border-rose-700">已禁区</span>
-          <span v-else-if="inspectedMap.restricted && hacked" class="px-1 text-[10px] bg-cyan-950 text-cyan-300 border border-cyan-600">已黑入解禁</span>
-          <span v-else-if="inspectedMap.nextRestricted" class="px-1 text-[10px] bg-amber-950/90 text-amber-300 border border-amber-500/70">下轮即将禁区</span>
+          <span v-else-if="inspectedMap.restricted && hacked" class="px-1 text-[10px] bg-cyan-950 text-cyan-300 border border-cyan-600">解禁</span>
+          <span v-else-if="inspectedMap.nextRestricted" class="px-1 text-[10px] bg-amber-950/90 text-amber-300 border border-amber-500/70">即将禁区</span>
           <span v-else-if="inspectedMap.isDeepZone" class="px-1 text-[10px] bg-slate-900 text-slate-300 border border-slate-700">深区</span>
-          <span v-else class="px-1 text-[10px] bg-emerald-950 text-[#98fb98] border border-emerald-700/70">开放安全区</span>
+          <span v-else class="px-1 text-[10px] bg-emerald-950 text-[#98fb98] border border-emerald-700/70">开放</span>
         </div>
-        <div class="text-[11px] text-slate-400 truncate">
+        <div v-if="!dense" class="text-[11px] text-slate-400 truncate">
           {{ inspectedMap.description || '暂无区域说明。' }}
         </div>
         <div class="flex items-center justify-between gap-2 text-[11px] text-slate-300">
-          <span class="font-mono">NPC: {{ inspectedMap.npcCount }} | 玩家: {{ inspectedMap.playerCount }}</span>
-          <span v-if="interactive" class="font-bold" :class="actionHintClass(inspectedMap)">
+          <span class="font-mono">NPC:{{ inspectedMap.npcCount }} · 玩:{{ inspectedMap.playerCount }}</span>
+          <span v-if="interactive" class="font-bold truncate" :class="actionHintClass(inspectedMap)">
             {{ actionHintText(inspectedMap) }}
           </span>
         </div>
@@ -208,6 +244,7 @@ const props = withDefaults(
     interactive?: boolean;
     teleportTargetName?: string;
     compact?: boolean;
+    dense?: boolean;
   }>(),
   {
     currentMapId: -1,
@@ -215,6 +252,7 @@ const props = withDefaults(
     interactive: true,
     teleportTargetName: '',
     compact: false,
+    dense: false,
   },
 );
 
@@ -229,8 +267,8 @@ const tableStyle = computed(() => ({
   backgroundRepeat: 'no-repeat',
   backgroundPosition: 'right bottom',
   backgroundSize: 'cover',
-  tableLayout: props.compact ? ('fixed' as const) : ('auto' as const),
-  width: props.compact ? '100%' : 'auto',
+  tableLayout: props.compact || props.dense ? ('fixed' as const) : ('auto' as const),
+  width: props.compact || props.dense ? '100%' : 'auto',
 }));
 
 const cellLookup = computed(() => {

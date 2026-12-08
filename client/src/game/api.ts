@@ -18,7 +18,10 @@ import type {
   ItemTemplate,
   LobbyOverview,
   MapListEntry,
+  MatchArchiveSummary,
+  MatchDetailResponse,
   PlayerProfileResponse,
+  RoomNewsSnapshot,
   RoomSummary,
   SessionStatusResponse,
   TitleSpec,
@@ -427,4 +430,25 @@ export function apiExchangeCredits(
     method: 'POST',
     body: JSON.stringify({ direction, amount }),
   }, token);
+}
+
+export function apiRoomNews(
+  roomId: string,
+  mode: 'last' | 'all' | 'chat' = 'last',
+  limit?: number,
+): Promise<RoomNewsSnapshot> {
+  const qs = new URLSearchParams({ mode });
+  if (limit && limit > 0) qs.set('limit', String(limit));
+  return requestJSON(`/api/rooms/${encodeURIComponent(roomId)}/news?${qs.toString()}`);
+}
+
+export function apiMatchesArchive(
+  limit = 15,
+  offset = 0,
+): Promise<{ matches: MatchArchiveSummary[]; total: number; limit: number; offset: number }> {
+  return requestJSON(`/api/matches?limit=${encodeURIComponent(limit)}&offset=${encodeURIComponent(offset)}`);
+}
+
+export function apiMatchDetail(matchId: number): Promise<MatchDetailResponse> {
+  return requestJSON(`/api/matches/${encodeURIComponent(matchId)}`);
 }

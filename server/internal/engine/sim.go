@@ -283,6 +283,7 @@ type Mine struct {
 	WeaponKey     string
 	DmgMult       float64
 	X, Y          float64
+	PlantedAt     float64
 	ArmLeft       float64
 	ArmTotal      float64
 	RadiusM       float64
@@ -368,6 +369,8 @@ type SimWorld struct {
 	zoneOrder     []int
 	actors        map[uint64]*Actor
 	logs          map[uint64][]protocol.LogEventPayload
+	newsSeq       uint64
+	newsFeed      []MatchNewsEntry
 	Match         MatchState
 }
 
@@ -687,6 +690,7 @@ func (w *SimWorld) initMatchScheduleLocked() {
 			z.Meta.Restricted = i < initClosed
 		}
 	}
+	w.resetNewsLocked()
 }
 
 func (w *SimWorld) wgMagSize() int {
@@ -923,6 +927,11 @@ func (w *SimWorld) AddPlayerWithEntrySpec(userID int64, name, avatar string, clu
 		}
 		w.pushLog(id, "system", fmt.Sprintf("进入练习训练房（可调试验证技能与道具｜当前天气：%s）。%s", WeatherName(w.Match.WeatherID), clubHint))
 	}
+	spawnZoneName := "常磐市"
+	if sz := w.zones[spawnMapID]; sz != nil && sz.Meta.Name != "" {
+		spawnZoneName = sz.Meta.Name
+	}
+	w.recordNewsLocked("entry", "entry", name, spawnMapID, spawnZoneName, fmt.Sprintf("「%s」降落至战场【%s】（第 %d 禁｜%s）。", name, spawnZoneName, w.Match.RestrictStage, WeatherName(w.Match.WeatherID)))
 	return id
 }
 
@@ -1574,6 +1583,7 @@ func (w *SimWorld) detonateMinesLocked(a *Actor) {
 				DmgMult:     mult * 0.85,
 				X:           m.X,
 				Y:           m.Y,
+				PlantedAt:   w.SimTimeSec,
 				ArmLeft:     0.4,
 				ArmTotal:    0.4,
 				RadiusM:     m.RadiusM,
@@ -3250,26 +3260,29 @@ func (w *SimWorld) triggerAttack(z *MapZone, a *Actor) {
 			w.startReloadLocked(a, -1)
 		}
 	case "WD":
-		deployed := 0
+		var owned []*Mine
 		for _, m := range z.Mines {
 			if m.OwnerID == a.ID {
-				deployed++
+				owned = append(owned, m)
 			}
 		}
 		maxCap := w.maxDeployedMines(a)
-		if deployed >= maxCap {
-			if armedSkill != "" {
-				a.ArmedSkillID = armedSkill
-			}
-			a.AttackCD = 0.25
-			if !a.IsBot {
-				if !matched {
-					w.pushLog(a.ID, "combat", fmt.Sprintf("非爆系社团仅可同时部署基础上限 %d 枚爆炸物，请按 E 或右键引爆后再部署。", maxCap))
-				} else {
-					w.pushLog(a.ID, "combat", fmt.Sprintf("已达当前最大爆炸物部署上限 (%d/%d 枚)，请按 E 或右键引爆或前往技能树升级「爆弹扩展」。", deployed, maxCap))
+		if maxCap < 1 {
+			maxCap = 1
+		}
+		replacedCount := 0
+		if len(owned) >= maxCap {
+			sort.Slice(owned, func(i, j int) bool {
+				if owned[i].PlantedAt != owned[j].PlantedAt {
+					return owned[i].PlantedAt < owned[j].PlantedAt
 				}
+				return owned[i].ID < owned[j].ID
+			})
+			excess := len(owned) - maxCap + 1
+			for i := 0; i < excess; i++ {
+				delete(z.Mines, owned[i].ID)
 			}
-			return
+			replacedCount = excess
 		}
 		fatigueMult, _ := w.spendAttackStaminaLocked(a, wepKey, prof, matched)
 		fuse := prof.FuseDelaySec / (0.70 + 0.30*hitRatio)
@@ -3297,6 +3310,7 @@ func (w *SimWorld) triggerAttack(z *MapZone, a *Actor) {
 			DmgMult:       1.65 * fatigueMult,
 			X:             a.X,
 			Y:             a.Y,
+			PlantedAt:     w.SimTimeSec,
 			ArmLeft:       fuse,
 			ArmTotal:      fuse,
 			RadiusM:       rad,
@@ -3309,7 +3323,12 @@ func (w *SimWorld) triggerAttack(z *MapZone, a *Actor) {
 		}
 		w.consumeWeaponStackOnAttackLocked(a)
 		if !a.IsBot {
-			w.pushLog(a.ID, "combat", fmt.Sprintf("已埋设遥控爆炸物 (%d/%d)，%.1fs 后进入可起爆状态（按右键或 E 同步起爆）。", deployed+1, maxCap, fuse))
+			newDeployed := len(owned) - replacedCount + 1
+			if replacedCount > 0 {
+				w.pushLog(a.ID, "combat", fmt.Sprintf("已替换最早部署的爆炸物并埋设新雷 (%d/%d)，%.1fs 后进入可起爆状态（按右键或 E 同步起爆）。", newDeployed, maxCap, fuse))
+			} else {
+				w.pushLog(a.ID, "combat", fmt.Sprintf("已埋设遥控爆炸物 (%d/%d)，%.1fs 后进入可起爆状态（按右键或 E 同步起爆）。", newDeployed, maxCap, fuse))
+			}
 		}
 	}
 }

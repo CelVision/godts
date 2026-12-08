@@ -479,3 +479,111 @@
 :root[data-ui-theme="neo"] div.ach_box.is-inprogress {
   border-color: rgba(56, 189, 248, 0.55);
 }
+
+/* ==========================================================================
+   Neo Battle Arena: 4-Sided Docked Frame + Pure Center Viewport
+   ========================================================================== */
+:root[data-ui-theme="neo"] .neo-arena-shell {
+  --neo-top-h: 36px;
+  --neo-left-w: 296px;
+  --neo-right-w: 428px;
+  --neo-bottom-h: 176px;
+
+  display: grid;
+  width: 100vw;
+  height: 100vh;
+  overflow: hidden;
+  background: #04070d;
+  color: var(--neo-text);
+  font-size: 13px;
+  grid-template-columns: var(--neo-left-w) minmax(0, 1fr) var(--neo-right-w);
+  grid-template-rows: var(--neo-top-h) minmax(0, 1fr) var(--neo-bottom-h);
+  grid-template-areas:
+    "top top top"
+    "left center right"
+    "bottom bottom right";
+}
+
+@media (max-width: 1919px) {
+  :root[data-ui-theme="neo"] .neo-arena-shell {
+    --neo-top-h: 34px;
+    --neo-left-w: 268px;
+    --neo-right-w: 368px;
+    --neo-bottom-h: 158px;
+  }
+}
+
+@media (max-width: 1439px) {
+  :root[data-ui-theme="neo"] .neo-arena-shell {
+    --neo-top-h: 32px;
+    --neo-left-w: 248px;
+    --neo-right-w: 336px;
+    --neo-bottom-h: 146px;
+  }
+}
+
+@media (max-width: 1279px) {
+  :root[data-ui-theme="neo"] .neo-arena-shell {
+    --neo-top-h: 32px;
+    --neo-left-w: 232px;
+    --neo-right-w: 316px;
+    --neo-bottom-h: 136px;
+  }
+}
+
+:root[data-ui-theme="neo"] .neo-arena-shell.neo-right-collapsed {
+  grid-template-columns: var(--neo-left-w) minmax(0, 1fr) 0px;
+}
+
+:root[data-ui-theme="neo"] .neo-area-top {
+  grid-area: top;
+  min-width: 0;
+  min-height: 0;
+}
+
+:root[data-ui-theme="neo"] .neo-area-left {
+  grid-area: left;
+  min-width: 0;
+  min-height: 0;
+}
+
+:root[data-ui-theme="neo"] .neo-area-center {
+  grid-area: center;
+  min-width: 0;
+  min-height: 0;
+}
+
+:root[data-ui-theme="neo"] .neo-area-right {
+  grid-area: right;
+  min-width: 0;
+  min-height: 0;
+}
+
+:root[data-ui-theme="neo"] .neo-area-bottom {
+  grid-area: bottom;
+  min-width: 0;
+  min-height: 0;
+}
+
+:root[data-ui-theme="neo"] .neo-dock-panel {
+  background: #070b14;
+  border-color: rgba(45, 212, 191, 0.2);
+}
+
+:root[data-ui-theme="neo"] .neo-dock-hdr {
+  height: 24px;
+  background: #0b111e;
+  border-bottom: 1px solid rgba(45, 212, 191, 0.2);
+  font-size: 11px;
+  font-weight: 700;
+}
+
+:root[data-ui-theme="neo"] .neo-viewport-frame {
+  border: 1px solid rgba(45, 212, 191, 0.36);
+  background: #05060a;
+}
+
+:root[data-ui-theme="neo"] .neo-viewport-frame.neo-viewport-drop-active {
+  outline: 2px dashed rgba(251, 191, 36, 0.9);
+  outline-offset: -3px;
+}

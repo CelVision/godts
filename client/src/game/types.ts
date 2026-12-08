@@ -822,6 +822,120 @@ export interface MatchRecord {
   startedAt: string;
   endedAt?: string;
   summaryJson: string;
+  winnerJson?: string;
+  hasNewsLog?: boolean;
+}
+
+export interface MatchNewsEntry {
+  seq: number;
+  timestamp: number;
+  elapsedSec: number;
+  kind: string;
+  channel: string;
+  sender?: string;
+  mapId?: number;
+  mapName?: string;
+  text: string;
+}
+
+export interface RoomNewsSnapshot {
+  room: RoomSummary;
+  queryMode: 'last' | 'all' | 'chat';
+  restrictedNames: string[];
+  hacked: boolean;
+  combo: boolean;
+  duel: boolean;
+  totalCount: number;
+  events: MatchNewsEntry[];
+}
+
+export interface ArchivedItemSnapshot {
+  slot: string;
+  name: string;
+  kind: string;
+  kindLabel?: string;
+  effect: number;
+  stack: number;
+  flags?: string[];
+}
+
+export interface WinnerActorSnapshot {
+  actorId: number;
+  userId?: number;
+  name: string;
+  avatar: string;
+  gender: 'm' | 'f' | string;
+  activeTitle?: string;
+  activeTitleCss?: string;
+  clubId: number;
+  clubName: string;
+  teamId?: string;
+  level: number;
+  exp: number;
+  hp: number;
+  maxHp: number;
+  sp: number;
+  maxSp: number;
+  ss: number;
+  maxSs: number;
+  att: number;
+  def: number;
+  baseAtt: number;
+  baseDef: number;
+  money: number;
+  rage: number;
+  rp: number;
+  kills: number;
+  damageDealt: number;
+  survivalSec: number;
+  stanceIdx: number;
+  injuries?: string;
+  ailments?: string;
+  mapId: number;
+  mapName: string;
+  motto?: string;
+  proficiencies: Record<string, number>;
+  weaponName: string;
+  weaponEffect: number;
+  weaponStack: number;
+  equipment: ArchivedItemSnapshot[];
+  bag: ArchivedItemSnapshot[];
+}
+
+export interface MatchArchiveSummary {
+  id: number;
+  roomId: string;
+  roomName: string;
+  roundNum: number;
+  mode: string;
+  endingType: string;
+  endingTitle: string;
+  endingReason: string;
+  winMode: number;
+  winnerUserId?: number;
+  winnerName?: string;
+  winnerNames?: string[];
+  winnerTitle?: string;
+  winnerTitleCss?: string;
+  winnerAvatar?: string;
+  winnerMotto?: string;
+  winnerWeapon?: string;
+  participantCnt: number;
+  durationSec: number;
+  highDamage: number;
+  highPlayer?: string;
+  highKills: number;
+  highKillPlayer?: string;
+  hasWinnerInfo: boolean;
+  hasNewsLog: boolean;
+  startedAt: string;
+  endedAt?: string;
+}
+
+export interface MatchDetailResponse {
+  match: MatchArchiveSummary;
+  winners: WinnerActorSnapshot[];
+  news: MatchNewsEntry[];
 }
 
 export interface LobbyOverview {

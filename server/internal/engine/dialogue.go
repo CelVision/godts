@@ -400,6 +400,9 @@ func (w *SimWorld) broadcastChatEventLocked(channel, sender, teamID, text string
 	if w == nil || text == "" {
 		return
 	}
+	if channel != "chat_team" {
+		w.recordNewsLocked("", channel, sender, 0, "", text)
+	}
 	ev := protocol.LogEventPayload{
 		Channel: channel,
 		Sender:  sender,

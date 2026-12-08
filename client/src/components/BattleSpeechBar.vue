@@ -1,17 +1,29 @@
 <template>
   <div
-    class="px-2.5 py-1.5 border-t flex items-center gap-2 text-xs select-none"
-    :class="isNeoUi ? 'border-teal-400/20 bg-[#070b14]/85' : 'border-[#3b4252] bg-[#0b0e15]/90'"
+    class="border-t flex items-center gap-2 text-xs select-none"
+    :class="[
+      compact ? 'px-2 py-0.5 h-[26px] border-b border-t-0' : 'px-2.5 py-1.5',
+      isNeoUi ? 'border-teal-400/20 bg-[#070b14]/90' : 'border-[#3b4252] bg-[#0b0e15]/90',
+    ]"
   >
     <template v-if="enabled && current">
       <img
         v-if="current.avatar"
         :src="`/img/${current.avatar}`"
         alt="speaker"
-        class="w-7 h-7 object-cover rounded-xs border shrink-0 bg-[#05070c]"
-        :class="avatarBorderClass(current.kind)"
+        class="object-cover rounded-xs border shrink-0 bg-[#05070c]"
+        :class="[compact ? 'w-5 h-5' : 'w-7 h-7', avatarBorderClass(current.kind)]"
       />
-      <div class="min-w-0 flex-1 leading-tight">
+      <div v-if="compact" class="min-w-0 flex-1 flex items-center gap-1.5 text-[11px] leading-none">
+        <span
+          class="px-1 py-0.2 text-[10px] rounded-xs font-bold shrink-0 border"
+          :class="badgeClass(current.kind)"
+        >{{ kindLabel(current.kind) }}</span>
+        <span class="font-bold shrink-0" :class="textColorClass(current.color)">{{ current.speaker }}:</span>
+        <span class="truncate flex-1" :class="textColorClass(current.color)">{{ typedText }}</span>
+        <span v-if="queue.length > 0" class="text-[10px] font-mono text-slate-500 shrink-0">+{{ queue.length }}</span>
+      </div>
+      <div v-else class="min-w-0 flex-1 leading-tight">
         <div class="flex items-center gap-1.5">
           <span
             class="px-1 py-0 text-[10px] rounded-xs font-bold shrink-0 border"
@@ -35,17 +47,18 @@
       </div>
     </template>
     <div v-else class="flex-1 text-[11px] text-slate-500 truncate">
-      {{ enabled ? '台词播放器待命中（交战台词与遗言将在此演出）' : '战场台词播放器已静音' }}
+      <template v-if="compact">{{ enabled ? '台词待命' : '台词关' }}</template>
+      <template v-else>{{ enabled ? '台词播放器待命中（交战台词与遗言将在此演出）' : '战场台词播放器已静音' }}</template>
     </div>
 
     <button
       type="button"
       class="dts-btn !py-0.5 !px-1.5 text-[10px] shrink-0"
       :class="{ active: enabled }"
-      title="切换战场台词播放器显示"
+      title="切换台词显示"
       @click="toggleEnabled($event)"
     >
-      {{ enabled ? '台词开' : '台词关' }}
+      {{ compact ? (enabled ? '词开' : '词关') : (enabled ? '台词开' : '台词关') }}
     </button>
   </div>
 </template>
@@ -54,6 +67,10 @@
 import { computed, onBeforeUnmount, ref } from 'vue';
 import type { SpeechEvent } from '../game/types';
 import { isNeoUi } from '../game/uiTheme';
+
+defineProps<{
+  compact?: boolean;
+}>();
 
 const STORAGE_KEY = 'dts2d_battle_speech_enabled';
 

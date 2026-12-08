@@ -724,6 +724,7 @@ func (r *Room) LeaveByToken(sessionToken string) bool {
 	}
 	has := r.Sim.HasActor(actorID)
 	r.Sim.RemovePlayer(actorID)
+	r.CheckAndSettle()
 	return has
 }
 
@@ -743,6 +744,7 @@ func (r *Room) Leave(sub *Subscriber) {
 	r.subMu.Unlock()
 	sub.closeSignal()
 	r.Sim.RemovePlayer(sub.ActorID)
+	r.CheckAndSettle()
 }
 
 // Run executes the 30Hz simulation loop until ctx is cancelled.

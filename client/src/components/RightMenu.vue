@@ -1,12 +1,35 @@
 <template>
   <aside
-    v-if="open"
+    v-if="mode === 'docked' || open"
     data-ui-panel="true"
-    class="dts-panel fixed top-0 right-0 bottom-0 z-30 flex flex-col border-l text-[13px]"
-    :class="isNeoUi ? 'neo-drawer border-teal-400/35' : 'border-[#5b657d] bg-[#10131a]/95 w-[640px] max-w-[56vw]'"
+    :class="[
+      mode === 'docked'
+        ? 'relative w-full h-full min-h-0 flex flex-col bg-[#070b14] text-[13px]'
+        : 'dts-panel fixed top-0 right-0 bottom-0 z-30 flex flex-col border-l text-[13px] ' +
+          (isNeoUi ? 'neo-drawer border-teal-400/35' : 'border-[#5b657d] bg-[#10131a]/95 w-[640px] max-w-[56vw]'),
+    ]"
   >
     <!-- Header + Tabs -->
     <div
+      v-if="mode === 'docked'"
+      class="flex items-center justify-between px-2.5 py-1.5 border-b border-teal-400/20 bg-[#080d17] shrink-0"
+    >
+      <div class="flex items-center gap-2 flex-wrap text-xs">
+        <span class="text-[14px] font-extrabold text-amber-300 bg-amber-950/50 border border-amber-400/50 px-1.5 py-0.2 rounded-xs font-mono neo-tabular">￥{{ snap.self.money ?? 0 }}</span>
+        <span class="text-[#98fb98] font-mono neo-tabular">技能点 {{ snap.self.skillPoints ?? 0 }}</span>
+        <span v-if="snap.self.consoleUnlocked" class="text-[11px] font-mono neo-tabular px-1.5 py-0.2 rounded-xs bg-emerald-950/80 border border-emerald-500/50 text-[#98fb98]">
+          信道 {{ snap.consoleApi ?? 0 }}/{{ snap.consoleApiMax ?? 0 }}
+        </span>
+      </div>
+      <button
+        type="button"
+        class="dts-btn !py-0.5 !px-1.5 text-[11px] font-mono shrink-0"
+        title="Tab 向右切换"
+        @click="$emit('cycle-tab')"
+      >Tab ▸</button>
+    </div>
+    <div
+      v-else
       class="flex items-center justify-between px-3.5 py-2.5 border-b"
       :class="isNeoUi ? 'border-teal-400/20 bg-[#080d17]/95' : 'border-[#3b4252] bg-[#161b26]'"
     >
@@ -25,17 +48,20 @@
     </div>
 
     <div
-      class="grid grid-cols-7 border-b text-xs"
-      :class="isNeoUi ? 'border-teal-400/20 bg-[#070b14]' : 'border-[#3b4252] bg-[#131720]'"
+      class="grid border-b text-xs shrink-0"
+      :class="[
+        mode === 'docked' ? 'grid-cols-6 border-teal-400/20 bg-[#070b14]' : 'grid-cols-7 ' + (isNeoUi ? 'border-teal-400/20 bg-[#070b14]' : 'border-[#3b4252] bg-[#131720]'),
+      ]"
     >
       <button
-        v-for="t in tabs"
+        v-for="t in visibleTabs"
         :key="t.id"
-        class="py-2.5 text-center border-r last:border-r-0 hover:text-[#98fb98] cursor-pointer relative transition-colors"
+        class="text-center border-r last:border-r-0 hover:text-[#98fb98] cursor-pointer relative transition-colors whitespace-nowrap"
         :class="[
-          isNeoUi ? 'border-slate-800/80' : 'border-[#2c3342]',
+          mode === 'docked' ? 'py-2 px-0.5 text-[12px]' : 'py-2.5',
+          isNeoUi || mode === 'docked' ? 'border-slate-800/80' : 'border-[#2c3342]',
           activeTab === t.id
-            ? (isNeoUi ? 'bg-teal-950/45 text-teal-200 font-bold border-b-2 border-b-teal-300' : 'bg-[#1f2937] text-[#98fb98] font-bold border-b-2 border-b-[#98fb98]')
+            ? (isNeoUi || mode === 'docked' ? 'bg-teal-950/45 text-teal-200 font-bold border-b-2 border-b-teal-300' : 'bg-[#1f2937] text-[#98fb98] font-bold border-b-2 border-b-[#98fb98]')
             : 'text-slate-300',
         ]"
         @click="$emit('update:activeTab', t.id)"
@@ -45,11 +71,22 @@
           v-if="t.id === 'nearby' && nearbyCount > 0"
           class="inline-block px-1 min-w-4 text-[10px] rounded-xs bg-amber-400 text-black font-bold ml-0.5 align-middle"
         >{{ nearbyCount }}</span>
+        <span
+          v-else-if="mode === 'docked' && t.id === 'skills' && (snap.self.skillPoints ?? 0) > 0"
+          class="inline-block w-1.5 h-1.5 rounded-full bg-[#98fb98] ml-0.5 align-middle"
+        ></span>
+        <span
+          v-else-if="mode === 'docked' && t.id === 'shop' && currentMapIsShop"
+          class="inline-block w-1.5 h-1.5 rounded-full bg-amber-300 ml-0.5 align-middle"
+        ></span>
       </button>
     </div>
 
     <!-- Tab Body -->
-    <div class="flex-1 overflow-y-auto p-3.5 space-y-3.5 text-[13px]">
+    <div
+      class="flex-1 overflow-y-auto text-[13px]"
+      :class="mode === 'docked' ? 'p-2.5 space-y-2.5' : 'p-3.5 space-y-3.5'"
+    >
       <!-- 1. 装备 / 状态 -->
       <template v-if="activeTab === 'equip'">
         <div
@@ -76,24 +113,25 @@
 
         <div>
           <div class="font-bold text-[#cceafa] mb-1.5">已穿戴装备 (6 槽位)</div>
+          <div class="overflow-x-auto">
           <table class="dts-table w-full text-xs">
             <thead>
               <tr>
-                <th class="b1 w-20 py-1">类别</th>
+                <th class="b1 py-1" :class="mode === 'docked' ? 'w-14' : 'w-20'">类别</th>
                 <th class="b1 py-1 text-left">名称</th>
-                <th class="b1 w-12 py-1">效果</th>
-                <th class="b1 w-12 py-1">耐久</th>
-                <th class="b1 w-28 py-1">词条</th>
-                <th class="b1 w-20 py-1">操作</th>
+                <th class="b1 w-10 py-1">效</th>
+                <th class="b1 w-10 py-1">耐</th>
+                <th v-if="mode !== 'docked'" class="b1 w-28 py-1">词条</th>
+                <th class="b1 py-1" :class="mode === 'docked' ? 'w-14' : 'w-20'">操作</th>
               </tr>
             </thead>
             <tbody>
               <tr v-for="eq in snap.self.equipment" :key="eq.slot">
-                <td class="b2 py-1.5 px-1.5 whitespace-nowrap">
+                <td class="b2 py-1 px-1 whitespace-nowrap">
                   <span :class="eq.name ? 'text-slate-100' : 'text-slate-500'">{{ itemKindLabel(eq.kind, eq.slot) }}</span>
                 </td>
-                <td class="b3 py-1.5 px-2 text-left">
-                  <div v-if="eq.name" class="flex items-center gap-1.5 flex-wrap">
+                <td class="b3 py-1 px-1.5 text-left">
+                  <div v-if="eq.name" class="flex items-center gap-1 flex-wrap">
                     <span
                       class="font-bold text-slate-100"
                       :title="eq.originName && eq.originName !== eq.name ? `原名: ${eq.originName}` : undefined"
@@ -108,7 +146,7 @@
                       class="px-1 py-0.2 text-[10px] bg-cyan-950/80 text-cyan-200 border border-cyan-500/60 cursor-pointer"
                       @click="$emit('update:activeTab', 'skills')"
                     >
-                      未选社团 · 去技能页挂载
+                      去选社团
                     </span>
                     <span
                       v-else-if="eq.slot === 'weapon' && !snap.self.weaponMatched"
@@ -116,16 +154,24 @@
                     >
                       非本系(需{{ weaponKeyLabel(snap.self.clubWeaponKey) }})
                     </span>
+                    <template v-if="mode === 'docked' && eq.flags?.length">
+                      <span
+                        v-for="fl in formatItemFlags(eq.flags)"
+                        :key="'df-' + fl.code"
+                        class="px-1 py-0.2 text-[10px] bg-[#1a2234] border border-[#475569] text-cyan-200"
+                        :title="fl.code"
+                      >{{ fl.label }}</span>
+                    </template>
                   </div>
                   <span v-else class="text-slate-500">无</span>
                 </td>
-                <td class="b3 py-1.5 px-1 text-center font-mono text-[#98fb98]">
+                <td class="b3 py-1 px-1 text-center font-mono text-[#98fb98]">
                   {{ eq.name ? eq.effect : '-' }}
                 </td>
-                <td class="b3 py-1.5 px-1 text-center font-mono text-amber-200">
+                <td class="b3 py-1 px-1 text-center font-mono text-amber-200">
                   {{ eq.name ? formatDurability(eq.stack, eq.kind) : '-' }}
                 </td>
-                <td class="b3 py-1.5 px-1 text-center">
+                <td v-if="mode !== 'docked'" class="b3 py-1.5 px-1 text-center">
                   <div v-if="eq.flags?.length" class="flex flex-wrap justify-center gap-0.5">
                     <span
                       v-for="fl in formatItemFlags(eq.flags)"
@@ -136,7 +182,7 @@
                   </div>
                   <span v-else class="text-slate-500">-</span>
                 </td>
-                <td class="b3 py-1.5 px-1 text-center whitespace-nowrap">
+                <td class="b3 py-1 px-1 text-center whitespace-nowrap">
                   <div class="inline-flex items-center gap-1">
                     <button
                       v-if="eq.slot === 'weapon' && eq.name && eq.kind !== 'WN' && eq.flags?.includes('j')"
@@ -144,7 +190,7 @@
                       :class="isIrreversibleSwap(eq) ? 'text-amber-300' : 'text-cyan-200'"
                       :title="wepSwapTitle(eq)"
                       @click="$emit('cmd', 'weapon_swap', { slot: 1 })"
-                    >{{ isIrreversibleSwap(eq) ? '转为素材' : '切换形态' }}</button>
+                    >{{ isIrreversibleSwap(eq) ? '素材' : '形态' }}</button>
                     <button
                       v-if="eq.slot === 'accessory' && eq.name && eq.kind.startsWith('ss')"
                       class="dts-btn !py-0.5 !px-1.5 text-xs text-fuchsia-300"
@@ -154,7 +200,7 @@
                     >{{ (snap.self.singCd ?? 0) > 0 ? `${(snap.self.singCd ?? 0).toFixed(0)}s` : '歌唱' }}</button>
                     <button
                       v-if="eq.name && !(eq.slot === 'weapon' && eq.kind === 'WN')"
-                      class="dts-btn !py-0.5 !px-2 text-xs text-amber-200"
+                      class="dts-btn !py-0.5 !px-1.5 text-xs text-amber-200"
                       @click="$emit('cmd', 'unequip_slot', { slot: eq.slot })"
                     >卸下</button>
                     <span v-else class="text-slate-600">-</span>
@@ -163,26 +209,104 @@
               </tr>
             </tbody>
           </table>
+          </div>
         </div>
 
         <div>
           <div class="flex items-center justify-between mb-1.5">
-            <span class="font-bold text-[#cceafa]">随身包裹 (固定 2~7 槽位)</span>
-            <span class="text-[11px] text-slate-400">按住左侧 ⋮⋮ 可拖拽合并/换位、或拖到地图丢弃</span>
+            <span class="font-bold text-[#cceafa]">武器与随身包裹 (1~7)</span>
+            <span v-if="mode !== 'docked'" class="text-[11px] text-slate-400">按住左侧 ⋮⋮ 可拖拽合并/换位、或拖到地图丢弃</span>
           </div>
+          <div class="overflow-x-auto">
           <table class="dts-table w-full text-xs">
             <thead>
               <tr>
-                <th class="b1 w-7 py-1">拖</th>
-                <th class="b1 w-20 py-1">类别</th>
+                <th class="b1 w-6 py-1">拖</th>
+                <th v-if="mode !== 'docked'" class="b1 w-20 py-1">类别</th>
                 <th class="b1 py-1 text-left">名称</th>
-                <th class="b1 w-12 py-1">效果</th>
-                <th class="b1 w-12 py-1">耐久</th>
-                <th class="b1 w-24 py-1">词条</th>
-                <th class="b1 w-24 py-1">操作</th>
+                <th class="b1 py-1" :class="mode === 'docked' ? 'w-9' : 'w-12'">{{ mode === 'docked' ? '效' : '效果' }}</th>
+                <th class="b1 py-1" :class="mode === 'docked' ? 'w-9' : 'w-12'">{{ mode === 'docked' ? '耐' : '耐久' }}</th>
+                <th v-if="mode !== 'docked'" class="b1 w-24 py-1">词条</th>
+                <th class="b1 py-1" :class="mode === 'docked' ? 'w-16' : 'w-24'">操作</th>
               </tr>
             </thead>
             <tbody>
+              <!-- [1] Primary Weapon Row inside unified 1~7 table -->
+              <tr
+                data-drop-zone="weapon"
+                class="border-b-2 border-teal-400/35"
+                :class="weaponRowHighlightClass"
+              >
+                <td class="b2 p-0 w-6 text-center font-mono font-bold text-[#98fb98] bg-[#0c1a16] select-none">1</td>
+                <td v-if="mode !== 'docked'" class="b2 py-1.5 px-1.5 whitespace-nowrap text-[#98fb98]">
+                  {{ itemKindLabel(snap.self.weaponKey, 'weapon') }}
+                </td>
+                <td class="b3 text-left" :class="mode === 'docked' ? 'py-1 px-1' : 'py-1.5 px-2'">
+                  <div class="flex items-center gap-1 flex-wrap">
+                    <span class="font-mono text-[10px] text-teal-300 font-bold">[1·{{ weaponShortLabel(snap.self.weaponKey) }}]</span>
+                    <span class="font-bold text-[#98fb98]">{{ snap.self.weaponName }}</span>
+                    <span
+                      v-if="snap.self.weaponKey === 'WG' || snap.self.weaponKey === 'WJ'"
+                      class="font-mono text-[10px]"
+                      :class="snap.self.gunButtReady ? 'text-orange-300' : 'text-amber-200'"
+                    >
+                      <template v-if="snap.self.reloadLeft > 0">换弹{{ snap.self.reloadLeft.toFixed(1) }}s</template>
+                      <template v-else-if="snap.self.unreloadable">{{ snap.self.magAmmo > 0 ? `弹${snap.self.magAmmo}` : '空仓' }}</template>
+                      <template v-else>{{ snap.self.magAmmo }}/{{ snap.self.magMax }}</template>
+                    </span>
+                    <template v-if="mode === 'docked' && snap.self.weaponFlags?.length">
+                      <span
+                        v-for="fl in formatItemFlags(snap.self.weaponFlags)"
+                        :key="'dwf-' + fl.code"
+                        class="px-1 py-0.2 text-[10px] bg-[#1a2234] border border-[#475569] text-cyan-200"
+                        :title="fl.code"
+                      >{{ fl.label }}</span>
+                    </template>
+                  </div>
+                </td>
+                <td class="b3 px-1 text-center font-mono text-[#98fb98]" :class="mode === 'docked' ? 'py-1' : 'py-1.5'">
+                  {{ snap.self.weaponEffect ?? 0 }}
+                </td>
+                <td class="b3 px-1 text-center font-mono text-amber-200" :class="mode === 'docked' ? 'py-1' : 'py-1.5'">
+                  {{ formatDurability(snap.self.weaponStack ?? -1, snap.self.weaponKey) }}
+                </td>
+                <td v-if="mode !== 'docked'" class="b3 py-1.5 px-1 text-center">
+                  <div v-if="snap.self.weaponFlags?.length" class="flex flex-wrap justify-center gap-0.5">
+                    <span
+                      v-for="fl in formatItemFlags(snap.self.weaponFlags)"
+                      :key="'wf-' + fl.code"
+                      class="px-1 py-0.2 text-[10px] bg-[#1a2234] border border-[#475569] text-cyan-200"
+                      :title="fl.code"
+                    >{{ fl.label }}</span>
+                  </div>
+                  <span v-else class="text-slate-500">-</span>
+                </td>
+                <td class="b3 px-1 text-center whitespace-nowrap" :class="mode === 'docked' ? 'py-1' : 'py-1.5'">
+                  <div class="inline-flex items-center gap-1">
+                    <button
+                      v-if="(snap.self.weaponKey === 'WG' || snap.self.weaponKey === 'WJ') && snap.self.reloadLeft === 0 && !snap.self.unreloadable && snap.self.magAmmo < snap.self.magMax"
+                      class="dts-btn !py-0.5 !px-1 text-xs"
+                      title="装弹 [R]"
+                      @click="$emit('cmd', 'reload')"
+                    >装弹</button>
+                    <button
+                      v-if="equippedWeaponSlot && equippedWeaponSlot.name && equippedWeaponSlot.kind !== 'WN' && equippedWeaponSlot.flags?.includes('j')"
+                      class="dts-btn !py-0.5 !px-1 text-xs"
+                      :class="isIrreversibleSwap(equippedWeaponSlot) ? 'text-amber-300' : 'text-cyan-200'"
+                      :title="wepSwapTitle(equippedWeaponSlot)"
+                      @click="$emit('cmd', 'weapon_swap', { slot: 1 })"
+                    >{{ isIrreversibleSwap(equippedWeaponSlot) ? '素材' : '形态' }}</button>
+                    <button
+                      v-if="snap.self.weaponKey && snap.self.weaponKey !== 'WN'"
+                      class="dts-btn !py-0.5 !px-1 text-xs text-amber-200"
+                      @click="$emit('cmd', 'unequip_slot', { slot: 'weapon' })"
+                    >{{ mode === 'docked' ? '卸' : '卸下' }}</button>
+                    <span v-else class="text-slate-600">-</span>
+                  </div>
+                </td>
+              </tr>
+
+              <!-- [2..7] Bag Rows -->
               <tr
                 v-for="slotNum in [2, 3, 4, 5, 6, 7]"
                 :key="'bag-' + slotNum"
@@ -192,24 +316,34 @@
               >
                 <template v-if="bagItemAt(slotNum)">
                   <td
-                    class="b2 p-0 w-7 text-center select-none cursor-grab active:cursor-grabbing text-slate-400 hover:text-[#98fb98] hover:bg-[#1e2636]"
+                    class="b2 p-0 w-6 text-center select-none cursor-grab active:cursor-grabbing text-slate-400 hover:text-[#98fb98] hover:bg-[#1e2636]"
                     title="按住拖动换位或拖出到地图丢弃"
                     @pointerdown="onDragBagRow($event, slotNum, bagItemAt(slotNum)!)"
                   >⋮⋮</td>
-                  <td class="b2 py-1.5 px-1.5 whitespace-nowrap">
+                  <td v-if="mode !== 'docked'" class="b2 py-1.5 px-1.5 whitespace-nowrap">
                     {{ itemKindLabel(bagItemAt(slotNum)!.kind) }}
                   </td>
-                  <td class="b3 py-1.5 px-2 text-left">
-                    <span class="text-slate-400 mr-1 font-mono">[{{ slotNum }}]</span>
-                    <span class="font-bold text-slate-100">{{ bagItemAt(slotNum)!.name }}</span>
+                  <td class="b3 text-left" :class="mode === 'docked' ? 'py-1 px-1' : 'py-1.5 px-2'">
+                    <div class="flex items-center gap-1 flex-wrap">
+                      <span class="text-slate-400 font-mono">[{{ slotNum }}]</span>
+                      <span class="font-bold text-slate-100">{{ bagItemAt(slotNum)!.name }}</span>
+                      <template v-if="mode === 'docked' && bagItemAt(slotNum)!.flags?.length">
+                        <span
+                          v-for="fl in formatItemFlags(bagItemAt(slotNum)!.flags)"
+                          :key="'dbf-' + fl.code"
+                          class="px-1 py-0.2 text-[10px] bg-[#1a2234] border border-[#475569] text-cyan-200"
+                          :title="fl.code"
+                        >{{ fl.label }}</span>
+                      </template>
+                    </div>
                   </td>
-                  <td class="b3 py-1.5 px-1 text-center font-mono text-[#98fb98]">
+                  <td class="b3 px-1 text-center font-mono text-[#98fb98]" :class="mode === 'docked' ? 'py-1' : 'py-1.5'">
                     {{ bagItemAt(slotNum)!.effect }}
                   </td>
-                  <td class="b3 py-1.5 px-1 text-center font-mono text-amber-200">
+                  <td class="b3 px-1 text-center font-mono text-amber-200" :class="mode === 'docked' ? 'py-1' : 'py-1.5'">
                     {{ formatDurability(bagItemAt(slotNum)!.stack, bagItemAt(slotNum)!.kind) }}
                   </td>
-                  <td class="b3 py-1.5 px-1 text-center">
+                  <td v-if="mode !== 'docked'" class="b3 py-1.5 px-1 text-center">
                     <div v-if="bagItemAt(slotNum)!.flags?.length" class="flex flex-wrap justify-center gap-0.5">
                       <span
                         v-for="fl in formatItemFlags(bagItemAt(slotNum)!.flags)"
@@ -220,7 +354,7 @@
                     </div>
                     <span v-else class="text-slate-500">-</span>
                   </td>
-                  <td class="b3 py-1.5 px-1 text-center whitespace-nowrap">
+                  <td class="b3 px-1 text-center whitespace-nowrap" :class="mode === 'docked' ? 'py-1' : 'py-1.5'">
                     <div class="inline-flex items-center gap-1">
                       <button
                         v-if="bagItemAt(slotNum)!.isEquipment"
@@ -245,24 +379,25 @@
                         @click="$emit('use-slot', slotNum)"
                       >使用</button>
                       <button
-                        class="dts-btn !py-0.5 !px-1.5 text-xs text-rose-300"
+                        class="dts-btn !py-0.5 !px-1 text-xs text-rose-300"
                         @click="$emit('cmd', 'drop_slot', { slot: slotNum })"
-                      >丢弃</button>
+                      >{{ mode === 'docked' ? '丢' : '丢弃' }}</button>
                     </div>
                   </td>
                 </template>
                 <template v-else>
-                  <td class="b2 p-0 w-7 text-center text-slate-600 select-none">·</td>
-                  <td class="b2 py-1.5 px-1.5 text-slate-500">包裹{{ slotNum - 1 }}</td>
-                  <td class="b3 py-1.5 px-2 text-left text-slate-500">[{{ slotNum }}] 空位（可拖入）</td>
-                  <td class="b3 py-1.5 px-1 text-center text-slate-600">-</td>
-                  <td class="b3 py-1.5 px-1 text-center text-slate-600">-</td>
-                  <td class="b3 py-1.5 px-1 text-center text-slate-600">-</td>
-                  <td class="b3 py-1.5 px-1 text-center text-slate-600">-</td>
+                  <td class="b2 p-0 w-6 text-center text-slate-600 select-none">·</td>
+                  <td v-if="mode !== 'docked'" class="b2 py-1.5 px-1.5 text-slate-500">包裹{{ slotNum - 1 }}</td>
+                  <td class="b3 text-left text-slate-500" :class="mode === 'docked' ? 'py-1 px-1' : 'py-1.5 px-2'">[{{ slotNum }}] 空位</td>
+                  <td class="b3 px-1 text-center text-slate-600" :class="mode === 'docked' ? 'py-1' : 'py-1.5'">-</td>
+                  <td class="b3 px-1 text-center text-slate-600" :class="mode === 'docked' ? 'py-1' : 'py-1.5'">-</td>
+                  <td v-if="mode !== 'docked'" class="b3 py-1.5 px-1 text-center text-slate-600">-</td>
+                  <td class="b3 px-1 text-center text-slate-600" :class="mode === 'docked' ? 'py-1' : 'py-1.5'">-</td>
                 </template>
               </tr>
             </tbody>
           </table>
+          </div>
         </div>
 
         <div class="p-3 bg-[#0c0f15] border border-[#2c3342] space-y-2">
@@ -446,7 +581,28 @@
 
       <!-- 3. 区域传送 (3s+1s) -->
       <template v-else-if="activeTab === 'teleport'">
-        <div class="text-xs text-slate-300 bg-[#0c0f15] p-2.5 border border-[#2c3342] flex items-start justify-between gap-2" :class="snap.self.hacked ? 'border-cyan-500/60 bg-cyan-950/20 text-cyan-200' : ''">
+        <div
+          v-if="mode === 'docked'"
+          class="flex items-center justify-between gap-2 px-2 py-1 border text-[11px]"
+          :class="snap.self.hacked ? 'border-cyan-500/60 bg-cyan-950/20 text-cyan-200' : 'border-slate-800 bg-[#0a0f18] text-slate-300'"
+        >
+          <span class="truncate">{{ snap.self.hacked ? '已黑入 · 全图可传 (3s+1s)' : '点击区域传送 (3s+1s)' }}</span>
+          <div class="flex items-center gap-1 shrink-0">
+            <button
+              type="button"
+              class="px-1.5 py-0.2 text-[10px] border cursor-pointer"
+              :class="teleportViewMode === 'board' ? 'border-[#98fb98] bg-[#13291d] text-[#98fb98] font-bold' : 'border-[#2c3342] bg-[#0e1118] text-slate-300'"
+              @click="teleportViewMode = 'board'"
+            >棋盘</button>
+            <button
+              type="button"
+              class="px-1.5 py-0.2 text-[10px] border cursor-pointer"
+              :class="teleportViewMode === 'list' ? 'border-[#98fb98] bg-[#13291d] text-[#98fb98] font-bold' : 'border-[#2c3342] bg-[#0e1118] text-slate-300'"
+              @click="teleportViewMode = 'list'"
+            >列表</button>
+          </div>
+        </div>
+        <div v-else class="text-xs text-slate-300 bg-[#0c0f15] p-2.5 border border-[#2c3342] flex items-start justify-between gap-2" :class="snap.self.hacked ? 'border-cyan-500/60 bg-cyan-950/20 text-cyan-200' : ''">
           <div class="min-w-0 flex-1 leading-relaxed">
             <template v-if="snap.self.hacked">
               <b>【移动PC 已黑入解除禁区】</b>全部禁区限制（含无月之影商店区等原禁区）已解除，可自由传送进入！
@@ -482,6 +638,7 @@
           :hacked="Boolean(snap.self.hacked)"
           :interactive="true"
           :compact="true"
+          :dense="mode === 'docked'"
           :teleport-target-name="snap.self.teleportPhase ? snap.self.teleportTarget : ''"
           @select="onTeleportMapSelect"
         />
@@ -1158,16 +1315,23 @@ import type { BagItemView, ChestView, ClubInfoSummary, CorpseView, EquipSlotView
 
 export type MenuTabId = 'equip' | 'craft' | 'teleport' | 'skills' | 'shop' | 'nearby' | 'team';
 
-const props = defineProps<{
-  open: boolean;
-  activeTab: MenuTabId;
-  snap: WorldSnapshot;
-  clubs: ClubInfoSummary[];
-  onDragCommit: (src: DragSource, target: DropTarget) => void;
-}>();
+const props = withDefaults(
+  defineProps<{
+    open: boolean;
+    activeTab: MenuTabId;
+    snap: WorldSnapshot;
+    clubs: ClubInfoSummary[];
+    onDragCommit: (src: DragSource, target: DropTarget) => void;
+    mode?: 'drawer' | 'docked';
+  }>(),
+  {
+    mode: 'drawer',
+  },
+);
 
 const emit = defineEmits<{
   (e: 'close'): void;
+  (e: 'cycle-tab'): void;
   (e: 'update:activeTab', tab: MenuTabId): void;
   (e: 'cmd', type: string, payload?: unknown): void;
   (e: 'use-slot', slot: number): void;
@@ -1182,6 +1346,18 @@ const tabs: Array<{ id: MenuTabId; label: string }> = [
   { id: 'nearby', label: '附近' },
   { id: 'team', label: '队伍' },
 ];
+
+const dockedTabs: Array<{ id: MenuTabId; label: string }> = [
+  { id: 'equip', label: '装备' },
+  { id: 'craft', label: '合成' },
+  { id: 'teleport', label: '传送' },
+  { id: 'skills', label: '技能' },
+  { id: 'shop', label: '商店' },
+  { id: 'team', label: '队伍' },
+];
+
+const visibleTabs = computed(() => (props.mode === 'docked' ? dockedTabs : tabs));
+const currentMapIsShop = computed(() => Boolean(props.snap.maps?.find((m) => m.id === props.snap.mapId)?.isShop));
 
 const teleportViewMode = ref<'board' | 'list'>('board');
 const mapFilter = ref<'all' | 'open' | 'shop' | 'next' | 'restricted'>('all');
@@ -1318,6 +1494,19 @@ const nearbyCount = computed(() =>
   nearbyGroundItems.value.length +
   nearbyCorpses.value.length,
 );
+
+const equippedWeaponSlot = computed(() => props.snap.self.equipment?.find((e) => e.slot === 'weapon') ?? null);
+
+const weaponRowHighlightClass = computed(() => {
+  if (dragState.active && dragState.target.kind === 'weapon' && dragState.source) {
+    const k = dragState.source.item.kind;
+    if (k.startsWith('W') || k.startsWith('GB')) {
+      return 'outline-2 outline-[#98fb98] bg-emerald-950/35';
+    }
+    return 'outline-2 outline-rose-500 bg-rose-950/35';
+  }
+  return 'bg-[#091414]/65';
+});
 
 function bagRowHighlightClass(slotNum: number): string {
   if (!dragState.active || dragState.target.kind !== 'bag' || dragState.target.slot !== slotNum) {

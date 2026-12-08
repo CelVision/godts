@@ -336,3 +336,124 @@ func TestHitExpThrottleAndClubSkillTrees(t *testing.T) {
 	}
 	_ = protocol.ActionAttack
 }
+
+func TestWDMineFIFOReplacement(t *testing.T) {
+	gd := loadSkillTestData(t)
+	w := NewSimWorldWithMode(gd, 303, "quick")
+	pid := w.AddPlayer("wdFifo", "f_8.gif", 5)
+	a := w.actors[pid]
+	z := w.zones[a.MapID]
+	a.PhaseLeft = 0
+	a.SP = 500
+	a.MaxSP = 500
+
+	z.Mines = make(map[uint64]*Mine)
+	a.Equipment["weapon"] = &config.ItemSpec{
+		Name:   "测试爆弹",
+		Kind:   "WD",
+		Effect: 80,
+		Stack:  10,
+	}
+
+	plantAt := func(x, y float64) {
+		a.X, a.Y = x, y
+		a.AttackCD = 0
+		a.AttackWindup = 0
+		w.SetInput(pid, protocol.InputFrame{AimYaw: 0, ActionBit: protocol.ActionAttack})
+		w.Step(35)
+		w.SetInput(pid, protocol.InputFrame{AimYaw: 0})
+		w.Step(5)
+	}
+
+	// Case 1: maxCap == 1 -> planting M2 replaces M1 and consumes weapon stack.
+	if got := w.maxDeployedMines(a); got != 1 {
+		t.Fatalf("expected base maxDeployedMines == 1, got %d", got)
+	}
+	plantAt(12.0, 12.0)
+	plantAt(20.0, 20.0)
+	var mines1 []*Mine
+	for _, m := range z.Mines {
+		if m.OwnerID == pid {
+			mines1 = append(mines1, m)
+		}
+	}
+	if len(mines1) != 1 {
+		t.Fatalf("expected 1 mine after FIFO replacement at cap=1, got %d", len(mines1))
+	}
+	if math.Abs(mines1[0].X-20.0) > 0.25 || math.Abs(mines1[0].Y-20.0) > 0.25 {
+		t.Fatalf("expected newest mine at (20,20) to replace M1, got (%.2f, %.2f)", mines1[0].X, mines1[0].Y)
+	}
+	if a.Equipment["weapon"].Stack != 8 {
+		t.Fatalf("expected weapon stack 10 -> 8 after 2 plants, got %d", a.Equipment["weapon"].Stack)
+	}
+
+	// Case 2: upgrade wd_multi_mine lv1 (maxCap == 2) -> planting M2 & M3 replaces earliest (20,20), retains (30,30) & (40,40).
+	a.SkillPoints = 2
+	w.UpgradeSkill(pid, "wd_multi_mine")
+	if got := w.maxDeployedMines(a); got != 2 {
+		t.Fatalf("expected maxDeployedMines == 2 after lv1 upgrade, got %d", got)
+	}
+	plantAt(30.0, 30.0)
+	plantAt(40.0, 40.0)
+	var mines2 []*Mine
+	for _, m := range z.Mines {
+		if m.OwnerID == pid {
+			mines2 = append(mines2, m)
+		}
+	}
+	if len(mines2) != 2 {
+		t.Fatalf("expected 2 mines at cap=2, got %d", len(mines2))
+	}
+	has30, has40 := false, false
+	for _, m := range mines2 {
+		if math.Abs(m.X-30.0) <= 0.25 && math.Abs(m.Y-30.0) <= 0.25 {
+			has30 = true
+		}
+		if math.Abs(m.X-40.0) <= 0.25 && math.Abs(m.Y-40.0) <= 0.25 {
+			has40 = true
+		}
+	}
+	if !has30 || !has40 {
+		t.Fatalf("expected FIFO to retain (30,30) & (40,40), got mines=%+v", mines2)
+	}
+}
+
+func TestUseBagSlotEquipsAndSwapsEquipment(t *testing.T) {
+	gd := loadSkillTestData(t)
+	w := NewSimWorldWithMode(gd, 404, "quick")
+	pid := w.AddPlayer("quickEquip", "f_0.gif", 2)
+	a := w.actors[pid]
+
+	// Ensure distinct initial weapon, body armor, and accessory
+	a.Equipment["weapon"] = &config.ItemSpec{Name: "木刀", Kind: "WK", Effect: 10, Stack: 5}
+	a.Equipment["body"] = &config.ItemSpec{Name: "旧校服", Kind: "DB", Effect: 15, Stack: 10}
+	a.Equipment["accessory"] = &config.ItemSpec{Name: "旧饰品", Kind: "A", Effect: 5, Stack: 1}
+
+	a.Inventory[0] = config.ItemSpec{Name: "斩铁剑", Kind: "WK", Effect: 45, Stack: 20}      // slot 2
+	a.Inventory[1] = config.ItemSpec{Name: "防弹衣", Kind: "DB", Effect: 60, Stack: 30}      // slot 3
+	a.Inventory[2] = config.ItemSpec{Name: "【Alicemagic】", Kind: "ss", Effect: 20, Stack: 1} // slot 4
+
+	w.UseBagSlot(pid, 2)
+	if a.Equipment["weapon"] == nil || a.Equipment["weapon"].Name != "斩铁剑" {
+		t.Fatalf("expected UseBagSlot(2) to equip weapon 斩铁剑, got %+v", a.Equipment["weapon"])
+	}
+	if a.Inventory[0].Name != "木刀" {
+		t.Fatalf("expected previous weapon 木刀 swapped back to slot 2, got %+v", a.Inventory[0])
+	}
+
+	w.UseBagSlot(pid, 3)
+	if a.Equipment["body"] == nil || a.Equipment["body"].Name != "防弹衣" {
+		t.Fatalf("expected UseBagSlot(3) to equip body 防弹衣, got %+v", a.Equipment["body"])
+	}
+	if a.Inventory[1].Name != "旧校服" {
+		t.Fatalf("expected previous body 旧校服 swapped back to slot 3, got %+v", a.Inventory[1])
+	}
+
+	w.UseBagSlot(pid, 4)
+	if a.Equipment["accessory"] == nil || a.Equipment["accessory"].Name != "【Alicemagic】" {
+		t.Fatalf("expected UseBagSlot(4) to equip lyric card into accessory, got %+v", a.Equipment["accessory"])
+	}
+	if a.Inventory[2].Name != "旧饰品" {
+		t.Fatalf("expected previous accessory 旧饰品 swapped back to slot 4, got %+v", a.Inventory[2])
+	}
+}

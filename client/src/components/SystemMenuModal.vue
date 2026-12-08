@@ -65,7 +65,7 @@
               <span>✦ 新版战术终端 UI</span>
               <span v-if="uiTheme === 'neo'" class="text-[10px] text-[#98fb98]">当前</span>
             </div>
-            <div class="text-[11px] text-slate-400 font-normal">青绿玻璃终端 · 底部横排 1~7 槽位</div>
+            <div class="text-[11px] text-slate-400 font-normal">四边外置边框 · 中央纯净战场</div>
           </button>
           <button
             type="button"

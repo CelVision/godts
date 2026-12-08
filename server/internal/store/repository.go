@@ -112,6 +112,9 @@ type Match struct {
 	StartedAt    time.Time  `json:"startedAt"`
 	EndedAt      *time.Time `json:"endedAt,omitempty"`
 	SummaryJSON  string     `json:"summaryJson"`
+	WinnerJSON   string     `json:"winnerJson,omitempty"`
+	NewsJSON     string     `json:"newsJson,omitempty"`
+	HasNewsLog   bool       `json:"hasNewsLog,omitempty"`
 }
 
 type MatchParticipant struct {
@@ -152,7 +155,10 @@ type Repository interface {
 	UpdateUserDailyJSON(ctx context.Context, userID int64, dailyJSON string) error
 	CreateMatch(ctx context.Context, roomID, mode string) (*Match, error)
 	FinishMatch(ctx context.Context, matchID int64, endingType string, winnerUserID *int64, summaryJSON string) error
+	FinishMatchWithArchive(ctx context.Context, matchID int64, endingType string, winnerUserID *int64, summaryJSON, winnerJSON, newsJSON string) error
 	ListRecentMatches(ctx context.Context, limit int) ([]Match, error)
+	ListMatchesArchive(ctx context.Context, limit, offset int) ([]Match, int, error)
+	GetMatchByID(ctx context.Context, matchID int64) (*Match, error)
 	AddMatchParticipant(ctx context.Context, p MatchParticipant) error
 	ListMatchParticipants(ctx context.Context, matchID int64) ([]MatchParticipant, error)
 	Close() error
@@ -191,12 +197,21 @@ func OpenSQLite(ctx context.Context, dbPath string) (*SQLiteStore, error) {
 		_ = db.Close()
 		return nil, fmt.Errorf("migrate users columns: %w", err)
 	}
+	if err := migrateMatchesColumns(ctx, db); err != nil {
+		_ = db.Close()
+		return nil, fmt.Errorf("migrate matches columns: %w", err)
+	}
 
 	return &SQLiteStore{db: db}, nil
 }
 
-func migrateUsersColumns(ctx context.Context, db *sql.DB) error {
-	rows, err := db.QueryContext(ctx, `PRAGMA table_info(users)`)
+type columnMigration struct {
+	name string
+	ddl  string
+}
+
+func ensureTableColumns(ctx context.Context, db *sql.DB, tableName string, cols []columnMigration) error {
+	rows, err := db.QueryContext(ctx, fmt.Sprintf(`PRAGMA table_info(%s)`, tableName))
 	if err != nil {
 		return err
 	}
@@ -217,10 +232,19 @@ func migrateUsersColumns(ctx context.Context, db *sql.DB) error {
 		return err
 	}
 
-	cols := []struct {
-		name string
-		ddl  string
-	}{
+	for _, c := range cols {
+		if existing[c.name] {
+			continue
+		}
+		if _, err := db.ExecContext(ctx, c.ddl); err != nil {
+			return err
+		}
+	}
+	return nil
+}
+
+func migrateUsersColumns(ctx context.Context, db *sql.DB) error {
+	return ensureTableColumns(ctx, db, "users", []columnMigration{
 		{"role", `ALTER TABLE users ADD COLUMN role TEXT NOT NULL DEFAULT 'player'`},
 		{"avatar", `ALTER TABLE users ADD COLUMN avatar TEXT NOT NULL DEFAULT 'f_0.gif'`},
 		{"gender", `ALTER TABLE users ADD COLUMN gender TEXT NOT NULL DEFAULT 'f'`},
@@ -231,16 +255,14 @@ func migrateUsersColumns(ctx context.Context, db *sql.DB) error {
 		{"credits", `ALTER TABLE users ADD COLUMN credits INTEGER NOT NULL DEFAULT 0`},
 		{"credits2", `ALTER TABLE users ADD COLUMN credits2 INTEGER NOT NULL DEFAULT 0`},
 		{"daily_json", `ALTER TABLE users ADD COLUMN daily_json TEXT NOT NULL DEFAULT ''`},
-	}
-	for _, c := range cols {
-		if existing[c.name] {
-			continue
-		}
-		if _, err := db.ExecContext(ctx, c.ddl); err != nil {
-			return err
-		}
-	}
-	return nil
+	})
+}
+
+func migrateMatchesColumns(ctx context.Context, db *sql.DB) error {
+	return ensureTableColumns(ctx, db, "matches", []columnMigration{
+		{"winner_json", `ALTER TABLE matches ADD COLUMN winner_json TEXT NOT NULL DEFAULT '{}'`},
+		{"news_json", `ALTER TABLE matches ADD COLUMN news_json TEXT NOT NULL DEFAULT '[]'`},
+	})
 }
 
 func (s *SQLiteStore) DB() *sql.DB {
@@ -569,29 +591,61 @@ func (s *SQLiteStore) CreateMatch(ctx context.Context, roomID, mode string) (*Ma
 }
 
 func (s *SQLiteStore) FinishMatch(ctx context.Context, matchID int64, endingType string, winnerUserID *int64, summaryJSON string) error {
+	return s.FinishMatchWithArchive(ctx, matchID, endingType, winnerUserID, summaryJSON, "{}", "[]")
+}
+
+func (s *SQLiteStore) FinishMatchWithArchive(ctx context.Context, matchID int64, endingType string, winnerUserID *int64, summaryJSON, winnerJSON, newsJSON string) error {
 	if summaryJSON == "" {
 		summaryJSON = "{}"
 	}
+	if winnerJSON == "" {
+		winnerJSON = "{}"
+	}
+	if newsJSON == "" {
+		newsJSON = "[]"
+	}
 	_, err := s.db.ExecContext(ctx,
-		`UPDATE matches SET ending_type = ?, winner_user_id = ?, ended_at = CURRENT_TIMESTAMP, summary_json = ? WHERE id = ?`,
-		endingType, winnerUserID, summaryJSON, matchID,
+		`UPDATE matches
+		 SET ending_type = ?, winner_user_id = ?, ended_at = CURRENT_TIMESTAMP, summary_json = ?, winner_json = ?, news_json = ?
+		 WHERE id = ?`,
+		endingType, winnerUserID, summaryJSON, winnerJSON, newsJSON, matchID,
 	)
 	return err
 }
 
 func (s *SQLiteStore) ListRecentMatches(ctx context.Context, limit int) ([]Match, error) {
+	out, _, err := s.ListMatchesArchive(ctx, limit, 0)
+	return out, err
+}
+
+func (s *SQLiteStore) ListMatchesArchive(ctx context.Context, limit, offset int) ([]Match, int, error) {
 	if limit <= 0 {
 		limit = 20
 	}
+	if limit > 100 {
+		limit = 100
+	}
+	if offset < 0 {
+		offset = 0
+	}
+
+	var total int
+	if err := s.db.QueryRowContext(ctx,
+		`SELECT COUNT(*) FROM matches WHERE ending_type != '' OR ended_at IS NOT NULL`,
+	).Scan(&total); err != nil {
+		return nil, 0, err
+	}
+
 	rows, err := s.db.QueryContext(ctx,
-		`SELECT id, room_id, mode, ending_type, winner_user_id, started_at, ended_at, summary_json
+		`SELECT id, room_id, mode, ending_type, winner_user_id, started_at, ended_at, summary_json, winner_json,
+		        CASE WHEN length(trim(news_json)) > 2 THEN 1 ELSE 0 END AS has_news
 		 FROM matches
 		 WHERE ending_type != '' OR ended_at IS NOT NULL
-		 ORDER BY id DESC LIMIT ?`,
-		limit,
+		 ORDER BY id DESC LIMIT ? OFFSET ?`,
+		limit, offset,
 	)
 	if err != nil {
-		return nil, err
+		return nil, 0, err
 	}
 	defer rows.Close()
 
@@ -600,8 +654,9 @@ func (s *SQLiteStore) ListRecentMatches(ctx context.Context, limit int) ([]Match
 		var m Match
 		var winner sql.NullInt64
 		var ended sql.NullTime
-		if err := rows.Scan(&m.ID, &m.RoomID, &m.Mode, &m.EndingType, &winner, &m.StartedAt, &ended, &m.SummaryJSON); err != nil {
-			return nil, err
+		var hasNews int
+		if err := rows.Scan(&m.ID, &m.RoomID, &m.Mode, &m.EndingType, &winner, &m.StartedAt, &ended, &m.SummaryJSON, &m.WinnerJSON, &hasNews); err != nil {
+			return nil, 0, err
 		}
 		if winner.Valid {
 			v := winner.Int64
@@ -611,9 +666,37 @@ func (s *SQLiteStore) ListRecentMatches(ctx context.Context, limit int) ([]Match
 			t := ended.Time
 			m.EndedAt = &t
 		}
+		m.HasNewsLog = hasNews != 0
 		out = append(out, m)
 	}
-	return out, rows.Err()
+	return out, total, rows.Err()
+}
+
+func (s *SQLiteStore) GetMatchByID(ctx context.Context, matchID int64) (*Match, error) {
+	var m Match
+	var winner sql.NullInt64
+	var ended sql.NullTime
+	err := s.db.QueryRowContext(ctx,
+		`SELECT id, room_id, mode, ending_type, winner_user_id, started_at, ended_at, summary_json, winner_json, news_json
+		 FROM matches WHERE id = ?`,
+		matchID,
+	).Scan(&m.ID, &m.RoomID, &m.Mode, &m.EndingType, &winner, &m.StartedAt, &ended, &m.SummaryJSON, &m.WinnerJSON, &m.NewsJSON)
+	if err != nil {
+		if errors.Is(err, sql.ErrNoRows) {
+			return nil, nil
+		}
+		return nil, err
+	}
+	if winner.Valid {
+		v := winner.Int64
+		m.WinnerUserID = &v
+	}
+	if ended.Valid {
+		t := ended.Time
+		m.EndedAt = &t
+	}
+	m.HasNewsLog = len(strings.TrimSpace(m.NewsJSON)) > 2
+	return &m, nil
 }
 
 func (s *SQLiteStore) AddMatchParticipant(ctx context.Context, p MatchParticipant) error {

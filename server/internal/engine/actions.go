@@ -104,6 +104,11 @@ func (w *SimWorld) EquipFromBag(id uint64, hotbarSlot int) {
 	if !ok || !a.Alive {
 		return
 	}
+	w.equipFromBagLocked(a, hotbarSlot)
+}
+
+func (w *SimWorld) equipFromBagLocked(a *Actor, hotbarSlot int) {
+	id := a.ID
 	itemPtr, okSlot := w.bagSlotPtrLocked(a, hotbarSlot)
 	if !okSlot {
 		return

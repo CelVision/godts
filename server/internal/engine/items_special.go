@@ -109,7 +109,7 @@ func (w *SimWorld) UseBagSlotWithTarget(id uint64, hotbarSlot int, targetSlot in
 	}
 
 	if it.BehaviorID == config.BehaviorEquip || IsEquipmentKind(it.Kind) {
-		w.pushLog(id, "loot", fmt.Sprintf("「%s」为武器/防具，请在背包栏点击「装备」或按 M 菜单穿戴。", it.Name))
+		w.equipFromBagLocked(a, hotbarSlot)
 		return
 	}
 

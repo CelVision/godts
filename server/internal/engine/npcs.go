@@ -657,6 +657,7 @@ func (w *SimWorld) AdvanceRestrictionStage(requesterID uint64) {
 }
 
 func (w *SimWorld) broadcastGlobalLog(channel, text string) {
+	w.recordNewsLocked("", channel, "", 0, "", text)
 	for _, a := range w.actors {
 		if !a.IsBot {
 			w.pushLog(a.ID, channel, text)
@@ -1602,7 +1603,26 @@ func (w *SimWorld) driveBot(b *Actor) {
 		if (b.Tier == "artisan" || b.Tier == "boss") && b.ActiveCD == 0 && bClub != nil && bClub.Active.ID != "" && w.isClubWeaponMatched(b) && !strings.HasPrefix(wepKey, "WD") {
 			actionBit |= protocol.ActionActive
 		} else {
-			actionBit |= protocol.ActionAttack
+			skipAttack := false
+			if wepKey == "WD" && z != nil && nearest != nil {
+				botDeployed := 0
+				hasArmingOrCovering := false
+				for _, m := range z.Mines {
+					if m.OwnerID == b.ID {
+						botDeployed++
+						covRad := m.RadiusM * 1.15
+						if m.ArmLeft > 0 || TorusDistSq(m.X, m.Y, nearest.X, nearest.Y, MapSize) <= covRad*covRad {
+							hasArmingOrCovering = true
+						}
+					}
+				}
+				if botDeployed >= w.maxDeployedMines(b) && hasArmingOrCovering {
+					skipAttack = true
+				}
+			}
+			if !skipAttack {
+				actionBit |= protocol.ActionAttack
+			}
 		}
 		b.BotThinkTimer = cadence / rate
 	} else if dist > atkRange+0.5 && nearest != nil {

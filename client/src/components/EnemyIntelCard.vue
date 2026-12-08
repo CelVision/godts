@@ -1,48 +1,59 @@
 <template>
   <div
     v-if="enemy"
-    class="dts-panel pointer-events-none z-40 p-3 rounded-sm text-[13px] shadow-2xl border-[#6b768f]"
+    class="pointer-events-none z-40"
     :class="[
-      docked ? 'relative w-full max-w-[364px] shrink-0' : 'fixed w-[380px]',
-      isNeoUi ? 'neo-hud-frame neo-intel-card overflow-hidden' : '',
+      compact
+        ? 'w-full h-full p-1 text-[10.5px] leading-tight bg-[#080d17] border border-teal-400/25 overflow-hidden flex flex-col justify-between'
+        : [
+            'dts-panel p-3 rounded-sm text-[13px] shadow-2xl border-[#6b768f]',
+            docked ? 'relative w-full max-w-[364px] shrink-0' : 'fixed w-[380px]',
+            isNeoUi ? 'neo-hud-frame neo-intel-card overflow-hidden' : '',
+          ],
     ]"
-    :style="docked ? undefined : { left: `${clampedX}px`, top: `${clampedY}px` }"
+    :style="docked || compact ? undefined : { left: `${clampedX}px`, top: `${clampedY}px` }"
   >
     <div
-      v-if="isNeoUi"
+      v-if="isNeoUi && !compact"
       class="-mx-3 -mt-3 mb-2 px-3 py-1 border-b border-slate-700/70 flex items-center justify-between text-[10px] font-mono"
       :class="tierRibbonClass(enemy.tier)"
     >
       <span class="tracking-widest uppercase">TARGET INTEL // 敌情侦察</span>
       <span>{{ enemy.isBot ? (enemy.npcTypeName || 'NPC') : 'OPERATOR' }}</span>
     </div>
-    <!-- Header row matching classic battle_rev.htm -->
+    <!-- Header row -->
     <div
-      class="flex gap-3 items-center border-b pb-2 mb-2"
-      :class="isNeoUi ? 'border-teal-400/20' : 'border-[#3b4252]'"
+      class="flex items-center border-b"
+      :class="[
+        compact ? 'gap-1.5 pb-0.5 mb-0.5' : 'gap-3 pb-2 mb-2',
+        isNeoUi || compact ? 'border-teal-400/20' : 'border-[#3b4252]',
+      ]"
     >
       <img
         :src="`/img/${enemy.avatar}`"
         alt="enemy"
-        class="w-14 h-14 object-cover border bg-[#0b0d12] shrink-0"
-        :class="isNeoUi ? 'border-teal-400/45 rounded-xs' : 'border-[#606c82]'"
+        class="object-cover border bg-[#0b0d12] shrink-0"
+        :class="[
+          compact ? 'w-8 h-8' : 'w-14 h-14',
+          isNeoUi || compact ? 'border-teal-400/45 rounded-xs' : 'border-[#606c82]',
+        ]"
       />
       <div class="flex-1 min-w-0">
-        <div class="flex items-center justify-between gap-1.5">
-          <div class="flex items-center gap-1.5 min-w-0">
+        <div class="flex items-center justify-between gap-1">
+          <div class="flex items-center gap-1 min-w-0">
             <span
               v-if="enemy.activeTitle"
-              class="px-1.5 py-0.2 text-[10px] rounded-xs bg-[#060911]/90 border border-slate-600/75 shrink-0 font-bold"
+              class="px-1 py-0.2 text-[10px] rounded-xs bg-[#060911]/90 border border-slate-600/75 shrink-0 font-bold"
               :class="enemy.activeTitleCss || 'tgrey'"
             >【{{ enemy.activeTitle }}】</span>
-            <span class="font-bold text-sm text-[#cceafa] truncate">{{ enemy.name }}</span>
+            <span class="font-bold text-[#cceafa] truncate" :class="compact ? 'text-xs' : 'text-sm'">{{ enemy.name }}</span>
           </div>
-          <span class="text-[#98fb98] font-mono neo-tabular shrink-0 text-xs">Lv.{{ enemy.level }}</span>
+          <span class="text-[#98fb98] font-mono neo-tabular shrink-0" :class="compact ? 'text-[11px]' : 'text-xs'">Lv.{{ enemy.level }}</span>
         </div>
-        <div class="text-slate-300 mt-0.5 flex items-center justify-between gap-1 text-xs">
+        <div class="text-slate-300 mt-0.5 flex items-center justify-between gap-1" :class="compact ? 'text-[10px]' : 'text-xs'">
           <span class="truncate">
-            <b :class="tierClass(enemy.tier)">{{ enemy.isBot ? (enemy.npcTypeName || '战场 NPC') : '参战者' }}</b> · {{ enemy.clubName || '无社团' }}
-            <span v-if="enemy.teamId" class="ml-1 text-cyan-300 font-mono">[{{ enemy.teamId }}]</span>
+            <b :class="tierClass(enemy.tier)">{{ enemy.isBot ? (enemy.npcTypeName || 'NPC') : '参战者' }}</b>·{{ enemy.clubName || '无社团' }}
+            <span v-if="enemy.teamId" class="ml-0.5 text-cyan-300 font-mono">[{{ enemy.teamId }}]</span>
           </span>
           <span class="text-slate-400 shrink-0">{{ stanceText(enemy.stance) }}</span>
         </div>
@@ -51,45 +62,49 @@
 
     <!-- Qualitative-only grid (no exact HP/SP/Att leaked) -->
     <div
-      class="grid grid-cols-2 gap-x-3 gap-y-1.5 p-2 text-xs"
-      :class="isNeoUi ? 'neo-panel-soft' : 'bg-[#0e1118] border border-[#2c3342]'"
+      class="grid grid-cols-2"
+      :class="[
+        compact ? 'gap-x-2 gap-y-0.5 px-1.5 py-1 text-[10px] bg-[#060a12] border border-slate-800/80' : 'gap-x-3 gap-y-1.5 p-2 text-xs',
+        !compact && isNeoUi ? 'neo-panel-soft' : '',
+        !compact && !isNeoUi ? 'bg-[#0e1118] border border-[#2c3342]' : '',
+      ]"
     >
-      <div>
-        <span class="text-slate-400">生命: </span>
+      <div class="truncate">
+        <span class="text-slate-400">生:</span>
         <span :class="hpClass(enemy.hpState)" class="font-bold">{{ enemy.hpState }}</span>
       </div>
-      <div>
-        <span class="text-slate-400">体力: </span>
+      <div class="truncate">
+        <span class="text-slate-400">体:</span>
         <span class="text-sky-300">{{ enemy.spState }}</span>
       </div>
-      <div>
-        <span class="text-slate-400">怒气: </span>
+      <div class="truncate">
+        <span class="text-slate-400">怒:</span>
         <span :class="enemy.rageState === '暴怒' ? 'text-rose-400 font-bold' : enemy.rageState === '愤怒' ? 'text-amber-300' : 'text-slate-200'">
           {{ enemy.rageState }}
         </span>
       </div>
-      <div>
-        <span class="text-slate-400">武器威力: </span>
+      <div class="truncate">
+        <span class="text-slate-400">威:</span>
         <span :class="enemy.wepeState === '无敌神器' ? 'text-fuchsia-300 font-bold' : 'text-amber-200'">
           {{ enemy.wepeState }}
         </span>
       </div>
       <div class="col-span-2 truncate">
-        <span class="text-slate-400">装备武器: </span>
+        <span class="text-slate-400">武:</span>
         <span class="text-slate-100">{{ enemy.weaponName }} [{{ weaponShortLabel(enemy.weaponKey) }}]</span>
-        <span v-if="!enemy.weaponMatched" class="ml-1.5 text-xs text-amber-300">(非本系)</span>
+        <span v-if="!enemy.weaponMatched" class="ml-1 text-amber-300">(非本系)</span>
       </div>
-      <div class="col-span-2 flex flex-wrap items-center gap-1">
-        <span class="text-slate-400 mr-1">伤势/异常:</span>
+      <div class="col-span-2 flex flex-wrap items-center gap-1 truncate">
+        <span class="text-slate-400">异常:</span>
         <template v-if="badges.length">
           <span
             v-for="b in badges"
             :key="b.text"
-            class="px-1.5 py-0.5 rounded-xs font-bold border border-black/40"
+            class="px-1 py-0 rounded-xs font-bold border border-black/40"
             :class="b.cls"
           >{{ b.text }}</span>
         </template>
-        <span v-else class="text-slate-500">无明显外伤与异常</span>
+        <span v-else class="text-slate-500">{{ compact ? '-' : '无明显外伤与异常' }}</span>
       </div>
     </div>
   </div>
@@ -106,6 +121,7 @@ const props = defineProps<{
   x?: number;
   y?: number;
   docked?: boolean;
+  compact?: boolean;
 }>();
 
 const clampedX = computed(() => {

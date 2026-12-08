@@ -6,6 +6,7 @@ import (
 	"net/http"
 	"os"
 	"path/filepath"
+	"strconv"
 	"strings"
 	"sync"
 
@@ -88,6 +89,8 @@ func (s *Server) Routes() http.Handler {
 	mux.HandleFunc("/api/profile/", s.handleProfileDispatch)
 
 	mux.HandleFunc("/api/lobby/overview", s.handleLobbyOverview)
+	mux.HandleFunc("/api/matches", s.handleMatchesList)
+	mux.HandleFunc("/api/matches/", s.handleMatchDetail)
 	mux.HandleFunc("/api/rooms", s.handleRooms)
 	mux.HandleFunc("/api/rooms/", s.handleRoomAction)
 	mux.HandleFunc("/api/session/status", s.handleSessionStatus)
@@ -300,6 +303,28 @@ func (s *Server) handleRoomAction(w http.ResponseWriter, r *http.Request) {
 			"room": room.Summary(),
 			"maps": room.Sim.MapsStatusSnapshot(),
 		})
+		return
+	}
+
+	if action == "news" {
+		if r.Method != http.MethodGet {
+			writeJSON(w, http.StatusMethodNotAllowed, map[string]any{"error": "method not allowed"})
+			return
+		}
+		room, ok := s.Rooms.GetRoom(roomID)
+		if !ok || room == nil {
+			writeJSON(w, http.StatusNotFound, map[string]any{"error": "房间不存在"})
+			return
+		}
+		q := r.URL.Query()
+		queryMode := strings.TrimSpace(q.Get("mode"))
+		limit := 0
+		if rawLim := strings.TrimSpace(q.Get("limit")); rawLim != "" {
+			if n, err := strconv.Atoi(rawLim); err == nil && n > 0 {
+				limit = n
+			}
+		}
+		writeJSON(w, http.StatusOK, room.Sim.ExportRoomNews(room.Summary(), queryMode, limit))
 		return
 	}
 

@@ -756,7 +756,14 @@
                 <td class="b3 py-5 grey" colspan="8">暂无已记录的对战历史</td>
               </tr>
               <tr v-for="m in profile.recentMatches" :key="m.matchId" class="b3">
-                <td class="font-mono">#{{ m.matchId }}</td>
+                <td class="font-mono">
+                  <button
+                    type="button"
+                    class="clan underline hover:text-[#98fb98] cursor-pointer"
+                    title="点击查看该局进行状况存档"
+                    @click="navigateTo('/winner', { cmd: 'news', gnum: m.matchId })"
+                  >#{{ m.matchId }}</button>
+                </td>
                 <td>{{ roomModeLabel(m.mode) }}</td>
                 <td>{{ clubName(m.clubId) }}</td>
                 <td class="font-mono text-rose-300">{{ m.kills }}</td>

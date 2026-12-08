@@ -470,7 +470,7 @@ func TestWDMineCapAndUpgrade(t *testing.T) {
 		t.Fatalf("expected 1 deployed mine, got pending=%d armed=%d", snap1.Self.PendingMines, snap1.Self.ArmedMines)
 	}
 
-	// Wait past AttackCD and attempt 2nd mine while cap=1 -> must be blocked
+	// Wait past AttackCD and plant 2nd mine while cap=1 -> replaces oldest, count stays capped at 1
 	w.SetInput(p, protocol.InputFrame{})
 	for i := 2; i <= 20; i++ {
 		w.Step(uint64(i))
@@ -493,43 +493,43 @@ func TestWDMineCapAndUpgrade(t *testing.T) {
 		t.Fatalf("expected upgraded WD MaxMines=2, got %d", snapUp.Self.MaxMines)
 	}
 
-	// Clear AttackCD and deploy 2nd mine
+	// Wait past 0.52s WD AttackCD and deploy 2nd mine
 	w.SetInput(p, protocol.InputFrame{})
-	for i := 23; i <= 32; i++ {
+	for i := 23; i <= 42; i++ {
 		w.Step(uint64(i))
 	}
 	w.SetInput(p, protocol.InputFrame{ActionBit: protocol.ActionAttack})
-	w.Step(33)
-	snap3, _, _ := w.BuildSnapshotFor(33, p)
+	w.Step(43)
+	snap3, _, _ := w.BuildSnapshotFor(43, p)
 	if snap3.Self.PendingMines+snap3.Self.ArmedMines != 2 {
 		t.Fatalf("expected 2 deployed mines after upgrade, got %d+%d", snap3.Self.PendingMines, snap3.Self.ArmedMines)
 	}
 
-	// Attempt 3rd mine while cap=2 -> blocked
+	// Attempt 3rd mine while cap=2 -> replaces oldest, count stays capped at 2
 	w.SetInput(p, protocol.InputFrame{})
-	for i := 34; i <= 54; i++ {
+	for i := 44; i <= 64; i++ {
 		w.Step(uint64(i))
 	}
 	w.SetInput(p, protocol.InputFrame{ActionBit: protocol.ActionAttack})
-	w.Step(55)
-	snap4, _, _ := w.BuildSnapshotFor(55, p)
+	w.Step(65)
+	snap4, _, _ := w.BuildSnapshotFor(65, p)
 	if snap4.Self.PendingMines+snap4.Self.ArmedMines != 2 {
 		t.Fatalf("expected mine count capped at 2, got %d+%d", snap4.Self.PendingMines, snap4.Self.ArmedMines)
 	}
 
 	// Arm mines (> 2.0s = 65 ticks), detonate, and verify deployment works again
 	w.SetInput(p, protocol.InputFrame{})
-	for i := 56; i <= 125; i++ {
+	for i := 66; i <= 135; i++ {
 		w.Step(uint64(i))
 	}
 	w.DetonateMines(p)
-	snap5, _, _ := w.BuildSnapshotFor(126, p)
+	snap5, _, _ := w.BuildSnapshotFor(136, p)
 	if snap5.Self.PendingMines+snap5.Self.ArmedMines != 0 {
 		t.Fatalf("expected 0 mines after detonate, got %d+%d", snap5.Self.PendingMines, snap5.Self.ArmedMines)
 	}
 	w.SetInput(p, protocol.InputFrame{ActionBit: protocol.ActionAttack})
-	w.Step(127)
-	snap6, _, _ := w.BuildSnapshotFor(127, p)
+	w.Step(137)
+	snap6, _, _ := w.BuildSnapshotFor(137, p)
 	if snap6.Self.PendingMines+snap6.Self.ArmedMines != 1 {
 		t.Fatalf("expected able to deploy 1 mine after detonate, got %d+%d", snap6.Self.PendingMines, snap6.Self.ArmedMines)
 	}

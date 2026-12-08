@@ -498,7 +498,7 @@
         <div
           v-for="m in (overview?.recentMatches ?? []).slice(0, 3)"
           :key="m.id"
-          class="neo-panel-soft p-2.5 space-y-1"
+          class="neo-panel-soft p-2.5 space-y-1.5"
         >
           <div class="flex items-center justify-between gap-2">
             <span class="font-bold text-teal-200 truncate">#{{ m.id }} · {{ parseMatchSummary(m.summaryJson).roomName || m.roomId }}</span>
@@ -507,6 +507,19 @@
           <div class="text-[11px] text-slate-300 truncate">
             <span v-if="parseMatchSummary(m.summaryJson).winnerName" class="text-[#98fb98] font-bold mr-1">胜者: {{ parseMatchSummary(m.summaryJson).winnerName }} ·</span>
             {{ parseMatchSummary(m.summaryJson).endingReason || m.endingType }}
+          </div>
+          <div class="flex items-center gap-2 pt-0.5 text-[11px]">
+            <button
+              v-if="parseMatchSummary(m.summaryJson).hasWinnerInfo"
+              type="button"
+              class="dts-classic-btn !py-0 !px-1.5"
+              @click="navigateTo('/winner', { cmd: 'info', gnum: m.id })"
+            >🥇 优胜角色</button>
+            <button
+              type="button"
+              class="dts-classic-btn !py-0 !px-1.5"
+              @click="navigateTo('/winner', { cmd: 'news', gnum: m.id })"
+            >📼 战况存档</button>
           </div>
         </div>
       </div>
@@ -626,6 +639,16 @@
               <template v-if="lastBigWinnerText">
                 ，优胜者：<span class="yellow b">{{ lastBigWinnerText }}</span>
               </template>
+              <a
+                href="/news"
+                class="clan underline ml-2 text-[11px]"
+                @click.prevent="go('/news')"
+              >[查看本局进行状况]</a>
+              <a
+                href="/winner"
+                class="evergreen underline ml-1.5 text-[11px]"
+                @click.prevent="go('/winner')"
+              >[历届优胜档案]</a>
             </td>
           </tr>
           <tr>

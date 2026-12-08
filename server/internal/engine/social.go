@@ -55,6 +55,11 @@ func (w *SimWorld) SendChat(id uint64, scope, rawText string) {
 		return
 	}
 
+	zoneName := ""
+	if z := w.zones[a.MapID]; z != nil {
+		zoneName = z.Meta.Name
+	}
+	w.recordNewsLocked("chat", "chat_public", a.Name, a.MapID, zoneName, text)
 	ev := protocol.LogEventPayload{
 		Channel: "chat_public",
 		Sender:  a.Name,

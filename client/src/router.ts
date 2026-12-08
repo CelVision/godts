@@ -86,19 +86,37 @@ function syncDocumentTitle(path: AppRoutePath): void {
 }
 
 export const currentPath = ref<AppRoutePath>(normalizePath(window.location.pathname));
+export const routeSearch = ref<string>(window.location.search || '');
 syncDocumentTitle(currentPath.value);
 
-export function navigateTo(path: AppRoutePath): void {
+export function navigateTo(
+  path: AppRoutePath,
+  query?: Record<string, string | number | undefined | null>,
+): void {
   const normalized = normalizePath(path);
-  if (window.location.pathname !== normalized) {
-    window.history.pushState({}, '', normalized);
+  let searchStr = '';
+  if (query) {
+    const params = new URLSearchParams();
+    for (const [k, v] of Object.entries(query)) {
+      if (v !== undefined && v !== null && String(v) !== '') {
+        params.set(k, String(v));
+      }
+    }
+    const qs = params.toString();
+    if (qs) searchStr = `?${qs}`;
+  }
+  const targetUrl = `${normalized}${searchStr}`;
+  if (`${window.location.pathname}${window.location.search}` !== targetUrl) {
+    window.history.pushState({}, '', targetUrl);
   }
   currentPath.value = normalized;
+  routeSearch.value = searchStr;
   syncDocumentTitle(normalized);
 }
 
 window.addEventListener('popstate', () => {
   const normalized = normalizePath(window.location.pathname);
   currentPath.value = normalized;
+  routeSearch.value = window.location.search || '';
   syncDocumentTitle(normalized);
 });

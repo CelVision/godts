@@ -796,7 +796,9 @@ export class ArenaRenderer {
   }>();
 
   public showDebugRings = false;
+  private basePpm = BASE_PPM;
   private ppm = BASE_PPM;
+  private userZoomed = false;
   private camX = 30;
   private camY = 30;
   private unwrappedCamX = 30;
@@ -913,20 +915,41 @@ export class ArenaRenderer {
     this.app.destroy(true, { children: true });
   }
 
+  resize(): void {
+    if (this.app?.renderer) {
+      this.app.resize();
+    }
+  }
+
+  setViewportBasePpm(canvasHeightPx: number | null): number {
+    const nextBase =
+      canvasHeightPx != null && canvasHeightPx > 0
+        ? Math.max(18, Math.min(BASE_PPM, Math.round(canvasHeightPx / 28)))
+        : BASE_PPM;
+    this.basePpm = nextBase;
+    if (!this.userZoomed) {
+      this.ppm = nextBase;
+      this.updateGroundScale();
+    }
+    return this.getZoomPct();
+  }
+
   zoomBy(deltaPpm: number): number {
+    this.userZoomed = true;
     this.ppm = Math.max(MIN_PPM, Math.min(MAX_PPM, this.ppm + deltaPpm));
     this.updateGroundScale();
     return this.getZoomPct();
   }
 
   resetZoom(): number {
-    this.ppm = BASE_PPM;
+    this.userZoomed = false;
+    this.ppm = this.basePpm;
     this.updateGroundScale();
     return this.getZoomPct();
   }
 
   getZoomPct(): number {
-    return Math.round((this.ppm / BASE_PPM) * 100);
+    return Math.round((this.ppm / this.basePpm) * 100);
   }
 
   private updateGroundScale(): void {

@@ -468,6 +468,14 @@ func (m *RoomManager) settleRoom(r *Room) {
 		return
 	}
 	ms := r.Sim.MatchSnapshot()
+	archive := r.Sim.ExportMatchArchiveSnapshot()
+	r.metaMu.RLock()
+	roundNum := r.roundNum
+	r.metaMu.RUnlock()
+	if roundNum <= 0 {
+		roundNum = 1
+	}
+
 	matchID := r.MatchDBID()
 	if m.repo != nil && matchID > 0 {
 		parts := r.Sim.ExportParticipants()
@@ -486,6 +494,26 @@ func (m *RoomManager) settleRoom(r *Room) {
 		winnerName := ms.WinnerName
 		if winnerName == "" && len(ms.WinnerNames) > 0 {
 			winnerName = strings.Join(ms.WinnerNames, "、")
+		}
+
+		// Enrich winner motto & equipped title metadata from user record if missing on actor runtime.
+		gdSnap := m.GameData()
+		for wi := range archive.Winners {
+			ws := &archive.Winners[wi]
+			if ws.UserID <= 0 {
+				continue
+			}
+			if u, err := m.repo.GetUserByID(context.Background(), ws.UserID); err == nil && u != nil {
+				if ws.Motto == "" {
+					ws.Motto = strings.TrimSpace(u.Motto)
+				}
+				if (ws.ActiveTitle == "" || ws.ActiveTitle == "参展者") && u.ActiveTitleID > 0 && gdSnap != nil {
+					if ts := gdSnap.TitlesByID[u.ActiveTitleID]; ts != nil && ts.Name != "" {
+						ws.ActiveTitle = ts.Name
+						ws.ActiveTitleCss = ts.CSSClass
+					}
+				}
+			}
 		}
 
 		seenUsers := make(map[int64]bool)
@@ -525,9 +553,20 @@ func (m *RoomManager) settleRoom(r *Room) {
 			}
 		}
 
+		var winnerMotto, winnerWeapon, winnerAvatar, winnerTitle, winnerTitleCss string
+		if len(archive.Winners) > 0 {
+			pw := archive.Winners[0]
+			winnerMotto = pw.Motto
+			winnerWeapon = pw.WeaponName
+			winnerAvatar = pw.Avatar
+			winnerTitle = pw.ActiveTitle
+			winnerTitleCss = pw.ActiveTitleCss
+		}
+
 		summaryMap := map[string]any{
 			"roomId":          r.ID,
 			"roomName":        r.Name,
+			"roundNum":        roundNum,
 			"restrictStage":   ms.RestrictStage,
 			"restrictedCount": ms.RestrictedCount,
 			"endingReason":    ms.EndingReason,
@@ -535,11 +574,33 @@ func (m *RoomManager) settleRoom(r *Room) {
 			"winnerName":      winnerName,
 			"winnerNames":     ms.WinnerNames,
 			"winnerUserIds":   ms.WinnerUserIDs,
+			"winnerMotto":     winnerMotto,
+			"winnerWeapon":    winnerWeapon,
+			"winnerAvatar":    winnerAvatar,
+			"winnerTitle":     winnerTitle,
+			"winnerTitleCss":  winnerTitleCss,
+			"hasWinnerInfo":   len(archive.Winners) > 0,
+			"hasNewsLog":      len(archive.News) > 0,
 			"participantCnt":  len(parts),
+			"durationSec":     archive.DurationSec,
+			"highDamage":      archive.HighDamage,
+			"highPlayer":      archive.HighPlayer,
+			"highKills":       archive.HighKills,
+			"highKillPlayer":  archive.HighKillPlayer,
 			"endedAt":         time.Now().UTC().Format(time.RFC3339),
 		}
 		summaryBytes, _ := json.Marshal(summaryMap)
-		if err := m.repo.FinishMatch(context.Background(), matchID, endingType, primaryWinnerUID, string(summaryBytes)); err != nil {
+		winnerBytes, _ := json.Marshal(map[string]any{"winners": archive.Winners})
+		newsBytes, _ := json.Marshal(archive.News)
+		if err := m.repo.FinishMatchWithArchive(
+			context.Background(),
+			matchID,
+			endingType,
+			primaryWinnerUID,
+			string(summaryBytes),
+			string(winnerBytes),
+			string(newsBytes),
+		); err != nil {
 			log.Printf("finish match %d for room %s failed: %v", matchID, r.ID, err)
 		}
 	}

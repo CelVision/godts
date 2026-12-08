@@ -163,6 +163,19 @@ func (s *Server) handleWS(w http.ResponseWriter, r *http.Request) {
 	motto := strings.TrimSpace(q.Get("motto"))
 	killMsg := strings.TrimSpace(q.Get("killMsg"))
 	lastWord := strings.TrimSpace(q.Get("lastWord"))
+	if s.Auth != nil && userID > 0 && (motto == "" || killMsg == "" || lastWord == "") {
+		if user, err := s.Auth.ExtractUser(r); err == nil && user != nil {
+			if motto == "" {
+				motto = strings.TrimSpace(user.Motto)
+			}
+			if killMsg == "" {
+				killMsg = strings.TrimSpace(user.KillMsg)
+			}
+			if lastWord == "" {
+				lastWord = strings.TrimSpace(user.LastWord)
+			}
+		}
+	}
 	spawnMapID := 0
 	if sm, err := strconv.Atoi(q.Get("spawnMapId")); err == nil {
 		spawnMapID = sm

@@ -1,5 +1,5 @@
 <template>
-  <div class="mx-auto max-w-[1040px] space-y-4 pb-6">
+  <div class="mx-auto space-y-4 pb-6" :class="mode === 'winner' ? 'max-w-[1160px]' : 'max-w-[1040px]'">
     <!-- /map: 地图状态 -->
     <template v-if="mode === 'map'">
       <div v-if="isNeoUi" class="space-y-1 text-center">
@@ -255,7 +255,12 @@
 
     <!-- /winner: 历史优胜者（还原 winner.php 三态：列表 / 角色信息 / 该局状况） -->
     <template v-else-if="mode === 'winner'">
-      <div v-if="isNeoUi" class="space-y-1 text-center">
+      <div v-if="isNeoUi" class="space-y-1 text-center flex flex-col items-center">
+        <img
+          src="/assets/ui/banners/trophy_win.png"
+          alt=""
+          class="w-12 h-12 object-contain drop-shadow-[0_0_12px_rgba(212,175,106,0.35)]"
+        />
         <div class="neo-eyebrow">HALL OF FAME // WINNER ARCHIVE</div>
         <h1 class="text-xl font-bold tracking-tight text-slate-100">历史优胜者与终局档案</h1>
       </div>
@@ -290,10 +295,12 @@
                 <button
                   v-if="matchDetail?.match?.hasWinnerInfo"
                   type="button"
-                  class="dts-classic-btn evergreen"
+                  class="dts-classic-btn evergreen inline-flex items-center gap-1"
                   @click="openWinnerCmd('info', matchDetail.match.id)"
                 >
-                  🥇 查看优胜者角色信息
+                  <img v-if="isNeoUi" src="/assets/ui/banners/trophy_win.png" alt="" class="w-4 h-4 object-contain shrink-0" />
+                  <span v-else>🥇</span>
+                  <span>查看优胜者角色信息</span>
                 </button>
               </div>
               <div v-if="matchDetail" class="text-xs grey font-mono">
@@ -408,11 +415,20 @@
 
       <!-- STATE C: 历史优胜者列表 (还原 winnerlist.htm) -->
       <template v-else>
-        <div :class="isNeoUi ? 'neo-card p-3 space-y-3' : 'space-y-3'">
+        <div :class="isNeoUi ? 'neo-card p-3 md:p-4 space-y-3' : 'space-y-3'">
+          <div v-if="isNeoUi" class="neo-section-hdr">
+            <div class="flex items-center gap-2">
+              <img src="/assets/ui/icons/lobby_archive.svg" alt="" class="w-4 h-4 shrink-0" />
+              <span class="text-sm font-bold text-slate-100">历届生存游戏优胜档案（共 {{ archiveTotal }} 局）</span>
+            </div>
+            <button type="button" class="dts-classic-btn font-normal text-xs" @click="loadWinnersPage(archiveOffset)">
+              ↻ 刷新记录
+            </button>
+          </div>
           <div class="overflow-x-auto">
-          <table class="dts-table w-full text-xs">
+          <table class="dts-table w-full text-xs" :class="{ 'neo-compact-table': isNeoUi }">
             <thead>
-              <tr>
+              <tr v-if="!isNeoUi">
                 <td class="b1" colspan="11">
                   <div class="flex flex-wrap items-center justify-between gap-2 px-1">
                     <span>历届生存游戏优胜档案（共 {{ archiveTotal }} 局）</span>
@@ -429,8 +445,8 @@
                 <td class="b1 whitespace-nowrap">优胜者名</td>
                 <td class="b1 whitespace-nowrap">头像</td>
                 <td class="b1 whitespace-nowrap">游戏结束时间</td>
-                <td class="b1 min-w-[160px]">胜利者留言</td>
-                <td class="b1 min-w-[110px]">使用武器</td>
+                <td class="b1 min-w-[100px]">胜利者留言</td>
+                <td class="b1 min-w-[84px]">使用武器</td>
                 <td class="b1 whitespace-nowrap">最高伤害</td>
                 <td class="b1 whitespace-nowrap">杀人最多</td>
                 <td class="b1 whitespace-nowrap">查看信息</td>

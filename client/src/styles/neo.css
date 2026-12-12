@@ -161,8 +161,32 @@
   color: var(--neo-mint);
 }
 
-/* Glass Card & Tactical HUD Frame with 8px L-Bracket Corners */
-:root[data-ui-theme="neo"] .neo-card,
+/* Glass Card & Tactical HUD Frame */
+:root[data-ui-theme="neo"] .neo-card {
+  position: relative;
+  border-style: solid;
+  border-width: 7px;
+  border-image-source: url('/assets/ui/frames/lobby_card_9slice.svg');
+  border-image-slice: 18 fill;
+  border-image-width: 11px;
+  border-image-repeat: stretch;
+  background: transparent;
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.56);
+}
+
+:root[data-ui-theme="neo"] .neo-lobby-hero {
+  position: relative;
+  overflow: hidden;
+  border-style: solid;
+  border-width: 9px;
+  border-image-source: url('/assets/ui/frames/panel_frame_9slice.svg');
+  border-image-slice: 20 fill;
+  border-image-width: 12px;
+  border-image-repeat: stretch;
+  background: #070b12;
+  box-shadow: 0 14px 36px rgba(0, 0, 0, 0.68);
+}
+
 :root[data-ui-theme="neo"] .neo-hud-frame {
   position: relative;
   background: var(--neo-surface);
@@ -174,8 +198,6 @@
     inset 0 1px 0 rgba(255, 255, 255, 0.06);
 }
 
-:root[data-ui-theme="neo"] .neo-card::before,
-:root[data-ui-theme="neo"] .neo-card::after,
 :root[data-ui-theme="neo"] .neo-hud-frame::before,
 :root[data-ui-theme="neo"] .neo-hud-frame::after {
   content: "";
@@ -186,7 +208,6 @@
   z-index: 2;
 }
 
-:root[data-ui-theme="neo"] .neo-card::before,
 :root[data-ui-theme="neo"] .neo-hud-frame::before {
   top: -1px;
   left: -1px;
@@ -194,7 +215,6 @@
   border-left: 2px solid rgba(94, 234, 212, 0.72);
 }
 
-:root[data-ui-theme="neo"] .neo-card::after,
 :root[data-ui-theme="neo"] .neo-hud-frame::after {
   bottom: -1px;
   right: -1px;
@@ -401,6 +421,11 @@
   padding: 7px 10px;
 }
 
+:root[data-ui-theme="neo"] table.dts-table.neo-compact-table td,
+:root[data-ui-theme="neo"] table.dts-table.neo-compact-table th {
+  padding: 5px 6px;
+}
+
 :root[data-ui-theme="neo"] .b1 {
   background: linear-gradient(90deg, rgba(13, 74, 65, 0.72), rgba(15, 42, 68, 0.72));
   color: #e0f2fe;
@@ -481,64 +506,62 @@
 }
 
 /* ==========================================================================
-   Neo Battle Arena: 4-Sided Docked Frame + Pure Center Viewport
+   Neo Battle Arena (Plan B): Slim Low-Contrast Docked Frame + Collapsible Right Rail
    ========================================================================== */
 :root[data-ui-theme="neo"] .neo-arena-shell {
-  --neo-top-h: 36px;
-  --neo-left-w: 296px;
-  --neo-right-w: 428px;
-  --neo-bottom-h: 176px;
+  --neo-left-w: 244px;
+  --neo-right-w: 184px;
+  --neo-bottom-h: 44px;
 
   display: grid;
   width: 100vw;
   height: 100vh;
   overflow: hidden;
-  background: #04070d;
+  background: #05080d;
   color: var(--neo-text);
   font-size: 13px;
   grid-template-columns: var(--neo-left-w) minmax(0, 1fr) var(--neo-right-w);
-  grid-template-rows: var(--neo-top-h) minmax(0, 1fr) var(--neo-bottom-h);
+  grid-template-rows: minmax(0, 1fr) var(--neo-bottom-h);
   grid-template-areas:
-    "top top top"
     "left center right"
     "bottom bottom right";
 }
 
-@media (max-width: 1919px) {
+:root[data-ui-theme="neo"] .neo-arena-shell.neo-right-expanded {
+  --neo-right-w: 408px;
+}
+
+@media (max-width: 1599px) {
   :root[data-ui-theme="neo"] .neo-arena-shell {
-    --neo-top-h: 34px;
-    --neo-left-w: 268px;
-    --neo-right-w: 368px;
-    --neo-bottom-h: 158px;
+    --neo-left-w: 228px;
+    --neo-right-w: 174px;
+    --neo-bottom-h: 42px;
+  }
+  :root[data-ui-theme="neo"] .neo-arena-shell.neo-right-expanded {
+    --neo-right-w: 376px;
   }
 }
 
-@media (max-width: 1439px) {
+@media (max-width: 1366px) {
   :root[data-ui-theme="neo"] .neo-arena-shell {
-    --neo-top-h: 32px;
-    --neo-left-w: 248px;
-    --neo-right-w: 336px;
-    --neo-bottom-h: 146px;
+    --neo-left-w: 216px;
+    --neo-right-w: 164px;
+    --neo-bottom-h: 40px;
+  }
+  :root[data-ui-theme="neo"] .neo-arena-shell.neo-right-expanded {
+    --neo-right-w: 356px;
   }
 }
 
-@media (max-width: 1279px) {
+@media (max-width: 1100px) {
   :root[data-ui-theme="neo"] .neo-arena-shell {
-    --neo-top-h: 32px;
-    --neo-left-w: 232px;
-    --neo-right-w: 316px;
-    --neo-bottom-h: 136px;
+    --neo-left-w: 204px;
+    --neo-right-w: 152px;
+    --neo-bottom-h: 40px;
   }
-}
-
-:root[data-ui-theme="neo"] .neo-arena-shell.neo-right-collapsed {
-  grid-template-columns: var(--neo-left-w) minmax(0, 1fr) 0px;
-}
-
-:root[data-ui-theme="neo"] .neo-area-top {
-  grid-area: top;
-  min-width: 0;
-  min-height: 0;
+  :root[data-ui-theme="neo"] .neo-arena-shell.neo-right-expanded {
+    --neo-right-w: 332px;
+  }
 }
 
 :root[data-ui-theme="neo"] .neo-area-left {
@@ -566,24 +589,171 @@
 }
 
 :root[data-ui-theme="neo"] .neo-dock-panel {
-  background: #070b14;
-  border-color: rgba(45, 212, 191, 0.2);
+  background: #070a0f;
+  border-color: rgba(148, 163, 184, 0.14);
 }
 
 :root[data-ui-theme="neo"] .neo-dock-hdr {
-  height: 24px;
-  background: #0b111e;
-  border-bottom: 1px solid rgba(45, 212, 191, 0.2);
+  height: 22px;
+  background: #0a0e16;
+  border-bottom: 1px solid rgba(148, 163, 184, 0.11);
   font-size: 11px;
-  font-weight: 700;
+  font-weight: 600;
+  color: #94a3b8;
 }
 
 :root[data-ui-theme="neo"] .neo-viewport-frame {
-  border: 1px solid rgba(45, 212, 191, 0.36);
-  background: #05060a;
+  border: 1px solid rgba(148, 163, 184, 0.14);
+  background: #04060a;
 }
 
 :root[data-ui-theme="neo"] .neo-viewport-frame.neo-viewport-drop-active {
-  outline: 2px dashed rgba(251, 191, 36, 0.9);
+  outline: 2px dashed rgba(251, 191, 36, 0.85);
   outline-offset: -3px;
+}
+
+/* Softened low-contrast tables inside docked arena right drawer */
+:root[data-ui-theme="neo"] .neo-arena-shell table.dts-table {
+  border-color: rgba(148, 163, 184, 0.16);
+  background: rgba(8, 11, 17, 0.86);
+  box-shadow: none;
+}
+
+:root[data-ui-theme="neo"] .neo-arena-shell .b1 {
+  background: rgba(18, 26, 38, 0.92);
+  color: #cbd5e1;
+  border-color: rgba(148, 163, 184, 0.14);
+}
+
+:root[data-ui-theme="neo"] .neo-arena-shell .b2 {
+  background: rgba(12, 17, 26, 0.78);
+  color: #cbd5e1;
+  border-color: rgba(148, 163, 184, 0.11);
+}
+
+:root[data-ui-theme="neo"] .neo-arena-shell .b3 {
+  background: rgba(8, 12, 18, 0.84);
+  color: #e2e8f0;
+  border-color: rgba(148, 163, 184, 0.09);
+}
+
+:root[data-ui-theme="neo"] .neo-item-bar-row {
+  position: relative;
+  overflow: hidden;
+  transition: border-color 0.12s ease, filter 0.12s ease;
+}
+
+:root[data-ui-theme="neo"] .neo-item-bar-row:hover {
+  filter: brightness(1.1);
+}
+
+/* ==========================================================================
+   Neo Tactical Noir 9-Slice Metallic Frames & Chamfered Buttons
+   ========================================================================== */
+:root[data-ui-theme="neo"] .neo-frame-9slice {
+  border-style: solid;
+  border-width: 10px;
+  border-image-source: url('/assets/ui/frames/panel_frame_9slice.svg');
+  border-image-slice: 20 fill;
+  border-image-width: 12px;
+  border-image-repeat: stretch;
+  box-shadow: 0 18px 46px rgba(0, 0, 0, 0.78);
+}
+
+:root[data-ui-theme="neo"] .neo-btn-tactical {
+  border-style: solid;
+  border-width: 5px 8px;
+  border-image-source: url('/assets/ui/buttons/btn_secondary_9slice.svg');
+  border-image-slice: 10 fill;
+  border-image-width: 7px;
+  border-image-repeat: stretch;
+  background: transparent;
+  color: #cbd5e1;
+  cursor: pointer;
+  transition: filter 0.12s ease, color 0.12s ease;
+}
+
+:root[data-ui-theme="neo"] .neo-btn-tactical:hover:not(:disabled) {
+  filter: brightness(1.22);
+  color: #f8fafc;
+}
+
+:root[data-ui-theme="neo"] .neo-btn-primary {
+  border-style: solid;
+  border-width: 5px 8px;
+  border-image-source: url('/assets/ui/buttons/btn_primary_9slice.svg');
+  border-image-slice: 10 fill;
+  border-image-width: 7px;
+  border-image-repeat: stretch;
+  background: transparent;
+  color: #a7f3d0;
+  font-weight: 700;
+  cursor: pointer;
+  transition: filter 0.12s ease;
+}
+
+:root[data-ui-theme="neo"] .neo-btn-primary:hover:not(:disabled) {
+  filter: brightness(1.18);
+}
+
+:root[data-ui-theme="neo"] .neo-btn-danger {
+  border-style: solid;
+  border-width: 5px 8px;
+  border-image-source: url('/assets/ui/buttons/btn_danger_9slice.svg');
+  border-image-slice: 10 fill;
+  border-image-width: 7px;
+  border-image-repeat: stretch;
+  background: transparent;
+  color: #fecdd3;
+  cursor: pointer;
+  transition: filter 0.12s ease;
+}
+
+:root[data-ui-theme="neo"] .neo-btn-danger:hover:not(:disabled) {
+  filter: brightness(1.18);
+}
+
+/* Upgrade .dts-btn inside the docked arena to use the subtle chamfered 9-slice buttons */
+:root[data-ui-theme="neo"] .neo-arena-shell .dts-btn {
+  border-style: solid;
+  border-width: 4px 7px;
+  border-image-source: url('/assets/ui/buttons/btn_secondary_9slice.svg');
+  border-image-slice: 10 fill;
+  border-image-width: 6px;
+  border-image-repeat: stretch;
+  background: transparent;
+  box-shadow: none;
+}
+
+:root[data-ui-theme="neo"] .neo-arena-shell .dts-btn:hover:not(:disabled) {
+  filter: brightness(1.22);
+  color: #f8fafc;
+  box-shadow: none;
+}
+
+:root[data-ui-theme="neo"] .neo-arena-shell .dts-btn.active {
+  border-image-source: url('/assets/ui/buttons/btn_primary_9slice.svg');
+  color: #a7f3d0;
+  box-shadow: none;
+}
+
+/* Preserve semantic text/danger utility accents on .dts-btn inside Neo arena */
+:root[data-ui-theme="neo"] .neo-arena-shell .dts-btn.text-rose-200,
+:root[data-ui-theme="neo"] .neo-arena-shell .dts-btn.text-rose-300 {
+  border-image-source: url('/assets/ui/buttons/btn_danger_9slice.svg');
+  color: #fecdd3;
+}
+
+:root[data-ui-theme="neo"] .neo-arena-shell .dts-btn.text-amber-200,
+:root[data-ui-theme="neo"] .neo-arena-shell .dts-btn.text-amber-300 {
+  color: #fde68a;
+}
+
+:root[data-ui-theme="neo"] .neo-arena-shell .dts-btn.text-cyan-200,
+:root[data-ui-theme="neo"] .neo-arena-shell .dts-btn.text-cyan-300 {
+  color: #a5f3fc;
+}
+
+:root[data-ui-theme="neo"] .neo-arena-shell .dts-btn.text-emerald-300 {
+  color: #6ee7b7;
 }

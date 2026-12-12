@@ -544,21 +544,24 @@ func TestPhase6WGOthogonalBurstWCWDDedupAndWF(t *testing.T) {
 		t.Fatalf("expected non-'r' multi-amulet WF cast to hit target ONCE, hits=%d HP=%d/10000", hitsObserved, bWF.HP)
 	}
 
-	// Spear The Gungnir reaches 18m
+	// Spear The Gungnir reaches 16m (20m * 0.80 after -20% WF nerf) and uses +25% CD (-20% attack speed)
 	for st := uint64(19); st <= 50; st++ {
 		wWF.SetInput(aF2.ID, protocol.InputFrame{})
 		wWF.Step(st)
 	}
 	setEquippedWeaponP6(wWF, aF2, equipCatalogItemP6(t, gd, "神枪『Spear The Gungnir』", "WF"))
-	bFarG := spawnDummyActorP6(wWF, "gungnirTarget", 2, 38.0, 20, 10000)
+	bFarG := spawnDummyActorP6(wWF, "gungnirTarget", 2, 34.5, 20, 10000)
 	wWF.SetInput(aF2.ID, protocol.InputFrame{AimYaw: 0, ActionBit: protocol.ActionAttack})
 	wWF.Step(51)
+	if aF2.AttackCD < 0.55 {
+		t.Fatalf("expected -20%% WF attack speed (+25%% AttackCD >= 0.55s), got %.3fs", aF2.AttackCD)
+	}
 	for st := uint64(52); st <= 60; st++ {
 		wWF.SetInput(aF2.ID, protocol.InputFrame{})
 		wWF.Step(st)
 	}
 	if bFarG.HP >= 10000 {
-		t.Fatalf("expected 神枪『Spear The Gungnir』 (20m range) to hit target at 18m, HP=%d/10000", bFarG.HP)
+		t.Fatalf("expected 神枪『Spear The Gungnir』 (16m range) to hit target at 14.5m, HP=%d/10000", bFarG.HP)
 	}
 }
 

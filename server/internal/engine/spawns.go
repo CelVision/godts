@@ -411,6 +411,9 @@ func addStackedChestItem(ch *Chest, it config.ItemSpec) {
 				ex.Meta == "" && ex.Stack > 0 && ex.Stack+it.Stack <= 15 &&
 				sameFlagSlice(ex.Flags, it.Flags) {
 				ex.Stack += it.Stack
+				if ex.MaxStack >= 0 && ex.Stack > ex.MaxStack {
+					ex.MaxStack = ex.Stack
+				}
 				return
 			}
 		}

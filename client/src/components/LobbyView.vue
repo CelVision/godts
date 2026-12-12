@@ -29,13 +29,90 @@
         </button>
         <button
           type="button"
-          class="dts-classic-btn !border-rose-500/60 !text-rose-300 hover:!border-rose-400"
+          class="neo-btn-danger text-[12px]"
           @click="$emit('forfeit-game')"
         >
           放弃本局
         </button>
       </div>
     </div>
+
+    <!-- Neo Hero Command Banner (Moonlit Tokiwa Tactical Panorama + Emblem) -->
+    <section class="neo-lobby-hero rounded-xs">
+      <img
+        src="/assets/ui/banners/lobby_hero_banner.jpg"
+        alt=""
+        aria-hidden="true"
+        class="absolute inset-0 w-full h-full object-cover object-right select-none pointer-events-none"
+      />
+      <div
+        class="absolute inset-0 pointer-events-none"
+        style="background: linear-gradient(90deg, rgba(6, 10, 17, 0.94) 0%, rgba(6, 10, 17, 0.80) 44%, rgba(6, 10, 17, 0.28) 74%, rgba(6, 10, 17, 0.14) 100%);"
+      ></div>
+      <div class="relative z-10 px-4 py-4 md:px-6 md:py-5 flex flex-col md:flex-row md:items-center justify-between gap-4 min-h-[144px]">
+        <div class="flex items-center gap-3.5 md:gap-4 max-w-[620px]">
+          <img
+            src="/assets/ui/banners/logo_dts2d.png"
+            alt="常磐大逃杀 2D"
+            class="w-14 h-14 md:w-16 md:h-16 object-contain shrink-0 drop-shadow-[0_4px_16px_rgba(0,0,0,0.9)]"
+          />
+          <div class="space-y-1 min-w-0">
+            <div class="neo-eyebrow text-amber-300/85">TOKIWA TACTICAL COMMAND // 常磐战术终端</div>
+            <div class="flex flex-wrap items-center gap-2">
+              <h1 class="text-xl md:text-2xl font-black tracking-wide text-slate-100 drop-shadow-[0_2px_8px_rgba(0,0,0,0.85)]">
+                ACFUN 大逃杀 <span class="text-teal-300 font-mono">2D</span>
+              </h1>
+              <span class="px-2 py-0.5 text-[11px] font-mono rounded-xs bg-[#09121e]/85 border border-amber-400/45 text-amber-200">
+                第 {{ bigRoom?.roundNum ?? 1 }} 回
+              </span>
+              <span
+                v-if="bigRoom"
+                class="px-2 py-0.5 text-[11px] font-bold rounded-xs border"
+                :class="phaseBadgeClass(bigRoom)"
+              >
+                {{ phaseLabel(bigRoom) }}
+              </span>
+            </div>
+            <p class="text-xs text-slate-300/90 leading-relaxed">
+              35 图全境实时生存对抗 · 2D 物理弹道与建筑遮挡 · 6 大社团专精与原版合成体系
+            </p>
+            <div class="flex flex-wrap items-center gap-2 pt-1">
+              <button
+                v-if="activeSession"
+                type="button"
+                class="neo-btn-primary text-xs px-3 py-1"
+                @click="$emit('resume-game')"
+              >
+                ▶ 回到当前战局
+              </button>
+              <button
+                v-else-if="bigRoom && bigRoom.entryOpen !== false"
+                type="button"
+                class="neo-btn-primary text-xs px-3 py-1"
+                @click="selectEntryRoom(bigRoom)"
+              >
+                ▶ 整备入场 · 35图大房间
+              </button>
+              <button type="button" class="neo-btn-tactical text-xs px-2.5 py-1" @click="go('/map')">
+                棋盘态势
+              </button>
+              <button type="button" class="neo-btn-tactical text-xs px-2.5 py-1" @click="go('/winner')">
+                历史优胜
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <div class="hidden lg:flex flex-col items-end justify-end self-end text-right bg-[#060a12]/65 backdrop-blur-[2px] border border-amber-400/25 px-3 py-1.5 rounded-xs">
+          <div class="neo-eyebrow text-teal-300/85">ACTIVE SECTOR TELEMETRY</div>
+          <div class="text-xs font-mono neo-tabular text-slate-200 mt-0.5">
+            在线 <b class="text-sky-300">{{ overview?.onlinePlayers ?? 0 }}</b> ·
+            大房存活 <b class="text-[#98fb98]">{{ bigRoom?.alivePlayers ?? 0 }}</b> ·
+            开放 <b class="text-amber-300">{{ Math.max(0, (bigRoom?.totalMaps ?? 35) - (bigRoom?.restrictedCount ?? 1)) }}</b>/{{ bigRoom?.totalMaps ?? 35 }} 区
+          </div>
+        </div>
+      </div>
+    </section>
 
     <!-- Hero 2-Column Command Grid (Big Room + Operator Terminal) -->
     <div class="grid grid-cols-1 lg:grid-cols-12 gap-4 items-stretch">
@@ -120,14 +197,20 @@
           <!-- 4 KPI Telemetry Tiles -->
           <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5 mt-3">
             <div class="p-2.5 rounded-xs bg-[#080d17]/90 border border-slate-700/60">
-              <div class="neo-eyebrow text-slate-400">RESTRICTED</div>
+              <div class="flex items-center gap-1.5">
+                <img src="/assets/ui/icons/lobby_zone.svg" alt="" class="w-4 h-4 shrink-0" />
+                <div class="neo-eyebrow text-slate-400">RESTRICTED</div>
+              </div>
               <div class="text-xl font-black font-mono neo-tabular text-rose-400 mt-1">
                 {{ bigRoom?.restrictedCount ?? 1 }}<span class="text-xs text-slate-400">/{{ bigRoom?.totalMaps ?? 35 }}</span>
               </div>
               <div class="text-[11px] text-slate-400">30分/禁 · 每次+3区</div>
             </div>
             <div class="p-2.5 rounded-xs bg-[#080d17]/90 border border-slate-700/60">
-              <div class="neo-eyebrow text-slate-400">AUTO ESCAPE</div>
+              <div class="flex items-center gap-1.5">
+                <img src="/assets/ui/icons/lobby_shield.svg" alt="" class="w-4 h-4 shrink-0" />
+                <div class="neo-eyebrow text-slate-400">AUTO ESCAPE</div>
+              </div>
               <div
                 class="text-base font-black mt-1.5"
                 :class="bigRoom?.autoEscape !== false ? 'text-[#98fb98]' : 'text-rose-400'"
@@ -137,14 +220,20 @@
               <div class="text-[11px] text-slate-400">3禁连斗后关闭</div>
             </div>
             <div class="p-2.5 rounded-xs bg-[#080d17]/90 border border-slate-700/60">
-              <div class="neo-eyebrow text-slate-400">ALIVE / VALID</div>
+              <div class="flex items-center gap-1.5">
+                <img src="/assets/ui/icons/lobby_alive.svg" alt="" class="w-4 h-4 shrink-0" />
+                <div class="neo-eyebrow text-slate-400">ALIVE / VALID</div>
+              </div>
               <div class="text-xl font-black font-mono neo-tabular text-[#98fb98] mt-1">
                 {{ bigRoom?.alivePlayers ?? 0 }}<span class="text-xs text-slate-400">/{{ bigRoom?.validPlayers ?? 0 }}</span>
               </div>
               <div class="text-[11px] text-slate-400">阵亡 {{ bigRoom?.deadPlayers ?? 0 }}</div>
             </div>
             <div class="p-2.5 rounded-xs bg-[#080d17]/90 border border-slate-700/60">
-              <div class="neo-eyebrow text-slate-400">ONLINE / SMALL</div>
+              <div class="flex items-center gap-1.5">
+                <img src="/assets/ui/icons/lobby_online.svg" alt="" class="w-4 h-4 shrink-0" />
+                <div class="neo-eyebrow text-slate-400">ONLINE / SMALL</div>
+              </div>
               <div class="text-xl font-black font-mono neo-tabular text-sky-300 mt-1">
                 {{ overview?.onlinePlayers ?? 0 }}<span class="text-xs text-slate-400"> / {{ smallRooms.length }}房</span>
               </div>
@@ -273,11 +362,19 @@
 
         <template v-else>
           <div class="flex items-center gap-3.5 p-3 rounded-xs bg-[#070b13]/85 border border-teal-400/20">
-            <img
-              :src="`/img/${user.avatar}`"
-              alt="avatar"
-              class="w-14 h-14 object-cover rounded-xs border-2 border-teal-400/55 bg-[#0b0d12] shrink-0"
-            />
+            <div class="relative w-16 h-16 shrink-0">
+              <img
+                :src="`/img/${user.avatar}`"
+                alt="avatar"
+                class="absolute inset-[10%] w-[80%] h-[80%] object-cover rounded-[2px] bg-[#0b0d12]"
+              />
+              <img
+                src="/assets/ui/frames/avatar_frame.png"
+                alt=""
+                aria-hidden="true"
+                class="absolute inset-0 w-full h-full object-contain pointer-events-none select-none"
+              />
+            </div>
             <div class="min-w-0 flex-1 space-y-1">
               <div class="flex items-center gap-2 flex-wrap">
                 <span class="font-bold text-base text-slate-100 truncate">{{ user.displayName }}</span>
@@ -356,13 +453,16 @@
     <!-- Small Rooms Operations Deck -->
     <section class="neo-card p-4 md:p-5 space-y-3">
       <div class="flex flex-wrap items-center justify-between gap-3 pb-3 border-b border-teal-400/20">
-        <div>
-          <div class="neo-eyebrow">SMALL ROOMS // 11图快速模式（局末自动解散销毁）</div>
-          <div class="flex items-center gap-2 mt-0.5">
-            <h2 class="text-base font-bold text-slate-100">玩家自建小房间列表</h2>
-            <span class="px-2 py-0.5 text-[11px] font-mono rounded-xs bg-slate-800/90 border border-slate-600 text-teal-200">
-              {{ smallRooms.length }} / {{ maxSmallRooms }} 间运行中
-            </span>
+        <div class="flex items-center gap-2.5">
+          <img src="/assets/ui/icons/lobby_rooms.svg" alt="" class="w-5 h-5 shrink-0" />
+          <div>
+            <div class="neo-eyebrow">SMALL ROOMS // 11图快速模式（局末自动解散销毁）</div>
+            <div class="flex items-center gap-2 mt-0.5">
+              <h2 class="text-base font-bold text-slate-100">玩家自建小房间列表</h2>
+              <span class="px-2 py-0.5 text-[11px] font-mono rounded-xs bg-slate-800/90 border border-slate-600 text-teal-200">
+                {{ smallRooms.length }} / {{ maxSmallRooms }} 间运行中
+              </span>
+            </div>
           </div>
         </div>
 
@@ -488,9 +588,12 @@
     <!-- Recent Matches Summary Bar (Neo) -->
     <section v-if="(overview?.recentMatches?.length ?? 0) > 0" class="neo-card p-4 space-y-2.5">
       <div class="neo-section-hdr">
-        <div>
-          <div class="neo-eyebrow">ARCHIVE // 近期战局结算</div>
-          <h3 class="text-sm font-bold text-slate-100 mt-0.5">最近终局记录</h3>
+        <div class="flex items-center gap-2.5">
+          <img src="/assets/ui/banners/trophy_win.png" alt="" class="w-7 h-7 object-contain shrink-0" />
+          <div>
+            <div class="neo-eyebrow">ARCHIVE // 近期战局结算</div>
+            <h3 class="text-sm font-bold text-slate-100 mt-0.5">最近终局记录</h3>
+          </div>
         </div>
         <button type="button" class="dts-classic-btn text-xs" @click="go('/winner')">查看全部历史优胜 →</button>
       </div>
@@ -512,14 +615,20 @@
             <button
               v-if="parseMatchSummary(m.summaryJson).hasWinnerInfo"
               type="button"
-              class="dts-classic-btn !py-0 !px-1.5"
+              class="dts-classic-btn !py-0.5 !px-2 inline-flex items-center gap-1"
               @click="navigateTo('/winner', { cmd: 'info', gnum: m.id })"
-            >🥇 优胜角色</button>
+            >
+              <img src="/assets/ui/banners/trophy_win.png" alt="" class="w-3.5 h-3.5 object-contain shrink-0" />
+              <span>优胜角色</span>
+            </button>
             <button
               type="button"
-              class="dts-classic-btn !py-0 !px-1.5"
+              class="dts-classic-btn !py-0.5 !px-2 inline-flex items-center gap-1"
               @click="navigateTo('/winner', { cmd: 'news', gnum: m.id })"
-            >📼 战况存档</button>
+            >
+              <img src="/assets/ui/icons/lobby_archive.svg" alt="" class="w-3.5 h-3.5 shrink-0" />
+              <span>战况存档</span>
+            </button>
           </div>
         </div>
       </div>
@@ -528,6 +637,7 @@
     <!-- Newcomer Quick Briefing Bar -->
     <div class="neo-card px-4 py-3 flex flex-wrap items-center justify-between gap-3 text-xs">
       <div class="flex items-center gap-2 text-slate-200">
+        <img src="/assets/ui/icons/lobby_guide.svg" alt="" class="w-5 h-5 shrink-0" />
         <span class="px-1.5 py-0.5 text-[10px] font-bold rounded-xs bg-teal-500/20 border border-teal-400/50 text-teal-200">GUIDE</span>
         <span>初次进入常磐市 2D 实时战场？建议先查阅操作说明、合成配方与社团机制。</span>
       </div>

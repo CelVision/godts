@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 128 128" shape-rendering="geometricPrecision">
+  <defs>
+    <linearGradient id="pf-bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#0b1019" stop-opacity="0.97"/>
+      <stop offset="100%" stop-color="#070a10" stop-opacity="0.98"/>
+    </linearGradient>
+    <linearGradient id="pf-edge" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#475569" stop-opacity="0.72"/>
+      <stop offset="50%" stop-color="#1e293b" stop-opacity="0.72"/>
+      <stop offset="100%" stop-color="#334155" stop-opacity="0.72"/>
+    </linearGradient>
+    <linearGradient id="pf-brass" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#d4af6a"/>
+      <stop offset="55%" stop-color="#a88044"/>
+      <stop offset="100%" stop-color="#78582a"/>
+    </linearGradient>
+  </defs>
+  <!-- Chamfered dark gunmetal panel fill -->
+  <polygon points="10,1 118,1 127,10 127,118 118,127 10,127 1,118 1,10" fill="url(#pf-bg)" stroke="url(#pf-edge)" stroke-width="1.5"/>
+  <!-- Inner subtle recessed rim -->
+  <polygon points="12,4 116,4 124,12 124,116 116,124 12,124 4,116 4,12" fill="none" stroke="#94a3b8" stroke-opacity="0.14" stroke-width="1"/>
+  <!-- Muted antique brass chamfer corner brackets (inside 20x20 9-slice corners) -->
+  <path d="M2,18 L2,10 L10,2 L18,2" fill="none" stroke="url(#pf-brass)" stroke-width="2" stroke-linecap="square"/>
+  <path d="M110,2 L118,2 L126,10 L126,18" fill="none" stroke="url(#pf-brass)" stroke-width="2" stroke-linecap="square"/>
+  <path d="M2,110 L2,118 L10,126 L18,126" fill="none" stroke="url(#pf-brass)" stroke-width="2" stroke-linecap="square"/>
+  <path d="M110,126 L118,126 L126,118 L126,110" fill="none" stroke="url(#pf-brass)" stroke-width="2" stroke-linecap="square"/>
+  <!-- Micro brass corner rivets -->
+  <circle cx="11" cy="11" r="1.4" fill="#c79e59" fill-opacity="0.85"/>
+  <circle cx="117" cy="11" r="1.4" fill="#c79e59" fill-opacity="0.85"/>
+  <circle cx="11" cy="117" r="1.4" fill="#c79e59" fill-opacity="0.85"/>
+  <circle cx="117" cy="117" r="1.4" fill="#c79e59" fill-opacity="0.85"/>
+</svg>

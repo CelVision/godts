@@ -103,6 +103,7 @@ type WorldSnapshot struct {
 	ConsoleAPI         int               `json:"consoleApi,omitempty"`
 	ConsoleAPIMax      int               `json:"consoleApiMax,omitempty"`
 	EventStory         *EventStoryView   `json:"eventStory,omitempty"`
+	RadarReport        *RadarReportView  `json:"radarReport,omitempty"`
 	LastInputSq        uint32            `json:"lastInputSeq"`
 	ServerTimeMs       int64             `json:"serverTimeMs,omitempty"`
 }
@@ -144,6 +145,7 @@ type EquipSlotView struct {
 	Kind        string   `json:"kind"`
 	Effect      int      `json:"effect"`
 	Stack       int      `json:"stack"`
+	MaxStack    int      `json:"maxStack,omitempty"`
 	Flags       []string `json:"flags,omitempty"`
 }
 
@@ -173,6 +175,7 @@ type ActorView struct {
 	ScopeFogRadiusM float64  `json:"scopeFogRadiusM,omitempty"`
 	WeaponEffect    int      `json:"weaponEffect,omitempty"`
 	WeaponStack     int      `json:"weaponStack,omitempty"`
+	WeaponMaxStack  int      `json:"weaponMaxStack,omitempty"`
 	WeaponFlags     []string `json:"weaponFlags,omitempty"`
 	Stance          string   `json:"stance"`
 	X               float64  `json:"x"`
@@ -290,6 +293,7 @@ type GroundItemView struct {
 	Kind        string   `json:"kind"`
 	Effect      int      `json:"effect"`
 	Stack       int      `json:"stack"`
+	MaxStack    int      `json:"maxStack,omitempty"`
 	Flags       []string `json:"flags,omitempty"`
 	X           float64  `json:"x"`
 	Y           float64  `json:"y"`
@@ -316,6 +320,36 @@ type RadarMarkerView struct {
 	MapID   int     `json:"mapId"`
 	MapName string  `json:"mapName"`
 	IsBoss  bool    `json:"isBoss,omitempty"`
+}
+
+type RadarColumnView struct {
+	Key   string `json:"key"`
+	Label string `json:"label"`
+}
+
+type RadarMapRowView struct {
+	MapID      int            `json:"mapId"`
+	MapName    string         `json:"mapName"`
+	GridCoord  string         `json:"gridCoord,omitempty"`
+	IsCurrent  bool           `json:"isCurrent,omitempty"`
+	Restricted bool           `json:"restricted,omitempty"`
+	Masked     bool           `json:"masked,omitempty"`
+	Counts     map[string]int `json:"counts,omitempty"`
+	Total      int            `json:"total,omitempty"`
+	OtherNote  string         `json:"otherNote,omitempty"`
+}
+
+type RadarReportView struct {
+	ScanSeq    uint64            `json:"scanSeq"`
+	DeviceName string            `json:"deviceName"`
+	IsWide     bool              `json:"isWide"`
+	ChargeLeft int               `json:"chargeLeft"`
+	Hacked     bool              `json:"hacked,omitempty"`
+	DuelMode   bool              `json:"duelMode,omitempty"`
+	Columns    []RadarColumnView `json:"columns"`
+	Rows       []RadarMapRowView `json:"rows"`
+	Totals     map[string]int    `json:"totals,omitempty"`
+	ScannedAt  int64             `json:"scannedAt"`
 }
 
 type ChestView struct {
@@ -455,6 +489,7 @@ type BagItemView struct {
 	Kind        string   `json:"kind"`
 	Effect      int      `json:"effect"`
 	Stack       int      `json:"stack"`
+	MaxStack    int      `json:"maxStack,omitempty"`
 	Flags       []string `json:"flags,omitempty"`
 	IsEquipment bool     `json:"isEquipment"`
 	IsAmmo      bool     `json:"isAmmo,omitempty"`

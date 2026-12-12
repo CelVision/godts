@@ -299,31 +299,31 @@ func TestQuickModeUniverseIntelAndRightMenuActions(t *testing.T) {
 func TestUpdatedWeaponMechanicsWF_WC_WG(t *testing.T) {
 	gd := loadTestData(t)
 
-	// 1. WF: forward long-strip magic wave hits at 4.0m ahead (> melee 2.2m), misses off-axis laterally
+	// 1. WF: forward long-strip magic wave hits at 3.2m ahead (4.0m max range after -20% WF nerf, > melee 2.2m), misses off-axis laterally
 	wWF := engine.NewSimWorld(gd)
 	wf := wWF.AddPlayer("wf_test", "f_11.gif", 9)
 	targetAhead := wWF.AddPlayer("ahead", "m_1.gif", 1)
-	// Walk ahead east for 40 ticks -> 4.0m east (34.0, 30)
-	for i := 1; i <= 40; i++ {
+	// Walk ahead east for 32 ticks -> 3.2m east (33.2, 30)
+	for i := 1; i <= 32; i++ {
 		wWF.SetInput(targetAhead, protocol.InputFrame{MoveX: 1})
 		wWF.Step(uint64(i))
 	}
 	wWF.SetInput(targetAhead, protocol.InputFrame{})
 	wWF.SetInput(wf, protocol.InputFrame{AimYaw: 0, ActionBit: protocol.ActionAttack})
-	wWF.Step(41)
-	snapWF, _, _ := wWF.BuildSnapshotFor(41, wf)
+	wWF.Step(33)
+	snapWF, _, _ := wWF.BuildSnapshotFor(33, wf)
 	foundWave := false
 	for _, s := range snapWF.Slashes {
-		if s.Kind == "WF_wave" && s.RadiusM >= 4.4 && s.WidthM > 1.0 {
+		if s.Kind == "WF_wave" && s.RadiusM >= 3.4 && s.RadiusM <= 4.1 && s.WidthM > 1.0 {
 			foundWave = true
 		}
 	}
 	if !foundWave {
-		t.Fatalf("expected WF_wave slash FX in snapshot, got %+v", snapWF.Slashes)
+		t.Fatalf("expected WF_wave slash FX (3.4~4.1m range after -20%% nerf) in snapshot, got %+v", snapWF.Slashes)
 	}
 	ahCopy, _ := wWF.GetActorCopy(targetAhead)
 	if ahCopy.HP >= ahCopy.MaxHP {
-		t.Fatalf("expected WF wave to hit target at 4.0m ahead, HP=%d/%d", ahCopy.HP, ahCopy.MaxHP)
+		t.Fatalf("expected WF wave to hit target at 3.2m ahead, HP=%d/%d", ahCopy.HP, ahCopy.MaxHP)
 	}
 
 	// 2. WC: hold-to-aim does not release until ActionHoldAttack released, then spawns slower 8.5 m/s lob

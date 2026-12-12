@@ -10,6 +10,7 @@ export interface EquipSlotView {
   kind: string;
   effect: number;
   stack: number;
+  maxStack?: number;
   flags?: string[];
 }
 
@@ -39,6 +40,7 @@ export interface ActorView {
   scopeFogRadiusM?: number;
   weaponEffect?: number;
   weaponStack?: number;
+  weaponMaxStack?: number;
   weaponFlags?: string[];
   stance: 'loot' | 'combat' | 'stealth_defend' | 'heal';
   x: number;
@@ -168,6 +170,7 @@ export interface GroundItemView {
   kind: string;
   effect: number;
   stack: number;
+  maxStack?: number;
   flags?: string[];
   x: number;
   y: number;
@@ -194,6 +197,36 @@ export interface RadarMarkerView {
   mapId: number;
   mapName: string;
   isBoss?: boolean;
+}
+
+export interface RadarColumnView {
+  key: string;
+  label: string;
+}
+
+export interface RadarMapRowView {
+  mapId: number;
+  mapName: string;
+  gridCoord?: string;
+  isCurrent?: boolean;
+  restricted?: boolean;
+  masked?: boolean;
+  counts?: Record<string, number>;
+  total?: number;
+  otherNote?: string;
+}
+
+export interface RadarReportView {
+  scanSeq: number;
+  deviceName: string;
+  isWide: boolean;
+  chargeLeft: number;
+  hacked?: boolean;
+  duelMode?: boolean;
+  columns: RadarColumnView[];
+  rows: RadarMapRowView[];
+  totals?: Record<string, number>;
+  scannedAt: number;
 }
 
 export interface ChestView {
@@ -366,6 +399,7 @@ export interface BagItemView {
   kind: string;
   effect: number;
   stack: number;
+  maxStack?: number;
   flags?: string[];
   isEquipment: boolean;
   isAmmo?: boolean;
@@ -433,6 +467,7 @@ export interface WorldSnapshot {
   consoleApi?: number;
   consoleApiMax?: number;
   eventStory?: EventStoryView;
+  radarReport?: RadarReportView;
   lastInputSeq: number;
   serverTimeMs?: number;
 }

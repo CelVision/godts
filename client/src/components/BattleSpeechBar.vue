@@ -1,9 +1,15 @@
 <template>
   <div
-    class="border-t flex items-center gap-2 text-xs select-none"
+    v-if="!hideWhenIdle || (enabled && current)"
+    class="flex items-center gap-2 text-xs select-none"
     :class="[
-      compact ? 'px-2 py-0.5 h-[26px] border-b border-t-0' : 'px-2.5 py-1.5',
-      isNeoUi ? 'border-teal-400/20 bg-[#070b14]/90' : 'border-[#3b4252] bg-[#0b0e15]/90',
+      hideWhenIdle
+        ? 'px-2.5 py-1 rounded-xs border border-slate-700/85 bg-[#080c13]/95 shadow-lg pointer-events-auto'
+        : [
+            'border-t',
+            compact ? 'px-2 py-0.5 h-[26px] border-b border-t-0' : 'px-2.5 py-1.5',
+            isNeoUi ? 'border-teal-400/20 bg-[#070b14]/90' : 'border-[#3b4252] bg-[#0b0e15]/90',
+          ],
     ]"
   >
     <template v-if="enabled && current">
@@ -52,6 +58,7 @@
     </div>
 
     <button
+      v-if="!hideWhenIdle"
       type="button"
       class="dts-btn !py-0.5 !px-1.5 text-[10px] shrink-0"
       :class="{ active: enabled }"
@@ -70,6 +77,7 @@ import { isNeoUi } from '../game/uiTheme';
 
 defineProps<{
   compact?: boolean;
+  hideWhenIdle?: boolean;
 }>();
 
 const STORAGE_KEY = 'dts2d_battle_speech_enabled';
@@ -235,7 +243,18 @@ function textColorClass(color?: string): string {
   }
 }
 
-defineExpose({ enqueue, clear });
+function isEnabled(): boolean {
+  return enabled.value;
+}
+
+function toggleEnabledByApi(): boolean {
+  enabled.value = !enabled.value;
+  localStorage.setItem(STORAGE_KEY, enabled.value ? '1' : '0');
+  if (!enabled.value) clear();
+  return enabled.value;
+}
+
+defineExpose({ enqueue, clear, isEnabled, toggleEnabledByApi });
 
 onBeforeUnmount(() => {
   clearTimers();

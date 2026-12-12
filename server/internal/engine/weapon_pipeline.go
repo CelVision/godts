@@ -941,7 +941,7 @@ func (w *SimWorld) deliverWFAttackLocked(z *MapZone, a *Actor, prof config.Weapo
 	}
 	rangeM := prof.RangeM
 	if rangeM <= 0 {
-		rangeM = 5.0
+		rangeM = 4.0
 	}
 	if spec != nil && spec.RangeM > 0 {
 		rangeM = spec.RangeM

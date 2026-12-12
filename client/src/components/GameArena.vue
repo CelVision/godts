@@ -2,29 +2,10 @@
   <div
     :class="
       isNeoUi
-        ? ['neo-arena-shell', { 'neo-right-collapsed': neoRightCollapsed }]
+        ? ['neo-arena-shell', { 'neo-right-expanded': neoRightExpanded }]
         : 'relative w-full h-full overflow-hidden bg-[#05060a] text-[14px]'
     "
   >
-    <!-- NEO MODE: Full-Width Top Bar -->
-    <NeoTopBar
-      v-if="isNeoUi && snap"
-      :snap="snap"
-      :room-label="activeRoomName || roomId"
-      :grid-coord="currentMapEntry?.gridCoord"
-      :zoom-pct="zoomPct"
-      :connected="connected"
-      :rtt-ms="rttMs"
-      :rollback-count="rollbackCount"
-      :show-right-collapse-toggle="viewportW < 1100"
-      :right-collapsed="neoRightCollapsed"
-      @open-teleport="openTeleportTab"
-      @zoom="doZoom"
-      @zoom-reset="doZoomReset"
-      @toggle-right-collapse="toggleNeoRightCollapse"
-      @open-system-menu="openSystemMenu"
-    />
-
     <!-- NEO MODE: Docked Left 3-Section Rail (Vitals / Bag / Nearby) -->
     <aside
       v-if="isNeoUi && snap"
@@ -59,7 +40,7 @@
           isNeoUi
             ? [
                 'flex-1 min-h-0 neo-viewport-frame',
-                { 'neo-viewport-drop-active': dragState.active && dragState.source?.sourceKind === 'bag' && dragState.target.kind === 'map' },
+                { 'neo-viewport-drop-active': dragState.active && (dragState.source?.sourceKind === 'bag' || dragState.source?.sourceKind === 'weapon') && dragState.target.kind === 'map' },
               ]
             : 'absolute inset-0'
         "
@@ -155,19 +136,38 @@
       />
     </div>
 
-    <!-- NEO MODE: Permanent Docked Right Terminal (Top-Right Radar + Shifted-Down 6-Tab RightMenu) -->
+    <!-- NEO MODE: Collapsible Right Dock (Slim Radar + 6-Icon Rail <-> Expanded 6-Tab Terminal) -->
     <NeoRightDock
       v-if="isNeoUi && snap"
       ref="neoRightDockRef"
       :snap="snap"
       :clubs="clubs"
       v-model:active-tab="menuTab"
+      v-model:expanded="neoRightExpanded"
       :hovered-enemy="hoveredEnemy"
       :viewport-w="viewportW"
+      :room-label="activeRoomName || roomId"
+      :zoom-pct="zoomPct"
+      :connected="connected"
+      :rtt-ms="rttMs"
+      :rollback-count="rollbackCount"
       :on-drag-commit="handleDragCommit"
+      @open-teleport-modal="openTeleportTab"
       @cycle-tab="cycleNeoTabRight"
       @cmd="sendMenuCmd"
       @use-slot="triggerBagSlotUse"
+      @zoom="doZoom"
+      @zoom-reset="doZoomReset"
+      @open-system-menu="openSystemMenu"
+    />
+
+    <!-- NEO MODE: Centered Large 10x10 Chessboard Teleport Modal ([M] or Rail Teleport) -->
+    <NeoTeleportModal
+      v-if="isNeoUi && snap"
+      :open="neoTeleportModalOpen"
+      :snap="snap"
+      @close="neoTeleportModalOpen = false"
+      @cmd="sendMenuCmd"
     />
 
     <!-- NEO MODE: Bottom Bar (Speech + Merged Status/News | Chat) -->
@@ -235,10 +235,10 @@
       class="fixed inset-0 z-50 bg-black/75 flex items-center justify-center p-4"
     >
       <div
-        class="dts-panel max-w-md w-full p-6 text-center space-y-4"
+        class="max-w-md w-full p-6 text-center space-y-4"
         :class="[
-          didSelfWin ? 'border-emerald-400/90' : 'border-rose-400/80',
-          isNeoUi ? 'neo-hud-frame neo-modal' : '',
+          isNeoUi ? 'neo-frame-9slice' : 'dts-panel',
+          !isNeoUi && (didSelfWin ? 'border-emerald-400/90' : 'border-rose-400/80'),
         ]"
       >
         <div
@@ -290,8 +290,8 @@
       class="fixed inset-0 z-50 bg-black/75 flex items-center justify-center p-4"
     >
       <div
-        class="dts-panel max-w-md w-full p-6 border-rose-500/80 text-center space-y-4"
-        :class="isNeoUi ? 'neo-hud-frame neo-modal' : ''"
+        class="max-w-md w-full p-6 text-center space-y-4"
+        :class="isNeoUi ? 'neo-frame-9slice' : 'dts-panel border-rose-500/80'"
       >
         <div class="text-2xl font-bold text-rose-400">你在战场上阵亡了</div>
         <div class="text-sm text-slate-300">你的遗体与装备已留在了「{{ snap.mapName }}」战场中。</div>
@@ -529,13 +529,26 @@
     <div v-if="snap" data-ui-panel="true" class="dts-panel absolute left-3.5 top-1/2 -translate-y-1/2 p-2.5 flex flex-col gap-1.5 rounded-sm w-72">
       <div
         data-drop-zone="weapon"
-        class="px-2.5 py-2 border flex justify-between items-center gap-2 text-[13px] transition-colors"
+        @pointerdown="onWeaponHotbarPointerDown($event)"
+        class="border flex items-stretch gap-1 text-[13px] transition-colors"
         :class="weaponSlotDropClass"
       >
-        <span class="text-[#98fb98] font-bold truncate">[1] {{ snap.self.weaponName }}</span>
-        <span class="text-xs font-mono shrink-0 text-amber-200">
-          效{{ snap.self.weaponEffect ?? 0 }}/耐{{ formatDurability(snap.self.weaponStack ?? -1, snap.self.weaponKey) }}
-        </span>
+        <div
+          v-if="snap.self.weaponKey && snap.self.weaponKey !== 'WN'"
+          class="w-5 flex items-center justify-center border-r border-[#2d4a3a] bg-[#0b1812] text-[#98fb98]/80 hover:text-[#98fb98] cursor-grab active:cursor-grabbing select-none shrink-0 text-[11px]"
+          title="按住拖动到空槽卸下 / 拖到武器槽互换 / 拖到地图丢弃"
+          @pointerdown="onWeaponHandlePointerDown($event)"
+        >⋮⋮</div>
+        <div
+          v-else
+          class="w-5 flex items-center justify-center border-r border-[#232836] bg-[#090b10] text-slate-600 select-none shrink-0 text-[11px]"
+        >·</div>
+        <div class="flex-1 min-w-0 px-2 py-1.5 flex justify-between items-center gap-2">
+          <span class="text-[#98fb98] font-bold truncate">[1] {{ snap.self.weaponName }}</span>
+          <span class="text-xs font-mono shrink-0 text-amber-200">
+            效{{ snap.self.weaponEffect ?? 0 }}/耐{{ formatDurability(snap.self.weaponStack ?? -1, snap.self.weaponKey) }}
+          </span>
+        </div>
       </div>
 
       <div
@@ -931,8 +944,8 @@
       @click.self="pendingTargetItem = null"
     >
       <div
-        class="dts-panel max-w-md w-full p-4 border-[#98fb98]/80 space-y-3"
-        :class="isNeoUi ? 'neo-hud-frame neo-modal' : ''"
+        class="max-w-md w-full p-4 space-y-3"
+        :class="isNeoUi ? 'neo-frame-9slice' : 'dts-panel border-[#98fb98]/80'"
       >
         <div
           class="flex items-center justify-between border-b pb-2"
@@ -977,6 +990,16 @@
         </div>
       </div>
     </div>
+
+    <!-- Wide-Area / Life Detector Detailed Species Distribution Modal -->
+    <RadarScanModal
+      :open="radarModalOpen"
+      :report="activeRadarReport"
+      :is-neo="isNeoUi"
+      :can-teleport="Boolean(snap?.self.alive && snap?.matchPhase !== 'ended')"
+      @close="radarModalOpen = false"
+      @teleport="onRadarTeleport"
+    />
 
     <!-- In-Game System Menu Overlay (Esc) -->
     <SystemMenuModal
@@ -1026,6 +1049,7 @@
 import { computed, nextTick, onBeforeUnmount, onMounted, ref, watch } from 'vue';
 import BattleSpeechBar from './BattleSpeechBar.vue';
 import EnemyIntelCard from './EnemyIntelCard.vue';
+import RadarScanModal from './RadarScanModal.vue';
 import RightMenu, { type MenuTabId } from './RightMenu.vue';
 import StoryModal from './StoryModal.vue';
 import SystemMenuModal from './SystemMenuModal.vue';
@@ -1036,7 +1060,7 @@ import NeoLeftBag from './neo/NeoLeftBag.vue';
 import NeoLeftNearby from './neo/NeoLeftNearby.vue';
 import NeoLeftVitals from './neo/NeoLeftVitals.vue';
 import NeoRightDock from './neo/NeoRightDock.vue';
-import NeoTopBar from './neo/NeoTopBar.vue';
+import NeoTeleportModal from './neo/NeoTeleportModal.vue';
 import {
   canMergeItemsPreview,
   dragState,
@@ -1062,7 +1086,7 @@ import { GameAudioManager } from '../game/audio';
 import { ammoKindLabel, formatDurability, formatItemFlags, itemKindLabel, weaponKeyLabel, weaponShortLabel } from '../game/itemMeta';
 import { getWepChangeInfo, loadSpecialCraftCatalog } from '../game/crafting';
 import { isNeoUi } from '../game/uiTheme';
-import type { ActorView, BagItemView, ChestView, ClubInfoSummary, ClubTreeSkill, EventStoryView, GroundItemView, LogEntry, SpecialCraftCatalog, WorldSnapshot } from '../game/types';
+import type { ActorView, BagItemView, ChestView, ClubInfoSummary, ClubTreeSkill, EventStoryView, GroundItemView, LogEntry, RadarReportView, SpecialCraftCatalog, WorldSnapshot } from '../game/types';
 
 const props = defineProps<{
   roomId: string;
@@ -1115,8 +1139,8 @@ const activeRoomName = ref(props.roomName);
 const roomMode = ref<'standard' | 'quick' | 'demo' | string>('quick');
 const snap = ref<WorldSnapshot | null>(null);
 const viewportW = ref(typeof window !== 'undefined' ? window.innerWidth : 1920);
-const neoRightCollapsed = ref(false);
-const currentMapEntry = computed(() => snap.value?.maps?.find((m) => m.id === snap.value?.mapId) ?? null);
+const neoRightExpanded = ref(false);
+const neoTeleportModalOpen = ref(false);
 const clubs = ref<ClubInfoSummary[]>([]);
 const pendingTargetItem = ref<{ source: BagItemView } | null>(null);
 const targetTextArg = ref('');
@@ -1129,6 +1153,9 @@ const endingStoryOpen = ref(false);
 const shownEndingKey = ref('');
 const eventStoryOpen = ref(false);
 const activeEventStory = ref<EventStoryView | null>(null);
+const radarModalOpen = ref(false);
+const activeRadarReport = ref<RadarReportView | null>(null);
+let lastSeenRadarSeq = 0;
 
 const didSelfWin = computed(() => {
   const s = snap.value;
@@ -1197,12 +1224,12 @@ const lastNonTeleportTab = ref<MenuTabId>('equip');
 const hoveredEnemy = ref<ActorView | null>(null);
 const canvasHovered = ref(false);
 const hideSystemCursorForReticle = computed(() => {
-  const wk = snap.value?.self.weaponKey;
   return (
     canvasHovered.value &&
     snap.value?.self.alive !== false &&
-    (wk === 'WG' || wk === 'WJ') &&
     !systemMenuOpen.value &&
+    !neoTeleportModalOpen.value &&
+    !radarModalOpen.value &&
     !dragState.active &&
     !pendingTargetItem.value
   );
@@ -1424,6 +1451,9 @@ function checkWeaponDropCapability(src: DragSource): { valid: boolean; hint: str
 
 const weaponSlotDropClass = computed(() => {
   if (dragState.active && dragState.target.kind === 'weapon' && dragState.source) {
+    if (dragState.source.sourceKind === 'weapon') {
+      return 'border-[#98fb98]/75 bg-[#14231b]';
+    }
     const cap = checkWeaponDropCapability(dragState.source);
     return cap.valid
       ? 'border-[#98fb98] bg-[#1a3525] ring-1 ring-[#98fb98]'
@@ -1439,6 +1469,9 @@ const dragGhostHint = computed<{ text: string; textClass: string; borderClass: s
     return { text: '', textClass: 'text-slate-300', borderClass: 'border-slate-500 bg-[#10141c]/95' };
   }
   if (tgt.kind === 'weapon') {
+    if (src.sourceKind === 'weapon') {
+      return { text: '原槽位（拖到空位卸下、拖到武器槽互换、拖到地图丢弃）', textClass: 'text-slate-300', borderClass: 'border-slate-400 bg-[#10141c]/95' };
+    }
     const cap = checkWeaponDropCapability(src);
     return cap.valid
       ? { text: cap.hint, textClass: 'text-[#98fb98]', borderClass: 'border-[#98fb98] bg-[#12261a]/95' }
@@ -1450,8 +1483,21 @@ const dragGhostHint = computed<{ text: string; textClass: string; borderClass: s
       return { text: '原槽位（拖到其它槽位合并或互换，拖到地图丢弃）', textClass: 'text-slate-300', borderClass: 'border-slate-400 bg-[#10141c]/95' };
     }
     if (!dst) {
+      if (src.sourceKind === 'weapon') {
+        return { text: `松手卸下主武器并放入空槽 [${tgt.slot}]`, textClass: 'text-[#98fb98]', borderClass: 'border-[#98fb98] bg-[#12261a]/95' };
+      }
       const prefix = src.sourceKind === 'corpse' ? '读条摸取并' : '松手';
       return { text: `${prefix}放入空槽 [${tgt.slot}]`, textClass: 'text-[#98fb98]', borderClass: 'border-[#98fb98] bg-[#12261a]/95' };
+    }
+    if (src.sourceKind === 'weapon') {
+      if (!dst.kind.startsWith('W')) {
+        return { text: '非武器无法与 [1] 主武器互换（请拖至空槽或武器槽）', textClass: 'text-rose-300', borderClass: 'border-rose-500 bg-[#251015]/95' };
+      }
+      const wMerge = canMergeItemsPreview(dst, src.item, false);
+      if (wMerge.canMerge) {
+        return { text: `松手与 [${tgt.slot}] 同类武器合并`, textClass: 'text-[#98fb98]', borderClass: 'border-[#98fb98] bg-[#12261a]/95' };
+      }
+      return { text: `松手与 [${tgt.slot}] 主武器互换`, textClass: 'text-cyan-200', borderClass: 'border-cyan-400 bg-[#10212b]/95' };
     }
     const mergeInfo = canMergeItemsPreview(dst, src.item, true);
     if (mergeInfo.canMerge) {
@@ -1485,11 +1531,19 @@ const dragGhostHint = computed<{ text: string; textClass: string; borderClass: s
     const prefix = src.sourceKind === 'corpse' ? '读条摸取并' : '松手';
     return { text: `${prefix}替换 [${tgt.slot}]（原物掉在脚边）`, textClass: 'text-amber-300', borderClass: 'border-amber-400 bg-[#261c0c]/95' };
   }
-  if (tgt.kind === 'map' && src.sourceKind === 'bag') {
-    return { text: '松手丢弃至角色脚边地面', textClass: 'text-rose-300', borderClass: 'border-rose-400 bg-[#2b1015]/95' };
+  if (tgt.kind === 'map' && (src.sourceKind === 'bag' || src.sourceKind === 'weapon')) {
+    return {
+      text: src.sourceKind === 'weapon' ? '松手将 [1] 主武器丢弃至角色脚边地面' : '松手丢弃至角色脚边地面',
+      textClass: 'text-rose-300',
+      borderClass: 'border-rose-400 bg-[#2b1015]/95',
+    };
   }
   return {
-    text: src.sourceKind === 'bag' ? '拖到地图空白处丢弃，或拖至目标槽位合并/互换' : '拖至 [2~7] 背包槽位合并/放入，或拖至 [1] 装备/装弹',
+    text: src.sourceKind === 'weapon'
+      ? '拖到空槽卸下、拖到武器槽互换，或拖到地图丢弃'
+      : src.sourceKind === 'bag'
+        ? '拖到地图空白处丢弃，或拖至目标槽位合并/互换'
+        : '拖至 [2~7] 背包槽位合并/放入，或拖至 [1] 装备/装弹',
     textClass: 'text-slate-300',
     borderClass: 'border-amber-400/75 bg-[#151310]/95',
   };
@@ -1503,6 +1557,21 @@ const renderer = new ArenaRenderer();
 const net = new GameNetClient();
 const predictor = new ClientPredictor();
 
+watch(hideSystemCursorForReticle, (visible) => {
+  renderer.setCursorReticleVisible(visible);
+}, { immediate: true });
+
+watch(
+  [systemMenuOpen, neoTeleportModalOpen, radarModalOpen, () => Boolean(pendingTargetItem.value)],
+  ([sys, tp, rad, tgt]) => {
+    if (!sys && !tp && !rad && !tgt && hasLastMouse) {
+      nextTick(() => {
+        canvasHovered.value = isArenaCanvasTarget(document.elementFromPoint(lastMouseX, lastMouseY));
+      });
+    }
+  },
+);
+
 function clearHeldControls(): void {
   keys.clear();
   shiftHeld = false;
@@ -1514,71 +1583,58 @@ function clearHeldControls(): void {
   ctrlTapPending = false;
 }
 
-function openSkillsTab(ev: Event): void {
+function openSkillsTab(ev?: Event): void {
   blurTarget(ev);
   menuTab.value = 'skills';
   lastNonTeleportTab.value = 'skills';
   if (isNeoUi.value) {
-    neoRightCollapsed.value = false;
+    neoTeleportModalOpen.value = false;
+    neoRightExpanded.value = true;
   } else {
     menuOpen.value = true;
   }
 }
 
-function openTeleportTab(ev: Event): void {
+function openTeleportTab(ev?: Event): void {
   blurTarget(ev);
   if (isNeoUi.value) {
-    if (menuTab.value !== 'teleport') {
-      lastNonTeleportTab.value = menuTab.value === 'nearby' ? 'equip' : menuTab.value;
-    }
-    menuTab.value = 'teleport';
-    neoRightCollapsed.value = false;
+    neoTeleportModalOpen.value = true;
   } else {
     menuTab.value = 'teleport';
     menuOpen.value = true;
   }
 }
 
-function openEquipTab(ev: Event): void {
+function openEquipTab(ev?: Event): void {
   blurTarget(ev);
   menuTab.value = 'equip';
   lastNonTeleportTab.value = 'equip';
   if (isNeoUi.value) {
-    neoRightCollapsed.value = false;
+    neoTeleportModalOpen.value = false;
+    neoRightExpanded.value = true;
   } else {
     menuOpen.value = true;
   }
 }
 
 function cycleNeoTabRight(): void {
+  if (!neoRightExpanded.value) {
+    if (menuTab.value === 'nearby' || menuTab.value === 'teleport') {
+      menuTab.value = lastNonTeleportTab.value;
+    }
+    neoRightExpanded.value = true;
+    return;
+  }
   const idx = NEO_DOCK_TABS.indexOf(menuTab.value);
   const next = NEO_DOCK_TABS[(idx >= 0 ? idx + 1 : 0) % NEO_DOCK_TABS.length];
   if (next !== 'teleport') {
     lastNonTeleportTab.value = next;
   }
   menuTab.value = next;
-  if (viewportW.value < 1100) {
-    neoRightCollapsed.value = false;
-  }
 }
 
-function toggleNeoTeleportTab(): void {
-  if (menuTab.value === 'teleport') {
-    menuTab.value = lastNonTeleportTab.value;
-  } else {
-    if (menuTab.value !== 'nearby') {
-      lastNonTeleportTab.value = menuTab.value;
-    }
-    menuTab.value = 'teleport';
-  }
-  if (viewportW.value < 1100) {
-    neoRightCollapsed.value = false;
-  }
-}
-
-function toggleNeoRightCollapse(ev: Event): void {
-  blurTarget(ev);
-  neoRightCollapsed.value = !neoRightCollapsed.value;
+function toggleNeoTeleportModal(): void {
+  neoTeleportModalOpen.value = !neoTeleportModalOpen.value;
 }
 
 function clickClubActive(ev: Event): void {
@@ -1708,7 +1764,7 @@ function triggerSkillSlot(key: 'Z' | 'X' | 'C'): void {
     menuTab.value = 'skills';
     lastNonTeleportTab.value = 'skills';
     if (isNeoUi.value) {
-      neoRightCollapsed.value = false;
+      neoRightExpanded.value = true;
     } else {
       menuOpen.value = true;
     }
@@ -1730,7 +1786,11 @@ function openSystemMenu(ev: Event): void {
 
 function openTacticalFromSystem(): void {
   systemMenuOpen.value = false;
-  menuOpen.value = true;
+  if (isNeoUi.value) {
+    neoRightExpanded.value = true;
+  } else {
+    menuOpen.value = true;
+  }
 }
 
 function toggleRingsFromSystem(): void {
@@ -1871,6 +1931,14 @@ function hotbarSlotClass(slotNum: number): string {
     if (!dst) {
       return '!border-[#98fb98] !bg-[#163022] ring-1 ring-[#98fb98] text-[#98fb98]';
     }
+    if (dragState.source?.sourceKind === 'weapon') {
+      if (dst.kind.startsWith('W')) {
+        return canMergeItemsPreview(dst, dragState.source.item, false).canMerge
+          ? '!border-[#98fb98] !bg-[#153122] ring-1 ring-[#98fb98] text-[#98fb98]'
+          : '!border-cyan-400 !bg-[#10232e] ring-1 ring-cyan-400 text-cyan-100';
+      }
+      return '!border-rose-500 !bg-[#2a1216] ring-1 ring-rose-500 text-rose-100';
+    }
     if (dragState.source && canMergeItemsPreview(dst, dragState.source.item, true).canMerge) {
       const m = canMergeItemsPreview(dst, dragState.source.item, true);
       if (m.willTurnPoison) {
@@ -1888,6 +1956,7 @@ function hotbarSlotClass(slotNum: number): string {
 
 function handleDragCommit(src: DragSource, target: DropTarget): void {
   if (target.kind === 'weapon') {
+    if (src.sourceKind === 'weapon') return;
     const isWeapon = src.item.kind.startsWith('W');
     const isAmmo = src.item.kind.startsWith('GB');
     if (!isWeapon && !isAmmo) return;
@@ -1908,6 +1977,12 @@ function handleDragCommit(src: DragSource, target: DropTarget): void {
   }
 
   if (target.kind === 'bag' && target.slot) {
+    if (src.sourceKind === 'weapon') {
+      const dst = bagItemAt(target.slot);
+      if (dst && !dst.kind.startsWith('W')) return;
+      net.sendCommand('swap_bag_slots', { fromSlot: 1, toSlot: target.slot });
+      return;
+    }
     if (src.sourceKind === 'ground' && src.itemId) {
       net.sendCommand('pickup_item', { itemId: src.itemId, targetSlot: target.slot });
     } else if (src.sourceKind === 'chest' && src.chestId != null && src.chestItemIdx != null) {
@@ -1920,9 +1995,36 @@ function handleDragCommit(src: DragSource, target: DropTarget): void {
     return;
   }
 
-  if (target.kind === 'map' && src.sourceKind === 'bag' && src.fromSlot) {
-    net.sendCommand('drop_slot', { slot: src.fromSlot });
+  if (target.kind === 'map') {
+    if (src.sourceKind === 'weapon') {
+      net.sendCommand('drop_slot', { slot: 1 });
+    } else if (src.sourceKind === 'bag' && src.fromSlot) {
+      net.sendCommand('drop_slot', { slot: src.fromSlot });
+    }
   }
+}
+
+function onWeaponHandlePointerDown(ev: PointerEvent): void {
+  const s = snap.value?.self;
+  if (!s?.weaponKey || s.weaponKey === 'WN' || !equippedWeaponView.value) return;
+  lmbHeld = false;
+  pendingAttack = false;
+  holdSentTick = false;
+  startDragImmediate(ev, { sourceKind: 'weapon', fromSlot: 1, item: { ...equippedWeaponView.value } }, handleDragCommit);
+}
+
+function onWeaponHotbarPointerDown(ev: PointerEvent): void {
+  const s = snap.value?.self;
+  if (!s?.weaponKey || s.weaponKey === 'WN' || !equippedWeaponView.value) return;
+  lmbHeld = false;
+  pendingAttack = false;
+  holdSentTick = false;
+  startDragWithThreshold(ev, { sourceKind: 'weapon', fromSlot: 1, item: { ...equippedWeaponView.value } }, handleDragCommit);
+}
+
+function onRadarTeleport(mapId: number): void {
+  radarModalOpen.value = false;
+  net.sendCommand('teleport', { mapId });
 }
 
 function onHotbarHandlePointerDown(ev: PointerEvent, slotNum: number): void {
@@ -2185,8 +2287,16 @@ function onKeyDown(e: KeyboardEvent): void {
     if (pendingTargetItem.value) {
       pendingTargetItem.value = null;
       clearHeldControls();
+    } else if (radarModalOpen.value) {
+      radarModalOpen.value = false;
+    } else if (isNeoUi.value && neoTeleportModalOpen.value) {
+      neoTeleportModalOpen.value = false;
     } else if (snap.value?.self.channelKind) {
       net.sendCommand('cancel_channel');
+    } else if (isNeoUi.value && neoBottomCommsRef.value?.isHistoryOpen()) {
+      neoBottomCommsRef.value.closeHistory();
+    } else if (isNeoUi.value && neoRightExpanded.value) {
+      neoRightExpanded.value = false;
     } else if (!isNeoUi.value && menuOpen.value) {
       menuOpen.value = false;
     } else {
@@ -2197,6 +2307,11 @@ function onKeyDown(e: KeyboardEvent): void {
     return;
   }
   if (systemMenuOpen.value || pendingTargetItem.value) {
+    return;
+  }
+  if (code === 'Enter' && !e.repeat && isNeoUi.value && !neoTeleportModalOpen.value && !radarModalOpen.value) {
+    e.preventDefault();
+    neoBottomCommsRef.value?.focusChatInput();
     return;
   }
   if (code === 'Equal' || code === 'NumpadAdd') {
@@ -2216,7 +2331,7 @@ function onKeyDown(e: KeyboardEvent): void {
       else menuOpen.value = !menuOpen.value;
     }
     if (code === 'KeyM') {
-      if (isNeoUi.value) toggleNeoTeleportTab();
+      if (isNeoUi.value) toggleNeoTeleportModal();
       else menuOpen.value = !menuOpen.value;
     }
     if (code === 'ShiftLeft' || code === 'ShiftRight' || code === 'Space') pendingMobTap = true;
@@ -2359,9 +2474,6 @@ function onContextMenu(e: MouseEvent): void {
 
 function onWindowResize(): void {
   viewportW.value = window.innerWidth;
-  if (viewportW.value >= 1100) {
-    neoRightCollapsed.value = false;
-  }
 }
 
 let canvasResizeObserver: ResizeObserver | null = null;
@@ -2385,6 +2497,13 @@ watch(isNeoUi, (neo) => {
   if (neo && menuTab.value === 'nearby') {
     menuTab.value = 'equip';
   }
+  if (!neo) {
+    neoTeleportModalOpen.value = false;
+  }
+  nextTick(() => scheduleRendererResize());
+});
+
+watch(neoRightExpanded, () => {
   nextTick(() => scheduleRendererResize());
 });
 
@@ -2437,6 +2556,9 @@ onMounted(async () => {
       },
       onWelcome: (_id, list, info) => {
         clubs.value = list;
+        lastSeenRadarSeq = 0;
+        activeRadarReport.value = null;
+        radarModalOpen.value = false;
         if (info?.roomName) activeRoomName.value = info.roomName;
         if (info?.roomMode) roomMode.value = info.roomMode;
         if (info?.audio) {
@@ -2465,6 +2587,11 @@ onMounted(async () => {
         if (s.eventStory?.pages?.length) {
           activeEventStory.value = s.eventStory;
           eventStoryOpen.value = true;
+        }
+        if (s.radarReport && s.radarReport.scanSeq > lastSeenRadarSeq) {
+          lastSeenRadarSeq = s.radarReport.scanSeq;
+          activeRadarReport.value = s.radarReport;
+          radarModalOpen.value = true;
         }
         if (s.matchPhase === 'ended') {
           const endKey = `${s.endingType || 'ended'}:${(s.winnerNames || []).join(',')}`;

@@ -6001,7 +6001,7 @@
           "#ca8a04"
         ],
         "speedMps": 7.2,
-        "rangeM": 5.5,
+        "rangeM": 4.4,
         "radiusM": 0.45
       },
       "tags": [
@@ -6027,7 +6027,7 @@
           "#facc15"
         ],
         "speedMps": 7.5,
-        "rangeM": 5.5,
+        "rangeM": 4.4,
         "radiusM": 0.35
       },
       "tags": [
@@ -6080,7 +6080,7 @@
           "#93c5fd"
         ],
         "speedMps": 7.8,
-        "rangeM": 5.5,
+        "rangeM": 4.4,
         "radiusM": 0.36
       },
       "tags": [
@@ -6108,7 +6108,7 @@
         "count": 5,
         "spreadDeg": 18,
         "speedMps": 8.5,
-        "rangeM": 5.5,
+        "rangeM": 4.4,
         "radiusM": 0.28,
         "staggerDelaySec": 0.04
       },
@@ -6132,7 +6132,7 @@
           "#0284c7"
         ],
         "speedMps": 11.5,
-        "rangeM": 5.8,
+        "rangeM": 4.64,
         "radiusM": 0.38,
         "speedCurve": "fast_then_decel"
       },
@@ -6190,7 +6190,7 @@
           "#f8fafc",
           "#cbd5e1"
         ],
-        "rangeM": 5.5,
+        "rangeM": 4.4,
         "beamWidthM": 0.95,
         "delaySec": 0.1
       },
@@ -6266,7 +6266,7 @@
           "#22c55e"
         ],
         "speedMps": 7.5,
-        "rangeM": 5.5,
+        "rangeM": 4.4,
         "radiusM": 0.36
       },
       "tags": [
@@ -6292,7 +6292,7 @@
           "#bbf7d0"
         ],
         "speedMps": 7.2,
-        "rangeM": 5.2,
+        "rangeM": 4.16,
         "radiusM": 0.52
       },
       "tags": [
@@ -6320,7 +6320,7 @@
         "count": 4,
         "spreadDeg": 28,
         "speedMps": 7.5,
-        "rangeM": 5.5,
+        "rangeM": 4.4,
         "radiusM": 0.28
       },
       "tags": [
@@ -6408,7 +6408,7 @@
           "#fef08a"
         ],
         "speedMps": 6.8,
-        "rangeM": 5.2,
+        "rangeM": 4.16,
         "radiusM": 0.55
       },
       "tags": [
@@ -6452,7 +6452,7 @@
           "#fef08a"
         ],
         "speedMps": 7.5,
-        "rangeM": 4.5,
+        "rangeM": 3.6,
         "beamWidthM": 1
       },
       "tags": [
@@ -6492,7 +6492,7 @@
           "#60a5fa"
         ],
         "speedMps": 11,
-        "rangeM": 5.8,
+        "rangeM": 4.64,
         "radiusM": 0.3,
         "speedCurve": "zigzag_width"
       },
@@ -6519,7 +6519,7 @@
           "#cbd5e1"
         ],
         "speedMps": 5,
-        "rangeM": 5,
+        "rangeM": 4,
         "radiusM": 0.38
       },
       "tags": [
@@ -6561,7 +6561,7 @@
           "#f8fafc"
         ],
         "speedMps": 6.5,
-        "rangeM": 5.2,
+        "rangeM": 4.16,
         "radiusM": 0.55
       },
       "tags": [
@@ -6622,7 +6622,7 @@
         "count": 4,
         "spreadDeg": 14,
         "speedMps": 13.5,
-        "rangeM": 6,
+        "rangeM": 4.8,
         "radiusM": 0.24,
         "staggerDelaySec": 0.04,
         "scaleWithBurst": true
@@ -6668,7 +6668,7 @@
         "count": 4,
         "spreadDeg": 22,
         "speedMps": 8.5,
-        "rangeM": 5.5,
+        "rangeM": 4.4,
         "radiusM": 0.3
       },
       "tags": [
@@ -6691,7 +6691,7 @@
           "#fb923c"
         ],
         "speedMps": 9.5,
-        "rangeM": 5.5,
+        "rangeM": 4.4,
         "radiusM": 0.32
       },
       "tags": [
@@ -6733,7 +6733,7 @@
           "#f8fafc"
         ],
         "speedMps": 7.5,
-        "rangeM": 5.5,
+        "rangeM": 4.4,
         "radiusM": 0.38
       },
       "tags": [
@@ -6792,7 +6792,7 @@
           "#bae6fd"
         ],
         "speedMps": 8.5,
-        "rangeM": 6.2,
+        "rangeM": 4.96,
         "beamWidthM": 1.5
       },
       "tags": [
@@ -6818,7 +6818,7 @@
           "#ef4444"
         ],
         "speedMps": 9,
-        "rangeM": 6,
+        "rangeM": 4.8,
         "radiusM": 0.36
       },
       "tags": [
@@ -6872,7 +6872,7 @@
           "#22c55e",
           "#06b6d4"
         ],
-        "rangeM": 7.5,
+        "rangeM": 6,
         "beamWidthM": 1.45,
         "delaySec": 0.24
       },
@@ -6900,7 +6900,7 @@
           "#fef08a"
         ],
         "speedMps": 8.5,
-        "rangeM": 6.2,
+        "rangeM": 4.96,
         "beamWidthM": 1.5
       },
       "tags": [
@@ -6928,7 +6928,7 @@
           "#60a5fa"
         ],
         "speedMps": 14,
-        "rangeM": 5.8,
+        "rangeM": 4.64,
         "radiusM": 0.3
       },
       "tags": [
@@ -6967,7 +6967,7 @@
           "#64748b"
         ],
         "speedMps": 3.5,
-        "rangeM": 4.8,
+        "rangeM": 3.84,
         "radiusM": 0.5
       },
       "tags": [
@@ -6993,7 +6993,7 @@
           "#f472b6",
           "#fbcfe8"
         ],
-        "rangeM": 5.8,
+        "rangeM": 4.64,
         "beamWidthM": 0.9,
         "delaySec": 0.1
       },
@@ -7132,7 +7132,7 @@
           "#e9d5ff"
         ],
         "speedMps": 7.8,
-        "rangeM": 5.5,
+        "rangeM": 4.4,
         "radiusM": 0.36
       },
       "tags": [
@@ -7166,7 +7166,7 @@
         "count": 4,
         "spreadDeg": 28,
         "speedMps": 7.5,
-        "rangeM": 5.5,
+        "rangeM": 4.4,
         "radiusM": 0.28
       },
       "tags": [
@@ -7353,7 +7353,7 @@
         "count": 3,
         "spreadDeg": 26,
         "speedMps": 7.5,
-        "rangeM": 5.2,
+        "rangeM": 4.16,
         "radiusM": 0.3
       },
       "tags": [
@@ -7446,7 +7446,7 @@
         ],
         "count": 2,
         "speedMps": 8.5,
-        "rangeM": 6,
+        "rangeM": 4.8,
         "radiusM": 0.34
       },
       "tags": [
@@ -7509,7 +7509,7 @@
           "#22c55e"
         ],
         "count": 5,
-        "rangeM": 6,
+        "rangeM": 4.8,
         "beamWidthM": 0.28,
         "orbitVisual": "five_crystals"
       },
@@ -7537,7 +7537,7 @@
           "#fde047"
         ],
         "speedMps": 8,
-        "rangeM": 5.5,
+        "rangeM": 4.4,
         "radiusM": 0.45,
         "blastRadiusM": 1.8
       },
@@ -7561,7 +7561,7 @@
           "#e0f2fe"
         ],
         "speedMps": 7.5,
-        "rangeM": 5.2,
+        "rangeM": 4.16,
         "radiusM": 0.36
       },
       "tags": [
@@ -7599,7 +7599,7 @@
           "#fef9c3"
         ],
         "speedMps": 7.5,
-        "rangeM": 5.5,
+        "rangeM": 4.4,
         "radiusM": 0.38
       },
       "tags": [
@@ -7625,7 +7625,7 @@
           "#facc15",
           "#fef08a"
         ],
-        "rangeM": 6.5,
+        "rangeM": 5.2,
         "beamWidthM": 0.65,
         "delaySec": 0.22
       },
@@ -7659,7 +7659,7 @@
         "count": 5,
         "spreadDeg": 10,
         "speedMps": 7.8,
-        "rangeM": 5.8,
+        "rangeM": 4.64,
         "radiusM": 0.3,
         "staggerDelaySec": 0.04
       },
@@ -7708,7 +7708,7 @@
         ],
         "count": 2,
         "speedMps": 10.5,
-        "rangeM": 5.8,
+        "rangeM": 4.64,
         "radiusM": 0.28,
         "delaySec": 0.12
       },
@@ -7850,7 +7850,7 @@
           "#bbf7d0"
         ],
         "speedMps": 8.5,
-        "rangeM": 6,
+        "rangeM": 4.8,
         "radiusM": 0.42,
         "speedCurve": "serpent"
       },
@@ -7915,7 +7915,7 @@
           "#fb923c"
         ],
         "speedMps": 4.5,
-        "rangeM": 5,
+        "rangeM": 4,
         "radiusM": 0.55
       },
       "tags": [
@@ -7957,7 +7957,7 @@
     },
     {
       "templateId": "wep_wf_ex_st_elmo_pillar_27934deb",
-      "name": "EX火\u0026金符『St. Elmo Pillar』",
+      "name": "EX火&金符『St. Elmo Pillar』",
       "kind": "WF",
       "effect": 700,
       "stack": -1,
@@ -7977,12 +7977,12 @@
           "#ef4444",
           "#facc15"
         ],
-        "rangeM": 6.5,
+        "rangeM": 5.2,
         "radiusM": 0.45,
         "blastRadiusM": 1.9
       },
       "tags": [
-        "name:EX火\u0026金符『St. Elmo Pillar』"
+        "name:EX火&金符『St. Elmo Pillar』"
       ]
     },
     {
@@ -8064,7 +8064,7 @@
           "#facc15",
           "#ef4444"
         ],
-        "rangeM": 6,
+        "rangeM": 4.8,
         "blastRadiusM": 1.6,
         "delaySec": 0.3
       },
@@ -8109,7 +8109,7 @@
         "count": 2,
         "spreadDeg": 12,
         "speedMps": 9,
-        "rangeM": 5.5,
+        "rangeM": 4.4,
         "radiusM": 0.26
       },
       "tags": [
@@ -8137,7 +8137,7 @@
           "#bae6fd"
         ],
         "speedMps": 5.5,
-        "rangeM": 5,
+        "rangeM": 4,
         "radiusM": 0.5
       },
       "tags": [
@@ -8197,7 +8197,7 @@
         "count": 6,
         "spreadDeg": 32,
         "speedMps": 7.2,
-        "rangeM": 5.2,
+        "rangeM": 4.16,
         "radiusM": 0.3,
         "staggerDelaySec": 0.03
       },
@@ -8224,7 +8224,7 @@
           "#d97706"
         ],
         "speedMps": 6.5,
-        "rangeM": 5,
+        "rangeM": 4,
         "radiusM": 0.42
       },
       "tags": [
@@ -8254,7 +8254,7 @@
         ],
         "count": 2,
         "speedMps": 7,
-        "rangeM": 5.5,
+        "rangeM": 4.4,
         "radiusM": 0.32
       },
       "tags": [
@@ -8281,7 +8281,7 @@
           "#fef08a"
         ],
         "speedMps": 7.5,
-        "rangeM": 5.5,
+        "rangeM": 4.4,
         "radiusM": 0.35
       },
       "tags": [
@@ -8323,7 +8323,7 @@
           "#3b82f6",
           "#93c5fd"
         ],
-        "rangeM": 6.5,
+        "rangeM": 5.2,
         "beamWidthM": 1.25,
         "delaySec": 0.16
       },
@@ -8333,7 +8333,7 @@
     },
     {
       "templateId": "wep_wf_phlogistic_rain_20f8a15b",
-      "name": "水\u0026火符「Phlogistic Rain」",
+      "name": "水&火符「Phlogistic Rain」",
       "kind": "WF",
       "effect": 260,
       "stack": 600,
@@ -8351,11 +8351,11 @@
           "#38bdf8"
         ],
         "speedMps": 10.5,
-        "rangeM": 5.5,
+        "rangeM": 4.4,
         "radiusM": 0.32
       },
       "tags": [
-        "name:水\u0026火符「Phlogistic Rain」"
+        "name:水&火符「Phlogistic Rain」"
       ]
     },
     {
@@ -8378,7 +8378,7 @@
           "#e0f2fe"
         ],
         "speedMps": 8,
-        "rangeM": 5.5,
+        "rangeM": 4.4,
         "radiusM": 0.32
       },
       "tags": [
@@ -8404,7 +8404,7 @@
           "#38bdf8"
         ],
         "speedMps": 14,
-        "rangeM": 6,
+        "rangeM": 4.8,
         "radiusM": 0.3,
         "speedCurve": "pause_dash"
       },
@@ -8414,7 +8414,7 @@
     },
     {
       "templateId": "wep_wf_royal_diamond_ring_03d5eb49",
-      "name": "日\u0026月符『Royal Diamond Ring』-劣",
+      "name": "日&月符『Royal Diamond Ring』-劣",
       "kind": "WF",
       "effect": 99,
       "stack": 999,
@@ -8433,12 +8433,12 @@
         ],
         "count": 1,
         "speedMps": 10.5,
-        "rangeM": 6,
+        "rangeM": 4.8,
         "radiusM": 0.32,
         "orbitVisual": "sun_moon_dual"
       },
       "tags": [
-        "name:日\u0026月符『Royal Diamond Ring』-劣"
+        "name:日&月符『Royal Diamond Ring』-劣"
       ]
     },
     {
@@ -8465,7 +8465,7 @@
         ],
         "count": 1,
         "speedMps": 10.5,
-        "rangeM": 6,
+        "rangeM": 4.8,
         "radiusM": 0.32,
         "orbitVisual": "sun_moon_dual"
       },
@@ -8494,7 +8494,7 @@
           "#fde047"
         ],
         "speedMps": 3.8,
-        "rangeM": 5,
+        "rangeM": 4,
         "radiusM": 0.72
       },
       "tags": [
@@ -8521,7 +8521,7 @@
           "#fde047"
         ],
         "speedMps": 3.8,
-        "rangeM": 5,
+        "rangeM": 4,
         "radiusM": 0.72
       },
       "tags": [
@@ -8549,7 +8549,7 @@
           "#bae6fd"
         ],
         "speedMps": 7.5,
-        "rangeM": 5.2,
+        "rangeM": 4.16,
         "radiusM": 0.38
       },
       "tags": [
@@ -8576,7 +8576,7 @@
           "#e0f2fe",
           "#38bdf8"
         ],
-        "rangeM": 6.5,
+        "rangeM": 5.2,
         "beamWidthM": 0.75,
         "delaySec": 0.14
       },
@@ -8603,7 +8603,7 @@
           "#e0f2fe",
           "#38bdf8"
         ],
-        "rangeM": 6.5,
+        "rangeM": 5.2,
         "beamWidthM": 0.75,
         "delaySec": 0.14
       },
@@ -8630,7 +8630,7 @@
           "#fca5a5"
         ],
         "speedMps": 24,
-        "rangeM": 20,
+        "rangeM": 16,
         "beamWidthM": 0.85,
         "delaySec": 0.1
       },
@@ -8660,7 +8660,7 @@
           "#ef4444",
           "#facc15"
         ],
-        "rangeM": 6.5,
+        "rangeM": 5.2,
         "radiusM": 0.45,
         "blastRadiusM": 1.9
       },
@@ -8689,7 +8689,7 @@
           "#86efac"
         ],
         "speedMps": 9.5,
-        "rangeM": 5.5,
+        "rangeM": 4.4,
         "radiusM": 0.32
       },
       "tags": [
@@ -11289,7 +11289,7 @@
     },
     {
       "templateId": "wep_wg_s_w_38_a7dad379",
-      "name": "☆S\u0026W 38口径左轮枪☆",
+      "name": "☆S&W 38口径左轮枪☆",
       "kind": "WG",
       "effect": 62,
       "stack": 6,
@@ -11299,12 +11299,12 @@
       "behaviorId": "equip",
       "weaponClass": "wg_semi",
       "tags": [
-        "name:☆S\u0026W 38口径左轮枪☆"
+        "name:☆S&W 38口径左轮枪☆"
       ]
     },
     {
       "templateId": "wep_wg_s_w_m59_84b0aea2",
-      "name": "☆S\u0026W M59自动手枪☆",
+      "name": "☆S&W M59自动手枪☆",
       "kind": "WG",
       "effect": 35,
       "stack": 20,
@@ -11314,7 +11314,7 @@
       "behaviorId": "equip",
       "weaponClass": "wg_burst",
       "tags": [
-        "name:☆S\u0026W M59自动手枪☆"
+        "name:☆S&W M59自动手枪☆"
       ]
     },
     {

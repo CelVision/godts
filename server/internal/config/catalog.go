@@ -123,6 +123,7 @@ func (t *ItemTemplate) NewInstance() ItemSpec {
 		Kind:        t.Kind,
 		Effect:      t.Effect,
 		Stack:       t.Stack,
+		MaxStack:    t.Stack,
 		Flags:       flags,
 		Meta:        t.Meta,
 		FlagsMask:   t.FlagsMask,

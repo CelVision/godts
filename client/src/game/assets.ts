@@ -139,8 +139,12 @@ export type ItemIconKey =
   | 'item_armor'
   | 'item_accessory'
   | 'item_heal'
+  | 'item_poison'
+  | 'item_electronic'
   | 'item_potion'
   | 'item_ammo'
+  | 'item_trap'
+  | 'item_songcard'
   | 'item_special';
 
 const ITEM_ICON_KEYS: ItemIconKey[] = [
@@ -170,8 +174,12 @@ const ITEM_ICON_KEYS: ItemIconKey[] = [
   'item_armor',
   'item_accessory',
   'item_heal',
+  'item_poison',
+  'item_electronic',
   'item_potion',
   'item_ammo',
+  'item_trap',
+  'item_songcard',
   'item_special',
 ];
 
@@ -251,11 +259,35 @@ export function resolveItemIconKey(item: { kind?: string; weaponClass?: string; 
   if (k.startsWith('WB')) return 'wep_wb_bow';
   if (k.startsWith('W')) return 'wep_compound';
   if (k.startsWith('D')) return 'item_armor';
-  if (k.startsWith('A') || k.startsWith('ss')) return 'item_accessory';
+  if (k.startsWith('ss')) return 'item_songcard';
+  if (k.startsWith('A')) return 'item_accessory';
   if (k.startsWith('GB') || k === 'GA') return 'item_ammo';
-  if (k.startsWith('H') || k.startsWith('P')) return 'item_heal';
+  if (k.startsWith('T')) return 'item_trap';
+  if (k.startsWith('E') || k === 'U' || k.startsWith('B')) return 'item_electronic';
+  // Poisoned supplies (PH/PS/PB/PR/PM/PT) disguise as normal supplies to preserve Battle Royale bluffing.
+  if (k === 'P' || (k === 'Y' && (item.name ?? '').includes('毒药'))) {
+    return 'item_poison';
+  }
+  if (k.startsWith('H') || k.startsWith('PH') || k.startsWith('PS') || k.startsWith('PB') || k.startsWith('PR') || k.startsWith('PM') || k.startsWith('PT')) {
+    return 'item_heal';
+  }
   if (k.startsWith('M') || k.startsWith('C')) return 'item_potion';
   return 'item_special';
+}
+
+export function itemIconUrl(item: { kind?: string; weaponClass?: string; name?: string }): string {
+  return `/assets/items/${resolveItemIconKey(item)}.png`;
+}
+
+export function weaponKeyIconName(key?: string): string {
+  const k = (key ?? '').trim().toUpperCase();
+  if (k.startsWith('WK')) return 'wep_wk';
+  if (k.startsWith('WP')) return 'wep_wp';
+  if (k.startsWith('WG') || k.startsWith('WJ')) return 'wep_wg';
+  if (k.startsWith('WC') || k.startsWith('WB')) return 'wep_wc';
+  if (k.startsWith('WD')) return 'wep_wd';
+  if (k.startsWith('WF')) return 'wep_wf';
+  return 'wep_wn';
 }
 
 export function isDirectionalWeaponIcon(key: ItemIconKey): boolean {
@@ -287,11 +319,17 @@ export interface SpriteRegistry {
   vfxExplosionRing: Texture | null;
   vfxSplashBurst: Texture | null;
   vfxShockRipple: Texture | null;
+  aimLobRing: Texture | null;
+  aimChargeArc: Texture | null;
+  aimScopeLens: Texture | null;
+  aimMineRing: Texture | null;
+  reticles: Partial<Record<'wg' | 'wc' | 'melee' | 'wd' | 'wf', Texture>>;
   itemIcons: Partial<Record<ItemIconKey, Texture>>;
   biomeGrounds: Partial<Record<BiomeId, Texture>>;
   biomeCovers: Partial<Record<BiomeId, Texture>>;
   archWalls: Partial<Record<'urban' | 'shrine' | 'scifi' | 'ruin', Texture>>;
-  archFloors: Partial<Record<'wood' | 'tile' | 'metal', Texture>>;
+  archPillars: Partial<Record<'moonless' | 'shrine' | 'grave' | 'stone', Texture>>;
+  archFloors: Partial<Record<'wood' | 'tile' | 'metal' | 'water', Texture>>;
   archProps: Partial<Record<'torii' | 'fountain' | 'tree_forest' | 'tree_sakura' | 'tree_snow' | 'runic_circle', Texture>>;
   portraits: Map<string, Texture>;
 }
@@ -310,10 +348,16 @@ export async function loadArenaTextures(): Promise<SpriteRegistry> {
     vfxExplosionRing: null,
     vfxSplashBurst: null,
     vfxShockRipple: null,
+    aimLobRing: null,
+    aimChargeArc: null,
+    aimScopeLens: null,
+    aimMineRing: null,
+    reticles: {},
     itemIcons: {},
     biomeGrounds: {},
     biomeCovers: {},
     archWalls: {},
+    archPillars: {},
     archFloors: {},
     archProps: {},
     portraits: new Map(),
@@ -342,6 +386,15 @@ export async function loadArenaTextures(): Promise<SpriteRegistry> {
     vfxExpRing,
     vfxSplash,
     vfxRipple,
+    aimLobRing,
+    aimChargeArc,
+    aimScopeLens,
+    aimMineRing,
+    retWg,
+    retWc,
+    retMelee,
+    retWd,
+    retWf,
     gDaisy,
     gSchool,
     gShrine,
@@ -358,9 +411,14 @@ export async function loadArenaTextures(): Promise<SpriteRegistry> {
     wShrine,
     wScifi,
     wRuin,
+    pilMoonless,
+    pilShrine,
+    pilGrave,
+    pilStone,
     fWood,
     fTile,
     fMetal,
+    fWater,
     pTorii,
     pFountain,
     pTreeForest,
@@ -379,6 +437,15 @@ export async function loadArenaTextures(): Promise<SpriteRegistry> {
     tryLoad('/assets/vfx/vfx_explosion_ring.png'),
     tryLoad('/assets/vfx/vfx_splash_burst.png'),
     tryLoad('/assets/vfx/vfx_shock_ripple.png'),
+    tryLoad('/assets/vfx/aim_lob_ring.png'),
+    tryLoad('/assets/vfx/aim_charge_arc.png'),
+    tryLoad('/assets/vfx/aim_scope_lens.png'),
+    tryLoad('/assets/vfx/aim_mine_ring.png'),
+    tryLoad('/assets/ui/cursors/reticle_wg.png'),
+    tryLoad('/assets/ui/cursors/reticle_wc.png'),
+    tryLoad('/assets/ui/cursors/reticle_melee.png'),
+    tryLoad('/assets/ui/cursors/reticle_wd.png'),
+    tryLoad('/assets/ui/cursors/reticle_wf.png'),
     tryLoad('/assets/tiles/ground_daisy_forest.png'),
     tryLoad('/assets/tiles/ground_school_urban.png'),
     tryLoad('/assets/tiles/ground_shrine_eastern.png'),
@@ -395,16 +462,21 @@ export async function loadArenaTextures(): Promise<SpriteRegistry> {
     tryLoad('/assets/props/wall_shrine.png'),
     tryLoad('/assets/props/wall_scifi.png'),
     tryLoad('/assets/props/wall_ruin.png'),
+    tryLoad('/assets/props/pillar_moonless.png'),
+    tryLoad('/assets/props/pillar_shrine.png'),
+    tryLoad('/assets/props/pillar_grave.png'),
+    tryLoad('/assets/props/pillar_stone.png'),
     tryLoad('/assets/tiles/floor_wood_interior.png'),
     tryLoad('/assets/tiles/floor_tile_interior.png'),
     tryLoad('/assets/tiles/floor_metal_interior.png'),
+    tryLoad('/assets/tiles/water_pond_tile.png'),
     tryLoad('/assets/props/prop_torii_gate.png'),
     tryLoad('/assets/props/prop_fountain_plaza.png'),
     tryLoad('/assets/props/prop_tree_canopy.png'),
     tryLoad('/assets/props/prop_tree_sakura.png'),
     tryLoad('/assets/props/prop_tree_snow_pine.png'),
     tryLoad('/assets/props/prop_runic_circle.png'),
-    ...ITEM_ICON_KEYS.map((k) => tryLoad(`/assets/items/${k}.png`, true)),
+    ...ITEM_ICON_KEYS.map((k) => tryLoad(`/assets/items/${k}.png`, false)),
   ]);
 
   reg.groundMoonless = ground;
@@ -417,6 +489,15 @@ export async function loadArenaTextures(): Promise<SpriteRegistry> {
   reg.vfxExplosionRing = vfxExpRing;
   reg.vfxSplashBurst = vfxSplash;
   reg.vfxShockRipple = vfxRipple;
+  reg.aimLobRing = aimLobRing;
+  reg.aimChargeArc = aimChargeArc;
+  reg.aimScopeLens = aimScopeLens;
+  reg.aimMineRing = aimMineRing;
+  if (retWg) reg.reticles.wg = retWg;
+  if (retWc) reg.reticles.wc = retWc;
+  if (retMelee) reg.reticles.melee = retMelee;
+  if (retWd) reg.reticles.wd = retWd;
+  if (retWf) reg.reticles.wf = retWf;
   ITEM_ICON_KEYS.forEach((k, idx) => {
     const tex = iconTexList[idx];
     if (tex) reg.itemIcons[k] = tex;
@@ -443,9 +524,15 @@ export async function loadArenaTextures(): Promise<SpriteRegistry> {
   if (wScifi) reg.archWalls.scifi = wScifi;
   if (wRuin) reg.archWalls.ruin = wRuin;
 
+  if (pilMoonless) reg.archPillars.moonless = pilMoonless;
+  if (pilShrine) reg.archPillars.shrine = pilShrine;
+  if (pilGrave) reg.archPillars.grave = pilGrave;
+  if (pilStone) reg.archPillars.stone = pilStone;
+
   if (fWood) reg.archFloors.wood = fWood;
   if (fTile) reg.archFloors.tile = fTile;
   if (fMetal) reg.archFloors.metal = fMetal;
+  if (fWater) reg.archFloors.water = fWater;
 
   if (pTorii) reg.archProps.torii = pTorii;
   if (pFountain) reg.archProps.fountain = pFountain;

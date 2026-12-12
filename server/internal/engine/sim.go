@@ -4432,6 +4432,10 @@ func (w *SimWorld) BuildSnapshotFor(tickNum, viewerID uint64) (protocol.WorldSna
 		snap.EventStory = viewer.Player.PendingEventStory
 		viewer.Player.PendingEventStory = nil
 	}
+	if viewer.Player != nil && viewer.Player.PendingRadarReport != nil {
+		snap.RadarReport = viewer.Player.PendingRadarReport
+		viewer.Player.PendingRadarReport = nil
+	}
 	if viewer.Player != nil && viewer.Player.RadarLeftSec > 0 && len(viewer.Player.RadarMarkers) > 0 {
 		snap.RadarMarkers = append([]protocol.RadarMarkerView(nil), viewer.Player.RadarMarkers...)
 	}
@@ -4468,6 +4472,7 @@ func (w *SimWorld) BuildSnapshotFor(tickNum, viewerID uint64) (protocol.WorldSna
 				Kind:        gi.Item.Kind,
 				Effect:      gi.Item.Effect,
 				Stack:       gi.Item.Stack,
+				MaxStack:    resolveItemMaxStack(w.gd, &gi.Item),
 				Flags:       append([]string(nil), gi.Item.Flags...),
 				X:           gi.X,
 				Y:           gi.Y,
@@ -4516,7 +4521,7 @@ func (w *SimWorld) BuildSnapshotFor(tickNum, viewerID uint64) (protocol.WorldSna
 		d2 := TorusDistSq(viewer.X, viewer.Y, ch.X, ch.Y, MapSize)
 		if ch.Opened && d2 <= ChestOpenRadius*ChestOpenRadius && len(ch.Items) > 0 {
 			for ii, it := range ch.Items {
-				cv.Items = append(cv.Items, buildBagItemView(ii, it))
+				cv.Items = append(cv.Items, w.buildBagItemView(ii, it))
 			}
 		}
 		if d2 <= nearChestD2 && (!ch.Opened || len(ch.Items) > 0) {
@@ -4540,7 +4545,7 @@ func (w *SimWorld) BuildSnapshotFor(tickNum, viewerID uint64) (protocol.WorldSna
 				Money:  cp.Money,
 			}
 			for ii, it := range cp.Items {
-				cv.Items = append(cv.Items, buildBagItemView(ii, it))
+				cv.Items = append(cv.Items, w.buildBagItemView(ii, it))
 			}
 			snap.Corpses = append(snap.Corpses, cv)
 			if d2 <= nearCorpseD2 {
@@ -4630,7 +4635,7 @@ func (w *SimWorld) BuildSnapshotFor(tickNum, viewerID uint64) (protocol.WorldSna
 		if it.Name == "" {
 			continue
 		}
-		snap.Inventory = append(snap.Inventory, buildBagItemView(i+2, it))
+		snap.Inventory = append(snap.Inventory, w.buildBagItemView(i+2, it))
 	}
 	if viewer.TeamID != "" {
 		for _, a := range w.actors {
@@ -4880,8 +4885,13 @@ func (w *SimWorld) toActorView(a *Actor, isSelf bool) protocol.ActorView {
 		view.Rage = a.Rage
 		view.Money = a.Money
 		view.SkillPoints = a.SkillPoints
+		var selfWep *config.ItemSpec
+		if a.Equipment != nil {
+			selfWep = a.Equipment["weapon"]
+		}
 		view.WeaponEffect = wepEff
 		view.WeaponStack = wepStack
+		view.WeaponMaxStack = resolveItemMaxStack(w.gd, selfWep)
 		view.WeaponFlags = wepFlags
 		view.Proficiencies = a.Proficiencies
 		view.SkillLevels = a.SkillLevels
@@ -4926,10 +4936,6 @@ func (w *SimWorld) toActorView(a *Actor, isSelf bool) protocol.ActorView {
 		if wepKey == "WG" || wepKey == "WJ" {
 			view.GunSpreadDeg, view.GunMaxSpreadDeg = w.computeGunSpreadDegLocked(a, wepKey, prof, a.ArmedSkillID)
 		}
-		var selfWep *config.ItemSpec
-		if a.Equipment != nil {
-			selfWep = a.Equipment["weapon"]
-		}
 		gunRule := gunAmmoRuleForItem(selfWep)
 		if gunRule.IsGun {
 			view.Unreloadable = !gunRule.CanReload
@@ -4944,7 +4950,7 @@ func (w *SimWorld) toActorView(a *Actor, isSelf bool) protocol.ActorView {
 			if eq := a.Equipment[slot]; eq != nil {
 				_ = eq.Compile()
 				view.Equipment = append(view.Equipment, protocol.EquipSlotView{
-					Slot: slot, TemplateID: eq.TemplateID, ItemID: eq.ItemID, OriginName: eq.OriginName, EnhanceLv: eq.EnhanceLv, BehaviorID: eq.BehaviorID, WeaponClass: weaponClassForItem(eq), Name: eq.Name, Kind: eq.Kind, Effect: eq.Effect, Stack: eq.Stack, Flags: append([]string(nil), eq.Flags...),
+					Slot: slot, TemplateID: eq.TemplateID, ItemID: eq.ItemID, OriginName: eq.OriginName, EnhanceLv: eq.EnhanceLv, BehaviorID: eq.BehaviorID, WeaponClass: weaponClassForItem(eq), Name: eq.Name, Kind: eq.Kind, Effect: eq.Effect, Stack: eq.Stack, MaxStack: resolveItemMaxStack(w.gd, eq), Flags: append([]string(nil), eq.Flags...),
 				})
 			} else {
 				view.Equipment = append(view.Equipment, protocol.EquipSlotView{Slot: slot})
@@ -4980,9 +4986,87 @@ func (w *SimWorld) toActorView(a *Actor, isSelf bool) protocol.ActorView {
 	return view
 }
 
-func buildBagItemView(slot int, it config.ItemSpec) protocol.BagItemView {
+func resolveItemTemplateMaxStack(gd *config.GameData, it *config.ItemSpec) int {
+	if gd == nil || it == nil {
+		return 0
+	}
+	if it.TemplateID != "" && gd.TemplatesByID != nil {
+		if tmpl := gd.TemplatesByID[it.TemplateID]; tmpl != nil {
+			return tmpl.Stack
+		}
+	}
+	if it.ItemID != "" && gd.TemplatesByID != nil {
+		if tmpl := gd.TemplatesByID[it.ItemID]; tmpl != nil {
+			return tmpl.Stack
+		}
+	}
+	if gd.TemplatesByName != nil {
+		origin := it.EffectiveOriginName()
+		if list := gd.TemplatesByName[origin]; len(list) > 0 {
+			for _, tmpl := range list {
+				if tmpl.Kind == it.Kind && tmpl.Effect == it.Effect {
+					return tmpl.Stack
+				}
+			}
+			for _, tmpl := range list {
+				if tmpl.Kind == it.Kind {
+					return tmpl.Stack
+				}
+			}
+			return list[0].Stack
+		}
+	}
+	return 0
+}
+
+// resolveItemMaxStack returns the denominator for Neo UI durability/ammo progress bars:
+// - Reloadable firearms: magazine reload capacity (gunRule.ReloadCap)
+// - Non-gun infinite items (Stack < 0): -1 (represents ∞ / 100%)
+// - Finite items & unreloadable firearms: max(template.Stack, runtime MaxStack, current Stack)
+func resolveItemMaxStack(gd *config.GameData, it *config.ItemSpec) int {
+	if it == nil || it.Name == "" {
+		return 0
+	}
+	gunRule := gunAmmoRuleForItem(it)
+	if gunRule.IsGun {
+		if gunRule.CanReload && gunRule.ReloadCap > 0 {
+			return gunRule.ReloadCap
+		}
+		best := it.MaxStack
+		if tmplStk := resolveItemTemplateMaxStack(gd, it); tmplStk > best {
+			best = tmplStk
+		}
+		if it.Stack > best {
+			best = it.Stack
+		}
+		if best <= 0 {
+			return 1
+		}
+		return best
+	}
+	if it.Stack < 0 {
+		return -1
+	}
+	best := it.MaxStack
+	if tmplStk := resolveItemTemplateMaxStack(gd, it); tmplStk > best {
+		best = tmplStk
+	}
+	if it.Stack > best {
+		best = it.Stack
+	}
+	if best <= 0 {
+		return 1
+	}
+	return best
+}
+
+func (w *SimWorld) buildBagItemView(slot int, it config.ItemSpec) protocol.BagItemView {
 	_ = it.Compile()
 	meta := config.ResolveItemBehavior(&it)
+	var gd *config.GameData
+	if w != nil {
+		gd = w.gd
+	}
 	return protocol.BagItemView{
 		Slot:        slot,
 		TemplateID:  it.TemplateID,
@@ -4995,6 +5079,7 @@ func buildBagItemView(slot int, it config.ItemSpec) protocol.BagItemView {
 		Kind:        it.Kind,
 		Effect:      it.Effect,
 		Stack:       it.Stack,
+		MaxStack:    resolveItemMaxStack(gd, &it),
 		Flags:       append([]string(nil), it.Flags...),
 		IsEquipment: IsEquipmentKind(it.Kind),
 		IsAmmo:      isAmmoKind(it.Kind),

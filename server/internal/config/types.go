@@ -23,6 +23,7 @@ type ItemSpec struct {
 	Kind       string      `json:"kind"`
 	Effect     int         `json:"effect"`
 	Stack      int         `json:"stack"`
+	MaxStack   int         `json:"maxStack,omitempty"`
 	Flags      []string    `json:"flags,omitempty"`
 	Meta       string      `json:"meta,omitempty"`
 	FlagsMask  uint64      `json:"-"`
@@ -941,11 +942,28 @@ func (gd *GameData) NewItemBySpec(spec ItemSpec) ItemSpec {
 		if tmpl, ok := gd.TemplatesByKey[key]; ok && tmpl != nil {
 			inst := tmpl.NewInstance()
 			inst.Stack = spec.Stack
+			if spec.Stack < 0 {
+				inst.MaxStack = -1
+			} else {
+				maxStk := tmpl.Stack
+				if spec.MaxStack > maxStk {
+					maxStk = spec.MaxStack
+				}
+				if spec.Stack > maxStk {
+					maxStk = spec.Stack
+				}
+				inst.MaxStack = maxStk
+			}
 			_ = inst.Compile()
 			return inst
 		}
 	}
 	cp := spec.Clone()
+	if cp.MaxStack == 0 {
+		cp.MaxStack = cp.Stack
+	} else if cp.Stack >= 0 && cp.MaxStack >= 0 && cp.Stack > cp.MaxStack {
+		cp.MaxStack = cp.Stack
+	}
 	_ = cp.Compile()
 	return cp
 }
@@ -988,6 +1006,11 @@ func (gd *GameData) ResolveItemSpec(it *ItemSpec, source, detail string) error {
 		}
 		if it.hasStack {
 			resolved.Stack = it.Stack
+			if it.Stack < 0 {
+				resolved.MaxStack = -1
+			} else if resolved.MaxStack >= 0 && it.Stack > resolved.MaxStack {
+				resolved.MaxStack = it.Stack
+			}
 		}
 		if it.hasFlags {
 			resolved.Flags = append([]string(nil), it.Flags...)

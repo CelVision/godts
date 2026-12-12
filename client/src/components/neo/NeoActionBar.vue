@@ -1,7 +1,8 @@
 <template>
   <div
+    v-if="hasAnyAction"
     data-ui-panel="true"
-    class="shrink-0 border-t border-teal-400/25 bg-[#070b14] px-2 py-1 flex items-center justify-center gap-1.5 overflow-x-auto select-none"
+    class="shrink-0 border-t border-slate-800/80 bg-[#070a0f] px-2 py-1 flex items-center justify-center gap-1.5 overflow-x-auto select-none"
   >
     <template v-if="activeClub">
       <!-- Mobility Slot -->
@@ -59,31 +60,24 @@
       <button
         v-if="quickSwitchSkill"
         type="button"
-        class="px-2 py-0.5 rounded-xs border border-cyan-500/60 bg-cyan-950/30 hover:border-cyan-300 text-center shrink-0 cursor-pointer"
+        class="px-2.5 py-0.5 rounded-xs border border-cyan-500/60 bg-cyan-950/30 hover:border-cyan-300 text-center shrink-0 whitespace-nowrap cursor-pointer"
         @click="$emit('quick-switch', $event, quickSwitchSkill.id)"
       >
-        <div class="text-[10px] text-cyan-300 font-bold leading-tight">{{ quickSwitchSkill.name }}</div>
-        <div class="text-[10px] font-mono text-amber-200 leading-tight">{{ quickSwitchLabel(quickSwitchSkill.id) }}</div>
+        <div class="text-[10px] text-cyan-300 font-bold leading-tight whitespace-nowrap">{{ quickSwitchSkill.name }}</div>
+        <div class="text-[10px] font-mono text-amber-200 leading-tight whitespace-nowrap">{{ quickSwitchLabel(quickSwitchSkill.id) }}</div>
       </button>
     </template>
-
-    <button
-      v-else
-      type="button"
-      class="dts-btn active !py-1 !px-3 text-xs"
-      @click="$emit('open-skills', $event)"
-    >未挂载社团 · 去技能页选择</button>
 
     <!-- Song Card Sing -->
     <button
       v-if="equippedSongCard"
       type="button"
-      class="px-2 py-0.5 rounded-xs border border-fuchsia-500/70 bg-fuchsia-950/35 hover:border-fuchsia-300 text-center shrink-0 cursor-pointer disabled:opacity-50"
+      class="px-2.5 py-0.5 rounded-xs border border-fuchsia-500/70 bg-fuchsia-950/35 hover:border-fuchsia-300 text-center shrink-0 whitespace-nowrap cursor-pointer disabled:opacity-50"
       :disabled="(snap.self.singCd ?? 0) > 0 || (snap.self.ss ?? 0) < (equippedSongCard.effect || 1)"
       @click="$emit('sing', $event)"
     >
-      <div class="text-[10px] text-fuchsia-300 font-bold truncate max-w-[82px] leading-tight">♪ {{ equippedSongCard.name }}</div>
-      <div class="text-[10px] font-mono neo-tabular leading-tight" :class="(snap.self.singCd ?? 0) > 0 ? 'text-amber-300' : 'text-fuchsia-200'">
+      <div class="text-[10px] text-fuchsia-300 font-bold truncate max-w-[96px] leading-tight">♪ {{ equippedSongCard.name }}</div>
+      <div class="text-[10px] font-mono neo-tabular leading-tight whitespace-nowrap" :class="(snap.self.singCd ?? 0) > 0 ? 'text-amber-300' : 'text-fuchsia-200'">
         {{ (snap.self.singCd ?? 0) > 0 ? `${(snap.self.singCd ?? 0).toFixed(1)}s` : `歌唱 -${equippedSongCard.effect}` }}
       </div>
     </button>
@@ -92,15 +86,15 @@
     <button
       v-if="snap.self.weaponFlags?.includes('j')"
       type="button"
-      class="px-2 py-0.5 rounded-xs border bg-[#0d1924] text-center shrink-0 cursor-pointer"
+      class="px-2.5 py-0.5 rounded-xs border bg-[#0d1924] text-center shrink-0 whitespace-nowrap cursor-pointer"
       :class="wepChangeInfo && !wepChangeInfo.reversible ? 'border-amber-500/70 hover:border-amber-300' : 'border-cyan-500/70 hover:border-cyan-300'"
       :title="wepChangeInfo ? (wepChangeInfo.reversible ? `切换「${wepChangeInfo.result.name}」` : `转为「${wepChangeInfo.result.name}」（不可逆）`) : '切换形态'"
       @click="$emit('weapon-swap', $event)"
     >
-      <div class="text-[10px] font-bold leading-tight" :class="wepChangeInfo && !wepChangeInfo.reversible ? 'text-amber-300' : 'text-cyan-300'">
+      <div class="text-[10px] font-bold leading-tight whitespace-nowrap" :class="wepChangeInfo && !wepChangeInfo.reversible ? 'text-amber-300' : 'text-cyan-300'">
         {{ wepChangeInfo && !wepChangeInfo.reversible ? '素材化' : '切形态' }}
       </div>
-      <div class="text-[10px] font-mono text-amber-200 leading-tight">
+      <div class="text-[10px] font-mono text-amber-200 leading-tight whitespace-nowrap">
         {{ wepChangeInfo && !wepChangeInfo.reversible ? '不可逆' : '点击切换' }}
       </div>
     </button>
@@ -109,16 +103,17 @@
     <button
       v-if="snap.self.weaponKey === 'WD' || ((snap.self.armedMines ?? 0) + (snap.self.pendingMines ?? 0)) > 0"
       type="button"
-      class="px-2 py-0.5 rounded-xs border border-orange-500/75 bg-orange-950/40 hover:border-orange-300 text-center shrink-0 cursor-pointer"
+      class="inline-flex items-center gap-2 px-3 py-1 rounded-xs border border-orange-500/75 bg-orange-950/45 hover:border-orange-300 shrink-0 whitespace-nowrap cursor-pointer"
       @click="$emit('detonate', $event)"
     >
-      <div class="text-[10px] text-orange-300 font-bold leading-tight">[右键] 起爆</div>
-      <div class="text-[10px] font-mono neo-tabular text-amber-200 leading-tight">{{ snap.self.armedMines ?? 0 }} 枚就绪</div>
+      <span class="text-[11px] text-orange-300 font-bold leading-none whitespace-nowrap">[右键] 起爆</span>
+      <span class="text-[10px] font-mono neo-tabular text-amber-200 leading-none px-1.5 py-0.5 rounded-xs bg-orange-900/50 border border-orange-500/35 whitespace-nowrap">{{ snap.self.armedMines ?? 0 }} 枚就绪</span>
     </button>
   </div>
 </template>
 
 <script setup lang="ts">
+import { computed } from 'vue';
 import { weaponShortLabel } from '../../game/itemMeta';
 import type { ClubInfoSummary, ClubTreeSkill, EquipSlotView, WepChangeRecipeDef, WorldSnapshot } from '../../game/types';
 
@@ -136,6 +131,16 @@ const props = defineProps<{
   equippedSongCard: EquipSlotView | null;
   wepChangeInfo: WepChangeRecipeDef | null;
 }>();
+
+const hasAnyAction = computed(() =>
+  Boolean(
+    props.activeClub ||
+      props.equippedSongCard ||
+      props.snap.self.weaponFlags?.includes('j') ||
+      props.snap.self.weaponKey === 'WD' ||
+      ((props.snap.self.armedMines ?? 0) + (props.snap.self.pendingMines ?? 0)) > 0,
+  ),
+);
 
 defineEmits<{
   (e: 'click-active', ev: Event): void;

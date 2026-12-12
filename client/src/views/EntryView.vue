@@ -607,15 +607,14 @@ const DEFAULT_LIANGLIANG_CONFIRM = [
 
 const liangliangWelcomeLines = computed(() => {
   const rich = preview.value?.entryStories?.liangliangWelcome;
-  if (rich?.length) return rich;
-  if (preview.value?.storyLines?.length) return preview.value.storyLines;
-  return DEFAULT_LIANGLIANG_WELCOME;
+  const raw = rich?.length ? rich : (preview.value?.storyLines?.length ? preview.value.storyLines : DEFAULT_LIANGLIANG_WELCOME);
+  return raw.map((ln) => ln.replace(/\{name\}/g, displayPlayerName.value));
 });
 
 const liangliangConfirmLines = computed(() => {
   const lines = preview.value?.entryStories?.liangliangConfirm;
-  if (lines?.length) return lines;
-  return DEFAULT_LIANGLIANG_CONFIRM;
+  const raw = lines?.length ? lines : DEFAULT_LIANGLIANG_CONFIRM;
+  return raw.map((ln) => ln.replace(/\{name\}/g, displayPlayerName.value));
 });
 
 function clubKeyForWeapon(kind: string): string {

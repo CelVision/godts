@@ -170,6 +170,9 @@ func mergeIntoItemLocked(dst, src *config.ItemSpec) (mergedStack int, targetTurn
 	}
 	wasClean := isFoodSupplyKind(dst.Kind)
 	dst.Stack += src.Stack
+	if dst.Stack >= 0 && dst.MaxStack >= 0 && dst.Stack > dst.MaxStack {
+		dst.MaxStack = dst.Stack
+	}
 	if isPoisonFoodKind(dst.Kind) || isPoisonFoodKind(src.Kind) {
 		anyPoison = true
 		dst.Kind, dst.Meta = mergedPoisonKindAndMeta(dst, src)

@@ -625,7 +625,7 @@ func (w *SimWorld) PickupGroundItem(id uint64, itemID uint64, targetSlot int) {
 	w.pushLog(id, "loot", fmt.Sprintf("包裹已满，无法自动拾取「%s」（请从黄框/附近栏拖至 2~7 号槽位替换）。", gi.Item.Name))
 }
 
-// SwapBagSlots moves, merges, or swaps items between two fixed backpack slots (2..7).
+// SwapBagSlots moves, merges, or swaps items between backpack slots (2..7) and equipped primary weapon slot (1).
 func (w *SimWorld) SwapBagSlots(id uint64, fromSlot, toSlot int) {
 	w.mu.Lock()
 	defer w.mu.Unlock()
@@ -633,9 +633,62 @@ func (w *SimWorld) SwapBagSlots(id uint64, fromSlot, toSlot int) {
 	if !ok || !a.Alive {
 		return
 	}
-	if fromSlot < 2 || fromSlot > 7 || toSlot < 2 || toSlot > 7 || fromSlot == toSlot {
+	if fromSlot < 1 || fromSlot > 7 || toSlot < 1 || toSlot > 7 || fromSlot == toSlot {
 		return
 	}
+
+	// Dragging primary weapon [1] -> bag [2..7]: unequip into exact empty slot or swap/merge with bag weapon.
+	if fromSlot == 1 {
+		eq := a.Equipment["weapon"]
+		if eq == nil || eq.Name == "" || eq.Kind == "WN" {
+			w.pushLog(id, "loot", "当前为空手状态，无法拖出主武器。")
+			return
+		}
+		if dst, hasDst := w.bagSlotPtrLocked(a, toSlot); hasDst {
+			_ = dst.Compile()
+			if EquipSlotForKind(dst.Kind) == "weapon" {
+				w.equipFromBagLocked(a, toSlot)
+				return
+			}
+			w.pushLog(id, "loot", fmt.Sprintf("「%s」不是武器，无法与 [1] 主武器交换（请拖至空槽或武器槽位）。", dst.Name))
+			return
+		}
+		copied := eq.Clone()
+		w.setBagSlotLocked(a, toSlot, copied)
+		a.Equipment["weapon"] = w.gd.NewUnarmedWeapon()
+		w.resetWeaponRuntimeLocked(a, "WN")
+		w.pushLog(id, "loot", fmt.Sprintf("已将主武器「%s」卸下并放入背包 %d 号位。", copied.Name, toSlot))
+		return
+	}
+
+	// Dragging bag [2..7] -> primary weapon [1]: equip/merge weapon or reload compatible ammo.
+	if toSlot == 1 {
+		src, hasSrc := w.bagSlotPtrLocked(a, fromSlot)
+		if !hasSrc {
+			return
+		}
+		_ = src.Compile()
+		if EquipSlotForKind(src.Kind) == "weapon" {
+			w.equipFromBagLocked(a, fromSlot)
+			return
+		}
+		if isAmmoKind(src.Kind) {
+			wepKey := w.equippedWeaponKey(a)
+			if wepKey != "WG" && wepKey != "WJ" {
+				w.pushLog(id, "loot", fmt.Sprintf("「%s」为弹药，需装备射系或重型射系武器方可装填至 [1]。", src.Name))
+				return
+			}
+			if a.ReloadLeft > 0 {
+				w.pushLog(id, "combat", "正在换弹中，请稍候。")
+				return
+			}
+			w.startReloadLocked(a, fromSlot-2)
+			return
+		}
+		w.pushLog(id, "loot", fmt.Sprintf("「%s」不是武器或可用弹药，无法放入 [1] 主武器槽位。", src.Name))
+		return
+	}
+
 	fromIdx := fromSlot - 2
 	toIdx := toSlot - 2
 	if fromIdx >= len(a.Inventory) || a.Inventory[fromIdx].Name == "" {
@@ -667,12 +720,28 @@ func (w *SimWorld) SwapBagSlots(id uint64, fromSlot, toSlot int) {
 	}
 }
 
-// DropBagSlot drops the item at bag hotbarSlot (2..7) onto the player's ground position.
+// DropBagSlot drops the equipped weapon (hotbarSlot == 1) or bag item (2..7) onto the player's ground position.
 func (w *SimWorld) DropBagSlot(id uint64, hotbarSlot int) {
 	w.mu.Lock()
 	defer w.mu.Unlock()
 	a, ok := w.actors[id]
 	if !ok || !a.Alive {
+		return
+	}
+	if hotbarSlot == 1 {
+		eq := a.Equipment["weapon"]
+		if eq == nil || eq.Name == "" || eq.Kind == "WN" {
+			w.pushLog(id, "loot", "当前已经是空手状态，无法丢弃主武器。")
+			return
+		}
+		dropped := eq.Clone()
+		a.Equipment["weapon"] = w.gd.NewUnarmedWeapon()
+		w.resetWeaponRuntimeLocked(a, "WN")
+		if z := w.zones[a.MapID]; z != nil {
+			gid := w.allocID()
+			w.addGroundItemLocked(z, &GroundItem{ID: gid, Item: dropped, X: a.X, Y: a.Y, Tier: "ground"})
+		}
+		w.pushLog(id, "loot", fmt.Sprintf("已将 [1] 主武器「%s」丢弃至脚边地面。", dropped.Name))
 		return
 	}
 	itemPtr, okSlot := w.bagSlotPtrLocked(a, hotbarSlot)

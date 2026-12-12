@@ -2,18 +2,19 @@
   <div class="relative mx-auto select-none" :style="{ width: `${boxPx}px`, height: `${boxPx}px` }">
     <canvas
       ref="canvasRef"
+      class="block w-full h-full rounded-full border shadow-[inset_0_0_16px_rgba(0,0,0,0.75)]"
       :class="
         neo
-          ? 'block w-full h-full rounded-full border border-teal-400/45 bg-[#050810] shadow-[inset_0_0_18px_rgba(20,184,166,0.18)]'
-          : 'block w-full h-full rounded-full border border-[#495264] bg-[#070a10] shadow-[inset_0_0_16px_rgba(0,0,0,0.75)]'
+          ? 'border-slate-700/90 bg-[#050810]'
+          : 'border-[#495264] bg-[#070a10]'
       "
     ></canvas>
     <button
       type="button"
-      class="absolute bottom-0.5 right-0.5 px-1.5 py-0.5 text-[10px] font-mono rounded-xs border transition-colors"
+      class="absolute bottom-0.5 right-0.5 z-20 px-1.5 py-0.5 text-[10px] font-mono rounded-xs border transition-colors cursor-pointer"
       :class="
         neo
-          ? 'bg-[#09101d]/90 border-teal-400/50 text-teal-200 hover:bg-teal-900/60'
+          ? 'bg-[#090e17]/95 border-slate-700/90 text-slate-200 hover:border-amber-400/70 hover:text-amber-200'
           : 'bg-[#0d111a]/90 border-[#495264] text-[#cceafa] hover:border-[#98fb98]'
       "
       title="切换雷达探测半径 (30m / 45m)"

@@ -44,12 +44,12 @@ const ITEM_KIND_MAP: Record<string, string> = {
   HR: '怒气增加',
   HM: '歌魂增加',
   HT: '歌魂恢复',
-  PH: '毒·生命恢复',
-  PS: '毒·体力恢复',
-  PB: '毒·命体恢复',
-  PR: '毒·怒气',
-  PM: '毒·歌魂',
-  PT: '毒·歌魂',
+  PH: '生命恢复',
+  PS: '体力恢复',
+  PB: '命体恢复',
+  PR: '怒气增加',
+  PM: '歌魂增加',
+  PT: '歌魂恢复',
   // 药物与强化
   MA: '攻熟提升',
   MD: '全防提升',
@@ -271,4 +271,160 @@ export function formatDurability(stack?: number, kind?: string): string {
   }
   if (stack < 0) return '∞';
   return String(stack);
+}
+
+export type ItemCategoryId =
+  | 'weapon'
+  | 'armor'
+  | 'accessory'
+  | 'supply'
+  | 'poison'
+  | 'electronic'
+  | 'ammo'
+  | 'special';
+
+export interface ItemCategoryTheme {
+  id: ItemCategoryId;
+  label: string;
+  trackBg: string;
+  fillBg: string;
+  borderColor: string;
+  edgeColor: string;
+  accentColor: string;
+}
+
+const ITEM_CATEGORY_THEMES: Record<ItemCategoryId, ItemCategoryTheme> = {
+  weapon: {
+    id: 'weapon',
+    label: '武器',
+    trackBg: 'rgba(46, 16, 22, 0.36)',
+    fillBg: 'linear-gradient(90deg, rgba(225, 29, 72, 0.34) 0%, rgba(251, 113, 133, 0.22) 100%)',
+    borderColor: 'rgba(251, 113, 133, 0.34)',
+    edgeColor: 'rgba(253, 164, 175, 0.62)',
+    accentColor: '#fda4af',
+  },
+  supply: {
+    id: 'supply',
+    label: '补给',
+    trackBg: 'rgba(12, 38, 28, 0.36)',
+    fillBg: 'linear-gradient(90deg, rgba(16, 185, 129, 0.34) 0%, rgba(52, 211, 153, 0.22) 100%)',
+    borderColor: 'rgba(52, 211, 153, 0.34)',
+    edgeColor: 'rgba(110, 231, 183, 0.62)',
+    accentColor: '#6ee7b7',
+  },
+  poison: {
+    id: 'poison',
+    label: '毒补给',
+    trackBg: 'rgba(42, 16, 52, 0.38)',
+    fillBg: 'linear-gradient(90deg, rgba(168, 85, 247, 0.36) 0%, rgba(192, 132, 252, 0.22) 100%)',
+    borderColor: 'rgba(192, 132, 252, 0.42)',
+    edgeColor: 'rgba(216, 180, 254, 0.68)',
+    accentColor: '#d8b4fe',
+  },
+  electronic: {
+    id: 'electronic',
+    label: '电子设备',
+    trackBg: 'rgba(12, 32, 58, 0.38)',
+    fillBg: 'linear-gradient(90deg, rgba(14, 165, 233, 0.36) 0%, rgba(56, 189, 248, 0.22) 100%)',
+    borderColor: 'rgba(56, 189, 248, 0.38)',
+    edgeColor: 'rgba(125, 211, 252, 0.65)',
+    accentColor: '#7dd3fc',
+  },
+  armor: {
+    id: 'armor',
+    label: '防具',
+    trackBg: 'rgba(22, 26, 52, 0.38)',
+    fillBg: 'linear-gradient(90deg, rgba(99, 102, 241, 0.32) 0%, rgba(129, 140, 248, 0.20) 100%)',
+    borderColor: 'rgba(129, 140, 248, 0.34)',
+    edgeColor: 'rgba(165, 180, 252, 0.60)',
+    accentColor: '#a5b4fc',
+  },
+  accessory: {
+    id: 'accessory',
+    label: '饰品',
+    trackBg: 'rgba(46, 18, 52, 0.36)',
+    fillBg: 'linear-gradient(90deg, rgba(217, 70, 239, 0.30) 0%, rgba(232, 121, 249, 0.18) 100%)',
+    borderColor: 'rgba(232, 121, 249, 0.34)',
+    edgeColor: 'rgba(240, 171, 252, 0.60)',
+    accentColor: '#f0abfc',
+  },
+  ammo: {
+    id: 'ammo',
+    label: '弹药/陷阱',
+    trackBg: 'rgba(50, 26, 12, 0.36)',
+    fillBg: 'linear-gradient(90deg, rgba(249, 115, 22, 0.34) 0%, rgba(251, 146, 60, 0.22) 100%)',
+    borderColor: 'rgba(251, 146, 60, 0.38)',
+    edgeColor: 'rgba(253, 186, 116, 0.64)',
+    accentColor: '#fdba74',
+  },
+  special: {
+    id: 'special',
+    label: '药剂/特殊',
+    trackBg: 'rgba(48, 38, 10, 0.36)',
+    fillBg: 'linear-gradient(90deg, rgba(234, 179, 8, 0.32) 0%, rgba(250, 204, 21, 0.20) 100%)',
+    borderColor: 'rgba(250, 204, 21, 0.36)',
+    edgeColor: 'rgba(253, 224, 71, 0.62)',
+    accentColor: '#fde047',
+  },
+};
+
+export function classifyItemCategory(kind?: string): ItemCategoryId {
+  const k = (kind ?? '').trim();
+  if (!k) return 'special';
+  if (k.startsWith('W')) return 'weapon';
+  if (k.startsWith('D')) return 'armor';
+  if (k.startsWith('A') || k.startsWith('ss')) return 'accessory';
+  if (
+    k.startsWith('H') ||
+    k.startsWith('PH') ||
+    k.startsWith('PS') ||
+    k.startsWith('PB') ||
+    k.startsWith('PR') ||
+    k.startsWith('PM') ||
+    k.startsWith('PT')
+  ) {
+    return 'supply';
+  }
+  if (k === 'P') {
+    return 'poison';
+  }
+  if (k.startsWith('E') || k === 'U' || k.startsWith('B')) return 'electronic';
+  if (k.startsWith('G') || k.startsWith('T')) return 'ammo';
+  return 'special';
+}
+
+export function itemCategoryTheme(kind?: string): ItemCategoryTheme {
+  return ITEM_CATEGORY_THEMES[classifyItemCategory(kind)];
+}
+
+export function computeDurabilityRatio(
+  stack?: number,
+  maxStack?: number,
+  kind?: string,
+): { pct: number; curLabel: string; maxLabel: string; isInfinite: boolean } {
+  const k = (kind ?? '').trim();
+  const isGun = k.startsWith('WG') || k.startsWith('WJ');
+  if (isGun) {
+    const cur = stack !== undefined && stack > 0 ? stack : 0;
+    const den = maxStack !== undefined && maxStack > 0 ? maxStack : Math.max(1, cur);
+    const pct = Math.max(0, Math.min(100, (cur / den) * 100));
+    return {
+      pct,
+      curLabel: String(cur),
+      maxLabel: String(den),
+      isInfinite: false,
+    };
+  }
+  if ((stack !== undefined && stack < 0) || (maxStack !== undefined && maxStack < 0)) {
+    return { pct: 100, curLabel: '∞', maxLabel: '∞', isInfinite: true };
+  }
+  const cur = Math.max(0, stack ?? 0);
+  const den = maxStack !== undefined && maxStack > 0 ? maxStack : Math.max(1, cur);
+  const pct = Math.max(0, Math.min(100, (cur / den) * 100));
+  return {
+    pct,
+    curLabel: String(cur),
+    maxLabel: String(den),
+    isInfinite: false,
+  };
 }

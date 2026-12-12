@@ -309,6 +309,7 @@ func (w *SimWorld) ConsoleRadar(actorID uint64) {
 	}
 	a.Player.RadarLeftSec = 5.0
 	a.Player.RadarMarkers = markers
+	a.Player.PendingRadarReport = w.buildRadarReportLocked(a, "控制模块 · 广域生命探测", true, w.Match.ConsoleAPI)
 
 	var parts []string
 	for _, mid := range w.zoneOrder {

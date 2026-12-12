@@ -4,8 +4,10 @@ import (
 	"fmt"
 	"math"
 	"regexp"
+	"sort"
 	"strconv"
 	"strings"
+	"time"
 
 	"dts2d/internal/config"
 	"dts2d/internal/protocol"
@@ -669,6 +671,9 @@ func (w *SimWorld) useAnyaRewardLocked(a *Actor, hotbarSlot int, anya *config.It
 		desc = fmt.Sprintf("更改了「%s」的武器类别为【%s】！", oldName, wep.Kind)
 	} else if wep.Stack > 0 && dice2 < 70 {
 		wep.Stack += gainHalf
+		if wep.MaxStack >= 0 && wep.Stack > wep.MaxStack {
+			wep.MaxStack = wep.Stack
+		}
 		desc = fmt.Sprintf("增强了「%s」的耐久（+%d -> %d）！", oldName, gainHalf, wep.Stack)
 	} else {
 		wep.Effect += gainHalf
@@ -711,6 +716,9 @@ func (w *SimWorld) useSimianRewardLocked(a *Actor, hotbarSlot int, sim *config.I
 	}
 	if wep.Stack > 0 {
 		wep.Stack += delta
+		if wep.MaxStack >= 0 && wep.Stack > wep.MaxStack {
+			wep.MaxStack = wep.Stack
+		}
 		_ = wep.Compile()
 		w.syncActorGunStateLocked(a)
 		w.pushLog(a.ID, "loot", fmt.Sprintf("召唤天然呆四面把玩「%s」，耐久 +%d（变为 %d）！", wep.Name, delta, wep.Stack))
@@ -808,6 +816,7 @@ func (w *SimWorld) useRadarLocked(a *Actor, hotbarSlot int, radar *config.ItemSp
 	mapPlayerCounts := make(map[int]int)
 	mapNpcCounts := make(map[int]int)
 
+	hacked := w.Match.Hacked || w.Match.HackLeftSec > 0
 	for _, other := range w.actors {
 		if !other.Alive || other.ID == a.ID {
 			continue
@@ -816,7 +825,7 @@ func (w *SimWorld) useRadarLocked(a *Actor, hotbarSlot int, radar *config.ItemSp
 			continue
 		}
 		mz := w.zones[other.MapID]
-		if mz == nil || (mz.Meta.Restricted && other.MapID != a.MapID) {
+		if mz == nil || (mz.Meta.Restricted && !hacked && other.MapID != a.MapID) {
 			continue
 		}
 		kind := "npc"
@@ -848,13 +857,15 @@ func (w *SimWorld) useRadarLocked(a *Actor, hotbarSlot int, radar *config.ItemSp
 	if a.Player != nil {
 		a.Player.RadarLeftSec = 5.0
 		a.Player.RadarMarkers = markers
+		a.Player.PendingRadarReport = w.buildRadarReportLocked(a, radar.Name, isWide, radar.Effect)
 	}
 
 	if isWide {
 		var parts []string
+		hacked := w.Match.Hacked || w.Match.HackLeftSec > 0
 		for _, mid := range w.zoneOrder {
 			mz := w.zones[mid]
-			if mz == nil || mz.Meta.Restricted {
+			if mz == nil || (mz.Meta.Restricted && !hacked) {
 				continue
 			}
 			pc, nc := mapPlayerCounts[mid], mapNpcCounts[mid]
@@ -862,12 +873,171 @@ func (w *SimWorld) useRadarLocked(a *Actor, hotbarSlot int, radar *config.ItemSp
 				parts = append(parts, fmt.Sprintf("%s(玩家%d/NPC%d)", mz.Meta.Name, pc, nc))
 			}
 		}
-		w.pushLog(a.ID, "system", fmt.Sprintf("使用「%s」广域扫描完毕（剩余电力 %d）：%s",
-			radar.Name, radar.Effect, strings.Join(parts, " · ")))
+		summary := "未探测到其他存活目标"
+		if len(parts) > 0 {
+			summary = strings.Join(parts, " · ")
+		}
+		w.pushLog(a.ID, "system", fmt.Sprintf("使用「%s」广域扫描完毕（剩余电力 %d，已弹出详细物种分布表）：%s",
+			radar.Name, radar.Effect, summary))
 	} else {
 		pc, nc := mapPlayerCounts[a.MapID], mapNpcCounts[a.MapID]
-		w.pushLog(a.ID, "system", fmt.Sprintf("使用「%s」雷达扫描当前区域（剩余电力 %d）：探测到 玩家 %d 名、NPC %d 名，已在右上角小地图标记 5 秒！",
+		w.pushLog(a.ID, "system", fmt.Sprintf("使用「%s」雷达扫描当前区域（剩余电力 %d，已弹出探测结果）：探测到 其他玩家 %d 名、NPC %d 名，已在小地图标记 5 秒！",
 			radar.Name, radar.Effect, pc, nc))
+	}
+}
+
+func radarSpeciesColKey(a *Actor) (string, int) {
+	if a == nil {
+		return "", 0
+	}
+	if !a.IsBot {
+		return "0", 0
+	}
+	switch a.NpcType {
+	case 90, 91:
+		return "90", a.NpcType
+	case 2:
+		return "2", 2
+	case 11:
+		return "11", 11
+	case 13:
+		return "13", 13
+	case 5:
+		return "5", 5
+	case 6:
+		return "6", 6
+	case 14:
+		return "14", 14
+	default:
+		return "-1", a.NpcType
+	}
+}
+
+// buildRadarReportLocked constructs the legacy PHPDTS newradar() per-zone species distribution table.
+func (w *SimWorld) buildRadarReportLocked(a *Actor, deviceName string, isWide bool, chargeLeft int) *protocol.RadarReportView {
+	if a == nil || a.Player == nil {
+		return nil
+	}
+	a.Player.RadarScanSeq++
+	hacked := w.Match.Hacked || w.Match.HackLeftSec > 0
+	duelMode := w.Match.Phase == MatchPhaseDuel
+
+	perMapCol := make(map[int]map[string]int, len(w.zoneOrder))
+	perMapOtherType := make(map[int]map[int]int)
+	for _, other := range w.actors {
+		if !other.Alive {
+			continue
+		}
+		if duelMode && other.IsBot {
+			continue
+		}
+		colKey, rawType := radarSpeciesColKey(other)
+		if colKey == "" {
+			continue
+		}
+		mc := perMapCol[other.MapID]
+		if mc == nil {
+			mc = make(map[string]int)
+			perMapCol[other.MapID] = mc
+		}
+		mc[colKey]++
+		if colKey == "-1" {
+			ot := perMapOtherType[other.MapID]
+			if ot == nil {
+				ot = make(map[int]int)
+				perMapOtherType[other.MapID] = ot
+			}
+			ot[rawType]++
+		}
+	}
+
+	columns := []protocol.RadarColumnView{
+		{Key: "0", Label: "参战者"},
+		{Key: "90", Label: "各路党派"},
+		{Key: "2", Label: "全息幻象"},
+		{Key: "11", Label: "真职人"},
+		{Key: "13", Label: "妖精幻象"},
+		{Key: "5", Label: "杏仁豆腐"},
+		{Key: "6", Label: "黑幕"},
+		{Key: "14", Label: "数据碎片"},
+	}
+
+	hasAnyOther := false
+	rows := make([]protocol.RadarMapRowView, 0, len(w.zoneOrder))
+	totals := make(map[string]int)
+
+	for _, mid := range w.zoneOrder {
+		mz := w.zones[mid]
+		if mz == nil {
+			continue
+		}
+		isCurrent := mid == a.MapID
+		isRestricted := mz.Meta.Restricted && !hacked
+		row := protocol.RadarMapRowView{
+			MapID:      mid,
+			MapName:    mz.Meta.Name,
+			GridCoord:  mz.Meta.GridCoord,
+			IsCurrent:  isCurrent,
+			Restricted: isRestricted,
+		}
+		if isRestricted {
+			rows = append(rows, row)
+			continue
+		}
+		if !isCurrent && !isWide {
+			row.Masked = true
+			rows = append(rows, row)
+			continue
+		}
+		if mc := perMapCol[mid]; len(mc) > 0 {
+			counts := make(map[string]int, len(mc))
+			rowTotal := 0
+			for k, v := range mc {
+				if v <= 0 {
+					continue
+				}
+				counts[k] = v
+				totals[k] += v
+				rowTotal += v
+				if k == "-1" {
+					hasAnyOther = true
+				}
+			}
+			if len(counts) > 0 {
+				row.Counts = counts
+				row.Total = rowTotal
+			}
+		}
+		if ot := perMapOtherType[mid]; len(ot) > 0 {
+			typeIDs := make([]int, 0, len(ot))
+			for tid := range ot {
+				typeIDs = append(typeIDs, tid)
+			}
+			sort.Ints(typeIDs)
+			parts := make([]string, 0, len(typeIDs))
+			for _, tid := range typeIDs {
+				parts = append(parts, fmt.Sprintf("%s×%d", NpcTypeName(tid), ot[tid]))
+			}
+			row.OtherNote = strings.Join(parts, " · ")
+		}
+		rows = append(rows, row)
+	}
+
+	if hasAnyOther {
+		columns = append(columns, protocol.RadarColumnView{Key: "-1", Label: "其他"})
+	}
+
+	return &protocol.RadarReportView{
+		ScanSeq:    a.Player.RadarScanSeq,
+		DeviceName: deviceName,
+		IsWide:     isWide,
+		ChargeLeft: chargeLeft,
+		Hacked:     hacked,
+		DuelMode:   duelMode,
+		Columns:    columns,
+		Rows:       rows,
+		Totals:     totals,
+		ScannedAt:  time.Now().UnixMilli(),
 	}
 }
 

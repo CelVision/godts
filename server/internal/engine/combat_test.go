@@ -505,8 +505,8 @@ func TestUnequipSlotAndSnapshotItemMetadata(t *testing.T) {
 	if seenP == nil {
 		t.Fatalf("expected enemy_viewer to see meta_tester")
 	}
-	if seenP.WeaponEffect != 0 || seenP.WeaponStack != 0 || len(seenP.WeaponFlags) != 0 {
-		t.Fatalf("enemy ActorView leaked Self weapon numeric stats: eff=%d stack=%d flags=%v", seenP.WeaponEffect, seenP.WeaponStack, seenP.WeaponFlags)
+	if seenP.WeaponEffect != 0 || seenP.WeaponStack != 0 || seenP.WeaponMaxStack != 0 || len(seenP.WeaponFlags) != 0 {
+		t.Fatalf("enemy ActorView leaked Self weapon numeric stats: eff=%d stack=%d maxStack=%d flags=%v", seenP.WeaponEffect, seenP.WeaponStack, seenP.WeaponMaxStack, seenP.WeaponFlags)
 	}
 
 	// Unequip body armor -> moves to bag, clears body slot
@@ -898,24 +898,26 @@ func TestNpcAIProfilesAttackRatesAndBushStealth(t *testing.T) {
 	cases := []struct {
 		npcType  int
 		tier     string
+		evolved  bool
 		wantArch string
 		wantRate float64
 	}{
-		{92, "minion", "guard", 0.20},
-		{90, "minion", "patrol", 0.20},
-		{2, "hologram", "skirmisher", 0.33},
-		{11, "artisan", "skirmisher", 0.33},
-		{5, "artisan", "hunter", 0.40},
-		{6, "boss", "hunter", 0.40},
-		{14, "boss", "hunter", 0.50},
+		{92, "minion", false, "guard", 0.20},
+		{90, "minion", false, "patrol", 0.20},
+		{2, "hologram", false, "skirmisher", 0.33},
+		{11, "artisan", false, "skirmisher", 0.33},
+		{5, "artisan", false, "hunter", 0.40},
+		{6, "boss", false, "hunter", 0.40},
+		{14, "boss", false, "hunter", 0.25}, // Phase-1 Data Fragment heroine (-50% attack speed)
+		{14, "boss", true, "hunter", 0.50},  // Phase-2 Evolved heroine (full boss attack speed)
 	}
 	for _, tc := range cases {
-		probe := &Actor{IsBot: true, NpcType: tc.npcType, Tier: tc.tier}
+		probe := &Actor{IsBot: true, NpcType: tc.npcType, Tier: tc.tier, Evolved: tc.evolved}
 		if got := npcAIArchetype(probe); got != tc.wantArch {
-			t.Fatalf("npcType=%d tier=%s expected arch %s, got %s", tc.npcType, tc.tier, tc.wantArch, got)
+			t.Fatalf("npcType=%d tier=%s evolved=%v expected arch %s, got %s", tc.npcType, tc.tier, tc.evolved, tc.wantArch, got)
 		}
 		if got := npcAttackSpeedMult(probe); math.Abs(got-tc.wantRate) > 1e-6 {
-			t.Fatalf("npcType=%d tier=%s expected attackRate %v, got %v", tc.npcType, tc.tier, tc.wantRate, got)
+			t.Fatalf("npcType=%d tier=%s evolved=%v expected attackRate %v, got %v", tc.npcType, tc.tier, tc.evolved, tc.wantRate, got)
 		}
 	}
 
@@ -1003,6 +1005,45 @@ func TestNpcAIProfilesAttackRatesAndBushStealth(t *testing.T) {
 		t.Fatalf("expected viewer inside same bush to see actor inside that bush")
 	}
 }
+
+func TestResolveItemMaxStackSnapshot(t *testing.T) {
+	gd := loadCombatTestData(t)
+	w := NewSimWorldWithSeed(gd, 910)
+	pID := w.AddPlayer("maxstack_p", "f_0.gif", 4)
+	p := w.actors[pID]
+
+	gun := gd.NewItemBySpec(config.ItemSpec{Name: "☆S&W 38口径左轮枪☆", Kind: "WG", Effect: 62, Stack: 5})
+	p.Equipment["weapon"] = &gun
+	w.syncActorGunStateLocked(p)
+
+	bread := gd.NewItemBySpec(config.ItemSpec{Name: "面包", Kind: "HH", Effect: 120, Stack: 15})
+	bread.Stack = 10 // consumed 5 out of 15 starter stack
+	macaron := gd.NewItemBySpec(config.ItemSpec{Name: "盒装马卡龙", Kind: "HB", Effect: 120, Stack: 3})
+	macaron.MaxStack = 0 // simulate looted damaged item whose denominator must resolve from template (8)
+	infSword := gd.NewItemBySpec(config.ItemSpec{Name: "测试永固刃", Kind: "WK", Effect: 50, Stack: -1})
+	p.Inventory = []config.ItemSpec{bread, macaron, infSword}
+
+	snap, _, ok := w.BuildSnapshotFor(1, pID)
+	if !ok {
+		t.Fatalf("BuildSnapshotFor failed")
+	}
+	if snap.Self.WeaponMaxStack != 12 {
+		t.Fatalf("expected reloadable WG WeaponMaxStack=12 (mag cap), got %d", snap.Self.WeaponMaxStack)
+	}
+	if len(snap.Inventory) != 3 {
+		t.Fatalf("expected 3 bag items, got %d", len(snap.Inventory))
+	}
+	if snap.Inventory[0].Stack != 10 || snap.Inventory[0].MaxStack != 15 {
+		t.Fatalf("expected starter bread 10/15, got %d/%d", snap.Inventory[0].Stack, snap.Inventory[0].MaxStack)
+	}
+	if snap.Inventory[1].Stack != 3 || snap.Inventory[1].MaxStack != 8 {
+		t.Fatalf("expected macaron template max 3/8, got %d/%d", snap.Inventory[1].Stack, snap.Inventory[1].MaxStack)
+	}
+	if snap.Inventory[2].Stack != -1 || snap.Inventory[2].MaxStack != -1 {
+		t.Fatalf("expected infinite sword -1/-1, got %d/%d", snap.Inventory[2].Stack, snap.Inventory[2].MaxStack)
+	}
+}
+
 
 
 

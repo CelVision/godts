@@ -17,9 +17,9 @@
             @click.prevent="go('/')"
           >
             <img
-              src="/favicon.svg"
+              src="/assets/ui/banners/logo_dts2d.png"
               alt="ACFUN大逃杀2D"
-              class="w-8 h-8 rounded-xs shadow-[0_0_12px_rgba(253,76,93,0.28)] shrink-0"
+              class="w-9 h-9 object-contain drop-shadow-[0_0_10px_rgba(94,234,212,0.28)] shrink-0"
             />
             <div class="leading-tight">
               <div class="text-[15px] font-extrabold tracking-wide text-slate-100 group-hover:text-teal-200 transition-colors whitespace-nowrap">

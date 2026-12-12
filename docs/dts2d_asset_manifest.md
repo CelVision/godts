@@ -34,12 +34,12 @@
 
 | 主题 Biome ID | 对应地图 ID | 风格与原版/Neta 参考 | 地面资产 (`512×512`) | 掩体资产 (`256×256`) | 生成方式 |
 | :--- | :--- | :--- | :--- | :--- | :--- |
-| `daisy_forest` | `33, 16, 29, 22, 6, 25` | 雏菊之丘（Rewrite 灵力月夜雏菊草坡）、常磐森林、风祭森林、梦幻馆、初始之树、妖精驿站 | `tiles/ground_daisy_forest.png` | `props/cover_forest_stone.png` | 地面 AI 生成；掩体受 5h 图像配额限制采用实拍材质羽化合成（可随时 1:1 替换） |
-| `school_urban` | `14, 17, 2, 11, 21, 27, 12, 18, 20, 7` | 光坂高校（CLANNAD 暗色食堂砖地与课桌路障）、常磐台中学、RF高校、作战本部、圣Gradius学园、花菱商厦、春夏秋之镇、清水池 | `tiles/ground_school_urban.png` | `props/cover_school_desk.png` | AI 生成 |
-| `shrine_eastern` | `15, 8` | 守矢神社（东方 山巅青苔花岗岩参道、御柱朱漆注连绳石座）、白穗神社 | `tiles/ground_shrine_eastern.png` | `props/cover_shrine_pillar.png` | 地面 AI 生成；掩体受 5h 图像配额限制采用实拍花岗岩底纹合成（可随时 1:1 替换） |
-| `scifi_facility` | `32, 5, 30, 19, 28, 31` | SCP研究设施（冷青金属走廊格栅与收容立方）、指挥中心、天使队移动格纳库、精灵中心、FARGO前基地、和田町研究所 | `tiles/ground_scifi_facility.png` | `props/cover_scifi_unit.png` | AI 生成 |
-| `snow_frost` | `3, 23` | 雪之镇（Kanon 月夜积雪公园石砖与覆雪长椅花坛）、幻想世界 | `tiles/ground_snow_frost.png` | `props/cover_snow_bench.png` | AI 生成 |
-| `wasteland_grave` | `26, 9, 13, 4, 10` | 键刃墓场（王国之心 焦土裂隙与插满古剑/键刃的石冢）、墓地、三体星、索拉利斯、麦斯克林 | `tiles/ground_wasteland_grave.png` | `props/cover_grave_monolith.png` | AI 生成 |
+| `daisy_forest` | `33, 16, 29, 22, 6, 25` | 雏菊之丘（Rewrite 灵力月夜雏菊草坡）、常磐森林、风祭森林、梦幻馆、初始之树、妖精驿站 | `tiles/ground_daisy_forest.png` | `props/cover_forest_stone.png` | AI 生成透明 RGBA（苔藓巨石+雏菊蕨叶） |
+| `school_urban` | `14, 17, 2, 11, 21, 27, 12, 18, 20, 7` | 光坂高校（CLANNAD 暗色食堂砖地与课桌路障）、常磐台中学、RF高校、作战本部、圣Gradius学园、花菱商厦、春夏秋之镇、清水池 | `tiles/ground_school_urban.png` | `props/cover_school_desk.png` | AI 生成透明 RGBA |
+| `shrine_eastern` | `15, 8` | 守矢神社（东方 山巅青苔花岗岩参道、赛钱箱供桌与御柱石座）、白穗神社 | `tiles/ground_shrine_eastern.png` | `props/cover_shrine_pillar.png` | AI 生成透明 RGBA（朱漆木制赛钱箱供桌） |
+| `scifi_facility` | `32, 5, 30, 19, 28, 31` | SCP研究设施（冷青金属走廊格栅与收容立方）、指挥中心、天使队移动格纳库、精灵中心、FARGO前基地、和田町研究所 | `tiles/ground_scifi_facility.png` | `props/cover_scifi_unit.png` | AI 生成透明 RGBA |
+| `snow_frost` | `3, 23` | 雪之镇（Kanon 月夜积雪公园石砖与覆雪长椅花坛）、幻想世界 | `tiles/ground_snow_frost.png` | `props/cover_snow_bench.png` | AI 生成透明 RGBA |
+| `wasteland_grave` | `26, 9, 13, 4, 10` | 键刃墓场（王国之心 焦土裂隙与插满古剑/键刃的石冢）、墓地、三体星、索拉利斯、麦斯克林 | `tiles/ground_wasteland_grave.png` | `props/cover_grave_monolith.png` | AI 生成透明 RGBA |
 
 ---
 
@@ -51,7 +51,8 @@
 | :--- | :--- | :--- | :--- | :--- | :--- |
 | `ground_{biome}.png` | `client/public/assets/tiles/ground_*.png` | `512×512` PNG | 7 大主题无缝平铺地砖，低对比暗色调保证黑雾外轮廓与弹道可读性 | 6 套新群组贴图已落地并随 `mapId` 自动切换 | `[x]` 已完成（M2） |
 | `cover_{biome}.png` | `client/public/assets/props/cover_*.png` | `256×256` PNG | 各群组专属 90° 正俯视方形掩体，与 AABB 碰撞盒 1:1 对齐 | 6 套主题掩体已接入 `syncObstacles`（其中 2 套为过渡纹理合成） | `[x]` 已完成（M2） |
-| `prop_bush.png` | `client/public/assets/props/bush.png` | `256×256` 透明 PNG | 可进入伪装的半透明草丛/灌木集群，锚点居中 `(0.5, 0.5)` | 随 Biome 自动染色的半透明多边形簇 | P2 |
+| `grass_bush_patch.png` / `grass_bush_patch_v.png` | `client/public/assets/props/grass_bush_patch{,_v}.png` | `320×240` / `240×320` 透明 RGBA | 方形潜行草丛（横/纵双版，与方形判定盒 1:1 贴合） | `[x]` 已实装 |
+| `water_pond_tile.png` | `client/public/assets/tiles/water_pond_tile.png` | `256×256` 无缝平铺 PNG | 方形池塘/冰湖水面纹理（匹配方形水体边界与动态波纹） | `[x]` 已实装 |
 | `prop_chest_open.png` | `client/public/assets/props/chest_open.png` | `256×256` 透明 PNG | 宝箱开启后的空箱盖表现 | 变暗半透明 `prop_chest_supply.png` | P2 |
 | `prop_obstacle_wall.png` | `client/public/assets/props/wall_tile.png` | `256×256` 可平铺 PNG | 室内墙壁/高校墙体九宫格拉伸贴图 | 复用对应 Biome 掩体 | P2 |
 
@@ -72,6 +73,10 @@
 | `prop_tree_sakura.png` | `client/public/assets/props/prop_tree_sakura.png` | `256×256` 透明 RGBA | 2x 超采样合成 | `obstacle`（`kind: "tree"`, `style: "sakura"`） |
 | `prop_tree_snow_pine.png` | `client/public/assets/props/prop_tree_snow_pine.png` | `256×256` 透明 RGBA | 2x 超采样合成 | `obstacle`（`kind: "tree"`, `style: "snow_pine"`） |
 | `prop_runic_circle.png` | `client/public/assets/props/prop_runic_circle.png` | `256×256` 透明 RGBA | 2x 超采样合成 | `scenery`（`runic_circle` 旋转法阵） |
+| `pillar_moonless.png` | `client/public/assets/props/pillar_moonless.png` | `256×256` 透明 RGBA | AI 正俯视抠图 | `obstacle`（`kind: "pillar"`, `style: "moonless_wall"` / 无月立柱） |
+| `pillar_shrine.png` | `client/public/assets/props/pillar_shrine.png` | `256×256` 透明 RGBA | AI 正俯视抠图 | `obstacle`（`kind: "pillar"`, `style: "shrine_pillar"` / 神社御柱） |
+| `pillar_grave.png` | `client/public/assets/props/pillar_grave.png` | `256×256` 透明 RGBA | AI 正俯视抠图 | `obstacle`（`kind: "pillar"`, `style: "grave_monolith"` / 墓场残碑柱） |
+| `pillar_stone.png` | `client/public/assets/props/pillar_stone.png` | `256×256` 透明 RGBA | AI 正俯视抠图 | `obstacle`（`kind: "pillar"`, `style: "stone"` 及通用石柱） |
 
 ### 3.2 角色俯视身姿与六系武器动作表现（M1~M2）
 
@@ -90,7 +95,86 @@
 | `vfx_talisman.png` | `client/public/assets/vfx/talisman.png` | `64×64` 透明 PNG | 灵系（WF）符札/法器旋转飞弹 | 发光青紫菱形符纸矢量 | P2 |
 | `vfx_thrown.png` | `client/public/assets/vfx/thrown_blade.png` | `64×64` 透明 PNG | 投系（WC）飞刀/手里剑抛物回旋 | 橙色旋转棱形矢量 + 拖影 | P2 |
 | `item_mine_wd.png` | `client/public/assets/items/mine_wd.png` | `64×64` 透明 PNG | 爆系（WD）延迟部署爆炸物本体（未就绪黄灯 / 就绪红灯） | 带闪烁核心与读条外环的金属地雷矢量 | P1 |
-| `icon_item_{kind}.png` | `client/public/assets/icons/{weapon,armor,heal,ammo,trap,special}.png` | `64×64` PNG | 地面高亮掉落物与左竖排 `1~7` Hotbar 通用类别小图标 | 按 `ItemSpec.Kind` 著色的高对比度描边徽章 + 悬浮中文名称 | P1 |
+| `icon_item_{kind}.png` | `client/public/assets/items/*.png`（见 3.5.1 全量表） | `64×64` 透明 RGBA PNG | 地面掉落、左侧 `[1~7]` 耐久条前置微图标与装备 6 槽统一图标 | 已升级为暗金战术描边透明 PNG | `[x]` P0（已实装） |
+
+---
+
+## 3.5 Neo 战术终端 UI 资产清单与代码对应表（`client/public/assets/ui/`）
+
+> **统一视觉语言**：**常磐战术终端 · 暗金机能风（Tactical Noir × Brass & Jade）**，对齐 `prop_chest_supply.png` 的哑光深枪灰金属（`#090d14` ~ `#151d29`）+ 哑光古铜金 + 萤绿/冷青信号色；所有边框与底板保持低对比度，不抢占中央 2D 战场焦点；所有行内小图标均为**纯透明底 + 暗描边**，确保叠加在动态耐久进度条上清晰可读。
+
+### 3.5.1 P0 — 道具与武器图标全量对应表（33 枚，地图掉落 + Neo 背包/装备共用）
+代码登记表：[`client/src/game/assets.ts`](file:///c:/inetpub/wwwroot/client/src/game/assets.ts)（`ItemIconKey` / `resolveItemIconKey` / `itemIconUrl`）
+
+| 资产键 (`ItemIconKey`) | 文件路径 (`client/public/assets/items/`) | 对应 `weaponClass` / `ItemSpec.Kind` | 状态 |
+| :--- | :--- | :--- | :---: |
+| `wep_wk_blade` | `wep_wk_blade.png` | `wk_blade`, `wk_default`, `WK*` 锐器刀刃 | `[x]` P0 升级 |
+| `wep_wk_sword` | `wep_wk_sword.png` | `wk_sword` 长剑/大剑 | `[x]` P0 升级 |
+| `wep_wk_rapier` | `wep_wk_rapier.png` | `wk_rapier` 细剑/刺剑 | `[x]` P0 升级 |
+| `wep_wk_claw` | `wep_wk_claw.png` | `wk_claw` 爪刃/拳刺 | `[x]` P0 升级 |
+| `wep_wp_club` | `wep_wp_club.png` | `wp_club`, `wp_default`, `WP*` 钝器短棍 | `[x]` P0 升级 |
+| `wep_wp_heavy_club` | `wep_wp_heavy_club.png` | `wp_heavy_club` 重型钝器/大锤 | `[x]` P0 升级 |
+| `wep_wp_gauntlet` | `wep_wp_gauntlet.png` | `wp_gauntlet`, `wn_unarmed` 拳套/空手 | `[x]` P0 升级 |
+| `wep_wp_whip` | `wep_wp_whip.png` | `wp_whip` 软鞭/链鞭 | `[x]` P0 升级 |
+| `wep_wp_brick` | `wep_wp_brick.png` | `wp_brick` 拍砖/重块 | `[x]` P0 升级 |
+| `wep_wg_semi` | `wep_wg_semi.png` | `wg_semi`, `wg_default`, `WG*` 手枪/半自动 | `[x]` P0 升级 |
+| `wep_wg_burst` | `wep_wg_burst.png` | `wg_burst` 冲锋枪/连发步枪 | `[x]` P0 升级 |
+| `wep_wg_shotgun` | `wep_wg_shotgun.png` | `wg_shotgun` 霰弹枪 | `[x]` P0 升级 |
+| `wep_wg_gas` | `wep_wg_gas.png` | `wg_gas` 喷火器/气枪 | `[x]` P0 升级 |
+| `wep_wg_laser` | `wep_wg_laser.png` | `wg_laser` 激光/能量枪 | `[x]` P0 升级 |
+| `wep_wg_cannon` | `wep_wg_cannon.png` | `wg_cannon` 榴弹炮/火箭筒 | `[x]` P0 升级 |
+| `wep_wj_heavy` | `wep_wj_heavy.png` | `wj_heavy`, `WJ*` 重型枪械 | `[x]` P0 升级 |
+| `wep_wc_flat` | `wep_wc_flat.png` | `wc_flat`, `wc_default`, `WC*` 平投飞刀/手里剑 | `[x]` P0 升级 |
+| `wep_wc_lob` | `wep_wc_lob.png` | `wc_lob` 抛投重物/手雷 | `[x]` P0 升级 |
+| `wep_wc_card` | `wep_wc_card.png` | `wc_card`, `WC\d\d` 卡片类投掷 | `[x]` P0 升级 |
+| `wep_wb_bow` | `wep_wb_bow.png` | `wb_bow`, `wb_default`, `WB*` 弓箭 | `[x]` P0 升级 |
+| `wep_wd_mine` | `wep_wd_mine.png` | `wd_mine`, `wd_default`, `WD*` 遥控爆炸物 | `[x]` P0 升级 |
+| `wep_wf_orb` | `wep_wf_orb.png` | `wf_*`, `WF*` 灵力法器/符札 | `[x]` P0 升级 |
+| `wep_compound` | `wep_compound.png` | `w_compound`, `WGK/WCF/WCP/WKF/WKP/WFK/WDG/WDF` 复合武器 | `[x]` P0 升级 |
+| `item_armor` | `item_armor.png` | `DB/DH/DA/DF/DN` 防具 | `[x]` P0 升级 |
+| `item_accessory` | `item_accessory.png` | `A*` 饰品 | `[x]` P0 升级 |
+| `item_heal` | `item_heal.png` | `HH/HS/HB/HR/HM/HT` 及 `PH/PS/PB/PR/PM/PT`（有毒补给伪装为普通补给图标与绿色耐久条，避免泄露下毒信息） | `[x]` P0 升级 |
+| `item_poison` | `item_poison.png` | 独立毒药试剂（`P` / `Y` 类 `毒药` 道具本身） | `[x]` P0 新增 |
+| `item_electronic` | `item_electronic.png` | `EE/EW/ER/U/B*` 移动PC/雷达/天气仪/电池（新增） | `[x]` P0 新增 |
+| `item_potion` | `item_potion.png` | `M*/C*` 强化药/异常解药 | `[x]` P0 升级 |
+| `item_ammo` | `item_ammo.png` | `GB*/GA` 弹药/箭矢 | `[x]` P0 升级 |
+| `item_trap` | `item_trap.png` | `T*/TN/TO` 陷阱（新增） | `[x]` P0 新增 |
+| `item_songcard` | `item_songcard.png` | `ss*` 歌词卡片（新增） | `[x]` P0 新增 |
+| `item_special` | `item_special.png` | `V*/X*/Y*/Z*` 技能书/合成素材/特殊道具 | `[x]` P0 升级 |
+
+### 3.5.2 P0 — 战斗核心微图标、伤病状态、按钮与边框资产（`client/public/assets/ui/`）
+
+| 分类 | 文件路径 (`client/public/assets/ui/`) | 规格 | 接入组件 | 状态 |
+| :--- | :--- | :--- | :--- | :---: |
+| **雷达暗金刻度外环** | `frames/radar_bezel.png` | `512×512` 透明 RGBA | 已保留在资产目录；为增大 Neo 雷达可视面积，HUD 默认改用极简 1px 细边无框放大样式 | `[~]` 备选保留 |
+| **头像暗金切角框 + 方形经验环** | `frames/avatar_frame.png` + SVG 方形进度环 | `256×256` 透明 RGBA + 4 边经验条 | `NeoLeftVitals.vue` 头像外框（四周 LoL 风格方形经验进度条） | `[x]` P0 实装 |
+| **弹窗/面板九宫格边框** | `frames/panel_frame_9slice.svg` | 矢量 9-Slice | `neo.css`（`.neo-modal-frame` / `NeoTeleportModal.vue` / 结算弹窗） | `[x]` P0 实装 |
+| **主 CTA 切角金属按钮** | `buttons/btn_primary_9slice.svg` | 矢量 9-Slice | `neo.css`（`.neo-cta-primary` / `.neo-btn-primary`） | `[x]` P0 实装 |
+| **次级暗钢切角按钮** | `buttons/btn_secondary_9slice.svg` | 矢量 9-Slice | `neo.css`（`.neo-btn-tactical` / 右侧导航轨 / 状态按钮） | `[x]` P0 实装 |
+| **危险/警示切角按钮** | `buttons/btn_danger_9slice.svg` | 矢量 9-Slice | `neo.css`（`.neo-btn-danger`） | `[x]` P0 实装 |
+| **7 系武器系别徽章** | `icons/wep_{wn,wp,wk,wg,wc,wd,wf}.svg` | `24×24` 矢量双色 | `NeoLeftVitals.vue` / `NeoLeftBag.vue` / `UiIcon.vue` | `[x]` P0 实装 |
+| **4 种姿态图标** | `icons/stance_{loot,combat,stealth_defend,heal}.svg` | `24×24` 矢量双色 | `NeoLeftVitals.vue` 姿态切换按钮 | `[x]` P0 实装 |
+| **核心数值图标 (7)** | `icons/stat_{hp,sp,rage,ss,money,kill,reload}.svg` | `24×24` 矢量双色 | `NeoLeftVitals.vue` 数值/资金/击杀/装弹 | `[x]` P0 实装 |
+| **右侧 6 导航双态图标** | `icons/nav_{equip,craft,teleport,skills,shop,team}.svg` | `24×24` 矢量双色 | `NeoRightDock.vue` 折叠轨与 `RightMenu.vue` | `[x]` P0 实装 |
+| **4 部位负伤 + 5 异常图标** | `status/inj_{h,b,a,f}.svg`, `status/ail_{p,u,i,e,w}.svg` | `24×24` 矢量高辨识 | `NeoLeftVitals.vue` / `RightMenu.vue` / `EnemyIntelCard.vue` | `[x]` P0 实装 |
+| **战术人形部位伤势轮廓** | `status/body_silhouette.svg`（组件动态高亮） | 矢量可交互剪影 | `RightMenu.vue` 装备页「部位致伤与异常状态清理」 | `[x]` P0 实装 |
+| **大厅主视觉指挥横幅** | `banners/lobby_hero_banner.jpg` | `1280×440` 暗金战术夜色全景 | `LobbyView.vue` Neo 顶部指挥横幅 | `[x]` 已实装 |
+| **常磐战术终端徽章 Logo** | `banners/logo_dts2d.png` | `256×256` 透明 RGBA | `AppShell.vue` Neo 顶栏 + `LobbyView.vue` 指挥横幅 | `[x]` 已实装 |
+| **历史优胜金杯徽章** | `banners/trophy_win.png` | `192×192` 透明 RGBA | `LobbyView.vue` 终局记录卡 + `StatusPagesView.vue` `/winner` 页 | `[x]` 已实装 |
+| **大厅卡片九宫格边框** | `frames/lobby_card_9slice.svg` | 矢量 9-Slice | `neo.css`（`.neo-card` 全站 Neo 门户卡片） | `[x]` 已实装 |
+| **大厅遥测与栏目微图标 (7)** | `icons/lobby_{zone,shield,alive,online,rooms,guide,archive}.svg` | `24×24` 矢量双色 | `LobbyView.vue` KPI 指标卡、小房间与新手栏 | `[x]` 已实装 |
+
+### 3.5.3 P1 / P2 — 暂缓排期清单（留作后续迭代提醒）
+
+> 以下资产本期按排期**暂缓绘制**，先以清晰文档留档提醒后续推进：
+
+| 资产类别 | 规划路径 | 规划规格与数量 | 接入位置 | 优先级 / 状态 |
+| :--- | :--- | :--- | :--- | :---: |
+| **6 大基础社团纹章** | `client/public/assets/ui/clubs/club_{1..6}.png` | `128×128` 透明 PNG × 6（街头霸王/见敌必斩/黑衣组织/投系/拆弹专家/灵系） | 入场登记、头像旁徽章、技能树头部 | `[ ]` P1 暂缓（待做） |
+| **社团技能槽图标** | `client/public/assets/ui/skills/{skillId}.png` | `64×64` 透明 PNG × ~24（`Shift/E/Z/X/C` 主动/位移/奥义 + 通用技能） | `NeoActionBar.vue` / 技能树卡片 | `[ ]` P1 暂缓（待做） |
+| **气象系统微图标** | `client/public/assets/ui/weather/w_{id}.svg` | `24×24` 矢量 × 10（晴/多云/小雨/暴雨/浓雾/暴雪/雷暴/极光/辐射尘等） | `NeoRightDock.vue` 雷达区天气标签旁 | `[ ]` P1 暂缓（待做） |
+| **自定义战斗准星 Sprite** | `client/public/assets/ui/cursors/reticle_{wg,wc,melee,wd}.png` | `64×64` 透明 PNG × 4 | `renderer.ts` 准星层 | `[ ]` P1 暂缓（待做） |
+| **战局事件 / 结算横幅底纹** | `client/public/assets/ui/banners/banner_{win,dead,combo,duel,ruin}.png` | `720×120` 透明 PNG × 5 | 胜利/阵亡结算弹窗、连斗/死斗/破灭之诗横幅 | `[ ]` P2 暂缓（待做） |
 
 ---
 

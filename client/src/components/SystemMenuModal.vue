@@ -7,8 +7,8 @@
   >
     <div
       data-ui-panel="true"
-      class="dts-panel w-full max-w-[500px] max-h-[92vh] overflow-y-auto p-5 space-y-3.5 border-[#6b768f] bg-[#10141d]/98 shadow-2xl"
-      :class="isNeoUi ? 'neo-hud-frame neo-modal' : ''"
+      class="w-full max-w-[500px] max-h-[92vh] overflow-y-auto p-5 space-y-3.5 shadow-2xl"
+      :class="isNeoUi ? 'neo-frame-9slice' : 'dts-panel border-[#6b768f] bg-[#10141d]/98'"
     >
       <div
         class="flex items-center justify-between border-b pb-2.5"
@@ -185,14 +185,16 @@
       <div class="pt-1 border-t border-[#2c3342]">
         <button
           v-if="!confirmLeave"
-          class="dts-btn w-full py-2 text-xs text-rose-300 border-rose-700/60 hover:border-rose-400"
+          class="w-full py-2 text-[12px] cursor-pointer"
+          :class="isNeoUi ? 'neo-btn-danger' : 'dts-btn text-rose-300 border-rose-700/60 hover:border-rose-400'"
           @click="confirmLeave = true"
         >
           退出本局并返回大厅（彻底放弃当前角色）
         </button>
         <div v-else class="flex items-center gap-2">
           <button
-            class="dts-btn flex-1 py-2 text-xs font-bold bg-rose-950/90 text-rose-200 border-rose-400"
+            class="flex-1 py-2 text-[12px] font-bold cursor-pointer"
+            :class="isNeoUi ? 'neo-btn-danger' : 'dts-btn bg-rose-950/90 text-rose-200 border-rose-400'"
             @click="$emit('leave-room')"
           >
             确认放弃角色并退出本局

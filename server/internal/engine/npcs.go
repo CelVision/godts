@@ -270,7 +270,7 @@ func (w *SimWorld) spawnNpcFromDef(mapID int, def *config.NpcDef, x, y float64) 
 			defStat = 52
 			evolved = true
 		} else {
-			speedMult = 0.85
+			speedMult = 0.50
 			hp = 760
 			att = 52
 			defStat = 38
@@ -770,7 +770,7 @@ func (w *SimWorld) spawnAcrossOpenMaps(def *config.NpcDef, openMaps []int, slotI
 	if def == nil || len(openMaps) == 0 {
 		return
 	}
-	targetMap := openMaps[slotIdx%len(openMaps)]
+	targetMap := -1
 	if preferMap0 {
 		for _, mid := range openMaps {
 			if mid == 0 {
@@ -779,11 +779,19 @@ func (w *SimWorld) spawnAcrossOpenMaps(def *config.NpcDef, openMaps []int, slotI
 			}
 		}
 	}
+	if targetMap < 0 {
+		// Naturally scatter stage NPCs across all eligible open maps (avoiding NoRandomNPC & deepzones for hiding types).
+		if picked, ok := w.randNpcOpenMapLocked(isHiddingNpcType(def.TypeID), true); ok {
+			targetMap = picked
+		} else {
+			targetMap = openMaps[slotIdx%len(openMaps)]
+		}
+	}
 	tz := w.zones[targetMap]
 	if tz == nil {
 		return
 	}
-	sx, sy := w.findSafeSpawn(tz)
+	sx, sy := w.FindOpenActorSpawn(tz)
 	w.spawnNpcFromDef(targetMap, def, sx, sy)
 }
 
@@ -891,7 +899,7 @@ func (w *SimWorld) advanceRestrictionStageLocked(broadcast bool) {
 			w.spawnAcrossOpenMaps(d, openMaps, i+4, false)
 		}
 		if broadcast {
-			w.broadcastGlobalLog("broadcast", fmt.Sprintf("【1禁开启 · 新增禁区: %s｜天气: %s】全息幻象与真职人（1/2 移速）及循环使者已部署！", closedStr, WeatherName(w.Match.WeatherID)))
+			w.broadcastGlobalLog("broadcast", fmt.Sprintf("【1禁开启 · 新增禁区: %s｜天气: %s】全息幻象、真职人（1/2 移速）与妖精幻象已部署至剩余安全区！", closedStr, WeatherName(w.Match.WeatherID)))
 			w.broadcastChatEventLocked("chat_system", "", "", fmt.Sprintf("增加禁区：%s（天气：%s）", closedStr, WeatherName(w.Match.WeatherID)))
 			w.storyPutChatLocked("areaadd20")
 		}
@@ -925,7 +933,7 @@ func (w *SimWorld) advanceRestrictionStageLocked(broadcast bool) {
 			if hd := w.findNpcDef(14, hName); hd != nil {
 				if hName == "风纪委员 静流" {
 					if z33 := w.zones[33]; z33 != nil && !z33.Meta.Restricted {
-						sx, sy := w.findSafeSpawn(z33)
+						sx, sy := w.FindOpenActorSpawn(z33)
 						w.spawnNpcFromDef(33, hd, sx, sy)
 						spawnIdx++
 						continue
@@ -1025,13 +1033,16 @@ func (w *SimWorld) tryEvolveHeroine(target *Actor) bool {
 }
 
 // npcAttackSpeedMult returns the tier-based attack rate ratio relative to player baseline (1.0).
-// Small minions: 20%, Hologram/Artisan/Cycle/Porter: 33%, Tofu/Acg_Xilin: 40%, Heroines/Bosses: 50%.
+// Small minions: 20%, Phase-1 Heroines: 25% (-50% vs Phase-2), Hologram/Artisan/Cycle/Porter: 33%, Tofu/Acg_Xilin: 40%, Evolved Heroines/Bosses: 50%.
 func npcAttackSpeedMult(a *Actor) float64 {
 	if a == nil || !a.IsBot {
 		return 1.0
 	}
 	switch a.NpcType {
-	case 14: // 数据碎片·三女主
+	case 14: // 数据碎片·三女主（一阶段弱小形态攻速降低 50% 至 0.25，二阶段觉醒恢复 0.50）
+		if !a.Evolved {
+			return 0.25
+		}
 		return 0.50
 	case 5, 6: // 杏仁豆腐, 黑幕 Acg_Xilin
 		return 0.40
@@ -1342,9 +1353,9 @@ func (w *SimWorld) driveBot(b *Actor) {
 			aggroR = 15.0
 		}
 	case "boss":
-		if b.NpcType == 14 && !b.Evolved { // Neutral Phase-1 Data-Fragment heroine until approached/hit
-			passiveR = 5.5
-			aggroR = 14.0
+		if b.NpcType == 14 && !b.Evolved { // Neutral Phase-1 Data-Fragment heroine (-30% aggro radius: 5.5->3.85, 14.0->9.8)
+			passiveR = 3.85
+			aggroR = 9.8
 		} else if b.NpcType == 1 { // 无月之影 红暮 using standard NPC AI on sight/provocation
 			passiveR = 11.0
 			aggroR = 18.0
@@ -1490,8 +1501,8 @@ func (w *SimWorld) driveBot(b *Actor) {
 		atkRange = 2.3
 		idealMin, idealMax = 0.9, 1.9
 	case wepKey == "WF":
-		atkRange = 4.3
-		idealMin, idealMax = 2.0, 3.8
+		atkRange = 3.44
+		idealMin, idealMax = 1.6, 3.04
 	case wepKey == "WD":
 		atkRange = 4.5
 		idealMin, idealMax = 2.2, 4.0

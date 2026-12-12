@@ -47,10 +47,10 @@
         <thead>
           <tr>
             <th
-              class="border border-[#334155] bg-[#185138]/75 text-[#eee] font-bold text-center p-0"
+              class="border border-[#334155] bg-[#185138]/75 text-[#eee] font-bold text-center p-0 whitespace-nowrap"
               :class="dense ? 'w-5 h-[18px] text-[9px]' : compact ? 'w-6 h-6 text-[10px]' : 'w-[52px] h-[36px] text-xs'"
             >
-              {{ dense ? '图' : '坐标' }}
+              {{ dense || compact ? '图' : '坐标' }}
             </th>
             <th
               v-for="col in COLS"

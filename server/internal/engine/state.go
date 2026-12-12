@@ -222,6 +222,8 @@ type PlayerRuntime struct {
 	TrapImmuneLeft     float64
 	RadarLeftSec       float64
 	RadarMarkers       []protocol.RadarMarkerView
+	RadarScanSeq       uint64
+	PendingRadarReport *protocol.RadarReportView
 	BgmCombatTag       string
 	BgmCombatMapID     int
 	BgmCombatLeft      float64

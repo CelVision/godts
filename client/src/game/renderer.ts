@@ -18,7 +18,6 @@ import {
   type BiomeId,
   type SpriteRegistry,
 } from './assets';
-import { weaponShortLabel } from './itemMeta';
 import type { ActorView, CombatFloatView, GroundItemView, ObstacleView, ProjectileView, SlashView, SpeechEvent, WorldSnapshot } from './types';
 
 export const MAP_SIZE = 90.0;
@@ -237,6 +236,103 @@ export function wrapDelta(delta: number, size: number): number {
   return delta;
 }
 
+function drawExactCrescentArc(
+  gfx: Graphics,
+  cx: number,
+  cy: number,
+  rPx: number,
+  yaw: number,
+  arcDeg: number,
+  color: number,
+  alpha: number,
+  full: boolean,
+): void {
+  if (rPx <= 4 || arcDeg <= 1 || alpha <= 0.005) return;
+  const half = (arcDeg * 0.5 * Math.PI) / 180;
+  const start = yaw - half;
+  const end = yaw + half;
+  const steps = Math.max(16, Math.round(arcDeg / 4));
+  const maxThick = Math.max(3.6, Math.min(9.0, rPx * 0.095));
+
+  // Tapered hollow crescent polygon hugging strictly inside exact hit edge [start, end] at radius rPx
+  for (let i = 0; i <= steps; i++) {
+    const u = i / steps;
+    const ang = start + u * (end - start);
+    const x = cx + Math.cos(ang) * rPx;
+    const y = cy + Math.sin(ang) * rPx;
+    if (i === 0) gfx.moveTo(x, y);
+    else gfx.lineTo(x, y);
+  }
+  for (let i = steps; i >= 0; i--) {
+    const u = i / steps;
+    const ang = start + u * (end - start);
+    const taper = Math.pow(Math.sin(u * Math.PI), 0.78);
+    const rIn = Math.max(2, rPx - maxThick * taper);
+    gfx.lineTo(cx + Math.cos(ang) * rIn, cy + Math.sin(ang) * rIn);
+  }
+  gfx.closePath().fill({ color, alpha: alpha * (full ? 0.48 : 0.34) });
+
+  // Soft outer luminous halo + razor-sharp exact hit-boundary rim
+  gfx.moveTo(cx + Math.cos(start) * rPx, cy + Math.sin(start) * rPx);
+  gfx.arc(cx, cy, rPx, start, end).stroke({ color, width: full ? 4.0 : 2.6, alpha: alpha * 0.26 });
+  gfx.moveTo(cx + Math.cos(start) * rPx, cy + Math.sin(start) * rPx);
+  gfx.arc(cx, cy, rPx, start, end).stroke({ color: full ? 0xfefce8 : color, width: full ? 1.8 : 1.3, alpha: alpha * 0.95 });
+
+  // Delicate radial cutoff whiskers marking exact +/-half angular boundaries (never fills interior)
+  const tickLen = Math.max(7, Math.min(18, rPx * 0.22));
+  const rTickIn = Math.max(2, rPx - tickLen);
+  for (const ang of [start, end]) {
+    gfx
+      .moveTo(cx + Math.cos(ang) * rTickIn, cy + Math.sin(ang) * rTickIn)
+      .lineTo(cx + Math.cos(ang) * rPx, cy + Math.sin(ang) * rPx);
+  }
+  gfx.stroke({ color, width: full ? 1.4 : 1.1, alpha: alpha * 0.58 });
+}
+
+function drawDashedArc(
+  gfx: Graphics,
+  cx: number,
+  cy: number,
+  rPx: number,
+  yaw: number,
+  arcDeg: number,
+  segments: number,
+  duty: number,
+  stroke: { color: number; width: number; alpha?: number },
+): void {
+  if (rPx <= 3 || arcDeg <= 1 || segments <= 0) return;
+  const half = (arcDeg * 0.5 * Math.PI) / 180;
+  const total = half * 2;
+  const step = total / segments;
+  const span = step * Math.max(0.1, Math.min(0.9, duty));
+  for (let i = 0; i < segments; i++) {
+    const a0 = yaw - half + i * step;
+    gfx.moveTo(cx + Math.cos(a0) * rPx, cy + Math.sin(a0) * rPx);
+    gfx.arc(cx, cy, rPx, a0, a0 + span);
+  }
+  gfx.stroke(stroke);
+}
+
+function drawDashedCircle(
+  gfx: Graphics,
+  cx: number,
+  cy: number,
+  r: number,
+  segments: number,
+  duty: number,
+  stroke: { color: number; width: number; alpha?: number },
+): void {
+  if (r <= 2 || segments <= 0) return;
+  const step = (Math.PI * 2) / segments;
+  const span = step * Math.max(0.1, Math.min(0.9, duty));
+  for (let i = 0; i < segments; i++) {
+    const a0 = i * step;
+    gfx.moveTo(cx + Math.cos(a0) * r, cy + Math.sin(a0) * r);
+    gfx.arc(cx, cy, r, a0, a0 + span);
+  }
+  gfx.stroke(stroke);
+}
+
 function drawArcProgress(
   gfx: Graphics,
   cx: number,
@@ -275,7 +371,7 @@ interface MeleeSwingAnim {
   kind: string;
   subKind: string;
   comboStep: number;
-  startAtMs: number;
+  elapsedMs: number;
   durationMs: number;
   x: number;
   y: number;
@@ -606,7 +702,7 @@ interface SmoothedPos {
 interface BurstVfxAnim {
   id: number;
   kind: 'explosion' | 'splash' | 'ripple';
-  startAtMs: number;
+  elapsedMs: number;
   durationMs: number;
   x: number;
   y: number;
@@ -714,10 +810,16 @@ export class ArenaRenderer {
     vfxExplosionRing: null,
     vfxSplashBurst: null,
     vfxShockRipple: null,
+    aimLobRing: null,
+    aimChargeArc: null,
+    aimScopeLens: null,
+    aimMineRing: null,
+    reticles: {},
     itemIcons: {},
     biomeGrounds: {},
     biomeCovers: {},
     archWalls: {},
+    archPillars: {},
     archFloors: {},
     archProps: {},
     portraits: new Map(),
@@ -732,6 +834,8 @@ export class ArenaRenderer {
   private propLayer = new Container();
   private smokeGfx = new Graphics();
   private mineGfx = new Graphics();
+  private telegraphLayer = new Container();
+  private telegraphGfx = new Graphics();
   private mobilityGfx = new Graphics();
   private corpseLayer = new Container();
   private actorLayer = new Container();
@@ -768,7 +872,9 @@ export class ArenaRenderer {
     label: Text;
   }>();
   private slashAnims = new Map<number, MeleeSwingAnim>();
+  private seenSlashIds = new Map<number, number>();
   private burstAnims = new Map<number, BurstVfxAnim>();
+  private seenBurstIds = new Map<number, number>();
   private mobilityParticles: MobilityParticle[] = [];
   private floatNodes = new Map<number, {
     root: Container;
@@ -823,7 +929,13 @@ export class ArenaRenderer {
   private cursorPxX = -999;
   private cursorPxY = -999;
   private cursorHasPos = false;
+  private cursorReticleVisible = false;
   private reticleGfx = new Graphics();
+  private reticleLayer = new Container();
+  private cursorReticleSprite: Sprite | null = null;
+  private scopeLensSprite: Sprite | null = null;
+  private telegraphSprites: Sprite[] = [];
+  private telegraphSpriteUsed = 0;
   private reticleSpreadPx = 0;
   private reticleSpreadInit = false;
   private reticleLastWepKey = '';
@@ -877,6 +989,8 @@ export class ArenaRenderer {
       this.propLayer,
       this.corpseLayer,
       this.mineGfx,
+      this.telegraphLayer,
+      this.telegraphGfx,
       this.mobilityGfx,
       this.actorLayer,
       this.bushLayer,
@@ -892,14 +1006,78 @@ export class ArenaRenderer {
       this.itemSenseLayer,
       this.ringGfx,
       this.reticleGfx,
+      this.reticleLayer,
     );
 
     this.app.stage.addChild(this.worldLayer);
   }
 
-  destroy(): void {
+  private resetTelegraphFrame(): void {
+    this.telegraphGfx.clear();
+    this.telegraphSpriteUsed = 0;
+  }
+
+  private placeTelegraphSprite(
+    tex: Texture | null,
+    x: number,
+    y: number,
+    diameterPx: number,
+    rotation: number,
+    tint: number,
+    alpha: number,
+    additive = true,
+  ): boolean {
+    if (!tex || diameterPx <= 2 || alpha <= 0.005) return false;
+    let sp = this.telegraphSprites[this.telegraphSpriteUsed];
+    if (!sp) {
+      sp = new Sprite(tex);
+      sp.anchor.set(0.5);
+      this.telegraphLayer.addChild(sp);
+      this.telegraphSprites.push(sp);
+    } else if (sp.texture !== tex) {
+      sp.texture = tex;
+    }
+    sp.visible = true;
+    sp.position.set(x, y);
+    sp.width = diameterPx;
+    sp.height = diameterPx;
+    sp.rotation = rotation;
+    sp.tint = tint;
+    sp.alpha = alpha;
+    sp.blendMode = additive ? 'add' : 'normal';
+    this.telegraphSpriteUsed++;
+    return true;
+  }
+
+  private finalizeTelegraphFrame(): void {
+    for (let i = this.telegraphSpriteUsed; i < this.telegraphSprites.length; i++) {
+      this.telegraphSprites[i].visible = false;
+    }
+  }
+
+  private clearActiveVfxAnims(): void {
+    for (const anim of this.slashAnims.values()) {
+      if (anim.sprite) {
+        this.swingLayer.removeChild(anim.sprite);
+        anim.sprite.destroy();
+      }
+    }
     this.slashAnims.clear();
+    for (const anim of this.burstAnims.values()) {
+      this.fxLayer.removeChild(anim.primary);
+      anim.primary.destroy();
+      if (anim.ring) {
+        this.fxLayer.removeChild(anim.ring);
+        anim.ring.destroy();
+      }
+    }
     this.burstAnims.clear();
+  }
+
+  destroy(): void {
+    this.clearActiveVfxAnims();
+    this.seenSlashIds.clear();
+    this.seenBurstIds.clear();
     this.mobilityParticles = [];
     this.bushSprites.clear();
     this.crateSprites.clear();
@@ -907,6 +1085,10 @@ export class ArenaRenderer {
     this.obstacleDecorSprites.clear();
     this.sceneryTileSprites.clear();
     this.sceneryDecorSprites.clear();
+    this.telegraphSprites = [];
+    this.telegraphSpriteUsed = 0;
+    this.cursorReticleSprite = null;
+    this.scopeLensSprite = null;
     this.clearSpeechBubbles();
     this.fogTex?.destroy(true);
     this.fogTex = null;
@@ -980,6 +1162,13 @@ export class ArenaRenderer {
     this.cursorHasPos = true;
   }
 
+  setCursorReticleVisible(visible: boolean): void {
+    this.cursorReticleVisible = visible;
+    if (!visible && this.cursorReticleSprite) {
+      this.cursorReticleSprite.visible = false;
+    }
+  }
+
   hitTestEnemyAtScreen(clientX: number, clientY: number): ActorView | null {
     const rect = this.app.canvas.getBoundingClientRect();
     const px = clientX - rect.left;
@@ -1020,6 +1209,7 @@ export class ArenaRenderer {
 
     if (snap.mapId !== this.lastMapId) {
       this.lastMapId = snap.mapId;
+      this.clearActiveVfxAnims();
       this.camX = selfX;
       this.camY = selfY;
       this.unwrappedCamX = selfX;
@@ -1075,34 +1265,43 @@ export class ArenaRenderer {
     this.syncCorpses(snap, toScreenX, toScreenY, ppm);
 
     this.mineGfx.clear();
+    this.resetTelegraphFrame();
+    const MINE_RING_RIM = 0.8533;
+    const LOB_RING_RIM = 0.8594;
+
     for (const m of snap.mines ?? []) {
       const mx = toScreenX(m.x);
       const my = toScreenY(m.y);
       const elemCol = (m.elem && ELEM_HEX[m.elem]) || 0xdc2626;
       if (m.armed) {
         if (this.showDebugRings) {
-          this.mineGfx.circle(mx, my, m.radiusM * ppm).stroke({ color: elemCol, width: 1.4, alpha: 0.42 });
+          const rPx = m.radiusM * ppm;
+          if (!this.placeTelegraphSprite(this.reg.aimMineRing, mx, my, (rPx / MINE_RING_RIM) * 2, nowSec * 0.25, elemCol, 0.44, true)) {
+            drawDashedCircle(this.telegraphGfx, mx, my, rPx, 16, 0.55, { color: elemCol, width: 1.2, alpha: 0.36 });
+          }
         }
-        this.mineGfx.circle(mx, my, 9).fill({ color: elemCol, alpha: 0.92 }).stroke({ color: 0xfef08a, width: 2 });
-        this.mineGfx.circle(mx, my, 13).stroke({ color: elemCol, width: 1.4, alpha: 0.55 });
+        this.mineGfx.circle(mx, my, 7.5).fill({ color: elemCol, alpha: 0.9 }).stroke({ color: 0xfef08a, width: 1.6 });
+        this.mineGfx.circle(mx, my, 11.5).stroke({ color: elemCol, width: 1.1, alpha: 0.45 });
       } else {
-        this.mineGfx.circle(mx, my, 10).stroke({ color: elemCol, width: 2, alpha: 0.9 });
-        drawArcProgress(this.mineGfx, mx, my, 14, m.armPct, { color: 0xfde047, width: 2.5 });
+        this.mineGfx.circle(mx, my, 8.5).stroke({ color: elemCol, width: 1.6, alpha: 0.85 });
+        drawArcProgress(this.mineGfx, mx, my, 12.5, m.armPct, { color: 0xfde047, width: 2.2 });
       }
     }
-    // Natural & deployed round traps (1.0m damage diameter / red warning indicator inside discovery radius)
+    // Natural & deployed round traps (hollow crimson bracket ring, zero opaque floor fill)
     for (const tr of snap.traps ?? []) {
       const tx = toScreenX(tr.x);
       const ty = toScreenY(tr.y);
-      const blastPx = Math.max(6, tr.radiusM * ppm);
+      const blastPx = Math.max(8, tr.radiusM * ppm);
+      const pulse = 0.56 + 0.14 * Math.sin(nowSec * 3.6 + tr.id);
+      if (!this.placeTelegraphSprite(this.reg.aimMineRing, tx, ty, (blastPx / MINE_RING_RIM) * 2, -nowSec * 0.35, 0xf87171, pulse, true)) {
+        drawDashedCircle(this.telegraphGfx, tx, ty, blastPx, 8, 0.5, { color: 0xf87171, width: 1.4, alpha: pulse });
+      }
+      // Subtle crisp center trigger diamond
+      const cr = 4.2;
       this.mineGfx
-        .circle(tx, ty, blastPx)
-        .fill({ color: 0xdc2626, alpha: 0.28 })
-        .stroke({ color: 0xf87171, width: 2, alpha: 0.95 });
-      this.mineGfx
-        .circle(tx, ty, Math.max(4, blastPx * 0.45))
-        .fill({ color: 0xef4444, alpha: 0.92 })
-        .stroke({ color: 0xfca5a5, width: 1.2 });
+        .moveTo(tx, ty - cr).lineTo(tx + cr, ty).lineTo(tx, ty + cr).lineTo(tx - cr, ty).closePath()
+        .fill({ color: 0xef4444, alpha: 0.86 })
+        .stroke({ color: 0xfecaca, width: 1.0, alpha: 0.9 });
     }
 
     const renderSelf = { ...snap.self, x: selfX, y: selfY };
@@ -1113,129 +1312,286 @@ export class ArenaRenderer {
     this.vfxGfx.clear();
     const sxSelf = toScreenX(selfX);
     const sySelf = toScreenY(selfY);
+    const selfFootR = Math.max(12, (snap.self.radiusM || 0.42) * ppm);
 
-    // WP charge live attack area & dash trajectory preview
+    // Helper: sleek directional chevron along yaw (used for WP dash & WC straight throw)
+    const drawGuideChevron = (cx: number, cy: number, yaw: number, sizePx: number, color: number, alpha: number, width = 1.6) => {
+      const fx = Math.cos(yaw), fy = Math.sin(yaw);
+      const rx = -fy, ry = fx;
+      const tipX = cx + fx * sizePx * 0.55;
+      const tipY = cy + fy * sizePx * 0.55;
+      const tailX = cx - fx * sizePx * 0.45;
+      const tailY = cy - fy * sizePx * 0.45;
+      this.telegraphGfx
+        .moveTo(tailX + rx * sizePx * 0.72, tailY + ry * sizePx * 0.72)
+        .lineTo(tipX, tipY)
+        .lineTo(tailX - rx * sizePx * 0.72, tailY - ry * sizePx * 0.72)
+        .stroke({ color, width, alpha });
+    };
+
+    // WP charge live attack telegraph (1:1 exact hitbox geometry per subclass, zero opaque interior fills)
     if (snap.self.attackCharging) {
       const pct = Math.max(0, Math.min(1, snap.self.attackChargePct ?? 0));
+      const full = pct >= 0.999;
       const wc = snap.self.weaponClass || '';
       const yaw = snap.self.aimYaw;
-      const previewCol = pct >= 0.999 ? 0xfacc15 : 0xfb923c;
+      const fx = Math.cos(yaw), fy = Math.sin(yaw);
+      const previewCol = full ? 0xfef08a : 0xfbbf24;
+      const pulse = full ? 0.86 + 0.10 * Math.sin(nowSec * 12) : 0.62 + 0.18 * pct;
+
+      // Compact radial charge progress arc hugging player's feet
+      drawArcProgress(this.telegraphGfx, sxSelf, sySelf, selfFootR + 9, pct, {
+        color: previewCol,
+        width: full ? 2.4 : 1.8,
+        alpha: full ? 0.92 : 0.76,
+      });
+
       if (wc === 'wp_heavy_club') {
+        // Exact server melee_rect hitbox: len = (0.30 + 0.70*pct) * 2.4m, width = max(0.45m, 1.4m*(0.30 + 0.70*pct))
         const len = (0.30 + 0.70 * pct) * 2.4 * ppm;
-        const halfW = (0.30 + 0.70 * pct) * 0.7 * ppm;
-        const fx = Math.cos(yaw), fy = Math.sin(yaw);
+        const widthM = Math.max(0.45, 1.4 * (0.30 + 0.70 * pct));
+        const halfW = widthM * 0.5 * ppm;
         const rx = -fy * halfW, ry = fx * halfW;
-        this.vfxGfx
+        const maxLen = 2.4 * ppm;
+        const maxHalfW = 0.7 * ppm;
+        const mrx = -fy * maxHalfW, mry = fx * maxHalfW;
+
+        // Subtle max-charge corner reference ticks while charging (< 100%)
+        if (!full) {
+          const tick = 8;
+          this.telegraphGfx
+            .moveTo(sxSelf + fx * (maxLen - tick) + mrx, sySelf + fy * (maxLen - tick) + mry)
+            .lineTo(sxSelf + fx * maxLen + mrx, sySelf + fy * maxLen + mry)
+            .lineTo(sxSelf + fx * maxLen + mrx * 0.72, sySelf + fy * maxLen + mry * 0.72)
+            .moveTo(sxSelf + fx * (maxLen - tick) - mrx, sySelf + fy * (maxLen - tick) - mry)
+            .lineTo(sxSelf + fx * maxLen - mrx, sySelf + fy * maxLen - mry)
+            .lineTo(sxSelf + fx * maxLen - mrx * 0.72, sySelf + fy * maxLen - mry * 0.72)
+            .stroke({ color: 0xe2e8f0, width: 1.0, alpha: 0.22 });
+        }
+
+        // Exact hollow rectangle rails from origin to len
+        this.telegraphGfx
           .moveTo(sxSelf + rx, sySelf + ry)
           .lineTo(sxSelf + fx * len + rx, sySelf + fy * len + ry)
+          .moveTo(sxSelf - rx, sySelf - ry)
           .lineTo(sxSelf + fx * len - rx, sySelf + fy * len - ry)
-          .lineTo(sxSelf - rx, sySelf - ry)
+          .stroke({ color: previewCol, width: full ? 1.3 : 1.0, alpha: full ? 0.50 : 0.30 });
+
+        // Crisp luminous leading slam edge + corner brackets (pure rectangular silhouette, no circular arc)
+        const capBack = Math.min(12, len * 0.28);
+        this.telegraphGfx
+          .moveTo(sxSelf + fx * len + rx, sySelf + fy * len + ry)
+          .lineTo(sxSelf + fx * len - rx, sySelf + fy * len - ry)
+          .stroke({ color: previewCol, width: full ? 4.6 : 3.0, alpha: pulse * 0.28 });
+        this.telegraphGfx
+          .moveTo(sxSelf + fx * (len - capBack) + rx, sySelf + fy * (len - capBack) + ry)
+          .lineTo(sxSelf + fx * len + rx, sySelf + fy * len + ry)
+          .lineTo(sxSelf + fx * len - rx, sySelf + fy * len - ry)
+          .lineTo(sxSelf + fx * (len - capBack) - rx, sySelf + fy * (len - capBack) - ry)
+          .stroke({ color: full ? 0xfefce8 : previewCol, width: full ? 2.1 : 1.5, alpha: pulse });
+        // Tiny center leading diamond on the slam edge
+        const dr = full ? 3.8 : 2.8;
+        const tipX = sxSelf + fx * len;
+        const tipY = sySelf + fy * len;
+        this.telegraphGfx
+          .moveTo(tipX + fx * dr, tipY + fy * dr)
+          .lineTo(tipX - fy * dr, tipY + fx * dr)
+          .lineTo(tipX - fx * dr, tipY - fy * dr)
+          .lineTo(tipX + fy * dr, tipY - fx * dr)
           .closePath()
-          .fill({ color: previewCol, alpha: 0.22 })
-          .stroke({ color: previewCol, width: 2, alpha: 0.88 });
+          .fill({ color: full ? 0xfefce8 : previewCol, alpha: pulse });
       } else if (wc === 'wp_gauntlet') {
-        const dashPx = (1.5 * pct) * ppm;
-        const ex = sxSelf + Math.cos(yaw) * dashPx;
-        const ey = sySelf + Math.sin(yaw) * dashPx;
-        if (dashPx > 2) {
-          this.vfxGfx.moveTo(sxSelf, sySelf).lineTo(ex, ey).stroke({ color: previewCol, width: 3, alpha: 0.8 });
+        // Exact server melee_dash hitbox:
+        // pct < 0.20 -> no dash, 105-deg 1.35m sector from self
+        // pct >= 0.20 -> dash forward 1.5m*pct (0.85m half-width lane) + 105-deg 1.35m forward sector from dash endpoint
+        const willDash = pct >= 0.20;
+        const dashPx = willDash ? (1.5 * pct) * ppm : 0;
+        const ex = sxSelf + fx * dashPx;
+        const ey = sySelf + fy * dashPx;
+
+        if (willDash && dashPx > 4) {
+          // Subtle dash lane whiskers (0.85m half-width corridor) + animated dash chevrons
+          const laneHalf = 0.65 * ppm;
+          const rx = -fy * laneHalf, ry = fx * laneHalf;
+          this.telegraphGfx
+            .moveTo(sxSelf + rx, sySelf + ry)
+            .lineTo(ex + rx, ey + ry)
+            .moveTo(sxSelf - rx, sySelf - ry)
+            .lineTo(ex - rx, ey - ry)
+            .stroke({ color: previewCol, width: 1.0, alpha: full ? 0.34 : 0.22 });
+
+          const chevCount = dashPx > 32 ? 3 : dashPx > 16 ? 2 : 1;
+          for (let ci = 0; ci < chevCount; ci++) {
+            const u = ((ci + 0.5) / chevCount + ((nowSec * 1.8) % 1) * (1 / chevCount)) % 1;
+            const d = Math.max(selfFootR * 0.6, u * dashPx);
+            if (d < dashPx - 3) {
+              drawGuideChevron(sxSelf + fx * d, sySelf + fy * d, yaw, 5.5, previewCol, 0.54 * (1 - u * 0.3), 1.4);
+            }
+          }
+          // Crisp small diamond marking exact dash landing center
+          const dr = 3.5;
+          this.telegraphGfx
+            .moveTo(ex, ey - dr).lineTo(ex + dr, ey).lineTo(ex, ey + dr).lineTo(ex - dr, ey).closePath()
+            .stroke({ color: previewCol, width: 1.2, alpha: 0.72 });
         }
-        this.vfxGfx.circle(ex, ey, 1.35 * ppm).fill({ color: previewCol, alpha: 0.16 }).stroke({ color: previewCol, width: 2, alpha: 0.9 });
+
+        // Exact 105-degree 1.35m forward strike sector from dash landing point
+        drawExactCrescentArc(this.telegraphGfx, ex, ey, 1.35 * ppm, yaw, 105, previewCol, pulse, full);
       } else if (wc === 'wp_whip') {
+        // Exact server melee_whip hitbox: arcDeg=130, <100% hits inner 0..0.90m, 100% hits outer annulus 0.90m..3.0m
         const half = (130 * 0.5 * Math.PI) / 180;
         const fullR = 3.0 * ppm;
         const nearR = 0.9 * ppm;
-        if (pct < 0.999) {
-          this.vfxGfx.moveTo(sxSelf, sySelf).arc(sxSelf, sySelf, nearR, yaw - half, yaw + half).closePath().fill({ color: 0xfb923c, alpha: 0.26 }).stroke({ color: 0xfb923c, width: 2, alpha: 0.9 });
-          this.vfxGfx.arc(sxSelf, sySelf, fullR, yaw - half, yaw + half).stroke({ color: 0x94a3b8, width: 1.2, alpha: 0.35 });
+        if (!full) {
+          drawExactCrescentArc(this.telegraphGfx, sxSelf, sySelf, nearR, yaw, 130, 0xfb923c, 0.78, false);
+          drawDashedArc(this.telegraphGfx, sxSelf, sySelf, fullR, yaw, 130, 8, 0.48, { color: 0xe2e8f0, width: 1.1, alpha: 0.24 });
         } else {
-          // Outer annular zone illuminated; inner 30% dimmed deadzone
-          this.vfxGfx.moveTo(sxSelf, sySelf).arc(sxSelf, sySelf, nearR, yaw - half, yaw + half).closePath().stroke({ color: 0x64748b, width: 1.5, alpha: 0.55 });
-          this.vfxGfx
-            .moveTo(sxSelf + Math.cos(yaw - half) * nearR, sySelf + Math.sin(yaw - half) * nearR)
-            .lineTo(sxSelf + Math.cos(yaw - half) * fullR, sySelf + Math.sin(yaw - half) * fullR)
-            .arc(sxSelf, sySelf, fullR, yaw - half, yaw + half)
-            .lineTo(sxSelf + Math.cos(yaw + half) * nearR, sySelf + Math.sin(yaw + half) * nearR)
-            .arc(sxSelf, sySelf, nearR, yaw + half, yaw - half, true)
-            .closePath()
-            .fill({ color: 0xfacc15, alpha: 0.28 })
-            .stroke({ color: 0xfacc15, width: 2.5, alpha: 0.95 });
+          drawExactCrescentArc(this.telegraphGfx, sxSelf, sySelf, fullR, yaw, 130, 0xfef08a, pulse, true);
+          drawDashedArc(this.telegraphGfx, sxSelf, sySelf, nearR, yaw, 130, 5, 0.45, { color: 0x94a3b8, width: 1.1, alpha: 0.36 });
+          // Delicate side rays spanning strictly between deadzone nearR and outer fullR at exact +/-65 deg
+          for (const side of [-1, 1]) {
+            const ang = yaw + side * half;
+            this.telegraphGfx
+              .moveTo(sxSelf + Math.cos(ang) * nearR, sySelf + Math.sin(ang) * nearR)
+              .lineTo(sxSelf + Math.cos(ang) * fullR, sySelf + Math.sin(ang) * fullR);
+          }
+          this.telegraphGfx.stroke({ color: 0xfef08a, width: 1.1, alpha: 0.34 });
         }
+      } else if (wc === 'wp_brick') {
+        // Exact server melee_brick hitbox: fixed 1.45m reach, exact 100-deg cone
+        const rng = 1.45 * ppm;
+        drawExactCrescentArc(this.telegraphGfx, sxSelf, sySelf, rng, yaw, 100, previewCol, pulse, full);
+        if (full) {
+          // Subtle outer apex pip indicating 2.0s full-power chase window is primed
+          const tipX = sxSelf + fx * (rng + 5);
+          const tipY = sySelf + fy * (rng + 5);
+          this.telegraphGfx.circle(tipX, tipY, 2.6).fill({ color: 0xfefce8, alpha: pulse });
+        }
+      } else if (wc === 'wp_club') {
+        // Exact server wp_club hitbox: growing (0.30 + 0.70*pct) * 2.2m, exact 115-deg cone
+        const rng = (0.30 + 0.70 * pct) * 2.2 * ppm;
+        if (!full) {
+          drawDashedArc(this.telegraphGfx, sxSelf, sySelf, 2.2 * ppm, yaw, 115, 7, 0.44, { color: 0xe2e8f0, width: 1.0, alpha: 0.18 });
+        }
+        drawExactCrescentArc(this.telegraphGfx, sxSelf, sySelf, rng, yaw, 115, previewCol, pulse, full);
       } else {
-        const isBrick = wc === 'wp_brick';
-        const rng = isBrick ? 1.45 * ppm : (0.30 + 0.70 * pct) * 2.2 * ppm;
-        const half = ((isBrick ? 100 : 115) * 0.5 * Math.PI) / 180;
-        this.vfxGfx.moveTo(sxSelf, sySelf).arc(sxSelf, sySelf, rng, yaw - half, yaw + half).closePath().fill({ color: previewCol, alpha: 0.22 }).stroke({ color: previewCol, width: 2.2, alpha: 0.9 });
+        // Fallback wp_default: 2.0m reach, 105-deg cone
+        drawExactCrescentArc(this.telegraphGfx, sxSelf, sySelf, 2.0 * ppm, yaw, 105, previewCol, pulse, full);
       }
     }
 
-    // WC reverse slingshot aim preview while holding left-click / J
+    // WC reverse slingshot aim guidance (ultra-clean low-obstruction tactical design, zero solid boxes/lines)
     if (snap.self.aimingThrow) {
       const pullDist = snap.self.aimDistM ?? 4.0;
+      const yaw = snap.self.aimYaw;
+      const fx = Math.cos(yaw), fy = Math.sin(yaw);
       const isLob = snap.self.weaponClass === 'wc_lob';
       const targetDist = isLob ? Math.max(1.8, Math.min(12.0, pullDist * 2.0)) : 11.5;
-      const backX = sxSelf - Math.cos(snap.self.aimYaw) * pullDist * ppm;
-      const backY = sySelf - Math.sin(snap.self.aimYaw) * pullDist * ppm;
-      this.vfxGfx.moveTo(backX, backY).lineTo(sxSelf, sySelf).stroke({ color: 0xfde047, width: 1.5, alpha: 0.55 });
-      this.vfxGfx.circle(backX, backY, 4).stroke({ color: 0xfde047, width: 1.5, alpha: 0.7 });
 
-      const tx = wrapCoord(selfX + Math.cos(snap.self.aimYaw) * targetDist, MAP_SIZE);
-      const ty = wrapCoord(selfY + Math.sin(snap.self.aimYaw) * targetDist, MAP_SIZE);
-      const ex = toScreenX(tx);
-      const ey = toScreenY(ty);
+      // 1. Delicate beaded pullback tension anchor (behind player, fading out cleanly)
+      const pullPx = Math.min(pullDist * ppm, 5.5 * ppm);
+      const backX = sxSelf - fx * pullPx;
+      const backY = sySelf - fy * pullPx;
+      const beadCount = 4;
+      for (let bi = 1; bi <= beadCount; bi++) {
+        const u = bi / (beadCount + 1);
+        const bx = sxSelf - fx * (pullPx * u);
+        const by = sySelf - fy * (pullPx * u);
+        this.telegraphGfx
+          .circle(bx, by, 1.4 + u * 0.9)
+          .fill({ color: 0xfde68a, alpha: 0.18 + u * 0.26 });
+      }
+      // Crisp tiny antique-gold diamond anchor at pullback grip
+      const gr = 4.6;
+      this.telegraphGfx
+        .moveTo(backX, backY - gr).lineTo(backX + gr, backY).lineTo(backX, backY + gr).lineTo(backX - gr, backY).closePath()
+        .stroke({ color: 0xfde68a, width: 1.3, alpha: 0.68 });
+
       if (isLob) {
-        // Linear ground track shadow + overhead parabolic throw arc into landing zone
-        const distWorld = Math.max(1.8, targetDist);
-        const peakHPx = Math.max(1.5, Math.min(3.8, distWorld * 0.30)) * ppm;
+        // 2a. Lobbed throw: sparse luminous arc pearls + hollow ornamental landing reticle (zero opaque fill/rails!)
+        const tx = wrapCoord(selfX + fx * targetDist, MAP_SIZE);
+        const ty = wrapCoord(selfY + fy * targetDist, MAP_SIZE);
+        const ex = toScreenX(tx);
+        const ey = toScreenY(ty);
+        const peakHPx = Math.max(1.4, Math.min(3.4, targetDist * 0.26)) * ppm;
         const dx = ex - sxSelf;
         const dy = ey - sySelf;
-        this.vfxGfx.moveTo(sxSelf, sySelf).lineTo(ex, ey).stroke({ color: 0x020617, width: 4.5, alpha: 0.42 });
-        this.vfxGfx.moveTo(sxSelf, sySelf).lineTo(ex, ey).stroke({ color: 0xfb923c, width: 1.4, alpha: 0.42 });
-        const segs = 16;
-        for (let si = 0; si <= segs; si++) {
-          const u = si / segs;
+        const pearlCount = Math.max(5, Math.min(9, Math.round(targetDist * 0.85)));
+        const phaseShift = (nowSec * 1.15) % 1;
+        for (let pi = 0; pi < pearlCount; pi++) {
+          const u = (pi + 0.35 + phaseShift * 0.65) / (pearlCount + 0.4);
+          if (u <= 0.08 || u >= 0.95) continue;
           const ax = sxSelf + dx * u;
           const ay = sySelf + dy * u - 4 * u * (1 - u) * peakHPx;
-          if (si === 0) this.vfxGfx.moveTo(ax, ay);
-          else this.vfxGfx.lineTo(ax, ay);
+          const arcWeight = Math.sin(u * Math.PI);
+          const pr = 1.6 + arcWeight * 1.4;
+          const pAlpha = 0.20 + arcWeight * 0.38;
+          this.vfxGfx.circle(ax, ay, pr + 1.4).fill({ color: 0xf59e0b, alpha: pAlpha * 0.32 });
+          this.vfxGfx.circle(ax, ay, pr).fill({ color: 0xfef3c7, alpha: pAlpha });
         }
-        this.vfxGfx.stroke({ color: 0xfde047, width: 2.2, alpha: 0.85 });
-        this.vfxGfx.circle(ex, ey, 1.8 * ppm).fill({ color: 0xf97316, alpha: 0.16 }).stroke({ color: 0xfb923c, width: 2, alpha: 0.9 });
-        this.vfxGfx.circle(ex, ey, 4).fill({ color: 0xfef08a });
-      } else {
-        const fx = Math.cos(snap.self.aimYaw), fy = Math.sin(snap.self.aimYaw);
-        const halfW = 0.42 * ppm;
-        const rx = -fy * halfW, ry = fx * halfW;
-        const lenPx = targetDist * ppm;
-        this.vfxGfx
-          .moveTo(sxSelf + rx, sySelf + ry)
-          .lineTo(sxSelf + fx * lenPx + rx, sySelf + fy * lenPx + ry)
-          .lineTo(sxSelf + fx * lenPx - rx, sySelf + fy * lenPx - ry)
-          .lineTo(sxSelf - rx, sySelf - ry)
-          .closePath()
-          .fill({ color: 0xfb923c, alpha: 0.12 })
-          .stroke({ color: 0xfde047, width: 1.6, alpha: 0.72 });
-      }
-    }
 
-    // WJ telescope scope circle visual indicator
-    if ((snap.self.scopeFogRadiusM ?? 0) > 0.1 && this.cursorHasPos) {
-      const scR = (snap.self.scopeFogRadiusM ?? 1.0) * ppm;
-      this.vfxGfx.circle(this.cursorPxX, this.cursorPxY, scR).stroke({ color: 0x38bdf8, width: 1.6, alpha: 0.8 });
-      this.vfxGfx
-        .moveTo(this.cursorPxX - 6, this.cursorPxY)
-        .lineTo(this.cursorPxX + 6, this.cursorPxY)
-        .moveTo(this.cursorPxX, this.cursorPxY - 6)
-        .lineTo(this.cursorPxX, this.cursorPxY + 6)
-        .stroke({ color: 0x38bdf8, width: 1.2, alpha: 0.75 });
+        // Hollow ornate golden landing ring centered on exact 1.8m splash boundary
+        const splashR = 1.8 * ppm;
+        const ringAlpha = 0.72 + 0.12 * Math.sin(nowSec * 5.0);
+        if (!this.placeTelegraphSprite(this.reg.aimLobRing, ex, ey, (splashR / LOB_RING_RIM) * 2, nowSec * 0.55, 0xfde68a, ringAlpha, true)) {
+          drawDashedCircle(this.telegraphGfx, ex, ey, splashR, 16, 0.58, { color: 0xfbbf24, width: 1.5, alpha: ringAlpha });
+        }
+        // Subtle crisp center impact pip
+        this.telegraphGfx
+          .circle(ex, ey, 2.3)
+          .fill({ color: 0xfef9c3, alpha: 0.88 });
+      } else {
+        // 2b. Flat/Card throw: sleek compact tapered ray + 3 flowing forward chevrons (NO giant 11.5m filled box!)
+        const guideLenPx = Math.min(4.8, targetDist) * ppm;
+        const startPx = selfFootR + 7;
+        const raySegs = 6;
+        for (let si = 0; si < raySegs; si++) {
+          const u0 = si / raySegs;
+          const u1 = (si + 1) / raySegs;
+          const d0 = startPx + (guideLenPx - startPx) * u0;
+          const d1 = startPx + (guideLenPx - startPx) * u1;
+          const fade = (1 - u0) * (1 - u0);
+          this.telegraphGfx
+            .moveTo(sxSelf + fx * d0, sySelf + fy * d0)
+            .lineTo(sxSelf + fx * d1, sySelf + fy * d1)
+            .stroke({ color: 0xfde68a, width: 1.4 - u0 * 0.5, alpha: 0.44 * fade });
+        }
+        // Whisper-fine muzzle lane whiskers near player showing throw corridor width
+        const rx = -fy * (0.28 * ppm);
+        const ry = fx * (0.28 * ppm);
+        const w0 = startPx + 4;
+        const w1 = Math.min(guideLenPx * 0.48, startPx + 1.7 * ppm);
+        if (w1 > w0 + 4) {
+          this.telegraphGfx
+            .moveTo(sxSelf + fx * w0 + rx, sySelf + fy * w0 + ry)
+            .lineTo(sxSelf + fx * w1 + rx, sySelf + fy * w1 + ry)
+            .moveTo(sxSelf + fx * w0 - rx, sySelf + fy * w0 - ry)
+            .lineTo(sxSelf + fx * w1 - rx, sySelf + fy * w1 - ry)
+            .stroke({ color: 0xfbbf24, width: 1.0, alpha: 0.22 });
+        }
+        // 3 graceful forward chevrons drifting smoothly along throw axis
+        const flow = (nowSec * 1.45) % 1;
+        for (let ci = 0; ci < 3; ci++) {
+          const u = ((ci + flow) / 3);
+          const distPx = startPx + u * (guideLenPx - startPx);
+          const edgeFade = Math.sin(u * Math.PI);
+          drawGuideChevron(
+            sxSelf + fx * distPx,
+            sySelf + fy * distPx,
+            yaw,
+            6.5 - u * 1.4,
+            0xfef08a,
+            0.68 * edgeFade,
+            1.6,
+          );
+        }
+      }
     }
 
     for (const p of snap.projectiles ?? []) {
       const px = toScreenX(p.x);
       const py = toScreenY(p.y);
       if (p.lobbed && p.targetX !== undefined && p.targetY !== undefined) {
-        const sx0 = toScreenX(p.startX ?? p.x);
-        const sy0 = toScreenY(p.startY ?? p.y);
         const tx = toScreenX(p.targetX);
         const ty = toScreenY(p.targetY);
         const prog = Math.max(0, Math.min(1, p.arcProgress ?? 0.5));
@@ -1244,51 +1600,50 @@ export class ArenaRenderer {
         const heightFrac = 4 * prog * (1 - prog);
         const elevPx = heightFrac * peakHPx;
 
-        // 1. Linear ground path shadow indicating true ground track
-        this.vfxGfx.moveTo(sx0, sy0).lineTo(tx, ty).stroke({ color: 0x020617, width: 4.0, alpha: 0.36 });
-        this.vfxGfx.moveTo(sx0, sy0).lineTo(tx, ty).stroke({ color: 0xfb923c, width: 1.2, alpha: 0.35 });
-
-        // 2. Parabolic trajectory curve arching over ground shadow
-        const segs = 14;
-        const dx = tx - sx0;
-        const dy = ty - sy0;
-        for (let si = 0; si <= segs; si++) {
-          const u = si / segs;
-          const ax = sx0 + dx * u;
-          const ay = sy0 + dy * u - 4 * u * (1 - u) * peakHPx;
-          if (si === 0) this.vfxGfx.moveTo(ax, ay);
-          else this.vfxGfx.lineTo(ax, ay);
-        }
-        this.vfxGfx.stroke({ color: 0xfde047, width: 1.8, alpha: 0.52 });
-
-        // 3. Moving ground shadow directly below the elevated projectile
+        // 1. Clean moving elliptical ground shadow directly below the elevated projectile (zero trajectory spaghetti)
         const shadowRx = Math.max(4, (7.5 - 3.0 * heightFrac) * (ppm / BASE_PPM));
-        this.vfxGfx.ellipse(px, py, shadowRx, shadowRx * 0.52).fill({ color: 0x020617, alpha: 0.55 });
+        this.telegraphGfx.ellipse(px, py, shadowRx, shadowRx * 0.52).fill({ color: 0x020617, alpha: 0.48 });
 
-        // 4. Landing splash zone indicator + elevated projectile sprite
+        // 2. Refined hollow landing ring (focuses cleanly as projectile descends)
         if (p.landRadiusM) {
-          this.vfxGfx.circle(tx, ty, p.landRadiusM * ppm).fill({ color: 0xf97316, alpha: 0.10 }).stroke({ color: 0xfb923c, width: 1.6, alpha: 0.65 });
+          const rPx = p.landRadiusM * ppm;
+          const ringAlpha = 0.26 + prog * 0.46;
+          if (!this.placeTelegraphSprite(this.reg.aimLobRing, tx, ty, (rPx / LOB_RING_RIM) * 2, nowSec * 0.9 + p.id, 0xfb923c, ringAlpha, true)) {
+            drawDashedCircle(this.telegraphGfx, tx, ty, rPx, 12, 0.55, { color: 0xfb923c, width: 1.4, alpha: ringAlpha });
+          }
+          // Delicate shrinking inner countdown ring showing imminent impact
+          const innerR = Math.max(3, rPx * (1 - prog * 0.85));
+          this.telegraphGfx.circle(tx, ty, innerR).stroke({ color: 0xfef08a, width: 1.0, alpha: 0.16 + prog * 0.34 });
         }
         drawStyledProjectileFX(this.vfxGfx, p, px, py - elevPx, ppm, nowSec);
       } else {
         drawStyledProjectileFX(this.vfxGfx, p, px, py, ppm, nowSec);
         if ((p.kind === 'thrown' || p.kind === 'cannon' || p.kind === 'wf_orb') && p.targetX !== undefined && p.targetY !== undefined && p.landRadiusM) {
-          const ringCol = p.kind === 'cannon' ? 0xef4444 : 0xfb923c;
-          this.vfxGfx.circle(toScreenX(p.targetX), toScreenY(p.targetY), p.landRadiusM * ppm).stroke({ color: ringCol, width: 1.6, alpha: 0.5 });
+          const ringCol = p.kind === 'cannon' ? 0xf87171 : 0xfbbf24;
+          const rPx = p.landRadiusM * ppm;
+          const tx = toScreenX(p.targetX);
+          const ty = toScreenY(p.targetY);
+          if (!this.placeTelegraphSprite(this.reg.aimLobRing, tx, ty, (rPx / LOB_RING_RIM) * 2, nowSec * 0.8 + p.id, ringCol, 0.46, true)) {
+            drawDashedCircle(this.telegraphGfx, tx, ty, rPx, 12, 0.5, { color: ringCol, width: 1.3, alpha: 0.42 });
+          }
         }
       }
     }
+    this.finalizeTelegraphFrame();
 
     const actorScreenPos = new Map<number, { sx: number; sy: number }>();
     for (const sa of this.lastScreenActors) {
       actorScreenPos.set(sa.actor.id, { sx: sa.sx, sy: sa.sy });
     }
 
+    const activeSnapSlashIds = new Set<number>();
     for (const s of snap.slashes ?? []) {
+      activeSnapSlashIds.add(s.id);
       const sx = toScreenX(s.x);
       const sy = toScreenY(s.y);
       if (s.kind === 'explosion' || s.kind === 'mini_explosion' || s.kind === 'WC_land' || s.kind === 'wf_charge' || s.kind === 'song_ring') {
-        if (!this.burstAnims.has(s.id)) {
+        if (!this.burstAnims.has(s.id) && !this.seenBurstIds.has(s.id)) {
+          this.seenBurstIds.set(s.id, nowMs);
           const isLargeExp = s.kind === 'explosion';
           const isSplash = s.kind === 'mini_explosion' || s.kind === 'WC_land';
           const isRipple = s.kind === 'song_ring' || s.kind === 'wf_charge';
@@ -1323,7 +1678,7 @@ export class ArenaRenderer {
             this.burstAnims.set(s.id, {
               id: s.id,
               kind: isLargeExp ? 'explosion' : isSplash ? 'splash' : 'ripple',
-              startAtMs: nowMs,
+              elapsedMs: 0,
               durationMs: durMs,
               x: s.x,
               y: s.y,
@@ -1347,7 +1702,8 @@ export class ArenaRenderer {
         this.vfxGfx.beginPath();
       } else if (s.kind === 'WK' || s.kind === 'WP' || s.kind === 'WN' || s.kind === 'gunbutt') {
         let anim = this.slashAnims.get(s.id);
-        if (!anim) {
+        if (!anim && !this.seenSlashIds.has(s.id)) {
+          this.seenSlashIds.set(s.id, nowMs);
           const tex = resolveSwingWeaponTexture(this.reg, s.subKind, s.kind);
           let spr: Sprite | undefined;
           if (tex && s.kind !== 'WN' && s.subKind !== 'wn_unarmed') {
@@ -1355,14 +1711,15 @@ export class ArenaRenderer {
             spr.visible = false;
             this.swingLayer.addChild(spr);
           }
+          const nominalMs = s.subKind === 'wp_heavy_club' || s.kind === 'gunbutt' ? 260 : 220;
           anim = {
             id: s.id,
             ownerId: s.ownerId,
             kind: s.kind,
             subKind: s.subKind || '',
             comboStep: s.comboStep ?? 1,
-            startAtMs: nowMs,
-            durationMs: Math.max(200, Math.round((s.ttl || 0.22) * 1000)),
+            elapsedMs: 0,
+            durationMs: Math.max(nominalMs, Math.round((s.ttl || 0.22) * 1000)),
             x: s.x,
             y: s.y,
             yaw: s.yaw,
@@ -1374,35 +1731,55 @@ export class ArenaRenderer {
             sprite: spr,
           };
           this.slashAnims.set(s.id, anim);
-        } else {
+        } else if (anim) {
           anim.x = s.x;
           anim.y = s.y;
         }
       }
     }
 
+    // Prune expired dedupe IDs once absent from active snapshots and animations
+    if (this.seenSlashIds.size > 64) {
+      for (const [id, seenAt] of this.seenSlashIds.entries()) {
+        if (nowMs - seenAt > 5000 && !activeSnapSlashIds.has(id) && !this.slashAnims.has(id)) {
+          this.seenSlashIds.delete(id);
+        }
+      }
+    }
+    if (this.seenBurstIds.size > 64) {
+      for (const [id, seenAt] of this.seenBurstIds.entries()) {
+        if (nowMs - seenAt > 5000 && !activeSnapSlashIds.has(id) && !this.burstAnims.has(id)) {
+          this.seenBurstIds.delete(id);
+        }
+      }
+    }
+
+    // Step animation clocks with bounded dt so brief frame hitches never snap/skip swings
+    const animDtMs = Math.min(45, clampedDt * 1000);
+
     // Drive all active melee & gun-butt swing controllers smoothly at 60fps
     for (const [id, anim] of this.slashAnims.entries()) {
-      const elapsed = nowMs - anim.startAtMs;
-      if (elapsed >= anim.durationMs) {
+      const p = Math.max(0, Math.min(1, anim.elapsedMs / anim.durationMs));
+      const ownerPos = actorScreenPos.get(anim.ownerId);
+      const ox = ownerPos ? ownerPos.sx : toScreenX(anim.x);
+      const oy = ownerPos ? ownerPos.sy : toScreenY(anim.y);
+      renderMeleeSwingAnim(this.vfxGfx, anim, p, ox, oy, ppm);
+      anim.elapsedMs += animDtMs;
+      if (anim.elapsedMs >= anim.durationMs) {
         if (anim.sprite) {
           this.swingLayer.removeChild(anim.sprite);
           anim.sprite.destroy();
         }
         this.slashAnims.delete(id);
-        continue;
       }
-      const p = Math.max(0, Math.min(1, elapsed / anim.durationMs));
-      const ownerPos = actorScreenPos.get(anim.ownerId);
-      const ox = ownerPos ? ownerPos.sx : toScreenX(anim.x);
-      const oy = ownerPos ? ownerPos.sy : toScreenY(anim.y);
-      renderMeleeSwingAnim(this.vfxGfx, anim, p, ox, oy, ppm);
     }
 
     // Drive animated explosion fireball, shockwave, splash, and ripple sprites cleanly at 60fps
     for (const [id, anim] of this.burstAnims.entries()) {
-      const elapsed = nowMs - anim.startAtMs;
-      if (elapsed >= anim.durationMs) {
+      const p = Math.max(0, Math.min(1, anim.elapsedMs / anim.durationMs));
+      renderBurstVfxAnim(anim, p, toScreenX(anim.x), toScreenY(anim.y), ppm);
+      anim.elapsedMs += animDtMs;
+      if (anim.elapsedMs >= anim.durationMs) {
         this.fxLayer.removeChild(anim.primary);
         anim.primary.destroy();
         if (anim.ring) {
@@ -1410,10 +1787,7 @@ export class ArenaRenderer {
           anim.ring.destroy();
         }
         this.burstAnims.delete(id);
-        continue;
       }
-      const p = Math.max(0, Math.min(1, elapsed / anim.durationMs));
-      renderBurstVfxAnim(anim, p, toScreenX(anim.x), toScreenY(anim.y), ppm);
     }
     this.syncCombatFloats(snap.combatFloats ?? [], toScreenX, toScreenY);
     this.syncSpeechBubbles(snap.mapId, toScreenX, toScreenY);
@@ -1432,23 +1806,24 @@ export class ArenaRenderer {
     if (this.showDebugRings) {
       const sx = toScreenX(selfX);
       const sy = toScreenY(selfY);
-      this.ringGfx.circle(sx, sy, snap.self.enemyVisionM * ppm).stroke({ color: 0x38bdf8, width: 1.2, alpha: 0.35 });
-      this.ringGfx.circle(sx, sy, snap.self.itemSenseM * ppm).stroke({ color: 0x98fb98, width: 1, alpha: 0.25 });
+      // Refined segmented tactical telemetry rings (low visual weight, never obscuring terrain)
+      drawDashedCircle(this.ringGfx, sx, sy, snap.self.enemyVisionM * ppm, 36, 0.42, { color: 0x7dd3fc, width: 1.0, alpha: 0.24 });
+      drawDashedCircle(this.ringGfx, sx, sy, snap.self.itemSenseM * ppm, 24, 0.36, { color: 0x98fb98, width: 1.0, alpha: 0.20 });
       if (snap.self.detectRadiusM > 0) {
-        this.ringGfx.circle(sx, sy, snap.self.detectRadiusM * ppm).stroke({
-          color: snap.self.stealth ? 0xa3e635 : 0xfacc15,
-          width: 1.5,
-          alpha: snap.self.stealth ? 0.65 : 0.3,
+        drawDashedCircle(this.ringGfx, sx, sy, snap.self.detectRadiusM * ppm, 20, 0.48, {
+          color: snap.self.stealth ? 0xa3e635 : 0xe5c17b,
+          width: 1.1,
+          alpha: snap.self.stealth ? 0.44 : 0.22,
         });
       }
       const trapR = snap.self.trapDetectRadiusM ?? 1.3;
-      this.ringGfx.circle(sx, sy, trapR * ppm).stroke({
-        color: trapR >= 2.5 ? 0xf97316 : 0xf87171,
-        width: trapR >= 2.5 ? 1.5 : 1.0,
-        alpha: trapR >= 2.5 ? 0.55 : 0.28,
+      drawDashedCircle(this.ringGfx, sx, sy, trapR * ppm, 12, 0.45, {
+        color: trapR >= 2.5 ? 0xfb923c : 0xf87171,
+        width: trapR >= 2.5 ? 1.2 : 1.0,
+        alpha: trapR >= 2.5 ? 0.38 : 0.24,
       });
     }
-    this.drawReticle(snap, dtSec);
+    this.drawReticle(snap, dtSec, nowSec, ppm);
   }
 
   private renderFog(
@@ -1600,6 +1975,37 @@ export class ArenaRenderer {
             const ocx = wrapDelta(ob.x + ob.w * 0.5 - selfX, MAP_SIZE);
             const ocy = wrapDelta(ob.y + ob.h * 0.5 - selfY, MAP_SIZE);
             if (Math.hypot(ocx, ocy) > maxRangeM + Math.max(ob.w, ob.h)) continue;
+            if (ob.kind === 'pillar') {
+              const ccx = half + ocx * ppm * scale;
+              const ccy = half + ocy * ppm * scale;
+              const cr = Math.min(ob.w, ob.h) * 0.46 * ppm * scale;
+              const dx = ccx - half;
+              const dy = ccy - half;
+              const dist = Math.hypot(dx, dy);
+              if (dist > cr + 1) {
+                // Cast a clean tangent umbra strictly behind the circular pillar cap
+                const ux = dx / dist;
+                const uy = dy / dist;
+                const tx = -uy * cr;
+                const ty = ux * cr;
+                const ax = ccx + tx;
+                const ay = ccy + ty;
+                const bx = ccx - tx;
+                const by = ccy - ty;
+                const la = Math.hypot(ax - half, ay - half) || 1;
+                const lb = Math.hypot(bx - half, by - half) || 1;
+                ctx.beginPath();
+                ctx.moveTo(ax, ay);
+                ctx.lineTo(half + ((ax - half) / la) * projDist, half + ((ay - half) / la) * projDist);
+                ctx.lineTo(half + ((bx - half) / lb) * projDist, half + ((by - half) / lb) * projDist);
+                ctx.lineTo(bx, by);
+                ctx.arc(ccx, ccy, cr, Math.atan2(by - ccy, bx - ccx), Math.atan2(ay - ccy, ax - ccx), false);
+                ctx.closePath();
+                ctx.fill();
+              }
+              continue;
+            }
+
             const px0 = half + (ocx - ob.w * 0.5) * ppm * scale;
             const px1 = half + (ocx + ob.w * 0.5) * ppm * scale;
             const py0 = half + (ocy - ob.h * 0.5) * ppm * scale;
@@ -1660,7 +2066,7 @@ export class ArenaRenderer {
           const rad = Math.min(ow, oh) * 0.48;
           this.wallCapGfx
             .circle(sx + ow * 0.5, sy + oh * 0.5, rad)
-            .stroke({ color: 0xe2e8f0, width: 1.4, alpha: 0.42 });
+            .stroke({ color: 0xe2e8f0, width: 1.0, alpha: 0.16 });
         } else {
           const rimCol = ob.style === 'scifi_bulkhead' ? 0x22d3ee : ob.style === 'shrine_wall' ? 0xf87171 : 0x94a3b8;
           this.wallCapGfx
@@ -1702,75 +2108,156 @@ export class ArenaRenderer {
     }
   }
 
-  private drawReticle(snap: WorldSnapshot, dtSec: number): void {
+  private drawReticle(snap: WorldSnapshot, dtSec: number, nowSec: number, ppm: number): void {
     this.reticleGfx.clear();
     const self = snap.self;
-    const wk = self.weaponKey;
-    if (!this.cursorHasPos || !self.alive || (wk !== 'WG' && wk !== 'WJ')) {
+    const wk = self.weaponKey || 'WN';
+
+    if (!this.cursorHasPos || !self.alive) {
       this.reticleSpreadInit = false;
       this.reticleLastWepKey = wk;
+      if (this.cursorReticleSprite) this.cursorReticleSprite.visible = false;
+      if (this.scopeLensSprite) this.scopeLensSprite.visible = false;
       return;
-    }
-
-    const maxDeg = Math.max(1, self.gunMaxSpreadDeg ?? (wk === 'WJ' ? 34 : 20));
-    const curDeg = Math.max(0, self.gunSpreadDeg ?? (wk === 'WJ' ? maxDeg : 15));
-    const ratio = Math.max(0, Math.min(1, curDeg / maxDeg));
-    const outerR = Math.max(22, Math.min(34, 16 + maxDeg * 0.55));
-    const targetR = ratio <= 0.01 ? 2.5 : Math.max(3, outerR * ratio);
-
-    if (!this.reticleSpreadInit || this.reticleLastWepKey !== wk) {
-      this.reticleSpreadPx = targetR;
-      this.reticleSpreadInit = true;
-      this.reticleLastWepKey = wk;
-    } else {
-      const alpha = 1 - Math.exp(-22 * Math.max(0.001, Math.min(0.1, dtSec)));
-      this.reticleSpreadPx += (targetR - this.reticleSpreadPx) * alpha;
     }
 
     const cx = this.cursorPxX;
     const cy = this.cursorPxY;
-    const spreadR = Math.max(2.5, Math.min(outerR + 2, this.reticleSpreadPx));
-    const locked = ratio <= 0.02;
 
-    this.reticleGfx
-      .circle(cx, cy, outerR)
-      .stroke({ color: 0xe2e8f0, width: 1.2, alpha: 0.30 });
+    // 1. WJ optical scope lens bezel above fog (crystal-clear hollow center)
+    const scopeR = (self.scopeFogRadiusM ?? 0) > 0.1 ? (self.scopeFogRadiusM ?? 1.0) * ppm : 0;
+    if (scopeR > 4) {
+      const SCOPE_LENS_RIM = 0.8437;
+      if (this.reg.aimScopeLens) {
+        if (!this.scopeLensSprite) {
+          this.scopeLensSprite = new Sprite(this.reg.aimScopeLens);
+          this.scopeLensSprite.anchor.set(0.5);
+          this.scopeLensSprite.blendMode = 'add';
+          this.reticleLayer.addChild(this.scopeLensSprite);
+        } else if (this.scopeLensSprite.texture !== this.reg.aimScopeLens) {
+          this.scopeLensSprite.texture = this.reg.aimScopeLens;
+        }
+        const dia = (scopeR / SCOPE_LENS_RIM) * 2;
+        this.scopeLensSprite.visible = true;
+        this.scopeLensSprite.position.set(cx, cy);
+        this.scopeLensSprite.width = dia;
+        this.scopeLensSprite.height = dia;
+        this.scopeLensSprite.rotation = 0;
+        this.scopeLensSprite.alpha = 0.78;
+      } else {
+        drawDashedCircle(this.reticleGfx, cx, cy, scopeR, 24, 0.55, { color: 0x7dd3fc, width: 1.2, alpha: 0.65 });
+      }
+    } else if (this.scopeLensSprite) {
+      this.scopeLensSprite.visible = false;
+    }
 
-    const tIn = outerR - 5;
-    const tOut = outerR + 6;
-    this.reticleGfx
-      .moveTo(cx - tOut, cy).lineTo(cx - tIn, cy)
-      .moveTo(cx + tIn, cy).lineTo(cx + tOut, cy)
-      .moveTo(cx, cy - tOut).lineTo(cx, cy - tIn)
-      .moveTo(cx, cy + tIn).lineTo(cx, cy + tOut)
-      .stroke({ color: 0x020617, width: 3.2, alpha: 0.55 });
-    this.reticleGfx
-      .moveTo(cx - tOut, cy).lineTo(cx - tIn, cy)
-      .moveTo(cx + tIn, cy).lineTo(cx + tOut, cy)
-      .moveTo(cx, cy - tOut).lineTo(cx, cy - tIn)
-      .moveTo(cx, cy + tIn).lineTo(cx, cy + tOut)
-      .stroke({ color: 0xf8fafc, width: 1.5, alpha: 0.88 });
+    if (!this.cursorReticleVisible) {
+      if (this.cursorReticleSprite) this.cursorReticleSprite.visible = false;
+      return;
+    }
 
-    // Dynamic red spread convergence ring (outer edge while moving -> center dot when standing focused)
-    this.reticleGfx
-      .circle(cx, cy, spreadR)
-      .stroke({
-        color: locked ? 0xf87171 : 0xef4444,
-        width: locked ? 2.0 : 1.8,
-        alpha: locked ? 0.95 : 0.88,
-      });
+    const showCursorSprite = (tex: Texture | undefined, sizePx: number, rotation = 0, tint = 0xffffff, alpha = 0.94): boolean => {
+      if (!tex) {
+        if (this.cursorReticleSprite) this.cursorReticleSprite.visible = false;
+        return false;
+      }
+      if (!this.cursorReticleSprite) {
+        this.cursorReticleSprite = new Sprite(tex);
+        this.cursorReticleSprite.anchor.set(0.5);
+        this.reticleLayer.addChild(this.cursorReticleSprite);
+      } else if (this.cursorReticleSprite.texture !== tex) {
+        this.cursorReticleSprite.texture = tex;
+      }
+      this.cursorReticleSprite.visible = true;
+      this.cursorReticleSprite.position.set(cx, cy);
+      this.cursorReticleSprite.width = sizePx;
+      this.cursorReticleSprite.height = sizePx;
+      this.cursorReticleSprite.rotation = rotation;
+      this.cursorReticleSprite.tint = tint;
+      this.cursorReticleSprite.alpha = alpha;
+      return true;
+    };
 
-    this.reticleGfx
-      .circle(cx, cy, 3.2)
-      .fill({ color: 0x020617, alpha: 0.72 });
-    this.reticleGfx
-      .circle(cx, cy, 2.0)
-      .fill({ color: locked ? 0xef4444 : 0xf8fafc, alpha: 0.98 });
+    // 2. Weapon-tailored precision tactical cursor reticles
+    if (wk === 'WG' || wk === 'WJ') {
+      const maxDeg = Math.max(1, self.gunMaxSpreadDeg ?? (wk === 'WJ' ? 34 : 20));
+      const curDeg = Math.max(0, self.gunSpreadDeg ?? (wk === 'WJ' ? maxDeg : 15));
+      const ratio = Math.max(0, Math.min(1, curDeg / maxDeg));
+      const outerR = Math.max(20, Math.min(30, 15 + maxDeg * 0.48));
+      const targetR = ratio <= 0.01 ? 2.5 : Math.max(3, outerR * ratio);
 
-    if (self.reloadLeft > 0) {
-      this.reticleGfx
-        .circle(cx, cy, outerR * 0.52)
-        .stroke({ color: 0xfacc15, width: 1.5, alpha: 0.7 });
+      if (!this.reticleSpreadInit || this.reticleLastWepKey !== wk) {
+        this.reticleSpreadPx = targetR;
+        this.reticleSpreadInit = true;
+        this.reticleLastWepKey = wk;
+      } else {
+        const lerp = 1 - Math.exp(-22 * Math.max(0.001, Math.min(0.1, dtSec)));
+        this.reticleSpreadPx += (targetR - this.reticleSpreadPx) * lerp;
+      }
+
+      const spreadR = Math.max(2.5, Math.min(outerR + 2, this.reticleSpreadPx));
+      const locked = ratio <= 0.025;
+
+      const hasSpr = showCursorSprite(this.reg.reticles.wg, outerR * 2.55, 0, locked ? 0xfef9c3 : 0xffffff, 0.92);
+      if (!hasSpr) {
+        this.reticleGfx.circle(cx, cy, outerR).stroke({ color: 0xe5c17b, width: 1.1, alpha: 0.4 });
+      }
+
+      // Dynamic spread indicator: 4 delicate converging quadrant arcs (clean & airy, never heavy solid circle)
+      const spreadCol = locked ? 0x98fb98 : 0xf87171;
+      if (spreadR > 5.5) {
+        for (let k = 0; k < 4; k++) {
+          const a0 = k * (Math.PI * 0.5) + 0.28;
+          const a1 = (k + 1) * (Math.PI * 0.5) - 0.28;
+          this.reticleGfx
+            .moveTo(cx + Math.cos(a0) * spreadR, cy + Math.sin(a0) * spreadR)
+            .arc(cx, cy, spreadR, a0, a1);
+        }
+        this.reticleGfx.stroke({ color: spreadCol, width: locked ? 1.8 : 1.5, alpha: locked ? 0.92 : 0.82 });
+      }
+
+      // Crisp micro center pip
+      this.reticleGfx.circle(cx, cy, 2.8).fill({ color: 0x020617, alpha: 0.68 });
+      this.reticleGfx.circle(cx, cy, 1.7).fill({ color: locked ? 0x98fb98 : 0xf8fafc, alpha: 0.98 });
+
+      if (self.reloadLeft > 0) {
+        const relPct = Math.max(0, Math.min(1, 1 - self.reloadLeft / 1.8));
+        drawArcProgress(this.reticleGfx, cx, cy, outerR * 0.62, relPct, { color: 0xfacc15, width: 1.8, alpha: 0.85 });
+      }
+      return;
+    }
+
+    this.reticleSpreadInit = false;
+    this.reticleLastWepKey = wk;
+
+    if (wk === 'WC') {
+      const aiming = Boolean(self.aimingThrow);
+      const size = aiming ? 34 : 38;
+      const rot = aiming ? Math.PI * 0.25 + Math.sin(nowSec * 6) * 0.04 : 0;
+      const tint = aiming ? 0xfef08a : 0xffffff;
+      if (!showCursorSprite(this.reg.reticles.wc, size, rot, tint, aiming ? 0.96 : 0.88)) {
+        this.reticleGfx.circle(cx, cy, 5).stroke({ color: 0xfde68a, width: 1.3, alpha: 0.85 });
+      }
+    } else if (wk === 'WD') {
+      const hasArmed = (self.armedMines ?? 0) > 0;
+      const rot = hasArmed ? Math.sin(nowSec * 2.4) * 0.08 : 0;
+      const tint = hasArmed ? 0xfef08a : 0xffffff;
+      if (!showCursorSprite(this.reg.reticles.wd, 36, rot, tint, 0.90)) {
+        this.reticleGfx.circle(cx, cy, 5).stroke({ color: 0xfb923c, width: 1.3, alpha: 0.85 });
+      }
+    } else if (wk === 'WF') {
+      if (!showCursorSprite(this.reg.reticles.wf, 38, nowSec * 0.42, 0xffffff, 0.90)) {
+        this.reticleGfx.circle(cx, cy, 5).stroke({ color: 0x67e8f9, width: 1.3, alpha: 0.85 });
+      }
+    } else {
+      // WK / WP / WN: directional melee crescent reticle pointing toward aimYaw
+      const charging = Boolean(self.attackCharging);
+      const full = (self.attackChargePct ?? 0) >= 0.999;
+      const size = charging ? (full ? 42 : 38) : 36;
+      const tint = full ? 0xfef08a : charging ? 0xfbbf24 : 0xffffff;
+      if (!showCursorSprite(this.reg.reticles.melee, size, self.aimYaw, tint, charging ? 0.96 : 0.88)) {
+        this.reticleGfx.circle(cx, cy, 4).stroke({ color: 0x98fb98, width: 1.4, alpha: 0.85 });
+      }
     }
   }
 
@@ -1905,16 +2392,28 @@ export class ArenaRenderer {
         }
         case 'water_pond': {
           const isIce = sc.style === 'ice';
-          const rx = sw * 0.48;
-          const ry = sh * 0.46;
+          const waterTex = this.reg.archFloors.water;
+          if (waterTex) {
+            syncFloorTileSprite(sc.id, waterTex, sx, sy, sw, sh, isIce ? 0xbae6fd : 0xffffff, isIce ? 0.88 : 0.94);
+            const sp = this.sceneryTileSprites.get(sc.id);
+            if (sp && !isIce) {
+              sp.tilePosition.set(Math.sin(nowSec * 0.45 + sc.x) * 8, Math.cos(nowSec * 0.35 + sc.y) * 6);
+            }
+          } else {
+            this.sceneryGfx
+              .roundRect(sx, sy, sw, sh, 4)
+              .fill({ color: isIce ? 0x1e3a5f : 0x0c4a6e, alpha: 0.88 });
+          }
+          // Rectangular stone basin rim matching the exact rectangular water footprint
           this.sceneryGfx
-            .ellipse(cx, cy, rx, ry)
-            .fill({ color: isIce ? 0x1e3a5f : 0x0c4a6e, alpha: 0.86 })
+            .roundRect(sx, sy, sw, sh, 4)
             .stroke({ color: isIce ? 0xbae6fd : 0x38bdf8, width: 2.2, alpha: 0.65 });
-          const pulse = 0.68 + Math.sin(nowSec * 2.1 + sc.x) * 0.04;
-          this.sceneryGfx
-            .ellipse(cx, cy, rx * pulse, ry * pulse)
-            .stroke({ color: isIce ? 0xe0f2fe : 0x7dd3fc, width: 1.2, alpha: 0.32 });
+          if (sw > 12 && sh > 12) {
+            const inset = 4 + Math.sin(nowSec * 1.9 + sc.x) * 1.2;
+            this.sceneryGfx
+              .roundRect(sx + inset, sy + inset, sw - inset * 2, sh - inset * 2, 3)
+              .stroke({ color: isIce ? 0xe0f2fe : 0x7dd3fc, width: 1.1, alpha: 0.28 });
+          }
           break;
         }
         case 'flower_bed': {
@@ -2196,15 +2695,59 @@ export class ArenaRenderer {
               .fill({ color: 0x94a3b8 });
           }
         } else {
-          const fill = ob.style === 'shrine_pillar' ? 0x991b1b : ob.style === 'grave_monolith' ? 0x57534e : 0x475569;
-          const rim = ob.style === 'shrine_pillar' ? 0xfbbf24 : ob.style === 'moonless_wall' ? 0x2dd4bf : 0xcbd5e1;
-          this.obstacleGfx
-            .circle(cx, cy, rad)
-            .fill({ color: fill, alpha: 0.95 })
-            .stroke({ color: 0x020617, width: 2 });
-          this.obstacleGfx
-            .circle(cx, cy, rad * 0.62)
-            .stroke({ color: rim, width: 1.5, alpha: 0.65 });
+          let pillarTex: Texture | undefined;
+          switch (ob.style) {
+            case 'shrine_pillar':
+              pillarTex = this.reg.archPillars.shrine;
+              break;
+            case 'grave_monolith':
+              pillarTex = this.reg.archPillars.grave;
+              break;
+            case 'moonless_wall':
+              pillarTex = this.reg.archPillars.moonless;
+              break;
+            case 'stone':
+              pillarTex = this.reg.archPillars.stone;
+              break;
+            default:
+              pillarTex =
+                this.currentBiomeId === 'shrine_eastern'
+                  ? this.reg.archPillars.shrine
+                  : this.currentBiomeId === 'wasteland_grave'
+                    ? this.reg.archPillars.grave
+                    : this.currentBiomeId === 'moonless'
+                      ? this.reg.archPillars.moonless
+                      : this.reg.archPillars.stone;
+              break;
+          }
+          if (!pillarTex) {
+            pillarTex = this.reg.archPillars.stone ?? this.reg.archPillars.moonless;
+          }
+          if (pillarTex) {
+            activeObsDecor.add(ob.id);
+            let sp = this.obstacleDecorSprites.get(ob.id);
+            if (!sp) {
+              sp = new Sprite(pillarTex);
+              sp.anchor.set(0.5);
+              this.propLayer.addChild(sp);
+              this.obstacleDecorSprites.set(ob.id, sp);
+            } else if (sp.texture !== pillarTex) {
+              sp.texture = pillarTex;
+            }
+            sp.position.set(cx, cy);
+            sp.width = rad * 2.18;
+            sp.height = rad * 2.18;
+          } else {
+            const fill = ob.style === 'shrine_pillar' ? 0x991b1b : ob.style === 'grave_monolith' ? 0x57534e : 0x475569;
+            const rim = ob.style === 'shrine_pillar' ? 0xfbbf24 : ob.style === 'moonless_wall' ? 0x2dd4bf : 0xcbd5e1;
+            this.obstacleGfx
+              .circle(cx, cy, rad)
+              .fill({ color: fill, alpha: 0.95 })
+              .stroke({ color: 0x020617, width: 2 });
+            this.obstacleGfx
+              .circle(cx, cy, rad * 0.62)
+              .stroke({ color: rim, width: 1.5, alpha: 0.65 });
+          }
         }
         continue;
       }
@@ -2265,18 +2808,44 @@ export class ArenaRenderer {
         continue;
       }
 
-      // Standard tactical cover (rendered with subtle shadow + biome cover texture)
+      // Standard tactical cover (rendered with soft rounded shadow + style/biome transparent cover texture)
+      let obCoverTex = coverTex;
+      switch (ob.style) {
+        case 'school_desk':
+          obCoverTex = this.reg.biomeCovers.school_urban ?? coverTex;
+          break;
+        case 'forest_stone':
+          obCoverTex = this.reg.biomeCovers.daisy_forest ?? coverTex;
+          break;
+        case 'shrine_pillar':
+          obCoverTex = this.reg.biomeCovers.shrine_eastern ?? coverTex;
+          break;
+        case 'scifi_unit':
+          obCoverTex = this.reg.biomeCovers.scifi_facility ?? coverTex;
+          break;
+        case 'snow_bench':
+          obCoverTex = this.reg.biomeCovers.snow_frost ?? coverTex;
+          break;
+        case 'grave_monolith':
+          obCoverTex = this.reg.biomeCovers.wasteland_grave ?? coverTex;
+          break;
+        case 'moonless_wall':
+        case 'crate':
+          obCoverTex = this.reg.biomeCovers.moonless ?? this.reg.coverCrate ?? coverTex;
+          break;
+      }
+      const shadowRad = Math.min(ow, oh) * 0.22;
       this.obstacleGfx
-        .rect(sx + 3, sy + 4, ow, oh)
-        .fill({ color: 0x020617, alpha: 0.34 });
+        .roundRect(sx + 4, sy + 5, Math.max(4, ow - 2), Math.max(4, oh - 2), shadowRad)
+        .fill({ color: 0x020617, alpha: 0.26 });
       activeCrates.add(ob.id);
       let sp = this.crateSprites.get(ob.id);
       if (!sp) {
-        sp = coverTex ? new Sprite(coverTex) : new Sprite();
+        sp = obCoverTex ? new Sprite(obCoverTex) : new Sprite();
         this.propLayer.addChild(sp);
         this.crateSprites.set(ob.id, sp);
-      } else if (coverTex && sp.texture !== coverTex) {
-        sp.texture = coverTex;
+      } else if (obCoverTex && sp.texture !== obCoverTex) {
+        sp.texture = obCoverTex;
       }
       sp.position.set(sx, sy);
       sp.width = ow;
@@ -2329,9 +2898,9 @@ export class ArenaRenderer {
       const cx = b.x + b.w * 0.5;
       const cy = b.y + b.h * 0.5;
       sp.position.set(toScreenX(cx), toScreenY(cy));
-      // Slight 1.18x feathered overhang aligns serrated grass blades cleanly with stealth footprint
-      sp.width = b.w * ppm * 1.18;
-      sp.height = b.h * ppm * 1.18;
+      // Tight 1.04x leafy blade overhang aligns rectangular foliage edges with the rectangular stealth hitbox
+      sp.width = b.w * ppm * 1.04;
+      sp.height = b.h * ppm * 1.04;
       const selfInside = selfX >= b.x && selfX <= b.x + b.w && selfY >= b.y && selfY <= b.y + b.h;
       sp.alpha = selfInside ? 0.44 : 0.90;
     }
@@ -2695,9 +3264,16 @@ export class ArenaRenderer {
         drawArcProgress(node.ring, 0, 0, radiusPx + 8, a.channelPct ?? 0, { color: 0x34d399, width: 3 });
       }
 
-      const nx = Math.cos(a.aimYaw) * (radiusPx + 5);
-      const ny = Math.sin(a.aimYaw) * (radiusPx + 5);
-      node.ring.moveTo(Math.cos(a.aimYaw) * (radiusPx - 2), Math.sin(a.aimYaw) * (radiusPx - 2)).lineTo(nx, ny).stroke({ color: 0xfef08a, width: 2.5 });
+      // Sleek directional wedge pip hugging the avatar rim (replaces blunt raw stick)
+      const tipR = radiusPx + 8.5;
+      const baseR = radiusPx + 2.2;
+      const spreadAng = 0.22;
+      node.ring
+        .moveTo(Math.cos(a.aimYaw) * tipR, Math.sin(a.aimYaw) * tipR)
+        .lineTo(Math.cos(a.aimYaw - spreadAng) * baseR, Math.sin(a.aimYaw - spreadAng) * baseR)
+        .lineTo(Math.cos(a.aimYaw + spreadAng) * baseR, Math.sin(a.aimYaw + spreadAng) * baseR)
+        .closePath()
+        .fill({ color: a.id === selfId ? 0xfef08a : 0xe2e8f0, alpha: a.id === selfId ? 0.92 : 0.72 });
 
       if (a.stunned) {
         node.ring.circle(0, 0, radiusPx + 6).stroke({ color: 0xfacc15, width: 2 });
@@ -2739,8 +3315,8 @@ export class ArenaRenderer {
 
       node.label.position.set(0, barY - 3);
       const tierPrefix = isMate ? '[队]' : a.tier === 'boss' ? '★' : a.tier === 'artisan' ? '◆' : a.tier === 'hologram' ? '◈' : '';
-      const roleTag = a.isBot && a.npcTypeName ? a.npcTypeName : weaponShortLabel(a.weaponKey);
-      node.label.text = `${tierPrefix}${a.name} [${roleTag}]`;
+      const npcRoleTag = a.isBot && a.npcTypeName ? ` [${a.npcTypeName}]` : '';
+      node.label.text = `${tierPrefix}${a.name}${npcRoleTag}`;
 
       const shortSt = formatShortStatus(a);
       node.statusLabel.position.set(0, radiusPx + 4);
@@ -2866,15 +3442,16 @@ export class ArenaRenderer {
         }
         const label = new Text({
           text: it.name,
+          resolution: Math.min(2, window.devicePixelRatio || 1),
           style: new TextStyle({
             fontFamily: 'Microsoft YaHei, Tahoma, sans-serif',
-            fontSize: 12,
+            fontSize: 9.5,
             fill: col,
-            stroke: { color: 0x020617, width: 3 },
+            stroke: { color: 0x020617, width: 2 },
           }),
         });
         label.anchor.set(0.5, 1);
-        label.position.set(0, -15);
+        label.position.set(0, -13);
         root.addChild(aura);
         if (sprite) root.addChild(sprite);
         root.addChild(label);

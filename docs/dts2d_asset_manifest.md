@@ -164,6 +164,18 @@
 | **大厅卡片九宫格边框** | `frames/lobby_card_9slice.svg` | 矢量 9-Slice | `neo.css`（`.neo-card` 全站 Neo 门户卡片） | `[x]` 已实装 |
 | **大厅遥测与栏目微图标 (7)** | `icons/lobby_{zone,shield,alive,online,rooms,guide,archive}.svg` | `24×24` 矢量双色 | `LobbyView.vue` KPI 指标卡、小房间与新手栏 | `[x]` 已实装 |
 
+### 3.5.4 Neo 写实调查卷宗大厅资产（`client/public/assets/ui/dossier/`、`assets/fonts/`、`img/story/`）
+完整视觉与排版规范参见 [`docs/neo_dossier_ui_design_system.md`](file:///c:/inetpub/wwwroot/docs/neo_dossier_ui_design_system.md)。
+
+| 资产类别 | 文件路径 (`client/public/...`) | 规格 / 用途 | 接入位置 | 状态 |
+| :--- | :--- | :--- | :--- | :---: |
+| **牛皮纸档案袋纹理** | `assets/ui/dossier/kraft_tile.webp` | `512×512` 无缝 WebP，档案袋底板与右上标签页底纹 | `neo.css`（`.neo-dossier-folder-back` / `-tab`） | `[x]` 已实装 |
+| **暖色棉质档案纸纹理** | `assets/ui/dossier/paper_tile.webp` | `512×512` 无缝 WebP，调查报告纸页与名片底纹 | `neo.css`（`.neo-dossier-paper` / `-idcard`） | `[x]` 已实装 |
+| **金龙徽记铅笔草稿水印** | `assets/ui/dossier/crimsong_pencil.webp` | 仅取 `crimsong.png` 上方龙虎图案的淡石墨侧涂草稿 | `AppShell.vue`（报告纸右下角 `330px` 乘算水印） | `[x]` 已实装 |
+| **金龙通讯社原始徽记** | `img/story/crimsong.png` | 原版金龙通讯社龙虎徽记原图 | `client/public/img/story/` 随包分发归档 | `[x]` 已实装 |
+| **风格化加拿大 Loonie 硬币** | `assets/ui/dossier/loonie_stylized.webp` | `184×184` 透明背景复古青铜金质感 1 加元硬币 | `AppShell.vue`（档案袋外左下角案头静物） | `[x]` 已实装 |
+| **原版像素全量字体 (3)** | `assets/fonts/{VonwaonBitmap-16px,fusion-pixel-12px-proportional-zh_hans,fusion-pixel-10px-proportional-zh_hans}.woff2` | 完整 `.woff2` 像素刊头/时空帧字体 | `neo.css` `@font-face` | `[x]` 已实装 |
+
 ### 3.5.3 P1 / P2 — 暂缓排期清单（留作后续迭代提醒）
 
 > 以下资产本期按排期**暂缓绘制**，先以清晰文档留档提醒后续推进：

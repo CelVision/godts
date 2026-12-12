@@ -183,7 +183,7 @@ func (s *Server) handleLobbyOverview(w http.ResponseWriter, r *http.Request) {
 		}
 	}
 	writeJSON(w, http.StatusOK, map[string]any{
-		"version":       "ACFUN大逃杀2D v0.2.0-beta.5",
+		"version":       "ACFUN大逃杀2D v0.2.0-beta.6",
 		"adminNotice":   s.Rooms.AdminNotice(),
 		"rooms":         s.Rooms.ListRooms(),
 		"recentMatches": recent,

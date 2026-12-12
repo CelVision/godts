@@ -1,9 +1,230 @@
 <template>
   <!-- ====================================================================
-       NEO MODE: Sticky Frosted Tactical Topbar + Tokiwa Noir Shell
+       NEO LOBBY DOSSIER MODE: PB.gif Backdrop + Kraft Folder + Printed Paper
        ==================================================================== -->
   <div
-    v-if="isNeoUi"
+    v-if="isNeoUi && path === '/'"
+    class="neo-dossier-desk"
+    :style="{ backgroundImage: `url('${pbBgUrl}')` }"
+  >
+    <div class="neo-dossier-folder-wrap">
+      <div class="neo-dossier-folder-tab">CASE FILE // TS-104B6</div>
+      <div class="neo-dossier-folder-back" aria-hidden="true"></div>
+      <div class="neo-dossier-stack-a" aria-hidden="true"></div>
+      <div class="neo-dossier-stack-b" aria-hidden="true"></div>
+
+      <!-- Brass Archival Eyelet & Red Twine on Left Folder Spine -->
+      <svg class="neo-dossier-eyelet" viewBox="0 0 24 62" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <defs>
+          <radialGradient id="neo-dossier-brass-grad" cx="35%" cy="30%" r="70%">
+            <stop offset="0%" stop-color="#fef08a" />
+            <stop offset="45%" stop-color="#ca8a04" />
+            <stop offset="100%" stop-color="#713f12" />
+          </radialGradient>
+        </defs>
+        <circle cx="12" cy="14" r="9" fill="url(#neo-dossier-brass-grad)" stroke="#422006" stroke-width="1" />
+        <circle cx="12" cy="14" r="3.5" fill="#422006" />
+        <path d="M12 18 C14 34, 8 46, 13 58" stroke="#991b1b" stroke-width="2" stroke-linecap="round" />
+      </svg>
+
+      <!-- Curled corner drop shadow -->
+      <div class="neo-dossier-curl-shadow" aria-hidden="true"></div>
+
+      <!-- Printed Report Sheet -->
+      <article class="neo-dossier-paper">
+        <img
+          class="neo-dossier-pencil-watermark"
+          src="/assets/ui/dossier/crimsong_pencil.webp"
+          alt=""
+          aria-hidden="true"
+        />
+
+        <header class="neo-dossier-topbar">
+          <div class="flex items-center gap-2.5 flex-wrap">
+            <a
+              href="/"
+              class="!text-[#1e1b18] hover:!no-underline flex items-center gap-2"
+              @click.prevent="go('/')"
+            >
+              <strong style="font-family: var(--dossier-font-head); font-size: 19px; letter-spacing: 0.04em;">
+                ACFUN大逃杀 2D
+              </strong>
+            </a>
+          </div>
+
+          <nav class="hidden md:flex items-center gap-3.5 neo-dossier-nav flex-wrap" aria-label="主导航">
+            <a href="/" class="is-active" @click.prevent="go('/')">首页</a>
+            <a href="/entry" @click.prevent="go('/entry')">进入游戏</a>
+            <a href="/map" @click.prevent="go('/map')">战场地图</a>
+            <a href="/news" @click.prevent="go('/news')">进行状况</a>
+            <a href="/alive" @click.prevent="go('/alive')">当前幸存</a>
+            <a href="/winner" @click.prevent="go('/winner')">历史优胜</a>
+            <a href="/rank" @click.prevent="go('/rank')">排行榜</a>
+
+            <div class="drop">
+              <a href="/help/intro" @click.prevent="go('/help/intro')">游戏帮助 ▾</a>
+              <div class="dropdown-menu">
+                <a href="/help/intro" @click.prevent="go('/help/intro')">玩法介绍 / 社团操作</a>
+                <a href="/help/mix" @click.prevent="go('/help/mix')">合成表一览</a>
+                <a href="/help/map" @click.prevent="go('/help/map')">地图百科与刷新</a>
+                <a href="/help/npc" @click.prevent="go('/help/npc')">NPC 图鉴</a>
+                <a href="/help/items" @click.prevent="go('/help/items')">道具商店图鉴</a>
+                <a href="/help/calculator" @click.prevent="go('/help/calculator')">伤害计算器</a>
+              </div>
+            </div>
+
+            <div class="drop">
+              <a href="/vnworld" @click.prevent="go('/vnworld')">幻想世界 ▾</a>
+              <div class="dropdown-menu">
+                <a href="/vnworld" @click.prevent="go('/vnworld')">空想梦境</a>
+                <a href="/record" @click.prevent="go('/record')">战局录像回放</a>
+              </div>
+            </div>
+
+            <a href="/admin" @click.prevent="go('/admin')">游戏管理</a>
+            <a
+              v-if="user?.role === 'admin'"
+              href="/dev"
+              class="!text-[#991b1b] font-bold"
+              @click.prevent="go('/dev')"
+            >开发工坊</a>
+          </nav>
+
+          <div class="flex items-center gap-2.5 shrink-0 text-[12px]">
+            <button
+              v-if="activeSession"
+              type="button"
+              class="neo-dossier-btn !h-7 !border-[#b91c1c] !text-[#991b1b] !bg-[#fef2f2]"
+              @click="$emit('resume-game')"
+            >
+              回到游戏 ({{ formatAfkCountdown(activeSession.disconnectLeftSec) }})
+            </button>
+            <span class="hidden sm:inline font-mono tabular-nums text-[#4c463d]">{{ dossierClockStr }}</span>
+            <button
+              type="button"
+              class="neo-dossier-btn !h-7 !px-2 !text-[11px]"
+              title="切换回经典网页排版"
+              @click="setUiTheme('classic')"
+            >
+              经典版
+            </button>
+            <div class="md:hidden">
+              <button
+                type="button"
+                class="neo-dossier-btn !h-7 !px-2"
+                aria-label="展开导航菜单"
+                @click="mobileNavOpen = !mobileNavOpen"
+              >
+                {{ mobileNavOpen ? '✕' : '☰' }}
+              </button>
+            </div>
+          </div>
+        </header>
+
+        <!-- Mobile Dossier Drawer -->
+        <div
+          v-if="mobileNavOpen"
+          class="md:hidden mb-4 p-2.5 border border-[#23201c] bg-[#efeae0] grid grid-cols-3 gap-1.5"
+        >
+          <button type="button" class="neo-dossier-btn" @click="goMobile('/')">首页</button>
+          <button type="button" class="neo-dossier-btn" @click="goMobile('/entry')">进入游戏</button>
+          <button type="button" class="neo-dossier-btn" @click="goMobile('/map')">战场地图</button>
+          <button type="button" class="neo-dossier-btn" @click="goMobile('/news')">进行状况</button>
+          <button type="button" class="neo-dossier-btn" @click="goMobile('/alive')">当前幸存</button>
+          <button type="button" class="neo-dossier-btn" @click="goMobile('/winner')">历史优胜</button>
+          <button type="button" class="neo-dossier-btn" @click="goMobile('/rank')">排行榜</button>
+          <button type="button" class="neo-dossier-btn" @click="goMobile('/help/intro')">游戏帮助</button>
+          <button v-if="user" type="button" class="neo-dossier-btn" @click="goMobile('/profile')">个人档案</button>
+          <button v-else type="button" class="neo-dossier-btn" @click="goMobile('/register')">账号注册</button>
+          <button type="button" class="neo-dossier-btn" @click="goMobile('/vnworld')">幻想世界</button>
+          <button type="button" class="neo-dossier-btn" @click="goMobile('/record')">录像回放</button>
+          <button type="button" class="neo-dossier-btn" @click="goMobile('/admin')">游戏管理</button>
+          <button v-if="user?.role === 'admin'" type="button" class="neo-dossier-btn" @click="goMobile('/dev')">开发工坊</button>
+        </div>
+
+        <main>
+          <slot />
+        </main>
+
+        <footer class="neo-dossier-footer flex flex-wrap items-start justify-between gap-4">
+          <div class="space-y-1 max-w-[680px]">
+            <div class="flex flex-wrap items-center gap-2 leading-relaxed">
+              <a href="https://creativecommons.org/licenses/by-sa/3.0/" target="_blank" rel="noopener" class="shrink-0">
+                <img :src="ccBadgeUrl" alt="CC BY-SA 3.0" style="height: 22px;" />
+              </a>
+              <span>
+                ACFUN大逃杀或常磐大逃杀之源代码遵循 知识共享 署名-相同方式共享 3.0 协议；游戏背景、剧情及原创角色设定遵循 知识共享 署名-非商业性使用-相同方式共享 3.0 协议。
+              </span>
+            </div>
+            <div class="text-[#766d60] flex flex-wrap gap-x-3 gap-y-1">
+              <span>部分图像资源采用了 JewelSaviorFREE 免费素材</span>
+              <a href="https://amarillonmc.github.io/Settings/" target="_blank" rel="noopener">世界观设定集 ↗</a>
+              <a href="https://bbs.brdts.online/" target="_blank" rel="noopener">官方讨论区 ↗</a>
+              <a href="https://bbs.brdts.online/?thread-2.htm" target="_blank" rel="noopener">常磐大逃杀鸣谢页面 ↗</a>
+              <a href="https://afdian.com/@brdts" target="_blank" rel="noopener">无名机关爱发电 ↗</a>
+            </div>
+          </div>
+
+          <div class="text-right font-mono text-[11px] text-[#4d463c] space-y-0.5 shrink-0">
+            <div>DTS-2D by <a href="https://amarillonmc.github.io/" target="_blank" rel="noopener">无名机关</a></div>
+            <div>生存游戏 - BRA简体版 V3.0.2</div>
+            <div>BRU (Battle Royale Ultimate) V0.22</div>
+          </div>
+        </footer>
+      </article>
+
+      <!-- Curled Bottom-Right Corner Flap & Crease -->
+      <div class="neo-dossier-curl-flap" aria-hidden="true"></div>
+      <div class="neo-dossier-curl-crease" aria-hidden="true"></div>
+
+      <!-- Stylized Real Wikipedia Canadian 1-Dollar Brass Loonie Coin (Bottom-Left) -->
+      <img
+        class="neo-dossier-loonie"
+        src="/assets/ui/dossier/loonie_stylized.webp"
+        alt=""
+        aria-hidden="true"
+      />
+
+      <!-- Enlarged Vintage Black Lacquer & 14K Gold Fountain Pen (Bottom-Right) -->
+      <svg class="neo-dossier-pen" viewBox="0 0 180 280" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <defs>
+          <linearGradient id="neo-dossier-pen-barrel" x1="0" y1="0" x2="1" y2="0">
+            <stop offset="0%" stop-color="#0f0f12" />
+            <stop offset="28%" stop-color="#2e3138" />
+            <stop offset="46%" stop-color="#6b7280" />
+            <stop offset="62%" stop-color="#141418" />
+            <stop offset="100%" stop-color="#08080a" />
+          </linearGradient>
+          <linearGradient id="neo-dossier-pen-gold" x1="0" y1="0" x2="1" y2="0">
+            <stop offset="0%" stop-color="#855a14" />
+            <stop offset="35%" stop-color="#fde68a" />
+            <stop offset="65%" stop-color="#d49b28" />
+            <stop offset="100%" stop-color="#6c450a" />
+          </linearGradient>
+        </defs>
+        <g transform="translate(88, 12) rotate(3)">
+          <path d="M0 0 L-11 28 L-8 36 L8 36 L11 28 Z" fill="url(#neo-dossier-pen-gold)" stroke="#5c3b07" stroke-width="1" />
+          <path d="M-5 24 Q0 18 5 24 M-6 29 Q0 25 6 29" stroke="#78350f" stroke-width="0.8" opacity="0.65" />
+          <line x1="0" y1="2" x2="0" y2="21" stroke="#451a03" stroke-width="1.2" />
+          <circle cx="0" cy="21" r="2.2" fill="#451a03" />
+          <path d="M-9.5 36 L-12.5 74 L12.5 74 L9.5 36 Z" fill="url(#neo-dossier-pen-barrel)" />
+          <rect x="-13.5" y="72" width="27" height="5" rx="1.5" fill="url(#neo-dossier-pen-gold)" />
+          <rect x="-13.5" y="79" width="27" height="3" rx="1" fill="url(#neo-dossier-pen-gold)" />
+          <path d="M-13 82 L-14.5 224 C-14.5 242, -9 258, 0 262 C9 258, 14.5 242, 14.5 224 L13 82 Z" fill="url(#neo-dossier-pen-barrel)" />
+          <rect x="-14" y="224" width="28" height="5" rx="1.5" fill="url(#neo-dossier-pen-gold)" />
+          <path d="M12.5 112 L17 112 C18.5 112 19 114 19 117 L18.5 186 C18.5 190 16.5 193 15 193 C13.5 193 12.5 190 12.5 186 Z" fill="url(#neo-dossier-pen-gold)" stroke="#6c450a" stroke-width="0.7" />
+          <circle cx="15.7" cy="188" r="2.6" fill="url(#neo-dossier-pen-gold)" />
+          <line x1="-5" y1="88" x2="-6" y2="218" stroke="#ffffff" stroke-opacity="0.30" stroke-width="2.2" stroke-linecap="round" />
+        </g>
+      </svg>
+    </div>
+  </div>
+
+  <!-- ====================================================================
+       NEO SUBPAGES MODE: Sticky Frosted Tactical Topbar + Tokiwa Noir Shell
+       ==================================================================== -->
+  <div
+    v-else-if="isNeoUi"
     class="w-full h-full overflow-y-auto neo-shell-bg flex flex-col justify-between pb-6"
     :style="{ backgroundImage: `url('${pbBgUrl}')` }"
   >
@@ -392,7 +613,7 @@
 </template>
 
 <script setup lang="ts">
-import { ref } from 'vue';
+import { computed, onBeforeUnmount, onMounted, ref } from 'vue';
 import { navigateTo, type AppRoutePath } from '../router';
 import { formatAfkCountdown, type ActiveBattleSession } from '../game/session';
 import { isNeoUi, setUiTheme } from '../game/uiTheme';
@@ -401,6 +622,24 @@ import type { AuthUser } from '../game/types';
 const pbBgUrl = '/img/PB.gif';
 const ccBadgeUrl = '/img/cc-by-sa.png';
 const mobileNavOpen = ref(false);
+const nowTs = ref(Date.now());
+let clockTimer: number | null = null;
+
+const dossierClockStr = computed(() => {
+  const d = new Date(nowTs.value);
+  const pad = (n: number) => String(n).padStart(2, '0');
+  return `${d.getMonth() + 1}月${d.getDate()}日 ${pad(d.getHours())}:${pad(d.getMinutes())}:${pad(d.getSeconds())}`;
+});
+
+onMounted(() => {
+  clockTimer = window.setInterval(() => {
+    nowTs.value = Date.now();
+  }, 1000);
+});
+
+onBeforeUnmount(() => {
+  if (clockTimer !== null) clearInterval(clockTimer);
+});
 
 defineProps<{
   path: AppRoutePath;

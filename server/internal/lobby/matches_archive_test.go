@@ -45,8 +45,8 @@ func TestPublicNewsPeekAndWinnerHistoryArchiveEndpoints(t *testing.T) {
 		t.Fatalf("register victor_one failed: %d %s", rec1.Code, rec1.Body.String())
 	}
 	var auth1 struct {
-		Token string         `json:"token"`
-		User  store.User     `json:"user"`
+		Token string     `json:"token"`
+		User  store.User `json:"user"`
 	}
 	_ = json.Unmarshal(rec1.Body.Bytes(), &auth1)
 	if err := repo.UpdateUserProfileFull(ctx, auth1.User.ID, store.UserProfileUpdate{
@@ -83,6 +83,32 @@ func TestPublicNewsPeekAndWinnerHistoryArchiveEndpoints(t *testing.T) {
 	}
 	if !strings.Contains(bodyNews, "OFFFIELD_VISIBLE_CHAT") {
 		t.Fatalf("expected public chat in /news endpoint: %s", bodyNews)
+	}
+	recNewsEntry := doJSONReq(t, h, http.MethodGet, "/api/rooms/"+r.ID+"/news?mode=last&kind=entry", "", nil)
+	if recNewsEntry.Code != http.StatusOK {
+		t.Fatalf("GET room news entry filter failed: %d %s", recNewsEntry.Code, recNewsEntry.Body.String())
+	}
+	var entryResp struct {
+		KindFilter string                  `json:"kindFilter"`
+		LatestSeq  uint64                  `json:"latestSeq"`
+		NewsNotice string                  `json:"newsNotice"`
+		Counts     map[string]int          `json:"counts"`
+		Events     []engine.MatchNewsEntry `json:"events"`
+	}
+	if err := json.Unmarshal(recNewsEntry.Body.Bytes(), &entryResp); err != nil {
+		t.Fatalf("unmarshal filtered /news failed: %v", err)
+	}
+	if entryResp.KindFilter != "entry" || entryResp.LatestSeq == 0 || entryResp.NewsNotice == "" || entryResp.Counts["entry"] < 2 {
+		t.Fatalf("unexpected filtered /news metadata: %+v", entryResp)
+	}
+	for _, ev := range entryResp.Events {
+		if ev.MapID != 0 || ev.MapName != "" {
+			t.Fatalf("entry news leaked player mapId/mapName: %+v", ev)
+		}
+	}
+	recAfter := doJSONReq(t, h, http.MethodGet, fmt.Sprintf("/api/rooms/%s/news?mode=last&afterSeq=%d", r.ID, entryResp.LatestSeq), "", nil)
+	if recAfter.Code != http.StatusOK || !strings.Contains(recAfter.Body.String(), `"totalCount":0`) {
+		t.Fatalf("expected afterSeq=%d to yield 0 events, got %d %s", entryResp.LatestSeq, recAfter.Code, recAfter.Body.String())
 	}
 
 	// 2. Eliminate second player after Stage 1 -> triggers end2_last_survivor settlement + archive

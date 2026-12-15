@@ -4,7 +4,10 @@ import type {
   AdminOverview,
   AuthUser,
   CatalogHealthReport,
-  ClubInfoSummary,
+  ConfigCombatMathResponse,
+  ConfigItemsResponse,
+  ConfigMapsResponse,
+  ConfigNpcsResponse,
   DailyChallengeState,
   DevLootRebalanceRequest,
   DevLootRebalanceResult,
@@ -17,10 +20,17 @@ import type {
   ItemSpec,
   ItemTemplate,
   LobbyOverview,
+  MailMessageItem,
   MapListEntry,
   MatchArchiveSummary,
   MatchDetailResponse,
+  MessagesClaimResponse,
+  MessagesListResponse,
+  MessagesSendRequest,
   PlayerProfileResponse,
+  RankResponse,
+  RankTab,
+  RoomAliveResponse,
   RoomNewsSnapshot,
   RoomSummary,
   SessionStatusResponse,
@@ -65,27 +75,20 @@ export function apiRegister(body: {
 export function apiLogin(body: {
   username: string;
   password: string;
-}): Promise<{ token: string; user: AuthUser }> {
+}): Promise<{ token: string; user: AuthUser; unreadMessages?: number }> {
   return requestJSON('/api/auth/login', { method: 'POST', body: JSON.stringify(body) });
 }
 
-export function apiMe(token: string): Promise<{ user: AuthUser }> {
+export function apiMe(token: string): Promise<{ user: AuthUser; unreadMessages?: number }> {
   return requestJSON('/api/auth/me', {}, token);
-}
-
-export function apiUpdateProfile(
-  token: string,
-  body: { displayName: string; avatar: string },
-): Promise<{ user: AuthUser }> {
-  return requestJSON('/api/auth/profile', { method: 'POST', body: JSON.stringify(body) }, token);
 }
 
 export function apiLobbyOverview(): Promise<LobbyOverview> {
   return requestJSON('/api/lobby/overview');
 }
 
-export function apiClubs(): Promise<{ clubs: ClubInfoSummary[] }> {
-  return requestJSON('/api/config/clubs');
+export function apiRooms(): Promise<{ rooms: RoomSummary[] }> {
+  return requestJSON('/api/rooms');
 }
 
 export function apiCreateRoom(
@@ -435,10 +438,16 @@ export function apiExchangeCredits(
 export function apiRoomNews(
   roomId: string,
   mode: 'last' | 'all' | 'chat' = 'last',
-  limit?: number,
+  opts?: number | { limit?: number; kind?: string; afterSeq?: number },
 ): Promise<RoomNewsSnapshot> {
   const qs = new URLSearchParams({ mode });
-  if (limit && limit > 0) qs.set('limit', String(limit));
+  if (typeof opts === 'number') {
+    if (opts > 0) qs.set('limit', String(opts));
+  } else if (opts) {
+    if (opts.limit && opts.limit > 0) qs.set('limit', String(opts.limit));
+    if (opts.kind && opts.kind !== 'all') qs.set('kind', opts.kind);
+    if (opts.afterSeq && opts.afterSeq > 0) qs.set('afterSeq', String(opts.afterSeq));
+  }
   return requestJSON(`/api/rooms/${encodeURIComponent(roomId)}/news?${qs.toString()}`);
 }
 
@@ -451,4 +460,109 @@ export function apiMatchesArchive(
 
 export function apiMatchDetail(matchId: number): Promise<MatchDetailResponse> {
   return requestJSON(`/api/matches/${encodeURIComponent(matchId)}`);
+}
+
+// --- Portal Layer 2 APIs (/alive, /rank, /config/{maps,npcs,items,combat-math}, /messages) ---
+
+export function apiRoomAlive(
+  roomId: string,
+  mode: 'last' | 'all' = 'last',
+): Promise<RoomAliveResponse> {
+  return requestJSON(`/api/rooms/${encodeURIComponent(roomId)}/alive?mode=${encodeURIComponent(mode)}`);
+}
+
+export function apiLeaderboard(
+  params: { tab?: RankTab; q?: string; limit?: number; offset?: number } = {},
+): Promise<RankResponse> {
+  const qs = new URLSearchParams();
+  if (params.tab) qs.set('tab', params.tab);
+  if (params.q) qs.set('q', params.q);
+  if (params.limit !== undefined) qs.set('limit', String(params.limit));
+  if (params.offset !== undefined) qs.set('offset', String(params.offset));
+  const query = qs.toString();
+  return requestJSON(`/api/rank${query ? `?${query}` : ''}`);
+}
+
+export function apiConfigMaps(): Promise<ConfigMapsResponse> {
+  return requestJSON('/api/config/maps');
+}
+
+export function apiConfigNpcs(): Promise<ConfigNpcsResponse> {
+  return requestJSON('/api/config/npcs');
+}
+
+export function apiConfigItems(): Promise<ConfigItemsResponse> {
+  return requestJSON('/api/config/items');
+}
+
+export function apiConfigCombatMath(): Promise<ConfigCombatMathResponse> {
+  return requestJSON('/api/config/combat-math');
+}
+
+export function apiMessagesList(
+  token: string,
+  box: 'inbox' | 'trash' = 'inbox',
+  limit = 50,
+  offset = 0,
+): Promise<MessagesListResponse> {
+  const qs = new URLSearchParams({
+    box,
+    limit: String(limit),
+    offset: String(offset),
+  });
+  return requestJSON(`/api/messages?${qs.toString()}`, {}, token);
+}
+
+export function apiMessagesUnreadCount(token: string): Promise<{ unreadCount: number }> {
+  return requestJSON('/api/messages/unread-count', {}, token);
+}
+
+export function apiSendMessage(
+  token: string,
+  body: MessagesSendRequest,
+): Promise<{ sentCount: number; broadcastAll?: boolean; message?: MailMessageItem }> {
+  return requestJSON('/api/messages/send', {
+    method: 'POST',
+    body: JSON.stringify(body),
+  }, token);
+}
+
+export function apiMarkMessagesRead(
+  token: string,
+  body: { ids?: number[]; all?: boolean },
+): Promise<{ updatedCount: number; unreadCount: number }> {
+  return requestJSON('/api/messages/read', {
+    method: 'POST',
+    body: JSON.stringify(body),
+  }, token);
+}
+
+export function apiClaimMessages(
+  token: string,
+  body: { ids?: number[]; all?: boolean },
+): Promise<MessagesClaimResponse> {
+  return requestJSON('/api/messages/claim', {
+    method: 'POST',
+    body: JSON.stringify(body),
+  }, token);
+}
+
+export function apiDeleteMessages(
+  token: string,
+  body: { box: 'inbox' | 'trash'; ids?: number[]; clearAll?: boolean },
+): Promise<{ deletedCount: number; unreadCount: number }> {
+  return requestJSON('/api/messages/delete', {
+    method: 'POST',
+    body: JSON.stringify(body),
+  }, token);
+}
+
+export function apiRecoverMessages(
+  token: string,
+  ids: number[],
+): Promise<{ recoveredCount: number; costQiegao: number; userCredits2: number; unreadCount: number }> {
+  return requestJSON('/api/messages/recover', {
+    method: 'POST',
+    body: JSON.stringify({ ids }),
+  }, token);
 }

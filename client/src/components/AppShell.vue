@@ -3,12 +3,12 @@
        NEO LOBBY DOSSIER MODE: PB.gif Backdrop + Kraft Folder + Printed Paper
        ==================================================================== -->
   <div
-    v-if="isNeoUi && path === '/'"
+    v-if="isNeoUi && path !== '/dev'"
     class="neo-dossier-desk"
     :style="{ backgroundImage: `url('${pbBgUrl}')` }"
   >
     <div class="neo-dossier-folder-wrap">
-      <div class="neo-dossier-folder-tab">CASE FILE // TS-104B6</div>
+      <div class="neo-dossier-folder-tab">{{ dossierPageMeta.folderTab }}</div>
       <div class="neo-dossier-folder-back" aria-hidden="true"></div>
       <div class="neo-dossier-stack-a" aria-hidden="true"></div>
       <div class="neo-dossier-stack-b" aria-hidden="true"></div>
@@ -31,7 +31,7 @@
       <div class="neo-dossier-curl-shadow" aria-hidden="true"></div>
 
       <!-- Printed Report Sheet -->
-      <article class="neo-dossier-paper">
+      <article class="neo-dossier-paper" :class="{ 'is-subpage': path !== '/' }">
         <img
           class="neo-dossier-pencil-watermark"
           src="/assets/ui/dossier/crimsong_pencil.webp"
@@ -40,85 +40,132 @@
         />
 
         <header class="neo-dossier-topbar">
-          <div class="flex items-center gap-2.5 flex-wrap">
-            <a
-              href="/"
-              class="!text-[#1e1b18] hover:!no-underline flex items-center gap-2"
-              @click.prevent="go('/')"
-            >
-              <strong style="font-family: var(--dossier-font-head); font-size: 19px; letter-spacing: 0.04em;">
-                ACFUN大逃杀 2D
-              </strong>
-            </a>
+          <div class="neo-dossier-topbar-head">
+            <div class="flex items-center gap-2.5 flex-wrap">
+              <a
+                href="/"
+                class="!text-[#1e1b18] hover:!no-underline flex items-center gap-2"
+                @click.prevent="go('/')"
+              >
+                <strong style="font-family: var(--dossier-font-head); font-size: 19px; letter-spacing: 0.04em;">
+                  ACFUN大逃杀 2D
+                </strong>
+              </a>
+            </div>
+
+            <div class="flex items-center gap-2 shrink-0 text-[12px]">
+              <button
+                v-if="path !== '/' && !user"
+                type="button"
+                class="neo-dossier-btn !h-7 !px-2 !text-[11px]"
+                :class="{ '!bg-[#23201c] !text-[#f6f1e6]': path === '/register' }"
+                @click="go('/register')"
+              >
+                注册
+              </button>
+              <button
+                v-if="activeSession"
+                type="button"
+                class="neo-dossier-btn !h-7 !border-[#b91c1c] !text-[#991b1b] !bg-[#fef2f2]"
+                @click="$emit('resume-game')"
+              >
+                回到游戏 ({{ formatAfkCountdown(activeSession.disconnectLeftSec) }})
+              </button>
+              <span class="hidden sm:inline font-mono tabular-nums text-[#4c463d]">{{ dossierClockStr }}</span>
+              <button
+                type="button"
+                class="neo-dossier-btn !h-7 !px-2 !text-[11px]"
+                title="切换回经典网页排版"
+                @click="setUiTheme('classic')"
+              >
+                经典版
+              </button>
+              <div class="md:hidden">
+                <button
+                  type="button"
+                  class="neo-dossier-btn !h-7 !px-2"
+                  aria-label="展开导航菜单"
+                  @click="mobileNavOpen = !mobileNavOpen"
+                >
+                  {{ mobileNavOpen ? '✕' : '☰' }}
+                </button>
+              </div>
+            </div>
           </div>
 
-          <nav class="hidden md:flex items-center gap-3.5 neo-dossier-nav flex-wrap" aria-label="主导航">
-            <a href="/" class="is-active" @click.prevent="go('/')">首页</a>
-            <a href="/entry" @click.prevent="go('/entry')">进入游戏</a>
-            <a href="/map" @click.prevent="go('/map')">战场地图</a>
-            <a href="/news" @click.prevent="go('/news')">进行状况</a>
-            <a href="/alive" @click.prevent="go('/alive')">当前幸存</a>
-            <a href="/winner" @click.prevent="go('/winner')">历史优胜</a>
-            <a href="/rank" @click.prevent="go('/rank')">排行榜</a>
+          <nav class="hidden md:flex neo-dossier-nav" aria-label="主导航">
+            <a href="/" class="neo-dossier-nav-tab" data-nav-tab="home" :class="{ 'is-active': path === '/' }" @click.prevent="go('/')">首页</a>
+            <a href="/entry" class="neo-dossier-nav-tab" data-nav-tab="entry" :class="{ 'is-active': path === '/entry' }" @click.prevent="go('/entry')">进入游戏</a>
+            <a href="/profile" class="neo-dossier-nav-tab" data-nav-tab="profile" :class="{ 'is-active': path === '/profile' }" @click.prevent="go('/profile')">账号资料</a>
+            <a href="/messages" class="neo-dossier-nav-tab" data-nav-tab="messages" :class="{ 'is-active': path === '/messages' }" @click.prevent="go('/messages')">
+              <span>站内信箱</span><span v-if="(unreadMessages ?? 0) > 0" class="neo-dossier-nav-badge">{{ (unreadMessages ?? 0) > 99 ? '99+' : unreadMessages }}</span>
+            </a>
 
             <div class="drop">
-              <a href="/help/intro" @click.prevent="go('/help/intro')">游戏帮助 ▾</a>
+              <a
+                href="/map"
+                class="neo-dossier-nav-tab"
+                data-nav-tab="intel"
+                :class="{ 'is-active': path === '/map' || path === '/news' || path === '/alive' }"
+                @click.prevent="go('/map')"
+              >
+                <span>战场情报</span><span class="neo-dossier-nav-caret">▾</span>
+              </a>
               <div class="dropdown-menu">
-                <a href="/help/intro" @click.prevent="go('/help/intro')">玩法介绍 / 社团操作</a>
-                <a href="/help/mix" @click.prevent="go('/help/mix')">合成表一览</a>
-                <a href="/help/map" @click.prevent="go('/help/map')">地图百科与刷新</a>
-                <a href="/help/npc" @click.prevent="go('/help/npc')">NPC 图鉴</a>
-                <a href="/help/items" @click.prevent="go('/help/items')">道具商店图鉴</a>
-                <a href="/help/calculator" @click.prevent="go('/help/calculator')">伤害计算器</a>
+                <a href="/map" :class="{ 'is-active': path === '/map' }" @click.prevent="go('/map')">战场地图</a>
+                <a href="/news" :class="{ 'is-active': path === '/news' }" @click.prevent="go('/news')">进行状况</a>
+                <a href="/alive" :class="{ 'is-active': path === '/alive' }" @click.prevent="go('/alive')">当前幸存</a>
+              </div>
+            </div>
+
+            <a href="/winner" class="neo-dossier-nav-tab" data-nav-tab="winner" :class="{ 'is-active': path === '/winner' }" @click.prevent="go('/winner')">历史优胜</a>
+            <a href="/rank" class="neo-dossier-nav-tab" data-nav-tab="rank" :class="{ 'is-active': path === '/rank' }" @click.prevent="go('/rank')">排行榜</a>
+
+            <div class="drop">
+              <a
+                href="/help/intro"
+                class="neo-dossier-nav-tab"
+                data-nav-tab="help"
+                :class="{ 'is-active': path.startsWith('/help') }"
+                @click.prevent="go('/help/intro')"
+              >
+                <span>游戏帮助</span><span class="neo-dossier-nav-caret">▾</span>
+              </a>
+              <div class="dropdown-menu">
+                <a href="/help/intro" :class="{ 'is-active': path === '/help/intro' }" @click.prevent="go('/help/intro')">玩法介绍 / 社团操作</a>
+                <a href="/help/mix" :class="{ 'is-active': path === '/help/mix' }" @click.prevent="go('/help/mix')">合成表一览</a>
+                <a href="/help/map" :class="{ 'is-active': path === '/help/map' }" @click.prevent="go('/help/map')">地图百科与刷新</a>
+                <a href="/help/npc" :class="{ 'is-active': path === '/help/npc' }" @click.prevent="go('/help/npc')">NPC 图鉴</a>
+                <a href="/help/items" :class="{ 'is-active': path === '/help/items' }" @click.prevent="go('/help/items')">道具商店图鉴</a>
+                <a href="/help/calculator" :class="{ 'is-active': path === '/help/calculator' }" @click.prevent="go('/help/calculator')">伤害计算器</a>
               </div>
             </div>
 
             <div class="drop">
-              <a href="/vnworld" @click.prevent="go('/vnworld')">幻想世界 ▾</a>
+              <a
+                href="/vnworld"
+                class="neo-dossier-nav-tab"
+                data-nav-tab="vnworld"
+                :class="{ 'is-active': path === '/vnworld' || path === '/record' }"
+                @click.prevent="go('/vnworld')"
+              >
+                <span>幻想世界</span><span class="neo-dossier-nav-caret">▾</span>
+              </a>
               <div class="dropdown-menu">
-                <a href="/vnworld" @click.prevent="go('/vnworld')">空想梦境</a>
-                <a href="/record" @click.prevent="go('/record')">战局录像回放</a>
+                <a href="/vnworld" :class="{ 'is-active': path === '/vnworld' }" @click.prevent="go('/vnworld')">空想梦境</a>
+                <a href="/record" :class="{ 'is-active': path === '/record' }" @click.prevent="go('/record')">战局录像回放</a>
               </div>
             </div>
 
-            <a href="/admin" @click.prevent="go('/admin')">游戏管理</a>
+            <a href="/admin" class="neo-dossier-nav-tab" data-nav-tab="admin" :class="{ 'is-active': path === '/admin' }" @click.prevent="go('/admin')">游戏管理</a>
             <a
               v-if="user?.role === 'admin'"
               href="/dev"
-              class="!text-[#991b1b] font-bold"
+              class="neo-dossier-nav-tab is-dev-tab"
+              data-nav-tab="dev"
               @click.prevent="go('/dev')"
             >开发工坊</a>
           </nav>
-
-          <div class="flex items-center gap-2.5 shrink-0 text-[12px]">
-            <button
-              v-if="activeSession"
-              type="button"
-              class="neo-dossier-btn !h-7 !border-[#b91c1c] !text-[#991b1b] !bg-[#fef2f2]"
-              @click="$emit('resume-game')"
-            >
-              回到游戏 ({{ formatAfkCountdown(activeSession.disconnectLeftSec) }})
-            </button>
-            <span class="hidden sm:inline font-mono tabular-nums text-[#4c463d]">{{ dossierClockStr }}</span>
-            <button
-              type="button"
-              class="neo-dossier-btn !h-7 !px-2 !text-[11px]"
-              title="切换回经典网页排版"
-              @click="setUiTheme('classic')"
-            >
-              经典版
-            </button>
-            <div class="md:hidden">
-              <button
-                type="button"
-                class="neo-dossier-btn !h-7 !px-2"
-                aria-label="展开导航菜单"
-                @click="mobileNavOpen = !mobileNavOpen"
-              >
-                {{ mobileNavOpen ? '✕' : '☰' }}
-              </button>
-            </div>
-          </div>
         </header>
 
         <!-- Mobile Dossier Drawer -->
@@ -128,14 +175,17 @@
         >
           <button type="button" class="neo-dossier-btn" @click="goMobile('/')">首页</button>
           <button type="button" class="neo-dossier-btn" @click="goMobile('/entry')">进入游戏</button>
+          <button type="button" class="neo-dossier-btn" @click="goMobile('/profile')">账号资料</button>
+          <button type="button" class="neo-dossier-btn" @click="goMobile('/messages')">
+            站内信箱{{ (unreadMessages ?? 0) > 0 ? ` (${unreadMessages})` : '' }}
+          </button>
           <button type="button" class="neo-dossier-btn" @click="goMobile('/map')">战场地图</button>
           <button type="button" class="neo-dossier-btn" @click="goMobile('/news')">进行状况</button>
           <button type="button" class="neo-dossier-btn" @click="goMobile('/alive')">当前幸存</button>
           <button type="button" class="neo-dossier-btn" @click="goMobile('/winner')">历史优胜</button>
           <button type="button" class="neo-dossier-btn" @click="goMobile('/rank')">排行榜</button>
           <button type="button" class="neo-dossier-btn" @click="goMobile('/help/intro')">游戏帮助</button>
-          <button v-if="user" type="button" class="neo-dossier-btn" @click="goMobile('/profile')">个人档案</button>
-          <button v-else type="button" class="neo-dossier-btn" @click="goMobile('/register')">账号注册</button>
+          <button v-if="!user" type="button" class="neo-dossier-btn" @click="goMobile('/register')">账号注册</button>
           <button type="button" class="neo-dossier-btn" @click="goMobile('/vnworld')">幻想世界</button>
           <button type="button" class="neo-dossier-btn" @click="goMobile('/record')">录像回放</button>
           <button type="button" class="neo-dossier-btn" @click="goMobile('/admin')">游戏管理</button>
@@ -143,6 +193,19 @@
         </div>
 
         <main>
+          <section v-if="path !== '/'" class="neo-dossier-subpage-hdr">
+            <div class="min-w-0 space-y-1">
+              <div class="flex flex-wrap items-center gap-2.5">
+                <span class="neo-dossier-stamp">{{ dossierPageMeta.stamp }}</span>
+                <span class="font-mono text-[11px] tracking-[0.12em] text-[#766d60]">{{ dossierPageMeta.code }}</span>
+              </div>
+              <h1 class="neo-dossier-subpage-title">{{ dossierPageMeta.title }}</h1>
+              <p v-if="dossierPageMeta.subtitle" class="text-[12px] text-[#4d463c] m-0">{{ dossierPageMeta.subtitle }}</p>
+            </div>
+            <div class="flex items-center gap-2 shrink-0">
+              <button type="button" class="neo-dossier-btn" @click="go('/')">← 返回档案主页</button>
+            </div>
+          </section>
           <slot />
         </main>
 
@@ -254,46 +317,61 @@
           <nav class="hidden md:flex items-center gap-1 text-[13px] min-w-0" aria-label="主导航">
             <a
               href="/"
-              class="px-2.5 py-1 rounded-xs font-medium transition-colors whitespace-nowrap"
+              class="inline-flex items-center px-2.5 py-1 rounded-xs font-medium transition-colors whitespace-nowrap"
               :class="path === '/' ? 'bg-teal-500/20 text-teal-200 border border-teal-400/50' : 'text-slate-300 hover:text-teal-200 hover:bg-white/5'"
               @click.prevent="go('/')"
             >首页</a>
 
             <a
               href="/entry"
-              class="px-2.5 py-1 rounded-xs font-medium transition-colors whitespace-nowrap"
+              class="inline-flex items-center px-2.5 py-1 rounded-xs font-medium transition-colors whitespace-nowrap"
               :class="path === '/entry' ? 'bg-teal-500/20 text-teal-200 border border-teal-400/50' : 'text-slate-300 hover:text-teal-200 hover:bg-white/5'"
               @click.prevent="go('/entry')"
             >进入游戏</a>
 
             <a
-              href="/map"
-              class="px-2.5 py-1 rounded-xs font-medium transition-colors whitespace-nowrap"
-              :class="path === '/map' ? 'bg-teal-500/20 text-teal-200 border border-teal-400/50' : 'text-slate-300 hover:text-teal-200 hover:bg-white/5'"
-              @click.prevent="go('/map')"
-            >地图状态</a>
+              href="/profile"
+              class="inline-flex items-center px-2.5 py-1 rounded-xs font-medium transition-colors whitespace-nowrap"
+              :class="path === '/profile' ? 'bg-teal-500/20 text-teal-200 border border-teal-400/50' : 'text-slate-300 hover:text-teal-200 hover:bg-white/5'"
+              @click.prevent="go('/profile')"
+            >账号资料</a>
 
             <a
-              href="/rank"
-              class="px-2.5 py-1 rounded-xs font-medium transition-colors whitespace-nowrap"
-              :class="path === '/rank' ? 'bg-teal-500/20 text-teal-200 border border-teal-400/50' : 'text-slate-300 hover:text-teal-200 hover:bg-white/5'"
-              @click.prevent="go('/rank')"
-            >排行榜</a>
+              href="/messages"
+              class="inline-flex items-center px-2.5 py-1 rounded-xs font-medium transition-colors whitespace-nowrap"
+              :class="path === '/messages' ? 'bg-teal-500/20 text-teal-200 border border-teal-400/50' : 'text-slate-300 hover:text-teal-200 hover:bg-white/5'"
+              @click.prevent="go('/messages')"
+            >
+              站内信箱<span v-if="(unreadMessages ?? 0) > 0" class="ml-1 px-1 bg-rose-700 text-white text-[10px] rounded-xs">{{ unreadMessages }}</span>
+            </a>
 
             <div class="drop">
               <a
-                href="/news"
+                href="/map"
                 class="inline-flex items-center gap-1 px-2.5 py-1 rounded-xs font-medium transition-colors whitespace-nowrap"
-                :class="['/news', '/alive', '/winner', '/messages'].includes(path) ? 'bg-teal-500/20 text-teal-200 border border-teal-400/50' : 'text-slate-300 hover:text-teal-200 hover:bg-white/5'"
-                @click.prevent="go('/news')"
-              >战况档案 <span class="text-[10px] opacity-70">▾</span></a>
+                :class="['/map', '/news', '/alive'].includes(path) ? 'bg-teal-500/20 text-teal-200 border border-teal-400/50' : 'text-slate-300 hover:text-teal-200 hover:bg-white/5'"
+                @click.prevent="go('/map')"
+              >战场情报 <span class="text-[10px] opacity-70">▾</span></a>
               <div class="dropdown-menu">
-                <a href="/news" @click.prevent="go('/news')">进行状况速报</a>
-                <a href="/alive" @click.prevent="go('/alive')">当前幸存名单</a>
-                <a href="/winner" @click.prevent="go('/winner')">历史优胜档案</a>
-                <a v-if="user" href="/messages" @click.prevent="go('/messages')">站内信箱</a>
+                <a href="/map" @click.prevent="go('/map')">战场地图</a>
+                <a href="/news" @click.prevent="go('/news')">进行状况</a>
+                <a href="/alive" @click.prevent="go('/alive')">当前幸存</a>
               </div>
             </div>
+
+            <a
+              href="/winner"
+              class="inline-flex items-center px-2.5 py-1 rounded-xs font-medium transition-colors whitespace-nowrap"
+              :class="path === '/winner' ? 'bg-teal-500/20 text-teal-200 border border-teal-400/50' : 'text-slate-300 hover:text-teal-200 hover:bg-white/5'"
+              @click.prevent="go('/winner')"
+            >历史优胜</a>
+
+            <a
+              href="/rank"
+              class="inline-flex items-center px-2.5 py-1 rounded-xs font-medium transition-colors whitespace-nowrap"
+              :class="path === '/rank' ? 'bg-teal-500/20 text-teal-200 border border-teal-400/50' : 'text-slate-300 hover:text-teal-200 hover:bg-white/5'"
+              @click.prevent="go('/rank')"
+            >排行榜</a>
 
             <div class="drop">
               <a
@@ -316,19 +394,29 @@
               <a
                 href="/vnworld"
                 class="inline-flex items-center gap-1 px-2.5 py-1 rounded-xs font-medium transition-colors whitespace-nowrap"
-                :class="['/vnworld', '/record', '/admin', '/dev'].includes(path) ? 'bg-teal-500/20 text-teal-200 border border-teal-400/50' : 'text-slate-300 hover:text-teal-200 hover:bg-white/5'"
+                :class="['/vnworld', '/record'].includes(path) ? 'bg-teal-500/20 text-teal-200 border border-teal-400/50' : 'text-slate-300 hover:text-teal-200 hover:bg-white/5'"
                 @click.prevent="go('/vnworld')"
-              >更多 <span class="text-[10px] opacity-70">▾</span></a>
+              >幻想世界 <span class="text-[10px] opacity-70">▾</span></a>
               <div class="dropdown-menu">
-                <a href="/vnworld" @click.prevent="go('/vnworld')">虚拟幻境 · 空想梦境</a>
+                <a href="/vnworld" @click.prevent="go('/vnworld')">空想梦境</a>
                 <a href="/record" @click.prevent="go('/record')">战局录像回放</a>
-                <a href="/admin" @click.prevent="go('/admin')">游戏管理台</a>
-                <a v-if="user?.role === 'admin'" href="/dev" class="!text-amber-300" @click.prevent="go('/dev')">开发者工坊 (/dev)</a>
-                <div class="my-1 border-t border-teal-400/20"></div>
-                <a href="https://bbs.brdts.online/" target="_blank" rel="noopener">官方讨论区 ↗</a>
-                <a href="https://bbs.brdts.online/?thread-2.htm" target="_blank" rel="noopener">鸣谢名单 ↗</a>
               </div>
             </div>
+
+            <a
+              href="/admin"
+              class="inline-flex items-center px-2.5 py-1 rounded-xs font-medium transition-colors whitespace-nowrap"
+              :class="path === '/admin' ? 'bg-teal-500/20 text-teal-200 border border-teal-400/50' : 'text-slate-300 hover:text-teal-200 hover:bg-white/5'"
+              @click.prevent="go('/admin')"
+            >游戏管理</a>
+
+            <a
+              v-if="user?.role === 'admin'"
+              href="/dev"
+              class="inline-flex items-center px-2.5 py-1 rounded-xs font-medium transition-colors whitespace-nowrap text-amber-300"
+              :class="path === '/dev' ? 'bg-amber-500/20 border border-amber-400/50' : 'hover:bg-white/5'"
+              @click.prevent="go('/dev')"
+            >开发工坊</a>
           </nav>
 
           <!-- Right Controls: AFK Resume Pill + Profile/Register + Theme Switcher + Mobile Hamburger -->
@@ -351,16 +439,6 @@
               :class="{ 'bg-teal-500/25 border-teal-300': path === '/register' }"
               @click.prevent="go('/register')"
             >注册</a>
-            <a
-              v-else
-              href="/profile"
-              class="hidden sm:inline-flex items-center gap-1.5 px-2.5 py-1 rounded-xs text-xs font-medium border border-teal-400/40 text-slate-100 hover:border-teal-300 hover:text-teal-200 transition-colors"
-              :class="{ 'bg-teal-500/25 border-teal-300 text-teal-200': path === '/profile' }"
-              @click.prevent="go('/profile')"
-            >
-              <img :src="`/img/${user.avatar}`" alt="" class="w-4 h-4 rounded-xs object-cover" />
-              <span class="max-w-[96px] truncate">{{ user.displayName }}</span>
-            </a>
 
             <div
               class="inline-flex items-center p-0.5 rounded-xs border border-teal-400/30 bg-[#070b13]/90 text-[11px]"
@@ -397,16 +475,16 @@
           <div class="grid grid-cols-3 gap-1.5">
             <button type="button" class="dts-classic-btn py-1.5" @click="goMobile('/')">首页</button>
             <button type="button" class="dts-classic-btn py-1.5" @click="goMobile('/entry')">进入游戏</button>
-            <button type="button" class="dts-classic-btn py-1.5" @click="goMobile('/map')">地图状态</button>
+            <button type="button" class="dts-classic-btn py-1.5" @click="goMobile('/profile')">账号资料</button>
+            <button type="button" class="dts-classic-btn py-1.5" @click="goMobile('/messages')">站内信箱</button>
+            <button type="button" class="dts-classic-btn py-1.5" @click="goMobile('/map')">战场地图</button>
             <button type="button" class="dts-classic-btn py-1.5" @click="goMobile('/news')">进行状况</button>
             <button type="button" class="dts-classic-btn py-1.5" @click="goMobile('/alive')">当前幸存</button>
             <button type="button" class="dts-classic-btn py-1.5" @click="goMobile('/winner')">历史优胜</button>
             <button type="button" class="dts-classic-btn py-1.5" @click="goMobile('/rank')">排行榜</button>
             <button type="button" class="dts-classic-btn py-1.5" @click="goMobile('/help/intro')">游戏帮助</button>
-            <button v-if="user" type="button" class="dts-classic-btn py-1.5" @click="goMobile('/profile')">个人档案</button>
-            <button v-else type="button" class="dts-classic-btn py-1.5" @click="goMobile('/register')">账号注册</button>
-            <button v-if="user" type="button" class="dts-classic-btn py-1.5" @click="goMobile('/messages')">站内信</button>
-            <button type="button" class="dts-classic-btn py-1.5" @click="goMobile('/vnworld')">虚拟幻境</button>
+            <button v-if="!user" type="button" class="dts-classic-btn py-1.5" @click="goMobile('/register')">账号注册</button>
+            <button type="button" class="dts-classic-btn py-1.5" @click="goMobile('/vnworld')">幻想世界</button>
             <button type="button" class="dts-classic-btn py-1.5" @click="goMobile('/record')">录像回放</button>
             <button type="button" class="dts-classic-btn py-1.5" @click="goMobile('/admin')">游戏管理</button>
             <button v-if="user?.role === 'admin'" type="button" class="dts-classic-btn py-1.5 !text-amber-300" @click="goMobile('/dev')">开发工坊</button>
@@ -467,55 +545,34 @@
             &gt;&gt;进入游戏
           </a>
 
-          <a
-            v-if="activeSession"
-            href="/game"
-            class="!text-[#98fb98] !font-bold !border !border-[#98fb98]/70 !bg-[#12261c] px-1.5"
-            @click.prevent="$emit('resume-game')"
-          >
-            &gt;&gt;回到游戏 [{{ activeSession.roomName }} · 挂机 {{ formatAfkCountdown(activeSession.disconnectLeftSec) }}]
-          </a>
-
-          <a
-            v-if="!user"
-            href="/register"
-            :class="{ 'is-active': path === '/register' }"
-            @click.prevent="go('/register')"
-          >
-            &gt;&gt;账号注册
-          </a>
-          <a
-            v-else
-            href="/profile"
-            :class="{ 'is-active': path === '/profile' }"
-            @click.prevent="go('/profile')"
-          >
+          <a href="/profile" :class="{ 'is-active': path === '/profile' }" @click.prevent="go('/profile')">
             &gt;&gt;账号资料
           </a>
 
-          <a href="/map" :class="{ 'is-active': path === '/map' }" @click.prevent="go('/map')">
-            &gt;&gt;地图状态
+          <a href="/messages" :class="{ 'is-active': path === '/messages' }" @click.prevent="go('/messages')">
+            &gt;&gt;站内信箱{{ (unreadMessages ?? 0) > 0 ? ` (${unreadMessages})` : '' }}
           </a>
-          <a href="/news" :class="{ 'is-active': path === '/news' }" @click.prevent="go('/news')">
-            &gt;&gt;进行状况
-          </a>
-          <a href="/alive" :class="{ 'is-active': path === '/alive' }" @click.prevent="go('/alive')">
-            &gt;&gt;当前幸存
-          </a>
+
+          <div class="drop">
+            <a
+              href="/map"
+              :class="{ 'is-active': path === '/map' || path === '/news' || path === '/alive' }"
+              @click.prevent="go('/map')"
+            >
+              &gt;&gt;战场情报
+            </a>
+            <div class="dropdown-menu">
+              <a href="/map" @click.prevent="go('/map')">&gt;&gt;战场地图</a>
+              <a href="/news" @click.prevent="go('/news')">&gt;&gt;进行状况</a>
+              <a href="/alive" @click.prevent="go('/alive')">&gt;&gt;当前幸存</a>
+            </div>
+          </div>
+
           <a href="/winner" :class="{ 'is-active': path === '/winner' }" @click.prevent="go('/winner')">
-            &gt;&gt;历史优胜者
+            &gt;&gt;历史优胜
           </a>
           <a href="/rank" :class="{ 'is-active': path === '/rank' }" @click.prevent="go('/rank')">
             &gt;&gt;排行榜
-          </a>
-
-          <a
-            v-if="user"
-            href="/messages"
-            :class="{ 'is-active': path === '/messages' }"
-            @click.prevent="go('/messages')"
-          >
-            &gt;&gt;站内信
           </a>
 
           <div class="drop">
@@ -539,20 +596,16 @@
           <div class="drop">
             <a
               href="/vnworld"
-              :class="{ 'is-active': path === '/vnworld' }"
+              :class="{ 'is-active': path === '/vnworld' || path === '/record' }"
               @click.prevent="go('/vnworld')"
             >
-              &gt;&gt;虚拟幻境
+              &gt;&gt;幻想世界
             </a>
             <div class="dropdown-menu">
               <a href="/vnworld" @click.prevent="go('/vnworld')">&gt;&gt;空想梦境</a>
-              <span class="block px-2.5 py-1 text-[11px] text-slate-400">&gt;&gt;更多剧本敬请期待</span>
+              <a href="/record" @click.prevent="go('/record')">&gt;&gt;战局录像回放</a>
             </div>
           </div>
-
-          <a href="/record" :class="{ 'is-active': path === '/record' }" @click.prevent="go('/record')">
-            &gt;&gt;回放录像
-          </a>
 
           <a href="/admin" :class="{ 'is-active': path === '/admin' }" @click.prevent="go('/admin')">
             &gt;&gt;游戏管理
@@ -566,6 +619,24 @@
             @click.prevent="go('/dev')"
           >
             &gt;&gt;开发工坊
+          </a>
+
+          <a
+            v-if="activeSession"
+            href="/game"
+            class="!text-[#98fb98] !font-bold !border !border-[#98fb98]/70 !bg-[#12261c] px-1.5"
+            @click.prevent="$emit('resume-game')"
+          >
+            &gt;&gt;回到游戏 [{{ activeSession.roomName }} · 挂机 {{ formatAfkCountdown(activeSession.disconnectLeftSec) }}]
+          </a>
+
+          <a
+            v-if="!user"
+            href="/register"
+            :class="{ 'is-active': path === '/register' }"
+            @click.prevent="go('/register')"
+          >
+            &gt;&gt;账号注册
           </a>
 
           <a href="https://bbs.brdts.online/" target="_blank" rel="noopener">&gt;&gt;官方讨论区</a>
@@ -641,11 +712,172 @@ onBeforeUnmount(() => {
   if (clockTimer !== null) clearInterval(clockTimer);
 });
 
-defineProps<{
+const props = defineProps<{
   path: AppRoutePath;
   user: AuthUser | null;
+  unreadMessages?: number;
   activeSession?: ActiveBattleSession | null;
 }>();
+
+interface DossierPageMeta {
+  folderTab: string;
+  stamp: string;
+  code: string;
+  title: string;
+  subtitle: string;
+}
+
+const DOSSIER_PAGE_META_MAP: Record<AppRoutePath, DossierPageMeta> = {
+  '/': {
+    folderTab: 'CASE FILE // TS-104B6',
+    stamp: '号外简报',
+    code: 'CASE FILE // TS-104B6',
+    title: 'ACFUN大逃杀 2D',
+    subtitle: '',
+  },
+  '/game': {
+    folderTab: 'LIVE ARENA // TS-104B6',
+    stamp: '实时战场',
+    code: 'LIVE ARENA',
+    title: '实时战场',
+    subtitle: '',
+  },
+  '/entry': {
+    folderTab: 'DEPLOYMENT // VALID-01',
+    stamp: '入场登记',
+    code: 'VALID // DEPLOYMENT ORDER',
+    title: '参战身份登记与配给核验',
+    subtitle: '',
+  },
+  '/register': {
+    folderTab: 'ENROLLMENT // NEW AGENT',
+    stamp: '特使注册',
+    code: 'ACCESS // REGISTER',
+    title: '新参展者账号注册',
+    subtitle: '',
+  },
+  '/profile': {
+    folderTab: 'DOSSIER // ACCOUNT',
+    stamp: '账号资料',
+    code: 'PROFILE // ACCOUNT RECORD',
+    title: '账号资料、头衔与成就墙',
+    subtitle: '',
+  },
+  '/map': {
+    folderTab: 'INTEL // BATTLEFIELD',
+    stamp: '战场情报',
+    code: 'INTEL // MAP GRID',
+    title: '虚拟幻境 · 实时地图封禁与分布状态',
+    subtitle: '',
+  },
+  '/news': {
+    folderTab: 'INTEL // BATTLEFIELD',
+    stamp: '战场情报',
+    code: 'INTEL // TELEGRAPH FEED',
+    title: '进行状况 · 战局事件与禁区速报',
+    subtitle: '',
+  },
+  '/alive': {
+    folderTab: 'INTEL // BATTLEFIELD',
+    stamp: '战场情报',
+    code: 'INTEL // SURVIVOR ROSTER',
+    title: '当前幸存者名单',
+    subtitle: '',
+  },
+  '/winner': {
+    folderTab: 'ARCHIVE // HALL OF FAME',
+    stamp: '历史优胜',
+    code: 'HALL OF FAME // WINNER ARCHIVE',
+    title: '历史优胜者与终局档案',
+    subtitle: '',
+  },
+  '/rank': {
+    folderTab: 'LEDGER // RANKINGS',
+    stamp: '排行榜',
+    code: 'LEADERBOARD // RANKINGS',
+    title: '全服参展者排行榜',
+    subtitle: '',
+  },
+  '/messages': {
+    folderTab: 'DISPATCH // INBOX',
+    stamp: '站内信箱',
+    code: 'COMMS // MAILBOX',
+    title: '站内信箱 · 系统邮件与私信',
+    subtitle: '',
+  },
+  '/help/intro': {
+    folderTab: 'FIELD MANUAL // HANDBOOK',
+    stamp: '调查员手册',
+    code: 'FIELD MANUAL // GUIDE',
+    title: '常磐调查员手册与规则百科',
+    subtitle: '2D 实时操纵指南、合成配方、区域刷物、NPC 图鉴与伤害计算',
+  },
+  '/help/mix': {
+    folderTab: 'FIELD MANUAL // HANDBOOK',
+    stamp: '调查员手册',
+    code: 'FIELD MANUAL // GUIDE',
+    title: '常磐调查员手册与规则百科',
+    subtitle: '2D 实时操纵指南、合成配方、区域刷物、NPC 图鉴与伤害计算',
+  },
+  '/help/map': {
+    folderTab: 'FIELD MANUAL // HANDBOOK',
+    stamp: '调查员手册',
+    code: 'FIELD MANUAL // GUIDE',
+    title: '常磐调查员手册与规则百科',
+    subtitle: '2D 实时操纵指南、合成配方、区域刷物、NPC 图鉴与伤害计算',
+  },
+  '/help/npc': {
+    folderTab: 'FIELD MANUAL // HANDBOOK',
+    stamp: '调查员手册',
+    code: 'FIELD MANUAL // GUIDE',
+    title: '常磐调查员手册与规则百科',
+    subtitle: '2D 实时操纵指南、合成配方、区域刷物、NPC 图鉴与伤害计算',
+  },
+  '/help/items': {
+    folderTab: 'FIELD MANUAL // HANDBOOK',
+    stamp: '调查员手册',
+    code: 'FIELD MANUAL // GUIDE',
+    title: '常磐调查员手册与规则百科',
+    subtitle: '2D 实时操纵指南、合成配方、区域刷物、NPC 图鉴与伤害计算',
+  },
+  '/help/calculator': {
+    folderTab: 'FIELD MANUAL // HANDBOOK',
+    stamp: '调查员手册',
+    code: 'FIELD MANUAL // GUIDE',
+    title: '常磐调查员手册与规则百科',
+    subtitle: '2D 实时操纵指南、合成配方、区域刷物、NPC 图鉴与伤害计算',
+  },
+  '/vnworld': {
+    folderTab: 'ANNEX // VN WORLD',
+    stamp: '幻想世界',
+    code: 'ANNEX // VN WORLD',
+    title: '虚拟幻境 · 空想梦境附卷',
+    subtitle: '',
+  },
+  '/record': {
+    folderTab: 'ANNEX // REPLAY LOG',
+    stamp: '录像档案',
+    code: 'ARCHIVE // REPLAYS',
+    title: '战局录像回放档案馆',
+    subtitle: '',
+  },
+  '/admin': {
+    folderTab: 'CLEARANCE // ADMIN OPS',
+    stamp: '管理权限',
+    code: 'ADMIN // CONTROL PANEL',
+    title: 'ACFUN大逃杀 2D · 管理员控制台',
+    subtitle: '公告广播、房间禁区调度、账号权限与中央物品图鉴诊断',
+  },
+  '/dev': {
+    folderTab: 'DEV STUDIO',
+    stamp: '开发工坊',
+    code: 'DEV STUDIO',
+    title: '开发者工坊',
+    subtitle: '',
+  },
+};
+
+const dossierPageMeta = computed<DossierPageMeta>(() => DOSSIER_PAGE_META_MAP[props.path] ?? DOSSIER_PAGE_META_MAP['/']);
 
 defineEmits<{
   (e: 'resume-game'): void;

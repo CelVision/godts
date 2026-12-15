@@ -757,7 +757,7 @@ func (w *SimWorld) useSoloEscapeLocked(a *Actor, hotbarSlot int, it *config.Item
 	}
 	itemName := it.Name
 	consumeOneItemStack(w, a, hotbarSlot, it)
-	w.pushLog(a.ID, "system", "万事俱备，只欠逃离！你触发了「【E.S.C.A.P.E】」，独自脱离了常磐市虚拟幻境！（获得独自逃脱成就进度与 +20 积分）")
+	w.pushLog(a.ID, "system", "万事俱备，只欠逃离！你触发了「【E.S.C.A.P.E】」，独自脱离了虚拟幻境！（获得独自逃脱成就进度与 +20 积分）")
 	w.broadcastGlobalLog("broadcast", fmt.Sprintf("【独自逃脱】「%s」使用了「%s」，孤身一人成功逃离了虚拟幻境！", a.Name, itemName))
 	if !a.IsBot && a.Player != nil {
 		w.emitGameEventLocked(GameEvent{

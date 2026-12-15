@@ -1,3 +1,4 @@
+import { getSpecialCraftCatalog } from './configCache';
 import type {
   BagItemView,
   EquipSlotView,
@@ -6,24 +7,8 @@ import type {
   WepChangeRecipeDef,
 } from './types';
 
-let cachedSpecialCraft: SpecialCraftCatalog | null = null;
-let inflightSpecialCraft: Promise<SpecialCraftCatalog | null> | null = null;
-
-export async function loadSpecialCraftCatalog(): Promise<SpecialCraftCatalog | null> {
-  if (cachedSpecialCraft) return cachedSpecialCraft;
-  if (!inflightSpecialCraft) {
-    inflightSpecialCraft = fetch('/api/config/special-craft')
-      .then((res) => (res.ok ? (res.json() as Promise<SpecialCraftCatalog>) : null))
-      .then((data) => {
-        if (data) cachedSpecialCraft = data;
-        return data;
-      })
-      .catch(() => null)
-      .finally(() => {
-        inflightSpecialCraft = null;
-      });
-  }
-  return inflightSpecialCraft;
+export function loadSpecialCraftCatalog(): Promise<SpecialCraftCatalog | null> {
+  return getSpecialCraftCatalog();
 }
 
 export function extractStar(kind: string): number {

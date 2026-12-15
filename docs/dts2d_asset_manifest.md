@@ -104,7 +104,7 @@
 > **统一视觉语言**：**常磐战术终端 · 暗金机能风（Tactical Noir × Brass & Jade）**，对齐 `prop_chest_supply.png` 的哑光深枪灰金属（`#090d14` ~ `#151d29`）+ 哑光古铜金 + 萤绿/冷青信号色；所有边框与底板保持低对比度，不抢占中央 2D 战场焦点；所有行内小图标均为**纯透明底 + 暗描边**，确保叠加在动态耐久进度条上清晰可读。
 
 ### 3.5.1 P0 — 道具与武器图标全量对应表（33 枚，地图掉落 + Neo 背包/装备共用）
-代码登记表：[`client/src/game/assets.ts`](file:///c:/inetpub/wwwroot/client/src/game/assets.ts)（`ItemIconKey` / `resolveItemIconKey` / `itemIconUrl`）
+代码登记表：[`client/src/game/assets.ts`](../client/src/game/assets.ts)（`ItemIconKey` / `resolveItemIconKey` / `itemIconUrl`）
 
 | 资产键 (`ItemIconKey`) | 文件路径 (`client/public/assets/items/`) | 对应 `weaponClass` / `ItemSpec.Kind` | 状态 |
 | :--- | :--- | :--- | :---: |
@@ -165,7 +165,7 @@
 | **大厅遥测与栏目微图标 (7)** | `icons/lobby_{zone,shield,alive,online,rooms,guide,archive}.svg` | `24×24` 矢量双色 | `LobbyView.vue` KPI 指标卡、小房间与新手栏 | `[x]` 已实装 |
 
 ### 3.5.4 Neo 写实调查卷宗大厅资产（`client/public/assets/ui/dossier/`、`assets/fonts/`、`img/story/`）
-完整视觉与排版规范参见 [`docs/neo_dossier_ui_design_system.md`](file:///c:/inetpub/wwwroot/docs/neo_dossier_ui_design_system.md)。
+完整视觉与排版规范参见 [`docs/neo_dossier_ui_design_system.md`](./neo_dossier_ui_design_system.md)。
 
 | 资产类别 | 文件路径 (`client/public/...`) | 规格 / 用途 | 接入位置 | 状态 |
 | :--- | :--- | :--- | :--- | :---: |
@@ -175,6 +175,7 @@
 | **金龙通讯社原始徽记** | `img/story/crimsong.png` | 原版金龙通讯社龙虎徽记原图 | `client/public/img/story/` 随包分发归档 | `[x]` 已实装 |
 | **风格化加拿大 Loonie 硬币** | `assets/ui/dossier/loonie_stylized.webp` | `184×184` 透明背景复古青铜金质感 1 加元硬币 | `AppShell.vue`（档案袋外左下角案头静物） | `[x]` 已实装 |
 | **原版像素全量字体 (3)** | `assets/fonts/{VonwaonBitmap-16px,fusion-pixel-12px-proportional-zh_hans,fusion-pixel-10px-proportional-zh_hans}.woff2` | 完整 `.woff2` 像素刊头/时空帧字体 | `neo.css` `@font-face` | `[x]` 已实装 |
+| **3D 方形便携雷达终端外框** | `assets/ui/dossier/radar_terminal_frame.webp` | `960×960` 透明中空 RGBA，立体重型枪灰军工雷达机身 | `StatusPagesView.vue`（`/map` 终端压纸面呈现） | `[x]` 已实装 |
 
 ### 3.5.3 P1 / P2 — 暂缓排期清单（留作后续迭代提醒）
 
@@ -192,5 +193,5 @@
 
 ## 4. 热替换接入规范
 1. 将按尺寸规范做好的透明背景 PNG 放入上表对应 `client/public/assets/...` 路径；
-2. 在 [`client/src/game/assets.ts`](file:///c:/inetpub/wwwroot/client/src/game/assets.ts) 的清单表中登记对应 URL；
+2. 在 [`client/src/game/assets.ts`](../client/src/game/assets.ts) 的清单表中登记对应 URL；
 3. 刷新前端或重新执行 `npm --prefix client run build` 即可生效，无需修改任何后端逻辑或碰撞参数。

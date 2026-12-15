@@ -56,7 +56,7 @@
           <button
             type="button"
             class="w-full flex items-center justify-center gap-1 text-[12px] font-bold text-slate-100 hover:text-emerald-300 cursor-pointer truncate"
-            title="打开常磐棋盘传送 [M]"
+            title="打开虚拟幻境棋盘传送 [M]"
             @click="$emit('open-teleport-modal', $event)"
           >
             <span class="truncate">{{ snap.mapName }}</span>
@@ -253,7 +253,7 @@
                 <div class="min-w-0 flex-1">
                   <div class="font-bold text-slate-200 truncate">[{{ snap.mapId }}] {{ snap.mapName }}</div>
                   <div class="text-[10px] font-mono text-slate-400 leading-tight">
-                    {{ currentMapEntry?.gridCoord || '' }} · 玩{{ currentMapEntry?.playerCount ?? 0 }} / N{{ currentMapEntry?.npcCount ?? 0 }}
+                    {{ currentMapEntry?.gridCoord || '' }} · N{{ currentMapEntry?.npcCount ?? 0 }}
                   </div>
                 </div>
               </div>
@@ -351,7 +351,7 @@ const expandedRadarSize = computed(() => {
 });
 
 const currentMapEntry = computed(() => props.snap.maps?.find((m) => m.id === props.snap.mapId) ?? null);
-const totalPlayers = computed(() => (props.snap.maps ?? []).reduce((sum, m) => sum + (m.playerCount ?? 0), 0));
+const totalPlayers = computed(() => props.snap.alivePlayers ?? 0);
 
 function formatRestrictTime(sec: number): string {
   const s = Math.max(0, Math.ceil(sec));

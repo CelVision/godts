@@ -215,7 +215,7 @@
 
 ### 8.3 旧版 JSON 数据基线清洗与迁移规范
 
-对旧仓库 [`backend/gamedata/config/`](file:///c:/inetpub/wwwroot/backend/gamedata/config/README_SCHEMA.md) 已有资产做“结构清洗 + 自动化导出脚本”迁移，彻底剔除 PHP 弱类型数组与 SQL 表列名包袱：
+对旧仓库 [`legacy/backend/gamedata/config/`](../legacy/backend/gamedata/config/README_SCHEMA.md) 已有资产做“结构清洗 + 自动化导出脚本”迁移，彻底剔除 PHP 弱类型数组与 SQL 表列名包袱：
 
 | 旧仓库数据源 | 清洗目标文件（Go 新基线） | 核心结构改造点 |
 | :--- | :--- | :--- |

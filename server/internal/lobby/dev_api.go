@@ -13,6 +13,7 @@ import (
 
 	"dts2d/internal/config"
 	"dts2d/internal/engine"
+	"dts2d/internal/protocol"
 )
 
 func (s *Server) commitDevDataChange(backupPaths []string, saveFn func(*config.GameData) error) (*config.GameData, error) {
@@ -22,9 +23,9 @@ func (s *Server) commitDevDataChange(backupPaths []string, saveFn func(*config.G
 	}
 
 	type fileBackup struct {
-		path  string
+		path    string
 		existed bool
-		data  []byte
+		data    []byte
 	}
 	backups := make([]fileBackup, 0, len(backupPaths))
 	for _, p := range backupPaths {
@@ -166,7 +167,7 @@ func (s *Server) handleDevMaps(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 	if r.Method != http.MethodGet {
-		writeJSON(w, http.StatusMethodNotAllowed, map[string]any{"error": "method not allowed"})
+		writeError(w, http.StatusMethodNotAllowed, "method not allowed")
 		return
 	}
 	gd := s.currentGameData()
@@ -191,7 +192,7 @@ func (s *Server) handleDevMaps(w http.ResponseWriter, r *http.Request) {
 		})
 	}
 	sort.Slice(summaries, func(i, j int) bool { return summaries[i].ID < summaries[j].ID })
-	writeJSON(w, http.StatusOK, map[string]any{"maps": summaries})
+	writeJSON(w, http.StatusOK, protocol.DevMapsListResponse[devMapSummary]{Maps: summaries})
 }
 
 type devLootRebalanceStats struct {
@@ -263,19 +264,19 @@ func (s *Server) handleDevMapDispatch(w http.ResponseWriter, r *http.Request) {
 	rest := strings.Trim(strings.TrimPrefix(r.URL.Path, "/api/dev/maps/"), "/")
 	parts := strings.Split(rest, "/")
 	if len(parts) == 0 || parts[0] == "" {
-		writeJSON(w, http.StatusBadRequest, map[string]any{"error": "缺少地图 ID"})
+		writeError(w, http.StatusBadRequest, "缺少地图 ID")
 		return
 	}
 	mapID, err := strconv.Atoi(parts[0])
 	if err != nil {
-		writeJSON(w, http.StatusBadRequest, map[string]any{"error": "无效地图 ID"})
+		writeError(w, http.StatusBadRequest, "无效地图 ID")
 		return
 	}
 
 	gd := s.currentGameData()
 	mDef := gd.MapsByID[mapID]
 	if mDef == nil || len(mDef.Branches) == 0 {
-		writeJSON(w, http.StatusNotFound, map[string]any{"error": "地图不存在"})
+		writeError(w, http.StatusNotFound, "地图不存在")
 		return
 	}
 
@@ -289,14 +290,14 @@ func (s *Server) handleDevMapDispatch(w http.ResponseWriter, r *http.Request) {
 	// GET /api/dev/maps/{id}?branch=0
 	if len(parts) == 1 && r.Method == http.MethodGet {
 		eff, preset, custom := computeEffectiveMapSpatial(mDef, branchIdx)
-		writeJSON(w, http.StatusOK, map[string]any{
-			"map":              mDef,
-			"branchIdx":        branchIdx,
-			"biome":            engine.BiomeForMapID(mDef.ID),
-			"hasCustomSpatial": custom,
-			"effectiveSpatial": eff,
-			"defaultSpatial":   preset,
-			"resolvedSpawns":   resolveSpawnsView(gd, mDef.Branches[branchIdx].ItemSpawns),
+		writeJSON(w, http.StatusOK, protocol.DevMapDetailResponse[string, devResolvedSpawn]{
+			Map:              mDef,
+			BranchIdx:        branchIdx,
+			Biome:            engine.BiomeForMapID(mDef.ID),
+			HasCustomSpatial: custom,
+			EffectiveSpatial: eff,
+			DefaultSpatial:   preset,
+			ResolvedSpawns:   resolveSpawnsView(gd, mDef.Branches[branchIdx].ItemSpawns),
 		})
 		return
 	}
@@ -309,7 +310,7 @@ func (s *Server) handleDevMapDispatch(w http.ResponseWriter, r *http.Request) {
 	switch action {
 	case "spatial":
 		if r.Method != http.MethodPut {
-			writeJSON(w, http.StatusMethodNotAllowed, map[string]any{"error": "method not allowed"})
+			writeError(w, http.StatusMethodNotAllowed, "method not allowed")
 			return
 		}
 		var req struct {
@@ -317,7 +318,7 @@ func (s *Server) handleDevMapDispatch(w http.ResponseWriter, r *http.Request) {
 			Spatial   config.MapSpatial `json:"spatial"`
 		}
 		if err := json.NewDecoder(r.Body).Decode(&req); err != nil {
-			writeJSON(w, http.StatusBadRequest, map[string]any{"error": "请求格式错误"})
+			writeError(w, http.StatusBadRequest, "请求格式错误")
 			return
 		}
 
@@ -326,7 +327,7 @@ func (s *Server) handleDevMapDispatch(w http.ResponseWriter, r *http.Request) {
 		gd = s.currentGameData()
 		mDef = gd.MapsByID[mapID]
 		if mDef == nil || req.BranchIdx < 0 || req.BranchIdx >= len(mDef.Branches) {
-			writeJSON(w, http.StatusBadRequest, map[string]any{"error": "无效地图或分支索引"})
+			writeError(w, http.StatusBadRequest, "无效地图或分支索引")
 			return
 		}
 		sp := req.Spatial
@@ -381,19 +382,19 @@ func (s *Server) handleDevMapDispatch(w http.ResponseWriter, r *http.Request) {
 			return config.SaveMapDef(cur.DataDir, cur, cpMap)
 		})
 		if err != nil {
-			writeJSON(w, http.StatusBadRequest, map[string]any{"error": err.Error()})
+			writeError(w, http.StatusBadRequest, err.Error())
 			return
 		}
 		eff, _, custom := computeEffectiveMapSpatial(nextGD.MapsByID[mapID], req.BranchIdx)
-		writeJSON(w, http.StatusOK, map[string]any{
-			"saved":            true,
-			"hasCustomSpatial": custom,
-			"effectiveSpatial": eff,
+		writeJSON(w, http.StatusOK, protocol.DevSpatialSaveResponse{
+			Saved:            true,
+			HasCustomSpatial: custom,
+			EffectiveSpatial: eff,
 		})
 
 	case "spatial/apply-preset":
 		if r.Method != http.MethodPost {
-			writeJSON(w, http.StatusMethodNotAllowed, map[string]any{"error": "method not allowed"})
+			writeError(w, http.StatusMethodNotAllowed, "method not allowed")
 			return
 		}
 		var req struct {
@@ -407,7 +408,7 @@ func (s *Server) handleDevMapDispatch(w http.ResponseWriter, r *http.Request) {
 		gd = s.currentGameData()
 		mDef = gd.MapsByID[mapID]
 		if mDef == nil || req.BranchIdx < 0 || req.BranchIdx >= len(mDef.Branches) {
-			writeJSON(w, http.StatusBadRequest, map[string]any{"error": "无效地图或分支索引"})
+			writeError(w, http.StatusBadRequest, "无效地图或分支索引")
 			return
 		}
 		cpMap := cloneMapDef(mDef)
@@ -428,19 +429,19 @@ func (s *Server) handleDevMapDispatch(w http.ResponseWriter, r *http.Request) {
 			return config.SaveMapDef(cur.DataDir, cur, cpMap)
 		})
 		if err != nil {
-			writeJSON(w, http.StatusBadRequest, map[string]any{"error": err.Error()})
+			writeError(w, http.StatusBadRequest, err.Error())
 			return
 		}
 		eff, _, custom := computeEffectiveMapSpatial(nextGD.MapsByID[mapID], req.BranchIdx)
-		writeJSON(w, http.StatusOK, map[string]any{
-			"saved":            true,
-			"hasCustomSpatial": custom,
-			"effectiveSpatial": eff,
+		writeJSON(w, http.StatusOK, protocol.DevSpatialSaveResponse{
+			Saved:            true,
+			HasCustomSpatial: custom,
+			EffectiveSpatial: eff,
 		})
 
 	case "spawns":
 		if r.Method != http.MethodPut {
-			writeJSON(w, http.StatusMethodNotAllowed, map[string]any{"error": "method not allowed"})
+			writeError(w, http.StatusMethodNotAllowed, "method not allowed")
 			return
 		}
 		var req struct {
@@ -457,7 +458,7 @@ func (s *Server) handleDevMapDispatch(w http.ResponseWriter, r *http.Request) {
 			NPCSpawns map[int]int `json:"npcSpawns"`
 		}
 		if err := json.NewDecoder(r.Body).Decode(&req); err != nil {
-			writeJSON(w, http.StatusBadRequest, map[string]any{"error": "请求格式错误"})
+			writeError(w, http.StatusBadRequest, "请求格式错误")
 			return
 		}
 
@@ -466,7 +467,7 @@ func (s *Server) handleDevMapDispatch(w http.ResponseWriter, r *http.Request) {
 		gd = s.currentGameData()
 		mDef = gd.MapsByID[mapID]
 		if mDef == nil || req.BranchIdx < 0 || req.BranchIdx >= len(mDef.Branches) {
-			writeJSON(w, http.StatusBadRequest, map[string]any{"error": "无效地图或分支索引"})
+			writeError(w, http.StatusBadRequest, "无效地图或分支索引")
 			return
 		}
 
@@ -476,7 +477,7 @@ func (s *Server) handleDevMapDispatch(w http.ResponseWriter, r *http.Request) {
 			tid := strings.TrimSpace(in.TemplateID)
 			tmpl := gd.TemplatesByID[tid]
 			if tmpl == nil {
-				writeJSON(w, http.StatusBadRequest, map[string]any{"error": fmt.Sprintf("第 %d 条掉落引用了不存在的 templateId: %s", idx+1, tid)})
+				writeError(w, http.StatusBadRequest, fmt.Sprintf("第 %d 条掉落引用了不存在的 templateId: %s", idx+1, tid))
 				return
 			}
 			cnt := in.Count
@@ -490,7 +491,7 @@ func (s *Server) handleDevMapDispatch(w http.ResponseWriter, r *http.Request) {
 					tier = "ground"
 				}
 			default:
-				writeJSON(w, http.StatusBadRequest, map[string]any{"error": fmt.Sprintf("无效 spawnTier: %s", tier)})
+				writeError(w, http.StatusBadRequest, fmt.Sprintf("无效 spawnTier: %s", tier))
 				return
 			}
 			inst := tmpl.NewInstance()
@@ -526,18 +527,18 @@ func (s *Server) handleDevMapDispatch(w http.ResponseWriter, r *http.Request) {
 			return config.SaveMapDef(cur.DataDir, cur, cpMap)
 		})
 		if err != nil {
-			writeJSON(w, http.StatusBadRequest, map[string]any{"error": err.Error()})
+			writeError(w, http.StatusBadRequest, err.Error())
 			return
 		}
-		writeJSON(w, http.StatusOK, map[string]any{
-			"saved":          true,
-			"resolvedSpawns": resolveSpawnsView(nextGD, nextGD.MapsByID[mapID].Branches[req.BranchIdx].ItemSpawns),
-			"npcSpawns":      nextGD.MapsByID[mapID].Branches[req.BranchIdx].NPCSpawns,
+		writeJSON(w, http.StatusOK, protocol.DevSpawnsSaveResponse[devResolvedSpawn]{
+			Saved:          true,
+			ResolvedSpawns: resolveSpawnsView(nextGD, nextGD.MapsByID[mapID].Branches[req.BranchIdx].ItemSpawns),
+			NpcSpawns:      nextGD.MapsByID[mapID].Branches[req.BranchIdx].NPCSpawns,
 		})
 
 	case "rebalance-loot":
 		if r.Method != http.MethodPost {
-			writeJSON(w, http.StatusMethodNotAllowed, map[string]any{"error": "method not allowed"})
+			writeError(w, http.StatusMethodNotAllowed, "method not allowed")
 			return
 		}
 		var req struct {
@@ -549,7 +550,7 @@ func (s *Server) handleDevMapDispatch(w http.ResponseWriter, r *http.Request) {
 			DryRun              bool    `json:"dryRun"`
 		}
 		if err := json.NewDecoder(r.Body).Decode(&req); err != nil {
-			writeJSON(w, http.StatusBadRequest, map[string]any{"error": "请求格式错误"})
+			writeError(w, http.StatusBadRequest, "请求格式错误")
 			return
 		}
 		if req.RareEffectMin <= 0 {
@@ -570,7 +571,7 @@ func (s *Server) handleDevMapDispatch(w http.ResponseWriter, r *http.Request) {
 		gd = s.currentGameData()
 		mDef = gd.MapsByID[mapID]
 		if mDef == nil || req.BranchIdx < 0 || req.BranchIdx >= len(mDef.Branches) {
-			writeJSON(w, http.StatusBadRequest, map[string]any{"error": "无效地图或分支索引"})
+			writeError(w, http.StatusBadRequest, "无效地图或分支索引")
 			return
 		}
 
@@ -604,11 +605,11 @@ func (s *Server) handleDevMapDispatch(w http.ResponseWriter, r *http.Request) {
 		afterStats := summarizeSpawnsStats(gd, nextSpawns)
 
 		if req.DryRun {
-			writeJSON(w, http.StatusOK, map[string]any{
-				"beforeStats":   beforeStats,
-				"afterStats":    afterStats,
-				"previewSpawns": resolveSpawnsView(gd, nextSpawns),
-				"saved":         false,
+			writeJSON(w, http.StatusOK, protocol.DevRebalanceLootResponse[devLootRebalanceStats, devResolvedSpawn]{
+				BeforeStats:   beforeStats,
+				AfterStats:    afterStats,
+				PreviewSpawns: resolveSpawnsView(gd, nextSpawns),
+				Saved:         false,
 			})
 			return
 		}
@@ -620,18 +621,18 @@ func (s *Server) handleDevMapDispatch(w http.ResponseWriter, r *http.Request) {
 			return config.SaveMapDef(cur.DataDir, cur, cpMap)
 		})
 		if err != nil {
-			writeJSON(w, http.StatusBadRequest, map[string]any{"error": err.Error()})
+			writeError(w, http.StatusBadRequest, err.Error())
 			return
 		}
-		writeJSON(w, http.StatusOK, map[string]any{
-			"beforeStats":   beforeStats,
-			"afterStats":    afterStats,
-			"previewSpawns": resolveSpawnsView(nextGD, nextGD.MapsByID[mapID].Branches[req.BranchIdx].ItemSpawns),
-			"saved":         true,
+		writeJSON(w, http.StatusOK, protocol.DevRebalanceLootResponse[devLootRebalanceStats, devResolvedSpawn]{
+			BeforeStats:   beforeStats,
+			AfterStats:    afterStats,
+			PreviewSpawns: resolveSpawnsView(nextGD, nextGD.MapsByID[mapID].Branches[req.BranchIdx].ItemSpawns),
+			Saved:         true,
 		})
 
 	default:
-		writeJSON(w, http.StatusNotFound, map[string]any{"error": "未知地图开发接口"})
+		writeError(w, http.StatusNotFound, "未知地图开发接口")
 	}
 }
 
@@ -724,23 +725,23 @@ func (s *Server) handleDevNpcs(w http.ResponseWriter, r *http.Request) {
 			}
 			out = append(out, n)
 		}
-		writeJSON(w, http.StatusOK, map[string]any{
-			"npcs":      out,
-			"total":     len(out),
-			"evolveMap": gd.NPCs.EvolveMap,
+		writeJSON(w, http.StatusOK, protocol.DevNpcsListResponse{
+			NPCs:      out,
+			Total:     len(out),
+			EvolveMap: gd.NPCs.EvolveMap,
 		})
 
 	case http.MethodPost:
 		var req config.NpcDef
 		if err := json.NewDecoder(r.Body).Decode(&req); err != nil {
-			writeJSON(w, http.StatusBadRequest, map[string]any{"error": "请求格式错误"})
+			writeError(w, http.StatusBadRequest, "请求格式错误")
 			return
 		}
 		s.devMu.Lock()
 		defer s.devMu.Unlock()
 		gd = s.currentGameData()
 		if err := validateAndNormalizeNpcInput(gd, &req); err != nil {
-			writeJSON(w, http.StatusBadRequest, map[string]any{"error": err.Error()})
+			writeError(w, http.StatusBadRequest, err.Error())
 			return
 		}
 		cpCat := cloneNpcCatalog(&gd.NPCs)
@@ -750,7 +751,7 @@ func (s *Server) handleDevNpcs(w http.ResponseWriter, r *http.Request) {
 				maxID = n.ID
 			}
 			if req.ID > 0 && n.ID == req.ID {
-				writeJSON(w, http.StatusConflict, map[string]any{"error": fmt.Sprintf("NPC ID %d 已存在", req.ID)})
+				writeError(w, http.StatusConflict, fmt.Sprintf("NPC ID %d 已存在", req.ID))
 				return
 			}
 		}
@@ -764,16 +765,16 @@ func (s *Server) handleDevNpcs(w http.ResponseWriter, r *http.Request) {
 			return config.SaveNpcCatalog(cur.DataDir, cur, cpCat)
 		})
 		if err != nil {
-			writeJSON(w, http.StatusBadRequest, map[string]any{"error": err.Error()})
+			writeError(w, http.StatusBadRequest, err.Error())
 			return
 		}
-		writeJSON(w, http.StatusCreated, map[string]any{
-			"npc":   nextGD.NPCsByID[req.ID],
-			"saved": true,
+		writeJSON(w, http.StatusCreated, protocol.DevNpcMutationResponse{
+			NPC:   nextGD.NPCsByID[req.ID],
+			Saved: true,
 		})
 
 	default:
-		writeJSON(w, http.StatusMethodNotAllowed, map[string]any{"error": "method not allowed"})
+		writeError(w, http.StatusMethodNotAllowed, "method not allowed")
 	}
 }
 
@@ -784,7 +785,7 @@ func (s *Server) handleDevNpcDispatch(w http.ResponseWriter, r *http.Request) {
 	idStr := strings.Trim(strings.TrimPrefix(r.URL.Path, "/api/dev/npcs/"), "/")
 	npcID, err := strconv.Atoi(idStr)
 	if err != nil || npcID <= 0 {
-		writeJSON(w, http.StatusBadRequest, map[string]any{"error": "无效 NPC ID"})
+		writeError(w, http.StatusBadRequest, "无效 NPC ID")
 		return
 	}
 
@@ -800,7 +801,7 @@ func (s *Server) handleDevNpcDispatch(w http.ResponseWriter, r *http.Request) {
 		}
 	}
 	if idx < 0 {
-		writeJSON(w, http.StatusNotFound, map[string]any{"error": "NPC 模板不存在"})
+		writeError(w, http.StatusNotFound, "NPC 模板不存在")
 		return
 	}
 	npcPath := filepath.Join(gd.DataDir, "npcs.json")
@@ -809,12 +810,12 @@ func (s *Server) handleDevNpcDispatch(w http.ResponseWriter, r *http.Request) {
 	case http.MethodPut:
 		var req config.NpcDef
 		if err := json.NewDecoder(r.Body).Decode(&req); err != nil {
-			writeJSON(w, http.StatusBadRequest, map[string]any{"error": "请求格式错误"})
+			writeError(w, http.StatusBadRequest, "请求格式错误")
 			return
 		}
 		req.ID = npcID
 		if err := validateAndNormalizeNpcInput(gd, &req); err != nil {
-			writeJSON(w, http.StatusBadRequest, map[string]any{"error": err.Error()})
+			writeError(w, http.StatusBadRequest, err.Error())
 			return
 		}
 		cpCat.NPCs[idx] = req
@@ -822,23 +823,23 @@ func (s *Server) handleDevNpcDispatch(w http.ResponseWriter, r *http.Request) {
 			return config.SaveNpcCatalog(cur.DataDir, cur, cpCat)
 		})
 		if err != nil {
-			writeJSON(w, http.StatusBadRequest, map[string]any{"error": err.Error()})
+			writeError(w, http.StatusBadRequest, err.Error())
 			return
 		}
-		writeJSON(w, http.StatusOK, map[string]any{"npc": nextGD.NPCsByID[npcID], "saved": true})
+		writeJSON(w, http.StatusOK, protocol.DevNpcMutationResponse{NPC: nextGD.NPCsByID[npcID], Saved: true})
 
 	case http.MethodDelete:
 		cpCat.NPCs = append(cpCat.NPCs[:idx], cpCat.NPCs[idx+1:]...)
 		if _, err := s.commitDevDataChange([]string{npcPath}, func(cur *config.GameData) error {
 			return config.SaveNpcCatalog(cur.DataDir, cur, cpCat)
 		}); err != nil {
-			writeJSON(w, http.StatusBadRequest, map[string]any{"error": err.Error()})
+			writeError(w, http.StatusBadRequest, err.Error())
 			return
 		}
-		writeJSON(w, http.StatusOK, map[string]any{"deleted": npcID})
+		writeJSON(w, http.StatusOK, protocol.DeletedResponse[int]{Deleted: npcID})
 
 	default:
-		writeJSON(w, http.StatusMethodNotAllowed, map[string]any{"error": "method not allowed"})
+		writeError(w, http.StatusMethodNotAllowed, "method not allowed")
 	}
 }
 
@@ -861,25 +862,25 @@ func (s *Server) handleDevItems(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 	if r.Method != http.MethodPost {
-		writeJSON(w, http.StatusMethodNotAllowed, map[string]any{"error": "method not allowed"})
+		writeError(w, http.StatusMethodNotAllowed, "method not allowed")
 		return
 	}
 	var req config.ItemTemplate
 	if err := json.NewDecoder(r.Body).Decode(&req); err != nil {
-		writeJSON(w, http.StatusBadRequest, map[string]any{"error": "请求格式错误"})
+		writeError(w, http.StatusBadRequest, "请求格式错误")
 		return
 	}
 	req.Name = strings.TrimSpace(req.Name)
 	req.Kind = strings.TrimSpace(req.Kind)
 	if req.Name == "" || req.Kind == "" {
-		writeJSON(w, http.StatusBadRequest, map[string]any{"error": "物品名称与 kind 不能为空"})
+		writeError(w, http.StatusBadRequest, "物品名称与 kind 不能为空")
 		return
 	}
 	if req.TemplateID == "" {
 		req.TemplateID = config.GenerateTemplateID(req.Name, req.Kind, req.Effect, req.Flags, req.Meta)
 	}
 	if err := req.Compile(); err != nil {
-		writeJSON(w, http.StatusBadRequest, map[string]any{"error": "模板字段校验失败: " + err.Error()})
+		writeError(w, http.StatusBadRequest, "模板字段校验失败: "+err.Error())
 		return
 	}
 
@@ -887,7 +888,7 @@ func (s *Server) handleDevItems(w http.ResponseWriter, r *http.Request) {
 	defer s.devMu.Unlock()
 	gd := s.currentGameData()
 	if gd.TemplatesByID[req.TemplateID] != nil {
-		writeJSON(w, http.StatusConflict, map[string]any{"error": fmt.Sprintf("templateId %q 已存在", req.TemplateID)})
+		writeError(w, http.StatusConflict, fmt.Sprintf("templateId %q 已存在", req.TemplateID))
 		return
 	}
 	category, _ := config.CatalogDomainForKind(req.Kind)
@@ -897,13 +898,13 @@ func (s *Server) handleDevItems(w http.ResponseWriter, r *http.Request) {
 		return config.SaveItemCatalogDomain(cur.DataDir, category, items)
 	})
 	if err != nil {
-		writeJSON(w, http.StatusBadRequest, map[string]any{"error": err.Error()})
+		writeError(w, http.StatusBadRequest, err.Error())
 		return
 	}
-	writeJSON(w, http.StatusCreated, map[string]any{
-		"template": nextGD.TemplatesByID[req.TemplateID],
-		"category": category,
-		"saved":    true,
+	writeJSON(w, http.StatusCreated, protocol.DevItemMutationResponse{
+		Template: nextGD.TemplatesByID[req.TemplateID],
+		Category: category,
+		Saved:    true,
 	})
 }
 
@@ -913,7 +914,7 @@ func (s *Server) handleDevItemDispatch(w http.ResponseWriter, r *http.Request) {
 	}
 	templateID := strings.Trim(strings.TrimPrefix(r.URL.Path, "/api/dev/items/"), "/")
 	if templateID == "" {
-		writeJSON(w, http.StatusBadRequest, map[string]any{"error": "缺少 templateId"})
+		writeError(w, http.StatusBadRequest, "缺少 templateId")
 		return
 	}
 
@@ -922,7 +923,7 @@ func (s *Server) handleDevItemDispatch(w http.ResponseWriter, r *http.Request) {
 	gd := s.currentGameData()
 	existing := gd.TemplatesByID[templateID]
 	if existing == nil {
-		writeJSON(w, http.StatusNotFound, map[string]any{"error": "物品模板不存在"})
+		writeError(w, http.StatusNotFound, "物品模板不存在")
 		return
 	}
 	oldCat, _ := config.CatalogDomainForKind(existing.Kind)
@@ -932,18 +933,18 @@ func (s *Server) handleDevItemDispatch(w http.ResponseWriter, r *http.Request) {
 	case http.MethodPut:
 		var req config.ItemTemplate
 		if err := json.NewDecoder(r.Body).Decode(&req); err != nil {
-			writeJSON(w, http.StatusBadRequest, map[string]any{"error": "请求格式错误"})
+			writeError(w, http.StatusBadRequest, "请求格式错误")
 			return
 		}
 		req.TemplateID = templateID
 		req.Name = strings.TrimSpace(req.Name)
 		req.Kind = strings.TrimSpace(req.Kind)
 		if req.Name == "" || req.Kind == "" {
-			writeJSON(w, http.StatusBadRequest, map[string]any{"error": "物品名称与 kind 不能为空"})
+			writeError(w, http.StatusBadRequest, "物品名称与 kind 不能为空")
 			return
 		}
 		if err := req.Compile(); err != nil {
-			writeJSON(w, http.StatusBadRequest, map[string]any{"error": "模板字段校验失败: " + err.Error()})
+			writeError(w, http.StatusBadRequest, "模板字段校验失败: "+err.Error())
 			return
 		}
 		newCat, _ := config.CatalogDomainForKind(req.Kind)
@@ -980,22 +981,22 @@ func (s *Server) handleDevItemDispatch(w http.ResponseWriter, r *http.Request) {
 			return config.SaveItemCatalogDomain(cur.DataDir, newCat, newItems)
 		})
 		if err != nil {
-			writeJSON(w, http.StatusBadRequest, map[string]any{"error": err.Error()})
+			writeError(w, http.StatusBadRequest, err.Error())
 			return
 		}
-		writeJSON(w, http.StatusOK, map[string]any{
-			"template": nextGD.TemplatesByID[templateID],
-			"category": newCat,
-			"saved":    true,
+		writeJSON(w, http.StatusOK, protocol.DevItemMutationResponse{
+			Template: nextGD.TemplatesByID[templateID],
+			Category: newCat,
+			Saved:    true,
 		})
 
 	case http.MethodDelete:
 		force := r.URL.Query().Get("force") == "true" || r.URL.Query().Get("force") == "1"
 		refs := gd.WhereUsed[templateID]
 		if len(refs) > 0 && !force {
-			writeJSON(w, http.StatusConflict, map[string]any{
-				"error":     fmt.Sprintf("模板仍被 %d 处配置引用，请改用「标记废弃 (deprecated)」或传 ?force=true 强制移除", len(refs)),
-				"whereUsed": refs,
+			writeJSON(w, http.StatusConflict, protocol.DevItemDeleteConflictResponse{
+				Error:     fmt.Sprintf("模板仍被 %d 处配置引用，请改用「标记废弃 (deprecated)」或传 ?force=true 强制移除", len(refs)),
+				WhereUsed: refs,
 			})
 			return
 		}
@@ -1009,12 +1010,12 @@ func (s *Server) handleDevItemDispatch(w http.ResponseWriter, r *http.Request) {
 		if _, err := s.commitDevDataChange([]string{oldPath}, func(cur *config.GameData) error {
 			return config.SaveItemCatalogDomain(cur.DataDir, oldCat, filtered)
 		}); err != nil {
-			writeJSON(w, http.StatusBadRequest, map[string]any{"error": err.Error()})
+			writeError(w, http.StatusBadRequest, err.Error())
 			return
 		}
-		writeJSON(w, http.StatusOK, map[string]any{"deleted": templateID})
+		writeJSON(w, http.StatusOK, protocol.DeletedResponse[string]{Deleted: templateID})
 
 	default:
-		writeJSON(w, http.StatusMethodNotAllowed, map[string]any{"error": "method not allowed"})
+		writeError(w, http.StatusMethodNotAllowed, "method not allowed")
 	}
 }

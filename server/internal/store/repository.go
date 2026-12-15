@@ -15,6 +15,12 @@ import (
 // ErrExchangeValidation marks user-input validation errors on currency exchange.
 var ErrExchangeValidation = errors.New("exchange validation")
 
+// ErrInsufficientQiegao marks insufficient qiegao (credits2) balance for paid operations such as mail recovery.
+var ErrInsufficientQiegao = errors.New("insufficient qiegao")
+
+// ErrMessageValidation marks malformed or disallowed message input.
+var ErrMessageValidation = errors.New("message validation")
+
 //go:embed schema.sql
 var schemaSQL string
 
@@ -128,6 +134,50 @@ type MatchParticipant struct {
 	IsWinner    bool  `json:"isWinner"`
 }
 
+type UserCareerBrief struct {
+	UserID        int64   `json:"userId"`
+	Username      string  `json:"username"`
+	DisplayName   string  `json:"displayName"`
+	ActiveTitleID int     `json:"activeTitleId"`
+	ValidGames    int     `json:"validGames"`
+	WinGames      int     `json:"winGames"`
+	WinRatePct    float64 `json:"winRatePct"`
+}
+
+type LeaderboardEntry struct {
+	Rank          int     `json:"rank"`
+	UserID        int64   `json:"userId"`
+	Username      string  `json:"username"`
+	DisplayName   string  `json:"displayName"`
+	Gender        string  `json:"gender"`
+	Avatar        string  `json:"avatar"`
+	ActiveTitleID int     `json:"activeTitleId"`
+	Motto         string  `json:"motto"`
+	Credits       int     `json:"credits"`
+	Credits2      int     `json:"credits2"`
+	ValidGames    int     `json:"validGames"`
+	WinGames      int     `json:"winGames"`
+	WinRatePct    float64 `json:"winRatePct"`
+	TotalKills    int     `json:"totalKills"`
+	MaxDamage     int     `json:"maxDamage"`
+	LastMatchID   int64   `json:"lastMatchId"`
+}
+
+type MessageRecord struct {
+	ID         int64      `json:"id"`
+	OrigID     int64      `json:"origId,omitempty"`
+	SenderUID  int64      `json:"senderUid"`
+	SenderName string     `json:"senderName"`
+	ReceiverID int64      `json:"receiverId"`
+	Title      string     `json:"title"`
+	Content    string     `json:"content"`
+	Enclosure  string     `json:"enclosure"`
+	IsRead     bool       `json:"isRead"`
+	IsClaimed  bool       `json:"isClaimed"`
+	CreatedAt  time.Time  `json:"createdAt"`
+	DeletedAt  *time.Time `json:"deletedAt,omitempty"`
+}
+
 // Repository abstracts persistence so SQLite can be swapped for PostgreSQL later.
 type Repository interface {
 	CountUsers(ctx context.Context) (int, error)
@@ -161,6 +211,17 @@ type Repository interface {
 	GetMatchByID(ctx context.Context, matchID int64) (*Match, error)
 	AddMatchParticipant(ctx context.Context, p MatchParticipant) error
 	ListMatchParticipants(ctx context.Context, matchID int64) ([]MatchParticipant, error)
+	GetUsersCareerSummaryByIDs(ctx context.Context, userIDs []int64) (map[int64]UserCareerBrief, error)
+	ListLeaderboard(ctx context.Context, tab, query string, minGamesForWinrate, limit, offset int) ([]LeaderboardEntry, int, error)
+	CreateMessage(ctx context.Context, msg MessageRecord) (*MessageRecord, error)
+	ListMessages(ctx context.Context, userID int64, box string, limit, offset int) ([]MessageRecord, int, error)
+	CountUnreadMessages(ctx context.Context, userID int64) (int, error)
+	MarkMessagesRead(ctx context.Context, userID int64, ids []int64, markAll bool) (int64, error)
+	ListUnclaimedInboxMessageIDs(ctx context.Context, userID int64) ([]int64, error)
+	ClaimInboxMessageAtomic(ctx context.Context, userID, msgID int64) (*MessageRecord, bool, error)
+	SoftDeleteMessages(ctx context.Context, userID int64, ids []int64) (int64, error)
+	HardDeleteMessages(ctx context.Context, userID int64, ids []int64, clearAll bool) (int64, error)
+	RecoverDeletedMessages(ctx context.Context, userID int64, ids []int64, costPerMsg int) (recoveredCount int, totalCost int, newCredits2 int, err error)
 	Close() error
 }
 
@@ -614,8 +675,42 @@ func (s *SQLiteStore) FinishMatchWithArchive(ctx context.Context, matchID int64,
 }
 
 func (s *SQLiteStore) ListRecentMatches(ctx context.Context, limit int) ([]Match, error) {
-	out, _, err := s.ListMatchesArchive(ctx, limit, 0)
-	return out, err
+	if limit <= 0 {
+		limit = 20
+	} else if limit > 100 {
+		limit = 100
+	}
+	rows, err := s.db.QueryContext(ctx,
+		`SELECT id, room_id, mode, ending_type, winner_user_id, started_at, ended_at, summary_json
+		 FROM matches
+		 WHERE ending_type != '' OR ended_at IS NOT NULL
+		 ORDER BY id DESC LIMIT ?`,
+		limit,
+	)
+	if err != nil {
+		return nil, err
+	}
+	defer rows.Close()
+
+	var out []Match
+	for rows.Next() {
+		var m Match
+		var winner sql.NullInt64
+		var ended sql.NullTime
+		if err := rows.Scan(&m.ID, &m.RoomID, &m.Mode, &m.EndingType, &winner, &m.StartedAt, &ended, &m.SummaryJSON); err != nil {
+			return nil, err
+		}
+		if winner.Valid {
+			v := winner.Int64
+			m.WinnerUserID = &v
+		}
+		if ended.Valid {
+			t := ended.Time
+			m.EndedAt = &t
+		}
+		out = append(out, m)
+	}
+	return out, rows.Err()
 }
 
 func (s *SQLiteStore) ListMatchesArchive(ctx context.Context, limit, offset int) ([]Match, int, error) {

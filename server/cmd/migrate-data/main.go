@@ -706,8 +706,8 @@ func migrateSpecialCraft(srcDir, dstDir string) error {
 
 func migrateSetItems(srcDir, dstDir string) error {
 	var raw struct {
-		SetItemsInfo map[string]config.SetInfo           `json:"set_items_info"`
-		SetItems     map[string]map[string]string        `json:"set_items"`
+		SetItemsInfo map[string]config.SetInfo    `json:"set_items_info"`
+		SetItems     map[string]map[string]string `json:"set_items"`
 	}
 	if err := readRawJSON(filepath.Join(srcDir, "setitems_1.json"), &raw); err != nil {
 		return err
@@ -1138,20 +1138,20 @@ func writeItemsBehavior(dstDir string) error {
 	cat := config.ItemsBehaviorCatalog{
 		Version: "dts2d-m0",
 		Rules: map[string]config.ItemBehavior{
-			"HH": {Key: "HH", KindPrefix: "HH", Name: "生命回复品", ActionMode: "channel_consume", ChannelSec: 1.8, MoveCancels: true, DamageCancels: true, EffectSummary: "读条恢复 HP"},
-			"HS": {Key: "HS", KindPrefix: "HS", Name: "体力回复品", ActionMode: "channel_consume", ChannelSec: 1.5, MoveCancels: true, DamageCancels: true, EffectSummary: "读条恢复 SP"},
-			"HB": {Key: "HB", KindPrefix: "HB", Name: "生命体力双补给", ActionMode: "channel_consume", ChannelSec: 2.0, MoveCancels: true, DamageCancels: true, EffectSummary: "读条同时恢复 HP 与 SP"},
-			"HR": {Key: "HR", KindPrefix: "HR", Name: "全恢复大补给", ActionMode: "channel_consume", ChannelSec: 2.5, MoveCancels: true, DamageCancels: true, EffectSummary: "读条恢复高额 HP/SP"},
-			"PB": {Key: "PB", KindPrefix: "PB", Name: "毒物双补给", ActionMode: "channel_consume", ChannelSec: 2.0, MoveCancels: true, DamageCancels: true, EffectSummary: "触发中毒伤害与异常状态"},
-			"PH": {Key: "PH", KindPrefix: "PH", Name: "毒物生命药", ActionMode: "channel_consume", ChannelSec: 1.8, MoveCancels: true, DamageCancels: true, EffectSummary: "触发中毒伤害与异常状态"},
-			"PS": {Key: "PS", KindPrefix: "PS", Name: "毒物耐力药", ActionMode: "channel_consume", ChannelSec: 1.5, MoveCancels: true, DamageCancels: true, EffectSummary: "触发中毒伤害与异常状态"},
-			"TO": {Key: "TO", KindPrefix: "TO", Name: "固定/布设陷阱", ActionMode: "deploy_trap", ChannelSec: 1.0, MoveCancels: true, DamageCancels: true, EffectSummary: "在当前位置埋设触发型陷阱"},
-			"TN": {Key: "TN", KindPrefix: "TN", Name: "脉冲防线陷阱", ActionMode: "deploy_trap", ChannelSec: 1.0, MoveCancels: true, DamageCancels: true, EffectSummary: "在当前位置部署脉冲防线"},
-			"C":  {Key: "C", KindPrefix: "C", Name: "药剂/异常治疗药", ActionMode: "channel_consume", ChannelSec: 1.5, MoveCancels: true, DamageCancels: true, EffectSummary: "战中快速治愈伤势或异常状态"},
-			"M":  {Key: "M", KindPrefix: "M", Name: "属性强化药物", ActionMode: "channel_consume", ChannelSec: 1.5, MoveCancels: true, DamageCancels: true, EffectSummary: "永久提升攻防或生命上限"},
-			"BANDAGE": {Key: "BANDAGE", KindPrefix: "U", Name: "绷带/战中包扎", ActionMode: "channel_consume", ChannelSec: 2.2, MoveCancels: true, DamageCancels: true, EffectSummary: "治疗部位致伤，非战中可通过右侧菜单消耗体力包扎"},
+			"HH":        {Key: "HH", KindPrefix: "HH", Name: "生命回复品", ActionMode: "channel_consume", ChannelSec: 1.8, MoveCancels: true, DamageCancels: true, EffectSummary: "读条恢复 HP"},
+			"HS":        {Key: "HS", KindPrefix: "HS", Name: "体力回复品", ActionMode: "channel_consume", ChannelSec: 1.5, MoveCancels: true, DamageCancels: true, EffectSummary: "读条恢复 SP"},
+			"HB":        {Key: "HB", KindPrefix: "HB", Name: "生命体力双补给", ActionMode: "channel_consume", ChannelSec: 2.0, MoveCancels: true, DamageCancels: true, EffectSummary: "读条同时恢复 HP 与 SP"},
+			"HR":        {Key: "HR", KindPrefix: "HR", Name: "全恢复大补给", ActionMode: "channel_consume", ChannelSec: 2.5, MoveCancels: true, DamageCancels: true, EffectSummary: "读条恢复高额 HP/SP"},
+			"PB":        {Key: "PB", KindPrefix: "PB", Name: "毒物双补给", ActionMode: "channel_consume", ChannelSec: 2.0, MoveCancels: true, DamageCancels: true, EffectSummary: "触发中毒伤害与异常状态"},
+			"PH":        {Key: "PH", KindPrefix: "PH", Name: "毒物生命药", ActionMode: "channel_consume", ChannelSec: 1.8, MoveCancels: true, DamageCancels: true, EffectSummary: "触发中毒伤害与异常状态"},
+			"PS":        {Key: "PS", KindPrefix: "PS", Name: "毒物耐力药", ActionMode: "channel_consume", ChannelSec: 1.5, MoveCancels: true, DamageCancels: true, EffectSummary: "触发中毒伤害与异常状态"},
+			"TO":        {Key: "TO", KindPrefix: "TO", Name: "固定/布设陷阱", ActionMode: "deploy_trap", ChannelSec: 1.0, MoveCancels: true, DamageCancels: true, EffectSummary: "在当前位置埋设触发型陷阱"},
+			"TN":        {Key: "TN", KindPrefix: "TN", Name: "脉冲防线陷阱", ActionMode: "deploy_trap", ChannelSec: 1.0, MoveCancels: true, DamageCancels: true, EffectSummary: "在当前位置部署脉冲防线"},
+			"C":         {Key: "C", KindPrefix: "C", Name: "药剂/异常治疗药", ActionMode: "channel_consume", ChannelSec: 1.5, MoveCancels: true, DamageCancels: true, EffectSummary: "战中快速治愈伤势或异常状态"},
+			"M":         {Key: "M", KindPrefix: "M", Name: "属性强化药物", ActionMode: "channel_consume", ChannelSec: 1.5, MoveCancels: true, DamageCancels: true, EffectSummary: "永久提升攻防或生命上限"},
+			"BANDAGE":   {Key: "BANDAGE", KindPrefix: "U", Name: "绷带/战中包扎", ActionMode: "channel_consume", ChannelSec: 2.2, MoveCancels: true, DamageCancels: true, EffectSummary: "治疗部位致伤，非战中可通过右侧菜单消耗体力包扎"},
 			"MOBILE_PC": {Key: "MOBILE_PC", KindPrefix: "EE", Name: "移动PC", ActionMode: "toggle_panel", ChannelSec: 3.0, MoveCancels: true, DamageCancels: true, EffectSummary: "骇入终端触发阶段事件、禁用移动或解除锁定结局"},
-			"RADAR": {Key: "RADAR", KindPrefix: "ER", Name: "广域雷达", ActionMode: "scan_pulse", ChannelSec: 0.8, MoveCancels: false, DamageCancels: false, EffectSummary: "在右上角雷达短时标记周围敌方声纹/方位"},
+			"RADAR":     {Key: "RADAR", KindPrefix: "ER", Name: "广域雷达", ActionMode: "scan_pulse", ChannelSec: 0.8, MoveCancels: false, DamageCancels: false, EffectSummary: "在右上角雷达短时标记周围敌方声纹/方位"},
 		},
 	}
 	return writeCleanJSON(filepath.Join(dstDir, "items_behavior.json"), cat)

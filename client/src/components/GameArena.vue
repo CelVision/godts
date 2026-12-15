@@ -1193,7 +1193,7 @@ function endingHeadlineLabel(endingType?: string): string {
     case 'end2_last_survivor':
       return '幸存者胜出';
     case 'end3_key_unlock':
-      return '常磐市锁定已解除';
+      return '虚拟幻境锁定已解除';
     case 'end5_nuke_detonate':
       return '电子病毒核爆全灭';
     case 'end7_chaos_dissolve':
@@ -2398,7 +2398,7 @@ function isArenaCanvasTarget(target: EventTarget | null): boolean {
   return Boolean(el && el.tagName === 'CANVAS' && canvasHost.value?.contains(el));
 }
 
-function onMouseMove(e: MouseEvent): void {
+function onPointerMove(e: PointerEvent): void {
   shiftHeld = e.shiftKey;
   canvasHovered.value = isArenaCanvasTarget(e.target);
   updateAimFromPointer(e.clientX, e.clientY);
@@ -2407,6 +2407,10 @@ function onMouseMove(e: MouseEvent): void {
   } else {
     hoveredEnemy.value = null;
   }
+}
+
+function onViewportRectDirty(): void {
+  renderer.refreshCanvasRect();
 }
 
 function isUiInteractionTarget(target: EventTarget | null): boolean {
@@ -2474,6 +2478,7 @@ function onContextMenu(e: MouseEvent): void {
 
 function onWindowResize(): void {
   viewportW.value = window.innerWidth;
+  scheduleRendererResize();
 }
 
 let canvasResizeObserver: ResizeObserver | null = null;
@@ -2526,10 +2531,11 @@ onMounted(async () => {
   }
 
   window.addEventListener('resize', onWindowResize);
+  window.addEventListener('scroll', onViewportRectDirty, { passive: true });
   window.addEventListener('keydown', onKeyDown);
   window.addEventListener('keyup', onKeyUp);
   window.addEventListener('blur', onWindowBlur);
-  window.addEventListener('mousemove', onMouseMove);
+  window.addEventListener('pointermove', onPointerMove, { passive: true });
   window.addEventListener('mousedown', onMouseDown);
   window.addEventListener('mouseup', onMouseUp);
   window.addEventListener('contextmenu', onContextMenu);
@@ -2731,7 +2737,12 @@ onMounted(async () => {
 
     if (snap.value) {
       const predPos = predictor.sampleVisualPos(dtSec, alpha);
-      renderer.render(snap.value, predPos, dtSec);
+      renderer.render(
+        snap.value,
+        predPos,
+        dtSec,
+        hasLastMouse ? { yaw: aimYaw, distM: aimDistM } : undefined,
+      );
       const selfX = predPos?.x ?? snap.value.self.x;
       const selfY = predPos?.y ?? snap.value.self.y;
       if (isNeoUi.value) {
@@ -2747,10 +2758,11 @@ onMounted(async () => {
 
 onBeforeUnmount(() => {
   window.removeEventListener('resize', onWindowResize);
+  window.removeEventListener('scroll', onViewportRectDirty);
   window.removeEventListener('keydown', onKeyDown);
   window.removeEventListener('keyup', onKeyUp);
   window.removeEventListener('blur', onWindowBlur);
-  window.removeEventListener('mousemove', onMouseMove);
+  window.removeEventListener('pointermove', onPointerMove);
   window.removeEventListener('mousedown', onMouseDown);
   window.removeEventListener('mouseup', onMouseUp);
   window.removeEventListener('contextmenu', onContextMenu);

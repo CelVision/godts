@@ -1,0 +1,42 @@
+# 常磐大逃杀 2D（DTS-2D）文档中心索引
+
+> 本目录只保留**现行权威规范、活跃路线图与在建专项规划**；已完成阶段的历史设计稿、清单与复盘文档统一归档于 [`archive/`](./archive/)。
+
+---
+
+## 一、活跃权威规范（`docs/`）
+
+| 分类 | 文档 | 定位与职责 |
+|---|---|---|
+| **开发治理** | [DEVELOPMENT_STANDARDS.md](./DEVELOPMENT_STANDARDS.md) | 架构分层、判定/执行分离、唯一协议源、热路径红线、文件体量棘轮与提交门禁 |
+| **路线看板** | [ROADMAP_AND_BACKLOG.md](./ROADMAP_AND_BACKLOG.md) | 长期 Milestone、Issues 进度追踪与阶段归档索引 |
+| **接口契约** | [dts2d_api_catalog.md](./dts2d_api_catalog.md) | HTTP / WebSocket 全量接口索引、缓存策略与前后端协作约定 |
+| **核心引擎** | [dts2d_gameplay_and_engine_design.md](./dts2d_gameplay_and_engine_design.md) | 2D 俯视角核心玩法、30Hz 权威物理/战斗/AI 引擎总体设计 |
+| **胜利与结局** | [victory_judge_and_endings_design.md](./victory_judge_and_endings_design.md) | Victory Judge 全结局条件（`end1~end7`/死斗）与多幕 `StoryModal` 规则 |
+| **房间生态** | [standard_big_room_34maps_plan.md](./standard_big_room_34maps_plan.md) | 35 图常驻公共大房间 + 11 图自建小房间规则与演进缺口盘点 |
+| **门户接入** | [portal_pages_integration_plan.md](./portal_pages_integration_plan.md) | 门户子页面接入、大厅情报合集与卷宗迁移动向 |
+| **视觉规范** | [neo_dossier_ui_design_system.md](./neo_dossier_ui_design_system.md) | Neo 写实调查卷宗大厅 UI 设计规范、版式与字体规范 |
+| **战斗布局** | [neo_battle_arena_docked_layout_design.md](./neo_battle_arena_docked_layout_design.md) | Neo 战斗页面四边外置边框与方案 B 瘦身交互规范 |
+| **美术资产** | [dts2d_asset_manifest.md](./dts2d_asset_manifest.md) | 道具/武器/地形/UI 贴图清单、复用路径与 `assets.ts` 对应关系 |
+
+---
+
+## 二、历史归档文档（`docs/archive/`）
+
+| 文档 | 原属阶段 / 说明 |
+|---|---|
+| [realtime_2d3d_architecture_brainstorm.md](./archive/realtime_2d3d_architecture_brainstorm.md) | 早期即时制与技术选型头脑风暴记录 |
+| [frontend_layout_ui_review.md](./archive/frontend_layout_ui_review.md) | `v0.2.0-beta.4` 前端布局评审（已被方案 B 瘦身与卷宗规范继承） |
+| [item_catalog_refactor_plan.md](./archive/item_catalog_refactor_plan.md) | Phase 0~5 物品中央图鉴重构记录（Phase 6 尾项归入 Roadmap `#7`） |
+| [phase6_weapon_subclass_design.md](./archive/phase6_weapon_subclass_design.md) | Phase 6 武器 21 子类分化与攻击模块设计书 |
+| [weapon_subclass_inventory.md](./archive/weapon_subclass_inventory.md) | Phase 6 全武器模板子类清点清单 |
+| [phase7_cleanup_swing_icons_plan.md](./archive/phase7_cleanup_swing_icons_plan.md) | Phase 7 默认 UI、挥舞动画、像素图标与代号去泄密实施记录 |
+| [phase8_buildings_los_ai_radar_devstudio_retrospective.md](./archive/phase8_buildings_los_ai_radar_devstudio_retrospective.md) | Phase 8 建筑遮挡、LOS、战术雷达与 `/dev` 工坊复盘 |
+| [player_profile_achievements_titles_plan.md](./archive/player_profile_achievements_titles_plan.md) | 个人档案、129 头衔与 89 成就系统实施规划（核心已落地） |
+
+---
+
+## 三、文档维护规则
+1. 修改任何接口路由或 DTO 结构，必须同步更新 [dts2d_api_catalog.md](./dts2d_api_catalog.md)。
+2. 禁止在活跃文档中使用机器本机绝对路径（例如使用项目根相对路径 `./xxx.md` 或 `../server/...`，避免本机盘符 URI）。
+3. 已封板的专题规划文档经确认后统一移入 `./archive/` 并同步更新本索引与 [ROADMAP_AND_BACKLOG.md](./ROADMAP_AND_BACKLOG.md)。

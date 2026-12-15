@@ -167,22 +167,51 @@ func TestQuickModeUniverseIntelAndRightMenuActions(t *testing.T) {
 		}
 	}
 
-	// 2. Qualitative enemy intel anti-leak check (switch to combat 12.5m vision & walk east 90 ticks toward elite bot at 43,30)
+	// 2. Qualitative enemy intel anti-leak check (switch to combat 12.5m vision & walk toward nearest Map 0 bot until sighted)
 	pid := w.AddPlayer("tester", "f_0.gif", 2)
 	w.CycleStance(pid) // combat: 12.5m enemy vision
 	w.ApplyDemoStatus(pid)
+	var seenEnemies []protocol.ActorView
 	for i := 1; i <= 90; i++ {
-		w.SetInput(pid, protocol.InputFrame{MoveX: 1})
+		me, _ := w.GetActorCopy(pid)
+		mx, my := 1.0, 0.0
+		bestD2 := math.MaxFloat64
+		for _, bot := range w.AllBotsSummary() {
+			bCopy, bOK := w.GetActorCopy(bot.ID)
+			if !bOK || bCopy.MapID != me.MapID {
+				continue
+			}
+			dx := engine.WrapDelta(bCopy.X-me.X, engine.MapSize)
+			dy := engine.WrapDelta(bCopy.Y-me.Y, engine.MapSize)
+			if d2 := dx*dx + dy*dy; d2 < bestD2 && d2 > 1e-6 {
+				bestD2 = d2
+				d := math.Sqrt(d2)
+				mx, my = dx/d, dy/d
+			}
+		}
+		if len(seenEnemies) > 0 {
+			// Back off once sighted so melee bots cannot interrupt the later BuyShopItem channel
+			mx, my = -mx, -my
+		}
+		w.SetInput(pid, protocol.InputFrame{MoveX: mx, MoveY: my})
 		w.Step(uint64(i))
+		if len(seenEnemies) == 0 && i%5 == 0 {
+			if snap, _, ok := w.BuildSnapshotFor(uint64(i), pid); ok && len(snap.Actors) > 0 {
+				seenEnemies = snap.Actors
+			}
+		}
 	}
-	snap, _, ok := w.BuildSnapshotFor(90, pid)
-	if !ok {
-		t.Fatalf("BuildSnapshotFor failed")
+	if len(seenEnemies) == 0 {
+		snap, _, ok := w.BuildSnapshotFor(90, pid)
+		if !ok {
+			t.Fatalf("BuildSnapshotFor failed")
+		}
+		seenEnemies = snap.Actors
 	}
-	if len(snap.Actors) == 0 {
+	if len(seenEnemies) == 0 {
 		t.Fatalf("expected at least 1 visible bot near spawn")
 	}
-	for _, enemy := range snap.Actors {
+	for _, enemy := range seenEnemies {
 		if enemy.HP != 0 || enemy.MaxHP != 0 || enemy.Att != 0 || enemy.Def != 0 || enemy.Money != 0 {
 			t.Fatalf("enemy leaked exact numeric stats: %+v", enemy)
 		}

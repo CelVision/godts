@@ -1,0 +1,581 @@
+/* Clipped Investigator ID Card */
+:root[data-ui-theme="neo"] .neo-dossier-idcard {
+  position: relative;
+  background-color: #fcf9f2;
+  background-image: url("/assets/ui/dossier/paper_tile.webp");
+  background-size: 320px 320px;
+  border: 1.5px solid var(--dossier-rule-strong);
+  padding: 13px 13px 11px;
+  box-shadow: 2px 3px 0 rgba(35, 32, 28, 0.12), 0 4px 12px rgba(30, 20, 10, 0.12);
+  margin-bottom: 14px;
+}
+
+:root[data-ui-theme="neo"] .neo-dossier-clip-behind {
+  position: absolute;
+  top: -15px;
+  left: 16px;
+  width: 28px;
+  height: 54px;
+  pointer-events: none;
+  z-index: 1;
+}
+
+:root[data-ui-theme="neo"] .neo-dossier-clip-on {
+  position: absolute;
+  top: -15px;
+  left: 16px;
+  width: 28px;
+  height: 54px;
+  pointer-events: none;
+  z-index: 8;
+  filter: drop-shadow(1px 2px 2px rgba(24, 18, 10, 0.36));
+}
+
+:root[data-ui-theme="neo"] .neo-dossier-idcard-tag {
+  position: absolute;
+  top: -10px;
+  right: 10px;
+  background: var(--dossier-paper);
+  border: 1px solid var(--dossier-rule-strong);
+  padding: 0 7px;
+  font-family: var(--dossier-font-mono);
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--dossier-ink);
+}
+
+/* Player Self-Selected Title Rarity Chips */
+:root[data-ui-theme="neo"] .neo-dossier-paper a.neo-dossier-title-badge,
+:root[data-ui-theme="neo"] .neo-dossier-title-badge {
+  display: inline-block;
+  padding: 1px 6px;
+  font-family: var(--dossier-font-ui);
+  font-size: 12px;
+  font-weight: 700;
+  border: 1px solid;
+  line-height: 1.35;
+  text-decoration: none;
+}
+
+:root[data-ui-theme="neo"] .neo-dossier-paper a.neo-dossier-title-badge:hover {
+  text-decoration: underline;
+}
+
+:root[data-ui-theme="neo"] .neo-dossier-title-badge.is-rarity-grey {
+  border-color: #6b7280;
+  color: #374151;
+  background: #f3f4f6;
+}
+
+:root[data-ui-theme="neo"] .neo-dossier-title-badge.is-rarity-lime {
+  border-color: #15803d;
+  color: #166534;
+  background: #dcfce7;
+}
+
+:root[data-ui-theme="neo"] .neo-dossier-title-badge.is-rarity-clan {
+  border-color: #0369a1;
+  color: #075985;
+  background: #e0f2fe;
+}
+
+:root[data-ui-theme="neo"] .neo-dossier-title-badge.is-rarity-magenta {
+  border-color: #a21caf;
+  color: #86198f;
+  background: #fae8ff;
+}
+
+:root[data-ui-theme="neo"] .neo-dossier-title-badge.is-rarity-orange {
+  border-color: #c2410c;
+  color: #9a3412;
+  background: #ffedd5;
+}
+
+:root[data-ui-theme="neo"] .neo-dossier-title-badge.is-rarity-rainbow {
+  border-color: #9333ea;
+  background: linear-gradient(90deg, #fff1f2 0%, #fef9c3 50%, #ecfeff 100%);
+  animation: neoDossierTsRainbow 2.2s linear infinite;
+}
+
+/* Left-Column Game Masthead & Version Banner */
+:root[data-ui-theme="neo"] .neo-dossier-game-banner {
+  border-top: 2px solid var(--dossier-rule-strong);
+  border-bottom: 2px solid var(--dossier-rule-strong);
+  padding: 9px 10px;
+  margin-bottom: 15px;
+  background: rgba(236, 229, 214, 0.5);
+  text-align: center;
+}
+
+:root[data-ui-theme="neo"] .neo-dossier-game-ver {
+  font-family: var(--dossier-font-mono);
+  font-size: 12px;
+  color: var(--dossier-ink-soft);
+  letter-spacing: 0.04em;
+  margin-bottom: 2px;
+}
+
+:root[data-ui-theme="neo"] .neo-dossier-game-title {
+  font-family: var(--dossier-font-head);
+  font-size: 24px;
+  font-weight: 900;
+  line-height: 1.25;
+  letter-spacing: 0.08em;
+  color: var(--dossier-ink);
+  margin: 0;
+}
+
+:root[data-ui-theme="neo"] .neo-dossier-sec {
+  border-top: 1.5px solid var(--dossier-rule-strong);
+  padding-top: 9px;
+  margin-bottom: 15px;
+}
+
+:root[data-ui-theme="neo"] .neo-dossier-sec-title {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-family: var(--dossier-font-head);
+  font-size: 15px;
+  font-weight: 800;
+  color: var(--dossier-ink);
+  margin: 0 0 8px;
+}
+
+:root[data-ui-theme="neo"] .neo-dossier-sec-mark {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+:root[data-ui-theme="neo"] .neo-dossier-sec-mark::before {
+  content: "";
+  width: 7px;
+  height: 7px;
+  background: var(--dossier-red);
+  display: inline-block;
+}
+
+/* Nostalgic Legacy Developer Styles for 时空帧 (Paper-Legible) */
+:root[data-ui-theme="neo"] .neo-dossier-paper a.ts-evergreen {
+  color: #15803d;
+  font-family: "FusionPixel12px", var(--dossier-font-ui);
+  font-weight: 700;
+}
+
+:root[data-ui-theme="neo"] .neo-dossier-paper a.ts-classic {
+  color: #1d4ed8;
+  font-family: "Songti SC", "SimSun", serif;
+  font-weight: 700;
+}
+
+:root[data-ui-theme="neo"] .neo-dossier-paper a.ts-sienna {
+  color: #c2410c;
+  font-family: "FusionPixel12px", var(--dossier-font-ui);
+  font-weight: 700;
+}
+
+:root[data-ui-theme="neo"] .neo-dossier-paper a.ts-violet {
+  color: #7e22ce;
+  font-family: "FusionPixel12px", var(--dossier-font-ui);
+  font-weight: 700;
+}
+
+:root[data-ui-theme="neo"] .neo-dossier-paper a.ts-minirainbow {
+  font-family: "FusionPixel12px", var(--dossier-font-ui);
+  font-weight: 700;
+  animation: neoDossierTsRainbow 2.2s linear infinite;
+}
+
+@keyframes neoDossierTsRainbow {
+  0%   { color: #c2410c; }
+  20%  { color: #15803d; }
+  40%  { color: #a16207; }
+  60%  { color: #0369a1; }
+  80%  { color: #9333ea; }
+  100% { color: #be123c; }
+}
+
+:root[data-ui-theme="neo"] .neo-dossier-feed li {
+  display: flex;
+  gap: 7px;
+  padding: 5px 0;
+  border-bottom: 1px dashed var(--dossier-rule);
+  font-size: 13px;
+  line-height: 1.45;
+  color: var(--dossier-ink);
+}
+
+:root[data-ui-theme="neo"] .neo-dossier-feed li:last-child {
+  border-bottom: 0;
+}
+
+:root[data-ui-theme="neo"] .neo-dossier-badge {
+  flex-shrink: 0;
+  min-width: 38px;
+  height: 19px;
+  line-height: 17px;
+  text-align: center;
+  font-family: var(--dossier-font-ui);
+  font-size: 12px;
+  border: 1px solid var(--dossier-rule-strong);
+  background: var(--dossier-paper-alt);
+  color: var(--dossier-ink);
+}
+
+:root[data-ui-theme="neo"] .neo-dossier-badge.is-kill {
+  border-color: var(--dossier-red);
+  color: var(--dossier-red);
+  background: rgba(185, 28, 28, 0.08);
+}
+
+:root[data-ui-theme="neo"] .neo-dossier-badge.is-zone {
+  border-color: var(--dossier-amber);
+  color: var(--dossier-amber);
+  background: rgba(180, 83, 9, 0.08);
+}
+
+:root[data-ui-theme="neo"] .neo-dossier-masthead {
+  border-top: 3px double var(--dossier-rule-strong);
+  border-bottom: 1.5px solid var(--dossier-rule-strong);
+  padding: 10px 0 12px;
+  margin-bottom: 14px;
+}
+
+:root[data-ui-theme="neo"] .neo-dossier-extra-split {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 392px;
+  gap: 16px;
+  align-items: stretch;
+}
+
+:root[data-ui-theme="neo"] .neo-dossier-stamp {
+  display: inline-block;
+  padding: 1px 9px;
+  border: 2px solid var(--dossier-red);
+  color: var(--dossier-red);
+  font-family: var(--dossier-font-head);
+  font-size: 13px;
+  font-weight: 800;
+  letter-spacing: 0.24em;
+  transform: rotate(-2deg);
+  background: rgba(185, 28, 28, 0.05);
+}
+
+:root[data-ui-theme="neo"] .neo-dossier-stamp.is-preview {
+  border-color: #1e3a5f;
+  color: #1e3a5f;
+  background: rgba(30, 58, 95, 0.07);
+}
+
+:root[data-ui-theme="neo"] .neo-dossier-stamp.is-brief {
+  border-color: #2d4a3e;
+  color: #2d4a3e;
+  background: rgba(45, 74, 62, 0.07);
+}
+
+:root[data-ui-theme="neo"] .neo-dossier-stamp.is-extra {
+  border-color: #b45309;
+  color: #9a3412;
+  background: rgba(180, 83, 9, 0.08);
+}
+
+:root[data-ui-theme="neo"] .neo-dossier-stamp.is-urgent {
+  border-color: #b91c1c;
+  color: #b91c1c;
+  background: rgba(185, 28, 28, 0.08);
+}
+
+:root[data-ui-theme="neo"] .neo-dossier-stamp.is-shock {
+  border-color: #7f1d1d;
+  background: #b91c1c;
+  color: #fffbf2;
+}
+
+:root[data-ui-theme="neo"] .neo-dossier-stamp.is-bombshell {
+  border: 3px double #7f1d1d;
+  background: #991b1b;
+  color: #fef3c7;
+}
+
+:root[data-ui-theme="neo"] .neo-dossier-stamp.is-ended {
+  border-color: #4d463c;
+  color: #4d463c;
+  background: rgba(77, 70, 60, 0.08);
+}
+
+:root[data-ui-theme="neo"] .neo-dossier-h1 {
+  font-family: var(--dossier-font-head);
+  font-size: 27px;
+  line-height: 1.28;
+  font-weight: 900;
+  color: var(--dossier-ink);
+  margin: 8px 0;
+}
+
+:root[data-ui-theme="neo"] .neo-dossier-ascii {
+  border: 1.5px solid var(--dossier-rule-strong);
+  background: #fbf8f1;
+  padding: 8px 10px 7px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+:root[data-ui-theme="neo"] .neo-dossier-ascii pre {
+  margin: 0;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, "Courier New", monospace;
+  font-size: 12px;
+  line-height: 1.15;
+  letter-spacing: 0;
+  color: #201d19;
+  white-space: pre;
+  overflow-x: auto;
+}
+
+:root[data-ui-theme="neo"] .neo-dossier-ascii .tone-red { color: #b91c1c; font-weight: 700; }
+:root[data-ui-theme="neo"] .neo-dossier-ascii .tone-amb { color: #b45309; font-weight: 700; }
+:root[data-ui-theme="neo"] .neo-dossier-ascii .tone-mute { color: #8c8272; }
+
+:root[data-ui-theme="neo"] .neo-dossier-modebar {
+  display: inline-flex;
+  border: 1.5px solid var(--dossier-rule-strong);
+  background: var(--dossier-paper-alt);
+  font-family: var(--dossier-font-ui);
+}
+
+:root[data-ui-theme="neo"] .neo-dossier-modebar button {
+  height: 32px;
+  padding: 0 18px;
+  font-size: 13px;
+  font-weight: 700;
+  border: 0;
+  background: transparent;
+  color: var(--dossier-ink-soft);
+  cursor: pointer;
+}
+
+:root[data-ui-theme="neo"] .neo-dossier-modebar button.is-on {
+  background: var(--dossier-rule-strong);
+  color: #f6f1e6;
+}
+
+/* Single-Row Quick Mode Room Dropdown Selector */
+:root[data-ui-theme="neo"] .neo-dossier-quick-bar {
+  position: relative;
+  z-index: 20;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: nowrap;
+  border: 1.5px solid var(--dossier-rule-strong);
+  background: #fbf8f1;
+  padding: 5px 8px;
+  margin-bottom: 10px;
+}
+
+:root[data-ui-theme="neo"] .neo-dossier-quick-trigger {
+  flex: 1 1 auto;
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  height: 30px;
+  padding: 0 8px;
+  background: transparent;
+  border: 1px dashed var(--dossier-rule);
+  color: var(--dossier-ink);
+  font-family: var(--dossier-font-ui);
+  font-size: 12px;
+  text-align: left;
+  cursor: pointer;
+}
+
+:root[data-ui-theme="neo"] .neo-dossier-quick-trigger:hover {
+  background: var(--dossier-paper-alt);
+  border-color: var(--dossier-rule-strong);
+}
+
+:root[data-ui-theme="neo"] .neo-dossier-quick-menu {
+  position: absolute;
+  left: -1.5px;
+  right: -1.5px;
+  top: calc(100% + 2px);
+  background: #fcf9f2;
+  border: 1.5px solid var(--dossier-rule-strong);
+  box-shadow: 0 12px 26px rgba(24, 16, 8, 0.28);
+  z-index: 35;
+}
+
+:root[data-ui-theme="neo"] .neo-dossier-quick-current {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 7px 10px;
+  background: #f3ecde;
+  border-bottom: 1.5px solid var(--dossier-rule-strong);
+  font-family: var(--dossier-font-ui);
+  font-size: 12px;
+}
+
+:root[data-ui-theme="neo"] .neo-dossier-quick-list {
+  max-height: 224px;
+  overflow-y: auto;
+}
+
+:root[data-ui-theme="neo"] .neo-dossier-quick-item {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 7px 10px;
+  border: 0;
+  border-bottom: 1px dashed var(--dossier-rule);
+  background: transparent;
+  color: var(--dossier-ink);
+  font-family: var(--dossier-font-ui);
+  font-size: 12px;
+  text-align: left;
+  cursor: pointer;
+}
+
+:root[data-ui-theme="neo"] .neo-dossier-quick-item:last-child {
+  border-bottom: 0;
+}
+
+:root[data-ui-theme="neo"] .neo-dossier-quick-item:hover {
+  background: #efeae0;
+}
+
+:root[data-ui-theme="neo"] .neo-dossier-quick-item.is-selected {
+  background: rgba(185, 28, 28, 0.08);
+  font-weight: 700;
+}
+
+:root[data-ui-theme="neo"] .neo-dossier-quick-create {
+  padding: 7px 10px;
+  background: var(--dossier-paper-alt);
+  border-top: 1.5px solid var(--dossier-rule-strong);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+:root[data-ui-theme="neo"] .neo-dossier-table {
+  width: 100%;
+  border-collapse: collapse;
+  border: 1.5px solid var(--dossier-rule-strong);
+  background: #fcfaf4;
+  font-size: 13px;
+}
+
+:root[data-ui-theme="neo"] .neo-dossier-table th,
+:root[data-ui-theme="neo"] .neo-dossier-table td {
+  border: 1px solid var(--dossier-rule);
+  padding: 7px 10px;
+  text-align: left;
+  vertical-align: middle;
+}
+
+:root[data-ui-theme="neo"] .neo-dossier-table th {
+  background: var(--dossier-paper-alt);
+  color: var(--dossier-ink);
+  font-family: var(--dossier-font-ui);
+  font-size: 12px;
+  font-weight: 700;
+}
+
+:root[data-ui-theme="neo"] .neo-dossier-zone-red {
+  display: inline-block;
+  padding: 1px 7px;
+  margin: 1px 4px 1px 0;
+  font-family: var(--dossier-font-ui);
+  font-size: 12px;
+  border: 1px solid #b91c1c;
+  background: rgba(185, 28, 28, 0.1);
+  color: #991b1b;
+  font-weight: 700;
+}
+
+:root[data-ui-theme="neo"] .neo-dossier-zone-amb {
+  display: inline-block;
+  padding: 1px 7px;
+  margin: 1px 4px 1px 0;
+  font-family: var(--dossier-font-ui);
+  font-size: 12px;
+  border: 1px solid #b45309;
+  background: rgba(180, 83, 9, 0.1);
+  color: #92400e;
+  font-weight: 700;
+}
+
+:root[data-ui-theme="neo"] .neo-dossier-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  height: 31px;
+  padding: 0 12px;
+  font-family: var(--dossier-font-ui);
+  font-size: 12px;
+  font-weight: 600;
+  border: 1.5px solid var(--dossier-rule-strong);
+  background: var(--dossier-paper-alt);
+  color: var(--dossier-ink);
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+:root[data-ui-theme="neo"] .neo-dossier-btn:hover:not(:disabled) {
+  background: #e6dfd0;
+}
+
+:root[data-ui-theme="neo"] .neo-dossier-btn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+:root[data-ui-theme="neo"] .neo-dossier-seal-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  height: 44px;
+  padding: 0 28px;
+  font-family: var(--dossier-font-head);
+  font-size: 16px;
+  font-weight: 800;
+  letter-spacing: 0.1em;
+  border: 2px solid var(--dossier-red-deep);
+  background: var(--dossier-red);
+  color: #fffdf9;
+  box-shadow: 3px 3px 0 rgba(35, 32, 28, 0.85);
+  cursor: pointer;
+  white-space: nowrap;
+  transition: transform 0.1s ease, background-color 0.12s ease, box-shadow 0.1s ease;
+}
+
+:root[data-ui-theme="neo"] .neo-dossier-seal-btn:hover:not(:disabled) {
+  background: var(--dossier-red-deep);
+  transform: translate(-1px, -1px);
+  box-shadow: 4px 4px 0 rgba(35, 32, 28, 0.9);
+}
+
+:root[data-ui-theme="neo"] .neo-dossier-seal-btn:disabled {
+  opacity: 0.48;
+  cursor: not-allowed;
+  box-shadow: none;
+}
+
+:root[data-ui-theme="neo"] .neo-dossier-footer {
+  margin-top: 22px;
+  padding-top: 12px;
+  border-top: 2px solid var(--dossier-rule-strong);
+  font-family: var(--dossier-font-ui);
+  font-size: 12px;
+  color: var(--dossier-ink-soft);
+}

@@ -142,6 +142,9 @@ func (w *SimWorld) stepTrapsLocked(a *Actor, z *MapZone) {
 	if w.rng.Float64()*100.0 < esc {
 		if !a.IsBot {
 			w.pushLog(a.ID, "combat", fmt.Sprintf("惊险避开了陷阱「%s」的引信！", triggered.Name))
+			if triggered.OwnerName != "" && triggered.OwnerID != a.ID {
+				w.broadcastTypedNewsLocked("trapmiss", "combat", fmt.Sprintf("【陷阱回避】「%s」回避了「%s」设置的陷阱「%s」。", a.Name, triggered.OwnerName, triggered.Name), "")
+			}
 		}
 		z.Floats = append(z.Floats, CombatFloat{ID: w.allocID(), X: a.X, Y: a.Y - 0.5, Text: "回避陷阱", Color: "shield", TTL: 0.9})
 		return
@@ -152,6 +155,9 @@ func (w *SimWorld) stepTrapsLocked(a *Actor, z *MapZone) {
 		if w.rng.Intn(100) < 40 {
 			if !a.IsBot {
 				w.pushLog(a.ID, "combat", fmt.Sprintf("装备的【陷阱迎击】触发，成功抵消了「%s」的爆炸！", triggered.Name))
+				if triggered.OwnerName != "" && triggered.OwnerID != a.ID {
+					w.broadcastTypedNewsLocked("trapdef", "combat", fmt.Sprintf("【陷阱迎击】「%s」依靠迎击装备抵御了「%s」设置的陷阱「%s」的伤害！", a.Name, triggered.OwnerName, triggered.Name), "")
+				}
 			}
 			z.Floats = append(z.Floats, CombatFloat{ID: w.allocID(), X: a.X, Y: a.Y - 0.5, Text: "迎击免伤", Color: "shield", TTL: 1.0})
 			return
@@ -220,6 +226,9 @@ func (w *SimWorld) stepTrapsLocked(a *Actor, z *MapZone) {
 	}
 	if !a.IsBot {
 		w.pushLog(a.ID, "combat", fmt.Sprintf("糟糕！触发了%s陷阱「%s」，受到 %d 点爆炸伤害！", prefix, triggered.Name, dmg))
+		if a.HP > 0 && triggered.OwnerName != "" && triggered.OwnerID != a.ID {
+			w.broadcastTypedNewsLocked("trap", "combat", fmt.Sprintf("【触发陷阱】「%s」中了「%s」设置的陷阱「%s」！", a.Name, triggered.OwnerName, triggered.Name), "")
+		}
 	}
 
 	if a.HP <= 0 {
@@ -228,6 +237,7 @@ func (w *SimWorld) stepTrapsLocked(a *Actor, z *MapZone) {
 			a.Player.Eliminated = true
 		}
 		w.spawnCorpseLocked(a)
+		lw, lwSuffix := w.actorLastWordLocked(a)
 		if owner != nil {
 			owner.Kills++
 			if !owner.IsBot {
@@ -236,13 +246,14 @@ func (w *SimWorld) stepTrapsLocked(a *Actor, z *MapZone) {
 				w.checkLevelUpLocked(owner)
 				w.pushLog(owner.ID, "combat", fmt.Sprintf("你的陷阱「%s」击杀了「%s」（+%d 经验）！", triggered.Name, a.Name, expGain))
 			}
-			msg := fmt.Sprintf("【战况快报】「%s」踩中「%s」设置的陷阱「%s」阵亡！", a.Name, owner.Name, triggered.Name)
+			msg := fmt.Sprintf("【战况快报】「%s」因触发了「%s」设置的陷阱「%s」被杀死！", a.Name, owner.Name, triggered.Name)
 			if owner.Player != nil && owner.Player.KillMsg != "" {
 				msg += fmt.Sprintf(" —— %s：「%s」", owner.Name, owner.Player.KillMsg)
 			}
-			w.broadcastGlobalLog("broadcast", msg)
+			w.broadcastTypedNewsLocked("death27", "kill", msg+lwSuffix, lw)
 			if !owner.IsBot && owner.Player != nil {
 				if a.IsBot {
+					w.recordRedDefeatLocked(owner, a)
 					if a.NpcType == 90 || a.NpcType == 91 || a.NpcType == 92 {
 						owner.Player.KilledMinionOrSeed = true
 					}
@@ -258,6 +269,7 @@ func (w *SimWorld) stepTrapsLocked(a *Actor, z *MapZone) {
 						KillCause:     "trap",
 					})
 				} else if a.ID != owner.ID {
+					w.recordPlayerPvPKillLocked(owner)
 					var tgtUID int64
 					var tgtPK, tgtPC, tgtW, tgtPoem bool
 					var tgtJoin float64
@@ -290,11 +302,15 @@ func (w *SimWorld) stepTrapsLocked(a *Actor, z *MapZone) {
 				}
 			}
 		} else {
-			w.broadcastGlobalLog("broadcast", fmt.Sprintf("【战况快报】「%s」踩中战场陷阱「%s」身亡！", a.Name, triggered.Name))
+			w.broadcastTypedNewsLocked("death27", "kill", fmt.Sprintf("【战况快报】「%s」因触发了陷阱「%s」被杀死！%s", a.Name, triggered.Name, lwSuffix), lw)
 		}
 		w.triggerKillAndLastWordSpeechLocked(owner, a)
 		if a.IsBot {
-			w.tryEvolveHeroine(a)
+			killerName := ""
+			if owner != nil {
+				killerName = owner.Name
+			}
+			w.tryEvolveHeroineWithKiller(a, killerName)
 			delete(w.actors, a.ID)
 			w.recountPlayersLocked()
 		} else if w.Mode == "demo" {

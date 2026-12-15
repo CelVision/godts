@@ -1,0 +1,437 @@
+package engine
+
+import (
+	"math/rand"
+	"sync"
+
+	"dts2d/internal/config"
+	"dts2d/internal/protocol"
+)
+
+const (
+	Dt                   = 1.0 / 30.0
+	ActorRadius          = 0.45
+	ChestOpenRadius      = 2.6
+	CorpseInteractRadius = 2.5
+	ItemPickupRadius     = 2.5
+	MaxBagSlots          = 6
+)
+
+var stanceOrder = []string{"loot", "combat", "stealth_defend", "heal"}
+
+// SessionStatusInfo summarizes a player's live room/AFK session state for lobby resume checks.
+type SessionStatusInfo struct {
+	Active            bool    `json:"active"`
+	RoomID            string  `json:"roomId,omitempty"`
+	RoomName          string  `json:"roomName,omitempty"`
+	ActorID           uint64  `json:"actorId,omitempty"`
+	ActorName         string  `json:"actorName,omitempty"`
+	Alive             bool    `json:"alive"`
+	MapID             int     `json:"mapId,omitempty"`
+	MapName           string  `json:"mapName,omitempty"`
+	MatchPhase        string  `json:"matchPhase,omitempty"`
+	Disconnected      bool    `json:"disconnected"`
+	AwayInLobby       bool    `json:"awayInLobby"`
+	DisconnectLeftSec float64 `json:"disconnectLeftSec"`
+}
+
+// ChannelState tracks unified timed channeling (supply consumption, corpse looting, shop buy).
+type ChannelState struct {
+	Active        bool
+	Kind          string // "consume" | "loot_corpse" | "buy_shop"
+	Label         string
+	TotalSec      float64
+	LeftSec       float64
+	MoveCancels   bool
+	DamageCancels bool
+	Slot          int
+	CorpseID      uint64
+	ItemIdx       int
+	TargetSlot    int
+}
+
+// Actor represents a connected player or live AI bot inside one of the 11 active 60m x 60m maps.
+type Actor struct {
+	ID        uint64
+	MapID     int
+	Name      string
+	IsBot     bool
+	Tier      string // "player" | "minion" | "hologram" | "artisan" | "boss"
+	Player    *PlayerRuntime
+	NPC       *NPCRuntime
+	NpcType   int
+	NpcDefID  int
+	Evolved   bool
+	Level     int
+	RadiusM   float64
+	SpeedMult float64
+	Avatar    string
+	ClubID    int
+	TeamID    string
+	StanceIdx int
+	X, Y      float64
+	AimYaw    float64
+
+	HP, MaxHP        int
+	SP, MaxSP        int
+	BaseAtt          int
+	BaseDef          int
+	SS               int
+	MaxSS            int
+	SingCD           float64
+	RP               int
+	Rage             int
+	Money            int
+	SkillPoints      int
+	Exp              int
+	Proficiencies    map[string]int
+	SkillLevels      map[string]int
+	SkillPointsSpent map[string]int
+	SkillCDs         map[string]float64
+	SkillUses        map[string]int
+	SkillChoices     map[string]string
+	EnchantStacks    map[string]int
+	BuffTimers       map[string]float64
+	ArmedSkillID     string
+	PendingAtkSkill  string
+	HitExpAt         map[uint64]float64
+	WhiffExpAt       float64
+	IceheartCDLeft   float64
+	StationarySec    float64
+	ActiveSwings     []ActiveMeleeSweep
+	Equipment        map[string]*config.ItemSpec
+	Injuries         string // subset of "hbaf"
+	Ailments         string // subset of "puiew"
+	DotAccum         float64
+	LastDamagedAgo   float64
+	HealRegenAccum   float64
+	StaminaMoveAccum float64
+
+	MagAmmo        int
+	MagMax         int
+	ReloadLeft     float64
+	ReloadAmmoSlot int
+
+	WasHoldingAttack bool
+	IsAimingThrow    bool
+	AimDistM         float64
+	IsAtkCharging    bool
+	AtkChargeElapsed float64
+	BrickChaseLeft   float64
+	WfComboToggle    int
+	BurstDelivery    string
+	BurstWepClass    string
+	BurstRangeM      float64
+
+	MobilityCD       float64
+	ActiveCD         float64
+	AttackCD         float64
+	AttackWindup     float64
+	PendingAtkCmd    string // "attack" | "stun"
+	PendingBurstHits int
+	BurstTimer       float64
+	BurstAimYaw      float64
+	BurstWepKey      string
+	BurstArmedSkill  string
+	ComboStep        int
+	ComboResetT      float64
+	ShieldFlashLeft  float64
+	FireSlowLeft     float64
+	RecoilFXKind     string
+	RecoilFXLeft     float64
+
+	// Club-specific mobility state
+	DashLeft           float64
+	DashVX, DashVY     float64
+	ChargeElapsed      float64
+	IsCharging         bool
+	StaggerLeft        float64
+	PhaseWindup        float64
+	PhaseLeft          float64
+	SprintAccel        float64
+	IsSprinting        bool
+	CurrentSpeed       float64
+	RollLeft           float64
+	RollVX, RollVY     float64
+	IsStealthing       bool
+	RevealedTimer      float64
+	BushRevealLeft     float64
+	DeflectLeft        float64
+	StunLeft           float64
+	SlowLeft           float64
+	RespawnLeft        float64
+	Alive              bool
+	Kills              int
+	UnbrokenTalent     bool
+	BotPatrolAngle     float64
+	BotThinkTimer      float64
+	BotStrafeDir       float64
+	BotStrafeTimer     float64
+	DialogueMet        bool
+	DialogueHalfHP     bool
+	LastSpeechSec      float64
+	LastCritSpeechSec  float64
+	LastRangeSpeechSec float64
+
+	// 3s + 1s Cross-map Teleport State Machine
+	TeleportTargetID int
+	TeleportLeft     float64 // counts down 4.0 -> 0.0 (4..3 cast, 3..2 transition, 2..1 materialize, 1..0 ghost)
+	TeleportActive   bool
+	TeleportMoved    bool
+	Channel          ChannelState
+
+	LastInput         protocol.InputFrame
+	InputQueue        []protocol.InputFrame
+	LastQueuedSeq     uint32
+	ProcessedInputSeq uint32
+	Inventory         []config.ItemSpec
+}
+
+type GroundItem struct {
+	ID   uint64
+	Item config.ItemSpec
+	X, Y float64
+	Tier string
+}
+
+type Chest struct {
+	ID     uint64
+	Tier   string // "large" | "small"
+	X, Y   float64
+	Opened bool
+	Items  []config.ItemSpec
+}
+
+type Corpse struct {
+	ID     uint64
+	Name   string
+	Avatar string
+	X, Y   float64
+	TTL    float64
+	Money  int
+	Items  []config.ItemSpec
+}
+
+type ActiveMeleeSweep struct {
+	ID        uint64
+	Kind      string
+	Shape     string // "" | "sector" | "rect" | "whip"
+	Yaw       float64
+	MinRangeM float64
+	RangeM    float64
+	WidthM    float64
+	ArcDeg    float64
+	DashBackM float64
+	Opts      CombatOpts
+	StunSec   float64
+	TTL       float64
+	HitIDs    map[uint64]bool
+}
+
+type Projectile struct {
+	ID              uint64
+	OwnerID         uint64
+	Kind            string // "bullet" | "talisman" | "thrown"
+	WeaponKey       string
+	DmgMult         float64
+	WfSpFactor      float64
+	X, Y            float64
+	StartX, StartY  float64
+	VX, VY          float64
+	TargetX         float64
+	TargetY         float64
+	LandRadiusM     float64
+	Lobbed          bool
+	Damage          int
+	SubPattern      string
+	Shape           string
+	Color           string
+	Colors          []string
+	RadiusM         float64
+	SpeedCurve      string
+	OrigSpeedMps    float64
+	TraveledM       float64
+	MaxRangeM       float64
+	BaseYaw         float64
+	AgeSec          float64
+	CurvePhase      float64
+	NoPierce        bool
+	SkipMiniBlastFX bool
+	EndBlastRadiusM float64
+	SharedHitIDs    map[uint64]bool
+	TrueDamage      int
+	SlowSec         float64
+	Ailment         string // optional "p" | "u" | "i"
+	HomingDeg       float64
+	DistLeft        float64
+	ArmedSkill      string
+	DistM           float64
+	PierceObstacles bool
+	PierceRemaining int
+	HitIDs          map[uint64]bool
+}
+
+type Mine struct {
+	ID            uint64
+	OwnerID       uint64
+	WeaponKey     string
+	DmgMult       float64
+	X, Y          float64
+	PlantedAt     float64
+	ArmLeft       float64
+	ArmTotal      float64
+	RadiusM       float64
+	Damage        int
+	HighExplosive bool
+	DoubleBlast   bool
+	StealthBonus  float64
+	FromCaution   bool
+	ElemEx        string
+	BurstWaves    int
+}
+
+type SlashFX struct {
+	ID         uint64
+	OwnerID    uint64
+	Kind       string
+	SubKind    string
+	ComboStep  int
+	Elem       string
+	Color      string
+	Colors     []string
+	X, Y       float64
+	Yaw        float64
+	MinRadiusM float64
+	RadiusM    float64
+	WidthM     float64
+	ArcDeg     float64
+	TTL        float64
+}
+
+type SmokeCloud struct {
+	ID      uint64
+	X, Y    float64
+	RadiusM float64
+	TTL     float64
+}
+
+type SoundPing struct {
+	ID   uint64
+	Kind string
+	X, Y float64
+	TTL  float64
+}
+
+// MapZone isolates physics, chests, ground loot, traps, projectiles, mines, and grid per map ID.
+type MapZone struct {
+	Meta                ActiveMapMeta
+	Grid                SpatialGrid
+	ItemGrid            SpatialGrid
+	Actors              []*Actor
+	AliveNpcCount       int
+	gridPopulated       bool
+	GeoVersion          uint64
+	VisionWalls         []config.RectObstacle
+	visionWallsReady    bool
+	visionWallsSrcPtr   *config.RectObstacle
+	visionWallsSrcLen   int
+	visionWallsSig      uint64
+	Obstacles           []config.RectObstacle
+	Bushes              []config.RectObstacle
+	Scenery             []config.SceneryProp
+	ChestAnchors        []config.Vec2
+	Chests              []*Chest
+	Corpses             map[uint64]*Corpse
+	Items               map[uint64]*GroundItem
+	Traps               map[uint64]*Trap
+	Projectiles         map[uint64]*Projectile
+	Mines               map[uint64]*Mine
+	Slashes             []SlashFX
+	Smokes              []SmokeCloud
+	SoundPings          []SoundPing
+	Floats              []CombatFloat
+	PendingBlasts       []PendingBlastWave
+	PendingBarrageShots []PendingBarrageShot
+}
+
+func computeVisionWallsSig(obstacles []config.RectObstacle) uint64 {
+	sig := uint64(len(obstacles)) * 1000003
+	for i, ob := range obstacles {
+		if obstacleBlocksVision(ob) {
+			sig ^= uint64(i+1)*0x9e3779b97f4a7c15 ^ uint64(ob.Kind[0])
+		}
+	}
+	return sig
+}
+
+// RebuildStaticCaches extracts vision/blast walls from z.Obstacles and bumps GeoVersion.
+func (z *MapZone) RebuildStaticCaches() {
+	if z == nil {
+		return
+	}
+	walls := z.VisionWalls[:0]
+	for _, ob := range z.Obstacles {
+		if obstacleBlocksVision(ob) {
+			walls = append(walls, ob)
+		}
+	}
+	z.VisionWalls = walls
+	z.visionWallsSrcLen = len(z.Obstacles)
+	if len(z.Obstacles) > 0 {
+		z.visionWallsSrcPtr = &z.Obstacles[0]
+	} else {
+		z.visionWallsSrcPtr = nil
+	}
+	z.visionWallsSig = computeVisionWallsSig(z.Obstacles)
+	z.visionWallsReady = true
+	z.GeoVersion++
+}
+
+// SnapshotCursor tracks per-subscriber static geometry and map-list versions to omit unchanged payloads.
+type SnapshotCursor struct {
+	MapID       int
+	MapGeoVer   uint64
+	MapsVer     uint64
+	Initialized bool
+}
+
+// SubscriberSnapshot bundles a viewer snapshot and pending discrete logs outside SimWorld lock.
+type SubscriberSnapshot struct {
+	Sub  *Subscriber
+	Snap protocol.WorldSnapshot
+	Logs []protocol.LogEventPayload
+}
+
+// SimWorld encapsulates the mutable 30Hz authoritative simulation across all active maps.
+type SimWorld struct {
+	mu                   sync.Mutex
+	Mode                 string // "quick" | "demo"
+	roomID               string
+	onGameEvent          func(GameEvent)
+	gd                   *config.GameData
+	rng                  *rand.Rand
+	nextID               uint64
+	currentTick          uint64
+	SimTimeSec           float64
+	history              *PositionHistory
+	expiredActors        []uint64
+	humanActors          []*Actor
+	allHumans            []*Actor
+	aliveHumanCount      int
+	humanActorsSynced    bool
+	activeZoneMask       [64]bool
+	activeZoneOverflow   map[int]bool
+	mapsCache            []protocol.MapListEntry
+	mapsCacheVer         uint64
+	mapsCacheStage       int
+	mapsCacheRestrictCnt int
+	mapsCacheHacked      bool
+	zones                map[int]*MapZone
+	zoneOrder            []int
+	actors               map[uint64]*Actor
+	logs                 map[uint64][]protocol.LogEventPayload
+	roundNum             int
+	newsSeq              uint64
+	newsFeed             []MatchNewsEntry
+	Match                MatchState
+}

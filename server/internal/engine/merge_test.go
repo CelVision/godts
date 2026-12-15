@@ -123,11 +123,11 @@ func TestManualDragMergeChestBagCorpseWeaponAndPoison(t *testing.T) {
 
 	w.mu.Lock()
 	a.Inventory = []config.ItemSpec{
-		{TemplateID: "amm_gbr_mg", OriginName: "机枪子弹", Name: "机枪子弹", Kind: "GBr", Effect: 1, Stack: 10}, // [2]
-		{TemplateID: "fod_cake", OriginName: "蛋糕", Name: "蛋糕", Kind: "HB", Effect: 80, Stack: 2},        // [3]
+		{TemplateID: "amm_gbr_mg", OriginName: "机枪子弹", Name: "机枪子弹", Kind: "GBr", Effect: 1, Stack: 10},                  // [2]
+		{TemplateID: "fod_cake", OriginName: "蛋糕", Name: "蛋糕", Kind: "HB", Effect: 80, Stack: 2},                         // [3]
 		{TemplateID: "fod_cake", OriginName: "蛋糕", Name: "蛋糕", Kind: "PB2", Effect: 80, Stack: 1, Meta: "poisoner:2:坏人"}, // [4]
-		{TemplateID: "amm_gbr_mg", OriginName: "机枪子弹", Name: "机枪子弹", Kind: "GBr", Effect: 1, Stack: 5},  // [5]
-		{TemplateID: "wep_wk_blade", OriginName: "太刀", Name: "太刀", Kind: "WK", Effect: 50, Stack: 20},  // [6]
+		{TemplateID: "amm_gbr_mg", OriginName: "机枪子弹", Name: "机枪子弹", Kind: "GBr", Effect: 1, Stack: 5},                   // [5]
+		{TemplateID: "wep_wk_blade", OriginName: "太刀", Name: "太刀", Kind: "WK", Effect: 50, Stack: 20},                    // [6]
 	}
 	for i := range a.Inventory {
 		_ = a.Inventory[i].Compile()

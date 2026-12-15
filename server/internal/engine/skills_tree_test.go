@@ -429,8 +429,8 @@ func TestUseBagSlotEquipsAndSwapsEquipment(t *testing.T) {
 	a.Equipment["body"] = &config.ItemSpec{Name: "旧校服", Kind: "DB", Effect: 15, Stack: 10}
 	a.Equipment["accessory"] = &config.ItemSpec{Name: "旧饰品", Kind: "A", Effect: 5, Stack: 1}
 
-	a.Inventory[0] = config.ItemSpec{Name: "斩铁剑", Kind: "WK", Effect: 45, Stack: 20}      // slot 2
-	a.Inventory[1] = config.ItemSpec{Name: "防弹衣", Kind: "DB", Effect: 60, Stack: 30}      // slot 3
+	a.Inventory[0] = config.ItemSpec{Name: "斩铁剑", Kind: "WK", Effect: 45, Stack: 20}         // slot 2
+	a.Inventory[1] = config.ItemSpec{Name: "防弹衣", Kind: "DB", Effect: 60, Stack: 30}         // slot 3
 	a.Inventory[2] = config.ItemSpec{Name: "【Alicemagic】", Kind: "ss", Effect: 20, Stack: 1} // slot 4
 
 	w.UseBagSlot(pid, 2)

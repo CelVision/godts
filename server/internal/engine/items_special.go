@@ -198,7 +198,7 @@ func (w *SimWorld) UseBagSlotWithTarget(id uint64, hotbarSlot int, targetSlot in
 	case config.BehaviorUtilHintNote:
 		txt, ok := hintNoteTexts[it.Name]
 		if !ok {
-			txt = "纸条字迹已经模糊，似乎蕴含着常磐市的秘密。"
+			txt = "纸条字迹已经模糊，似乎蕴含着虚拟幻境的秘密。"
 		}
 		w.pushLog(id, "system", fmt.Sprintf("【%s】%s", it.Name, txt))
 
@@ -364,6 +364,10 @@ func (w *SimWorld) openGiftPackLocked(a *Actor, hotbarSlot int, it *config.ItemS
 		return
 	}
 	w.giveItemOrDropLocked(a, picked, fmt.Sprintf("打开「%s」", origName))
+	if origBeh == config.BehaviorPackBox || origBeh == config.BehaviorPackPresent ||
+		origBeh == config.BehaviorPackVol1 || origBeh == config.BehaviorPackYGO || origBeh == config.BehaviorPackFY {
+		w.broadcastTypedNewsLocked("present", "item", fmt.Sprintf("【礼盒开启】「%s」打开了「%s」，获得了「%s」！", a.Name, origName, picked.Name), "")
+	}
 }
 
 func (w *SimWorld) useWhetstoneLocked(a *Actor, hotbarSlot int, stone *config.ItemSpec) {
@@ -394,6 +398,7 @@ func (w *SimWorld) useWhetstoneLocked(a *Actor, hotbarSlot int, stone *config.It
 		}
 		_ = wep.Compile()
 		w.pushLog(a.ID, "loot", fmt.Sprintf("使用「%s」成功打磨，「%s」攻击力提升至 %d！", stoneName, wep.Name, wep.Effect))
+		w.broadcastTypedNewsLocked("newwep", "item", fmt.Sprintf("【武器改造】「%s」使用了「%s」，改造了「%s」！", a.Name, stoneName, wep.Name), "")
 		if !a.IsBot && a.Player != nil {
 			w.emitGameEventLocked(GameEvent{Type: GameEventEnhanceItem, UserID: a.Player.UserID, ActorID: a.ID, Name: a.Name, EnhanceKind: "whetstone", DeltaEffect: eff, ItemName: stoneName})
 		}
@@ -435,6 +440,7 @@ func (w *SimWorld) useNailLocked(a *Actor, hotbarSlot int, nail *config.ItemSpec
 		}
 		_ = wep.Compile()
 		w.pushLog(a.ID, "loot", fmt.Sprintf("使用「%s」改造成功，「%s」攻击力提升至 %d！", nailName, wep.Name, wep.Effect))
+		w.broadcastTypedNewsLocked("newwep", "item", fmt.Sprintf("【武器改造】「%s」使用了「%s」，改造了「%s」！", a.Name, nailName, wep.Name), "")
 		if !a.IsBot && a.Player != nil {
 			w.emitGameEventLocked(GameEvent{Type: GameEventEnhanceItem, UserID: a.Player.UserID, ActorID: a.ID, Name: a.Name, EnhanceKind: "nail", DeltaEffect: eff, ItemName: nailName})
 		}
@@ -493,6 +499,7 @@ func (w *SimWorld) useSilencerLocked(a *Actor, hotbarSlot int, sil *config.ItemS
 	sName := sil.Name
 	consumeOneItemStack(w, a, hotbarSlot, sil)
 	w.pushLog(a.ID, "loot", fmt.Sprintf("成功为「%s」安装了「%s」（获得消音词条 S）！", wep.Name, sName))
+	w.broadcastTypedNewsLocked("newwep", "item", fmt.Sprintf("【武器改造】「%s」使用了「%s」，改造了「%s」！", a.Name, sName, wep.Name), "")
 }
 
 var equipTargetSlotNames = map[int]string{
@@ -585,6 +592,7 @@ func (w *SimWorld) useGemEnhanceLocked(a *Actor, hotbarSlot int, gem *config.Ite
 			w.syncActorGunStateLocked(a)
 		}
 		w.pushLog(a.ID, "loot", fmt.Sprintf("『神圣的闪光照耀着眼睛』「%s」强化成功变为「%s」（效 %d）！", oldName, targetPtr.Name, targetPtr.Effect))
+		w.broadcastTypedNewsLocked("newwep2", "item", fmt.Sprintf("【宝石强化】「%s」使用了「%s」，强化了「%s」！", a.Name, gemName, targetPtr.Name), "")
 		return
 	}
 
@@ -689,6 +697,7 @@ func (w *SimWorld) useAnyaRewardLocked(a *Actor, hotbarSlot int, anya *config.It
 		w.syncActorGunStateLocked(a)
 	}
 	w.pushLog(a.ID, "loot", fmt.Sprintf("使用了「%s」，%s", itemName, desc))
+	w.broadcastTypedNewsLocked("newwep", "item", fmt.Sprintf("【武器改造】「%s」使用了「%s」，改造了「%s」！", a.Name, itemName, wep.Name), "")
 }
 
 func (w *SimWorld) useSimianRewardLocked(a *Actor, hotbarSlot int, sim *config.ItemSpec) {
@@ -709,6 +718,7 @@ func (w *SimWorld) useSimianRewardLocked(a *Actor, hotbarSlot int, sim *config.I
 		w.pushLog(a.ID, "loot", "进化武器不能改造。")
 		return
 	}
+	simName := sim.Name
 	consumeOneItemStack(w, a, hotbarSlot, sim)
 	delta := maxInt(1, (wep.Effect+199)/200)
 	if !strings.Contains(wep.Name, "-改") {
@@ -727,6 +737,7 @@ func (w *SimWorld) useSimianRewardLocked(a *Actor, hotbarSlot int, sim *config.I
 		_ = wep.Compile()
 		w.pushLog(a.ID, "loot", fmt.Sprintf("召唤天然呆四面把玩「%s」，攻击力 +%d（变为 %d）！", wep.Name, delta, wep.Effect))
 	}
+	w.broadcastTypedNewsLocked("newwep", "item", fmt.Sprintf("【武器改造】「%s」使用了「%s」，改造了「%s」！", a.Name, simName, wep.Name), "")
 }
 
 func (w *SimWorld) useRenameEquipLocked(a *Actor, hotbarSlot int, tagItem *config.ItemSpec, targetSlot int, newName string) {
@@ -1090,7 +1101,7 @@ func (w *SimWorld) useMobilePCLocked(a *Actor, hotbarSlot int, pc *config.ItemSp
 			w.pushLog(a.ID, "system", fmt.Sprintf("成功再次连入禁区控制系统！全图禁区封锁维持解除状态（剩余电力 %d）。", remPower))
 		} else {
 			w.pushLog(a.ID, "system", fmt.Sprintf("入侵禁区控制系统成功！全图全部禁区（含无月之影商店区等原禁区）已被解除！（剩余电力 %d）", remPower))
-			w.broadcastGlobalLog("broadcast", fmt.Sprintf("【禁区解除】「%s」使用「%s」成功黑入系统！全部禁区封锁（包含商店禁区）现已解除！", a.Name, pcName))
+			w.broadcastTypedNewsLocked("hack", "area", fmt.Sprintf("【禁区解除】「%s」使用「%s」成功黑入系统！全部禁区封锁（包含商店禁区）现已解除！", a.Name, pcName), "")
 			w.broadcastChatEventLocked("chat_system", "", "", fmt.Sprintf("「%s」使用%s解除了全部禁区封锁！", a.Name, pcName))
 			w.storyPutChatLocked("hack")
 		}
@@ -1117,7 +1128,8 @@ func (w *SimWorld) useMobilePCLocked(a *Actor, hotbarSlot int, pc *config.ItemSp
 			a.Player.Eliminated = true
 		}
 		w.spawnCorpseLocked(a)
-		w.broadcastGlobalLog("broadcast", fmt.Sprintf("【战况快报】「%s」擅自使用%s入侵禁区系统，被防火墙远程反制消灭！", a.Name, pcName))
+		lw, lwSuffix := w.actorLastWordLocked(a)
+		w.broadcastTypedNewsLocked("death14", "kill", fmt.Sprintf("【战况快报】「%s」擅自使用%s入侵禁区系统，被防火墙远程反制消灭！%s", a.Name, pcName, lwSuffix), lw)
 		w.triggerKillAndLastWordSpeechLocked(nil, a)
 		w.recountPlayersLocked()
 		w.checkSurvivalEndingLocked()
@@ -1161,6 +1173,7 @@ func (w *SimWorld) useSkillBookVSLocked(a *Actor, hotbarSlot int, it *config.Ite
 		a.Proficiencies[pk] += 20
 	}
 	w.pushLog(a.ID, "loot", fmt.Sprintf("精读秘传典籍「%s」，全系熟练度 +20、可用技能点 +1（当前 %d 点）！", name, a.SkillPoints))
+	w.broadcastTypedNewsLocked("getsk", "item", fmt.Sprintf("【技能研读】「%s」翻阅了「%s」，习得了新的战斗技艺！", a.Name, name), "")
 }
 
 func (w *SimWorld) useMirrorLocked(a *Actor, it *config.ItemSpec) {
@@ -1260,6 +1273,7 @@ func (w *SimWorld) useWeatherControllerLocked(a *Actor, hotbarSlot int, dev *con
 	if oldW >= 14 && oldW <= 18 {
 		consumeOneItemStack(w, a, hotbarSlot, dev)
 		w.pushLog(a.ID, "system", fmt.Sprintf("使用「%s」，但极端天象导致天气并未发生变化！", devName))
+		w.broadcastTypedNewsLocked("wthfail", "item", fmt.Sprintf("【气象控制】「%s」使用了「%s」，但是天气并未发生改变！", a.Name, devName), "")
 		return
 	}
 	nextW := w.rng.Intn(14)
@@ -1301,7 +1315,7 @@ func (w *SimWorld) useWeatherControllerLocked(a *Actor, hotbarSlot int, dev *con
 	}
 	consumeOneItemStack(w, a, hotbarSlot, dev)
 	w.pushLog(a.ID, "system", fmt.Sprintf("启动了「%s」，当前天气转变为【%s】！", devName, WeatherName(nextW)))
-	w.broadcastGlobalLog("broadcast", fmt.Sprintf("【气象异变】「%s」使用「%s」，战场天气突变为了【%s】！", a.Name, devName, WeatherName(nextW)))
+	w.broadcastTypedNewsLocked("wthchange", "item", fmt.Sprintf("【气象异变】「%s」使用了「%s」，战场天气变成了【%s】！", a.Name, devName, WeatherName(nextW)), "")
 }
 
 func (w *SimWorld) useDivineLotLocked(a *Actor, hotbarSlot int, lot *config.ItemSpec) {
@@ -1350,6 +1364,7 @@ func (w *SimWorld) useDivineLotLocked(a *Actor, hotbarSlot int, lot *config.Item
 }
 
 func (w *SimWorld) useCorpseSweepLocked(a *Actor, hotbarSlot int, fish *config.ItemSpec) {
+	fishName := fish.Name
 	cleared := 0
 	for _, z := range w.zones {
 		for cid := range z.Corpses {
@@ -1358,9 +1373,10 @@ func (w *SimWorld) useCorpseSweepLocked(a *Actor, hotbarSlot int, fish *config.I
 		}
 	}
 	consumeOneItemStack(w, a, hotbarSlot, fish)
-	w.pushLog(a.ID, "loot", fmt.Sprintf("使用了「%s」，一阵怪风吹走了战场上的 %d 具尸体！", fish.Name, cleared))
+	w.pushLog(a.ID, "loot", fmt.Sprintf("使用了「%s」，一阵怪风吹走了战场上的 %d 具尸体！", fishName, cleared))
+	w.broadcastTypedNewsLocked("corpseclear", "item", fmt.Sprintf("【清理战场】「%s」使用了「%s」，%d 具尸体被吸走了！", a.Name, fishName, cleared), "")
 	if !a.IsBot && a.Player != nil {
-		w.emitGameEventLocked(GameEvent{Type: GameEventCorpseSweep, UserID: a.Player.UserID, ActorID: a.ID, Name: a.Name, ItemName: fish.Name, SweepCount: cleared})
+		w.emitGameEventLocked(GameEvent{Type: GameEventCorpseSweep, UserID: a.Player.UserID, ActorID: a.ID, Name: a.Name, ItemName: fishName, SweepCount: cleared})
 	}
 }
 

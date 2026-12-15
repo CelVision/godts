@@ -114,7 +114,7 @@
             :key="cat"
             type="button"
             class="dts-classic-btn"
-            :class="{ '!border-[#98fb98] !text-[#98fb98]': mixCat === cat }"
+            :class="{ 'dts-tab-active': mixCat === cat }"
             @click="mixCat = cat"
           >{{ cat }}</button>
           <input v-model="searchQuery" type="text" placeholder="搜索公式名称/材料..." class="ml-auto w-56" />
@@ -141,19 +141,19 @@
 
       <!-- 3. 地图百科 (/help/map) -->
       <template v-else-if="section === 'map'">
-        <div class="subtitle2 border-b border-[#2e5946] pb-1">常磐市地图百科与资源刷新一览（页面框架）</div>
+        <div class="subtitle2 border-b border-[#2e5946] pb-1">虚拟幻境地图百科与资源刷新一览（页面框架）</div>
         <div class="flex flex-wrap items-center gap-2 text-xs">
           <span>规则视野:</span>
           <button
             type="button"
             class="dts-classic-btn"
-            :class="{ '!border-[#98fb98] !text-[#98fb98]': mapMode === 'quick' }"
+            :class="{ 'dts-tab-active': mapMode === 'quick' }"
             @click="mapMode = 'quick'"
           >11 区快速模式 (Quick)</button>
           <button
             type="button"
             class="dts-classic-btn"
-            :class="{ '!border-[#98fb98] !text-[#98fb98]': mapMode === 'normal' }"
+            :class="{ 'dts-tab-active': mapMode === 'normal' }"
             @click="mapMode = 'normal'"
           >35 区常规全图 (Normal)</button>
         </div>
@@ -187,7 +187,7 @@
             :key="st"
             type="button"
             class="dts-classic-btn"
-            :class="{ '!border-[#98fb98] !text-[#98fb98]': npcStage === st }"
+            :class="{ 'dts-tab-active': npcStage === st }"
             @click="npcStage = st"
           >{{ st }}</button>
         </div>
@@ -212,7 +212,7 @@
             :key="tab"
             type="button"
             class="dts-classic-btn"
-            :class="{ '!border-[#98fb98] !text-[#98fb98]': itemCat === tab }"
+            :class="{ 'dts-tab-active': itemCat === tab }"
             @click="itemCat = tab"
           >{{ tab }}</button>
         </div>

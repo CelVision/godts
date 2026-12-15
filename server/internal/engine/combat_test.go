@@ -1043,7 +1043,3 @@ func TestResolveItemMaxStackSnapshot(t *testing.T) {
 		t.Fatalf("expected infinite sword -1/-1, got %d/%d", snap.Inventory[2].Stack, snap.Inventory[2].MaxStack)
 	}
 }
-
-
-
-

@@ -9,7 +9,7 @@
       <!-- Modal Header -->
       <div class="flex items-center justify-between gap-2 px-3 py-2 border-b border-slate-800/90 bg-[#0b1019]/90 shrink-0">
         <div class="flex items-center gap-2 min-w-0 flex-wrap">
-          <span class="font-bold text-[13.5px] text-slate-100">区域传送 · 常磐棋盘</span>
+          <span class="font-bold text-[13.5px] text-slate-100">区域传送 · 虚拟幻境棋盘</span>
           <span class="px-1.5 py-0.5 rounded-xs bg-[#0d141f] border border-slate-700/80 font-mono text-[11px] text-slate-200">
             [{{ snap.mapId }}] {{ snap.mapName }}
             <template v-if="currentMapEntry?.gridCoord"> ({{ currentMapEntry.gridCoord }})</template>
@@ -89,7 +89,7 @@
                   <span v-if="m.restricted && !snap.self.hacked" class="px-1 text-[10px] bg-rose-950 text-rose-300 border border-rose-700/70">禁</span>
                   <span v-else-if="m.nextRestricted" class="px-1 text-[10px] bg-amber-950 text-amber-300 border border-amber-500/70">预禁</span>
                 </div>
-                <div class="text-[11px] text-slate-400 font-mono">玩:{{ m.playerCount }} · NPC:{{ m.npcCount }}</div>
+                <div class="text-[11px] text-slate-400 font-mono">NPC:{{ m.npcCount }}</div>
               </div>
               <button
                 v-if="m.id !== snap.mapId && (!m.restricted || snap.self.hacked)"

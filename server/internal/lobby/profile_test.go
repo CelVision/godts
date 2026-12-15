@@ -76,9 +76,9 @@ func TestProfileTitlesAchievementsAndDailyAPIs(t *testing.T) {
 		t.Fatalf("GET /api/profile/me status=%d: %s", meRec.Code, meRec.Body.String())
 	}
 	var meOut struct {
-		IsSelf         bool                    `json:"isSelf"`
-		UnlockedTitles []store.UserTitleRecord `json:"unlockedTitles"`
-		ActiveTitle    *config.TitleSpec       `json:"activeTitle"`
+		IsSelf         bool                      `json:"isSelf"`
+		UnlockedTitles []store.UserTitleRecord   `json:"unlockedTitles"`
+		ActiveTitle    *config.TitleSpec         `json:"activeTitle"`
 		Daily          lobby.DailyChallengeState `json:"daily"`
 	}
 	_ = json.Unmarshal(meRec.Body.Bytes(), &meOut)

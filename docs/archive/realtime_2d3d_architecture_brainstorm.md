@@ -52,7 +52,7 @@ PHPDTS 最有魅力的设计并不是文字表单，而是**多维机制交织�
 ## 3. 技术栈与引擎选型建议
 
 ### 3.1 前端渲染引擎选型
-当前项目已有完善的 **Vue 3 + TypeScript + Tailwind**（[`frontend/`](file:///c:/inetpub/wwwroot/frontend/)），强烈建议采用 **“渲染引擎负责 Canvas/WebGL 世界，Vue 3 作为顶层 HUD（背包/合成栏/血条/聊天/技能表）”** 的混合架构，避免把大量复杂的表单与状态 UI 在游戏引擎里重写一遍：
+当前项目已有完善的 **Vue 3 + TypeScript + Tailwind**（`legacy/frontend/`），强烈建议采用 **“渲染引擎负责 Canvas/WebGL 世界，Vue 3 作为顶层 HUD（背包/合成栏/血条/聊天/技能表）”** 的混合架构，避免把大量复杂的表单与状态 UI 在游戏引擎里重写一遍：
 
 | 方案 | 维度 | 适用场景与优缺点 |
 | :--- | :--- | :--- |
@@ -65,7 +65,7 @@ PHPDTS 最有魅力的设计并不是文字表单，而是**多维机制交织�
 
 | 方案 | 推荐指数 | 核心理由 |
 | :--- | :--- | :--- |
-| **Node.js / TypeScript + Colyseus（或 uWebSockets.js）** | **★★★★★（最契合当前仓库）** | **语言与现有 [`contracts/src/index.ts`](file:///c:/inetpub/wwwroot/contracts/src/index.ts) 100% 同构**！可以直接共享所有道具/技能/协议 TypeScript 类型，快速把 `MixItem`、伤害公式等逻辑抽为前后端共享包；Colyseus 原生内置了房间生命周期、20Hz 固定 Tick 模拟以及高效二进制 Delta Schema 状态差量同步，开发速度最快。 |
+| **Node.js / TypeScript + Colyseus（或 uWebSockets.js）** | **★★★★★（最契合当前仓库）** | **语言与现有 `legacy/contracts/src/index.ts` 100% 同构**！可以直接共享所有道具/技能/协议 TypeScript 类型，快速把 `MixItem`、伤害公式等逻辑抽为前后端共享包；Colyseus 原生内置了房间生命周期、20Hz 固定 Tick 模拟以及高效二进制 Delta Schema 状态差量同步，开发速度最快。 |
 | **Go（Gorilla WebSocket / gnet + 自研 ECS 房协程）** | **★★★★☆** | 一房一个 Goroutine 天然隔离内存，GC 停顿低（通常 <1ms），可单机扛几百个满人实时房间；适合对并发和后端性能要求极高、且有 Go 开发经验时选用。 |
 | **Rust（Axum / Tokio + Rapier2D 物理 + ECS）** | **★★★☆☆** | 零 GC、确定性帧率极度稳定，但迭代复杂玩法原型（如百种社团技能和异常状态）开发周期是 TS/Go 的 2~3 倍，除非目标商业化重度联机，否则不建议初期强上。 |
 

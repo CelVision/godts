@@ -416,6 +416,14 @@ func (w *SimWorld) finalizeMixConsumeAndGrantLocked(a *Actor, bagSlots []int, ch
 	}
 	if !a.IsBot && a.Player != nil {
 		a.Player.UsedCraft = true
+		switch chosen.Type {
+		case "synchro":
+			w.broadcastTypedNewsLocked("syncmix", "item", fmt.Sprintf("【同调合成】「%s」同调合成了「%s」！", a.Name, res.Name), "")
+		case "overlay":
+			w.broadcastTypedNewsLocked("overmix", "item", fmt.Sprintf("【超量合成】「%s」超量合成了「%s」！", a.Name, res.Name), "")
+		default:
+			w.broadcastTypedNewsLocked("itemmix", "item", fmt.Sprintf("【道具合成】「%s」合成了「%s」。", a.Name, res.Name), "")
+		}
 		w.emitGameEventLocked(GameEvent{
 			Type:             GameEventCraftItem,
 			UserID:           a.Player.UserID,
@@ -844,13 +852,19 @@ func (w *SimWorld) finishChannel(a *Actor) {
 					a.Player.Eliminated = true
 				}
 				w.spawnCorpseLocked(a)
-				w.broadcastGlobalLog("broadcast", fmt.Sprintf("【战况快报】「%s」误食剧毒补给「%s」毒发身亡！", a.Name, it.Name))
+				lw, lwSuffix := w.actorLastWordLocked(a)
+				deathMsg := fmt.Sprintf("【战况快报】「%s」因食用了有毒的「%s」被毒死！", a.Name, it.Name)
+				if poisoner != "" {
+					deathMsg = fmt.Sprintf("【战况快报】「%s」因食用了「%s」下毒的「%s」被毒死！", a.Name, poisoner, it.Name)
+				}
+				w.broadcastTypedNewsLocked("death26", "kill", deathMsg+lwSuffix, lw)
 				var pActor *Actor
 				if poisonerID != 0 && poisonerID != a.ID {
 					if pa, ok := w.actors[poisonerID]; ok && pa != nil && !pa.IsBot && pa.Player != nil && a.Player != nil {
 						pActor = pa
 						pa.Kills++
 						pa.Player.HasPlayerKill = true
+						w.recordPlayerPvPKillLocked(pa)
 						w.emitGameEventLocked(GameEvent{
 							Type:                 GameEventPlayerKill,
 							UserID:               pa.Player.UserID,
@@ -873,6 +887,8 @@ func (w *SimWorld) finishChannel(a *Actor) {
 				w.triggerKillAndLastWordSpeechLocked(pActor, a)
 				w.recountPlayersLocked()
 				w.checkSurvivalEndingLocked()
+			} else if !a.IsBot && poisoner != "" && poisoner != a.Name {
+				w.broadcastTypedNewsLocked("poison", "combat", fmt.Sprintf("【误食毒物】「%s」食用了「%s」下毒的「%s」！", a.Name, poisoner, it.Name), "")
 			}
 		case it.BehaviorID == config.BehaviorBandage || strings.HasPrefix(it.Kind, "C") || strings.Contains(it.Name, "绷带"):
 			if len(a.Injuries) > 0 {
@@ -1264,7 +1280,7 @@ func (w *SimWorld) Sing(id uint64) {
 		a.BaseDef += 10
 		w.pushLog(id, "combat", fmt.Sprintf("♪熟悉的旋律♪ 体力恢复 +45，基础攻防各 +10！"))
 	}
-	w.broadcastGlobalLog("broadcast", fmt.Sprintf("【歌声回响】%s 的「%s」传来了「%s」的歌声——《%s》！", mapName, a.Name, songName, songName))
+	w.broadcastTypedNewsLocked("song", "item", fmt.Sprintf("【歌声回响】%s 的「%s」歌唱了《%s》！", mapName, a.Name, songName), "")
 }
 
 func maxInt(a, b int) int {

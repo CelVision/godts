@@ -31,6 +31,7 @@ type Subscriber struct {
 	Logs         chan protocol.LogEventPayload
 	Closed       chan struct{}
 	closeOnce    sync.Once
+	snapCursor   SnapshotCursor
 }
 
 func (s *Subscriber) closeSignal() {
@@ -63,7 +64,9 @@ type RoomSummary struct {
 	ElapsedSec            float64    `json:"elapsedSec"`
 	NextStartSec          float64    `json:"nextStartSec,omitempty"`
 	AutoCloseSec          float64    `json:"autoCloseSec,omitempty"`
+	WeatherID             int        `json:"weatherId"`
 	WeatherName           string     `json:"weatherName"`
+	Hacked                bool       `json:"hacked,omitempty"`
 	RestrictedCount       int        `json:"restrictedCount"`
 	TotalMaps             int        `json:"totalMaps"`
 	AlivePlayers          int        `json:"alivePlayers"`
@@ -72,6 +75,12 @@ type RoomSummary struct {
 	OnlineSubscribers     int        `json:"onlineSubscribers"`
 	HighDamage            int        `json:"highDamage"`
 	HighPlayer            string     `json:"highPlayer,omitempty"`
+	TopPlayerKills        int        `json:"topPlayerKills,omitempty"`
+	TopPlayerKiller       string     `json:"topPlayerKiller,omitempty"`
+	RedDefeated           bool       `json:"redDefeated,omitempty"`
+	RedDefeatedBy         string     `json:"redDefeatedBy,omitempty"`
+	RedDefeatedTarget     string     `json:"redDefeatedTarget,omitempty"`
+	RedDefeatedMap        string     `json:"redDefeatedMap,omitempty"`
 	EndingType            string     `json:"endingType,omitempty"`
 	EndingReason          string     `json:"endingReason,omitempty"`
 	LastWinMode           int        `json:"lastWinMode,omitempty"`
@@ -102,6 +111,8 @@ type Room struct {
 	matchDBID       int64
 	roundNum        int
 	settled         bool
+	settling        bool
+	settleDone      chan struct{}
 	endedAt         *time.Time
 	nextStartAt     *time.Time
 	autoCloseAt     *time.Time
@@ -216,12 +227,30 @@ func (r *Room) CheckAndSettle() {
 		r.metaMu.Unlock()
 		return
 	}
-	r.settled = true
+	if r.settling {
+		ch := r.settleDone
+		r.metaMu.Unlock()
+		if ch != nil {
+			<-ch
+		}
+		return
+	}
+	r.settling = true
+	ch := make(chan struct{})
+	r.settleDone = ch
 	hook := r.onMatchEnded
 	r.metaMu.Unlock()
+
 	if hook != nil {
 		hook(r)
 	}
+
+	r.metaMu.Lock()
+	r.settled = true
+	r.settling = false
+	r.settleDone = nil
+	close(ch)
+	r.metaMu.Unlock()
 }
 
 func (r *Room) RecordEndedMeta(now time.Time, ms MatchState, nextStartAt, autoCloseAt *time.Time) {
@@ -380,7 +409,9 @@ func (r *Room) Summary() RoomSummary {
 		ElapsedSec:            elapsedSec,
 		NextStartSec:          nextStartSec,
 		AutoCloseSec:          autoCloseSec,
+		WeatherID:             ms.WeatherID,
 		WeatherName:           WeatherName(ms.WeatherID),
+		Hacked:                ms.Hacked || ms.HackLeftSec > 0,
 		RestrictedCount:       ms.RestrictedCount,
 		TotalMaps:             len(ms.AreaOrder),
 		AlivePlayers:          ms.AlivePlayers,
@@ -389,6 +420,12 @@ func (r *Room) Summary() RoomSummary {
 		OnlineSubscribers:     r.SubscriberCount(),
 		HighDamage:            ms.HighDamage,
 		HighPlayer:            ms.HighPlayer,
+		TopPlayerKills:        ms.TopPlayerKills,
+		TopPlayerKiller:       ms.TopPlayerKiller,
+		RedDefeated:           ms.RedDefeated,
+		RedDefeatedBy:         ms.RedDefeatedBy,
+		RedDefeatedTarget:     ms.RedDefeatedTarget,
+		RedDefeatedMap:        ms.RedDefeatedMap,
 		EndingType:            ms.EndingType,
 		EndingReason:          ms.EndingReason,
 		LastWinMode:           lastWinMode,
@@ -787,27 +824,24 @@ func (r *Room) Step() {
 	}
 	r.subMu.RUnlock()
 
-	for _, sub := range subs {
-		snap, logs, ok := r.Sim.BuildSnapshotFor(tickNum, sub.ActorID)
-		if !ok {
-			continue
-		}
-		for _, lg := range logs {
+	batch := r.Sim.BuildSnapshotsForSubscribers(tickNum, subs)
+	for _, item := range batch {
+		for _, lg := range item.Logs {
 			select {
-			case sub.Logs <- lg:
+			case item.Sub.Logs <- lg:
 			default:
 			}
 		}
 		// Drop oldest unread snapshot if client temporarily stalls so 30Hz loop never blocks.
 		select {
-		case sub.Out <- snap:
+		case item.Sub.Out <- item.Snap:
 		default:
 			select {
-			case <-sub.Out:
+			case <-item.Sub.Out:
 			default:
 			}
 			select {
-			case sub.Out <- snap:
+			case item.Sub.Out <- item.Snap:
 			default:
 			}
 		}

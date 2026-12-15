@@ -8,6 +8,7 @@ import (
 	"time"
 
 	"dts2d/internal/engine"
+	"dts2d/internal/protocol"
 	"dts2d/internal/store"
 )
 
@@ -174,11 +175,16 @@ func buildMatchArchiveSummary(m store.Match, winners []engine.WinnerActorSnapsho
 
 func (s *Server) handleMatchesList(w http.ResponseWriter, r *http.Request) {
 	if r.Method != http.MethodGet {
-		writeJSON(w, http.StatusMethodNotAllowed, map[string]any{"error": "method not allowed"})
+		writeError(w, http.StatusMethodNotAllowed, "method not allowed")
 		return
 	}
 	if s.Store == nil {
-		writeJSON(w, http.StatusOK, map[string]any{"matches": []matchArchiveSummary{}, "total": 0, "limit": 15, "offset": 0})
+		writeJSON(w, http.StatusOK, protocol.MatchesArchiveResponse[matchArchiveSummary]{
+			Matches: []matchArchiveSummary{},
+			Total:   0,
+			Limit:   15,
+			Offset:  0,
+		})
 		return
 	}
 	q := r.URL.Query()
@@ -197,44 +203,44 @@ func (s *Server) handleMatchesList(w http.ResponseWriter, r *http.Request) {
 
 	rows, total, err := s.Store.ListMatchesArchive(r.Context(), limit, offset)
 	if err != nil {
-		writeJSON(w, http.StatusInternalServerError, map[string]any{"error": "读取历史优胜档案失败"})
+		writeError(w, http.StatusInternalServerError, "读取历史优胜档案失败")
 		return
 	}
 	items := make([]matchArchiveSummary, 0, len(rows))
 	for _, m := range rows {
 		items = append(items, buildMatchArchiveSummary(m, decodeWinnersJSON(m.WinnerJSON)))
 	}
-	writeJSON(w, http.StatusOK, map[string]any{
-		"matches": items,
-		"total":   total,
-		"limit":   limit,
-		"offset":  offset,
+	writeJSON(w, http.StatusOK, protocol.MatchesArchiveResponse[matchArchiveSummary]{
+		Matches: items,
+		Total:   total,
+		Limit:   limit,
+		Offset:  offset,
 	})
 }
 
 func (s *Server) handleMatchDetail(w http.ResponseWriter, r *http.Request) {
 	if r.Method != http.MethodGet {
-		writeJSON(w, http.StatusMethodNotAllowed, map[string]any{"error": "method not allowed"})
+		writeError(w, http.StatusMethodNotAllowed, "method not allowed")
 		return
 	}
 	if s.Store == nil {
-		writeJSON(w, http.StatusNotFound, map[string]any{"error": "档案存储未就绪"})
+		writeError(w, http.StatusNotFound, "档案存储未就绪")
 		return
 	}
 	rawID := strings.Trim(strings.TrimPrefix(r.URL.Path, "/api/matches/"), "/")
 	matchID, err := strconv.ParseInt(rawID, 10, 64)
 	if err != nil || matchID <= 0 {
-		writeJSON(w, http.StatusBadRequest, map[string]any{"error": "无效的局号"})
+		writeError(w, http.StatusBadRequest, "无效的局号")
 		return
 	}
 
 	m, err := s.Store.GetMatchByID(r.Context(), matchID)
 	if err != nil {
-		writeJSON(w, http.StatusInternalServerError, map[string]any{"error": "读取对局详情失败"})
+		writeError(w, http.StatusInternalServerError, "读取对局详情失败")
 		return
 	}
 	if m == nil {
-		writeJSON(w, http.StatusNotFound, map[string]any{"error": "未找到该局游戏档案"})
+		writeError(w, http.StatusNotFound, "未找到该局游戏档案")
 		return
 	}
 
@@ -252,9 +258,9 @@ func (s *Server) handleMatchDetail(w http.ResponseWriter, r *http.Request) {
 		winners = []engine.WinnerActorSnapshot{}
 	}
 
-	writeJSON(w, http.StatusOK, map[string]any{
-		"match":   summary,
-		"winners": winners,
-		"news":    news,
+	writeJSON(w, http.StatusOK, protocol.MatchDetailResponse[matchArchiveSummary, engine.WinnerActorSnapshot, engine.MatchNewsEntry]{
+		Match:   summary,
+		Winners: winners,
+		News:    news,
 	})
 }

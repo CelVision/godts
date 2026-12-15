@@ -22,8 +22,8 @@ func LoadAll(dataDir string) (*GameData, error) {
 		Health: CatalogHealthReport{
 			CategoryCounts: make(map[string]int),
 		},
-		MapsByID:       make(map[int]*MapDef),
-		NPCsByID:       make(map[int]*NpcDef),
+		MapsByID:         make(map[int]*MapDef),
+		NPCsByID:         make(map[int]*NpcDef),
 		ClubsByID:        make(map[int]*ClubSpec),
 		ClubSkillsByID:   make(map[int]map[string]*ClubTreeSkill),
 		NpcChatByKey:     make(map[string]*NpcChatProfile),

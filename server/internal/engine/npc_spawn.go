@@ -1,0 +1,582 @@
+package engine
+
+import (
+	"fmt"
+	"math"
+	"strings"
+
+	"dts2d/internal/config"
+)
+
+func (w *SimWorld) npcDefsByType(typeID int) []*config.NpcDef {
+	var out []*config.NpcDef
+	for i := range w.gd.NPCs.NPCs {
+		n := &w.gd.NPCs.NPCs[i]
+		if n.TypeID == typeID {
+			out = append(out, n)
+		}
+	}
+	return out
+}
+
+func (w *SimWorld) findNpcDef(typeID int, name string) *config.NpcDef {
+	for i := range w.gd.NPCs.NPCs {
+		n := &w.gd.NPCs.NPCs[i]
+		if n.TypeID == typeID && n.Name == name {
+			return n
+		}
+	}
+	return nil
+}
+
+func cloneValidItem(it *config.ItemSpec) *config.ItemSpec {
+	if it == nil {
+		return nil
+	}
+	name := strings.TrimSpace(it.Name)
+	kind := strings.TrimSpace(it.Kind)
+	if name == "" || kind == "" || kind == "N" {
+		return nil
+	}
+	cp := it.Clone()
+	cp.Name = name
+	cp.Kind = kind
+	_ = cp.Compile()
+	return &cp
+}
+
+func (w *SimWorld) pickNpcWeapon(def *config.NpcDef) (config.ItemSpec, int) {
+	if def != nil {
+		if wep := cloneValidItem(def.Equipment.Weapon); wep != nil {
+			if cid, ok := ClubIDForWeaponKind(wep.Kind); ok {
+				if _, exists := w.gd.ClubsByID[cid]; exists {
+					return *wep, cid
+				}
+			}
+			return *wep, 2
+		}
+	}
+	return w.gd.NewItemBySpec(config.ItemSpec{Name: "制式长刀", Kind: "WK", Effect: 85, Stack: -1}), 2
+}
+
+func (w *SimWorld) buildNpcEquipmentAndInventory(def *config.NpcDef) (map[string]*config.ItemSpec, []config.ItemSpec, int) {
+	wep, clubID := w.pickNpcWeapon(def)
+	eq := map[string]*config.ItemSpec{
+		"weapon": &wep,
+	}
+	if def != nil {
+		slotSrc := map[string]*config.ItemSpec{
+			"body":      def.Equipment.Body,
+			"head":      def.Equipment.Head,
+			"arm":       def.Equipment.Arm,
+			"foot":      def.Equipment.Foot,
+			"accessory": def.Equipment.Accessory,
+		}
+		for slot, item := range slotSrc {
+			if valid := cloneValidItem(item); valid != nil {
+				eq[slot] = valid
+			}
+		}
+	}
+
+	var inv []config.ItemSpec
+	if def != nil {
+		for i := range def.Inventory {
+			if valid := cloneValidItem(&def.Inventory[i]); valid != nil {
+				inv = append(inv, *valid)
+			}
+		}
+		for i := range def.Drops {
+			if valid := cloneValidItem(&def.Drops[i]); valid != nil {
+				inv = append(inv, *valid)
+			}
+		}
+	}
+	return eq, inv, clubID
+}
+
+func buildNpcProficiencies(def *config.NpcDef) map[string]int {
+	base := 20
+	if def != nil && def.Stats.Skill > 0 {
+		base = def.Stats.Skill
+	}
+	pick := func(v int) int {
+		if v > 0 {
+			return v
+		}
+		return base
+	}
+	if def == nil {
+		return map[string]int{"WP": base, "WK": base, "WC": base, "WG": base, "WD": base, "WF": base}
+	}
+	return map[string]int{
+		"WP": pick(def.Proficiencies.WP),
+		"WK": pick(def.Proficiencies.WK),
+		"WC": pick(def.Proficiencies.WC),
+		"WG": pick(def.Proficiencies.WG),
+		"WD": pick(def.Proficiencies.WD),
+		"WF": pick(def.Proficiencies.WF),
+	}
+}
+
+func (w *SimWorld) spawnNpcFromDef(mapID int, def *config.NpcDef, x, y float64) *Actor {
+	id := w.allocID()
+	eq, inv, clubID := w.buildNpcEquipmentAndInventory(def)
+	avatar := fmt.Sprintf("n_%d.gif", def.Avatar)
+	if def.Avatar < 0 {
+		avatar = "n_0.gif"
+	}
+
+	tier := "minion"
+	radius := 0.48
+	speedMult := 1.0 / 3.0
+	hp := 220
+	att := 26
+	defStat := 14
+	evolved := false
+
+	switch def.TypeID {
+	case 90, 91: // 各路党派 (0禁杂兵)
+		tier = "minion"
+		radius = 0.48
+		speedMult = 1.0 / 3.0
+		hp = 220
+		att = 26
+		defStat = 14
+	case 92: // 种火 (0禁哨兵小怪)
+		tier = "minion"
+		radius = 0.45
+		speedMult = 1.0 / 3.0
+		hp = 130
+		att = 22
+		defStat = 24
+	case 2: // 全息幻象 (1禁)
+		tier = "hologram"
+		radius = 0.62
+		speedMult = 0.5
+		hp = 480
+		att = 40
+		defStat = 28
+	case 13: // 循环使者 / 妖精幻象 (1禁)
+		tier = "hologram"
+		radius = 0.62
+		speedMult = 0.5
+		hp = 600
+		att = 44
+		defStat = 32
+	case 11: // 真职人 (1禁)
+		tier = "artisan"
+		radius = 0.55
+		speedMult = 0.5
+		hp = 680
+		att = 50
+		defStat = 36
+		if def.Name == "便当盒" {
+			hp = 1600
+			att = 18
+			defStat = 80
+		}
+	case 5: // 杏仁豆腐 (2禁)
+		tier = "artisan"
+		radius = 0.62
+		speedMult = 2.0 / 3.0
+		hp = 920
+		att = 62
+		defStat = 45
+	case 6: // 黑幕 Acg_Xilin (2禁)
+		tier = "boss"
+		radius = 0.68
+		speedMult = 2.0 / 3.0
+		hp = 1350
+		att = 68
+		defStat = 50
+	case 14: // 数据碎片 三女主 (2禁, 支持二阶段进化)
+		tier = "boss"
+		radius = 0.66
+		isPhase2 := def.Name == "守卫者 静流" || def.Name == "战斗模式 梦美" || def.Name == "本气（？） 叶留佳"
+		if isPhase2 {
+			speedMult = 1.0
+			hp = 1280
+			att = 72
+			defStat = 52
+			evolved = true
+		} else {
+			speedMult = 0.50
+			hp = 760
+			att = 52
+			defStat = 38
+		}
+	case 99: // 迷之搬运工 (3禁+补给)
+		tier = "artisan"
+		radius = 0.54
+		speedMult = 1.0
+		hp = 360
+		att = 20
+		defStat = 18
+	default:
+		if def.TypeID == 1 || def.TypeID == 4 || def.TypeID == 7 || def.TypeID == 9 || def.TypeID == 12 || def.TypeID == 19 || def.TypeID == 88 {
+			tier = "boss"
+		} else if def.AIProfile.Tier != "" {
+			tier = def.AIProfile.Tier
+		}
+		if def.Stats.MaxHP > 0 {
+			hp = def.Stats.MaxHP
+		}
+		if def.Stats.Att > 0 {
+			att = def.Stats.Att
+		}
+		if def.Stats.Def > 0 {
+			defStat = def.Stats.Def
+		}
+		if tier == "boss" {
+			radius = 0.70
+			speedMult = 0.85
+		} else {
+			radius = 0.56
+			speedMult = 0.75
+		}
+	}
+
+	npcLevel := def.Stats.Level
+	if npcLevel < 1 {
+		npcLevel = 1
+	}
+	npcMoney := def.Stats.Money
+	if npcMoney < 0 {
+		npcMoney = 0
+	}
+	npcSP := 350
+	if def.Stats.MaxSP > npcSP {
+		npcSP = def.Stats.MaxSP
+	}
+	skillLevels := map[string]int{}
+	skillChoices := map[string]string{}
+	for skID, raw := range def.ClubSkills {
+		m, ok := raw.(map[string]any)
+		if !ok {
+			continue
+		}
+		if lvl := npcSkillInt(m["lvl"]); lvl > 0 {
+			skillLevels[skID] = lvl
+		}
+		if act := npcSkillInt(m["active"]); act > 0 {
+			skillChoices["lock_"+skID] = "1"
+		}
+	}
+	// Stagger initial patrol phases/timers deterministically by NPC ID so mobs never walk in lockstep
+	initAngle := float64((id*137)%360) * (math.Pi / 180.0)
+	initStrafeDir := 1.0
+	if id%2 == 1 {
+		initStrafeDir = -1.0
+	}
+	initStrafeTimer := 0.75 + float64(id%7)*0.22
+	initThinkTimer := float64(id%5) * 0.25
+
+	a := &Actor{
+		ID:       id,
+		MapID:    mapID,
+		Name:     def.Name,
+		IsBot:    true,
+		Tier:     tier,
+		NpcType:  def.TypeID,
+		NpcDefID: def.ID,
+		Evolved:  evolved,
+		NPC: &NPCRuntime{
+			TypeID:     def.TypeID,
+			DefID:      def.ID,
+			Evolved:    evolved,
+			BossPhase:  1,
+			HomeX:      x,
+			HomeY:      y,
+			CustomVars: make(map[string]any),
+		},
+		Level:          npcLevel,
+		RadiusM:        radius,
+		SpeedMult:      speedMult,
+		Avatar:         avatar,
+		ClubID:         clubID,
+		StanceIdx:      1, // combat
+		X:              x,
+		Y:              y,
+		HP:             hp,
+		MaxHP:          hp,
+		SP:             npcSP,
+		MaxSP:          npcSP,
+		BaseAtt:        att,
+		BaseDef:        defStat,
+		Rage:           maxInt(15, def.Stats.Rage),
+		Money:          npcMoney,
+		Proficiencies:  buildNpcProficiencies(def),
+		SkillLevels:    skillLevels,
+		SkillChoices:   skillChoices,
+		Equipment:      eq,
+		Inventory:      inv,
+		Alive:          true,
+		BotPatrolAngle: initAngle,
+		BotThinkTimer:  initThinkTimer,
+		BotStrafeDir:   initStrafeDir,
+		BotStrafeTimer: initStrafeTimer,
+	}
+	w.syncActorGunStateLocked(a)
+	w.actors[id] = a
+	return a
+}
+
+func (w *SimWorld) randNpcOpenMapLocked(avoidDeep, onlyCurrentlyOpen bool) (int, bool) {
+	var pool []int
+	for _, mid := range w.zoneOrder {
+		z := w.zones[mid]
+		if z == nil || z.Meta.NoRandomNPC {
+			continue
+		}
+		if onlyCurrentlyOpen && z.Meta.Restricted {
+			continue
+		}
+		if avoidDeep && z.Meta.IsDeepZone {
+			continue
+		}
+		pool = append(pool, mid)
+	}
+	if len(pool) == 0 {
+		for _, mid := range w.zoneOrder {
+			z := w.zones[mid]
+			if z == nil {
+				continue
+			}
+			if onlyCurrentlyOpen && z.Meta.Restricted {
+				continue
+			}
+			if !z.Meta.NoRandomNPC {
+				pool = append(pool, mid)
+			}
+		}
+	}
+	if len(pool) == 0 {
+		return 0, false
+	}
+	return pool[w.rng.Intn(len(pool))], true
+}
+
+// spawnInitialWave seeds Stage 0 (0禁):
+// - In standard/quick mode: mirrors legacy npcdict spawn_npc_all (map_plan + spawn_rules init, Type 92 fireseeds deferred to DLC).
+// - In demo mode: preserves lightweight deterministic Map 0 & open-map training targets.
+func (w *SimWorld) spawnInitialWave() {
+	if w.Mode == "quick" || w.Mode == "standard" {
+		w.spawnInitialWaveLegacy()
+		return
+	}
+	type90 := w.npcDefsByType(90)
+	type91 := w.npcDefsByType(91)
+	var type92 []*config.NpcDef
+	for _, n := range w.npcDefsByType(92) {
+		if n.Name != "✦真实的火种" {
+			type92 = append(type92, n)
+		}
+	}
+
+	for zi, mid := range w.zoneOrder {
+		z := w.zones[mid]
+		if z == nil {
+			continue
+		}
+		if mid == 0 && len(type90) > 0 {
+			spawnSpots := [][2]float64{{58, 52}, {31, 38}, {45, 28}}
+			for idx, pt := range spawnSpots {
+				def := type90[idx%len(type90)]
+				w.spawnNpcFromDef(mid, def, pt[0], pt[1])
+			}
+			continue
+		}
+		// Skip the non-anchor zone already closed in 0禁 initial 2-area restriction
+		if z.Meta.Restricted {
+			continue
+		}
+
+		// Non-zero open maps receive 2各路党派 + 1种火
+		if len(type90) > 0 {
+			pts := [][2]float64{{30, 33}, {60, 36}}
+			for k, pt := range pts {
+				def := type90[(zi+k)%len(type90)]
+				w.spawnNpcFromDef(mid, def, pt[0], pt[1])
+			}
+		}
+
+		// Check spawn_rules.json subMapOverrides for TypeID 92 (种火)
+		var pickedSeed *config.NpcDef
+		if subMap, ok := w.gd.SpawnRules.SubMapOverrides[92]; ok {
+			for seedName, mapIDs := range subMap {
+				for _, candidateID := range mapIDs {
+					if candidateID == mid {
+						if d := w.findNpcDef(92, seedName); d != nil {
+							pickedSeed = d
+							break
+						}
+					}
+				}
+				if pickedSeed != nil {
+					break
+				}
+			}
+		}
+		if pickedSeed == nil && len(type92) > 0 {
+			pickedSeed = type92[zi%len(type92)]
+		}
+		if pickedSeed != nil {
+			w.spawnNpcFromDef(mid, pickedSeed, 42, 63)
+		}
+	}
+
+	// Single TypeID 91 (数据残影-？？？) on an active open non-zero map
+	if len(type91) > 0 {
+		targetMap := 0
+		for _, mid := range w.zoneOrder {
+			if mid != 0 {
+				if z := w.zones[mid]; z != nil && !z.Meta.Restricted {
+					targetMap = mid
+					break
+				}
+			}
+		}
+		if z := w.zones[targetMap]; z != nil {
+			sx, sy := w.findSafeSpawn(z)
+			w.spawnNpcFromDef(targetMap, type91[0], sx, sy)
+		}
+	}
+}
+
+func (w *SimWorld) spawnInitialWaveLegacy() {
+	overriddenTypes := make(map[int]bool)
+
+	// 1. Per-map fixed NPC plans (e.g. map_00 Type 1 红暮, map_32 Type 88 SCP), excluding deferred Type 92 fireseeds.
+	for _, mid := range w.zoneOrder {
+		z := w.zones[mid]
+		if z == nil {
+			continue
+		}
+		mDef := w.gd.MapsByID[mid]
+		if mDef == nil || z.Meta.BranchIdx < 0 || z.Meta.BranchIdx >= len(mDef.Branches) {
+			continue
+		}
+		br := mDef.Branches[z.Meta.BranchIdx]
+		for typeID, count := range br.NPCSpawns {
+			if typeID == 92 || count <= 0 {
+				continue
+			}
+			defs := w.npcDefsByType(typeID)
+			if typeID == 1 {
+				if autoRed := w.findNpcDef(1, "红暮-自动托管"); autoRed != nil {
+					defs = []*config.NpcDef{autoRed}
+				}
+			}
+			if len(defs) == 0 {
+				continue
+			}
+			overriddenTypes[typeID] = true
+			for i := 0; i < count; i++ {
+				def := defs[i%len(defs)]
+				sx, sy := w.FindOpenActorSpawn(z)
+				w.spawnNpcFromDef(mid, def, sx, sy)
+			}
+		}
+	}
+
+	// 2. Global init rules from spawn_rules.json (skipping deferred Type 92 fireseeds).
+	for _, rule := range w.gd.SpawnRules.Rules {
+		if rule.SpawnStage != "init" || rule.Num <= 0 || rule.TypeID == 92 {
+			continue
+		}
+		if overriddenTypes[rule.TypeID] {
+			continue
+		}
+		defs := w.npcDefsByType(rule.TypeID)
+		if len(defs) == 0 {
+			continue
+		}
+		excl := make(map[string]bool, len(rule.Exclude))
+		for _, ex := range rule.Exclude {
+			excl[ex] = true
+		}
+		var pool []*config.NpcDef
+		for _, d := range defs {
+			if !excl[d.Name] {
+				pool = append(pool, d)
+			}
+		}
+		if len(pool) == 0 {
+			continue
+		}
+		avoidDeep := isHiddingNpcType(rule.TypeID)
+		for i := 0; i < rule.Num; i++ {
+			def := pool[i%len(pool)]
+			var targetMid int
+			switch rule.TargetMode {
+			case "map_ids":
+				if len(rule.MapIDs) == 0 {
+					continue
+				}
+				cand := rule.MapIDs[w.rng.Intn(len(rule.MapIDs))]
+				if w.zones[cand] == nil {
+					continue
+				}
+				targetMid = cand
+			default:
+				m, ok := w.randNpcOpenMapLocked(avoidDeep, true)
+				if !ok {
+					continue
+				}
+				targetMid = m
+			}
+			tz := w.zones[targetMid]
+			if tz == nil {
+				continue
+			}
+			sx, sy := w.FindOpenActorSpawn(tz)
+			w.spawnNpcFromDef(targetMid, def, sx, sy)
+		}
+	}
+
+	// 3. Stage 0 (0禁): randomly deploy 1 of the 3 Phase-1 Data Fragment heroines onto an open map;
+	// the remaining 2 heroines deploy at Stage 2 (2禁).
+	openMaps := w.openMapIDsLocked()
+	if len(openMaps) > 0 {
+		heroineNames := []string{"风纪委员 静流", "讲解员 梦美", "喧哗少女 叶留佳"}
+		pickedName := heroineNames[w.rng.Intn(len(heroineNames))]
+		if hd := w.findNpcDef(14, pickedName); hd != nil {
+			targetMid := openMaps[w.rng.Intn(len(openMaps))]
+			if tz := w.zones[targetMid]; tz != nil {
+				sx, sy := w.FindOpenActorSpawn(tz)
+				w.spawnNpcFromDef(targetMid, hd, sx, sy)
+				w.Match.SetVar("stage0_heroine", pickedName)
+			}
+		}
+	}
+}
+
+func (w *SimWorld) spawnAcrossOpenMaps(def *config.NpcDef, openMaps []int, slotIdx int, preferMap0 bool) {
+	if def == nil || len(openMaps) == 0 {
+		return
+	}
+	targetMap := -1
+	if preferMap0 {
+		for _, mid := range openMaps {
+			if mid == 0 {
+				targetMap = 0
+				break
+			}
+		}
+	}
+	if targetMap < 0 {
+		// Naturally scatter stage NPCs across all eligible open maps (avoiding NoRandomNPC & deepzones for hiding types).
+		if picked, ok := w.randNpcOpenMapLocked(isHiddingNpcType(def.TypeID), true); ok {
+			targetMap = picked
+		} else {
+			targetMap = openMaps[slotIdx%len(openMaps)]
+		}
+	}
+	tz := w.zones[targetMap]
+	if tz == nil {
+		return
+	}
+	sx, sy := w.FindOpenActorSpawn(tz)
+	w.spawnNpcFromDef(targetMap, def, sx, sy)
+}

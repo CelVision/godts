@@ -281,7 +281,7 @@ import {
   apiDevGetMap,
   apiDevListMaps,
   apiDevSaveMapSpatial,
-  apiLobbyOverview,
+  apiRooms,
 } from '../../game/api';
 import type {
   DevMapDetail,
@@ -466,8 +466,8 @@ async function resetMainRoom() {
   errorMsg.value = '';
   statusMsg.value = '';
   try {
-    const overview = await apiLobbyOverview();
-    const targetRoom = overview.rooms.find((r) => r.mode === 'standard') || overview.rooms[0];
+    const res = await apiRooms();
+    const targetRoom = res.rooms.find((r) => r.mode === 'standard') || res.rooms[0];
     if (!targetRoom) {
       throw new Error('未找到可重置的房间');
     }

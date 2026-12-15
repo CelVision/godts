@@ -67,116 +67,6 @@ type CombatOutcome struct {
 	SummaryLog         string
 }
 
-var injuryNames = map[string]string{
-	"h": "头部",
-	"b": "胸部",
-	"a": "腕部",
-	"f": "足部",
-}
-
-var ailmentNames = map[string]string{
-	"p": "中毒",
-	"u": "烧伤",
-	"i": "冻结",
-	"e": "麻痹",
-	"w": "混乱",
-}
-
-var armorSlotOrder = []string{"body", "head", "arm", "foot"}
-
-func injuryPartToSlot(part string) string {
-	switch part {
-	case "b":
-		return "body"
-	case "h":
-		return "head"
-	case "a":
-		return "arm"
-	case "f":
-		return "foot"
-	default:
-		return "body"
-	}
-}
-
-func mathKeyForWeapon(wepKey string) string {
-	switch {
-	case strings.HasPrefix(wepKey, "WK"):
-		return "K"
-	case strings.HasPrefix(wepKey, "WP"):
-		return "P"
-	case strings.HasPrefix(wepKey, "WN"):
-		return "N"
-	case strings.HasPrefix(wepKey, "WC"):
-		return "C"
-	case strings.HasPrefix(wepKey, "WB"):
-		return "B"
-	case strings.HasPrefix(wepKey, "WG"):
-		return "G"
-	case strings.HasPrefix(wepKey, "WJ"):
-		return "J"
-	case strings.HasPrefix(wepKey, "WD"):
-		return "D"
-	case strings.HasPrefix(wepKey, "WF"):
-		return "F"
-	default:
-		return "N"
-	}
-}
-
-func profKeyForWeapon(wepKey string) string {
-	switch {
-	case strings.HasPrefix(wepKey, "WK"):
-		return "WK"
-	case strings.HasPrefix(wepKey, "WP"), strings.HasPrefix(wepKey, "WN"):
-		return "WP"
-	case strings.HasPrefix(wepKey, "WC"), strings.HasPrefix(wepKey, "WB"):
-		return "WC"
-	case strings.HasPrefix(wepKey, "WG"), strings.HasPrefix(wepKey, "WJ"):
-		return "WG"
-	case strings.HasPrefix(wepKey, "WD"):
-		return "WD"
-	case strings.HasPrefix(wepKey, "WF"):
-		return "WF"
-	default:
-		return "WP"
-	}
-}
-
-func hasFlagToken(flags []string, tok string) bool {
-	for _, f := range flags {
-		if f == tok {
-			return true
-		}
-	}
-	return false
-}
-
-func collectFlagsFromSlots(eq map[string]*config.ItemSpec, slots []string) []string {
-	var out []string
-	seen := make(map[string]bool)
-	for _, slot := range slots {
-		it := eq[slot]
-		if it == nil {
-			continue
-		}
-		for _, f := range it.Flags {
-			if f != "" && !seen[f] {
-				seen[f] = true
-				out = append(out, f)
-			}
-		}
-	}
-	return out
-}
-
-func appendUniqueAilment(cur, add string) (string, bool) {
-	if add == "" || strings.Contains(cur, add) {
-		return cur, false
-	}
-	return cur + add, true
-}
-
 func (w *SimWorld) weaponCycleNorm(wepKey string) float64 {
 	if w.gd == nil {
 		return 1.0
@@ -242,15 +132,7 @@ func (w *SimWorld) ComputeHitRatio(a *Actor, wepKey string) float64 {
 }
 
 func (w *SimWorld) applyWeatherPlsMult(mapID int, base, weatherMod int, plsMods []int) float64 {
-	plsMod := 0
-	if mapID >= 0 && mapID < len(plsMods) {
-		plsMod = plsMods[mapID]
-	}
-	mult := 1.0 + float64(weatherMod+plsMod)/100.0
-	if mult < 0.1 {
-		mult = 0.1
-	}
-	return float64(base) * mult
+	return JudgeWeatherPlsMult(float64(base), mapID, weatherMod, plsMods)
 }
 
 func (w *SimWorld) computeBaseAttackForCombat(att *Actor, wepe int, wepKey string, isGunButt bool) float64 {
@@ -294,21 +176,6 @@ func (w *SimWorld) computeBaseAttackForCombat(att *Actor, wepe int, wepKey strin
 	return attF
 }
 
-func calcClub1WeaponDef(target *Actor) int {
-	if target == nil || target.ClubID != 1 {
-		return 0
-	}
-	wep := target.Equipment["weapon"]
-	if wep == nil || !strings.HasPrefix(strings.ToUpper(wep.Kind), "WP") || wep.Effect <= 0 {
-		return 0
-	}
-	bonus := (wep.Effect * 40) / 100
-	if bonus > 2000 {
-		bonus = 2000
-	}
-	return bonus
-}
-
 func (w *SimWorld) computeBaseDefForCombat(target *Actor, halveEquipDef bool) float64 {
 	equipDef := 0
 	for _, slot := range armorSlotOrder {
@@ -348,8 +215,6 @@ func (w *SimWorld) computeBaseDefForCombat(target *Actor, halveEquipDef bool) fl
 	return defF
 }
 
-const LegacyBaseExp = 9
-
 func (w *SimWorld) expToNextLevel(level int) int {
 	if level < 0 {
 		level = 0
@@ -357,45 +222,12 @@ func (w *SimWorld) expToNextLevel(level int) int {
 	return (2*level + 1) * LegacyBaseExp
 }
 
-func calcLegacyKillExp(attLevel, targetLevel int) int {
-	expUp := int(math.Round(float64(targetLevel-attLevel) / 3.0))
-	if expUp < 1 {
-		expUp = 1
-	}
-	return expUp
-}
-
-func clubProfKey(clubID int) string {
-	switch clubID {
-	case 1:
-		return "WP"
-	case 2:
-		return "WK"
-	case 3:
-		return "WC"
-	case 4:
-		return "WG"
-	case 5:
-		return "WD"
-	case 9:
-		return "WF"
-	default:
-		return ""
-	}
-}
-
 func (w *SimWorld) checkLevelUpLocked(a *Actor) {
 	if a == nil || !a.Alive || a.Level >= 255 {
 		return
 	}
 	upExp := w.expToNextLevel(a.Level)
-	if a.Exp < upExp {
-		return
-	}
-	lvup := 1 + (a.Exp-upExp)/(2*LegacyBaseExp)
-	if lvup > 255-a.Level {
-		lvup = 255 - a.Level
-	}
+	lvup := JudgeLevelUpCount(a.Level, a.Exp, upExp, LegacyBaseExp)
 	if lvup <= 0 {
 		return
 	}
@@ -449,32 +281,15 @@ func (w *SimWorld) checkLevelUpLocked(a *Actor) {
 }
 
 func (w *SimWorld) checkDamageRecordLocked(att, target *Actor, dmg int) {
-	if dmg < 500 || att == nil || att.IsBot {
+	if dmg <= 0 || att == nil || att.IsBot || target == nil {
 		return
 	}
 	if dmg > w.Match.HighDamage {
 		w.Match.HighDamage = dmg
 		w.Match.HighPlayer = att.Name
 	}
-	tierMsg := ""
-	switch {
-	case dmg >= 500000:
-		tierMsg = fmt.Sprintf("【奇迹级一击】%s 对 %s 轰出了毁天灭地的 %d 点伤害！", att.Name, target.Name, dmg)
-	case dmg >= 50000:
-		tierMsg = fmt.Sprintf("【超神级一击】%s 对 %s 造成了震撼全场的 %d 点伤害！", att.Name, target.Name, dmg)
-	case dmg >= 10000:
-		tierMsg = fmt.Sprintf("【破万伤害】%s 对 %s 造成 %d 点恐怖伤害！", att.Name, target.Name, dmg)
-	case dmg >= 5000:
-		tierMsg = fmt.Sprintf("【高伤警报】%s 对 %s 造成 %d 点毁灭性打击！", att.Name, target.Name, dmg)
-	case dmg >= 2000:
-		tierMsg = fmt.Sprintf("【重创播报】%s 对 %s 造成 %d 点巨额伤害！", att.Name, target.Name, dmg)
-	case dmg >= 1000:
-		tierMsg = fmt.Sprintf("【破千伤害】%s 对 %s 造成 %d 点高额伤害！", att.Name, target.Name, dmg)
-	case dmg >= 500:
-		tierMsg = fmt.Sprintf("【战况高伤】%s 对 %s 造成 %d 点打击！", att.Name, target.Name, dmg)
-	}
-	if tierMsg != "" {
-		w.broadcastGlobalLog("broadcast", tierMsg)
+	if tierMsg := JudgeDamageRecordTier(att.Name, target.Name, dmg); tierMsg != "" {
+		w.broadcastTypedNewsLocked("damage", "combat", tierMsg, "")
 	}
 }
 
@@ -486,9 +301,8 @@ func (w *SimWorld) ResolveCombatHit(att, target *Actor, opts CombatOpts) CombatO
 		return out
 	}
 
-	if target.Alive && target.ClubID == 9 && w.isClubWeaponMatched(target) {
-		spiritLv := clampInt(target.SkillLevels["c9_spirit"], 0, 3)
-		evadePct := []int{0, 4, 8, 12}[spiritLv]
+	if target.Alive {
+		evadePct := JudgeSpiritEvadePct(target.ClubID, w.isClubWeaponMatched(target), target.SkillLevels["c9_spirit"])
 		if evadePct > 0 && w.rng.Intn(100) < evadePct {
 			out.Nullified = true
 			target.ShieldFlashLeft = 0.45
@@ -1267,15 +1081,46 @@ func (w *SimWorld) ResolveCombatHit(att, target *Actor, opts CombatOpts) CombatO
 	}
 
 	if target.HP <= 0 {
-		if target.IsBot && w.tryEvolveHeroine(target) {
+		attNameForEvo := ""
+		if att != nil {
+			attNameForEvo = att.Name
+		}
+		if target.IsBot && w.tryEvolveHeroineWithKiller(target, attNameForEvo) {
 			return out
 		}
 		target.HP = 0
 		target.Alive = false
 		w.spawnCorpseLocked(target)
+		lw, lwSuffix := w.actorLastWordLocked(target)
 		if att != nil {
 			att.Kills++
-			msg := fmt.Sprintf("【击杀播报】%s 使用 [%s] 击杀了 %s！（造成 %d 伤害）", att.Name, srcName, target.Name, finalDmg)
+			var deathCode, msg string
+			switch wepKey {
+			case "WN":
+				deathCode = "death20"
+				msg = fmt.Sprintf("【击杀播报】%s 被 %s 用空手击飞！（造成 %d 伤害）", target.Name, att.Name, finalDmg)
+			case "WP":
+				deathCode = "death21"
+				msg = fmt.Sprintf("【击杀播报】%s 被 %s 使用 [%s] 殴打致死！（造成 %d 伤害）", target.Name, att.Name, srcName, finalDmg)
+			case "WK":
+				deathCode = "death22"
+				msg = fmt.Sprintf("【击杀播报】%s 被 %s 使用 [%s] 斩杀！（造成 %d 伤害）", target.Name, att.Name, srcName, finalDmg)
+			case "WG", "WJ":
+				deathCode = "death23"
+				msg = fmt.Sprintf("【击杀播报】%s 被 %s 使用 [%s] 射杀！（造成 %d 伤害）", target.Name, att.Name, srcName, finalDmg)
+			case "WC":
+				deathCode = "death24"
+				msg = fmt.Sprintf("【击杀播报】%s 被 %s 投掷 [%s] 致死！（造成 %d 伤害）", target.Name, att.Name, srcName, finalDmg)
+			case "WD":
+				deathCode = "death25"
+				msg = fmt.Sprintf("【击杀播报】%s 被 %s 埋设 [%s] 伏击炸死！（造成 %d 伤害）", target.Name, att.Name, srcName, finalDmg)
+			case "WF":
+				deathCode = "death29"
+				msg = fmt.Sprintf("【击杀播报】%s 被 %s 发动 [%s] 以灵力杀死！（造成 %d 伤害）", target.Name, att.Name, srcName, finalDmg)
+			default:
+				deathCode = "death28"
+				msg = fmt.Sprintf("【击杀播报】%s 被 %s 使用 [%s] 击杀！（造成 %d 伤害）", target.Name, att.Name, srcName, finalDmg)
+			}
 			if att.Player != nil && att.Player.KillMsg != "" {
 				msg += fmt.Sprintf(" —— %s：「%s」", att.Name, att.Player.KillMsg)
 			} else if att.IsBot {
@@ -1283,7 +1128,7 @@ func (w *SimWorld) ResolveCombatHit(att, target *Actor, opts CombatOpts) CombatO
 					msg += fmt.Sprintf(" —— %s：「%s」", att.Name, npcKill)
 				}
 			}
-			w.broadcastGlobalLog("broadcast", msg)
+			w.broadcastTypedNewsLocked(deathCode, "kill", msg+lwSuffix, lw)
 			if !att.IsBot {
 				if att.ClubID == 4 && att.Level >= 8 {
 					gold := att.Level * 2
@@ -1295,6 +1140,7 @@ func (w *SimWorld) ResolveCombatHit(att, target *Actor, opts CombatOpts) CombatO
 			}
 			if !att.IsBot && att.Player != nil {
 				if target.IsBot {
+					w.recordRedDefeatLocked(att, target)
 					if target.NpcType == 90 || target.NpcType == 91 || target.NpcType == 92 {
 						att.Player.KilledMinionOrSeed = true
 					}
@@ -1310,6 +1156,7 @@ func (w *SimWorld) ResolveCombatHit(att, target *Actor, opts CombatOpts) CombatO
 						KillCause:     "combat",
 					})
 				} else if target.ID != att.ID {
+					w.recordPlayerPvPKillLocked(att)
 					var tgtUID int64
 					var tgtPK, tgtPC, tgtW, tgtPoem bool
 					var tgtJoin float64
@@ -1342,7 +1189,7 @@ func (w *SimWorld) ResolveCombatHit(att, target *Actor, opts CombatOpts) CombatO
 				}
 			}
 		} else {
-			w.broadcastGlobalLog("broadcast", fmt.Sprintf("【阵亡播报】%s 倒在了战场中。", target.Name))
+			w.broadcastTypedNewsLocked("death13", "kill", fmt.Sprintf("【阵亡播报】%s 因意外事故倒在了战场中。%s", target.Name, lwSuffix), lw)
 		}
 		w.triggerKillAndLastWordSpeechLocked(att, target)
 		if target.IsBot {
@@ -1376,6 +1223,37 @@ func (w *SimWorld) ResolveCombatHit(att, target *Actor, opts CombatOpts) CombatO
 	}
 
 	return out
+}
+
+func (w *SimWorld) recordPlayerPvPKillLocked(killer *Actor) {
+	if w == nil || killer == nil || killer.IsBot || killer.Player == nil {
+		return
+	}
+	killer.Player.PlayerKills++
+	if killer.Player.PlayerKills > w.Match.TopPlayerKills {
+		w.Match.TopPlayerKills = killer.Player.PlayerKills
+		w.Match.TopPlayerKiller = killer.Name
+	}
+}
+
+func (w *SimWorld) recordRedDefeatLocked(killer *Actor, target *Actor) {
+	if w == nil || killer == nil || killer.IsBot || target == nil || !target.IsBot {
+		return
+	}
+	if !strings.Contains(target.Name, "红暮") {
+		return
+	}
+	zoneName := ""
+	if z := w.zones[target.MapID]; z != nil {
+		zoneName = strings.TrimSpace(z.Meta.Name)
+	}
+	if zoneName == "" {
+		zoneName = "无月之影"
+	}
+	w.Match.RedDefeated = true
+	w.Match.RedDefeatedBy = killer.Name
+	w.Match.RedDefeatedTarget = target.Name
+	w.Match.RedDefeatedMap = zoneName
 }
 
 func (w *SimWorld) spawnCorpseLocked(target *Actor) {
@@ -1416,393 +1294,6 @@ func (w *SimWorld) spawnCorpseLocked(target *Actor) {
 			Money:  money,
 			Items:  drops,
 		}
-	}
-}
-
-// GunAmmoRule captures the legacy PHPDTS firearm ammo classification & reload cap rules (item.func.php:386-458).
-type GunAmmoRule struct {
-	IsGun        bool
-	CanReload    bool
-	AllowedKind  string // "GB" | "GBr" | "GBi" | "GBe" | "GBh"
-	AllowedLabel string
-	ReloadCap    int
-}
-
-func isAmmoKind(kind string) bool {
-	return strings.HasPrefix(kind, "GB")
-}
-
-func ammoKindLabel(kind string) string {
-	switch kind {
-	case "GBr":
-		return "机枪弹药 (GBr)"
-	case "GBi":
-		return "气体弹药 (GBi)"
-	case "GBe":
-		return "能源弹药 (GBe)"
-	case "GBh":
-		return "重型弹药 (GBh)"
-	case "GB":
-		return "手枪弹药 (GB)"
-	default:
-		return kind
-	}
-}
-
-func gunAmmoRuleForItem(wep *config.ItemSpec) GunAmmoRule {
-	if wep == nil || wep.Kind == "" {
-		return GunAmmoRule{}
-	}
-	isWJ := strings.HasPrefix(wep.Kind, "WJ")
-	isWG := strings.HasPrefix(wep.Kind, "WG")
-	if !isWJ && !isWG {
-		return GunAmmoRule{}
-	}
-	_ = wep.Compile()
-	if hasFlagToken(wep.Flags, "o") {
-		return GunAmmoRule{
-			IsGun:        true,
-			CanReload:    false,
-			AllowedLabel: "不可装填(一发)",
-		}
-	}
-	if isWJ {
-		return GunAmmoRule{
-			IsGun:        true,
-			CanReload:    true,
-			AllowedKind:  "GBh",
-			AllowedLabel: ammoKindLabel("GBh"),
-			ReloadCap:    3,
-		}
-	}
-	switch {
-	case hasFlagToken(wep.Flags, "e") || hasFlagToken(wep.Flags, "w"):
-		return GunAmmoRule{
-			IsGun:        true,
-			CanReload:    true,
-			AllowedKind:  "GBe",
-			AllowedLabel: ammoKindLabel("GBe"),
-			ReloadCap:    18,
-		}
-	case hasFlagToken(wep.Flags, "i") || hasFlagToken(wep.Flags, "u"):
-		return GunAmmoRule{
-			IsGun:        true,
-			CanReload:    true,
-			AllowedKind:  "GBi",
-			AllowedLabel: ammoKindLabel("GBi"),
-			ReloadCap:    18,
-		}
-	case hasFlagToken(wep.Flags, "r"):
-		return GunAmmoRule{
-			IsGun:        true,
-			CanReload:    true,
-			AllowedKind:  "GBr",
-			AllowedLabel: ammoKindLabel("GBr"),
-			ReloadCap:    24,
-		}
-	default:
-		return GunAmmoRule{
-			IsGun:        true,
-			CanReload:    true,
-			AllowedKind:  "GB",
-			AllowedLabel: ammoKindLabel("GB"),
-			ReloadCap:    12,
-		}
-	}
-}
-
-// weaponAmmoCount returns live remaining shots in a firearm (Stack == -1/$nosta means 0 / empty chamber).
-func weaponAmmoCount(wep *config.ItemSpec) int {
-	if wep == nil {
-		return 0
-	}
-	if !strings.HasPrefix(wep.Kind, "WG") && !strings.HasPrefix(wep.Kind, "WJ") {
-		return 0
-	}
-	if wep.Stack <= 0 {
-		return 0
-	}
-	return wep.Stack
-}
-
-func (w *SimWorld) syncActorGunStateLocked(a *Actor) {
-	if a == nil {
-		return
-	}
-	var wep *config.ItemSpec
-	if a.Equipment != nil {
-		wep = a.Equipment["weapon"]
-	}
-	rule := gunAmmoRuleForItem(wep)
-	if !rule.IsGun {
-		a.MagAmmo = 0
-		a.MagMax = 0
-		return
-	}
-	if a.IsBot {
-		capVal := rule.ReloadCap
-		if capVal <= 0 {
-			capVal = maxInt(12, weaponAmmoCount(wep))
-		}
-		a.MagMax = capVal
-		if a.MagAmmo <= 0 && a.ReloadLeft == 0 {
-			if cur := weaponAmmoCount(wep); cur > 0 {
-				a.MagAmmo = cur
-			} else {
-				a.MagAmmo = capVal
-			}
-		}
-		return
-	}
-	cur := weaponAmmoCount(wep)
-	a.MagAmmo = cur
-	if rule.CanReload {
-		a.MagMax = rule.ReloadCap
-	} else {
-		a.MagMax = cur
-	}
-}
-
-func (w *SimWorld) consumeGunAmmoLocked(a *Actor, shots int) {
-	if a == nil || shots <= 0 {
-		return
-	}
-	if a.IsBot {
-		a.MagAmmo = maxInt(0, a.MagAmmo-shots)
-		return
-	}
-	wep := a.Equipment["weapon"]
-	rule := gunAmmoRuleForItem(wep)
-	if !rule.IsGun {
-		return
-	}
-	cur := weaponAmmoCount(wep)
-	next := cur - shots
-	if next <= 0 {
-		wep.Stack = -1 // legacy $weps = $nosta when ammo runs dry
-		a.MagAmmo = 0
-		a.PendingBurstHits = 0
-		w.pushLog(a.ID, "combat", fmt.Sprintf("「%s」弹药用光了！", wep.Name))
-		return
-	}
-	wep.Stack = next
-	a.MagAmmo = next
-}
-
-func (w *SimWorld) gunButtWearLocked(a *Actor) {
-	if a == nil || a.IsBot || a.Equipment == nil {
-		return
-	}
-	wep := a.Equipment["weapon"]
-	if wep == nil || wep.Kind == "WN" || wep.Effect <= 0 {
-		return
-	}
-	// Legacy revattr.func.php:532 + itemmain.func.php:1805: gun-butt strikes wear down weapon effect over repeated use.
-	if w.rng.Intn(4) == 0 {
-		wep.Effect = maxInt(0, wep.Effect-1)
-		if wep.Effect <= 0 {
-			oldName := wep.Name
-			a.Equipment["weapon"] = w.gd.NewUnarmedWeapon()
-			w.resetWeaponRuntimeLocked(a, "WN")
-			w.pushLog(a.ID, "combat", fmt.Sprintf("「%s」用枪托过度砸击已损毁，切换为空手状态！", oldName))
-		} else {
-			w.pushLog(a.ID, "combat", fmt.Sprintf("使用「%s」枪托近战，武器效果下降 1（当前效 %d）。", wep.Name, wep.Effect))
-		}
-	}
-}
-
-func (w *SimWorld) findCompatibleAmmoSlot(a *Actor, wep *config.ItemSpec) int {
-	if a == nil {
-		return -1
-	}
-	rule := gunAmmoRuleForItem(wep)
-	if !rule.IsGun || !rule.CanReload || rule.AllowedKind == "" {
-		return -1
-	}
-	for i, it := range a.Inventory {
-		if it.Name != "" && it.Kind == rule.AllowedKind && it.Stack != 0 {
-			return i
-		}
-	}
-	return -1
-}
-
-func (w *SimWorld) hasAnyAmmoInBag(a *Actor) bool {
-	if a == nil {
-		return false
-	}
-	for _, it := range a.Inventory {
-		if it.Name != "" && isAmmoKind(it.Kind) && it.Stack != 0 {
-			return true
-		}
-	}
-	return false
-}
-
-func (w *SimWorld) startReloadLocked(a *Actor, bagIdx int) bool {
-	if a == nil || !a.Alive {
-		return false
-	}
-	var wep *config.ItemSpec
-	if a.Equipment != nil {
-		wep = a.Equipment["weapon"]
-	}
-	rule := gunAmmoRuleForItem(wep)
-	if !rule.IsGun {
-		return false
-	}
-	w.syncActorGunStateLocked(a)
-	if !rule.CanReload {
-		if !a.IsBot {
-			w.pushLog(a.ID, "combat", fmt.Sprintf("「%s」带有【一发】属性，不能装填弹药。", wep.Name))
-		}
-		return false
-	}
-	if a.ReloadLeft > 0 {
-		return false
-	}
-	if a.MagAmmo >= rule.ReloadCap {
-		if !a.IsBot {
-			w.pushLog(a.ID, "combat", fmt.Sprintf("「%s」当前弹药已满 (%d/%d)，不能再装弹。", wep.Name, a.MagAmmo, rule.ReloadCap))
-		}
-		return false
-	}
-	chosen := bagIdx
-	if chosen >= 0 {
-		if chosen >= len(a.Inventory) || a.Inventory[chosen].Name == "" {
-			return false
-		}
-		picked := a.Inventory[chosen]
-		if !isAmmoKind(picked.Kind) {
-			return false
-		}
-		if picked.Kind != rule.AllowedKind {
-			if !a.IsBot {
-				w.pushLog(a.ID, "combat", fmt.Sprintf("枪械类型和弹药类型不匹配：「%s」需要 %s，不能装填「%s」(%s)。", wep.Name, rule.AllowedLabel, picked.Name, picked.Kind))
-			}
-			return false
-		}
-	} else if !a.IsBot {
-		chosen = w.findCompatibleAmmoSlot(a, wep)
-		if chosen < 0 {
-			if w.hasAnyAmmoInBag(a) {
-				w.pushLog(a.ID, "combat", fmt.Sprintf("背包内已有弹药与「%s」不匹配（需要 %s；空仓时左键将挥动枪托近战）！", wep.Name, rule.AllowedLabel))
-			} else {
-				w.pushLog(a.ID, "combat", fmt.Sprintf("背包内没有可用的 %s（空仓时左键将挥动枪托近战）！", rule.AllowedLabel))
-			}
-			return false
-		}
-	}
-	wepKey := w.equippedWeaponKey(a)
-	prof := w.gd.Weapons.Profiles[wepKey]
-	reloadSec := prof.ReloadSec
-	if reloadSec <= 0 {
-		if wepKey == "WJ" {
-			reloadSec = 2.2
-		} else {
-			reloadSec = 1.8
-		}
-	}
-	if a.ClubID == 4 {
-		if lv := clampInt(a.SkillLevels["c4_stable"], 0, 6); lv > 0 {
-			reloadSec *= 1.0 - 0.25*(float64(lv)/6.0)
-		}
-	}
-	a.ReloadAmmoSlot = chosen
-	a.ReloadLeft = reloadSec
-	if !a.IsBot {
-		w.pushLog(a.ID, "combat", fmt.Sprintf("为「%s」装填 %s 中 (%.1fs｜移速 -30%%)...", wep.Name, rule.AllowedLabel, reloadSec))
-	}
-	return true
-}
-
-func (w *SimWorld) completeReloadLocked(a *Actor) {
-	if a == nil {
-		return
-	}
-	var wep *config.ItemSpec
-	if a.Equipment != nil {
-		wep = a.Equipment["weapon"]
-	}
-	rule := gunAmmoRuleForItem(wep)
-	if !rule.IsGun || !rule.CanReload {
-		a.ReloadAmmoSlot = -1
-		return
-	}
-	if a.IsBot {
-		capVal := rule.ReloadCap
-		if capVal <= 0 {
-			capVal = 12
-		}
-		a.MagMax = capVal
-		a.MagAmmo = capVal
-		a.ReloadAmmoSlot = -1
-		return
-	}
-	cur := weaponAmmoCount(wep)
-	need := rule.ReloadCap - cur
-	if need <= 0 {
-		a.ReloadAmmoSlot = -1
-		w.syncActorGunStateLocked(a)
-		return
-	}
-	loaded := 0
-	// Try preferred slot first, then fall back to any matching ammo slot of exact AllowedKind
-	trySlot := func(idx int) {
-		if need <= 0 || idx < 0 || idx >= len(a.Inventory) {
-			return
-		}
-		it := &a.Inventory[idx]
-		if it.Name == "" || it.Kind != rule.AllowedKind {
-			return
-		}
-		if it.Stack < 0 {
-			loaded += need
-			need = 0
-			return
-		}
-		take := minInt(need, it.Stack)
-		loaded += take
-		need -= take
-		it.Stack -= take
-		if it.Stack <= 0 {
-			w.clearBagSlotLocked(a, idx+2)
-		}
-	}
-	if a.ReloadAmmoSlot >= 0 {
-		trySlot(a.ReloadAmmoSlot)
-	}
-	for need > 0 {
-		nextIdx := w.findCompatibleAmmoSlot(a, wep)
-		if nextIdx < 0 {
-			break
-		}
-		trySlot(nextIdx)
-	}
-	a.ReloadAmmoSlot = -1
-	if loaded > 0 {
-		wep.Stack = cur + loaded
-		w.syncActorGunStateLocked(a)
-		w.pushLog(a.ID, "combat", fmt.Sprintf("为「%s」装填完成：装入 %d 发 %s，当前残弹 %d/%d。", wep.Name, loaded, rule.AllowedLabel, wep.Stack, rule.ReloadCap))
-	} else {
-		w.syncActorGunStateLocked(a)
-		w.pushLog(a.ID, "combat", fmt.Sprintf("换弹结束，但背包内缺少可用的 %s。", rule.AllowedLabel))
-	}
-}
-
-func (w *SimWorld) consumeWeaponStackOnAttackLocked(a *Actor) {
-	if a == nil || a.IsBot {
-		return
-	}
-	wep := a.Equipment["weapon"]
-	if wep == nil || wep.Stack < 0 {
-		return
-	}
-	wep.Stack--
-	if wep.Stack <= 0 {
-		oldName := wep.Name
-		a.Equipment["weapon"] = w.gd.NewUnarmedWeapon()
-		w.pushLog(a.ID, "combat", fmt.Sprintf("武器「%s」消耗殆尽，已切换为空手状态！", oldName))
 	}
 }
 

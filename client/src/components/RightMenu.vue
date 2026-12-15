@@ -716,7 +716,7 @@
                   <span v-else-if="m.isDeepZone" class="px-1 py-0.2 text-[11px] bg-slate-900 text-slate-400 border border-slate-700">深区</span>
                 </div>
                 <div class="text-xs text-slate-400 truncate">{{ m.description }}</div>
-                <div class="text-xs text-slate-400 mt-0.5">NPC: {{ m.npcCount }} | 玩家: {{ m.playerCount }}</div>
+                <div class="text-xs text-slate-400 mt-0.5">NPC: {{ m.npcCount }}</div>
               </div>
               <button
                 v-if="m.id !== snap.mapId && (!m.restricted || snap.self.hacked)"
@@ -1339,10 +1339,15 @@
 <script setup lang="ts">
 import { computed, onMounted, ref, watch } from 'vue';
 import {
+  getClubsCatalog,
+  getRecipesCatalog,
+  getShopsCatalog,
+  getSpecialCraftCatalog,
+} from '../game/configCache';
+import {
   evaluateBagSelection,
   extractStar,
   getWepChangeInfo,
-  loadSpecialCraftCatalog,
   processMixName,
   scanReadySpecialMixGroups,
   type MixCandidateView,
@@ -1456,29 +1461,23 @@ function submitJoinTeam(): void {
 
 onMounted(async () => {
   try {
-    const [rRes, scRes, sRes, cRes] = await Promise.all([
-      fetch('/api/config/recipes'),
-      loadSpecialCraftCatalog(),
-      fetch('/api/config/shops'),
-      fetch('/api/config/clubs'),
+    const [rJson, scRes, sJson, cJson] = await Promise.all([
+      getRecipesCatalog(),
+      getSpecialCraftCatalog(),
+      getShopsCatalog(),
+      getClubsCatalog(),
     ]);
-    if (rRes.ok) {
-      const rJson = await rRes.json();
-      recipes.value = rJson.recipes ?? [];
-    }
+    recipes.value = rJson?.recipes ?? [];
     if (scRes) {
       specialCraft.value = scRes;
     }
-    if (sRes.ok) {
-      shop.value = await sRes.json();
+    if (sJson) {
+      shop.value = sJson;
       if (shop.value?.categories?.length) {
         shopCat.value = shop.value.categories[0].kind;
       }
     }
-    if (cRes.ok) {
-      const cJson = await cRes.json();
-      universalSkills.value = cJson.universalSkills ?? [];
-    }
+    universalSkills.value = cJson?.universalSkills ?? [];
   } catch {
     // Graceful silent fallback if offline
   }

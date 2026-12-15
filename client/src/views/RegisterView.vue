@@ -1,11 +1,6 @@
 <template>
   <div :class="isNeoUi ? 'mx-auto max-w-[580px] space-y-4 neo-card p-4 sm:p-5' : 'mx-auto max-w-[540px] space-y-4'">
-    <div v-if="isNeoUi" class="space-y-1">
-      <div class="neo-eyebrow">ACCESS // REGISTER</div>
-      <h1 class="text-xl font-bold tracking-tight text-slate-100">新参展者账号注册</h1>
-      <p class="text-xs text-slate-400">注册常磐通行证并选择默认头像后即可进入大逃杀战局。</p>
-    </div>
-    <div v-else class="subtitle">新参展者账号注册</div>
+    <div v-if="!isNeoUi" class="subtitle">新参展者账号注册</div>
 
     <form @submit.prevent="submitRegister">
       <div class="overflow-x-auto">

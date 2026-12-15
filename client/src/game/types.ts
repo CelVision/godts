@@ -154,7 +154,6 @@ export interface MapListEntry {
   restricted: boolean;
   nextRestricted?: boolean;
   isShop: boolean;
-  playerCount: number;
   npcCount: number;
 }
 
@@ -437,6 +436,8 @@ export interface WorldSnapshot {
   nearChestId?: number;
   corpses?: CorpseView[];
   nearCorpseId?: number;
+  staticIncluded?: boolean;
+  mapsIncluded?: boolean;
   obstacles?: ObstacleView[];
   bushes?: ObstacleView[];
   scenery?: SceneryView[];
@@ -450,6 +451,7 @@ export interface WorldSnapshot {
   inventory?: BagItemView[];
   teammates?: TeammateView[];
   maps?: MapListEntry[];
+  alivePlayers?: number;
   matchPhase: string;
   restrictStage: number;
   maxRestrictStages: number;
@@ -826,7 +828,9 @@ export interface RoomSummary {
   elapsedSec?: number;
   nextStartSec?: number;
   autoCloseSec?: number;
+  weatherId?: number;
   weatherName: string;
+  hacked?: boolean;
   restrictedCount: number;
   totalMaps: number;
   alivePlayers: number;
@@ -835,6 +839,12 @@ export interface RoomSummary {
   onlineSubscribers: number;
   highDamage?: number;
   highPlayer?: string;
+  topPlayerKills?: number;
+  topPlayerKiller?: string;
+  redDefeated?: boolean;
+  redDefeatedBy?: string;
+  redDefeatedTarget?: string;
+  redDefeatedMap?: string;
   endingType?: string;
   endingReason?: string;
   lastWinMode?: number;
@@ -866,20 +876,56 @@ export interface MatchNewsEntry {
   timestamp: number;
   elapsedSec: number;
   kind: string;
+  newsType?: string;
   channel: string;
   sender?: string;
   mapId?: number;
   mapName?: string;
   text: string;
+  lastWord?: string;
+}
+
+export interface RoomExtraHeadline {
+  stamp: string;
+  stampTone: 'preview' | 'brief' | 'extra' | 'urgent' | 'shock' | 'bombshell' | 'ended' | string;
+  headline: string;
+  lead: string;
+  caption: string;
+  seedInt: number;
+  seedCode: string;
+  weatherId: number;
+  weatherName: string;
+  focusMapId: number;
+  focusMapName: string;
+  restrictStage: number;
+  restrictedCount: number;
+  totalMaps: number;
+  hacked?: boolean;
+  phase: string;
+  kills: number;
+  alivePlayers: number;
+  validPlayers: number;
+  topPlayerKills?: number;
+  topPlayerKiller?: string;
+  redDefeated?: boolean;
+  redDefeatedBy?: string;
+  redDefeatedTarget?: string;
+  redDefeatedMap?: string;
+  latestEventKind?: string;
 }
 
 export interface RoomNewsSnapshot {
   room: RoomSummary;
   queryMode: 'last' | 'all' | 'chat';
+  kindFilter?: string;
+  latestSeq?: number;
+  counts?: Record<string, number>;
+  newsNotice?: string;
   restrictedNames: string[];
   hacked: boolean;
   combo: boolean;
   duel: boolean;
+  extra?: RoomExtraHeadline;
   totalCount: number;
   events: MatchNewsEntry[];
 }
@@ -1189,4 +1235,333 @@ export interface DevNpcDef {
   drops?: ItemSpec[];
   evolveTo?: string;
   probability?: number;
+}
+
+// --- Portal Layer 2 DTOs (/alive, /rank, /config/{maps,npcs,items,combat-math}, /messages) ---
+
+export interface RoomAlivePlayer {
+  actorId: number;
+  userId?: number;
+  username?: string;
+  displayName: string;
+  gender: 'm' | 'f' | string;
+  avatar: string;
+  activeTitle?: string;
+  activeTitleCss?: string;
+  level: number;
+  kills: number;
+  money: number;
+  clubId: number;
+  clubName: string;
+  teamName?: string;
+  motto?: string;
+  afkState: 'online' | 'away' | 'disconnected' | string;
+  survivalSec: number;
+  validGames: number;
+  winGames: number;
+  winRatePct: number;
+}
+
+export interface RoomAliveResponse {
+  room: RoomSummary;
+  queryMode: 'last' | 'all';
+  totalAlive: number;
+  teamsHidden: boolean;
+  combo: boolean;
+  duel: boolean;
+  players: RoomAlivePlayer[];
+}
+
+export type RankTab = 'credits' | 'credits2' | 'winrate' | 'kills' | 'damage';
+
+export interface LeaderboardEntry {
+  rank: number;
+  userId: number;
+  username: string;
+  displayName: string;
+  gender: string;
+  avatar: string;
+  activeTitleId: number;
+  activeTitle: string;
+  activeTitleCss?: string;
+  motto: string;
+  credits: number;
+  credits2: number;
+  validGames: number;
+  winGames: number;
+  winRatePct: number;
+  totalKills: number;
+  maxDamage: number;
+  lastMatchId: number;
+}
+
+export interface RankResponse {
+  tab: RankTab;
+  query: string;
+  total: number;
+  limit: number;
+  offset: number;
+  minGamesForWinrate: number;
+  items: LeaderboardEntry[];
+}
+
+export interface ItemSourceRef {
+  kind: 'map' | 'shop' | 'npc' | 'recipe' | 'special' | string;
+  label: string;
+  detail?: string;
+}
+
+export interface EncyclopediaItemSummary {
+  templateId?: string;
+  name: string;
+  kind: string;
+  kindLabel: string;
+  weaponClass?: string;
+  effect: number;
+  stack: number;
+  flags?: string[];
+  meta?: string;
+}
+
+export interface EncyclopediaMapItemSpawn {
+  areaStage: number;
+  count: number;
+  spawnTier: string;
+  item: EncyclopediaItemSummary;
+}
+
+export interface EncyclopediaMapNpcSpawn {
+  typeId: number;
+  name: string;
+  tier: string;
+  stage: 'init' | 'add' | 'fixed' | string;
+  count: number;
+}
+
+export interface EncyclopediaMapEntry {
+  id: number;
+  name: string;
+  tag?: string;
+  gridCoord?: string;
+  description?: string;
+  bgUrl?: string;
+  isIndoor: boolean;
+  hasShop: boolean;
+  flags?: string[];
+  events?: string[];
+  attackMod: number;
+  defendMod: number;
+  findMod: number;
+  hideMod: number;
+  itemSpawns: EncyclopediaMapItemSpawn[];
+  npcSpawns: EncyclopediaMapNpcSpawn[];
+}
+
+export interface ConfigMapsResponse {
+  version: string;
+  total: number;
+  maps: EncyclopediaMapEntry[];
+}
+
+export interface EncyclopediaNpcEntry {
+  id: number;
+  typeId: number;
+  name: string;
+  gender?: string;
+  avatar: number;
+  avatarUrl: string;
+  clubId: number;
+  clubName: string;
+  tier: string;
+  description?: string;
+  level: number;
+  hp: number;
+  maxHp: number;
+  maxSp: number;
+  att: number;
+  def: number;
+  armorDef: number;
+  money: number;
+  proficiencies: {
+    wp: number;
+    wk: number;
+    wc: number;
+    wg: number;
+    wd: number;
+    wf: number;
+  };
+  weapon?: EncyclopediaItemSummary;
+  drops: EncyclopediaItemSummary[];
+  evolveTo?: string;
+  spawnSummary: string[];
+  quotes?: {
+    meet?: string;
+    death?: string;
+    kill?: string;
+  };
+}
+
+export interface ConfigNpcsResponse {
+  version: string;
+  total: number;
+  evolveMap?: Record<string, Record<string, string>>;
+  npcs: EncyclopediaNpcEntry[];
+}
+
+export interface EncyclopediaItemEntry {
+  templateId: string;
+  name: string;
+  kind: string;
+  kindLabel: string;
+  category: 'weapon' | 'armor' | 'accessory' | 'supply' | 'poison' | 'ammo' | 'trap' | 'special' | string;
+  weaponClass?: string;
+  effect: number;
+  stack: number;
+  flags?: string[];
+  meta?: string;
+  tags?: string[];
+  sources: ItemSourceRef[];
+}
+
+export interface ConfigItemsResponse {
+  total: number;
+  items: EncyclopediaItemEntry[];
+  sourcesByName: Record<string, ItemSourceRef[]>;
+  flagLabels: Record<string, string>;
+}
+
+export interface CombatMathWeather {
+  id: number;
+  name: string;
+  attMod: number;
+  defMod: number;
+  findMod: number;
+  hideMod: number;
+  activeMod: number;
+  visionMult: number;
+}
+
+export interface CombatMathWeaponProfile {
+  key: string;
+  kind: string;
+  name: string;
+  category: string;
+  rangeM: number;
+  windupSec: number;
+  activeSec: number;
+  recoverySec: number;
+  cycleNorm: number;
+  staminaCost: number;
+}
+
+export interface CombatMathConstants {
+  rollVarianceMin: number;
+  rollVarianceMax: number;
+  minHitRatio: number;
+  maxHitRatio: number;
+  unarmedSkillScale: number;
+  gunButtWepe: number;
+  club1WeaponDefRatio: number;
+  club1WeaponDefCap: number;
+  legacyBaseExp: number;
+}
+
+export interface ConfigCombatMathResponse {
+  combatMath: {
+    version?: string;
+    hitrateObbs: Record<string, number>;
+    hitrateMaxObbs: Record<string, number>;
+    hitrateR: Record<string, number>;
+    dmgFluc: Record<string, number>;
+    skillDmg: Record<string, number>;
+    defKind: Record<string, string>;
+    exDefKind: Record<string, string>;
+    exBaseDmg: Record<string, number>;
+    exMaxDmg: Record<string, number>;
+    exWepDmg: Record<string, number>;
+    exSkillDmg: Record<string, number>;
+    plsAttackModifier: number[];
+    plsDefendModifier: number[];
+    infAttP: Record<string, number>;
+    infDefP: Record<string, number>;
+    infHtrP: Record<string, number>;
+    stances: Record<string, {
+      id: string;
+      label: string;
+      moveSpeedMult: number;
+      attackMult: number;
+      defenseMult: number;
+    }>;
+  };
+  weathers: CombatMathWeather[];
+  weaponProfiles: CombatMathWeaponProfile[];
+  constants: CombatMathConstants;
+}
+
+export interface MessageEnclosureTitle {
+  id: number;
+  name: string;
+  cssClass?: string;
+}
+
+export interface MessageEnclosureView {
+  hasEnclosure: boolean;
+  credits?: number;
+  qiegao?: number;
+  titles?: MessageEnclosureTitle[];
+}
+
+export interface MailMessageItem {
+  id: number;
+  origId?: number;
+  senderUid: number;
+  senderName: string;
+  receiverId: number;
+  title: string;
+  content: string;
+  enclosure: string;
+  isRead: boolean;
+  isClaimed: boolean;
+  createdAt: string;
+  deletedAt?: string;
+  enclosureData: MessageEnclosureView;
+}
+
+export interface MessagesListResponse {
+  box: 'inbox' | 'trash';
+  total: number;
+  unreadCount: number;
+  recoverCostQiegao: number;
+  items: MailMessageItem[];
+}
+
+export interface TitleGrantResult {
+  titleId: number;
+  titleName: string;
+  newlyGranted: boolean;
+  duplicateConverted: boolean;
+  convertedQiegao?: number;
+}
+
+export interface MessagesClaimResponse {
+  claimedCount: number;
+  totalCredits: number;
+  totalQiegao: number;
+  grantedTitles: TitleGrantResult[];
+  userCredits: number;
+  userCredits2: number;
+  unreadCount: number;
+}
+
+export interface MessagesSendRequest {
+  toUsername?: string;
+  title: string;
+  content: string;
+  asSystem?: boolean;
+  broadcastAll?: boolean;
+  enclosure?: {
+    credits?: number;
+    qiegao?: number;
+    titleIds?: number[];
+  };
 }

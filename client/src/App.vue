@@ -24,6 +24,7 @@
     v-else
     :path="currentPath"
     :user="user"
+    :unread-messages="unreadMessages"
     :active-session="activeSession"
     @resume-game="onResumeGame"
   >
@@ -100,9 +101,12 @@
       v-else-if="currentPath === '/rank'"
       mode="rank"
     />
-    <StatusPagesView
+    <MessagesView
       v-else-if="currentPath === '/messages'"
-      mode="messages"
+      :token="token"
+      :user="user"
+      @unread-change="unreadMessages = $event"
+      @balance-change="onMailBalanceChange"
     />
 
     <HelpView
@@ -147,7 +151,8 @@ import AdminConsole from './components/AdminConsole.vue';
 import AppShell from './components/AppShell.vue';
 import GameArena from './components/GameArena.vue';
 import LobbyView from './components/LobbyView.vue';
-import { apiMe } from './game/api';
+import { apiMe, apiMessagesUnreadCount } from './game/api';
+import { invalidateAchievementsCatalogCache } from './game/configCache';
 import {
   activeSession,
   clearActiveSession,
@@ -161,6 +166,7 @@ import EntryView from './views/EntryView.vue';
 import DevStudioView from './views/DevStudioView.vue';
 import ExtraView from './views/ExtraView.vue';
 import HelpView from './views/HelpView.vue';
+import MessagesView from './views/MessagesView.vue';
 import ProfileView from './views/ProfileView.vue';
 import RegisterView from './views/RegisterView.vue';
 import StatusPagesView from './views/StatusPagesView.vue';
@@ -169,6 +175,7 @@ const TOKEN_STORAGE_KEY = 'dts2d_auth_token';
 
 const token = ref<string>(localStorage.getItem(TOKEN_STORAGE_KEY) || '');
 const user = ref<AuthUser | null>(null);
+const unreadMessages = ref(0);
 
 const activeRoomId = ref('room-1');
 const activeRoomName = ref('1号快速房 · 无月之影');
@@ -184,18 +191,39 @@ const activeLastWord = ref('');
 let sessionPollTimer: number | null = null;
 let sessionTickTimer: number | null = null;
 
-function onAuthSuccess(newToken: string, newUser: AuthUser): void {
+function onAuthSuccess(newToken: string, newUser: AuthUser, unreadCount?: number): void {
   token.value = newToken;
   user.value = newUser;
   activePlayerName.value = newUser.displayName || newUser.username;
   activeAvatar.value = newUser.avatar || 'f_0.gif';
   localStorage.setItem(TOKEN_STORAGE_KEY, newToken);
+  invalidateAchievementsCatalogCache();
+  if (typeof unreadCount === 'number') {
+    unreadMessages.value = unreadCount;
+    return;
+  }
+  void apiMessagesUnreadCount(newToken)
+    .then((res) => {
+      unreadMessages.value = res.unreadCount ?? 0;
+    })
+    .catch(() => {});
+}
+
+function onMailBalanceChange(payload: { credits: number; credits2: number }): void {
+  if (!user.value) return;
+  user.value = {
+    ...user.value,
+    credits: payload.credits,
+    credits2: payload.credits2,
+  };
 }
 
 function onLogout(): void {
   token.value = '';
   user.value = null;
+  unreadMessages.value = 0;
   localStorage.removeItem(TOKEN_STORAGE_KEY);
+  invalidateAchievementsCatalogCache();
   if (currentPath.value === '/admin' || currentPath.value === '/profile' || currentPath.value === '/messages') {
     navigateTo('/');
   }
@@ -329,6 +357,7 @@ onMounted(async () => {
   try {
     const res = await apiMe(token.value);
     user.value = res.user;
+    unreadMessages.value = res.unreadMessages ?? 0;
     activePlayerName.value = res.user.displayName || res.user.username;
     activeAvatar.value = res.user.avatar || 'f_0.gif';
   } catch {

@@ -1,7 +1,5 @@
 package engine
 
-import "math"
-
 const (
 	DisconnectGraceSec = 60.0
 	LobbyAfkKillSec    = 900.0
@@ -36,7 +34,12 @@ func (h *PositionHistory) Record(tick uint64, actors map[uint64]*Actor) {
 		return
 	}
 	idx := int(tick % HistoryRingSize)
-	snap := make(map[uint64]ActorHistoryPos, len(actors))
+	snap := h.frames[idx].actors
+	if snap == nil {
+		snap = make(map[uint64]ActorHistoryPos, len(actors))
+	} else {
+		clear(snap)
+	}
 	for id, a := range actors {
 		r := a.RadiusM
 		if r <= 0 {
@@ -50,10 +53,46 @@ func (h *PositionHistory) Record(tick uint64, actors map[uint64]*Actor) {
 			Alive:   a.Alive,
 		}
 	}
-	h.frames[idx] = historyFrame{
-		tick:   tick,
-		actors: snap,
+	h.frames[idx].tick = tick
+	h.frames[idx].actors = snap
+}
+
+// RecordZones records alive actor positions only in active zones (zones with human players),
+// reusing the underlying ring-buffer map to prevent per-tick heap allocations.
+func (h *PositionHistory) RecordZones(tick uint64, zones map[int]*MapZone, isActive func(int) bool) {
+	if h == nil || tick == 0 {
+		return
 	}
+	idx := int(tick % HistoryRingSize)
+	snap := h.frames[idx].actors
+	if snap == nil {
+		snap = make(map[uint64]ActorHistoryPos, 32)
+	} else {
+		clear(snap)
+	}
+	for mid, z := range zones {
+		if z == nil || (isActive != nil && !isActive(mid)) {
+			continue
+		}
+		for _, a := range z.Actors {
+			if a == nil || !a.Alive {
+				continue
+			}
+			r := a.RadiusM
+			if r <= 0 {
+				r = ActorRadius
+			}
+			snap[a.ID] = ActorHistoryPos{
+				MapID:   a.MapID,
+				X:       a.X,
+				Y:       a.Y,
+				RadiusM: r,
+				Alive:   a.Alive,
+			}
+		}
+	}
+	h.frames[idx].tick = tick
+	h.frames[idx].actors = snap
 }
 
 func (h *PositionHistory) Lookup(tick uint64, actorID uint64) (ActorHistoryPos, bool) {
@@ -92,20 +131,15 @@ func segmentCircleHitTorus(sx, sy, dirX, dirY, segLen, cx, cy, r float64) (float
 	return 0, false
 }
 
-// segmentBlockedByObstacle samples along a torus ray up to dist to verify no cover obstacle sits in between.
+// segmentBlockedByObstacle tests a directed torus ray analytically against zone obstacles via Slab intersection.
 func segmentBlockedByObstacle(z *MapZone, sx, sy, dirX, dirY, dist float64) bool {
-	if z == nil || dist <= 0 {
+	if z == nil || dist <= 0 || len(z.Obstacles) == 0 {
 		return false
 	}
-	steps := int(math.Ceil(dist / 0.35))
-	if steps < 1 {
-		steps = 1
-	}
-	for i := 1; i <= steps; i++ {
-		d := dist * (float64(i) / float64(steps))
-		px := WrapCoord(sx+dirX*d, MapSize)
-		py := WrapCoord(sy+dirY*d, MapSize)
-		if pointInsideObstacle(z, px, py) {
+	dx := dirX * dist
+	dy := dirY * dist
+	for _, ob := range z.Obstacles {
+		if segmentHitsRectTorus(sx, sy, dx, dy, ob, 0.001, 0.999) {
 			return true
 		}
 	}

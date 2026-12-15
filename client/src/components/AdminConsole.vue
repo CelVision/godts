@@ -1,10 +1,6 @@
 <template>
   <div class="mx-auto max-w-[920px] space-y-4">
-    <div v-if="isNeoUi" class="space-y-1">
-      <div class="neo-eyebrow">ADMIN // CONTROL PANEL</div>
-      <h1 class="text-xl font-bold tracking-tight text-slate-100">ACFUN大逃杀 2D · 管理员控制台</h1>
-    </div>
-    <div v-else class="subtitle">ACFUN大逃杀2D 管理员控制台</div>
+    <div v-if="!isNeoUi" class="subtitle">ACFUN大逃杀2D 管理员控制台</div>
 
     <div
       v-if="!token || user?.role !== 'admin'"

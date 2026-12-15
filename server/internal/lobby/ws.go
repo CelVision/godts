@@ -183,9 +183,9 @@ func (s *Server) handleWS(w http.ResponseWriter, r *http.Request) {
 
 	if sessionToken == "" || !room.HasActiveSession(sessionToken) {
 		if okOpen, reason := room.CanAcceptNewEntry(); !okOpen {
-			writeJSON(w, http.StatusConflict, map[string]any{
-				"error":       reason,
-				"entryClosed": true,
+			writeJSON(w, http.StatusConflict, protocol.EntryClosedResponse[engine.RoomSummary]{
+				Error:       reason,
+				EntryClosed: true,
 			})
 			return
 		}
@@ -217,6 +217,13 @@ func (s *Server) handleWS(w http.ResponseWriter, r *http.Request) {
 			room.Sim.SetPlayerTitle(sub.ActorID, tSpec.Name, tSpec.CSSClass)
 		}
 	}
+	if userID > 0 && s.Store != nil {
+		if briefs, err := s.Store.GetUsersCareerSummaryByIDs(r.Context(), []int64{userID}); err == nil {
+			if b, found := briefs[userID]; found {
+				room.Sim.SetPlayerCareerBrief(sub.ActorID, b.Username, b.ValidGames, b.WinGames, b.WinRatePct)
+			}
+		}
+	}
 	explicitLeave := false
 	detachedToLobby := false
 	defer func() {
@@ -234,15 +241,15 @@ func (s *Server) handleWS(w http.ResponseWriter, r *http.Request) {
 
 	// Send initial welcome payload containing club definitions, room metadata, sessionToken, and assigned actor ID.
 	gd := s.currentGameData()
-	welcomeBytes, _ := json.Marshal(map[string]any{
-		"actorId":      sub.ActorID,
-		"roomId":       room.ID,
-		"roomName":     room.Name,
-		"roomMode":     room.Mode,
-		"sessionToken": sub.SessionToken,
-		"resumed":      resumed,
-		"clubs":        gd.Clubs,
-		"audio":        gd.Audio,
+	welcomeBytes, _ := json.Marshal(protocol.WelcomePayload{
+		ActorID:      sub.ActorID,
+		RoomID:       room.ID,
+		RoomName:     room.Name,
+		RoomMode:     room.Mode,
+		SessionToken: sub.SessionToken,
+		Resumed:      resumed,
+		Clubs:        gd.Clubs,
+		Audio:        gd.Audio,
 	})
 	if err := writeEnvelope(ctx, conn, wsCfg.WriteTimeout, protocol.EventEnvelope{
 		Type:    "welcome",
@@ -312,10 +319,10 @@ func (s *Server) handleWS(w http.ResponseWriter, r *http.Request) {
 				ClientTimeMs int64 `json:"clientTimeMs"`
 			}
 			_ = json.Unmarshal(env.Payload, &p)
-			pb, _ := json.Marshal(map[string]any{
-				"clientTimeMs": p.ClientTimeMs,
-				"serverTick":   room.TickCount(),
-				"serverTimeMs": time.Now().UnixMilli(),
+			pb, _ := json.Marshal(protocol.PongPayload{
+				ClientTimeMs: p.ClientTimeMs,
+				ServerTick:   room.TickCount(),
+				ServerTimeMs: time.Now().UnixMilli(),
 			})
 			select {
 			case pongCh <- pb:

@@ -8,6 +8,7 @@ import (
 	"log"
 	"strings"
 	"sync"
+	"sync/atomic"
 	"time"
 
 	"dts2d/internal/config"
@@ -15,8 +16,8 @@ import (
 )
 
 const (
-	MaxActiveRooms               = 16
-	MaxSmallRoomsPerUser         = 2
+	MaxActiveRooms                = 16
+	MaxSmallRoomsPerUser          = 2
 	DefaultBigRoomRestartInterval = 5 * time.Minute
 	DefaultSmallRoomDestroyGrace  = 25 * time.Second
 )
@@ -37,17 +38,26 @@ type managedRoom struct {
 
 // RoomManager owns isolated concurrent rooms, admin notices, and SQLite match settlement.
 type RoomManager struct {
-	ctx                   context.Context
-	gd                    *config.GameData
-	repo                  store.Repository
-	mu                    sync.RWMutex
-	rooms                 map[string]*managedRoom
-	order                 []string
-	adminNotice           string
-	seq                   int
-	eventSink             func(GameEvent)
+	ctx                    context.Context
+	gd                     *config.GameData
+	repo                   store.Repository
+	mu                     sync.RWMutex
+	rooms                  map[string]*managedRoom
+	order                  []string
+	adminNotice            string
+	seq                    int
+	eventSink              func(GameEvent)
 	bigRoomRestartInterval time.Duration
 	smallRoomDestroyGrace  time.Duration
+	archiveVersion         atomic.Uint64
+}
+
+// ArchiveVersion increments every time a match archive row is persisted to SQLite.
+func (m *RoomManager) ArchiveVersion() uint64 {
+	if m == nil {
+		return 0
+	}
+	return m.archiveVersion.Load()
 }
 
 func NewRoomManager(ctx context.Context, gd *config.GameData, repo store.Repository) *RoomManager {
@@ -333,9 +343,10 @@ func (m *RoomManager) autoRestartPermanentRoom(r *Room) {
 	}
 	r.CloseAllSubscribers()
 	r.SetGameData(m.GameData())
+	round := r.ClearRestartTimers(true)
+	r.Sim.SetRoundNum(round)
 	r.Sim.AdminResetMatchFresh()
 	r.ClearEntryTickets()
-	round := r.ClearRestartTimers(true)
 
 	var matchDBID int64
 	if m.repo != nil {
@@ -602,6 +613,8 @@ func (m *RoomManager) settleRoom(r *Room) {
 			string(newsBytes),
 		); err != nil {
 			log.Printf("finish match %d for room %s failed: %v", matchID, r.ID, err)
+		} else {
+			m.archiveVersion.Add(1)
 		}
 	}
 

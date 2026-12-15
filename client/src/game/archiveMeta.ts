@@ -26,9 +26,9 @@ export function endingModeLabel(endingType?: string): string {
 }
 
 export function roomModeChineseLabel(mode?: string): string {
-  if (mode === 'standard') return '35图大房间';
+  if (mode === 'standard') return '大房间';
   if (mode === 'demo') return '练习房';
-  return '11图快速';
+  return '快速模式';
 }
 
 export function titleRarityCssClass(rawCss?: string): string {
@@ -131,6 +131,24 @@ export function newsKindColorClass(ev: MatchNewsEntry): string {
 }
 
 export function newsKindBadgeLabel(ev: MatchNewsEntry): string {
+  const nt = (ev.newsType || '').trim();
+  if (nt) {
+    if (nt === 'itemmix' || nt === 'syncmix' || nt === 'overmix' || nt === 'mixfail') return '合成';
+    if (nt === 'newwep' || nt === 'newwep2') return '改造';
+    if (nt === 'present') return '礼盒';
+    if (nt === 'corpseclear') return '清尸';
+    if (nt === 'poison') return '投毒';
+    if (nt === 'trap' || nt === 'trapmiss' || nt === 'trapdef') return '陷阱';
+    if (nt === 'song') return '歌声';
+    if (nt === 'damage') return '高伤';
+    if (nt === 'evonpc') return '异变';
+    if (nt === 'hack' || nt === 'hack2' || nt === 'csl_hack') return '解禁';
+    if (nt === 'duel' || nt === 'duelkey') return '死斗';
+    if (nt === 'combo' || nt === 'comboupdate') return '连斗';
+    if (nt === 'wthchange' || nt === 'wthfail' || nt === 'csl_wthchange') return '天气';
+    if (nt === 'newgame' || nt === 'newroomgame') return '开局';
+    if (nt.startsWith('end') || nt === 'gameover' || nt === 'roomgameover') return '终局';
+  }
   switch (ev.kind) {
     case 'entry':
       return '入场';
@@ -156,5 +174,29 @@ export function newsKindBadgeLabel(ev: MatchNewsEntry): string {
       return '终局';
     default:
       return '系统';
+  }
+}
+
+export function newsDossierToneClass(ev: MatchNewsEntry): string {
+  switch (ev.kind) {
+    case 'kill':
+    case 'ending':
+    case 'lastword':
+      return 'is-kill';
+    case 'area':
+    case 'combat':
+    case 'notice':
+      return 'is-area';
+    case 'item':
+      return 'is-item';
+    case 'entry':
+    case 'team':
+      return 'is-entry';
+    case 'story':
+      return 'is-story';
+    case 'chat':
+      return 'is-chat';
+    default:
+      return 'is-sys';
   }
 }

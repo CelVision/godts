@@ -14,7 +14,7 @@
         </div>
         <div class="text-[12px] text-[#4c463d] flex flex-wrap gap-x-4 gap-y-0.5">
           <span>调查员：<strong class="text-[#1d1b18]">{{ activeSession.playerName }}</strong></span>
-          <span>当前区域：<strong class="text-[#1d1b18]">{{ activeSession.mapName || '常磐战区' }}</strong></span>
+          <span>当前区域：<strong class="text-[#1d1b18]">{{ activeSession.mapName || '虚拟幻境' }}</strong></span>
           <span>离线判定倒计时：<strong class="font-mono text-[#b91c1c]">{{ formatAfkCountdown(activeSession.disconnectLeftSec) }}</strong></span>
         </div>
       </div>
@@ -106,15 +106,12 @@
               </div>
               <div class="min-w-0 flex-1">
                 <div class="flex items-center gap-1.5 flex-wrap">
-                  <a
-                    href="/profile"
+                  <span
                     class="neo-dossier-title-badge"
                     :class="activeUserTitleClass"
-                    title="点击前往个人主页更换自选头衔"
-                    @click.prevent="go('/profile')"
                   >
                     【{{ activeUserTitle.name }}】
-                  </a>
+                  </span>
                   <span v-if="user.role === 'admin'" class="text-[11px] font-mono text-[#b91c1c] font-bold">
                     管理员
                   </span>
@@ -133,10 +130,8 @@
 
             <div class="mt-2.5 pt-2 border-t border-dashed border-[#c6beae] flex flex-wrap items-center justify-between gap-2 text-[12px]">
               <div class="flex flex-wrap gap-x-3 gap-y-1">
-                <a href="/profile" @click.prevent="go('/profile')">个人主页</a>
-                <a href="/messages" @click.prevent="go('/messages')">站内信</a>
-                <a href="/winner" @click.prevent="go('/winner')">历史优胜</a>
                 <a v-if="user.role === 'admin'" href="/admin" @click.prevent="go('/admin')">管理后台</a>
+                <span v-else class="font-mono text-[11px] text-[#766d60]">编号 #{{ user.id }}</span>
               </div>
               <a href="#logout" @click.prevent="$emit('logout')">退出</a>
             </div>
@@ -146,7 +141,7 @@
         <!-- 2. Inserted Game Big Title + Small Version Tag -->
         <section class="neo-dossier-game-banner" aria-label="游戏版本与大标题">
           <div class="neo-dossier-game-ver">
-            游戏版本：{{ overview?.version || 'ACFUN大逃杀2D v0.2.0-beta.6' }}
+            游戏版本：{{ overview?.version || 'ACFUN大逃杀2D v0.2.0-beta.7' }}
           </div>
           <h2 class="neo-dossier-game-title">ACFUN 大 逃 杀 2D</h2>
         </section>
@@ -228,7 +223,7 @@
         <div class="neo-dossier-masthead">
           <div class="flex flex-wrap items-center justify-between gap-2 pb-1.5 mb-2.5 border-b border-[#c8c0b0] text-[12px] text-[#4c463d]" style="font-family: var(--dossier-font-ui);">
             <span>
-              <strong>金龙通讯社 · 特派号外</strong>　第 <span class="font-mono">{{ activeDisplayRoom?.roundNum ?? 1 }}</span> 号调查档案 · {{ overview?.version || 'DTS-2D' }}
+              <strong>金龙通讯社 · 特派号外</strong>&emsp;第 <span class="font-mono">{{ activeDisplayRoom?.roundNum ?? 1 }}</span> 号调查档案 · {{ overview?.version || 'DTS-2D' }}
             </span>
             <span class="font-mono">
               天气：{{ activeDisplayRoom?.weatherName || '晴' }} · {{ dossierPhaseLabel(activeDisplayRoom) }}
@@ -238,7 +233,7 @@
           <div class="neo-dossier-extra-split">
             <div class="flex flex-col justify-between">
               <div>
-                <span class="neo-dossier-stamp">{{ extraReport.stamp }}</span>
+                <span class="neo-dossier-stamp" :class="'is-' + extraReport.stampTone">{{ extraReport.stamp }}</span>
                 <h1 class="neo-dossier-h1 whitespace-pre-line">{{ extraReport.headline }}</h1>
                 <p class="text-[14px] leading-relaxed text-[#4c463d] m-0">{{ extraReport.lead }}</p>
               </div>
@@ -256,7 +251,7 @@
 
             <!-- Deterministic Match-Seeded Character Art -->
             <div class="neo-dossier-ascii">
-              <pre aria-label="战况种子字符画"><template v-for="(row, rIdx) in extraReport.rows" :key="rIdx"><template v-for="(cell, cIdx) in row" :key="cIdx"><span v-if="cell.tone" :class="'tone-' + cell.tone">{{ cell.ch }}</span><template v-else>{{ cell.ch }}</template></template>{{ '\n' }}</template></pre>
+              <pre aria-label="战况种子字符画"><template v-for="(row, rIdx) in extraReport.rows" :key="rIdx"><template v-for="(cell, cIdx) in row" :key="cIdx"><template v-if="!cell.skip"><span v-if="cell.tone" :class="'tone-' + cell.tone">{{ cell.ch }}</span><template v-else>{{ cell.ch }}</template></template></template>{{ '\n' }}</template></pre>
               <div class="mt-1.5 pt-1.5 border-t border-[#c8c0b0] flex items-center justify-between gap-2 text-[11px] text-[#4c463d]" style="font-family: var(--dossier-font-ui);">
                 <span class="truncate">{{ extraReport.caption }}</span>
                 <span class="font-mono shrink-0">{{ extraReport.seedCode }}</span>
@@ -382,7 +377,7 @@
             >
               + 新建
             </button>
-            <button type="button" class="neo-dossier-btn !h-[30px] !px-2.5" @click="refreshLobby">刷新</button>
+            <button type="button" class="neo-dossier-btn !h-[30px] !px-2.5" @click="refreshLobby(true)">刷新</button>
           </div>
 
           <!-- Scrollable Quick Room Dropdown Popover -->
@@ -871,7 +866,6 @@
                     </span>
                   </div>
                   <div class="flex items-center gap-1.5">
-                    <button type="button" class="dts-classic-btn" @click="go('/profile')">资料/成就</button>
                     <button v-if="user.role === 'admin'" type="button" class="dts-classic-btn yellow" @click="go('/admin')">管理后台</button>
                     <button type="button" class="dts-classic-btn red" @click="$emit('logout')">退出登录</button>
                   </div>
@@ -938,7 +932,7 @@
               <td class="b1" colspan="4">
                 <div class="flex flex-wrap items-center justify-between gap-2 px-1">
                   <span class="yellow b">当前小房间列表（{{ smallRooms.length }}/{{ maxSmallRooms }}）</span>
-                  <button type="button" class="dts-classic-btn text-[11px]" @click="refreshLobby">刷新列表</button>
+                  <button type="button" class="dts-classic-btn text-[11px]" @click="refreshLobby(true)">刷新列表</button>
                 </div>
               </td>
             </tr>
@@ -1037,11 +1031,21 @@
 
 <script setup lang="ts">
 import { computed, nextTick, onBeforeUnmount, onMounted, ref, watch } from 'vue';
-import { apiCloseRoom, apiCreateRoom, apiLobbyOverview, apiLogin, apiRoomNews, apiTitlesCatalog } from '../game/api';
-import { generateDossierExtraReport } from '../game/dossierAsciiArt';
+import { apiCloseRoom, apiCreateRoom, apiLobbyOverview, apiLogin, apiRoomNews } from '../game/api';
+import { getTitlesCatalog } from '../game/configCache';
+import { buildFallbackExtraFromRoom, renderDossierExtraFromNews } from '../game/dossierAsciiArt';
+import {
+  clearLobbyQuickRoom,
+  ensureLobbyRooms,
+  lobbyQuickRoomExited,
+  lobbyQuickRoomId,
+  lobbyRoomMode,
+  selectLobbyQuickRoom,
+  updateCachedRooms,
+} from '../game/lobbyRoom';
 import { formatAfkCountdown, type ActiveBattleSession } from '../game/session';
 import { isNeoUi } from '../game/uiTheme';
-import type { AuthUser, LobbyOverview, RoomNewsSnapshot, RoomSummary, TitleSpec } from '../game/types';
+import type { AuthUser, LobbyOverview, MatchNewsEntry, RoomNewsSnapshot, RoomSummary, TitleSpec } from '../game/types';
 import { navigateTo, type AppRoutePath } from '../router';
 
 const props = defineProps<{
@@ -1054,7 +1058,7 @@ const props = defineProps<{
 }>();
 
 const emit = defineEmits<{
-  (e: 'auth-success', token: string, user: AuthUser): void;
+  (e: 'auth-success', token: string, user: AuthUser, unreadMessages?: number): void;
   (e: 'logout'): void;
   (e: 'select-entry-room', roomId: string): void;
   (e: 'resume-game'): void;
@@ -1070,10 +1074,10 @@ const passwordInput = ref('');
 const authBusy = ref(false);
 const authError = ref('');
 
-const activeMode = ref<'big' | 'quick'>('big');
-const selectedQuickRoomId = ref('');
+const activeMode = lobbyRoomMode;
+const selectedQuickRoomId = lobbyQuickRoomId;
 const quickDropdownOpen = ref(false);
-const quickRoomExited = ref(false);
+const quickRoomExited = lobbyQuickRoomExited;
 const quickDissolveNotice = ref('');
 const quickDropdownRef = ref<HTMLElement | null>(null);
 const quickRoomNameInputRef = ref<HTMLInputElement | null>(null);
@@ -1259,29 +1263,14 @@ const dossierRestrictedList = computed<string[]>(() => {
 
 const latestFeedEvents = computed(() => {
   const list = roomNews.value?.events ?? [];
-  return list.slice(-6).reverse();
+  return list.slice(0, 6);
 });
 
 const extraReport = computed(() => {
   const rm = activeDisplayRoom.value;
-  const latestWithMap = (roomNews.value?.events ?? []).slice().reverse().find((ev) => ev.mapName);
-  const nextWave0 = rm?.upcomingRestrictNames?.[0] ?? [];
-  return generateDossierExtraReport({
-    roundNum: rm?.roundNum ?? 1,
-    roomKind: activeMode.value === 'quick' && selectedQuickRoom.value ? 'quick' : 'big',
-    roomName: rm?.name,
-    kills: rm?.deadPlayers ?? 0,
-    restrictedCount: rm?.restrictedCount ?? 0,
-    restrictStage: rm?.restrictStage ?? 0,
-    weatherName: rm?.weatherName || '晴',
-    hotMapName: latestWithMap?.mapName || nextWave0[0],
-    phase: rm?.phase || 'open',
-    alivePlayers: rm?.alivePlayers ?? 0,
-    validPlayers: rm?.validPlayers ?? 0,
-    highPlayer: rm?.phase === 'ended' ? rm?.lastHighPlayer : rm?.highPlayer,
-    highDamage: rm?.phase === 'ended' ? rm?.lastHighDamage : rm?.highDamage,
-    upcomingZones: nextWave0,
-  });
+  const newsExtra =
+    roomNews.value && rm && roomNews.value.room?.id === rm.id ? roomNews.value.extra : undefined;
+  return renderDossierExtraFromNews(newsExtra ?? buildFallbackExtraFromRoom(rm));
 });
 
 const serverClockStr = computed(() => {
@@ -1358,15 +1347,38 @@ function canCloseSmallRoom(rm: RoomSummary): boolean {
   return rm.ownerUserId !== undefined && rm.ownerUserId === props.user.id;
 }
 
-async function fetchActiveRoomNews(): Promise<void> {
+let lastFullOverviewMs = 0;
+
+async function fetchActiveRoomNews(incremental = false): Promise<void> {
   const targetId = activeDisplayRoom.value?.id;
   if (!targetId) {
     roomNews.value = null;
     return;
   }
   try {
-    const snap = await apiRoomNews(targetId, 'last', 8);
-    if (activeDisplayRoom.value?.id === targetId) {
+    const prev = roomNews.value;
+    const prevSeq = prev?.latestSeq ?? 0;
+    const useInc = incremental && prev?.room?.id === targetId && prevSeq > 0;
+    const snap = await apiRoomNews(
+      targetId,
+      'last',
+      useInc ? { limit: 8, afterSeq: prevSeq } : 8,
+    );
+    if (activeDisplayRoom.value?.id !== targetId) return;
+    if (useInc) {
+      if ((snap.latestSeq ?? 0) < prevSeq) {
+        return fetchActiveRoomNews(false);
+      }
+      const seen = new Set<number>();
+      const merged: MatchNewsEntry[] = [];
+      for (const ev of [...(snap.events ?? []), ...(prev?.events ?? [])]) {
+        if (seen.has(ev.seq)) continue;
+        seen.add(ev.seq);
+        merged.push(ev);
+      }
+      merged.sort((a, b) => b.seq - a.seq);
+      roomNews.value = { ...snap, events: merged.slice(0, 8) };
+    } else {
       roomNews.value = snap;
     }
   } catch {
@@ -1376,18 +1388,54 @@ async function fetchActiveRoomNews(): Promise<void> {
 
 async function fetchTitlesCatalog(): Promise<void> {
   try {
-    const res = await apiTitlesCatalog();
+    const res = await getTitlesCatalog();
     titlesCatalog.value = res.titles ?? [];
   } catch {
     // Non-fatal fallback to role/default title
   }
 }
 
-async function refreshLobby(): Promise<void> {
+function hasSettlementTransition(prevRooms: RoomSummary[], nextRooms: RoomSummary[]): boolean {
+  const prevById = new Map(prevRooms.map((r) => [r.id, r]));
+  for (const next of nextRooms) {
+    const prev = prevById.get(next.id);
+    if (!prev) continue;
+    if ((prev.phase !== 'ended' && next.phase === 'ended') || (prev.roundNum ?? 1) !== (next.roundNum ?? 1)) {
+      return true;
+    }
+  }
+  return false;
+}
+
+async function refreshLobby(forceFull = false): Promise<void> {
   try {
-    overview.value = await apiLobbyOverview();
-    lastOverviewFetchedMs.value = Date.now();
-    await fetchActiveRoomNews();
+    const now = Date.now();
+    const needFullOverview =
+      forceFull ||
+      !overview.value ||
+      now - lastFullOverviewMs >= 30_000;
+
+    if (needFullOverview) {
+      overview.value = await apiLobbyOverview();
+      lastFullOverviewMs = Date.now();
+      lastOverviewFetchedMs.value = lastFullOverviewMs;
+      updateCachedRooms(overview.value.rooms ?? []);
+      await fetchActiveRoomNews(Boolean(roomNews.value && !forceFull));
+      return;
+    }
+
+    const nextRooms = await ensureLobbyRooms(true);
+    const prevRooms = overview.value?.rooms ?? [];
+    if (hasSettlementTransition(prevRooms, nextRooms)) {
+      overview.value = await apiLobbyOverview();
+      lastFullOverviewMs = Date.now();
+      lastOverviewFetchedMs.value = lastFullOverviewMs;
+      updateCachedRooms(overview.value.rooms ?? []);
+    } else if (overview.value) {
+      overview.value = { ...overview.value, rooms: nextRooms };
+      lastOverviewFetchedMs.value = Date.now();
+    }
+    await fetchActiveRoomNews(true);
   } catch {
     // Keep existing overview snapshot if temporary fetch fails
   }
@@ -1451,6 +1499,16 @@ watch(smallRooms, (nextList, prevList) => {
 });
 
 watch(
+  [activeMode, selectedQuickRoom],
+  ([mode, rm]) => {
+    if (mode === 'quick' && rm && !quickRoomExited.value && selectedQuickRoomId.value !== rm.id) {
+      selectedQuickRoomId.value = rm.id;
+    }
+  },
+  { immediate: true },
+);
+
+watch(
   () => props.activeSession?.roomId,
   (nextRoomId) => {
     if (nextRoomId && smallRooms.value.some((r) => r.id === nextRoomId)) {
@@ -1494,7 +1552,7 @@ async function submitLogin(): Promise<void> {
       password: passwordInput.value,
     });
     passwordInput.value = '';
-    emit('auth-success', res.token, res.user);
+    emit('auth-success', res.token, res.user, res.unreadMessages);
   } catch (e: any) {
     authError.value = e?.message || '登录失败';
   } finally {
@@ -1511,11 +1569,10 @@ async function createNewRoom(): Promise<void> {
     const created = await apiCreateRoom(props.token, { name: newRoomName.value.trim(), mode: 'quick' });
     newRoomName.value = '';
     if (created?.room?.id) {
-      selectedQuickRoomId.value = created.room.id;
-      quickRoomExited.value = false;
+      selectLobbyQuickRoom(created.room.id);
     }
     quickDropdownOpen.value = false;
-    await refreshLobby();
+    await refreshLobby(true);
   } catch (e: any) {
     roomError.value = e?.message || '新建快速房间失败';
   } finally {
@@ -1529,11 +1586,10 @@ async function closeSmallRoom(roomId: string): Promise<void> {
   try {
     await apiCloseRoom(props.token, roomId);
     if (selectedQuickRoomId.value === roomId) {
-      selectedQuickRoomId.value = '';
-      quickRoomExited.value = true;
+      clearLobbyQuickRoom(true);
     }
     quickDropdownOpen.value = false;
-    await refreshLobby();
+    await refreshLobby(true);
   } catch (e: any) {
     roomError.value = e?.message || '解散快速房间失败';
   }
@@ -1544,15 +1600,22 @@ function selectEntryRoom(rm: RoomSummary): void {
     roomError.value = `房间 ${rm.name} 当前已停止激活进场`;
     return;
   }
+  if (rm.permanent || rm.mode === 'standard') {
+    activeMode.value = 'big';
+  } else {
+    selectLobbyQuickRoom(rm.id);
+  }
   emit('select-entry-room', rm.id);
 }
 
 onMounted(() => {
   void fetchTitlesCatalog();
-  void refreshLobby();
+  void refreshLobby(true);
   document.addEventListener('mousedown', onGlobalPointerDown);
   document.addEventListener('keydown', onGlobalKeyDown);
-  pollTimer = window.setInterval(refreshLobby, 5000);
+  pollTimer = window.setInterval(() => {
+    void refreshLobby(false);
+  }, 5000);
   clockTimer = window.setInterval(() => {
     nowTs.value = Date.now();
   }, 1000);

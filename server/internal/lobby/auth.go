@@ -17,6 +17,7 @@ import (
 	"strings"
 	"time"
 
+	"dts2d/internal/protocol"
 	"dts2d/internal/store"
 )
 
@@ -182,7 +183,7 @@ func (a *AuthService) ExtractUser(r *http.Request) (*store.User, error) {
 
 func (s *Server) handleRegister(w http.ResponseWriter, r *http.Request) {
 	if r.Method != http.MethodPost {
-		writeJSON(w, http.StatusMethodNotAllowed, map[string]any{"error": "method not allowed"})
+		writeError(w, http.StatusMethodNotAllowed, "method not allowed")
 		return
 	}
 	var req struct {
@@ -192,16 +193,16 @@ func (s *Server) handleRegister(w http.ResponseWriter, r *http.Request) {
 		Avatar      string `json:"avatar"`
 	}
 	if err := json.NewDecoder(r.Body).Decode(&req); err != nil {
-		writeJSON(w, http.StatusBadRequest, map[string]any{"error": "请求格式错误"})
+		writeError(w, http.StatusBadRequest, "请求格式错误")
 		return
 	}
 	req.Username = strings.TrimSpace(req.Username)
 	if !usernamePattern.MatchString(req.Username) {
-		writeJSON(w, http.StatusBadRequest, map[string]any{"error": "用户名需为 3~24 位字母、数字、下划线或连字符"})
+		writeError(w, http.StatusBadRequest, "用户名需为 3~24 位字母、数字、下划线或连字符")
 		return
 	}
 	if len(req.Password) < 4 || len(req.Password) > 72 {
-		writeJSON(w, http.StatusBadRequest, map[string]any{"error": "密码长度需在 4~72 位之间"})
+		writeError(w, http.StatusBadRequest, "密码长度需在 4~72 位之间")
 		return
 	}
 	displayName := strings.TrimSpace(req.DisplayName)
@@ -214,16 +215,16 @@ func (s *Server) handleRegister(w http.ResponseWriter, r *http.Request) {
 	}
 
 	if _, err := s.Store.GetUserByUsername(r.Context(), req.Username); err == nil {
-		writeJSON(w, http.StatusConflict, map[string]any{"error": "该用户名已被注册"})
+		writeError(w, http.StatusConflict, "该用户名已被注册")
 		return
 	} else if !errors.Is(err, sql.ErrNoRows) {
-		writeJSON(w, http.StatusInternalServerError, map[string]any{"error": "查询账号失败"})
+		writeError(w, http.StatusInternalServerError, "查询账号失败")
 		return
 	}
 
 	hash, err := HashPassword(req.Password)
 	if err != nil {
-		writeJSON(w, http.StatusInternalServerError, map[string]any{"error": "密码加密失败"})
+		writeError(w, http.StatusInternalServerError, "密码加密失败")
 		return
 	}
 
@@ -234,23 +235,23 @@ func (s *Server) handleRegister(w http.ResponseWriter, r *http.Request) {
 
 	user, err := s.Store.CreateUserWithMeta(r.Context(), req.Username, hash, displayName, role, avatar)
 	if err != nil {
-		writeJSON(w, http.StatusConflict, map[string]any{"error": "创建账号失败"})
+		writeError(w, http.StatusConflict, "创建账号失败")
 		return
 	}
 	token, err := s.Auth.SignToken(user)
 	if err != nil {
-		writeJSON(w, http.StatusInternalServerError, map[string]any{"error": "签发会话令牌失败"})
+		writeError(w, http.StatusInternalServerError, "签发会话令牌失败")
 		return
 	}
-	writeJSON(w, http.StatusCreated, map[string]any{
-		"token": token,
-		"user":  user,
+	writeJSON(w, http.StatusCreated, protocol.RegisterResponse[*store.User]{
+		Token: token,
+		User:  user,
 	})
 }
 
 func (s *Server) handleLogin(w http.ResponseWriter, r *http.Request) {
 	if r.Method != http.MethodPost {
-		writeJSON(w, http.StatusMethodNotAllowed, map[string]any{"error": "method not allowed"})
+		writeError(w, http.StatusMethodNotAllowed, "method not allowed")
 		return
 	}
 	var req struct {
@@ -258,38 +259,55 @@ func (s *Server) handleLogin(w http.ResponseWriter, r *http.Request) {
 		Password string `json:"password"`
 	}
 	if err := json.NewDecoder(r.Body).Decode(&req); err != nil {
-		writeJSON(w, http.StatusBadRequest, map[string]any{"error": "请求格式错误"})
+		writeError(w, http.StatusBadRequest, "请求格式错误")
 		return
 	}
 	user, err := s.Store.GetUserByUsername(r.Context(), strings.TrimSpace(req.Username))
 	if err != nil || !VerifyPassword(req.Password, user.PasswordHash) {
-		writeJSON(w, http.StatusUnauthorized, map[string]any{"error": "用户名或密码错误"})
+		writeError(w, http.StatusUnauthorized, "用户名或密码错误")
 		return
 	}
 	token, err := s.Auth.SignToken(user)
 	if err != nil {
-		writeJSON(w, http.StatusInternalServerError, map[string]any{"error": "签发会话令牌失败"})
+		writeError(w, http.StatusInternalServerError, "签发会话令牌失败")
 		return
 	}
-	writeJSON(w, http.StatusOK, map[string]any{
-		"token": token,
-		"user":  user,
+	unread := 0
+	if s.Store != nil {
+		if cnt, err := s.Store.CountUnreadMessages(r.Context(), user.ID); err == nil {
+			unread = cnt
+		}
+	}
+	writeJSON(w, http.StatusOK, protocol.LoginResponse[*store.User]{
+		Token:          token,
+		User:           user,
+		UnreadMessages: unread,
 	})
 }
 
 func (s *Server) handleMe(w http.ResponseWriter, r *http.Request) {
 	if r.Method != http.MethodGet {
-		writeJSON(w, http.StatusMethodNotAllowed, map[string]any{"error": "method not allowed"})
+		writeError(w, http.StatusMethodNotAllowed, "method not allowed")
 		return
 	}
 	user, err := s.Auth.ExtractUser(r)
 	if err != nil {
-		writeJSON(w, http.StatusUnauthorized, map[string]any{"error": "未登录或令牌已失效"})
+		writeError(w, http.StatusUnauthorized, "未登录或令牌已失效")
 		return
 	}
-	writeJSON(w, http.StatusOK, map[string]any{"user": user})
+	unread := 0
+	if s.Store != nil {
+		if cnt, err := s.Store.CountUnreadMessages(r.Context(), user.ID); err == nil {
+			unread = cnt
+		}
+	}
+	writeJSON(w, http.StatusOK, protocol.AuthMeResponse[*store.User]{
+		User:           user,
+		UnreadMessages: unread,
+	})
 }
 
+// handleUpdateProfile is a legacy compatibility alias for PUT /api/profile.
 func (s *Server) handleUpdateProfile(w http.ResponseWriter, r *http.Request) {
 	s.saveProfileFromRequest(w, r)
 }

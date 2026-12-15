@@ -1,0 +1,627 @@
+package engine
+
+import (
+	"fmt"
+	"math"
+)
+
+func (w *SimWorld) attackerRewindTick(att *Actor) (uint64, uint64) {
+	if att == nil || att.IsBot || att.LastInput.ClientTick == 0 || w.currentTick <= att.LastInput.ClientTick || w.history == nil {
+		return 0, 0
+	}
+	delta := w.currentTick - att.LastInput.ClientTick
+	if delta > MaxRewindTicks {
+		delta = MaxRewindTicks
+	}
+	if w.currentTick <= delta {
+		return 0, 0
+	}
+	return w.currentTick - delta, delta
+}
+
+func (w *SimWorld) resolveTargetPosForAttacker(z *MapZone, att, target *Actor) (float64, float64) {
+	lookupTick, _ := w.attackerRewindTick(att)
+	if lookupTick > 0 {
+		if h, ok := w.history.Lookup(lookupTick, target.ID); ok && h.Alive && h.MapID == z.Meta.ID {
+			return h.X, h.Y
+		}
+	}
+	return target.X, target.Y
+}
+
+// tryLagCompBulletHit evaluates initial bullet travel along the lag-compensated window against rewound target positions.
+func (w *SimWorld) tryLagCompBulletHit(z *MapZone, att *Actor, yaw, speed, rangeM float64, opts CombatOpts) bool {
+	lookupTick, delta := w.attackerRewindTick(att)
+	if lookupTick == 0 || speed <= 0 {
+		return false
+	}
+	rewindDist := speed*float64(delta)*Dt + 1.5
+	if rewindDist > rangeM {
+		rewindDist = rangeM
+	}
+	sx := WrapCoord(att.X+math.Cos(yaw)*(ActorRadius+0.25), MapSize)
+	sy := WrapCoord(att.Y+math.Sin(yaw)*(ActorRadius+0.25), MapSize)
+	dirX := math.Cos(yaw)
+	dirY := math.Sin(yaw)
+
+	var bestTarget *Actor
+	bestProj := rewindDist + 999
+	for _, target := range z.Actors {
+		if target.ID == att.ID || target.MapID != z.Meta.ID || !target.Alive || target.PhaseLeft > 0 || target.DeflectLeft > 0 || isTeleportInvuln(target) || areTeammates(att, target) {
+			continue
+		}
+		h, ok := w.history.Lookup(lookupTick, target.ID)
+		if !ok || !h.Alive || h.MapID != z.Meta.ID {
+			continue
+		}
+		tr := h.RadiusM
+		if tr <= 0 {
+			tr = ActorRadius
+		}
+		if proj, hit := segmentCircleHitTorus(sx, sy, dirX, dirY, rewindDist, h.X, h.Y, tr+0.2); hit && proj < bestProj {
+			bestProj = proj
+			bestTarget = target
+		}
+	}
+	if bestTarget == nil {
+		return false
+	}
+	if segmentBlockedByObstacle(z, sx, sy, dirX, dirY, bestProj) {
+		return false
+	}
+	w.ResolveCombatHit(att, bestTarget, opts)
+	return true
+}
+
+func (w *SimWorld) performMeleeArc(z *MapZone, att *Actor, rangeM, arcDeg float64, slashKind string, opts CombatOpts) {
+	w.performMeleeArcWithStun(z, att, rangeM, arcDeg, slashKind, opts, 0)
+}
+
+func (w *SimWorld) performMeleeArcWithStun(z *MapZone, att *Actor, rangeM, arcDeg float64, slashKind string, opts CombatOpts, stunSec float64) {
+	z.Slashes = append(z.Slashes, SlashFX{
+		ID: w.allocID(), OwnerID: att.ID, Kind: slashKind, SubKind: w.weaponClassForActor(att), ComboStep: att.ComboStep, X: att.X, Y: att.Y, Yaw: att.AimYaw, RadiusM: rangeM, ArcDeg: arcDeg, TTL: 0.24,
+	})
+	sweep := ActiveMeleeSweep{
+		ID:      w.allocID(),
+		Kind:    slashKind,
+		Yaw:     att.AimYaw,
+		RangeM:  rangeM,
+		ArcDeg:  arcDeg,
+		Opts:    opts,
+		StunSec: stunSec,
+		TTL:     0.12,
+		HitIDs:  make(map[uint64]bool),
+	}
+	w.evalMeleeSweepTickLocked(z, att, &sweep, true)
+	att.ActiveSwings = append(att.ActiveSwings, sweep)
+}
+
+func (w *SimWorld) stepActiveSwingsLocked(z *MapZone, att *Actor) {
+	if att == nil || len(att.ActiveSwings) == 0 || !att.Alive {
+		return
+	}
+	keep := att.ActiveSwings[:0]
+	for i := range att.ActiveSwings {
+		sw := &att.ActiveSwings[i]
+		sw.TTL -= Dt
+		if sw.TTL <= 0 {
+			continue
+		}
+		w.evalMeleeSweepTickLocked(z, att, sw, false)
+		keep = append(keep, *sw)
+	}
+	att.ActiveSwings = keep
+}
+
+func (w *SimWorld) evalMeleeSweepTickLocked(z *MapZone, att *Actor, sw *ActiveMeleeSweep, useRewind bool) {
+	if z == nil || att == nil || sw == nil {
+		return
+	}
+	queryR := sw.RangeM + ActorRadius
+	if useRewind {
+		if rewindTick, _ := w.attackerRewindTick(att); rewindTick > 0 {
+			queryR += 3.5
+		}
+	}
+	var candBuf [32]uint64
+	candIDs := z.Grid.QueryRadiusInto(att.X, att.Y, queryR, candBuf[:0])
+	wearApplied := !sw.Opts.AllowMeleeWear
+	for _, cid := range candIDs {
+		if cid == att.ID || sw.HitIDs[cid] {
+			continue
+		}
+		target := w.actors[cid]
+		if target == nil || !target.Alive || target.MapID != att.MapID || target.PhaseLeft > 0 || isTeleportInvuln(target) || areTeammates(att, target) {
+			continue
+		}
+		tr := target.RadiusM
+		if tr <= 0 {
+			tr = ActorRadius
+		}
+		hitNow := w.sweepHitsTarget(att, sw, target.X, target.Y, tr)
+		if !hitNow && useRewind {
+			rx, ry := w.resolveTargetPosForAttacker(z, att, target)
+			if rx != target.X || ry != target.Y {
+				hitNow = w.sweepHitsTarget(att, sw, rx, ry, tr)
+			}
+		}
+		if hitNow && !segmentBlockedByBlastWall(z, att.X, att.Y, target.X, target.Y) {
+			sw.HitIDs[cid] = true
+			callOpts := sw.Opts
+			if wearApplied {
+				callOpts.AllowMeleeWear = false
+			}
+			wearApplied = true
+			w.ResolveCombatHit(att, target, callOpts)
+			if sw.StunSec > 0 && target.Alive {
+				target.StunLeft = math.Max(target.StunLeft, sw.StunSec)
+			}
+		}
+	}
+}
+
+func (w *SimWorld) performMagicWave(z *MapZone, att *Actor, lengthM, widthM float64, slashKind string, opts CombatOpts, trueDmg int, slowSec float64, ailment string) {
+	z.Slashes = append(z.Slashes, SlashFX{
+		ID: w.allocID(), OwnerID: att.ID, Kind: slashKind, X: att.X, Y: att.Y, Yaw: att.AimYaw, RadiusM: lengthM, WidthM: widthM, ArcDeg: 0, TTL: 0.24,
+	})
+	fx := math.Cos(att.AimYaw)
+	fy := math.Sin(att.AimYaw)
+	rx := -fy
+	ry := fx
+	halfW := widthM * 0.5
+	queryR := lengthM + widthM
+	if rewindTick, _ := w.attackerRewindTick(att); rewindTick > 0 {
+		queryR += 3.5
+	}
+	var waveBuf [32]uint64
+	candIDs := z.Grid.QueryRadiusInto(att.X, att.Y, queryR, waveBuf[:0])
+	for _, cid := range candIDs {
+		if cid == att.ID {
+			continue
+		}
+		target := w.actors[cid]
+		if target == nil || !target.Alive || target.MapID != att.MapID || target.PhaseLeft > 0 || isTeleportInvuln(target) || areTeammates(att, target) {
+			continue
+		}
+		tr := target.RadiusM
+		if tr <= 0 {
+			tr = ActorRadius
+		}
+		checkStrip := func(tx, ty float64) bool {
+			dx := WrapDelta(tx-att.X, MapSize)
+			dy := WrapDelta(ty-att.Y, MapSize)
+			fwd := dx*fx + dy*fy
+			side := math.Abs(dx*rx + dy*ry)
+			return fwd >= -0.25 && fwd <= lengthM+tr && side <= halfW+tr
+		}
+		rtx, rty := w.resolveTargetPosForAttacker(z, att, target)
+		if (checkStrip(target.X, target.Y) || ((rtx != target.X || rty != target.Y) && checkStrip(rtx, rty))) && !segmentBlockedByBlastWall(z, att.X, att.Y, target.X, target.Y) {
+			callOpts := opts
+			callOpts.TrueDmg = trueDmg
+			callOpts.ExtraEx = ailment
+			w.ResolveCombatHit(att, target, callOpts)
+			if slowSec > 0 && target.Alive {
+				target.SlowLeft = math.Max(target.SlowLeft, slowSec)
+			}
+		}
+	}
+}
+
+func (w *SimWorld) releaseGuidedThrow(z *MapZone, a *Actor, distM float64) {
+	w.releaseGuidedThrowWithSkill(z, a, distM, w.consumeArmedSkillLocked(a))
+}
+
+func (w *SimWorld) releaseGuidedThrowWithSkill(z *MapZone, a *Actor, distM float64, armedSkill string) {
+	prof := w.weaponProfileForActor(a)
+	hitRatio := w.ComputeHitRatio(a, "WC")
+	fatigueMult, _ := w.spendAttackStaminaLocked(a, "WC", prof, w.isClubWeaponMatched(a))
+	a.AttackCD = (prof.WindupSec + prof.RecoverySec) / hitRatio
+	a.FireSlowLeft = 0.50
+	rad := prof.BlastRadiusM
+	if rad <= 0 {
+		rad = 1.4
+	}
+	homing := 0.0
+	if w.isClubWeaponMatched(a) {
+		homing = prof.HomingDegPerS
+	}
+	spd := prof.ProjectileMps
+	if spd <= 0 {
+		spd = 8.5
+	}
+	maxR := prof.RangeM
+	if maxR <= 0 {
+		maxR = 11.5
+	}
+	if w.isClubWeaponMatched(a) && a.ClubID == 3 {
+		if lv := clampInt(a.SkillLevels["c3_pitchpow"], 0, 6); lv > 0 {
+			spd *= 1.0 + 0.05*float64(lv)
+			maxR *= 1.0 + 0.05*float64(lv)
+		}
+	}
+	if armedSkill == "c3_potential" {
+		spd *= 1.5
+		if homing < 360.0 {
+			homing = 360.0
+		}
+	}
+	yaw := a.AimYaw
+	if hitRatio < 1.0 && armedSkill != "c3_potential" {
+		yaw += (w.rng.Float64()*2.0 - 1.0) * (1.0 - hitRatio) * 0.16
+	}
+	if prof.Delivery == "proj_reverse_lob" {
+		scale := prof.LobScale
+		if scale <= 0 {
+			scale = 2.0
+		}
+		scaledDist := clampFloat(distM*scale, 1.8, maxR)
+		w.spawnLobbedProjectileEx(z, a, yaw, spd, scaledDist, rad, "WC", fatigueMult, homing, armedSkill)
+	} else {
+		kind := "thrown"
+		col := "#fde047"
+		hitRad := math.Max(0.42, prof.WidthM*0.5)
+		if prof.WeaponClass == "wb_default" {
+			kind = "bullet"
+			col = "#cbd5e1"
+			hitRad = 0.22
+		}
+		sx := WrapCoord(a.X+math.Cos(yaw)*(ActorRadius+0.25), MapSize)
+		sy := WrapCoord(a.Y+math.Sin(yaw)*(ActorRadius+0.25), MapSize)
+		w.spawnStyledProjectileLocked(z, a, kind, sx, sy, yaw, spd, maxR, hitRad, "WC", fatigueMult, 0, 1.0, armedSkill, kind, "", "", col, nil, true, 0, nil)
+	}
+	w.consumeWeaponStackOnAttackLocked(a)
+	a.BurstArmedSkill = armedSkill
+	w.maybeQueueMultiHitLocked(a, "WC")
+}
+
+func (w *SimWorld) spawnLobbedProjectile(z *MapZone, att *Actor, yaw, speed, distM, landRadiusM float64, wepKey string, dmgMult, homingDeg float64) {
+	w.spawnLobbedProjectileEx(z, att, yaw, speed, distM, landRadiusM, wepKey, dmgMult, homingDeg, "")
+}
+
+func (w *SimWorld) spawnLobbedProjectileEx(z *MapZone, att *Actor, yaw, speed, distM, landRadiusM float64, wepKey string, dmgMult, homingDeg float64, armedSkill string) {
+	id := w.allocID()
+	sx := WrapCoord(att.X+math.Cos(yaw)*(ActorRadius+0.2), MapSize)
+	sy := WrapCoord(att.Y+math.Sin(yaw)*(ActorRadius+0.2), MapSize)
+	tx := WrapCoord(att.X+math.Cos(yaw)*distM, MapSize)
+	ty := WrapCoord(att.Y+math.Sin(yaw)*distM, MapSize)
+	flight := distM - (ActorRadius + 0.2)
+	if flight < 0.8 {
+		flight = 0.8
+	}
+	z.Projectiles[id] = &Projectile{
+		ID:          id,
+		OwnerID:     att.ID,
+		Kind:        "thrown",
+		WeaponKey:   wepKey,
+		DmgMult:     dmgMult,
+		X:           sx,
+		Y:           sy,
+		StartX:      sx,
+		StartY:      sy,
+		VX:          math.Cos(yaw) * speed,
+		VY:          math.Sin(yaw) * speed,
+		TargetX:     tx,
+		TargetY:     ty,
+		LandRadiusM: landRadiusM,
+		Lobbed:      true,
+		Damage:      100,
+		HomingDeg:   homingDeg,
+		DistLeft:    flight,
+		MaxRangeM:   flight,
+		DistM:       distM,
+		ArmedSkill:  armedSkill,
+	}
+}
+
+func (w *SimWorld) resolveC3EnchantOnTriggerLocked(p *Projectile, owner *Actor) string {
+	if p == nil || p.ArmedSkill != "c3_enchant" || owner == nil || !owner.Alive {
+		return ""
+	}
+	initActorSkillDefaults(owner)
+	chosen := club3EnchantKeys[w.rng.Intn(len(club3EnchantKeys))]
+	cur := owner.EnchantStacks[chosen]
+	if cur < 150 {
+		cur = minInt(150, cur+12)
+		owner.EnchantStacks[chosen] = cur
+	}
+	owner.SkillUses["c3_enchant"]++
+	p.ArmedSkill = ""
+	if !owner.IsBot {
+		w.pushLog(owner.ID, "combat", fmt.Sprintf("「附魔」激发【%s】属性（当前加成 +%d%%，累计附魔 %d 次）！", club3EnchantNames[chosen], cur, owner.SkillUses["c3_enchant"]))
+	}
+	return chosen
+}
+
+func (w *SimWorld) detonateLobImpact(z *MapZone, p *Projectile) {
+	r := p.LandRadiusM
+	if r <= 0 {
+		r = 1.4
+	}
+	owner := w.actors[p.OwnerID]
+	enchantEx := w.resolveC3EnchantOnTriggerLocked(p, owner)
+	if p.Kind == "cannon" {
+		z.Slashes = append(z.Slashes, SlashFX{
+			ID: w.allocID(), OwnerID: p.OwnerID, Kind: "explosion", SubKind: "wg_cannon", Color: "#f97316",
+			X: p.X, Y: p.Y, RadiusM: r, ArcDeg: 360, TTL: 0.32,
+		})
+		z.SoundPings = append(z.SoundPings, SoundPing{
+			ID: w.allocID(), Kind: "explosion", X: p.X, Y: p.Y, TTL: 2.0,
+		})
+	} else {
+		col := p.Color
+		if col == "" {
+			col = "#f97316"
+		}
+		z.Slashes = append(z.Slashes, SlashFX{
+			ID: w.allocID(), OwnerID: p.OwnerID, Kind: "WC_land", Color: col, X: p.X, Y: p.Y, RadiusM: r, ArcDeg: 360, TTL: 0.24,
+		})
+	}
+	wk := p.WeaponKey
+	if wk == "" {
+		wk = "WC"
+	}
+	mult := p.DmgMult
+	if mult <= 0 {
+		mult = 1.0
+	}
+	var lobBuf [32]uint64
+	for _, cid := range z.Grid.QueryRadiusInto(p.X, p.Y, r+1.2, lobBuf[:0]) {
+		if cid == p.OwnerID {
+			continue
+		}
+		target := w.actors[cid]
+		if target == nil || target.MapID != z.Meta.ID || !target.Alive || target.PhaseLeft > 0 || isTeleportInvuln(target) || areTeammates(owner, target) {
+			continue
+		}
+		if p.SharedHitIDs != nil && p.SharedHitIDs[target.ID] {
+			continue
+		}
+		if TorusDistSq(p.X, p.Y, target.X, target.Y, MapSize) <= r*r && !segmentBlockedByBlastWall(z, p.X, p.Y, target.X, target.Y) {
+			if p.SharedHitIDs != nil {
+				p.SharedHitIDs[target.ID] = true
+			}
+			distM := p.DistM
+			if owner != nil {
+				distM = math.Sqrt(TorusDistSq(owner.X, owner.Y, target.X, target.Y, MapSize))
+			}
+			w.ResolveCombatHit(owner, target, CombatOpts{
+				WeaponKey:        wk,
+				DmgMult:          mult,
+				WfSpFactor:       p.WfSpFactor,
+				TrueDmg:          p.TrueDamage,
+				SourceLabel:      "投掷命中",
+				ArmedSkill:       p.ArmedSkill,
+				DistM:            distM,
+				EnchantBonusEx:   enchantEx,
+				SkipMiniBlastVFX: p.SkipMiniBlastFX,
+			})
+		}
+	}
+}
+
+func (w *SimWorld) spawnProjectile(z *MapZone, att *Actor, kind string, yaw, speed, rangeM float64, wepKey string, dmgMult float64, trueDmg int, slowSec float64, ailment string, homingDeg float64) {
+	w.spawnProjectileEx(z, att, kind, yaw, speed, rangeM, wepKey, dmgMult, trueDmg, slowSec, ailment, homingDeg, "", false, 0)
+}
+
+func (w *SimWorld) spawnProjectileEx(z *MapZone, att *Actor, kind string, yaw, speed, rangeM float64, wepKey string, dmgMult float64, trueDmg int, slowSec float64, ailment string, homingDeg float64, armedSkill string, pierceObs bool, pierceTargets int) {
+	id := w.allocID()
+	var hitIDs map[uint64]bool
+	if pierceTargets > 0 {
+		hitIDs = make(map[uint64]bool)
+	}
+	z.Projectiles[id] = &Projectile{
+		ID:              id,
+		OwnerID:         att.ID,
+		Kind:            kind,
+		WeaponKey:       wepKey,
+		DmgMult:         dmgMult,
+		X:               WrapCoord(att.X+math.Cos(yaw)*(ActorRadius+0.25), MapSize),
+		Y:               WrapCoord(att.Y+math.Sin(yaw)*(ActorRadius+0.25), MapSize),
+		VX:              math.Cos(yaw) * speed,
+		VY:              math.Sin(yaw) * speed,
+		Damage:          100,
+		TrueDamage:      trueDmg,
+		SlowSec:         slowSec,
+		Ailment:         ailment,
+		HomingDeg:       homingDeg,
+		DistLeft:        rangeM,
+		MaxRangeM:       rangeM,
+		OrigSpeedMps:    speed,
+		BaseYaw:         yaw,
+		ArmedSkill:      armedSkill,
+		PierceObstacles: pierceObs,
+		PierceRemaining: pierceTargets,
+		NoPierce:        pierceTargets == 0,
+		HitIDs:          hitIDs,
+	}
+}
+
+func (w *SimWorld) stepProjectiles(z *MapZone) {
+	for pid, p := range z.Projectiles {
+		if p.HomingDeg > 0 {
+			if target := w.findHomingTarget(z, p); target != nil {
+				dx := WrapDelta(target.X-p.X, MapSize)
+				dy := WrapDelta(target.Y-p.Y, MapSize)
+				desired := math.Atan2(dy, dx)
+				cur := math.Atan2(p.VY, p.VX)
+				spd := math.Hypot(p.VX, p.VY)
+				diff := normalizeAngle(desired - cur)
+				maxDelta := (p.HomingDeg * math.Pi / 180.0) * Dt
+				if diff > maxDelta {
+					diff = maxDelta
+				} else if diff < -maxDelta {
+					diff = -maxDelta
+				}
+				ny := cur + diff
+				p.VX = math.Cos(ny) * spd
+				p.VY = math.Sin(ny) * spd
+			}
+		}
+
+		w.stepProjectileMotionLocked(z, p)
+		prevX, prevY := p.X, p.Y
+		stepDist := math.Hypot(p.VX, p.VY) * Dt
+		p.X = WrapCoord(p.X+p.VX*Dt, MapSize)
+		p.Y = WrapCoord(p.Y+p.VY*Dt, MapSize)
+		p.DistLeft -= stepDist
+		p.TraveledM += stepDist
+		overheadLob := p.Lobbed && p.Kind != "cannon"
+		if !p.PierceObstacles && !overheadLob && pointInsideObstacle(z, p.X, p.Y) {
+			if p.Kind == "cannon" {
+				p.X, p.Y = prevX, prevY
+				w.detonateLobImpact(z, p)
+			}
+			delete(z.Projectiles, pid)
+			continue
+		}
+		if p.DistLeft <= 0 {
+			owner := w.actors[p.OwnerID]
+			if p.Lobbed {
+				w.detonateLobImpact(z, p)
+			} else if p.EndBlastRadiusM > 0 && owner != nil {
+				w.detonateBarragePointLocked(z, owner, p.X, p.Y, p.EndBlastRadiusM, p.Color, CombatOpts{
+					WeaponKey: p.WeaponKey, DmgMult: p.DmgMult, TrueDmg: p.TrueDamage, WfSpFactor: p.WfSpFactor, SourceLabel: "弹道终爆", ArmedSkill: p.ArmedSkill,
+				}, p.SharedHitIDs)
+			} else if p.ArmedSkill == "c3_enchant" && p.WeaponKey == "WC" {
+				w.resolveC3EnchantOnTriggerLocked(p, owner)
+			}
+			delete(z.Projectiles, pid)
+			continue
+		}
+
+		owner := w.actors[p.OwnerID]
+		var projBuf [32]uint64
+		queryR := math.Max(1.25, p.RadiusM) + 1.5
+		for _, cid := range z.Grid.QueryRadiusInto(p.X, p.Y, queryR, projBuf[:0]) {
+			if cid == p.OwnerID {
+				continue
+			}
+			target := w.actors[cid]
+			if target == nil || target.MapID != z.Meta.ID || !target.Alive || target.PhaseLeft > 0 || isTeleportInvuln(target) || areTeammates(owner, target) {
+				continue
+			}
+			if p.HitIDs != nil && p.HitIDs[target.ID] {
+				continue
+			}
+			if target.DeflectLeft > 0 {
+				dx := WrapDelta(p.X-target.X, MapSize)
+				dy := WrapDelta(p.Y-target.Y, MapSize)
+				if dx*dx+dy*dy <= 1.25*1.25 {
+					ang := math.Atan2(dy, dx)
+					if math.Abs(normalizeAngle(ang-target.AimYaw)) <= (80.0 * math.Pi / 180.0) {
+						_, _, _, deflectBonus := calcClub2IntuitVars(target.SkillLevels["c2_intuit"])
+						speedBoost := 1.2 + deflectBonus*0.5
+						p.OwnerID = target.ID
+						p.VX = -p.VX * speedBoost
+						p.VY = -p.VY * speedBoost
+						if p.DmgMult <= 0 {
+							p.DmgMult = 1.0
+						}
+						p.DmgMult *= speedBoost
+						p.DistLeft = 18.0
+						z.SoundPings = append(z.SoundPings, SoundPing{ID: w.allocID(), Kind: "deflect", X: target.X, Y: target.Y, TTL: 1.2})
+						if !target.IsBot {
+							w.pushLog(target.ID, "combat", "完美偏折并反弹敌方来袭弹道！")
+						}
+						break
+					}
+				}
+			}
+
+			if overheadLob {
+				// Overhead lobbed throws (wc_lob / St. Elmo Pillar) arc over intermediate targets and damage only on landing circle.
+				continue
+			}
+			tr := target.RadiusM
+			if tr <= 0 {
+				tr = ActorRadius
+			}
+			hitPad := 0.2
+			if p.RadiusM > hitPad {
+				hitPad = p.RadiusM
+			}
+			if TorusDistSq(p.X, p.Y, target.X, target.Y, MapSize) <= (tr+hitPad)*(tr+hitPad) {
+				if p.Kind == "cannon" {
+					w.detonateLobImpact(z, p)
+					delete(z.Projectiles, pid)
+					break
+				}
+				if p.SharedHitIDs != nil {
+					if p.SharedHitIDs[target.ID] {
+						if p.NoPierce {
+							delete(z.Projectiles, pid)
+							break
+						}
+						continue
+					}
+					p.SharedHitIDs[target.ID] = true
+				}
+				wk := p.WeaponKey
+				if wk == "" {
+					wk = "WG"
+				}
+				mult := p.DmgMult
+				if mult <= 0 {
+					mult = 1.0
+				}
+				enchantEx := ""
+				if wk == "WC" && p.ArmedSkill == "c3_enchant" {
+					enchantEx = w.resolveC3EnchantOnTriggerLocked(p, owner)
+				}
+				w.ResolveCombatHit(owner, target, CombatOpts{
+					WeaponKey:        wk,
+					DmgMult:          mult,
+					WfSpFactor:       p.WfSpFactor,
+					TrueDmg:          p.TrueDamage,
+					ExtraEx:          p.Ailment,
+					SourceLabel:      "弹道命中",
+					ArmedSkill:       p.ArmedSkill,
+					EnchantBonusEx:   enchantEx,
+					SkipMiniBlastVFX: p.SkipMiniBlastFX,
+				})
+				if p.SlowSec > 0 && target.Alive {
+					target.SlowLeft = math.Max(target.SlowLeft, p.SlowSec)
+				}
+				if p.PierceRemaining > 0 && !p.NoPierce {
+					p.PierceRemaining--
+					if p.HitIDs == nil {
+						p.HitIDs = make(map[uint64]bool)
+					}
+					p.HitIDs[target.ID] = true
+					continue
+				}
+				delete(z.Projectiles, pid)
+				break
+			}
+		}
+	}
+}
+
+func (w *SimWorld) findHomingTarget(z *MapZone, p *Projectile) *Actor {
+	curYaw := math.Atan2(p.VY, p.VX)
+	var best *Actor
+	bestD2 := 10.0 * 10.0
+	owner := w.actors[p.OwnerID]
+	var homBuf [32]uint64
+	for _, cid := range z.Grid.QueryRadiusInto(p.X, p.Y, 10.0, homBuf[:0]) {
+		if cid == p.OwnerID {
+			continue
+		}
+		a := w.actors[cid]
+		if a == nil || a.MapID != z.Meta.ID || !a.Alive || a.PhaseLeft > 0 || a.IsStealthing || areTeammates(owner, a) {
+			continue
+		}
+		dx := WrapDelta(a.X-p.X, MapSize)
+		dy := WrapDelta(a.Y-p.Y, MapSize)
+		d2 := dx*dx + dy*dy
+		if d2 > bestD2 {
+			continue
+		}
+		ang := math.Atan2(dy, dx)
+		if math.Abs(normalizeAngle(ang-curYaw)) <= 0.7 {
+			bestD2 = d2
+			best = a
+		}
+	}
+	return best
+}

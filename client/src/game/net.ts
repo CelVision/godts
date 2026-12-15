@@ -1,4 +1,12 @@
-import type { AudioCatalog, ClubInfoSummary, LogEntry, WorldSnapshot } from './types';
+import type {
+  AudioCatalog,
+  ClubInfoSummary,
+  LogEntry,
+  MapListEntry,
+  ObstacleView,
+  SceneryView,
+  WorldSnapshot,
+} from './types';
 
 export const ACTION_ATTACK = 1 << 0;
 export const ACTION_ACTIVE = 1 << 1;
@@ -61,6 +69,19 @@ export class GameNetClient {
   } | null = null;
   private lastCb: NetCallbacks | null = null;
   private sessionToken = '';
+  private cachedStaticMapId = -1;
+  private cachedObstacles: ObstacleView[] = [];
+  private cachedBushes: ObstacleView[] = [];
+  private cachedScenery: SceneryView[] = [];
+  private cachedMaps: MapListEntry[] = [];
+
+  private resetSnapshotCaches(): void {
+    this.cachedStaticMapId = -1;
+    this.cachedObstacles = [];
+    this.cachedBushes = [];
+    this.cachedScenery = [];
+    this.cachedMaps = [];
+  }
 
   private sessionStorageKey(): string {
     return `dts2d_sess_${this.lastParams?.roomId || 'room-1'}`;
@@ -93,6 +114,7 @@ export class GameNetClient {
 
   private openSocket(): void {
     if (!this.lastParams || !this.lastCb) return;
+    this.resetSnapshotCaches();
     const params = this.lastParams;
     const cb = this.lastCb;
 
@@ -140,6 +162,7 @@ export class GameNetClient {
       try {
         const msg = JSON.parse(ev.data as string);
         if (msg.type === 'welcome' && msg.payload) {
+          this.resetSnapshotCaches();
           if (msg.payload.sessionToken) {
             this.sessionToken = msg.payload.sessionToken;
             sessionStorage.setItem(this.sessionStorageKey(), this.sessionToken);
@@ -154,6 +177,21 @@ export class GameNetClient {
           });
         } else if (msg.type === 'snapshot' && msg.payload) {
           const snap = msg.payload as WorldSnapshot;
+          if (snap.staticIncluded || snap.obstacles !== undefined) {
+            this.cachedStaticMapId = snap.mapId;
+            this.cachedObstacles = snap.obstacles ?? [];
+            this.cachedBushes = snap.bushes ?? [];
+            this.cachedScenery = snap.scenery ?? [];
+          } else if (snap.mapId === this.cachedStaticMapId) {
+            snap.obstacles = this.cachedObstacles;
+            snap.bushes = this.cachedBushes;
+            snap.scenery = this.cachedScenery;
+          }
+          if (snap.mapsIncluded || snap.maps !== undefined) {
+            this.cachedMaps = snap.maps ?? [];
+          } else if (this.cachedMaps.length > 0) {
+            snap.maps = this.cachedMaps;
+          }
           this.lastServerTick = snap.tick;
           cb.onSnapshot(snap);
         } else if (msg.type === 'pong' && msg.payload) {

@@ -21,47 +21,6 @@ type MatchEndRequest struct {
 	Broadcast     bool
 }
 
-func maxFloat(a, b float64) float64 {
-	if a > b {
-		return a
-	}
-	return b
-}
-
-// EndingTitle returns a concise localized title for an ending type code.
-func EndingTitle(endingType string) string {
-	switch endingType {
-	case "end1_all_restricted":
-		return "全部禁死"
-	case "end1_all_dead":
-		return "全部阵亡"
-	case "end2_last_survivor":
-		return "最后幸存"
-	case "end3_key_unlock":
-		return "锁定解除"
-	case "end4_no_participants":
-		return "无人参战"
-	case "end5_nuke_detonate":
-		return "核爆全灭"
-	case "end6_gm_abort":
-		return "GM 中止"
-	case "end7_chaos_dissolve":
-		return "幻境解离"
-	default:
-		return "本局结束"
-	}
-}
-
-// SetPlayerTitle updates the equipped display title carried by a live human actor in snapshots.
-func (w *SimWorld) SetPlayerTitle(actorID uint64, titleName, titleCSS string) {
-	w.mu.Lock()
-	defer w.mu.Unlock()
-	if a, ok := w.actors[actorID]; ok && a != nil && a.Player != nil {
-		a.Player.ActiveTitle = strings.TrimSpace(titleName)
-		a.Player.ActiveTitleCss = strings.TrimSpace(titleCSS)
-	}
-}
-
 // AdminAbortMatch terminates an active match cleanly via GM intervention (end6_gm_abort).
 func (w *SimWorld) AdminAbortMatch(reason string) {
 	w.mu.Lock()
@@ -149,7 +108,7 @@ func (w *SimWorld) tryConcludeMatchLocked(req MatchEndRequest) bool {
 		if w.Match.WinnerName != "" {
 			msg += fmt.Sprintf(" 优胜者：%s。", w.Match.WinnerName)
 		}
-		w.broadcastGlobalLog("broadcast", msg)
+		w.broadcastTypedNewsLocked(fmt.Sprintf("end%d", req.WinMode), "ending", msg, "")
 		w.broadcastChatEventLocked("chat_system", "", "", msg)
 	}
 
@@ -210,21 +169,7 @@ func (w *SimWorld) tryConcludeMatchLocked(req MatchEndRequest) bool {
 }
 
 func (w *SimWorld) canCheckSurvivalEndingLocked() bool {
-	if w.Mode == "demo" || w.Match.IsEnded() {
-		return false
-	}
-	if w.Match.PeakPlayers < 2 {
-		return false
-	}
-	if w.Mode == "standard" {
-		return w.Match.Phase == MatchPhaseStopEntry ||
-			w.Match.Phase == MatchPhaseCombo ||
-			w.Match.Phase == MatchPhaseDuel
-	}
-	return w.Match.RestrictStage >= 1 ||
-		w.Match.Phase == MatchPhaseStopEntry ||
-		w.Match.Phase == MatchPhaseCombo ||
-		w.Match.Phase == MatchPhaseDuel
+	return CanCheckSurvivalEnding(w.Mode, w.Match.IsEnded(), w.Match.Phase, w.Match.RestrictStage, w.Match.PeakPlayers)
 }
 
 // checkSurvivalEndingLocked evaluates end1 / end2 / end4 after a player dies, forfeits, or stage/duel advances.
@@ -233,53 +178,55 @@ func (w *SimWorld) checkSurvivalEndingLocked() bool {
 		return false
 	}
 
-	var aliveHumans []*Actor
+	cands := make([]SurvivalCandidate, 0, len(w.actors))
 	for _, a := range w.actors {
-		if a == nil || a.IsBot || !a.Alive {
+		if a == nil || a.IsBot {
 			continue
 		}
-		if a.Player != nil && a.Player.Eliminated {
-			continue
+		var uid int64
+		elim := false
+		if a.Player != nil {
+			uid = a.Player.UserID
+			elim = a.Player.Eliminated
 		}
-		aliveHumans = append(aliveHumans, a)
+		cands = append(cands, SurvivalCandidate{
+			ActorID:    a.ID,
+			UserID:     uid,
+			Name:       a.Name,
+			Alive:      a.Alive,
+			Eliminated: elim,
+		})
 	}
-	sort.Slice(aliveHumans, func(i, j int) bool { return aliveHumans[i].ID < aliveHumans[j].ID })
-
-	switch len(aliveHumans) {
-	case 0:
-		if w.Match.ValidPlayers <= 0 {
-			return w.tryConcludeMatchLocked(MatchEndRequest{
-				EndingType: "end4_no_participants",
-				WinMode:    4,
-				Reason:     "所有参战者已离开战场，本局以无人参战结束。",
-				Broadcast:  true,
-			})
-		}
-		return w.tryConcludeMatchLocked(MatchEndRequest{
-			EndingType: "end1_all_dead",
-			WinMode:    1,
-			Reason:     "所有参战者均已阵亡，无人生还。",
-			Broadcast:  true,
-		})
-	case 1:
-		win := aliveHumans[0]
-		var uids []int64
-		if win.Player != nil && win.Player.UserID > 0 {
-			uids = []int64{win.Player.UserID}
-		}
-		return w.tryConcludeMatchLocked(MatchEndRequest{
-			EndingType:    "end2_last_survivor",
-			WinMode:       2,
-			Reason:        fmt.Sprintf("「%s」成为了常磐市最后的幸存者，达成胜利结局：最后幸存！", win.Name),
-			TriggerActor:  win,
-			WinnerIDs:     []uint64{win.ID},
-			WinnerUserIDs: uids,
-			WinnerNames:   []string{win.Name},
-			Broadcast:     true,
-		})
-	default:
+	dec := JudgeSurvivalEnding(SurvivalJudgeInput{
+		Mode:          w.Mode,
+		Ended:         w.Match.IsEnded(),
+		Phase:         w.Match.Phase,
+		RestrictStage: w.Match.RestrictStage,
+		PeakPlayers:   w.Match.PeakPlayers,
+		ValidPlayers:  w.Match.ValidPlayers,
+		Candidates:    cands,
+	})
+	if !dec.ShouldEnd {
 		return false
 	}
+	var trigger *Actor
+	var winnerIDs []uint64
+	var winnerNames []string
+	if dec.WinnerID > 0 {
+		trigger = w.actors[dec.WinnerID]
+		winnerIDs = []uint64{dec.WinnerID}
+		winnerNames = []string{dec.WinnerName}
+	}
+	return w.tryConcludeMatchLocked(MatchEndRequest{
+		EndingType:    dec.EndingType,
+		WinMode:       dec.WinMode,
+		Reason:        dec.Reason,
+		TriggerActor:  trigger,
+		WinnerIDs:     winnerIDs,
+		WinnerUserIDs: dec.WinnerUIDs,
+		WinnerNames:   winnerNames,
+		Broadcast:     true,
+	})
 }
 
 func (w *SimWorld) useEndingKeyLocked(a *Actor, hotbarSlot int, key *config.ItemSpec) {
@@ -290,7 +237,7 @@ func (w *SimWorld) useEndingKeyLocked(a *Actor, hotbarSlot int, key *config.Item
 	flagsCopy := append([]string(nil), key.Flags...)
 	consumeOneItemStack(w, a, hotbarSlot, key)
 	actorIDs, userIDs, names := w.collectTeamWinnersLocked(a)
-	reason := fmt.Sprintf("「%s」启动了「%s」，成功解除常磐市幻境锁定！", a.Name, keyName)
+	reason := fmt.Sprintf("「%s」启动了「%s」，成功解除虚拟幻境锁定！", a.Name, keyName)
 	if len(names) > 1 {
 		reason = fmt.Sprintf("「%s」启动了「%s」，与队友（%s）共同解除幻境锁定！", a.Name, keyName, strings.Join(names, "、"))
 	}
@@ -361,7 +308,8 @@ func (w *SimWorld) useStrangeButtonLocked(a *Actor, hotbarSlot int, btn *config.
 			a.Player.Eliminated = true
 		}
 		w.spawnCorpseLocked(a)
-		w.broadcastGlobalLog("broadcast", fmt.Sprintf("【战况快报】「%s」按下了「%s」结果当场炸得粉身碎骨！", a.Name, btnName))
+		lw, lwSuffix := w.actorLastWordLocked(a)
+		w.broadcastTypedNewsLocked("death30", "kill", fmt.Sprintf("【战况快报】「%s」按下了「%s」结果当场炸得粉身碎骨！%s", a.Name, btnName, lwSuffix), lw)
 		w.triggerKillAndLastWordSpeechLocked(nil, a)
 		w.recountPlayersLocked()
 		w.checkSurvivalEndingLocked()
@@ -404,7 +352,7 @@ func (w *SimWorld) activateDuelModeLocked(a *Actor, hotbarSlot int, card *config
 	}
 	w.pushLog(a.ID, "combat", fmt.Sprintf("使用「%s」，成功开启【死斗模式】（%d 名战场 NPC 已撤离）！", cardName, removedNPCs))
 	msg := fmt.Sprintf("【死斗模式开启】「%s」使用了「%s」！所有 NPC 已撤离战场，禁止继续补充杂兵，幸存者决战开始！", a.Name, cardName)
-	w.broadcastGlobalLog("broadcast", msg)
+	w.broadcastTypedNewsLocked("duel", "area", msg, "")
 	w.broadcastChatEventLocked("chat_system", "", "", msg)
 
 	w.emitGameEventLocked(GameEvent{

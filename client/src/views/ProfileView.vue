@@ -7,7 +7,9 @@
     >
       <div class="text-xs grey">
         ACFUN大逃杀 2D ·
-        <span class="evergreen b">{{ mode === 'edit' ? '编辑账户资料' : '玩家资料与成就' }}</span>
+        <span class="evergreen b">
+          {{ mode === 'edit' ? '编辑账户资料' : (profile ? `调查员：${profile.user.displayName}` : '角色档案与成就') }}
+        </span>
       </div>
       <form class="flex flex-wrap items-center gap-1.5 text-xs" @submit.prevent="searchPlayerProfile">
         <span class="grey">查询玩家资料：</span>
@@ -49,7 +51,7 @@
           <tr><td class="b1">未登录通行证</td></tr>
           <tr>
             <td class="b3 py-6 space-y-3">
-              <div class="grey">请先在首页登录或注册账号查看个人档案，或在右上方输入玩家用户名公开查询。</div>
+              <div class="grey">请先在首页登录或注册账号查看角色档案，或在右上方输入玩家用户名公开查询。</div>
               <div class="flex justify-center gap-2">
                 <button type="button" class="b_button" @click="go('/')">返回登录</button>
                 <button type="button" class="b_button evergreen" @click="go('/register')">注册账号</button>
@@ -70,7 +72,7 @@
               </label>
               <label class="inline-flex items-center gap-1 cursor-pointer">
                 <input type="radio" :checked="uiTheme === 'neo'" @change="setUiTheme('neo')" />
-                <span :class="{ 'text-[#5eead4] b': uiTheme === 'neo' }">新版战术终端 (Neo)</span>
+                <span :class="{ 'text-[#5eead4] b': uiTheme === 'neo' }">新版调查卷宗 (Neo)</span>
               </label>
             </td>
           </tr>
@@ -357,11 +359,7 @@
     <!-- MODE 1: MAIN PROFILE & ACHIEVEMENTS (Legacy user_profile.htm)     -->
     <!-- ================================================================ -->
     <template v-else>
-      <div v-if="isNeoUi" class="space-y-1 text-center">
-        <div class="neo-eyebrow">PROFILE // OPERATIVE RECORD</div>
-        <h1 class="text-xl font-bold tracking-tight text-slate-100">玩家档案 · {{ profile.user.displayName }}</h1>
-      </div>
-      <div v-else class="subtitle !my-1">玩家档案 · {{ profile.user.displayName }}</div>
+      <div v-if="!isNeoUi" class="subtitle !my-1">玩家档案 · {{ profile.user.displayName }}</div>
 
       <!-- Legacy user_profile.htm Centered Top Summary Row -->
       <div
@@ -473,7 +471,7 @@
               <button
                 type="button"
                 class="b_button"
-                :class="{ '!border-[#98fb98] !text-[#98fb98]': lowerView === 'titles' }"
+                :class="{ 'dts-tab-active': lowerView === 'titles' }"
                 @click="lowerView = lowerView === 'titles' ? 'achievements' : 'titles'"
               >
                 头衔一览 ({{ unlockedTitleIds.size }}/{{ titlesCatalog.length }})
@@ -493,7 +491,7 @@
                 :class="uiTheme === 'classic' ? '!border-[#5eead4]/75 !text-[#5eead4]' : '!border-amber-400/60 !text-amber-200'"
                 @click="toggleUiTheme"
               >
-                {{ uiTheme === 'neo' ? '切换为经典旧版界面' : '✦ 切换新版战术终端' }}
+                {{ uiTheme === 'neo' ? '切换为经典旧版界面' : '✦ 切换新版调查卷宗' }}
               </button>
             </div>
           </div>
@@ -515,7 +513,7 @@
             <button
               type="button"
               class="b_button text-[11px]"
-              :class="{ '!border-[#98fb98] !text-[#98fb98] b': achCategoryFilter === 'all' }"
+              :class="{ 'dts-tab-active b': achCategoryFilter === 'all' }"
               @click="achCategoryFilter = 'all'"
             >
               全部显示
@@ -525,7 +523,7 @@
               :key="cat.key"
               type="button"
               class="b_button text-[11px]"
-              :class="{ '!border-[#98fb98] !text-[#98fb98] b': achCategoryFilter === cat.key }"
+              :class="{ 'dts-tab-active b': achCategoryFilter === cat.key }"
               @click="achCategoryFilter = cat.key"
             >
               {{ cat.name }}
@@ -833,7 +831,7 @@
             <button
               type="button"
               class="b_button text-[11px]"
-              :class="{ '!border-[#98fb98] !text-[#98fb98] b': titleFilter === 'all' }"
+              :class="{ 'dts-tab-active b': titleFilter === 'all' }"
               @click="titleFilter = 'all'"
             >
               全部头衔 ({{ titlesCatalog.length }})
@@ -841,7 +839,7 @@
             <button
               type="button"
               class="b_button text-[11px]"
-              :class="{ '!border-[#98fb98] !text-[#98fb98] b': titleFilter === 'unlocked' }"
+              :class="{ 'dts-tab-active b': titleFilter === 'unlocked' }"
               @click="titleFilter = 'unlocked'"
             >
               已解锁 ({{ unlockedTitleIds.size }})
@@ -849,7 +847,7 @@
             <button
               type="button"
               class="b_button text-[11px]"
-              :class="{ '!border-[#98fb98] !text-[#98fb98] b': titleFilter === 'bonus' }"
+              :class="{ 'dts-tab-active b': titleFilter === 'bonus' }"
               @click="titleFilter = 'bonus'"
             >
               含入场奖励
@@ -917,14 +915,17 @@
 <script setup lang="ts">
 import { computed, onMounted, ref, watch } from 'vue';
 import {
-  apiAchievementsCatalog,
   apiExchangeCredits,
   apiProfileByUsername,
   apiProfileMe,
   apiRefreshDailyChallenges,
   apiSaveProfile,
-  apiTitlesCatalog,
 } from '../game/api';
+import {
+  getAchievementsCatalog,
+  getTitlesCatalog,
+  invalidateAchievementsCatalogCache,
+} from '../game/configCache';
 import type {
   AchievementCategorySpec,
   AchievementSpec,
@@ -1348,8 +1349,8 @@ function resetEditForm(): void {
 async function loadCatalogs(): Promise<void> {
   try {
     const [tRes, aRes] = await Promise.all([
-      apiTitlesCatalog(),
-      apiAchievementsCatalog(props.token || undefined),
+      getTitlesCatalog(),
+      getAchievementsCatalog(props.token || undefined),
     ]);
     titlesCatalog.value = tRes.titles || [];
     achievementsList.value = aRes.achievements || [];
@@ -1497,6 +1498,7 @@ async function refreshDaily(): Promise<void> {
     if (profile.value) {
       profile.value.daily = res.daily;
     }
+    invalidateAchievementsCatalogCache();
   } catch (e: any) {
     dailyError.value = e?.message || '刷新每日挑战失败';
   } finally {

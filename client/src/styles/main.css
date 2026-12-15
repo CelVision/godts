@@ -127,6 +127,12 @@ body,
   cursor: not-allowed;
 }
 
+.dts-tab-active {
+  border-color: #98fb98 !important;
+  color: #98fb98 !important;
+  font-weight: bold;
+}
+
 .title {
   color: #cceafa;
   font-size: 30px;

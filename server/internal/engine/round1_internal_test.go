@@ -71,7 +71,7 @@ func TestNaturalTrapSpacingNpcImmunityAndMinesweeper(t *testing.T) {
 	}
 
 	// 3. Human holding U minesweeper gets 3.0m discovery radius and sweeps nearby traps cleanly
-	p.ClubID = 2 // unmatched U check
+	p.ClubID = 2      // unmatched U check
 	p.X, p.Y = px, py // 2.0m away -> unseen by 1.3m base, seen by 3.0m U detector
 	w.InventoryClearForTest(p)
 	p.Inventory = []config.ItemSpec{
@@ -666,17 +666,17 @@ func TestYGOSynchroOverlayMultiResultAndNameProc(t *testing.T) {
 		return tData.NewInstance()
 	}
 
-	tuner1 := mustTmpl("wep_wc01_1_b8618db6")    // 救世龙 ★1 (WC01, [M, s])
-	tuner2 := mustTmpl("wep_wc02_2_89ab81b1")    // 僵尸带菌者 ★2 (WC02, [p, s])
-	tuner3 := mustTmpl("wep_wc03_3_6d5ffb50")    // 盟军 次时代鸟人 ★3 (WC03, [w, s])
-	rose7 := mustTmpl("wep_wc07_7_9379c044")     // 黑蔷薇龙 ★7 (WC07)
-	cyDra5 := mustTmpl("wep_wc05_5_f9af5477")    // 「电子龙」 ★5 (WC05, [e, j])
-	redNova8F := mustTmpl("wep_wc_8_0120dcbe")   // 红莲魔龙 ★8 -仮 (WC, 0 star)
-	silverBox := mustTmpl("itm_p_55a261f8")      // 银白盒子 (p, [p, s], 0 star)
-	vamp5 := mustTmpl("wep_wc05_5_9994299f")     // 「吸血鬼领主」 ★5 (WC05)
+	tuner1 := mustTmpl("wep_wc01_1_b8618db6")  // 救世龙 ★1 (WC01, [M, s])
+	tuner2 := mustTmpl("wep_wc02_2_89ab81b1")  // 僵尸带菌者 ★2 (WC02, [p, s])
+	tuner3 := mustTmpl("wep_wc03_3_6d5ffb50")  // 盟军 次时代鸟人 ★3 (WC03, [w, s])
+	rose7 := mustTmpl("wep_wc07_7_9379c044")   // 黑蔷薇龙 ★7 (WC07)
+	cyDra5 := mustTmpl("wep_wc05_5_f9af5477")  // 「电子龙」 ★5 (WC05, [e, j])
+	redNova8F := mustTmpl("wep_wc_8_0120dcbe") // 红莲魔龙 ★8 -仮 (WC, 0 star)
+	silverBox := mustTmpl("itm_p_55a261f8")    // 银白盒子 (p, [p, s], 0 star)
+	vamp5 := mustTmpl("wep_wc05_5_9994299f")   // 「吸血鬼领主」 ★5 (WC05)
 	mat4 := mustTmpl("wep_wk04_3ad68eb2")      // 游戏王四星素材 (WK04, [J])
-	aura4 := mustTmpl("wep_wc04_4_39fef7a5")     // 凭依装着-艾莉娅 ★4 (WC04, ★4)
-	zombie4 := mustTmpl("wep_wc04_4_5b11f98d")   // 「僵尸之主」 ★4 (WC04, ★4)
+	aura4 := mustTmpl("wep_wc04_4_39fef7a5")   // 凭依装着-艾莉娅 ★4 (WC04, ★4)
+	zombie4 := mustTmpl("wep_wc04_4_5b11f98d") // 「僵尸之主」 ★4 (WC04, ★4)
 
 	// 1. Synchro Star 8 (鸟人 ★3 + 电子龙 ★5) yields 3 results (星尘龙 ★8 / 红莲魔龙 ★8 -仮 / 正义盟军 光明守望者 ★8 -仮)
 	syn8Cands := config.EvaluateMix(gd, []config.ItemSpec{tuner3, cyDra5})

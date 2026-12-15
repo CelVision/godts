@@ -1,6 +1,6 @@
 # Phase 6 武器子分类与模块化攻击系统设计方案书
 
-> **前置基础**：Phase 0~5 中央物品图鉴化（[server/data/items/weapons.json](../server/data/items/weapons.json)，共 **1,137** 个武器模板 / **33** 种 `kind`）  
+> **前置基础**：Phase 0~5 中央物品图鉴化（[server/data/items/weapons.json](../../server/data/items/weapons.json)，共 **1,137** 个武器模板 / **33** 种 `kind`）  
 > **草稿源**：[docs/weapon_subclass_inventory.md](./weapon_subclass_inventory.md)  
 > **设计原则**：未明确批注的武器（含复合系 `WCP`/`WKP`/`WGK`/`WCF`/`WDG`/`WFK`、`WB` 弓弩及各系未打标条目）统一维持对应主系的 **Placeholder 默认攻击方式**，不强行臆造规则。
 

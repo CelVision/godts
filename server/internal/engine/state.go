@@ -94,8 +94,14 @@ type MatchState struct {
 	DeadPlayers  int
 	PeakPlayers  int
 
-	HighDamage int
-	HighPlayer string
+	HighDamage        int
+	HighPlayer        string
+	TopPlayerKills    int
+	TopPlayerKiller   string
+	RedDefeated       bool
+	RedDefeatedBy     string
+	RedDefeatedTarget string
+	RedDefeatedMap    string
 
 	WinMode         int // 0=进行中, 1=全灭/全禁死, 2=最后幸存, 3=锁定解除, 4=无参战者, 5=核爆全灭, 6=GM中止, 7=幻境解离
 	EndingType      string
@@ -211,6 +217,12 @@ type PlayerRuntime struct {
 	HasPlayerKill      bool
 	KilledMinionOrSeed bool
 	UsedPoemOfRuin     bool
+	PlayerKills        int
+	Username           string
+	CareerLoaded       bool
+	CareerValidGames   int
+	CareerWinGames     int
+	CareerWinRatePct   float64
 	Disconnected       bool
 	AwayInLobby        bool
 	DisconnectLeftSec  float64

@@ -423,9 +423,9 @@ func addStackedChestItem(ch *Chest, it config.ItemSpec) {
 
 // spawnStageLootAndTrapsLocked replicates PHPDTS rs_game(16) map loot & map_99 distribution
 // with clear container vs ground separation:
-// - Per-map fixed items (map_XX) are stacked inside Large Chests (rare gear) & Small Chests (map supplies),
-//   preserving ground anchors such as Map 0 煤气罐 on the floor.
-// - Global random pool items (map_99) scatter directly on open ground across non-norandom_drop maps.
+//   - Per-map fixed items (map_XX) are stacked inside Large Chests (rare gear) & Small Chests (map supplies),
+//     preserving ground anchors such as Map 0 煤气罐 on the floor.
+//   - Global random pool items (map_99) scatter directly on open ground across non-norandom_drop maps.
 func (w *SimWorld) spawnStageLootAndTrapsLocked(stage int) {
 	noCoal := w.Match.GetFlag("nocoal")
 
@@ -807,14 +807,10 @@ func (w *SimWorld) MapsStatusSnapshot() []protocol.MapListEntry {
 		if mz == nil {
 			continue
 		}
-		pCnt, nCnt := 0, 0
+		nCnt := 0
 		for _, a := range w.actors {
-			if a.Alive && a.MapID == mid {
-				if a.IsBot {
-					nCnt++
-				} else {
-					pCnt++
-				}
+			if a.Alive && a.MapID == mid && a.IsBot {
+				nCnt++
 			}
 		}
 		out = append(out, protocol.MapListEntry{
@@ -827,7 +823,6 @@ func (w *SimWorld) MapsStatusSnapshot() []protocol.MapListEntry {
 			Restricted:     mz.Meta.Restricted,
 			NextRestricted: nextSet[mz.Meta.ID],
 			IsShop:         mz.Meta.IsShop,
-			PlayerCount:    pCnt,
 			NpcCount:       nCnt,
 		})
 	}

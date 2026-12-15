@@ -224,13 +224,8 @@ func (w *SimWorld) emitCombatSpeechLocked(speaker, partner *Actor, kind, text, c
 		}
 	}
 
-	if global && kind == "lastword" {
-		if mapName != "" {
-			w.broadcastGlobalLog("broadcast", fmt.Sprintf("【临终遗言 · %s】%s：「%s」", mapName, speaker.Name, text))
-		} else {
-			w.broadcastGlobalLog("broadcast", fmt.Sprintf("【临终遗言】%s：「%s」", speaker.Name, text))
-		}
-	}
+	// Global NPC/player death lastword speech bubbles are kept in-arena; the chat_lastword stream and
+	// inline lastword suffix on death news already record the quote without emitting a duplicate broadcast line.
 }
 
 func (w *SimWorld) pickLine(lines []string) string {

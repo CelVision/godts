@@ -1,9 +1,49 @@
-# Auto detect text files and perform LF normalization
+# Auto detect text files and force LF normalization on source/docs/configs
 * text=auto
+
+*.go text eol=lf
+*.ts text eol=lf
+*.tsx text eol=lf
+*.js text eol=lf
+*.mjs text eol=lf
+*.cjs text eol=lf
+*.vue text eol=lf
+*.css text eol=lf
+*.html text eol=lf
+*.json text eol=lf
+*.md text eol=lf
+*.sql text eol=lf
+*.yaml text eol=lf
+*.yml text eol=lf
+*.toml text eol=lf
 *.sh text eol=lf
+.gitignore text eol=lf
+.gitattributes text eol=lf
+.editorconfig text eol=lf
+Makefile text eol=lf
+Dockerfile text eol=lf
+
+*.ps1 text eol=crlf
 
 # Custom for Visual Studio
-*.cs     diff=csharp
+*.cs diff=csharp
+
+# Standard binary / media assets
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.gif binary
+*.webp binary
+*.ico binary
+*.mp3 binary
+*.ogg binary
+*.wav binary
+*.woff binary
+*.woff2 binary
+*.ttf binary
+*.db binary
+*.sqlite binary
+*.exe binary
 
 # Standard to msysgit
 *.doc	 diff=astextplain
@@ -14,5 +54,5 @@
 *.DOT  diff=astextplain
 *.pdf  diff=astextplain
 *.PDF	 diff=astextplain
-*.rtf	 diff=astextplain
-*.RTF	 diff=astextplain
+*.rtf  diff=astextplain
+*.RTF  diff=astextplain

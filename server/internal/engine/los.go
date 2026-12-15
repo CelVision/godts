@@ -75,8 +75,21 @@ func segmentHitsRectTorus(x1, y1, dx, dy float64, ob config.RectObstacle, tMin, 
 	return tMin <= tMax
 }
 
-func segmentBlockedByVisionWall(z *MapZone, x1, y1, x2, y2 float64) bool {
+func (z *MapZone) visionWalls() []config.RectObstacle {
 	if z == nil || len(z.Obstacles) == 0 {
+		return nil
+	}
+	head := &z.Obstacles[0]
+	sig := computeVisionWallsSig(z.Obstacles)
+	if !z.visionWallsReady || z.visionWallsSrcLen != len(z.Obstacles) || z.visionWallsSrcPtr != head || z.visionWallsSig != sig {
+		z.RebuildStaticCaches()
+	}
+	return z.VisionWalls
+}
+
+func segmentBlockedByVisionWall(z *MapZone, x1, y1, x2, y2 float64) bool {
+	walls := z.visionWalls()
+	if len(walls) == 0 {
 		return false
 	}
 	dx := WrapDelta(x2-x1, MapSize)
@@ -84,10 +97,7 @@ func segmentBlockedByVisionWall(z *MapZone, x1, y1, x2, y2 float64) bool {
 	if dx*dx+dy*dy < 1e-6 {
 		return false
 	}
-	for _, ob := range z.Obstacles {
-		if !obstacleBlocksVision(ob) {
-			continue
-		}
+	for _, ob := range walls {
 		if segmentHitsRectTorus(x1, y1, dx, dy, ob, 0.01, 0.99) {
 			return true
 		}
@@ -96,7 +106,8 @@ func segmentBlockedByVisionWall(z *MapZone, x1, y1, x2, y2 float64) bool {
 }
 
 func segmentBlockedByBlastWall(z *MapZone, x1, y1, x2, y2 float64) bool {
-	if z == nil || len(z.Obstacles) == 0 {
+	walls := z.visionWalls()
+	if len(walls) == 0 {
 		return false
 	}
 	dx := WrapDelta(x2-x1, MapSize)
@@ -104,10 +115,7 @@ func segmentBlockedByBlastWall(z *MapZone, x1, y1, x2, y2 float64) bool {
 	if dx*dx+dy*dy < 1e-6 {
 		return false
 	}
-	for _, ob := range z.Obstacles {
-		if !obstacleBlocksBlast(ob) {
-			continue
-		}
+	for _, ob := range walls {
 		if segmentHitsRectTorus(x1, y1, dx, dy, ob, 0.01, 0.99) {
 			return true
 		}

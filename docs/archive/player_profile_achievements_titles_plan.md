@@ -187,7 +187,7 @@ CREATE TABLE IF NOT EXISTS user_titles (
   3. `ProfileView.vue` 新增「成就图鉴（8 大分类筛选 + 阶段进度条）」与「每日挑战（3 格卡片 + 6 小时刷新倒计时）」。
 
 ### Phase 3：结局联动成就 + 合成日记 + 隐藏彩蛋 + 平衡向头衔入场效果
-- **目标**：与 `docs/victory_judge_and_endings_design.md` 闭环，补全高阶成就与娱乐入场效果。
+- **目标**：与 `docs/victory_judge_and_endings_design.md`（[victory_judge_and_endings_design.md](../victory_judge_and_endings_design.md)）闭环，补全高阶成就与娱乐入场效果。
 - **核心任务**：
   1. 待 `victory_judge` 接入 `end2/end3/end5/end7` 与 `duel` 后，接通结局成就（`16..19, 34, 202..207, 603, 604`）和合成日记（`35..48`）。
   2. 对照旧版隐藏成就（`501..505, 103`）接入对应物品/连击追踪标记，完成后在成就图鉴显形。

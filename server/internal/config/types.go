@@ -15,20 +15,20 @@ import (
 type ItemSpec struct {
 	WeaponClass string       `json:"weaponClass,omitempty"`
 	Barrage     *BarrageSpec `json:"barrage,omitempty"`
-	TemplateID string      `json:"templateId,omitempty"`
-	OriginName string      `json:"originName,omitempty"`
-	EnhanceLv  int         `json:"enhanceLv,omitempty"`
-	ItemID     string      `json:"itemId,omitempty"`
-	Name       string      `json:"name"`
-	Kind       string      `json:"kind"`
-	Effect     int         `json:"effect"`
-	Stack      int         `json:"stack"`
-	MaxStack   int         `json:"maxStack,omitempty"`
-	Flags      []string    `json:"flags,omitempty"`
-	Meta       string      `json:"meta,omitempty"`
-	FlagsMask  uint64      `json:"-"`
-	BehaviorID string      `json:"-"`
-	Params     *ItemParams `json:"-"`
+	TemplateID  string       `json:"templateId,omitempty"`
+	OriginName  string       `json:"originName,omitempty"`
+	EnhanceLv   int          `json:"enhanceLv,omitempty"`
+	ItemID      string       `json:"itemId,omitempty"`
+	Name        string       `json:"name"`
+	Kind        string       `json:"kind"`
+	Effect      int          `json:"effect"`
+	Stack       int          `json:"stack"`
+	MaxStack    int          `json:"maxStack,omitempty"`
+	Flags       []string     `json:"flags,omitempty"`
+	Meta        string       `json:"meta,omitempty"`
+	FlagsMask   uint64       `json:"-"`
+	BehaviorID  string       `json:"-"`
+	Params      *ItemParams  `json:"-"`
 
 	// Explicit field presence bits set during JSON unmarshaling of catalog refs.
 	hasName   bool
@@ -247,10 +247,10 @@ func (b *BarrageSpec) Clone() *BarrageSpec {
 // --- Maps ---
 
 type MapIndex struct {
-	Version string                    `json:"version"`
-	MapSize float64                   `json:"mapSizeMeters"`
-	MapIDs  []int                     `json:"mapIds"`
-	Summary map[int]MapSummaryEntry   `json:"summary"`
+	Version string                  `json:"version"`
+	MapSize float64                 `json:"mapSizeMeters"`
+	MapIDs  []int                   `json:"mapIds"`
+	Summary map[int]MapSummaryEntry `json:"summary"`
 }
 
 type MapSummaryEntry struct {
@@ -340,21 +340,21 @@ type NpcCatalog struct {
 }
 
 type NpcDef struct {
-	ID            int               `json:"id"`
-	TypeID        int               `json:"typeId"`
-	Name          string            `json:"name"`
-	Gender        string            `json:"gender,omitempty"`
-	Avatar        int               `json:"avatar"`
-	Club          int               `json:"club"`
-	Stats         NpcStats          `json:"stats"`
-	Proficiencies NpcProficiencies  `json:"proficiencies"`
-	AIProfile     NpcAIProfile      `json:"aiProfile"`
-	Equipment     NpcEquipment      `json:"equipment"`
-	Inventory     []ItemSpec        `json:"inventory,omitempty"`
-	Drops         []ItemSpec        `json:"drops,omitempty"`
-	ClubSkills    map[string]any    `json:"clubSkills,omitempty"`
-	EvolveTo      string            `json:"evolveTo,omitempty"`
-	Probability   float64           `json:"probability,omitempty"`
+	ID            int              `json:"id"`
+	TypeID        int              `json:"typeId"`
+	Name          string           `json:"name"`
+	Gender        string           `json:"gender,omitempty"`
+	Avatar        int              `json:"avatar"`
+	Club          int              `json:"club"`
+	Stats         NpcStats         `json:"stats"`
+	Proficiencies NpcProficiencies `json:"proficiencies"`
+	AIProfile     NpcAIProfile     `json:"aiProfile"`
+	Equipment     NpcEquipment     `json:"equipment"`
+	Inventory     []ItemSpec       `json:"inventory,omitempty"`
+	Drops         []ItemSpec       `json:"drops,omitempty"`
+	ClubSkills    map[string]any   `json:"clubSkills,omitempty"`
+	EvolveTo      string           `json:"evolveTo,omitempty"`
+	Probability   float64          `json:"probability,omitempty"`
 }
 
 type NpcStats struct {
@@ -402,10 +402,10 @@ type NpcEquipment struct {
 // --- Spawn Rules ---
 
 type SpawnRules struct {
-	Version         string                     `json:"version"`
-	GameMapsMode    *GameMapsMode              `json:"gameMapsMode,omitempty"`
-	Rules           []NpcSpawnRule             `json:"rules"`
-	SubMapOverrides map[int]map[string][]int   `json:"subMapOverrides,omitempty"`
+	Version         string                   `json:"version"`
+	GameMapsMode    *GameMapsMode            `json:"gameMapsMode,omitempty"`
+	Rules           []NpcSpawnRule           `json:"rules"`
+	SubMapOverrides map[int]map[string][]int `json:"subMapOverrides,omitempty"`
 }
 
 type GameMapsMode struct {
@@ -427,8 +427,8 @@ type NpcSpawnRule struct {
 // --- Recipes, Shops, Loot Pools, Special Craft, Sets, Audio ---
 
 type RecipesCatalog struct {
-	Version string       `json:"version"`
-	Recipes []RecipeDef  `json:"recipes"`
+	Version string      `json:"version"`
+	Recipes []RecipeDef `json:"recipes"`
 }
 
 type RecipeDef struct {
@@ -590,8 +590,8 @@ type StanceCfg struct {
 }
 
 type WeaponActionsCatalog struct {
-	Version  string                       `json:"version"`
-	Profiles map[string]WeaponActionSpec  `json:"profiles"`
+	Version  string                      `json:"version"`
+	Profiles map[string]WeaponActionSpec `json:"profiles"`
 }
 
 type WeaponActionSpec struct {
@@ -618,34 +618,34 @@ type WeaponActionSpec struct {
 	MoveSpeedMult    float64 `json:"moveSpeedMult,omitempty"`
 	VulnMult         float64 `json:"vulnMult,omitempty"`
 	ScopeFogRadiusM  float64 `json:"scopeFogRadiusM,omitempty"`
-	Kind           string  `json:"kind"`
-	Name           string  `json:"name"`
-	Category       string  `json:"category"` // "melee" | "wave" | "lob" | "projectile" | "hitscan" | "trap"
-	RangeM         float64 `json:"rangeM"`
-	WidthM         float64 `json:"widthM,omitempty"`
-	ArcDeg         float64 `json:"arcDeg,omitempty"`
-	WindupSec      float64 `json:"windupSec"`
-	ActiveSec      float64 `json:"activeSec"`
-	RecoverySec    float64 `json:"recoverySec"`
-	ComboSteps     int     `json:"comboSteps,omitempty"`
-	ComboWindowSec float64 `json:"comboWindowSec,omitempty"`
-	ProjectileMps  float64 `json:"projectileMps,omitempty"`
-	HomingDegPerS  float64 `json:"homingDegPerSec,omitempty"`
-	MagazineSize   int     `json:"magazineSize,omitempty"`
-	ReloadSec      float64 `json:"reloadSec,omitempty"`
-	FuseDelaySec   float64 `json:"fuseDelaySec,omitempty"`
-	BlastRadiusM   float64 `json:"blastRadiusM,omitempty"`
-	BaseMaxMines   int     `json:"baseMaxMines,omitempty"`
-	StaminaCost    int     `json:"staminaCost"`
+	Kind             string  `json:"kind"`
+	Name             string  `json:"name"`
+	Category         string  `json:"category"` // "melee" | "wave" | "lob" | "projectile" | "hitscan" | "trap"
+	RangeM           float64 `json:"rangeM"`
+	WidthM           float64 `json:"widthM,omitempty"`
+	ArcDeg           float64 `json:"arcDeg,omitempty"`
+	WindupSec        float64 `json:"windupSec"`
+	ActiveSec        float64 `json:"activeSec"`
+	RecoverySec      float64 `json:"recoverySec"`
+	ComboSteps       int     `json:"comboSteps,omitempty"`
+	ComboWindowSec   float64 `json:"comboWindowSec,omitempty"`
+	ProjectileMps    float64 `json:"projectileMps,omitempty"`
+	HomingDegPerS    float64 `json:"homingDegPerSec,omitempty"`
+	MagazineSize     int     `json:"magazineSize,omitempty"`
+	ReloadSec        float64 `json:"reloadSec,omitempty"`
+	FuseDelaySec     float64 `json:"fuseDelaySec,omitempty"`
+	BlastRadiusM     float64 `json:"blastRadiusM,omitempty"`
+	BaseMaxMines     int     `json:"baseMaxMines,omitempty"`
+	StaminaCost      int     `json:"staminaCost"`
 }
 
 type ClubsBase6Catalog struct {
-	Version          string             `json:"version"`
-	BaseMoveSpeedMps float64            `json:"baseMoveSpeedMps"`
-	MapSizeMeters    float64            `json:"mapSizeMeters"`
-	UniversalSkills  []UniversalSkill   `json:"universalSkills"`
-	Counters         map[string]string  `json:"counters"`
-	Clubs            []ClubSpec         `json:"clubs"`
+	Version          string            `json:"version"`
+	BaseMoveSpeedMps float64           `json:"baseMoveSpeedMps"`
+	MapSizeMeters    float64           `json:"mapSizeMeters"`
+	UniversalSkills  []UniversalSkill  `json:"universalSkills"`
+	Counters         map[string]string `json:"counters"`
+	Clubs            []ClubSpec        `json:"clubs"`
 }
 
 type UniversalSkill struct {
@@ -740,19 +740,19 @@ type ClubSkillSpec struct {
 }
 
 type ItemsBehaviorCatalog struct {
-	Version    string                    `json:"version"`
-	Rules      map[string]ItemBehavior   `json:"rules"`
+	Version string                  `json:"version"`
+	Rules   map[string]ItemBehavior `json:"rules"`
 }
 
 type ItemBehavior struct {
-	Key            string  `json:"key"`
-	KindPrefix     string  `json:"kindPrefix"`
-	Name           string  `json:"name"`
-	ActionMode     string  `json:"actionMode"` // "channel_consume" | "deploy_trap" | "toggle_panel" | "scan_pulse"
-	ChannelSec     float64 `json:"channelSec"`
-	MoveCancels    bool    `json:"moveCancels"`
-	DamageCancels  bool    `json:"damageCancels"`
-	EffectSummary  string  `json:"effectSummary"`
+	Key           string  `json:"key"`
+	KindPrefix    string  `json:"kindPrefix"`
+	Name          string  `json:"name"`
+	ActionMode    string  `json:"actionMode"` // "channel_consume" | "deploy_trap" | "toggle_panel" | "scan_pulse"
+	ChannelSec    float64 `json:"channelSec"`
+	MoveCancels   bool    `json:"moveCancels"`
+	DamageCancels bool    `json:"damageCancels"`
+	EffectSummary string  `json:"effectSummary"`
 }
 
 type StoryLine struct {
@@ -885,24 +885,24 @@ type GameData struct {
 	WhereUsed       map[string][]ItemUsageRef
 	Health          CatalogHealthReport
 
-	MapIndex       MapIndex
-	Maps           []MapDef
-	MapsByID       map[int]*MapDef
-	NPCs           NpcCatalog
-	NPCsByID       map[int]*NpcDef
-	SpawnRules     SpawnRules
-	Recipes        RecipesCatalog
-	Shops          ShopCatalog
-	LootPools      LootPoolsCatalog
-	SpecialCraft   SpecialCraftCatalog
-	SetItems       SetItemsCatalog
-	Audio          AudioCatalog
-	CombatMath     CombatMath
-	Weapons        WeaponActionsCatalog
-	Clubs          ClubsBase6Catalog
-	ClubsByID      map[int]*ClubSpec
-	ClubSkillsByID map[int]map[string]*ClubTreeSkill
-	Items          ItemsBehaviorCatalog
+	MapIndex         MapIndex
+	Maps             []MapDef
+	MapsByID         map[int]*MapDef
+	NPCs             NpcCatalog
+	NPCsByID         map[int]*NpcDef
+	SpawnRules       SpawnRules
+	Recipes          RecipesCatalog
+	Shops            ShopCatalog
+	LootPools        LootPoolsCatalog
+	SpecialCraft     SpecialCraftCatalog
+	SetItems         SetItemsCatalog
+	Audio            AudioCatalog
+	CombatMath       CombatMath
+	Weapons          WeaponActionsCatalog
+	Clubs            ClubsBase6Catalog
+	ClubsByID        map[int]*ClubSpec
+	ClubSkillsByID   map[int]map[string]*ClubTreeSkill
+	Items            ItemsBehaviorCatalog
 	Dialogues        DialoguesFile
 	NpcChatByKey     map[string]*NpcChatProfile
 	Titles           TitlesFile

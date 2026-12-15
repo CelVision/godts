@@ -12,6 +12,7 @@ import (
 	"unicode/utf8"
 
 	"dts2d/internal/config"
+	"dts2d/internal/protocol"
 	"dts2d/internal/store"
 )
 
@@ -39,22 +40,24 @@ func truncateRunes(s string, maxRunes int) string {
 
 func (s *Server) handleConfigTitles(w http.ResponseWriter, r *http.Request) {
 	if r.Method != http.MethodGet {
-		writeJSON(w, http.StatusMethodNotAllowed, map[string]any{"error": "method not allowed"})
+		writeError(w, http.StatusMethodNotAllowed, "method not allowed")
 		return
 	}
 	gd := s.currentGameData()
-	writeJSON(w, http.StatusOK, gd.Titles)
+	s.writeStaticConfigJSON(w, r, "titles", gd.Titles)
 }
 
 func (s *Server) handleConfigAchievements(w http.ResponseWriter, r *http.Request) {
 	if r.Method != http.MethodGet {
-		writeJSON(w, http.StatusMethodNotAllowed, map[string]any{"error": "method not allowed"})
+		writeError(w, http.StatusMethodNotAllowed, "method not allowed")
 		return
 	}
 	gd := s.currentGameData()
 	unlockedHidden := make(map[int]bool)
+	hasAuth := false
 	if s.Store != nil && s.Auth != nil {
 		if u, err := s.Auth.ExtractUser(r); err == nil && u != nil {
+			hasAuth = true
 			if recs, err := s.Store.ListUserAchievements(r.Context(), u.ID); err == nil {
 				for _, rec := range recs {
 					if rec.Stage > 0 {
@@ -73,6 +76,11 @@ func (s *Server) handleConfigAchievements(w http.ResponseWriter, r *http.Request
 		filtered = append(filtered, a)
 	}
 	resp.Achievements = filtered
+	if !hasAuth {
+		s.writeStaticConfigJSON(w, r, "achievements-anon", resp)
+		return
+	}
+	w.Header().Set("Cache-Control", "private, no-cache")
 	writeJSON(w, http.StatusOK, resp)
 }
 
@@ -83,7 +91,7 @@ func (s *Server) handleProfileRoot(w http.ResponseWriter, r *http.Request) {
 	case http.MethodPut, http.MethodPost:
 		s.saveProfileFromRequest(w, r)
 	default:
-		writeJSON(w, http.StatusMethodNotAllowed, map[string]any{"error": "method not allowed"})
+		writeError(w, http.StatusMethodNotAllowed, "method not allowed")
 	}
 }
 
@@ -96,7 +104,7 @@ func (s *Server) handleProfileDispatch(w http.ResponseWriter, r *http.Request) {
 			return
 		}
 		if r.Method != http.MethodGet {
-			writeJSON(w, http.StatusMethodNotAllowed, map[string]any{"error": "method not allowed"})
+			writeError(w, http.StatusMethodNotAllowed, "method not allowed")
 			return
 		}
 		s.handleProfileMe(w, r)
@@ -108,24 +116,24 @@ func (s *Server) handleProfileDispatch(w http.ResponseWriter, r *http.Request) {
 		s.handleSettleRewards(w, r)
 	default:
 		if strings.Contains(sub, "/") {
-			writeJSON(w, http.StatusNotFound, map[string]any{"error": "未知档案接口"})
+			writeError(w, http.StatusNotFound, "未知档案接口")
 			return
 		}
 		if r.Method != http.MethodGet {
-			writeJSON(w, http.StatusMethodNotAllowed, map[string]any{"error": "method not allowed"})
+			writeError(w, http.StatusMethodNotAllowed, "method not allowed")
 			return
 		}
 		if s.Store == nil {
-			writeJSON(w, http.StatusServiceUnavailable, map[string]any{"error": "store unavailable"})
+			writeError(w, http.StatusServiceUnavailable, "store unavailable")
 			return
 		}
 		target, err := s.Store.GetUserByUsername(r.Context(), sub)
 		if err != nil {
 			if errors.Is(err, sql.ErrNoRows) {
-				writeJSON(w, http.StatusNotFound, map[string]any{"error": "找不到该玩家账号"})
+				writeError(w, http.StatusNotFound, "找不到该玩家账号")
 				return
 			}
-			writeJSON(w, http.StatusInternalServerError, map[string]any{"error": "查询玩家档案失败"})
+			writeError(w, http.StatusInternalServerError, "查询玩家档案失败")
 			return
 		}
 		isSelf := false
@@ -136,7 +144,7 @@ func (s *Server) handleProfileDispatch(w http.ResponseWriter, r *http.Request) {
 		}
 		payload, err := s.buildProfilePayload(r.Context(), target, isSelf)
 		if err != nil {
-			writeJSON(w, http.StatusInternalServerError, map[string]any{"error": "读取玩家档案失败"})
+			writeError(w, http.StatusInternalServerError, "读取玩家档案失败")
 			return
 		}
 		writeJSON(w, http.StatusOK, payload)
@@ -145,27 +153,29 @@ func (s *Server) handleProfileDispatch(w http.ResponseWriter, r *http.Request) {
 
 func (s *Server) handleProfileMe(w http.ResponseWriter, r *http.Request) {
 	if r.Method != http.MethodGet {
-		writeJSON(w, http.StatusMethodNotAllowed, map[string]any{"error": "method not allowed"})
+		writeError(w, http.StatusMethodNotAllowed, "method not allowed")
 		return
 	}
 	if s.Auth == nil || s.Store == nil {
-		writeJSON(w, http.StatusServiceUnavailable, map[string]any{"error": "auth unavailable"})
+		writeError(w, http.StatusServiceUnavailable, "auth unavailable")
 		return
 	}
 	user, err := s.Auth.ExtractUser(r)
 	if err != nil {
-		writeJSON(w, http.StatusUnauthorized, map[string]any{"error": "未登录或令牌已失效"})
+		writeError(w, http.StatusUnauthorized, "未登录或令牌已失效")
 		return
 	}
 	payload, err := s.buildProfilePayload(r.Context(), user, true)
 	if err != nil {
-		writeJSON(w, http.StatusInternalServerError, map[string]any{"error": "读取玩家档案失败"})
+		writeError(w, http.StatusInternalServerError, "读取玩家档案失败")
 		return
 	}
 	writeJSON(w, http.StatusOK, payload)
 }
 
-func (s *Server) buildProfilePayload(ctx context.Context, user *store.User, isSelf bool) (map[string]any, error) {
+type lobbyProfileResponse = protocol.ProfileResponse[*store.User, store.UserCareerStats, store.UserMatchRecord, store.UserTitleRecord, *config.TitleSpec, store.UserAchievementRecord, DailyChallengeState, store.UserRewardLog]
+
+func (s *Server) buildProfilePayload(ctx context.Context, user *store.User, isSelf bool) (*lobbyProfileResponse, error) {
 	gd := s.currentGameData()
 	stats, err := s.Store.GetUserCareerStats(ctx, user.ID)
 	if err != nil {
@@ -219,23 +229,24 @@ func (s *Server) buildProfilePayload(ctx context.Context, user *store.User, isSe
 		title2qiegao = 50
 	}
 
-	payload := map[string]any{
-		"user":           user,
-		"isSelf":         isSelf,
-		"stats":          stats,
-		"recentMatches":  recent,
-		"activeTitle":    activeTitle,
-		"unlockedTitles": titles,
-		"achievements":   visibleAchs,
-		"daily":          dailyState,
-		"title2qiegao":   title2qiegao,
+	payload := &lobbyProfileResponse{
+		User:           user,
+		IsSelf:         isSelf,
+		Stats:          stats,
+		RecentMatches:  recent,
+		ActiveTitle:    activeTitle,
+		UnlockedTitles: titles,
+		Achievements:   visibleAchs,
+		Daily:          dailyState,
+		Title2Qiegao:   title2qiegao,
 	}
 	if isSelf {
 		logs, err := s.Store.ListUserRewardLogs(ctx, user.ID, 20)
 		if err == nil {
-			payload["rewardLogs"] = logs
+			payload.RewardLogs = &logs
 		} else {
-			payload["rewardLogs"] = []store.UserRewardLog{}
+			empty := []store.UserRewardLog{}
+			payload.RewardLogs = &empty
 		}
 	}
 	return payload, nil
@@ -269,12 +280,12 @@ func computeDailyState(rawJSON string, refreshHours int, nowUnix int64) DailyCha
 
 func (s *Server) saveProfileFromRequest(w http.ResponseWriter, r *http.Request) {
 	if r.Method != http.MethodPost && r.Method != http.MethodPut {
-		writeJSON(w, http.StatusMethodNotAllowed, map[string]any{"error": "method not allowed"})
+		writeError(w, http.StatusMethodNotAllowed, "method not allowed")
 		return
 	}
 	user, err := s.Auth.ExtractUser(r)
 	if err != nil {
-		writeJSON(w, http.StatusUnauthorized, map[string]any{"error": "未登录或令牌已失效"})
+		writeError(w, http.StatusUnauthorized, "未登录或令牌已失效")
 		return
 	}
 	var req struct {
@@ -289,7 +300,7 @@ func (s *Server) saveProfileFromRequest(w http.ResponseWriter, r *http.Request) 
 		NewPassword   string  `json:"newPassword"`
 	}
 	if err := json.NewDecoder(r.Body).Decode(&req); err != nil {
-		writeJSON(w, http.StatusBadRequest, map[string]any{"error": "请求格式错误"})
+		writeError(w, http.StatusBadRequest, "请求格式错误")
 		return
 	}
 
@@ -340,7 +351,7 @@ func (s *Server) saveProfileFromRequest(w http.ResponseWriter, r *http.Request) 
 		if tid != 0 {
 			unlocked, err := s.Store.ListUserTitles(r.Context(), user.ID)
 			if err != nil {
-				writeJSON(w, http.StatusInternalServerError, map[string]any{"error": "校验头衔权限失败"})
+				writeError(w, http.StatusInternalServerError, "校验头衔权限失败")
 				return
 			}
 			owned := false
@@ -351,7 +362,7 @@ func (s *Server) saveProfileFromRequest(w http.ResponseWriter, r *http.Request) 
 				}
 			}
 			if !owned {
-				writeJSON(w, http.StatusForbidden, map[string]any{"error": "尚未解锁该头衔，无法佩戴"})
+				writeError(w, http.StatusForbidden, "尚未解锁该头衔，无法佩戴")
 				return
 			}
 		}
@@ -360,61 +371,61 @@ func (s *Server) saveProfileFromRequest(w http.ResponseWriter, r *http.Request) 
 
 	if req.NewPassword != "" {
 		if !VerifyPassword(req.OldPassword, user.PasswordHash) {
-			writeJSON(w, http.StatusBadRequest, map[string]any{"error": "原密码校验失败"})
+			writeError(w, http.StatusBadRequest, "原密码校验失败")
 			return
 		}
 		if len(req.NewPassword) < 4 || len(req.NewPassword) > 72 {
-			writeJSON(w, http.StatusBadRequest, map[string]any{"error": "新密码长度需在 4~72 位之间"})
+			writeError(w, http.StatusBadRequest, "新密码长度需在 4~72 位之间")
 			return
 		}
 		hash, err := HashPassword(req.NewPassword)
 		if err != nil {
-			writeJSON(w, http.StatusInternalServerError, map[string]any{"error": "新密码加密失败"})
+			writeError(w, http.StatusInternalServerError, "新密码加密失败")
 			return
 		}
 		upd.PasswordHash = hash
 	}
 
 	if err := s.Store.UpdateUserProfileFull(r.Context(), user.ID, upd); err != nil {
-		writeJSON(w, http.StatusInternalServerError, map[string]any{"error": "保存资料失败"})
+		writeError(w, http.StatusInternalServerError, "保存资料失败")
 		return
 	}
 	updated, err := s.Store.GetUserByID(r.Context(), user.ID)
 	if err != nil {
-		writeJSON(w, http.StatusInternalServerError, map[string]any{"error": "读取更新资料失败"})
+		writeError(w, http.StatusInternalServerError, "读取更新资料失败")
 		return
 	}
 	activeTitle := s.currentGameData().TitlesByID[updated.ActiveTitleID]
 	if activeTitle == nil {
 		activeTitle = s.currentGameData().TitlesByID[0]
 	}
-	writeJSON(w, http.StatusOK, map[string]any{
-		"user":        updated,
-		"activeTitle": activeTitle,
+	writeJSON(w, http.StatusOK, protocol.ProfileUpdateResponse[*store.User, *config.TitleSpec]{
+		User:        updated,
+		ActiveTitle: activeTitle,
 	})
 }
 
 func (s *Server) handleRefreshDaily(w http.ResponseWriter, r *http.Request) {
 	if r.Method != http.MethodPost {
-		writeJSON(w, http.StatusMethodNotAllowed, map[string]any{"error": "method not allowed"})
+		writeError(w, http.StatusMethodNotAllowed, "method not allowed")
 		return
 	}
 	if s.Auth == nil || s.Store == nil {
-		writeJSON(w, http.StatusServiceUnavailable, map[string]any{"error": "auth unavailable"})
+		writeError(w, http.StatusServiceUnavailable, "auth unavailable")
 		return
 	}
 	user, err := s.Auth.ExtractUser(r)
 	if err != nil {
-		writeJSON(w, http.StatusUnauthorized, map[string]any{"error": "未登录或令牌已失效"})
+		writeError(w, http.StatusUnauthorized, "未登录或令牌已失效")
 		return
 	}
 	gd := s.currentGameData()
 	nowUnix := time.Now().Unix()
 	curDaily := computeDailyState(user.DailyJSON, gd.Achievements.DailyRefreshHours, nowUnix)
 	if !curDaily.CanRefresh {
-		writeJSON(w, http.StatusTooManyRequests, map[string]any{
-			"error": "每日挑战刷新尚在冷却中，请稍后再试",
-			"daily": curDaily,
+		writeJSON(w, http.StatusTooManyRequests, protocol.DailyRefreshErrorResponse[DailyChallengeState]{
+			Error: "每日挑战刷新尚在冷却中，请稍后再试",
+			Daily: curDaily,
 		})
 		return
 	}
@@ -426,7 +437,7 @@ func (s *Server) handleRefreshDaily(w http.ResponseWriter, r *http.Request) {
 		}
 	}
 	if len(dailyPool) == 0 {
-		writeJSON(w, http.StatusInternalServerError, map[string]any{"error": "每日挑战目录未配置"})
+		writeError(w, http.StatusInternalServerError, "每日挑战目录未配置")
 		return
 	}
 	// Clear prior daily achievement rows cleanly before drawing a new set.
@@ -446,11 +457,11 @@ func (s *Server) handleRefreshDaily(w http.ResponseWriter, r *http.Request) {
 		AchIDs:      picked,
 	})
 	if err := s.Store.UpdateUserDailyJSON(r.Context(), user.ID, string(rawBytes)); err != nil {
-		writeJSON(w, http.StatusInternalServerError, map[string]any{"error": "刷新每日挑战失败"})
+		writeError(w, http.StatusInternalServerError, "刷新每日挑战失败")
 		return
 	}
 	nextDaily := computeDailyState(string(rawBytes), gd.Achievements.DailyRefreshHours, nowUnix)
-	writeJSON(w, http.StatusOK, map[string]any{
-		"daily": nextDaily,
+	writeJSON(w, http.StatusOK, protocol.DailyResponse[DailyChallengeState]{
+		Daily: nextDaily,
 	})
 }

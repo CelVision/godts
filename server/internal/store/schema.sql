@@ -79,3 +79,36 @@ CREATE TABLE IF NOT EXISTS match_participants (
     is_winner     INTEGER NOT NULL DEFAULT 0,
     PRIMARY KEY (match_id, user_id)
 );
+
+CREATE TABLE IF NOT EXISTS messages (
+    id          INTEGER PRIMARY KEY AUTOINCREMENT,
+    sender_uid  INTEGER NOT NULL DEFAULT 0,
+    sender_name TEXT NOT NULL DEFAULT '系统',
+    receiver_id INTEGER NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+    title       TEXT NOT NULL,
+    content     TEXT NOT NULL DEFAULT '',
+    enclosure   TEXT NOT NULL DEFAULT '',
+    is_read     INTEGER NOT NULL DEFAULT 0,
+    is_claimed  INTEGER NOT NULL DEFAULT 0,
+    created_at  DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP
+);
+
+CREATE INDEX IF NOT EXISTS idx_messages_receiver ON messages(receiver_id, id DESC);
+CREATE INDEX IF NOT EXISTS idx_messages_unread ON messages(receiver_id, is_read);
+
+CREATE TABLE IF NOT EXISTS del_messages (
+    id          INTEGER PRIMARY KEY AUTOINCREMENT,
+    orig_id     INTEGER NOT NULL,
+    sender_uid  INTEGER NOT NULL DEFAULT 0,
+    sender_name TEXT NOT NULL DEFAULT '系统',
+    receiver_id INTEGER NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+    title       TEXT NOT NULL,
+    content     TEXT NOT NULL DEFAULT '',
+    enclosure   TEXT NOT NULL DEFAULT '',
+    is_read     INTEGER NOT NULL DEFAULT 0,
+    is_claimed  INTEGER NOT NULL DEFAULT 0,
+    created_at  DATETIME NOT NULL,
+    deleted_at  DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP
+);
+
+CREATE INDEX IF NOT EXISTS idx_del_messages_receiver ON del_messages(receiver_id, id DESC);

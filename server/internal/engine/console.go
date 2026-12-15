@@ -71,7 +71,7 @@ func (w *SimWorld) ConsoleChangeWeather(actorID uint64, weatherID int) {
 	msg := fmt.Sprintf("※ 反馈：已将战场天气转变为【%s】。（维持该效果占用了 1 条信道，剩余 %d/%d）", wName, w.Match.ConsoleAPI, w.Match.ConsoleAPIMax)
 	a.Player.ConsoleLastResult = msg
 	w.pushLog(actorID, "system", msg)
-	w.broadcastGlobalLog("broadcast", fmt.Sprintf("【控制模块 · 气象覆写】「%s」通过子面板终端将战场天气改写为【%s】！", a.Name, wName))
+	w.broadcastTypedNewsLocked("csl_wthchange", "item", fmt.Sprintf("【控制模块 · 气象覆写】「%s」通过子面板终端将战场天气改写为【%s】！", a.Name, wName), "")
 }
 
 func (w *SimWorld) ConsoleSearch(actorID uint64, kind int, query string, npcType int) {
@@ -356,7 +356,7 @@ func (w *SimWorld) ConsoleAreaControl(actorID uint64, action string) {
 		msg := "※ 反馈：控制模块权限已直接覆盖禁区锁——全图全部禁区现已解除（0 信道）！"
 		a.Player.ConsoleLastResult = msg
 		w.pushLog(actorID, "system", msg)
-		w.broadcastGlobalLog("broadcast", fmt.Sprintf("【控制模块 · 禁区解封】「%s」通过子面板指令解除了全部禁区封锁！", a.Name))
+		w.broadcastTypedNewsLocked("csl_hack", "area", fmt.Sprintf("【控制模块 · 禁区解封】「%s」通过子面板指令解除了全部禁区封锁！", a.Name), "")
 		w.storyPutChatLocked("hack")
 
 	case "addarea":
@@ -377,7 +377,7 @@ func (w *SimWorld) ConsoleAreaControl(actorID uint64, action string) {
 		msg := fmt.Sprintf("※ 反馈：已将下回禁区到来时间缩短至 5 秒后！（消耗 1 条信道，剩余 %d/%d）", w.Match.ConsoleAPI, w.Match.ConsoleAPIMax)
 		a.Player.ConsoleLastResult = msg
 		w.pushLog(actorID, "system", msg)
-		w.broadcastGlobalLog("broadcast", fmt.Sprintf("【控制模块 · 禁区加速】「%s」篡改了系统时序，下回禁区将在 5 秒后强制推进！", a.Name))
+		w.broadcastTypedNewsLocked("csl_addarea", "area", fmt.Sprintf("【控制模块 · 禁区加速】「%s」篡改了系统时序，下回禁区将在 5 秒后强制推进！", a.Name), "")
 
 	default:
 		msg := "※ 警告：提交了无效的禁区控制指令。"

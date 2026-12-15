@@ -321,7 +321,7 @@ func TestPhase6WPSubclassesAndWKSubclasses(t *testing.T) {
 		wK.Step(st)
 	}
 	setEquippedWeaponP6(wK, aK, equipCatalogItemP6(t, gd, "『王国之键』", "WK")) // wk_sword 180 deg
-	bSide := spawnDummyActorP6(wK, "sideTarget", 1, 20.15, 21.6, 5000) // ~85 deg lateral inside 180 deg half-circle (outside 105 deg blade)
+	bSide := spawnDummyActorP6(wK, "sideTarget", 1, 20.15, 21.6, 5000)     // ~85 deg lateral inside 180 deg half-circle (outside 105 deg blade)
 	wK.SetInput(aK.ID, protocol.InputFrame{AimYaw: 0, ActionBit: protocol.ActionAttack})
 	wK.Step(41)
 	swordCD := aK.AttackCD

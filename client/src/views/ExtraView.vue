@@ -1,11 +1,7 @@
 <template>
   <div :class="isNeoUi ? 'mx-auto max-w-[860px] space-y-4 neo-card p-4 sm:p-5' : 'mx-auto max-w-[820px] space-y-4'">
     <template v-if="mode === 'vnworld'">
-      <div v-if="isNeoUi" class="space-y-1">
-        <div class="neo-eyebrow">STORY // VN WORLD</div>
-        <h1 class="text-xl font-bold tracking-tight text-slate-100">虚拟幻境 · 空想梦境剧情大厅</h1>
-      </div>
-      <div v-else class="subtitle">虚拟幻境 · 空想梦境剧情大厅</div>
+      <div v-if="!isNeoUi" class="subtitle">虚拟幻境 · 空想梦境剧情大厅</div>
       <div class="overflow-x-auto">
         <table class="dts-table w-full">
           <tbody>
@@ -28,11 +24,7 @@
     </template>
 
     <template v-else>
-      <div v-if="isNeoUi" class="space-y-1">
-        <div class="neo-eyebrow">ARCHIVE // REPLAYS</div>
-        <h1 class="text-xl font-bold tracking-tight text-slate-100">战局录像回放档案馆</h1>
-      </div>
-      <div v-else class="subtitle">战局录像回放档案馆</div>
+      <div v-if="!isNeoUi" class="subtitle">战局录像回放档案馆</div>
       <div class="overflow-x-auto">
         <table class="dts-table w-full">
           <tbody>

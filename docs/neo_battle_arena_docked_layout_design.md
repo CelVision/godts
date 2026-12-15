@@ -2,7 +2,7 @@
 
 > 文档状态：**方案 B 瘦身迭代已实施**（面向 `client/` Neo 风格战斗界面，兼顾零遮挡外框与高画布占比）  
 > 适用范围：统一收口并设计于 **Neo 风格前端（`isNeoUi === true`）**；传统风格前端（`classic`）保持现有布局与交互不变。  
-> 关联文档：[frontend_layout_ui_review.md](file:///c:/inetpub/wwwroot/docs/frontend_layout_ui_review.md)
+> 关联文档：[frontend_layout_ui_review.md](./archive/frontend_layout_ui_review.md)
 
 ## 0. 方案 B 瘦身与视觉聚焦迭代记录（当前实装版本）
 
@@ -49,7 +49,7 @@
 4. **传统模式零回归、功能单源不漂移**：
    - `classic`（`isNeoUi === false`）保留原全屏画布 + 悬浮 HUD + 抽屉式 `RightMenu`，不破坏老玩家习惯；
    - `neo` 与 `classic` 共享同一套游戏会话状态（WebSocket / 预测器 / PixiJS 渲染器 / 拖拽引擎）以及同一套右侧功能页体（通过 `RightMenu` 支持 `mode="drawer" | "docked"`），杜绝后续接口或玩法更新时 Neo 再次落后。
-5. **延续可读性与层级规范**：严格继承 [frontend_layout_ui_review.md](file:///c:/inetpub/wwwroot/docs/frontend_layout_ui_review.md) 的字号刻度（正文 `13px`、数字等宽 `tabular-nums`、微标签不小于 `11px`）与 `z-index` 分层约束。
+5. **延续可读性与层级规范**：严格继承 [frontend_layout_ui_review.md](./archive/frontend_layout_ui_review.md) 的字号刻度（正文 `13px`、数字等宽 `tabular-nums`、微标签不小于 `11px`）与 `z-index` 分层约束。
 
 ---
 
@@ -210,20 +210,20 @@ Neo 战斗根容器设为 `h-screen w-screen overflow-hidden grid`（锁定视�
 下端采用「左侧双列信息流 + 右下角雷达侦察槽」布局：
 
 - **左半主区（`flex-1 min-w-0`）**：
-  - 顶部窄条（高 26px）：紧凑版 [`BattleSpeechBar.vue`](file:///c:/inetpub/wwwroot/client/src/components/BattleSpeechBar.vue)。
+  - 顶部窄条（高 26px）：紧凑版 [`BattleSpeechBar.vue`](../client/src/components/BattleSpeechBar.vue)。
   - 下方两列并排（`grid-cols-2`）：
     1. **左列 — `战况` / `进行状况` 合并标签框**：继承传统页签切换手感并带未读数量角标（切回一页自动清零并滚至底部），省出右侧空间。
     2. **右列 — `聊天` 与遗言常驻列**：顶部滚动流 + 底边紧凑输入行（`[公频/队内]` + 输入框 + 发送）。
 - **右下角槽位（对齐右栏宽度 `var(--neo-right-w)`）**：
-  - 左侧放置常驻 [`TacticalRadar.vue`](file:///c:/inetpub/wwwroot/client/src/components/TacticalRadar.vue)（`30m / 45m`）；
-  - 右侧放置**双态动态情报位**：未悬停敌人时显示当前地图缩略图与所在区域玩家/NPC简报；悬停中央画布任意敌人时瞬切紧凑版 [`EnemyIntelCard.vue`](file:///c:/inetpub/wwwroot/client/src/components/EnemyIntelCard.vue)，画布零遮挡。
+  - 左侧放置常驻 [`TacticalRadar.vue`](../client/src/components/TacticalRadar.vue)（`30m / 45m`）；
+  - 右侧放置**双态动态情报位**：未悬停敌人时显示当前地图缩略图与所在区域玩家/NPC简报；悬停中央画布任意敌人时瞬切紧凑版 [`EnemyIntelCard.vue`](../client/src/components/EnemyIntelCard.vue)，画布零遮挡。
 
 ---
 
 ### 3.5 右侧全高常驻标签终端（`NeoRightDock` — 宽 316~428px）
 
 `NeoRightDock` 100% 纵向空间分配给常驻 `RightMenu (mode="docked")`，因此即使在 `1280×720` 下：
-- **2D 棋盘传送地图（[`ChessboardMap.vue`](file:///c:/inetpub/wwwroot/client/src/components/ChessboardMap.vue) `:dense="true"`）** 全 10×10 网格与状态条无需垂直滚动即可一屏看全；
+- **2D 棋盘传送地图（[`ChessboardMap.vue`](../client/src/components/ChessboardMap.vue) `:dense="true"`）** 全 10×10 网格与状态条无需垂直滚动即可一屏看全；
 - 6 个精简标签（`装备 / 合成 / 传送 / 技能 / 商店 / 队伍`）支持单键 `Tab` 向右循环切换与鼠标直接点击。
 
 ---
@@ -300,7 +300,7 @@ Neo 战斗根容器设为 `h-screen w-screen overflow-hidden grid`（锁定视�
 
 ## 6. 组件拆分与架构落地设计
 
-当前 [`GameArena.vue`](file:///c:/inetpub/wwwroot/client/src/components/GameArena.vue) 超过 3200 行，将 Neo 新边框布局直接拆分为清晰的模块树，同时保持与 `classic` 共享引擎核心，**不再维护两套分离的业务接口调用**。
+当前 [`GameArena.vue`](../client/src/components/GameArena.vue) 超过 3200 行，将 Neo 新边框布局直接拆分为清晰的模块树，同时保持与 `classic` 共享引擎核心，**不再维护两套分离的业务接口调用**。
 
 ### 6.1 模块架构图
 

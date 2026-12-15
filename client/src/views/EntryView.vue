@@ -1,10 +1,535 @@
 <template>
-  <div class="mx-auto max-w-[960px] space-y-4">
-    <div v-if="isNeoUi" class="neo-card p-4">
-      <div class="neo-eyebrow">DEPLOYMENT BRIEFING // 入场整备</div>
-      <div class="text-lg font-bold text-slate-100 mt-0.5">入场登记仪式（参战宣言登记 → 装备核验与随机空降）</div>
+  <!-- ====================================================================
+       NEO MODE: Investigator Intake & Deployment Dossier
+       ==================================================================== -->
+  <div v-if="isNeoUi" class="space-y-4">
+    <!-- Dossier 2-Step Bar -->
+    <div class="neo-dossier-stepbar">
+      <button
+        type="button"
+        class="neo-dossier-step-btn"
+        :class="{ 'is-active': step === 1 }"
+        @click="step = 1"
+      >
+        <div class="flex items-center justify-between gap-2">
+          <span class="font-bold text-[13px]" style="font-family: var(--dossier-font-head);">
+            01 · 身份登记与宣言
+          </span>
+          <span v-if="step === 1" class="neo-dossier-step-badge is-active">当前步骤</span>
+          <span v-else class="neo-dossier-step-badge is-done">已登记 ✓</span>
+        </div>
+        <div class="text-[12px] text-[#4d463c] mt-0.5 truncate font-mono">
+          {{ playerNameInput || '未命名' }} · {{ selectedAvatar }} · {{ currentGender === 'm' ? '男性' : '女性' }}
+        </div>
+      </button>
+
+      <button
+        type="button"
+        class="neo-dossier-step-btn"
+        :class="{ 'is-active': step === 2 }"
+        :disabled="!preview?.ticket?.ticketId"
+        @click="goStep2FromHeader"
+      >
+        <div class="flex items-center justify-between gap-2">
+          <span class="font-bold text-[13px]" style="font-family: var(--dossier-font-head);">
+            02 · 配给核验与签发
+          </span>
+          <span v-if="step === 2" class="neo-dossier-step-badge is-active">当前步骤</span>
+        </div>
+        <div class="text-[12px] text-[#4d463c] mt-0.5 truncate font-mono">
+          {{ preview?.ticket?.weapon?.name ? `配给武器：${preview.ticket.weapon.name}` : '提交登记后核验初期配给' }}
+        </div>
+      </button>
     </div>
-    <div v-else class="subtitle">入场登记仪式（VALID · 身份宣言登记 → 全身装备查验与随机空降）</div>
+
+    <!-- Active AFK Session Notice -->
+    <div
+      v-if="activeSession"
+      class="p-3 border-[1.5px] border-[#b91c1c] bg-[#fef2f2] flex flex-wrap items-center justify-between gap-3 text-[13px]"
+    >
+      <div class="space-y-0.5">
+        <div class="font-bold text-[#991b1b]">
+          正在进行的调查任务 · {{ activeSession.roomName }}
+        </div>
+        <div class="text-[12px] text-[#4d463c] flex flex-wrap gap-x-4 gap-y-0.5">
+          <span>代号：<strong class="text-[#1e1b18]">{{ activeSession.playerName }}</strong></span>
+          <span>区域：<strong class="text-[#1e1b18]">{{ activeSession.mapName || '虚拟幻境' }}</strong></span>
+          <span>离线判定倒计时：<strong class="font-mono text-[#b91c1c]">{{ formatAfkCountdown(activeSession.disconnectLeftSec) }}</strong></span>
+        </div>
+      </div>
+      <div class="flex items-center gap-2 shrink-0">
+        <button type="button" class="neo-dossier-btn" @click="$emit('forfeit-game')">
+          放弃该角色
+        </button>
+        <button type="button" class="neo-dossier-seal-btn !h-9 !px-4 !text-[13px]" @click="$emit('resume-game')">
+          回到游戏
+        </button>
+      </div>
+    </div>
+
+    <!-- STEP 1: Clipped Portrait Card + Reception Memo | Room & Declarations Form -->
+    <template v-if="step === 1">
+      <div class="neo-dossier-grid">
+        <!-- LEFT COLUMN: Portrait Archive Card & Reception Memo -->
+        <aside class="space-y-4">
+          <section class="neo-dossier-idcard">
+            <svg class="neo-dossier-clip-behind" viewBox="0 0 28 54" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+              <path d="M8 14 V40 C8 46 20 46 20 40 V10 C20 3 6 3 6 10 V28" stroke="#52525b" stroke-width="2.8" stroke-linecap="round" />
+            </svg>
+            <svg class="neo-dossier-clip-on" viewBox="0 0 28 54" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+              <defs>
+                <linearGradient id="neo-dossier-entry-clip-chrome" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0%" stop-color="#f8fafc" />
+                  <stop offset="35%" stop-color="#9ca3af" />
+                  <stop offset="68%" stop-color="#f1f5f9" />
+                  <stop offset="100%" stop-color="#3f3f46" />
+                </linearGradient>
+              </defs>
+              <path d="M6 17 V36 C6 41 18 41 18 36 V13 C18 9 11 9 11 13 V32" stroke="url(#neo-dossier-entry-clip-chrome)" stroke-width="2.8" stroke-linecap="round" />
+            </svg>
+
+            <div class="neo-dossier-idcard-tag">VALID // PORTRAIT</div>
+
+            <div class="flex items-start gap-3 mt-2.5">
+              <div class="shrink-0 w-[76px] h-[76px] border-[1.5px] border-[#23201c] bg-[#ece5d6] p-0.5">
+                <img :src="`/img/${selectedAvatar}`" :alt="selectedAvatar" class="w-full h-full object-cover" />
+              </div>
+              <div class="min-w-0 flex-1 space-y-1.5">
+                <div class="font-mono text-[12px] font-bold text-[#1e1b18]">{{ selectedAvatar }}</div>
+                <div class="neo-dossier-modebar">
+                  <button
+                    type="button"
+                    class="!h-7 !px-3 !text-[12px]"
+                    :class="{ 'is-on': currentGender === 'f' }"
+                    @click="switchGender('f')"
+                  >
+                    女性
+                  </button>
+                  <button
+                    type="button"
+                    class="!h-7 !px-3 !text-[12px]"
+                    :class="{ 'is-on': currentGender === 'm' }"
+                    @click="switchGender('m')"
+                  >
+                    男性
+                  </button>
+                </div>
+                <div class="text-[11px] text-[#4d463c]">
+                  配发制式：{{ currentGender === 'm' ? '男生校服' : '女生校服' }}
+                </div>
+              </div>
+            </div>
+
+            <div class="mt-3 pt-2 border-t border-dashed border-[#c6beae] space-y-1.5">
+              <div class="flex items-center justify-between text-[11px] text-[#766d60]">
+                <span>立绘印样选取</span>
+                <span class="font-mono">{{ filteredAvatarPool.length }} 档</span>
+              </div>
+              <div class="neo-dossier-contact-sheet">
+                <button
+                  v-for="av in filteredAvatarPool"
+                  :key="av"
+                  type="button"
+                  class="neo-dossier-avatar-cell"
+                  :class="{ 'is-selected': selectedAvatar === av }"
+                  :title="av"
+                  @click="selectAvatar(av)"
+                >
+                  <img :src="`/img/${av}`" :alt="av" class="w-full aspect-square object-cover block" />
+                </button>
+              </div>
+            </div>
+          </section>
+
+          <section class="neo-dossier-sec">
+            <div class="neo-dossier-sec-title">
+              <span class="neo-dossier-sec-mark">现场引导通信</span>
+              <div class="flex items-center gap-2 text-[12px] font-normal" style="font-family: var(--dossier-font-ui);">
+                <a href="#" @click.prevent="openStoryModal('preview')">开幕剧情</a>
+                <a href="#" class="!text-[#4d463c]" @click.prevent="showStory = !showStory">{{ showStory ? '收起' : '展开' }}</a>
+              </div>
+            </div>
+            <div v-if="showStory" class="neo-dossier-memo space-y-2">
+              <div class="flex items-start gap-2.5">
+                <img
+                  :src="storyImageUrl"
+                  alt="亮亮"
+                  class="w-16 h-12 object-cover border border-[#23201c] bg-[#ece5d6] shrink-0"
+                />
+                <div class="space-y-1 min-w-0">
+                  <div class="neo-dossier-chip">执行官 · 亮亮</div>
+                  <div class="text-[11px] text-[#766d60] font-mono">ON-SITE BRIEFING</div>
+                </div>
+              </div>
+              <div class="text-[12px] leading-relaxed text-[#1e1b18] space-y-1">
+                <p
+                  v-for="(ln, idx) in liangliangWelcomeLines"
+                  :key="idx"
+                  class="m-0"
+                  :class="idx === liangliangWelcomeLines.length - 1 ? 'font-bold' : ''"
+                >
+                  {{ ln }}
+                </p>
+              </div>
+            </div>
+          </section>
+        </aside>
+
+        <!-- RIGHT COLUMN: Deployment Form & Declarations Ledger -->
+        <section class="space-y-4">
+          <div class="neo-dossier-sec">
+            <div class="neo-dossier-sec-title">
+              <span class="neo-dossier-sec-mark">一、目标战区与参战代号</span>
+              <span class="font-mono text-[11px] font-normal text-[#766d60]">REQUIRED</span>
+            </div>
+            <table class="neo-dossier-table">
+              <tbody>
+                <tr>
+                  <th style="width: 120px;">目标战区</th>
+                  <td>
+                    <div class="flex flex-wrap items-center gap-2">
+                      <select v-model="selectedRoomId" class="min-w-0 flex-1" @change="onRoomChanged">
+                        <option v-for="rm in rooms" :key="rm.id" :value="rm.id">
+                          [{{ roomModeBadge(rm.mode) }}] {{ rm.name }}（{{ rm.restrictStage }}禁 · {{ rm.alivePlayers }} 存活）
+                        </option>
+                      </select>
+                      <button type="button" class="neo-dossier-btn" @click="refreshRoomsOnly">刷新</button>
+                    </div>
+                    <div v-if="selectedRoom?.phase === 'ended'" class="mt-1.5 text-[12px] font-bold text-[#b91c1c]">
+                      当前房间已终局，请等待下局开启或切换至其他战区。
+                    </div>
+                    <div v-else-if="selectedRoom?.entryOpen === false" class="mt-1.5 text-[12px] font-bold text-[#b91c1c]">
+                      当前房间已停止接受新参战者。
+                    </div>
+                  </td>
+                </tr>
+                <tr>
+                  <th>参战代号</th>
+                  <td>
+                    <input
+                      v-model="playerNameInput"
+                      type="text"
+                      maxlength="20"
+                      class="w-full"
+                      placeholder="输入战场中显示的代号（最多 20 字）"
+                    />
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="neo-dossier-sec">
+            <div class="neo-dossier-sec-title">
+              <span class="neo-dossier-sec-mark">二、战地宣言录</span>
+              <span class="font-mono text-[11px] font-normal text-[#766d60]">选填 · 播报于战况与结算</span>
+            </div>
+            <table class="neo-dossier-table">
+              <tbody>
+                <tr>
+                  <th style="width: 120px;">口头禅</th>
+                  <td>
+                    <input
+                      v-model="mottoInput"
+                      type="text"
+                      maxlength="80"
+                      class="w-full"
+                      placeholder="例如：这一局就当出门散步好了。"
+                    />
+                  </td>
+                </tr>
+                <tr>
+                  <th>击杀宣言</th>
+                  <td>
+                    <input
+                      v-model="killMsgInput"
+                      type="text"
+                      maxlength="80"
+                      class="w-full"
+                      placeholder="例如：抱歉，背包我先收下了！"
+                    />
+                  </td>
+                </tr>
+                <tr>
+                  <th>临终遗言</th>
+                  <td>
+                    <input
+                      v-model="lastWordInput"
+                      type="text"
+                      maxlength="80"
+                      class="w-full"
+                      placeholder="例如：怎么会……在这里停下……"
+                    />
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div
+            v-if="previewError"
+            class="p-2.5 border border-[#b91c1c] bg-[#fef2f2] text-[#b91c1c] text-[12px] font-bold"
+          >
+            {{ previewError }}
+          </div>
+
+          <div class="pt-2 border-t-2 border-[#23201c] flex flex-wrap items-center justify-between gap-3">
+            <button type="button" class="neo-dossier-btn" @click="go('/')">
+              ← 返回档案主页
+            </button>
+            <button
+              type="button"
+              class="neo-dossier-seal-btn"
+              :disabled="loadingPreview || !selectedRoomId"
+              @click="proceedToStep2"
+            >
+              {{ loadingPreview ? '正在核验配给清单…' : '领取配给并查验装备 →' }}
+            </button>
+          </div>
+        </section>
+      </div>
+    </template>
+
+    <!-- STEP 2: Supply Manifest & Deployment Clearance -->
+    <template v-else>
+      <!-- Top Personnel Clearance Card + Liangliang Dispatch Confirmation -->
+      <div class="grid grid-cols-1 lg:grid-cols-[minmax(0,1fr)_340px] gap-4 items-stretch">
+        <section class="neo-dossier-idcard !mb-0 flex flex-wrap items-center justify-between gap-3">
+          <svg class="neo-dossier-clip-behind" viewBox="0 0 28 54" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <path d="M8 14 V40 C8 46 20 46 20 40 V10 C20 3 6 3 6 10 V28" stroke="#52525b" stroke-width="2.8" stroke-linecap="round" />
+          </svg>
+          <svg class="neo-dossier-clip-on" viewBox="0 0 28 54" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <defs>
+              <linearGradient id="neo-dossier-entry-clip-step2" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stop-color="#f8fafc" />
+                <stop offset="35%" stop-color="#9ca3af" />
+                <stop offset="68%" stop-color="#f1f5f9" />
+                <stop offset="100%" stop-color="#3f3f46" />
+              </linearGradient>
+            </defs>
+            <path d="M6 17 V36 C6 41 18 41 18 36 V13 C18 9 11 9 11 13 V32" stroke="url(#neo-dossier-entry-clip-step2)" stroke-width="2.8" stroke-linecap="round" />
+          </svg>
+          <div class="neo-dossier-idcard-tag">VALID // CLEARED</div>
+
+          <div class="flex items-center gap-3 min-w-0 flex-1 mt-2">
+            <div class="shrink-0 w-[64px] h-[64px] border-[1.5px] border-[#23201c] bg-[#ece5d6] p-0.5">
+              <img :src="`/img/${selectedAvatar}`" :alt="selectedAvatar" class="w-full h-full object-cover" />
+            </div>
+            <div class="min-w-0 space-y-1">
+              <div class="flex flex-wrap items-center gap-2">
+                <span class="text-[17px] font-black text-[#1e1b18]" style="font-family: var(--dossier-font-head);">
+                  {{ displayPlayerName }}
+                </span>
+                <span class="neo-dossier-chip">{{ currentGender === 'm' ? '男性' : '女性' }}</span>
+                <span class="text-[12px] text-[#4d463c]">
+                  目标战区：<strong class="text-[#1e1b18]">{{ selectedRoom?.name || preview?.room.name || selectedRoomId }}</strong>
+                </span>
+              </div>
+              <div class="text-[12px] text-[#4d463c] flex flex-wrap gap-x-4 gap-y-0.5">
+                <span v-if="mottoInput.trim()">口头禅：「{{ mottoInput.trim() }}」</span>
+                <span v-if="killMsgInput.trim()">击杀：「{{ killMsgInput.trim() }}」</span>
+                <span v-if="lastWordInput.trim()">遗言：「{{ lastWordInput.trim() }}」</span>
+                <span v-if="!mottoInput.trim() && !killMsgInput.trim() && !lastWordInput.trim()" class="text-[#766d60]">
+                  未附加个性宣言
+                </span>
+              </div>
+            </div>
+          </div>
+
+          <button type="button" class="neo-dossier-btn shrink-0 mt-2" @click="step = 1">
+            ← 修改资料
+          </button>
+        </section>
+
+        <section class="neo-dossier-memo flex flex-col justify-between gap-2">
+          <div class="flex items-start gap-2.5">
+            <img
+              :src="storyImageUrl"
+              alt="亮亮"
+              class="w-14 h-12 object-cover border border-[#23201c] bg-[#ece5d6] shrink-0"
+            />
+            <div class="text-[12px] leading-relaxed text-[#1e1b18] space-y-0.5 min-w-0 flex-1">
+              <div class="font-bold text-[#991b1b]">执行官 · 亮亮：</div>
+              <p
+                v-for="(ln, idx) in liangliangConfirmLines"
+                :key="idx"
+                class="m-0"
+                :class="idx === liangliangConfirmLines.length - 1 ? 'font-bold' : ''"
+              >
+                {{ ln }}
+              </p>
+            </div>
+          </div>
+          <div class="flex justify-end">
+            <button type="button" class="neo-dossier-btn !h-7 !text-[11px]" @click="openStoryModal('preview')">
+              重温开幕剧情
+            </button>
+          </div>
+        </section>
+      </div>
+
+      <div v-if="loadingPreview" class="neo-dossier-table p-6 text-center text-[#766d60]">
+        正在调阅初始配给与装备核验单…
+      </div>
+      <div
+        v-else-if="previewError"
+        class="p-3 border border-[#b91c1c] bg-[#fef2f2] text-[#b91c1c] text-center text-[13px] font-bold"
+      >
+        {{ previewError }}
+      </div>
+      <template v-else-if="preview">
+        <!-- Section 1: Rolled Baseline Stats -->
+        <section class="neo-dossier-sec">
+          <div class="neo-dossier-sec-title">
+            <span class="neo-dossier-sec-mark">一、初期基础数值核定</span>
+            <span class="font-mono text-[11px] font-normal text-[#766d60]">INITIAL VITALS</span>
+          </div>
+          <div class="neo-dossier-stat-strip">
+            <div class="neo-dossier-stat-cell">
+              <div class="text-[11px] text-[#766d60]">生命 / 体力</div>
+              <div class="font-mono text-[15px] font-bold text-[#15803d]">
+                {{ preview.ticket.maxHp }} / {{ preview.ticket.maxSp }}
+              </div>
+            </div>
+            <div class="neo-dossier-stat-cell">
+              <div class="text-[11px] text-[#766d60]">基础攻击</div>
+              <div class="font-mono text-[15px] font-bold text-[#9a3412]">{{ preview.ticket.baseAtt }}</div>
+            </div>
+            <div class="neo-dossier-stat-cell">
+              <div class="text-[11px] text-[#766d60]">基础防御</div>
+              <div class="font-mono text-[15px] font-bold text-[#0369a1]">{{ preview.ticket.baseDef }}</div>
+            </div>
+            <div class="neo-dossier-stat-cell">
+              <div class="text-[11px] text-[#766d60]">初期资金</div>
+              <div class="font-mono text-[15px] font-bold text-[#1e1b18]">￥{{ preview.ticket.money }}</div>
+            </div>
+            <div class="neo-dossier-stat-cell">
+              <div class="text-[11px] text-[#766d60]">追赶经验</div>
+              <div class="font-mono text-[15px] font-bold text-[#166534]">{{ preview.ticket.exp }} (Lv.0)</div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Section 2: 6-Slot Equipment Inspection Table -->
+        <section class="neo-dossier-sec">
+          <div class="neo-dossier-sec-title">
+            <span class="neo-dossier-sec-mark">二、全身装备清点表</span>
+            <span class="font-mono text-[11px] font-normal text-[#766d60]">EQUIPMENT MANIFEST</span>
+          </div>
+          <div class="overflow-x-auto">
+            <table class="neo-dossier-table min-w-[580px]">
+              <thead>
+                <tr>
+                  <th style="width: 96px;">装备部位</th>
+                  <th style="width: 96px;">类别</th>
+                  <th>名称</th>
+                  <th style="width: 72px;">效果</th>
+                  <th style="width: 72px;">耐久</th>
+                  <th style="width: 180px;">属性词条</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr v-for="slotRow in fullEquipSlots" :key="slotRow.slotKey">
+                  <td class="font-bold" :class="slotRow.item ? 'text-[#1e1b18]' : 'text-[#766d60]'">
+                    {{ slotRow.slotLabel }}
+                  </td>
+                  <td>
+                    <span v-if="slotRow.item" class="neo-dossier-chip">
+                      {{ itemKindLabel(slotRow.item.kind) }}
+                    </span>
+                    <span v-else class="text-[#766d60]">—</span>
+                  </td>
+                  <td>
+                    <span v-if="slotRow.item" class="font-bold text-[#1e1b18]">{{ slotRow.item.name }}</span>
+                    <span v-else class="text-[#766d60]">无</span>
+                  </td>
+                  <td class="font-mono font-bold text-[#9a3412]">
+                    {{ slotRow.item ? slotRow.item.effect : '—' }}
+                  </td>
+                  <td class="font-mono text-[#1e1b18]">
+                    {{ slotRow.item ? formatDurability(slotRow.item.stack, slotRow.item.kind) : '—' }}
+                  </td>
+                  <td>
+                    <div v-if="slotRow.item && slotRow.item.flags?.length" class="flex flex-wrap items-center gap-1">
+                      <span
+                        v-for="fl in formatItemFlags(slotRow.item.flags)"
+                        :key="fl.code"
+                        class="neo-dossier-chip !text-[10px]"
+                      >{{ fl.label }}</span>
+                    </div>
+                    <span v-else class="text-[#766d60]">—</span>
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <!-- Section 3: Starter Pack Slots -->
+        <section class="neo-dossier-sec">
+          <div class="neo-dossier-sec-title">
+            <span class="neo-dossier-sec-mark">三、随身包裹清点 (2~7)</span>
+            <span class="font-mono text-[11px] font-normal text-[#766d60]">STARTER PACK</span>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2">
+            <div
+              v-for="idx in 6"
+              :key="idx"
+              class="neo-dossier-pack-slot"
+              :class="{ 'is-empty': !preview.ticket.bag[idx - 1] }"
+            >
+              <template v-if="preview.ticket.bag[idx - 1]">
+                <div class="min-w-0 truncate">
+                  <span class="font-mono text-[11px] text-[#766d60]">[{{ idx + 1 }}]</span>
+                  <span class="font-bold text-[#1e1b18] ml-1.5">{{ preview.ticket.bag[idx - 1].name }}</span>
+                </div>
+                <span class="font-mono text-[11px] text-[#9a3412] shrink-0">
+                  {{ itemKindLabel(preview.ticket.bag[idx - 1].kind) }} · 效{{ preview.ticket.bag[idx - 1].effect }} ×{{ formatDurability(preview.ticket.bag[idx - 1].stack, preview.ticket.bag[idx - 1].kind) }}
+                </span>
+              </template>
+              <template v-else>
+                <div class="min-w-0 truncate">
+                  <span class="font-mono text-[11px] text-[#766d60]">[{{ idx + 1 }}]</span>
+                  <span class="text-[12px] text-[#766d60] ml-1.5">空位</span>
+                </div>
+                <span class="font-mono text-[10px] text-[#766d60] shrink-0">EMPTY</span>
+              </template>
+            </div>
+          </div>
+        </section>
+
+        <!-- Dispatch Confirmation Strip -->
+        <div class="pt-3 border-t-2 border-b-2 border-[#23201c] py-3 bg-[#f3ede0] px-3 flex flex-wrap items-center justify-between gap-3">
+          <div class="text-[12px] text-[#4d463c] flex flex-wrap items-center gap-x-4 gap-y-1">
+            <span>战区：<strong class="text-[#1e1b18]">{{ selectedRoom?.name || preview?.room.name || selectedRoomId }}</strong></span>
+            <span>阶段：<strong class="font-mono text-[#9a3412]">{{ (preview?.room.restrictStage ?? selectedRoom?.restrictStage ?? 0) }}/{{ (preview?.room.maxRestrictStages ?? selectedRoom?.maxRestrictStages ?? 12) }}禁</strong></span>
+            <span>开放区域：<strong class="font-mono text-[#166534]">{{ openMaps.length }}/{{ preview?.maps?.length ?? 0 }}</strong></span>
+            <span v-if="nextRestrictCount > 0">下轮预告禁区：<strong class="font-mono text-[#b45309]">{{ nextRestrictCount }} 区</strong></span>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-2.5 shrink-0">
+            <button type="button" class="neo-dossier-btn" @click="step = 1">
+              ← 返回修改资料
+            </button>
+            <button
+              type="button"
+              class="neo-dossier-seal-btn"
+              :disabled="!canEnter"
+              @click="confirmEnter"
+            >
+              确认配给 · 进入战场 →
+            </button>
+          </div>
+        </div>
+      </template>
+    </template>
+  </div>
+
+  <!-- ====================================================================
+       CLASSIC MODE: Original PHPDTS VALID Layout (Preserved)
+       ==================================================================== -->
+  <div v-else class="mx-auto max-w-[960px] space-y-4">
+    <div class="subtitle">入场登记仪式（VALID · 身份宣言登记 → 全身装备查验与入场）</div>
 
     <!-- Step Progress Indicator -->
     <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs">
@@ -13,8 +538,8 @@
         @click="step = 1"
         class="p-2.5 border text-left transition-colors cursor-pointer rounded-xs"
         :class="step === 1
-          ? (isNeoUi ? 'neo-card border-teal-400/75 text-teal-200 font-bold' : 'border-[#98fb98] bg-[#102418] text-[#98fb98] font-bold')
-          : (isNeoUi ? 'neo-panel-soft text-slate-300 hover:border-teal-400/50' : 'border-[#333] bg-[#0e1118] text-slate-300 hover:border-slate-500')"
+          ? 'border-[#98fb98] bg-[#102418] text-[#98fb98] font-bold'
+          : 'border-[#333] bg-[#0e1118] text-slate-300 hover:border-slate-500'"
       >
         <div class="flex items-center justify-between">
           <span>第一步 · 参战资料与个人宣言</span>
@@ -32,9 +557,9 @@
         @click="goStep2FromHeader"
         class="p-2.5 border text-left transition-colors rounded-xs"
         :class="step === 2
-          ? (isNeoUi ? 'neo-card border-teal-400/75 text-teal-200 font-bold cursor-pointer' : 'border-[#98fb98] bg-[#102418] text-[#98fb98] font-bold cursor-pointer')
+          ? 'border-[#98fb98] bg-[#102418] text-[#98fb98] font-bold cursor-pointer'
           : preview?.ticket?.ticketId
-            ? (isNeoUi ? 'neo-panel-soft text-slate-300 hover:border-teal-400/50 cursor-pointer' : 'border-[#333] bg-[#0e1118] text-slate-300 hover:border-slate-500 cursor-pointer')
+            ? 'border-[#333] bg-[#0e1118] text-slate-300 hover:border-slate-500 cursor-pointer'
             : 'border-[#252525] bg-[#0a0c10] text-slate-500 cursor-not-allowed'"
       >
         <div class="flex items-center justify-between">
@@ -60,7 +585,7 @@
         </span>
       </div>
       <div class="flex items-center gap-2">
-        <button type="button" class="dts-classic-btn !border-[#98fb98] !text-[#98fb98] font-bold" @click="$emit('resume-game')">
+        <button type="button" class="dts-classic-btn dts-tab-active" @click="$emit('resume-game')">
           &gt;&gt; 回到游戏
         </button>
         <button type="button" class="dts-classic-btn red" @click="$emit('forfeit-game')">
@@ -71,7 +596,6 @@
 
     <!-- STEP 1: Identity, Avatar, Declarations & Room -->
     <template v-if="step === 1">
-      <!-- Story Opening Dialogue -->
       <table class="dts-table w-full text-left">
         <tbody>
           <tr>
@@ -124,7 +648,6 @@
         </tbody>
       </table>
 
-      <!-- Identity, Avatar & Declarations Form -->
       <table class="dts-table w-full">
         <tbody>
           <tr>
@@ -136,12 +659,12 @@
               <div class="flex flex-wrap items-center gap-2">
                 <select v-model="selectedRoomId" class="min-w-0 w-full sm:w-auto sm:min-w-[300px]" @change="onRoomChanged">
                   <option v-for="rm in rooms" :key="rm.id" :value="rm.id">
-                    [{{ rm.id }}] {{ rm.name }} [{{ rm.mode === 'standard' ? '35图大房间' : (rm.mode === 'demo' ? '练习房间' : '11图小房间') }}] ({{ rm.restrictStage }}/{{ rm.maxRestrictStages }}禁 · {{ rm.alivePlayers }}存活)
+                    [{{ rm.id }}] {{ rm.name }} [{{ roomModeBadge(rm.mode) }}] ({{ rm.restrictStage }}/{{ rm.maxRestrictStages }}禁 · {{ rm.alivePlayers }}存活)
                   </option>
                 </select>
                 <button type="button" class="dts-classic-btn" @click="refreshRoomsOnly">刷新房间</button>
                 <span v-if="selectedRoom?.phase === 'ended'" class="red b text-xs">当前房间已终局，请等待下局倒计时或更换房间</span>
-                <span v-else-if="selectedRoom?.entryOpen === false" class="red b text-xs">当前房间已进入停激活/连斗阶段，停止新玩家进场</span>
+                <span v-else-if="selectedRoom?.entryOpen === false" class="red b text-xs">当前房间已停止新玩家进场</span>
               </div>
             </td>
           </tr>
@@ -156,7 +679,7 @@
                   class="w-full sm:w-64"
                   placeholder="请输入战场中显示的昵称"
                 />
-                <span class="text-xs grey">最多 20 字，将在战局地图、广播与排行榜显示</span>
+                <span class="text-xs grey">最多 20 字</span>
               </div>
             </td>
           </tr>
@@ -176,7 +699,7 @@
                     <button
                       type="button"
                       class="dts-classic-btn text-xs"
-                      :class="currentGender === 'f' ? '!border-[#98fb98] !text-[#98fb98] font-bold' : ''"
+                      :class="currentGender === 'f' ? 'dts-tab-active' : ''"
                       @click="switchGender('f')"
                     >
                       女生立绘 (f_*)
@@ -184,7 +707,7 @@
                     <button
                       type="button"
                       class="dts-classic-btn text-xs"
-                      :class="currentGender === 'm' ? '!border-[#98fb98] !text-[#98fb98] font-bold' : ''"
+                      :class="currentGender === 'm' ? 'dts-tab-active' : ''"
                       @click="switchGender('m')"
                     >
                       男生立绘 (m_*)
@@ -253,7 +776,7 @@
               <div class="flex flex-wrap justify-center gap-3">
                 <button
                   type="button"
-                  :class="isNeoUi ? 'neo-cta-primary text-xs' : 'b_button bc_black lime b'"
+                  class="b_button bc_black lime b"
                   :disabled="loadingPreview || !selectedRoomId"
                   @click="proceedToStep2"
                 >
@@ -267,9 +790,8 @@
       </table>
     </template>
 
-    <!-- STEP 2: Full Equipment Inspection, Club Selection & Open Map Selection -->
+    <!-- STEP 2: Full Equipment Inspection -->
     <template v-else>
-      <!-- Player Registration Summary Card -->
       <div class="p-3 bg-[#10151d] border border-[#3d4759] flex flex-wrap items-center justify-between gap-3 text-left">
         <div class="flex items-center gap-3 min-w-0">
           <img :src="`/img/${selectedAvatar}`" alt="avatar" class="w-14 h-14 object-cover border border-[#98fb98] bg-[#0b0d12] shrink-0" />
@@ -294,7 +816,6 @@
         </button>
       </div>
 
-      <!-- Liangliang Post-Registration Dialogue -->
       <div class="b3 border border-[#3c4558] p-3 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3">
         <div class="flex items-start gap-3 min-w-0">
           <img
@@ -314,11 +835,10 @@
         </button>
       </div>
 
-      <!-- Rolled Stats + Full 6-Slot Equipment Table + Starting Bag -->
       <table class="dts-table w-full text-left">
         <tbody>
           <tr>
-            <td class="b1" colspan="6">三、初期能力值与全身装备清单核验（入场后在技能页下拉挂载社团）</td>
+            <td class="b1" colspan="6">三、初期能力值与全身装备清单核验</td>
           </tr>
           <tr v-if="loadingPreview">
             <td class="b3 py-4 text-center grey" colspan="6">正在读取并核验初期装备清单...</td>
@@ -337,14 +857,13 @@
                 <span>追赶经验：<b class="evergreen">{{ preview.ticket.exp }} (Lv.0)</b></span>
               </td>
             </tr>
-            <!-- Full Equipment Slots Table Header -->
             <tr class="text-xs text-slate-300">
               <td class="b2" style="width: 110px;">装备部位</td>
               <td class="b2" style="width: 110px;">类别</td>
               <td class="b2">名称</td>
               <td class="b2" style="width: 75px;">效果</td>
               <td class="b2" style="width: 75px;">耐久</td>
-              <td class="b2">属性词条 / 契合提示</td>
+              <td class="b2">属性词条</td>
             </tr>
             <tr v-for="slotRow in fullEquipSlots" :key="slotRow.slotKey" class="text-xs">
               <td class="b2 font-bold" :class="slotRow.item ? 'text-[#98fb98]' : 'text-slate-400'">
@@ -361,7 +880,7 @@
               </td>
               <td class="b3">
                 <span v-if="slotRow.item" class="b text-white">{{ slotRow.item.name }}</span>
-                <span v-else class="grey">无装备（待战局内搜刮）</span>
+                <span v-else class="grey">无</span>
               </td>
               <td class="b3 font-mono text-amber-200">
                 {{ slotRow.item ? slotRow.item.effect : '-' }}
@@ -370,24 +889,16 @@
                 {{ slotRow.item ? formatDurability(slotRow.item.stack, slotRow.item.kind) : '-' }}
               </td>
               <td class="b3">
-                <div v-if="slotRow.item" class="flex flex-wrap items-center gap-1">
+                <div v-if="slotRow.item && slotRow.item.flags?.length" class="flex flex-wrap items-center gap-1">
                   <span
                     v-for="fl in formatItemFlags(slotRow.item.flags)"
                     :key="fl.code"
                     class="px-1 py-0.2 text-[10px] bg-[#1a2234] border border-[#475569] text-cyan-200"
                   >{{ fl.label }}</span>
-                  <span v-if="slotRow.slotKey === 'weapon' && recommendedClub" class="text-[11px] text-[#98fb98]">
-                    进场后按 [M] 在技能页选择契合社团（建议：<b class="underline">{{ weaponShortLabel(recommendedClub.primaryWeaponKey) }} · {{ recommendedClub.name }}</b>）
-                  </span>
-                  <span v-else-if="slotRow.slotKey === 'weapon'" class="text-[11px] text-slate-400">
-                    入场后可搜刮切换主手，并在技能页下拉挂载社团
-                  </span>
-                  <span v-else-if="!slotRow.item.flags?.length" class="grey">—</span>
                 </div>
                 <span v-else class="grey">—</span>
               </td>
             </tr>
-            <!-- Starter Bag -->
             <tr>
               <td class="b2">随身包裹 (2~7)</td>
               <td class="b3" colspan="5">
@@ -410,7 +921,7 @@
                     <template v-else>
                       <div class="truncate">
                         <span class="grey font-mono">[{{ idx + 1 }}]</span>
-                        <span class="grey ml-1">空位（预留拾取）</span>
+                        <span class="grey ml-1">空位</span>
                       </div>
                       <span class="text-[10px] font-mono text-slate-500 shrink-0">EMPTY</span>
                     </template>
@@ -422,44 +933,34 @@
         </tbody>
       </table>
 
-      <!-- Random Open Spawn Confirmation -->
       <table class="dts-table w-full text-left">
         <tbody>
           <tr>
-            <td class="b1 px-3">
-              四、随机安全区空降确认
-            </td>
+            <td class="b1 px-3">四、入场核准</td>
           </tr>
           <tr>
-            <td class="b3 p-3 space-y-2.5 text-xs leading-relaxed">
+            <td class="b3 p-3 text-xs leading-relaxed">
               <div class="flex flex-wrap items-center gap-3 text-slate-200">
                 <span>目标房间：<b class="text-[#cceafa]">{{ selectedRoom?.name || preview?.room.name || selectedRoomId }}</b></span>
                 <span>当前禁区：<b class="font-mono text-amber-300">{{ (preview?.room.restrictStage ?? selectedRoom?.restrictStage ?? 0) }}/{{ (preview?.room.maxRestrictStages ?? selectedRoom?.maxRestrictStages ?? 12) }}禁</b></span>
                 <span>开放安全区：<b class="font-mono text-[#98fb98]">{{ openMaps.length }}/{{ preview?.maps?.length ?? 0 }}</b></span>
                 <span v-if="nextRestrictCount > 0">下轮将禁：<b class="font-mono text-amber-300">{{ nextRestrictCount }} 区</b></span>
               </div>
-              <div class="p-2.5 bg-[#0c0f15] border border-[#2c3342] text-slate-300">
-                初始降落位置由服务器在当前所有<b class="text-[#98fb98]">开放安全区</b>中完全随机分配（不会降落在永久禁区「无月之影」、已封闭禁区或「英灵殿」）；落地后可随时按 <b class="text-[#cceafa]">[M]</b> 打开 2D 棋盘地图自由传送。
-              </div>
             </td>
           </tr>
           <tr>
             <td class="b3 text-center" style="padding: 12px;">
               <div class="flex flex-wrap justify-center gap-3">
-                <button
-                  type="button"
-                  class="dts-classic-btn"
-                  @click="step = 1"
-                >
+                <button type="button" class="dts-classic-btn" @click="step = 1">
                   &lt;&lt; 返回上一步修改资料
                 </button>
                 <button
                   type="button"
-                  :class="isNeoUi ? 'neo-cta-primary text-sm' : 'b_button bc_black lime b'"
+                  class="b_button bc_black lime b"
                   :disabled="!canEnter"
                   @click="confirmEnter"
                 >
-                  确认全身装备并随机空降战场 →
+                  确认全身装备并进入战场 →
                 </button>
               </div>
             </td>
@@ -467,24 +968,25 @@
         </tbody>
       </table>
     </template>
-
-    <OpeningStoryModal
-      :open="openingModalOpen"
-      :stories="preview?.entryStories"
-      @finish="onOpeningModalDone"
-      @close="onOpeningModalDone"
-    />
   </div>
+
+  <OpeningStoryModal
+    :open="openingModalOpen"
+    :stories="preview?.entryStories"
+    @finish="onOpeningModalDone"
+    @close="onOpeningModalDone"
+  />
 </template>
 
 <script setup lang="ts">
 import { computed, onMounted, ref, watch } from 'vue';
 import OpeningStoryModal, { SKIP_OPENING_STORAGE_KEY } from '../components/OpeningStoryModal.vue';
-import { apiClubs, apiLobbyOverview, apiPrepareEntry } from '../game/api';
-import { formatDurability, formatItemFlags, itemKindLabel, weaponShortLabel } from '../game/itemMeta';
+import { apiPrepareEntry } from '../game/api';
+import { ensureLobbyRooms } from '../game/lobbyRoom';
+import { formatDurability, formatItemFlags, itemKindLabel } from '../game/itemMeta';
 import { formatAfkCountdown, type ActiveBattleSession } from '../game/session';
 import { isNeoUi } from '../game/uiTheme';
-import type { AuthUser, ClubInfoSummary, EntryRoomPreviewResponse, ItemSpec, RoomSummary } from '../game/types';
+import type { AuthUser, EntryRoomPreviewResponse, ItemSpec, RoomSummary } from '../game/types';
 import { navigateTo, type AppRoutePath } from '../router';
 
 const DRAFT_STORAGE_KEY = 'dts2d_entry_profile_draft_v1';
@@ -553,7 +1055,6 @@ const draft = loadDraft();
 
 const step = ref<1 | 2>(1);
 const rooms = ref<RoomSummary[]>([]);
-const clubs = ref<ClubInfoSummary[]>([]);
 const preview = ref<EntryRoomPreviewResponse | null>(null);
 const loadingPreview = ref(false);
 const previewError = ref('');
@@ -595,14 +1096,16 @@ const displayPlayerName = computed(() =>
 );
 
 const DEFAULT_LIANGLIANG_WELCOME = [
-  '“欢迎来到 ACFUN 动漫祭，我是本届特别企划的主持人 亮亮。”',
-  '“在填写入场志愿前，请先登记参战身份、随身头像与个人宣言。无月之影的终端信号已经锁定。”',
-  '“提醒你一次：无月之影在开局即为永久禁区与终局试炼点；落地后请按 [M] 在技能页根据手中武器选择挂载社团！”',
+  '“欢迎参加本次ACFUN动漫祭。”',
+  '“我是本次ACFUN动漫祭的工作人员，你可以叫我「亮亮」。”',
+  '“本次动漫祭不同于以往，各项活动将采用虚拟现实系统进行。”',
+  '“请参加者如实填写身份资料，以便领取神经接入装置。身份资料请填写在下面。”',
 ];
 
 const DEFAULT_LIANGLIANG_CONFIRM = [
-  '“参战资料和初始配给都核验完毕了——武器、防具和补给都已经派发进你的随身包裹。”',
-  '“初始入场不锁定社团（无社团），落地后按 [M] 打开技能页下拉即可根据战局拾取自由挂载社团。”',
+  '“{name}，对吧？正在为您创建虚拟身份……”',
+  '“创建完成！您可以凭这个身份参加我们的特别活动了。”',
+  '“会场入口就在前面。动漫祭的开幕仪式就要开始了，请您尽快入场。”',
 ];
 
 const liangliangWelcomeLines = computed(() => {
@@ -615,22 +1118,6 @@ const liangliangConfirmLines = computed(() => {
   const lines = preview.value?.entryStories?.liangliangConfirm;
   const raw = lines?.length ? lines : DEFAULT_LIANGLIANG_CONFIRM;
   return raw.map((ln) => ln.replace(/\{name\}/g, displayPlayerName.value));
-});
-
-function clubKeyForWeapon(kind: string): string {
-  if (kind.startsWith('WK')) return 'WK';
-  if (kind.startsWith('WP') || kind.startsWith('WN')) return 'WP';
-  if (kind.startsWith('WC') || kind.startsWith('WB')) return 'WC';
-  if (kind.startsWith('WG') || kind.startsWith('WJ')) return 'WG';
-  if (kind.startsWith('WD')) return 'WD';
-  if (kind.startsWith('WF')) return 'WF';
-  return '';
-}
-
-const recommendedClub = computed(() => {
-  const wk = preview.value?.ticket?.weapon?.kind ?? '';
-  const key = clubKeyForWeapon(wk);
-  return clubs.value.find((c) => c.primaryWeaponKey === key) ?? null;
 });
 
 const fullEquipSlots = computed(() => {
@@ -659,6 +1146,12 @@ const canEnter = computed(() => {
   if (preview.value.room.phase === 'ended' || preview.value.room.entryOpen === false) return false;
   return openMaps.value.length > 0;
 });
+
+function roomModeBadge(mode: string): string {
+  if (mode === 'standard') return '大房间';
+  if (mode === 'demo') return '练习房';
+  return '快速模式';
+}
 
 function ticketCacheKey(roomId: string): string {
   return `dts2d_entry_ticket_${roomId}`;
@@ -689,9 +1182,6 @@ async function fetchEntryPreview(allowRoomFallback = true): Promise<boolean> {
     if (res.ticket?.ticketId) {
       sessionStorage.setItem(ticketCacheKey(selectedRoomId.value), res.ticket.ticketId);
     }
-    if (res.clubs?.length) {
-      clubs.value = res.clubs;
-    }
     return true;
   } catch (e: any) {
     const msg = String(e?.message || '');
@@ -711,9 +1201,9 @@ async function fetchEntryPreview(allowRoomFallback = true): Promise<boolean> {
 
 async function loadRooms(): Promise<void> {
   try {
-    const ov = await apiLobbyOverview();
-    if (ov.rooms.length) {
-      rooms.value = ov.rooms;
+    const list = await ensureLobbyRooms(true);
+    if (list.length) {
+      rooms.value = list;
       if (!rooms.value.some((r) => r.id === selectedRoomId.value)) {
         selectedRoomId.value = rooms.value[0].id;
       }
@@ -803,11 +1293,5 @@ function confirmEnter(): void {
 
 onMounted(async () => {
   await loadRooms();
-  try {
-    const cRes = await apiClubs();
-    if (cRes?.clubs?.length) clubs.value = cRes.clubs;
-  } catch {
-    // ignore
-  }
 });
 </script>

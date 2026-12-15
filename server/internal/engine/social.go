@@ -55,11 +55,8 @@ func (w *SimWorld) SendChat(id uint64, scope, rawText string) {
 		return
 	}
 
-	zoneName := ""
-	if z := w.zones[a.MapID]; z != nil {
-		zoneName = z.Meta.Name
-	}
-	w.recordNewsLocked("chat", "chat_public", a.Name, a.MapID, zoneName, text)
+	// Do NOT expose player mapId/mapName in public chat news feed (anti-cheat parity).
+	w.recordTypedNewsLocked("chat_public", "chat", "chat_public", a.Name, 0, "", text, "")
 	ev := protocol.LogEventPayload{
 		Channel: "chat_public",
 		Sender:  a.Name,
@@ -118,7 +115,7 @@ func (w *SimWorld) CreateTeam(id uint64, rawName, rawPass string) {
 	}
 	w.Match.Teams[name] = pass
 	w.pushLog(id, "system", fmt.Sprintf("消耗 %d 体力创建了队伍「%s」。", TeamCreateSPCost, name))
-	w.broadcastGlobalLog("broadcast", fmt.Sprintf("【组队】%s 创建了队伍「%s」。", a.Name, name))
+	w.broadcastTypedNewsLocked("teammake", "team", fmt.Sprintf("【组队】%s 创建了队伍「%s」。", a.Name, name), "")
 }
 
 // JoinTeam joins an existing squad using matching password.
@@ -173,7 +170,7 @@ func (w *SimWorld) JoinTeam(id uint64, rawName, rawPass string) {
 		a.Player.UsedTeam = true
 	}
 	w.pushLog(id, "system", fmt.Sprintf("消耗 %d 体力加入了队伍「%s」。", TeamJoinSPCost, name))
-	w.broadcastGlobalLog("broadcast", fmt.Sprintf("【组队】%s 加入了队伍「%s」。", a.Name, name))
+	w.broadcastTypedNewsLocked("teamjoin", "team", fmt.Sprintf("【组队】%s 加入了队伍「%s」。", a.Name, name), "")
 }
 
 // LeaveTeam leaves the player's current squad and disbands it if no members remain.
@@ -196,7 +193,7 @@ func (w *SimWorld) LeaveTeam(id uint64) {
 	a.TeamID = ""
 	w.cleanupEmptyTeamLocked(oldTeam)
 	w.pushLog(id, "system", fmt.Sprintf("已退出队伍「%s」。", oldTeam))
-	w.broadcastGlobalLog("broadcast", fmt.Sprintf("【组队】%s 退出了队伍「%s」。", a.Name, oldTeam))
+	w.broadcastTypedNewsLocked("teamquit", "team", fmt.Sprintf("【组队】%s 退出了队伍「%s」。", a.Name, oldTeam), "")
 }
 
 func (w *SimWorld) cleanupEmptyTeamLocked(teamID string) {

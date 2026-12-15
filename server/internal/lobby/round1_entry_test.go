@@ -198,6 +198,9 @@ func TestNormalQuickModeIsolationAndEntryPreRollFlow(t *testing.T) {
 	if mapsRec.Code != http.StatusOK {
 		t.Fatalf("expected /api/rooms/room-1/maps 200, got %d: %s", mapsRec.Code, mapsRec.Body.String())
 	}
+	if strings.Contains(mapsRec.Body.String(), "playerCount") {
+		t.Fatalf("public /api/rooms/room-1/maps must not expose per-map playerCount: %s", mapsRec.Body.String())
+	}
 	var mapsResp struct {
 		Maps []protocol.MapListEntry `json:"maps"`
 	}

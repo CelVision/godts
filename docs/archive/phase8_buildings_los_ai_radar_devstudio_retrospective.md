@@ -28,7 +28,7 @@
 5. **NPC AI 防抽搐与平滑转向**
    - 在 `server/internal/engine/state.go`、`sim.go` 与 `npcs.go` 中引入有序巡逻路径点、多角度触须避障（`steerAroundObstaclesLocked`）、交战距离迟滞（`CombatMoveMode`）、移动矢量平滑插值（`SmoothMoveX/Y`）及 `AimYaw` 角速度限幅，消除 AI 巡逻抖动、贴墙鬼畜与瞬间甩头。
 6. **玩家中心化圆形战术雷达与全套开发者工坊（`/dev` & `/api/dev/*`）**
-   - 新增 `client/src/components/TacticalRadar.vue`，取代 [GameArena.vue](file:///c:/inetpub/wwwroot/client/src/components/GameArena.vue) 内旧版静态方块小地图，实现 `30m / 45m` 缩放切换、环面相对位置实时绘点与扫描线。
+   - 新增 `client/src/components/TacticalRadar.vue`，取代 [`GameArena.vue`](../../client/src/components/GameArena.vue) 内旧版静态方块小地图，实现 `30m / 45m` 缩放切换、环面相对位置实时绘点与扫描线。
    - 后端新建 `server/internal/config/writer.go`（原子写盘）与 `server/internal/lobby/dev_api.go`（管理员鉴权 + 失败回滚）；前端新建 `/dev` 路由与 `DevStudioView.vue` 四大编辑器（地图空间可视化编辑、掉落物/宝箱价值重分配、NPC 模板/分图刷新编辑、物品目录模板编辑器）。
 
 ---
@@ -72,6 +72,6 @@
 
 ## 五、后续建议
 
-1. **开发者地图画布进一步同步新素材缩略表现**：目前战斗主场景 [renderer.ts](file:///c:/inetpub/wwwroot/client/src/game/renderer.ts) 已全量渲染建筑墙体、室内地板、2D 实时墙影及装饰道具；后续可考虑在 `DevMapEditor.vue` 预览中按比例渲染门洞标识及实体碰撞边界叠加。
+1. **开发者地图画布进一步同步新素材缩略表现**：目前战斗主场景 [`renderer.ts`](../../client/src/game/renderer.ts) 已全量渲染建筑墙体、室内地板、2D 实时墙影及装饰道具；后续可考虑在 `DevMapEditor.vue` 预览中按比例渲染门洞标识及实体碰撞边界叠加。
 2. **门窗半透明与屋顶掀开过渡**：若后续在大型建筑室内外增加更复杂的房间隔断，可基于当前 `scenery` 地板区域触发“进入室内时弱化外墙装饰遮挡 / 显示门框提示”，进一步强化室内外切换反馈。
 3. **地图编辑与掉落调整的正式入库**：当前测试留存的 `server/data/maps/map_07.json`（及开发者在工坊校验后的 `map_*.json` 修改）可在人工试玩确认平衡性后统一提交至版本分支。

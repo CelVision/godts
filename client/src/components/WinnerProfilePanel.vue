@@ -12,7 +12,7 @@
         :key="w.actorId || w.name"
         type="button"
         class="dts-classic-btn"
-        :class="{ '!border-[#98fb98] !text-[#98fb98] b': selectedIdx === idx }"
+        :class="{ 'dts-tab-active b': selectedIdx === idx }"
         @click="selectedIdx = idx"
       >
         {{ w.name }} <span class="grey">({{ w.clubName }})</span>
@@ -36,7 +36,7 @@
                   </span>
                   <button
                     type="button"
-                    class="evergreen b underline hover:text-[#cceafa] cursor-pointer"
+                    class="evergreen b underline hover:opacity-80 cursor-pointer"
                     @click="$emit('open-player', currentWinner.name)"
                   >
                     {{ currentWinner.name }}
@@ -46,7 +46,7 @@
                   {{ currentWinner.gender === 'm' ? '男性' : '女性' }}
                 </td>
                 <td class="b1" colspan="2">
-                  终局区域：<span class="yellow">{{ currentWinner.mapName || '常磐市' }}</span>
+                  终局区域：<span class="yellow">{{ currentWinner.mapName || '虚拟幻境' }}</span>
                 </td>
                 <td class="b1" colspan="1">
                   第 {{ match.roundNum > 0 ? match.roundNum : match.id }} 回优胜
@@ -258,7 +258,7 @@
                   <template v-if="match.highPlayer">
                     <button
                       type="button"
-                      class="evergreen underline hover:text-[#cceafa] cursor-pointer"
+                      class="evergreen underline hover:opacity-80 cursor-pointer"
                       @click="$emit('open-player', match.highPlayer)"
                     >{{ match.highPlayer }}</button>
                     <span class="font-mono grey ml-1">({{ match.highDamage }})</span>
@@ -270,7 +270,7 @@
                   <template v-if="match.highKillPlayer">
                     <button
                       type="button"
-                      class="evergreen underline hover:text-[#cceafa] cursor-pointer"
+                      class="evergreen underline hover:opacity-80 cursor-pointer"
                       @click="$emit('open-player', match.highKillPlayer)"
                     >{{ match.highKillPlayer }}</button>
                     <span class="font-mono grey ml-1">({{ match.highKills }})</span>
@@ -285,7 +285,7 @@
                     :class="isNeoUi ? 'neo-pill-btn text-xs w-full' : 'dts-classic-btn evergreen w-full'"
                     @click="$emit('view-news')"
                   >
-                    📼 查看该局状况（游戏记录）
+                    {{ isNeoUi ? '查看该局电文归档' : '📼 查看该局状况（游戏记录）' }}
                   </button>
                   <button
                     type="button"

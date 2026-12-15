@@ -10,6 +10,7 @@ import (
 	"strings"
 	"time"
 
+	"dts2d/internal/protocol"
 	"dts2d/internal/store"
 )
 
@@ -22,14 +23,14 @@ type TitleGrantResult struct {
 }
 
 type AchievementSettleResult struct {
-	AchID              int                `json:"achId"`
-	PrevStage          int                `json:"prevStage"`
-	NewStage           int                `json:"newStage"`
-	ProgressNum        int                `json:"progressNum"`
-	CompletedNow       bool               `json:"completedNow"`
-	GrantedCredits     int                `json:"grantedCredits"`
-	GrantedCredits2    int                `json:"grantedCredits2"`
-	GrantedTitles      []TitleGrantResult `json:"grantedTitles,omitempty"`
+	AchID              int                      `json:"achId"`
+	PrevStage          int                      `json:"prevStage"`
+	NewStage           int                      `json:"newStage"`
+	ProgressNum        int                      `json:"progressNum"`
+	CompletedNow       bool                     `json:"completedNow"`
+	GrantedCredits     int                      `json:"grantedCredits"`
+	GrantedCredits2    int                      `json:"grantedCredits2"`
+	GrantedTitles      []TitleGrantResult       `json:"grantedTitles,omitempty"`
 	DailyCascadeResult *AchievementSettleResult `json:"dailyCascadeResult,omitempty"`
 }
 
@@ -254,16 +255,16 @@ func (s *Server) SettleAchievementProgress(ctx context.Context, userID int64, ac
 
 func (s *Server) handleExchangeCredits(w http.ResponseWriter, r *http.Request) {
 	if r.Method != http.MethodPost {
-		writeJSON(w, http.StatusMethodNotAllowed, map[string]any{"error": "method not allowed"})
+		writeError(w, http.StatusMethodNotAllowed, "method not allowed")
 		return
 	}
 	if s.Auth == nil || s.Store == nil {
-		writeJSON(w, http.StatusServiceUnavailable, map[string]any{"error": "auth unavailable"})
+		writeError(w, http.StatusServiceUnavailable, "auth unavailable")
 		return
 	}
 	user, err := s.Auth.ExtractUser(r)
 	if err != nil {
-		writeJSON(w, http.StatusUnauthorized, map[string]any{"error": "未登录或令牌已失效"})
+		writeError(w, http.StatusUnauthorized, "未登录或令牌已失效")
 		return
 	}
 
@@ -272,7 +273,7 @@ func (s *Server) handleExchangeCredits(w http.ResponseWriter, r *http.Request) {
 		Amount    int    `json:"amount"`
 	}
 	if err := json.NewDecoder(r.Body).Decode(&req); err != nil {
-		writeJSON(w, http.StatusBadRequest, map[string]any{"error": "请求格式错误"})
+		writeError(w, http.StatusBadRequest, "请求格式错误")
 		return
 	}
 
@@ -280,43 +281,43 @@ func (s *Server) handleExchangeCredits(w http.ResponseWriter, r *http.Request) {
 	if err != nil {
 		if errors.Is(err, store.ErrExchangeValidation) {
 			msg := strings.TrimPrefix(err.Error(), store.ErrExchangeValidation.Error()+": ")
-			writeJSON(w, http.StatusBadRequest, map[string]any{"error": msg})
+			writeError(w, http.StatusBadRequest, msg)
 			return
 		}
-		writeJSON(w, http.StatusInternalServerError, map[string]any{"error": "货币兑换失败"})
+		writeError(w, http.StatusInternalServerError, "货币兑换失败")
 		return
 	}
 
 	updated, _ := s.Store.GetUserByID(r.Context(), user.ID)
 	logs, _ := s.Store.ListUserRewardLogs(r.Context(), user.ID, 20)
 	msg := fmt.Sprintf("兑换成功：积分 %+d，切糕 %+d", d1, d2)
-	writeJSON(w, http.StatusOK, map[string]any{
-		"user":          updated,
-		"credits":       next1,
-		"credits2":      next2,
-		"deltaCredits":  d1,
-		"deltaCredits2": d2,
-		"message":       msg,
-		"rewardLogs":    logs,
+	writeJSON(w, http.StatusOK, protocol.CreditsExchangeResponse[*store.User, store.UserRewardLog]{
+		User:          updated,
+		Credits:       next1,
+		Credits2:      next2,
+		DeltaCredits:  d1,
+		DeltaCredits2: d2,
+		Message:       msg,
+		RewardLogs:    logs,
 	})
 }
 
 func (s *Server) handleSettleRewards(w http.ResponseWriter, r *http.Request) {
 	if r.Method != http.MethodPost {
-		writeJSON(w, http.StatusMethodNotAllowed, map[string]any{"error": "method not allowed"})
+		writeError(w, http.StatusMethodNotAllowed, "method not allowed")
 		return
 	}
 	if s.Auth == nil || s.Store == nil {
-		writeJSON(w, http.StatusServiceUnavailable, map[string]any{"error": "auth unavailable"})
+		writeError(w, http.StatusServiceUnavailable, "auth unavailable")
 		return
 	}
 	actor, err := s.Auth.ExtractUser(r)
 	if err != nil {
-		writeJSON(w, http.StatusUnauthorized, map[string]any{"error": "未登录或令牌已失效"})
+		writeError(w, http.StatusUnauthorized, "未登录或令牌已失效")
 		return
 	}
 	if actor.Role != "admin" {
-		writeJSON(w, http.StatusForbidden, map[string]any{"error": "仅管理员可手动结算成就或头衔奖励"})
+		writeError(w, http.StatusForbidden, "仅管理员可手动结算成就或头衔奖励")
 		return
 	}
 
@@ -329,7 +330,7 @@ func (s *Server) handleSettleRewards(w http.ResponseWriter, r *http.Request) {
 		Source   string `json:"source"`
 	}
 	if err := json.NewDecoder(r.Body).Decode(&req); err != nil {
-		writeJSON(w, http.StatusBadRequest, map[string]any{"error": "请求格式错误"})
+		writeError(w, http.StatusBadRequest, "请求格式错误")
 		return
 	}
 
@@ -338,10 +339,10 @@ func (s *Server) handleSettleRewards(w http.ResponseWriter, r *http.Request) {
 		u, err := s.Store.GetUserByUsername(r.Context(), uname)
 		if err != nil {
 			if errors.Is(err, sql.ErrNoRows) {
-				writeJSON(w, http.StatusNotFound, map[string]any{"error": "找不到目标玩家"})
+				writeError(w, http.StatusNotFound, "找不到目标玩家")
 				return
 			}
-			writeJSON(w, http.StatusInternalServerError, map[string]any{"error": "查询目标玩家失败"})
+			writeError(w, http.StatusInternalServerError, "查询目标玩家失败")
 			return
 		}
 		target = u
@@ -356,7 +357,7 @@ func (s *Server) handleSettleRewards(w http.ResponseWriter, r *http.Request) {
 		}
 		tr, err := s.GrantTitleWithLegacyFallback(r.Context(), target.ID, *req.TitleID, src)
 		if err != nil {
-			writeJSON(w, http.StatusBadRequest, map[string]any{"error": err.Error()})
+			writeError(w, http.StatusBadRequest, err.Error())
 			return
 		}
 		titleRes = tr
@@ -364,24 +365,24 @@ func (s *Server) handleSettleRewards(w http.ResponseWriter, r *http.Request) {
 	if req.AchID != nil {
 		ar, err := s.SettleAchievementProgress(r.Context(), target.ID, *req.AchID, req.Progress, req.Stage)
 		if err != nil {
-			writeJSON(w, http.StatusBadRequest, map[string]any{"error": err.Error()})
+			writeError(w, http.StatusBadRequest, err.Error())
 			return
 		}
 		achRes = ar
 	}
 	if titleRes == nil && achRes == nil {
-		writeJSON(w, http.StatusBadRequest, map[string]any{"error": "请提供 titleId 或 achId"})
+		writeError(w, http.StatusBadRequest, "请提供 titleId 或 achId")
 		return
 	}
 
 	updated, _ := s.Store.GetUserByID(r.Context(), target.ID)
 	titles, _ := s.Store.ListUserTitles(r.Context(), target.ID)
 	logs, _ := s.Store.ListUserRewardLogs(r.Context(), target.ID, 20)
-	writeJSON(w, http.StatusOK, map[string]any{
-		"user":           updated,
-		"unlockedTitles": titles,
-		"rewardLogs":     logs,
-		"titleResult":    titleRes,
-		"achResult":      achRes,
+	writeJSON(w, http.StatusOK, protocol.RewardsSettleResponse[*store.User, store.UserTitleRecord, store.UserRewardLog, *TitleGrantResult, *AchievementSettleResult]{
+		User:           updated,
+		UnlockedTitles: titles,
+		RewardLogs:     logs,
+		TitleResult:    titleRes,
+		AchResult:      achRes,
 	})
 }

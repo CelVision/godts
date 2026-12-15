@@ -10,17 +10,18 @@ import (
 
 	"dts2d/internal/config"
 	"dts2d/internal/engine"
+	"dts2d/internal/protocol"
 	"dts2d/internal/store"
 )
 
 func (s *Server) requireAdmin(w http.ResponseWriter, r *http.Request) (*store.User, bool) {
 	user, err := s.Auth.ExtractUser(r)
 	if err != nil {
-		writeJSON(w, http.StatusUnauthorized, map[string]any{"error": "需要登录后访问管理员接口"})
+		writeError(w, http.StatusUnauthorized, "需要登录后访问管理员接口")
 		return nil, false
 	}
 	if user.Role != "admin" {
-		writeJSON(w, http.StatusForbidden, map[string]any{"error": "权限不足：仅管理员可执行此操作"})
+		writeError(w, http.StatusForbidden, "权限不足：仅管理员可执行此操作")
 		return nil, false
 	}
 	return user, true
@@ -28,7 +29,7 @@ func (s *Server) requireAdmin(w http.ResponseWriter, r *http.Request) (*store.Us
 
 func (s *Server) handleAdminOverview(w http.ResponseWriter, r *http.Request) {
 	if r.Method != http.MethodGet {
-		writeJSON(w, http.StatusMethodNotAllowed, map[string]any{"error": "method not allowed"})
+		writeError(w, http.StatusMethodNotAllowed, "method not allowed")
 		return
 	}
 	if _, ok := s.requireAdmin(w, r); !ok {
@@ -36,24 +37,24 @@ func (s *Server) handleAdminOverview(w http.ResponseWriter, r *http.Request) {
 	}
 	users, err := s.Store.ListUsers(r.Context())
 	if err != nil {
-		writeJSON(w, http.StatusInternalServerError, map[string]any{"error": "读取用户列表失败"})
+		writeError(w, http.StatusInternalServerError, "读取用户列表失败")
 		return
 	}
 	matches, err := s.Store.ListRecentMatches(r.Context(), 20)
 	if err != nil {
 		matches = nil
 	}
-	writeJSON(w, http.StatusOK, map[string]any{
-		"adminNotice":   s.Rooms.AdminNotice(),
-		"rooms":         s.Rooms.ListRooms(),
-		"users":         users,
-		"recentMatches": matches,
+	writeJSON(w, http.StatusOK, protocol.AdminOverviewResponse[engine.RoomSummary, store.User, store.Match]{
+		AdminNotice:   s.Rooms.AdminNotice(),
+		Rooms:         s.Rooms.ListRooms(),
+		Users:         users,
+		RecentMatches: matches,
 	})
 }
 
 func (s *Server) handleAdminNotice(w http.ResponseWriter, r *http.Request) {
 	if r.Method != http.MethodPost {
-		writeJSON(w, http.StatusMethodNotAllowed, map[string]any{"error": "method not allowed"})
+		writeError(w, http.StatusMethodNotAllowed, "method not allowed")
 		return
 	}
 	if _, ok := s.requireAdmin(w, r); !ok {
@@ -63,11 +64,11 @@ func (s *Server) handleAdminNotice(w http.ResponseWriter, r *http.Request) {
 		Text string `json:"text"`
 	}
 	if err := json.NewDecoder(r.Body).Decode(&req); err != nil {
-		writeJSON(w, http.StatusBadRequest, map[string]any{"error": "请求格式错误"})
+		writeError(w, http.StatusBadRequest, "请求格式错误")
 		return
 	}
 	notice := s.Rooms.SetAdminNotice(req.Text)
-	writeJSON(w, http.StatusOK, map[string]any{"adminNotice": notice})
+	writeJSON(w, http.StatusOK, protocol.AdminNoticeResponse{AdminNotice: notice})
 }
 
 // handleAdminRoomDispatch routes /api/admin/rooms/{id}/advance, /reset, and DELETE /api/admin/rooms/{id}.
@@ -78,7 +79,7 @@ func (s *Server) handleAdminRoomDispatch(w http.ResponseWriter, r *http.Request)
 	rest := strings.TrimPrefix(r.URL.Path, "/api/admin/rooms/")
 	parts := strings.Split(strings.Trim(rest, "/"), "/")
 	if len(parts) == 0 || parts[0] == "" {
-		writeJSON(w, http.StatusBadRequest, map[string]any{"error": "缺少房间 ID"})
+		writeError(w, http.StatusBadRequest, "缺少房间 ID")
 		return
 	}
 	roomID := parts[0]
@@ -87,15 +88,15 @@ func (s *Server) handleAdminRoomDispatch(w http.ResponseWriter, r *http.Request)
 		err := s.Rooms.DeleteRoom(roomID)
 		switch {
 		case errors.Is(err, engine.ErrRoomNotFound):
-			writeJSON(w, http.StatusNotFound, map[string]any{"error": "房间不存在"})
+			writeError(w, http.StatusNotFound, "房间不存在")
 		case errors.Is(err, engine.ErrPermanentRoomGuard):
-			writeJSON(w, http.StatusBadRequest, map[string]any{"error": "常驻公共大房间不可销毁，请使用重置功能"})
+			writeError(w, http.StatusBadRequest, "常驻公共大房间不可销毁，请使用重置功能")
 		case errors.Is(err, engine.ErrLastRoomGuard):
-			writeJSON(w, http.StatusBadRequest, map[string]any{"error": "至少保留 1 个运行中的房间"})
+			writeError(w, http.StatusBadRequest, "至少保留 1 个运行中的房间")
 		case err != nil:
-			writeJSON(w, http.StatusInternalServerError, map[string]any{"error": err.Error()})
+			writeError(w, http.StatusInternalServerError, err.Error())
 		default:
-			writeJSON(w, http.StatusOK, map[string]any{"deleted": roomID})
+			writeJSON(w, http.StatusOK, protocol.DeletedResponse[string]{Deleted: roomID})
 		}
 		return
 	}
@@ -103,13 +104,13 @@ func (s *Server) handleAdminRoomDispatch(w http.ResponseWriter, r *http.Request)
 	if len(parts) == 2 && r.Method == http.MethodGet && parts[1] == "actors" {
 		rm, ok := s.Rooms.GetRoom(roomID)
 		if !ok || rm == nil {
-			writeJSON(w, http.StatusNotFound, map[string]any{"error": "房间不存在"})
+			writeError(w, http.StatusNotFound, "房间不存在")
 			return
 		}
-		writeJSON(w, http.StatusOK, map[string]any{
-			"roomId": roomID,
-			"mode":   rm.Mode,
-			"actors": rm.Sim.ListPlayerActors(),
+		writeJSON(w, http.StatusOK, protocol.AdminRoomActorsResponse[engine.AdminActorSummary]{
+			RoomID: roomID,
+			Mode:   rm.Mode,
+			Actors: rm.Sim.ListPlayerActors(),
 		})
 		return
 	}
@@ -119,7 +120,7 @@ func (s *Server) handleAdminRoomDispatch(w http.ResponseWriter, r *http.Request)
 		if action == "grant-item" {
 			rm, ok := s.Rooms.GetRoom(roomID)
 			if !ok || rm == nil {
-				writeJSON(w, http.StatusNotFound, map[string]any{"error": "房间不存在"})
+				writeError(w, http.StatusNotFound, "房间不存在")
 				return
 			}
 			var req struct {
@@ -131,21 +132,21 @@ func (s *Server) handleAdminRoomDispatch(w http.ResponseWriter, r *http.Request)
 				AllowQuick bool     `json:"allowQuick"`
 			}
 			if err := json.NewDecoder(r.Body).Decode(&req); err != nil {
-				writeJSON(w, http.StatusBadRequest, map[string]any{"error": "请求格式错误"})
+				writeError(w, http.StatusBadRequest, "请求格式错误")
 				return
 			}
 			if rm.Mode != "demo" && !req.AllowQuick {
-				writeJSON(w, http.StatusBadRequest, map[string]any{"error": "安全保护：非 Demo 沙盒房间发放物品需明确确认 allowQuick=true"})
+				writeError(w, http.StatusBadRequest, "安全保护：非 Demo 沙盒房间发放物品需明确确认 allowQuick=true")
 				return
 			}
 			granted, delivery, err := rm.Sim.AdminGrantItem(req.ActorID, req.TemplateID, req.Effect, req.Stack, req.Flags)
 			if err != nil {
-				writeJSON(w, http.StatusBadRequest, map[string]any{"error": err.Error()})
+				writeError(w, http.StatusBadRequest, err.Error())
 				return
 			}
-			writeJSON(w, http.StatusOK, map[string]any{
-				"granted":  granted,
-				"delivery": delivery,
+			writeJSON(w, http.StatusOK, protocol.AdminGrantItemResponse{
+				Granted:  granted,
+				Delivery: delivery,
 			})
 			return
 		}
@@ -158,23 +159,23 @@ func (s *Server) handleAdminRoomDispatch(w http.ResponseWriter, r *http.Request)
 		case "abort":
 			err = s.Rooms.AbortRoom(roomID, "")
 		default:
-			writeJSON(w, http.StatusNotFound, map[string]any{"error": "未知房间操作"})
+			writeError(w, http.StatusNotFound, "未知房间操作")
 			return
 		}
 		if errors.Is(err, engine.ErrRoomNotFound) {
-			writeJSON(w, http.StatusNotFound, map[string]any{"error": "房间不存在"})
+			writeError(w, http.StatusNotFound, "房间不存在")
 			return
 		}
 		if err != nil {
-			writeJSON(w, http.StatusInternalServerError, map[string]any{"error": err.Error()})
+			writeError(w, http.StatusInternalServerError, err.Error())
 			return
 		}
 		rm, _ := s.Rooms.GetRoom(roomID)
-		writeJSON(w, http.StatusOK, map[string]any{"room": rm.Summary()})
+		writeJSON(w, http.StatusOK, protocol.RoomEnvelope[engine.RoomSummary]{Room: rm.Summary()})
 		return
 	}
 
-	writeJSON(w, http.StatusMethodNotAllowed, map[string]any{"error": "method not allowed"})
+	writeError(w, http.StatusMethodNotAllowed, "method not allowed")
 }
 
 // handleAdminUserDispatch handles POST /api/admin/users/{id}/role.
@@ -185,23 +186,23 @@ func (s *Server) handleAdminUserDispatch(w http.ResponseWriter, r *http.Request)
 	rest := strings.TrimPrefix(r.URL.Path, "/api/admin/users/")
 	parts := strings.Split(strings.Trim(rest, "/"), "/")
 	if len(parts) != 2 || parts[1] != "role" || r.Method != http.MethodPost {
-		writeJSON(w, http.StatusNotFound, map[string]any{"error": "未知用户管理路由"})
+		writeError(w, http.StatusNotFound, "未知用户管理路由")
 		return
 	}
 	targetID, err := strconv.ParseInt(parts[0], 10, 64)
 	if err != nil || targetID <= 0 {
-		writeJSON(w, http.StatusBadRequest, map[string]any{"error": "无效用户 ID"})
+		writeError(w, http.StatusBadRequest, "无效用户 ID")
 		return
 	}
 	var req struct {
 		Role string `json:"role"`
 	}
 	if err := json.NewDecoder(r.Body).Decode(&req); err != nil {
-		writeJSON(w, http.StatusBadRequest, map[string]any{"error": "请求格式错误"})
+		writeError(w, http.StatusBadRequest, "请求格式错误")
 		return
 	}
 	if req.Role != "admin" && req.Role != "player" {
-		writeJSON(w, http.StatusBadRequest, map[string]any{"error": "role 必须为 admin 或 player"})
+		writeError(w, http.StatusBadRequest, "role 必须为 admin 或 player")
 		return
 	}
 
@@ -219,22 +220,22 @@ func (s *Server) handleAdminUserDispatch(w http.ResponseWriter, r *http.Request)
 				}
 			}
 			if targetIsAdmin && adminCnt <= 1 {
-				writeJSON(w, http.StatusBadRequest, map[string]any{"error": "不能降级最后一位管理员"})
+				writeError(w, http.StatusBadRequest, "不能降级最后一位管理员")
 				return
 			}
 		}
 	}
 
 	if err := s.Store.UpdateUserRole(r.Context(), targetID, req.Role); err != nil {
-		writeJSON(w, http.StatusInternalServerError, map[string]any{"error": "更新角色失败"})
+		writeError(w, http.StatusInternalServerError, "更新角色失败")
 		return
 	}
 	updated, err := s.Store.GetUserByID(r.Context(), targetID)
 	if err != nil {
-		writeJSON(w, http.StatusNotFound, map[string]any{"error": "用户不存在"})
+		writeError(w, http.StatusNotFound, "用户不存在")
 		return
 	}
-	writeJSON(w, http.StatusOK, map[string]any{"user": updated})
+	writeJSON(w, http.StatusOK, protocol.AdminUserResponse[*store.User]{User: updated})
 }
 
 type adminCatalogItemEntry struct {
@@ -254,14 +255,14 @@ func (s *Server) handleAdminCatalogDispatch(w http.ResponseWriter, r *http.Reque
 	switch action {
 	case "health":
 		if r.Method != http.MethodGet {
-			writeJSON(w, http.StatusMethodNotAllowed, map[string]any{"error": "method not allowed"})
+			writeError(w, http.StatusMethodNotAllowed, "method not allowed")
 			return
 		}
-		writeJSON(w, http.StatusOK, map[string]any{"health": gd.Health})
+		writeJSON(w, http.StatusOK, protocol.AdminCatalogHealthResponse{Health: gd.Health})
 
 	case "items":
 		if r.Method != http.MethodGet {
-			writeJSON(w, http.StatusMethodNotAllowed, map[string]any{"error": "method not allowed"})
+			writeError(w, http.StatusMethodNotAllowed, "method not allowed")
 			return
 		}
 		qp := r.URL.Query()
@@ -335,58 +336,58 @@ func (s *Server) handleAdminCatalogDispatch(w http.ResponseWriter, r *http.Reque
 				WhereUsed:      shownRefs,
 			}
 		}
-		writeJSON(w, http.StatusOK, map[string]any{
-			"total":  total,
-			"offset": offset,
-			"limit":  limit,
-			"items":  entries,
+		writeJSON(w, http.StatusOK, protocol.AdminCatalogItemsResponse[adminCatalogItemEntry]{
+			Total:  total,
+			Offset: offset,
+			Limit:  limit,
+			Items:  entries,
 		})
 
 	case "validate":
 		if r.Method != http.MethodPost {
-			writeJSON(w, http.StatusMethodNotAllowed, map[string]any{"error": "method not allowed"})
+			writeError(w, http.StatusMethodNotAllowed, "method not allowed")
 			return
 		}
 		if gd == nil || gd.DataDir == "" {
-			writeJSON(w, http.StatusBadRequest, map[string]any{"ok": false, "error": "服务端未配置 DataDir 路径"})
+			writeJSON(w, http.StatusBadRequest, protocol.AdminCatalogValidateResponse{Ok: false, Error: "服务端未配置 DataDir 路径"})
 			return
 		}
 		cand, err := config.LoadAll(gd.DataDir)
 		if err != nil {
-			writeJSON(w, http.StatusOK, map[string]any{"ok": false, "error": err.Error()})
+			writeJSON(w, http.StatusOK, protocol.AdminCatalogValidateResponse{Ok: false, Error: err.Error()})
 			return
 		}
 		if err := cand.ValidateCatalogStrict(); err != nil {
-			writeJSON(w, http.StatusOK, map[string]any{"ok": false, "health": cand.Health, "error": err.Error()})
+			writeJSON(w, http.StatusOK, protocol.AdminCatalogValidateResponse{Ok: false, Health: &cand.Health, Error: err.Error()})
 			return
 		}
-		writeJSON(w, http.StatusOK, map[string]any{"ok": true, "health": cand.Health})
+		writeJSON(w, http.StatusOK, protocol.AdminCatalogValidateResponse{Ok: true, Health: &cand.Health})
 
 	case "reload":
 		if r.Method != http.MethodPost {
-			writeJSON(w, http.StatusMethodNotAllowed, map[string]any{"error": "method not allowed"})
+			writeError(w, http.StatusMethodNotAllowed, "method not allowed")
 			return
 		}
 		if gd == nil || gd.DataDir == "" {
-			writeJSON(w, http.StatusBadRequest, map[string]any{"error": "服务端未配置 DataDir 路径"})
+			writeError(w, http.StatusBadRequest, "服务端未配置 DataDir 路径")
 			return
 		}
 		next, err := config.LoadAll(gd.DataDir)
 		if err != nil {
-			writeJSON(w, http.StatusBadRequest, map[string]any{"error": "重载失败: " + err.Error()})
+			writeError(w, http.StatusBadRequest, "重载失败: "+err.Error())
 			return
 		}
 		if err := next.ValidateCatalogStrict(); err != nil {
-			writeJSON(w, http.StatusBadRequest, map[string]any{"error": "严格完整性校验未通过: " + err.Error(), "health": next.Health})
+			writeJSON(w, http.StatusBadRequest, protocol.AdminCatalogReloadErrorResponse{Error: "严格完整性校验未通过: " + err.Error(), Health: next.Health})
 			return
 		}
 		s.swapGameData(next)
 		if s.Rooms != nil {
 			s.Rooms.SetGameData(next)
 		}
-		writeJSON(w, http.StatusOK, map[string]any{"reloaded": true, "health": next.Health})
+		writeJSON(w, http.StatusOK, protocol.AdminCatalogReloadResponse{Reloaded: true, Health: next.Health})
 
 	default:
-		writeJSON(w, http.StatusNotFound, map[string]any{"error": "未知图鉴管理接口"})
+		writeError(w, http.StatusNotFound, "未知图鉴管理接口")
 	}
 }

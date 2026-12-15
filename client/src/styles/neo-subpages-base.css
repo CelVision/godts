@@ -1,0 +1,514 @@
+/* ==========================================================================
+   Neo Dossier Subpages (.neo-dossier-paper.is-subpage)
+   Strictly scoped to subpages so / homepage stays pixel-identical and
+   .dts-chessboard-canvas preserves its dark neomap.jpg tactical readability.
+   ========================================================================== */
+:root[data-ui-theme="neo"] .neo-dossier-paper.is-subpage *::-webkit-scrollbar-track {
+  background: #ece5d6;
+}
+
+:root[data-ui-theme="neo"] .neo-dossier-paper.is-subpage *::-webkit-scrollbar-thumb {
+  background: #b5ab98;
+  border-radius: 0;
+}
+
+:root[data-ui-theme="neo"] .neo-dossier-paper.is-subpage *::-webkit-scrollbar-thumb:hover {
+  background: #766d60;
+}
+
+:root[data-ui-theme="neo"] .neo-dossier-subpage-hdr {
+  border-top: 3px double var(--dossier-rule-strong);
+  border-bottom: 1.5px solid var(--dossier-rule-strong);
+  padding: 10px 0 12px;
+  margin-bottom: 18px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+:root[data-ui-theme="neo"] .neo-dossier-subpage-title {
+  font-family: var(--dossier-font-head);
+  font-size: 22px;
+  line-height: 1.3;
+  font-weight: 900;
+  color: var(--dossier-ink);
+  margin: 4px 0 2px;
+}
+
+/* Archival Card & Panel Surfaces */
+:root[data-ui-theme="neo"] .neo-dossier-paper.is-subpage .neo-card {
+  border: 1.5px solid var(--dossier-rule-strong);
+  border-image: none;
+  background-color: #fcf9f2;
+  box-shadow: 2px 3px 0 rgba(35, 32, 28, 0.1);
+  color: var(--dossier-ink);
+}
+
+:root[data-ui-theme="neo"] .neo-dossier-paper.is-subpage .neo-panel-soft,
+:root[data-ui-theme="neo"] .neo-dossier-paper.is-subpage .dts-help-intro,
+:root[data-ui-theme="neo"] .neo-dossier-paper.is-subpage .message_box,
+:root[data-ui-theme="neo"] .neo-dossier-paper.is-subpage .b4,
+:root[data-ui-theme="neo"] .neo-dossier-paper.is-subpage .b5 {
+  background-color: #f3ede0;
+  background-image: none;
+  border: 1px solid #b5ab98;
+  border-radius: 0;
+  box-shadow: none;
+  backdrop-filter: none;
+  color: var(--dossier-ink);
+}
+
+:root[data-ui-theme="neo"] .neo-dossier-paper.is-subpage .neo-section-hdr {
+  border-bottom: 1.5px solid var(--dossier-rule-strong);
+}
+
+:root[data-ui-theme="neo"] .neo-dossier-paper.is-subpage .message_hr {
+  border-top: 1px dashed #b5ab98;
+}
+
+/* Archival Ledger Tables */
+:root[data-ui-theme="neo"] .neo-dossier-paper.is-subpage table.dts-table {
+  border: 1.5px solid var(--dossier-rule-strong);
+  background: #fcfaf4;
+  box-shadow: none;
+  backdrop-filter: none;
+  color: var(--dossier-ink);
+  font-family: var(--dossier-font-body);
+}
+
+:root[data-ui-theme="neo"] .neo-dossier-paper.is-subpage table.dts-table td,
+:root[data-ui-theme="neo"] .neo-dossier-paper.is-subpage table.dts-table th {
+  border-color: var(--dossier-rule);
+}
+
+:root[data-ui-theme="neo"] .neo-dossier-paper.is-subpage .b1 {
+  background: #e6decd;
+  color: var(--dossier-ink);
+  font-family: var(--dossier-font-head);
+  font-weight: 800;
+  border-color: var(--dossier-rule-strong);
+}
+
+:root[data-ui-theme="neo"] .neo-dossier-paper.is-subpage .b2 {
+  background: #f0e9db;
+  color: #3a342c;
+  font-family: var(--dossier-font-ui);
+  font-weight: 700;
+  border-color: var(--dossier-rule);
+}
+
+:root[data-ui-theme="neo"] .neo-dossier-paper.is-subpage .b3 {
+  background: #fcfaf4;
+  color: var(--dossier-ink);
+  border-color: #d4cbb9;
+}
+
+/* Help Navigation & Sub-headings */
+:root[data-ui-theme="neo"] .neo-dossier-paper.is-subpage .menutbl {
+  border: 1.5px solid var(--dossier-rule-strong);
+  background: var(--dossier-paper-alt);
+}
+
+:root[data-ui-theme="neo"] .neo-dossier-paper.is-subpage .menutbl td {
+  border-color: var(--dossier-rule);
+  background: var(--dossier-paper-alt);
+}
+
+:root[data-ui-theme="neo"] .neo-dossier-paper.is-subpage .menutbl a {
+  color: var(--dossier-ink-soft);
+  font-family: var(--dossier-font-ui);
+  font-weight: 600;
+}
+
+:root[data-ui-theme="neo"] .neo-dossier-paper.is-subpage .menutbl a.is-active,
+:root[data-ui-theme="neo"] .neo-dossier-paper.is-subpage .menutbl a:hover {
+  color: var(--dossier-red);
+  font-weight: 800;
+  text-decoration: none;
+}
+
+:root[data-ui-theme="neo"] .neo-dossier-paper.is-subpage .menutbl td:has(> a.is-active) {
+  background: #fcfaf4;
+  box-shadow: inset 0 -2px 0 var(--dossier-red);
+}
+
+:root[data-ui-theme="neo"] .neo-dossier-paper.is-subpage .subtitle {
+  color: var(--dossier-ink);
+  font-family: var(--dossier-font-head);
+  font-size: 18px;
+  background: transparent;
+  border-bottom: 2px solid var(--dossier-rule-strong);
+  text-shadow: none;
+  padding: 6px 4px;
+}
+
+:root[data-ui-theme="neo"] .neo-dossier-paper.is-subpage .subtitle2 {
+  color: var(--dossier-ink);
+  font-family: var(--dossier-font-head);
+  font-size: 15px;
+  font-weight: 800;
+  border-bottom: 1.5px solid var(--dossier-rule-strong) !important;
+}
+
+:root[data-ui-theme="neo"] .neo-dossier-paper.is-subpage .neo-eyebrow {
+  color: var(--dossier-red-deep);
+  font-family: var(--dossier-font-mono);
+}
+
+/* Archival Buttons & Active Tabs */
+:root[data-ui-theme="neo"] .neo-dossier-paper.is-subpage .dts-classic-btn,
+:root[data-ui-theme="neo"] .neo-dossier-paper.is-subpage .b_button,
+:root[data-ui-theme="neo"] .neo-dossier-paper.is-subpage .neo-pill-btn {
+  background: var(--dossier-paper-alt);
+  border: 1.5px solid var(--dossier-rule-strong);
+  border-radius: 0;
+  color: var(--dossier-ink);
+  font-family: var(--dossier-font-ui);
+  font-size: 12px;
+  font-weight: 600;
+  box-shadow: none;
+  padding: 4px 11px;
+  cursor: pointer;
+}
+
+:root[data-ui-theme="neo"] .neo-dossier-paper.is-subpage .dts-classic-btn:hover:not(:disabled),
+:root[data-ui-theme="neo"] .neo-dossier-paper.is-subpage .b_button:hover:not(:disabled),
+:root[data-ui-theme="neo"] .neo-dossier-paper.is-subpage .neo-pill-btn:hover:not(:disabled) {
+  background: #e1d7c4;
+  border-color: var(--dossier-red);
+  color: var(--dossier-red-deep);
+  box-shadow: none;
+}
+
+:root[data-ui-theme="neo"] .neo-dossier-paper.is-subpage .dts-classic-btn.dts-tab-active,
+:root[data-ui-theme="neo"] .neo-dossier-paper.is-subpage .b_button.dts-tab-active,
+:root[data-ui-theme="neo"] .neo-dossier-paper.is-subpage .neo-pill-btn.dts-tab-active {
+  background: var(--dossier-rule-strong) !important;
+  border-color: var(--dossier-rule-strong) !important;
+  color: #f6f1e6 !important;
+}
+
+:root[data-ui-theme="neo"] .neo-dossier-paper.is-subpage .neo-cta-primary {
+  background: var(--dossier-red);
+  color: #fffbf2 !important;
+  border: 2px solid #7f1d1d;
+  clip-path: none;
+  border-radius: 0;
+  font-family: var(--dossier-font-head);
+  letter-spacing: 0.06em;
+  box-shadow: 2px 3px 0 rgba(35, 32, 28, 0.24);
+}
+
+:root[data-ui-theme="neo"] .neo-dossier-paper.is-subpage .neo-cta-primary:hover:not(:disabled) {
+  background: var(--dossier-red-deep);
+  filter: none;
+  box-shadow: 2px 3px 0 rgba(35, 32, 28, 0.34);
+}
+
+/* Achievements, Portrait Frames & Title Popovers */
+:root[data-ui-theme="neo"] .neo-dossier-paper.is-subpage div.ach_box {
+  background: #fcfaf4;
+  border: 1px solid #b5ab98;
+  border-radius: 0;
+  color: var(--dossier-ink);
+  box-shadow: 1px 2px 0 rgba(35, 32, 28, 0.08);
+}
+
+:root[data-ui-theme="neo"] .neo-dossier-paper.is-subpage div.ach_box.is-completed {
+  background: #edf7f0;
+  border-color: #15803d;
+}
+
+:root[data-ui-theme="neo"] .neo-dossier-paper.is-subpage div.ach_box.is-inprogress {
+  background: #f0f6fb;
+  border-color: #0369a1;
+}
+
+:root[data-ui-theme="neo"] .neo-dossier-paper.is-subpage div.ach_box img.ach_icon {
+  background: #ece5d6;
+  border-color: #b5ab98;
+  border-radius: 0;
+}
+
+:root[data-ui-theme="neo"] .neo-dossier-paper.is-subpage span.ach_title {
+  color: var(--dossier-ink);
+  font-family: var(--dossier-font-head);
+}
+
+:root[data-ui-theme="neo"] .neo-dossier-paper.is-subpage .dts-title-popover {
+  background: #fffdf8;
+  color: var(--dossier-ink);
+  border: 1.5px solid var(--dossier-rule-strong);
+  border-radius: 0;
+  box-shadow: 3px 4px 0 rgba(35, 32, 28, 0.16);
+}
+
+:root[data-ui-theme="neo"] .neo-dossier-paper.is-subpage .iconImg,
+:root[data-ui-theme="neo"] .neo-dossier-paper.is-subpage .icon {
+  border-color: var(--dossier-rule-strong);
+  background: var(--dossier-paper-alt);
+}
+
+/* High-Contrast Semantic Ink Remap on Paper (Excludes 10x10 ChessboardMap Canvas & Radar Terminal Glass) */
+:root[data-ui-theme="neo"] .neo-dossier-paper.is-subpage :is(.yellow, .text-amber-200, .text-amber-300):not(.dts-chessboard-canvas *, .neo-dossier-radar-screen *, .dts-tab-active, .neo-cta-primary) {
+  color: #9a3412;
+}
+
+:root[data-ui-theme="neo"] .neo-dossier-paper.is-subpage .gold:not(.dts-chessboard-canvas *, .neo-dossier-radar-screen *) {
+  color: #b45309;
+}
+
+:root[data-ui-theme="neo"] .neo-dossier-paper.is-subpage .lime:not(.dts-chessboard-canvas *, .neo-dossier-radar-screen *) {
+  color: #15803d;
+}
+
+:root[data-ui-theme="neo"] .neo-dossier-paper.is-subpage :is(.evergreen, .text-teal-200, .text-teal-300, .text-emerald-300):not(.dts-chessboard-canvas *, .neo-dossier-radar-screen *, .dts-tab-active, .neo-cta-primary) {
+  color: #166534;
+}
+
+:root[data-ui-theme="neo"] .neo-dossier-paper.is-subpage :is(.clan, .cyan, .text-cyan-200, .text-sky-200):not(.dts-chessboard-canvas *, .neo-dossier-radar-screen *, .dts-tab-active, .neo-cta-primary) {
+  color: #0369a1;
+}
+
+:root[data-ui-theme="neo"] .neo-dossier-paper.is-subpage :is(.red, .text-rose-300):not(.dts-chessboard-canvas *, .neo-dossier-radar-screen *, .dts-tab-active, .neo-cta-primary) {
+  color: #b91c1c;
+}
+
+:root[data-ui-theme="neo"] .neo-dossier-paper.is-subpage .grey:not(.dts-chessboard-canvas *, .neo-dossier-radar-screen *, .dts-tab-active, .neo-cta-primary) {
+  color: #6b6255;
+}
+
+:root[data-ui-theme="neo"] .neo-dossier-paper.is-subpage .olive:not(.dts-chessboard-canvas *, .neo-dossier-radar-screen *) {
+  color: #6b5b2a;
+}
+
+:root[data-ui-theme="neo"] .neo-dossier-paper.is-subpage .linen:not(.dts-chessboard-canvas *, .neo-dossier-radar-screen *) {
+  color: #3f382f;
+}
+
+:root[data-ui-theme="neo"] .neo-dossier-paper.is-subpage .orange:not(.dts-chessboard-canvas *, .neo-dossier-radar-screen *) {
+  color: #c2410c;
+}
+
+:root[data-ui-theme="neo"] .neo-dossier-paper.is-subpage :is(.purple, .text-fuchsia-300):not(.dts-chessboard-canvas *, .neo-dossier-radar-screen *) {
+  color: #86198f;
+}
+
+:root[data-ui-theme="neo"] .neo-dossier-paper.is-subpage :is(.white, .text-white, .text-slate-100, .text-slate-200):not(.dts-chessboard-canvas *, .neo-dossier-radar-screen *, .dts-tab-active, .neo-cta-primary) {
+  color: var(--dossier-ink);
+}
+
+:root[data-ui-theme="neo"] .neo-dossier-paper.is-subpage :is(.text-slate-300, .text-slate-400, .text-slate-500):not(.dts-chessboard-canvas *, .neo-dossier-radar-screen *, .dts-tab-active, .neo-cta-primary) {
+  color: var(--dossier-ink-soft);
+}
+
+:root[data-ui-theme="neo"] .neo-dossier-paper.is-subpage [class*="text-[#e5e7eb]"]:not(.dts-chessboard-canvas *, .neo-dossier-radar-screen *),
+:root[data-ui-theme="neo"] .neo-dossier-paper.is-subpage [class*="text-[#cceafa]"]:not(.dts-chessboard-canvas *, .neo-dossier-radar-screen *) {
+  color: var(--dossier-ink);
+}
+
+:root[data-ui-theme="neo"] .neo-dossier-paper.is-subpage [class*="text-[#98fb98]"]:not(.dts-chessboard-canvas *, .neo-dossier-radar-screen *, .dts-tab-active),
+:root[data-ui-theme="neo"] .neo-dossier-paper.is-subpage [class*="text-[#7dff7d]"]:not(.dts-chessboard-canvas *, .neo-dossier-radar-screen *),
+:root[data-ui-theme="neo"] .neo-dossier-paper.is-subpage [class*="text-[#5eead4]"]:not(.dts-chessboard-canvas *, .neo-dossier-radar-screen *) {
+  color: #166534;
+}
+
+:root[data-ui-theme="neo"] .neo-dossier-paper.is-subpage [class*="text-[#fde047]"]:not(.dts-chessboard-canvas *, .neo-dossier-radar-screen *),
+:root[data-ui-theme="neo"] .neo-dossier-paper.is-subpage [class*="text-[#ffea33]"]:not(.dts-chessboard-canvas *, .neo-dossier-radar-screen *) {
+  color: #9a3412;
+}
+
+:root[data-ui-theme="neo"] .neo-dossier-paper.is-subpage [class*="text-[#ff6b6b]"]:not(.dts-chessboard-canvas *, .neo-dossier-radar-screen *) {
+  color: #b91c1c;
+}
+
+/* Title Rarities on Paper */
+:root[data-ui-theme="neo"] .neo-dossier-paper.is-subpage .tgrey { color: #4b5563; }
+:root[data-ui-theme="neo"] .neo-dossier-paper.is-subpage .tlime { color: #15803d; }
+:root[data-ui-theme="neo"] .neo-dossier-paper.is-subpage .tclan { color: #0369a1; }
+:root[data-ui-theme="neo"] .neo-dossier-paper.is-subpage .tmagenta { color: #86198f; }
+:root[data-ui-theme="neo"] .neo-dossier-paper.is-subpage .torange { color: #c2410c; }
+:root[data-ui-theme="neo"] .neo-dossier-paper.is-subpage .minirainbow {
+  animation: neoDossierTsRainbow 2.2s linear infinite;
+}
+
+/* Safety Net for Inline Dark Card Backgrounds & Borders Outside ChessboardMap & Radar Glass */
+:root[data-ui-theme="neo"] .neo-dossier-paper.is-subpage :is([class*="bg-[#0"], [class*="bg-[#1"], .bg-emerald-950, .bg-slate-900, .bg-slate-950):not(.dts-chessboard-canvas, .dts-chessboard-canvas *, .neo-dossier-radar-screen, .neo-dossier-radar-screen *, .dts-tab-active, .neo-cta-primary) {
+  background-color: #f3ede0;
+}
+
+:root[data-ui-theme="neo"] .neo-dossier-paper.is-subpage :is([class*="border-[#2"], [class*="border-[#3"], [class*="border-[#4"], .border-slate-600, [class*="border-slate-700"]):not(.dts-chessboard-canvas, .dts-chessboard-canvas *, .neo-dossier-radar-screen, .neo-dossier-radar-screen *, .dts-tab-active, .neo-cta-primary) {
+  border-color: #b5ab98;
+}
+
+/* Entry Intake & Deployment Order Dossier (.neo-dossier-paper.is-subpage) */
+:root[data-ui-theme="neo"] .neo-dossier-paper.is-subpage .neo-dossier-stepbar {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  border: 1.5px solid var(--dossier-rule-strong);
+  background: var(--dossier-paper-alt);
+}
+
+@media (max-width: 640px) {
+  :root[data-ui-theme="neo"] .neo-dossier-paper.is-subpage .neo-dossier-stepbar {
+    grid-template-columns: 1fr;
+  }
+}
+
+:root[data-ui-theme="neo"] .neo-dossier-paper.is-subpage .neo-dossier-step-btn {
+  padding: 10px 14px;
+  text-align: left;
+  background: transparent;
+  color: var(--dossier-ink-soft);
+  border: 0;
+  border-right: 1.5px solid var(--dossier-rule-strong);
+  cursor: pointer;
+  font-family: var(--dossier-font-ui);
+  transition: background-color 0.12s ease, color 0.12s ease;
+}
+
+:root[data-ui-theme="neo"] .neo-dossier-paper.is-subpage .neo-dossier-step-btn:last-child {
+  border-right: 0;
+}
+
+@media (max-width: 640px) {
+  :root[data-ui-theme="neo"] .neo-dossier-paper.is-subpage .neo-dossier-step-btn {
+    border-right: 0;
+    border-bottom: 1.5px solid var(--dossier-rule-strong);
+  }
+  :root[data-ui-theme="neo"] .neo-dossier-paper.is-subpage .neo-dossier-step-btn:last-child {
+    border-bottom: 0;
+  }
+}
+
+:root[data-ui-theme="neo"] .neo-dossier-paper.is-subpage .neo-dossier-step-btn:hover:not(:disabled) {
+  background: #f5efe2;
+  color: var(--dossier-ink);
+}
+
+:root[data-ui-theme="neo"] .neo-dossier-paper.is-subpage .neo-dossier-step-btn:disabled {
+  opacity: 0.52;
+  cursor: not-allowed;
+}
+
+:root[data-ui-theme="neo"] .neo-dossier-paper.is-subpage .neo-dossier-step-btn.is-active {
+  background: #fcf9f2;
+  color: var(--dossier-ink);
+  box-shadow: inset 0 -3px 0 var(--dossier-red);
+}
+
+:root[data-ui-theme="neo"] .neo-dossier-paper.is-subpage .neo-dossier-step-badge {
+  display: inline-block;
+  padding: 0 6px;
+  font-family: var(--dossier-font-mono);
+  font-size: 10px;
+  font-weight: 700;
+  border: 1px solid var(--dossier-rule-strong);
+  background: var(--dossier-paper);
+  color: var(--dossier-ink);
+}
+
+:root[data-ui-theme="neo"] .neo-dossier-paper.is-subpage .neo-dossier-step-badge.is-active {
+  border-color: var(--dossier-red);
+  color: var(--dossier-red);
+  background: rgba(185, 28, 28, 0.06);
+}
+
+:root[data-ui-theme="neo"] .neo-dossier-paper.is-subpage .neo-dossier-step-badge.is-done {
+  border-color: #166534;
+  color: #166534;
+  background: #dcfce7;
+}
+
+:root[data-ui-theme="neo"] .neo-dossier-paper.is-subpage .neo-dossier-contact-sheet {
+  display: grid;
+  grid-template-columns: repeat(8, minmax(0, 1fr));
+  gap: 4px;
+  max-height: 176px;
+  overflow-y: auto;
+  padding: 6px;
+  background: #f3ede0;
+  border: 1px solid #b5ab98;
+}
+
+@media (max-width: 480px) {
+  :root[data-ui-theme="neo"] .neo-dossier-paper.is-subpage .neo-dossier-contact-sheet {
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+  }
+}
+
+:root[data-ui-theme="neo"] .neo-dossier-paper.is-subpage .neo-dossier-avatar-cell {
+  border: 1px solid #b5ab98;
+  background: #fcfaf4;
+  padding: 2px;
+  cursor: pointer;
+  transition: border-color 0.1s ease, transform 0.1s ease;
+}
+
+:root[data-ui-theme="neo"] .neo-dossier-paper.is-subpage .neo-dossier-avatar-cell:hover {
+  border-color: var(--dossier-rule-strong);
+}
+
+:root[data-ui-theme="neo"] .neo-dossier-paper.is-subpage .neo-dossier-avatar-cell.is-selected {
+  border: 2px solid var(--dossier-red);
+  box-shadow: 0 0 0 1px rgba(185, 28, 28, 0.25);
+}
+
+:root[data-ui-theme="neo"] .neo-dossier-paper.is-subpage .neo-dossier-memo {
+  border: 1px solid #b5ab98;
+  border-left: 3px solid var(--dossier-rule-strong);
+  background: #fbf8f1;
+  padding: 10px 12px;
+}
+
+:root[data-ui-theme="neo"] .neo-dossier-paper.is-subpage .neo-dossier-stat-strip {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  border: 1.5px solid var(--dossier-rule-strong);
+  background: #fcfaf4;
+}
+
+@media (max-width: 720px) {
+  :root[data-ui-theme="neo"] .neo-dossier-paper.is-subpage .neo-dossier-stat-strip {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+:root[data-ui-theme="neo"] .neo-dossier-paper.is-subpage .neo-dossier-stat-cell {
+  padding: 8px 10px;
+  border-right: 1px solid var(--dossier-rule);
+  border-bottom: 1px solid var(--dossier-rule);
+}
+
+:root[data-ui-theme="neo"] .neo-dossier-paper.is-subpage .neo-dossier-stat-cell:last-child {
+  border-right: 0;
+}
+
+:root[data-ui-theme="neo"] .neo-dossier-paper.is-subpage .neo-dossier-pack-slot {
+  padding: 8px 10px;
+  border: 1px solid var(--dossier-rule-strong);
+  background: #fcfaf4;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+:root[data-ui-theme="neo"] .neo-dossier-paper.is-subpage .neo-dossier-pack-slot.is-empty {
+  border: 1px dashed #b5ab98;
+  background: #f5efe2;
+  color: var(--dossier-ink-muted);
+}
+
+:root[data-ui-theme="neo"] .neo-dossier-paper.is-subpage .neo-dossier-chip {
+  display: inline-block;
+  padding: 1px 6px;
+  font-family: var(--dossier-font-ui);
+  font-size: 11px;
+  font-weight: 700;
+  border: 1px solid var(--dossier-rule-strong);
+  background: var(--dossier-paper-alt);
+  color: var(--dossier-ink);
+}

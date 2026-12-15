@@ -53,25 +53,29 @@ func (g *SpatialGrid) Remove(id uint64, x, y float64) {
 // QueryRadius returns candidate entity IDs from all grid cells within Manhattan cell steps
 // covering radius on the torus. Callers still perform exact TorusDistSq checks.
 func (g *SpatialGrid) QueryRadius(x, y, radius float64) []uint64 {
+	return g.QueryRadiusInto(x, y, radius, nil)
+}
+
+// QueryRadiusInto appends candidate entity IDs into dst (typically a stack-backed slice)
+// to avoid heap allocations on 30Hz combat hot paths.
+func (g *SpatialGrid) QueryRadiusInto(x, y, radius float64, dst []uint64) []uint64 {
+	out := dst[:0]
 	if radius >= MapSize*0.5 {
-		var all []uint64
 		for i := range g.cells {
-			all = append(all, g.cells[i]...)
+			out = append(out, g.cells[i]...)
 		}
-		return all
+		return out
 	}
 	cx, cy := cellIndex(x, y)
 	span := int(radius/GridCellSize) + 1
 	if span*2+1 >= GridCols {
-		var all []uint64
 		for i := range g.cells {
-			all = append(all, g.cells[i]...)
+			out = append(out, g.cells[i]...)
 		}
-		return all
+		return out
 	}
 
 	var seen [GridCols * GridCols]bool
-	var out []uint64
 	for dy := -span; dy <= span; dy++ {
 		ny := ((cy+dy)%GridCols + GridCols) % GridCols
 		for dx := -span; dx <= span; dx++ {

@@ -1,0 +1,486 @@
+/* ==========================================================================
+   Neo Lobby Dossier ("PB.gif 虚空底 × 写实牛皮纸档案袋 × 卷边打印白纸 × 金龙号外")
+   Strictly scoped under .neo-dossier-* so subpages & GameArena stay dark-mode.
+   ========================================================================== */
+@font-face {
+  font-family: "Vonwaon16px";
+  src: url("/assets/fonts/VonwaonBitmap-16px.woff2") format("woff2");
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "FusionPixel12px";
+  src: url("/assets/fonts/fusion-pixel-12px-proportional-zh_hans.woff2") format("woff2");
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "FusionPixel10px";
+  src: url("/assets/fonts/fusion-pixel-10px-proportional-zh_hans.woff2") format("woff2");
+  font-display: swap;
+}
+
+:root[data-ui-theme="neo"] .neo-dossier-desk {
+  width: 100%;
+  height: 100%;
+  overflow-y: auto;
+  overflow-x: hidden;
+  position: relative;
+  background-color: #0b0e0d;
+  background-position: center center;
+  background-attachment: fixed;
+  background-repeat: no-repeat;
+  background-size: cover;
+  padding: 54px 20px 48px;
+  text-align: left;
+}
+
+:root[data-ui-theme="neo"] .neo-dossier-desk::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  background: radial-gradient(ellipse at center, rgba(6, 10, 9, 0.24) 0%, rgba(4, 7, 6, 0.58) 100%);
+}
+
+:root[data-ui-theme="neo"] .neo-dossier-folder-wrap {
+  position: relative;
+  z-index: 1;
+  max-width: 1140px;
+  margin: 0 auto;
+}
+
+:root[data-ui-theme="neo"] .neo-dossier-folder-tab {
+  position: absolute;
+  top: -36px;
+  right: 48px;
+  padding: 6px 20px 10px;
+  background-color: #c5a173;
+  background-image:
+    linear-gradient(180deg, rgba(255, 244, 224, 0.16) 0%, rgba(70, 44, 18, 0.12) 100%),
+    url("/assets/ui/dossier/kraft_tile.webp");
+  background-size: auto, 320px 320px;
+  border: 1px solid rgba(64, 42, 18, 0.58);
+  border-bottom: 0;
+  border-radius: 7px 7px 0 0;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  color: rgba(46, 29, 12, 0.88);
+  box-shadow: 0 -3px 10px rgba(0, 0, 0, 0.32), inset 0 1px 0 rgba(255, 248, 232, 0.35);
+  user-select: none;
+  z-index: 1;
+}
+
+:root[data-ui-theme="neo"] .neo-dossier-folder-back {
+  position: absolute;
+  inset: -12px -15px -16px -18px;
+  background-color: #b08c5f;
+  background-image:
+    linear-gradient(135deg, rgba(255, 244, 224, 0.12) 0%, rgba(65, 40, 16, 0.14) 100%),
+    url("/assets/ui/dossier/kraft_tile.webp");
+  background-size: auto, 460px 460px;
+  border: 1px solid rgba(60, 38, 16, 0.62);
+  border-radius: 5px;
+  box-shadow:
+    0 26px 56px rgba(0, 0, 0, 0.78),
+    inset 0 1px 0 rgba(255, 248, 230, 0.28),
+    inset 0 -2px 6px rgba(45, 28, 10, 0.25);
+  pointer-events: none;
+  z-index: 1;
+}
+
+:root[data-ui-theme="neo"] .neo-dossier-folder-back::before {
+  content: "";
+  position: absolute;
+  left: 14px;
+  top: 8px;
+  bottom: 8px;
+  width: 3px;
+  border-left: 1px dashed rgba(62, 38, 16, 0.36);
+  border-right: 1px solid rgba(255, 245, 224, 0.18);
+}
+
+:root[data-ui-theme="neo"] .neo-dossier-eyelet {
+  position: absolute;
+  left: -13px;
+  top: 230px;
+  width: 24px;
+  height: 62px;
+  z-index: 7;
+  pointer-events: none;
+  filter: drop-shadow(1px 2px 3px rgba(0, 0, 0, 0.45));
+}
+
+:root[data-ui-theme="neo"] .neo-dossier-stack-a {
+  position: absolute;
+  inset: 3px -3px -5px -4px;
+  background: #eae4d6;
+  border: 1px solid rgba(70, 56, 36, 0.32);
+  transform: rotate(-0.48deg);
+  box-shadow: 0 3px 8px rgba(20, 14, 8, 0.22);
+  z-index: 2;
+  pointer-events: none;
+}
+
+:root[data-ui-theme="neo"] .neo-dossier-stack-b {
+  position: absolute;
+  inset: 1px 2px -2px 2px;
+  background: #f1ece0;
+  border: 1px solid rgba(70, 56, 36, 0.28);
+  transform: rotate(0.32deg);
+  box-shadow: 0 2px 6px rgba(20, 14, 8, 0.18);
+  z-index: 2;
+  pointer-events: none;
+}
+
+:root[data-ui-theme="neo"] .neo-dossier-paper {
+  --dossier-ink: #1e1b18;
+  --dossier-ink-soft: #4d463c;
+  --dossier-ink-muted: #766d60;
+  --dossier-paper: #f6f1e6;
+  --dossier-paper-alt: #ece5d6;
+  --dossier-rule: #c6beae;
+  --dossier-rule-strong: #23201c;
+  --dossier-red: #b91c1c;
+  --dossier-red-deep: #991b1b;
+  --dossier-amber: #b45309;
+  --dossier-font-head: "Vonwaon16px", "FusionPixel12px", "Songti SC", "SimSun", serif;
+  --dossier-font-body: "FangSong", "STFangsong", "Songti SC", "SimSun", serif;
+  --dossier-font-ui: "PingFang SC", "Microsoft YaHei", -apple-system, BlinkMacSystemFont, sans-serif;
+  --dossier-font-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, "Courier New", monospace;
+
+  color-scheme: light;
+  position: relative;
+  z-index: 3;
+  background-color: var(--dossier-paper);
+  background-image:
+    linear-gradient(135deg, rgba(255, 255, 255, 0.22) 0%, rgba(226, 216, 198, 0.14) 100%),
+    url("/assets/ui/dossier/paper_tile.webp");
+  background-size: auto, 420px 420px;
+  color: var(--dossier-ink);
+  font-family: var(--dossier-font-body);
+  font-size: 14px;
+  line-height: 1.6;
+  padding: 20px 30px 28px;
+  border: 1px solid rgba(64, 50, 32, 0.34);
+  clip-path: polygon(0 0, 100% 0, 100% calc(100% - 44px), calc(100% - 44px) 100%, 0 100%);
+  box-shadow:
+    0 3px 8px rgba(24, 16, 8, 0.24),
+    0 16px 34px rgba(18, 12, 6, 0.36);
+  user-select: text;
+}
+
+:root[data-ui-theme="neo"] .neo-dossier-paper::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 48%;
+  height: 3px;
+  background: linear-gradient(180deg, rgba(80, 64, 42, 0.08) 0%, rgba(255, 255, 255, 0.32) 55%, transparent 100%);
+  pointer-events: none;
+  z-index: 1;
+}
+
+:root[data-ui-theme="neo"] .neo-dossier-topbar,
+:root[data-ui-theme="neo"] .neo-dossier-paper main,
+:root[data-ui-theme="neo"] .neo-dossier-footer {
+  position: relative;
+  z-index: 2;
+}
+
+:root[data-ui-theme="neo"] .neo-dossier-pencil-watermark {
+  position: absolute;
+  right: 22px;
+  bottom: 48px;
+  width: 330px;
+  opacity: 0.19;
+  mix-blend-mode: multiply;
+  transform: rotate(-6deg);
+  pointer-events: none;
+  z-index: 1;
+  user-select: none;
+}
+
+:root[data-ui-theme="neo"] .neo-dossier-paper input,
+:root[data-ui-theme="neo"] .neo-dossier-paper select,
+:root[data-ui-theme="neo"] .neo-dossier-paper textarea {
+  background-color: #fffdf8;
+  color: var(--dossier-ink);
+  border: 1px solid var(--dossier-rule-strong);
+  border-radius: 0;
+  padding: 5px 9px;
+  font-family: var(--dossier-font-body);
+  font-size: 13px;
+  line-height: 1.3;
+  outline: none;
+}
+
+:root[data-ui-theme="neo"] .neo-dossier-paper input:focus,
+:root[data-ui-theme="neo"] .neo-dossier-paper select:focus,
+:root[data-ui-theme="neo"] .neo-dossier-paper textarea:focus {
+  border-color: var(--dossier-red);
+  box-shadow: 0 0 0 2px rgba(185, 28, 28, 0.14);
+}
+
+:root[data-ui-theme="neo"] .neo-dossier-paper input:-webkit-autofill,
+:root[data-ui-theme="neo"] .neo-dossier-paper input:-webkit-autofill:hover,
+:root[data-ui-theme="neo"] .neo-dossier-paper input:-webkit-autofill:focus {
+  -webkit-text-fill-color: #1e1b18;
+  -webkit-box-shadow: 0 0 0 100px #fffdf8 inset;
+  caret-color: #1e1b18;
+}
+
+:root[data-ui-theme="neo"] .neo-dossier-paper :is(button, a, input, select):focus-visible {
+  outline: 2px solid rgba(185, 28, 28, 0.65);
+  outline-offset: 2px;
+}
+
+:root[data-ui-theme="neo"] .neo-dossier-paper a {
+  color: var(--dossier-red-deep);
+  text-decoration: none;
+}
+
+:root[data-ui-theme="neo"] .neo-dossier-paper a:hover {
+  text-decoration: underline;
+}
+
+:root[data-ui-theme="neo"] .neo-dossier-paper .dropdown-menu {
+  top: 100%;
+  left: 0;
+  margin-top: 0;
+  z-index: 220;
+  background-color: #fbf9f3;
+  border: 1.5px solid var(--dossier-rule-strong);
+  box-shadow: 3px 4px 0 rgba(35, 32, 28, 0.14);
+  border-radius: 0;
+  padding: 4px 0;
+  min-width: 172px;
+}
+
+:root[data-ui-theme="neo"] .neo-dossier-paper .dropdown-menu a,
+:root[data-ui-theme="neo"] .neo-dossier-paper .dropdown-menu span {
+  color: var(--dossier-ink);
+  font-family: var(--dossier-font-ui);
+  font-size: 12px;
+  font-weight: 600;
+  padding: 5px 11px;
+}
+
+:root[data-ui-theme="neo"] .neo-dossier-paper .dropdown-menu a.is-active {
+  background-color: var(--dossier-paper-alt);
+  color: var(--dossier-red);
+  font-weight: 700;
+  border-left: 3px solid var(--dossier-red);
+  padding-left: 8px;
+}
+
+:root[data-ui-theme="neo"] .neo-dossier-paper .dropdown-menu a:hover {
+  background-color: var(--dossier-paper-alt);
+  color: var(--dossier-red);
+  text-decoration: none;
+}
+
+/* Realistic Curled Bottom-Right Paper Corner */
+:root[data-ui-theme="neo"] .neo-dossier-curl-shadow {
+  position: absolute;
+  right: 4px;
+  bottom: 2px;
+  width: 60px;
+  height: 60px;
+  background: radial-gradient(circle at 0 0, transparent 36%, rgba(36, 22, 8, 0.42) 72%, transparent 78%);
+  z-index: 2;
+  pointer-events: none;
+}
+
+:root[data-ui-theme="neo"] .neo-dossier-curl-flap {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  width: 44px;
+  height: 44px;
+  z-index: 6;
+  pointer-events: none;
+  background: linear-gradient(315deg, #cfc5b0 0%, #ede6d7 50%, #fdfbf6 56%, #c6bba3 100%);
+  clip-path: polygon(0 100%, 100% 0, 100% 100%);
+  box-shadow: -4px -4px 10px rgba(32, 20, 8, 0.24);
+}
+
+:root[data-ui-theme="neo"] .neo-dossier-curl-crease {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  width: 46px;
+  height: 46px;
+  z-index: 7;
+  pointer-events: none;
+  background: linear-gradient(135deg, transparent 48%, rgba(55, 40, 24, 0.26) 50%, transparent 54%);
+}
+
+/* Outer Desk Props: Bottom-Left Loonie Coin & Bottom-Right Fountain Pen */
+:root[data-ui-theme="neo"] .neo-dossier-loonie {
+  position: absolute;
+  left: -86px;
+  bottom: 22px;
+  width: 92px;
+  height: 92px;
+  pointer-events: none;
+  z-index: 9;
+  transform: rotate(-11deg);
+  filter: drop-shadow(4px 6px 8px rgba(10, 6, 2, 0.55));
+  user-select: none;
+}
+
+:root[data-ui-theme="neo"] .neo-dossier-pen {
+  position: absolute;
+  right: -158px;
+  bottom: 10px;
+  width: 248px;
+  height: 350px;
+  pointer-events: none;
+  z-index: 9;
+  filter: drop-shadow(8px 12px 12px rgba(15, 10, 4, 0.52));
+  transform: rotate(9deg);
+}
+
+@media (max-width: 1400px) {
+  :root[data-ui-theme="neo"] .neo-dossier-pen,
+  :root[data-ui-theme="neo"] .neo-dossier-loonie,
+  :root[data-ui-theme="neo"] .neo-dossier-eyelet {
+    display: none;
+  }
+}
+
+/* Printed Sheet Internals */
+:root[data-ui-theme="neo"] .neo-dossier-topbar {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 10px;
+  padding-bottom: 0;
+  margin-bottom: 16px;
+  border-bottom: 2px solid var(--dossier-rule-strong);
+  font-family: var(--dossier-font-ui);
+  position: relative;
+  z-index: 30;
+}
+
+:root[data-ui-theme="neo"] .neo-dossier-topbar-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+@media (max-width: 767px) {
+  :root[data-ui-theme="neo"] .neo-dossier-topbar {
+    padding-bottom: 10px;
+  }
+}
+
+:root[data-ui-theme="neo"] .neo-dossier-nav {
+  align-items: flex-end;
+  gap: 4px;
+  flex-wrap: nowrap;
+  padding-top: 2px;
+  overflow-x: visible;
+}
+
+@media (max-width: 1023px) {
+  :root[data-ui-theme="neo"] .neo-dossier-nav {
+    flex-wrap: wrap;
+  }
+}
+
+:root[data-ui-theme="neo"] .neo-dossier-nav .drop {
+  display: inline-flex;
+  align-items: flex-end;
+  position: relative;
+}
+
+:root[data-ui-theme="neo"] .neo-dossier-paper a.neo-dossier-nav-tab {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  height: 30px;
+  min-width: 72px;
+  padding: 0 11px;
+  font-family: var(--dossier-font-ui);
+  font-size: 12.5px;
+  font-weight: 600;
+  line-height: 1;
+  white-space: nowrap;
+  background: #ece5d6;
+  border: 1.5px solid #b5ab98;
+  border-bottom: none;
+  color: var(--dossier-ink-soft);
+  text-decoration: none;
+  transition: background-color 0.12s ease, border-color 0.12s ease, color 0.12s ease;
+}
+
+:root[data-ui-theme="neo"] .neo-dossier-paper a.neo-dossier-nav-tab.is-dev-tab {
+  color: var(--dossier-red-deep);
+  font-weight: 700;
+}
+
+:root[data-ui-theme="neo"] .neo-dossier-paper a.neo-dossier-nav-tab:hover {
+  background: #e3dac7;
+  border-color: #6b6154;
+  color: var(--dossier-ink);
+  text-decoration: none;
+}
+
+:root[data-ui-theme="neo"] .neo-dossier-paper a.neo-dossier-nav-tab.is-active {
+  background: var(--dossier-paper);
+  border-color: var(--dossier-rule-strong);
+  color: var(--dossier-red);
+  font-weight: 800;
+  height: 32px;
+  margin-bottom: -2px;
+  padding-bottom: 2px;
+  position: relative;
+  z-index: 2;
+  box-shadow: inset 0 2px 0 var(--dossier-red);
+}
+
+:root[data-ui-theme="neo"] .neo-dossier-nav-caret {
+  font-size: 10px;
+  line-height: 1;
+  opacity: 0.72;
+}
+
+:root[data-ui-theme="neo"] .neo-dossier-nav-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 16px;
+  min-width: 16px;
+  padding: 0 4px;
+  background: var(--dossier-red);
+  color: #fffbf2;
+  font-family: var(--dossier-font-mono);
+  font-size: 10px;
+  font-weight: 700;
+  line-height: 1;
+}
+
+:root[data-ui-theme="neo"] .neo-dossier-grid {
+  display: grid;
+  grid-template-columns: 324px minmax(0, 1fr);
+  gap: 24px;
+  align-items: start;
+}
+
+@media (max-width: 920px) {
+  :root[data-ui-theme="neo"] .neo-dossier-grid {
+    grid-template-columns: 1fr;
+  }
+  :root[data-ui-theme="neo"] .neo-dossier-extra-split {
+    grid-template-columns: 1fr !important;
+  }
+}

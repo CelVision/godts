@@ -42,9 +42,10 @@
           </div>
         </div>
 
-        <!-- Body: Banner + CG + Lines -->
+        <!-- Body: Banner + CG + Effect Layouts + Lines -->
         <div
-          class="p-5 overflow-y-auto space-y-4 cursor-pointer select-none min-h-[260px] flex-1"
+          class="p-5 overflow-y-auto space-y-4 cursor-pointer select-none min-h-[260px] flex-1 transition-colors duration-300"
+          :class="bodyEffectClass"
           @click="finishTyping"
         >
           <div
@@ -76,14 +77,29 @@
             />
           </div>
 
+          <!-- Scattered Origin Word Cloud (end7 Act 1) -->
+          <div
+            v-if="pageEffect === 'origin_wordcloud' && currentPage?.wordCloud?.length"
+            class="p-3 border border-slate-300 bg-white/90 text-slate-700 font-mono text-xs rounded-xs space-y-2"
+          >
+            <div class="flex flex-wrap items-center justify-center gap-x-4 gap-y-2 leading-relaxed">
+              <span
+                v-for="(word, wi) in currentPage.wordCloud"
+                :key="wi"
+                class="inline-block px-1.5 py-0.5 rounded-xs"
+                :class="wordCloudItemClass(wi)"
+              >{{ word }}</span>
+            </div>
+          </div>
+
           <div class="space-y-2.5 text-[14px] leading-relaxed">
             <p
               v-for="(ln, idx) in renderedLines"
               :key="`${pageIdx}-${idx}`"
-              :class="lineColorClass(ln.color)"
+              :class="[lineColorClass(ln.color), lineEffectClass(ln)]"
             >
               <span v-if="ln.speaker" class="font-bold mr-1.5">[{{ ln.speaker }}]</span>
-              <span>{{ ln.visibleText }}</span>
+              <span class="whitespace-pre-line">{{ ln.visibleText }}</span>
               <span
                 v-if="!typingDone && idx === renderedLines.length - 1"
                 class="inline-block w-1.5 h-3.5 align-middle ml-0.5 bg-current animate-pulse"
@@ -180,6 +196,19 @@ const charCursor = ref(0);
 const autoPlay = ref(false);
 
 const currentPage = computed<StoryPage | undefined>(() => props.pages[pageIdx.value]);
+const pageEffect = computed(() => currentPage.value?.effect || '');
+const bodyEffectClass = computed(() => {
+  switch (pageEffect.value) {
+    case 'origin_wordcloud':
+      return 'bg-[#f8fafc] text-[#1e293b]';
+    case 'crimson_break':
+      return 'bg-gradient-to-b from-[#1a070c] via-[#130609] to-[#24080f] border-y border-rose-500/40';
+    case 'epilogue':
+      return 'border-y border-amber-400/20';
+    default:
+      return '';
+  }
+});
 const totalChars = computed(() =>
   (currentPage.value?.lines ?? []).reduce((acc, ln) => acc + ln.text.length, 0),
 );
@@ -272,6 +301,41 @@ function nextOrFinish(): void {
 function closeModal(): void {
   stopTimers();
   emit('close');
+}
+
+function wordCloudItemClass(idx: number): string {
+  const palette = [
+    'text-slate-500 text-[11px] -translate-y-0.5',
+    'text-sky-700 text-xs font-bold translate-y-0.5',
+    'text-slate-800 text-sm font-semibold',
+    'text-indigo-700 text-[11px]',
+    'text-rose-700 text-xs font-bold',
+  ];
+  return palette[idx % palette.length];
+}
+
+function lineEffectClass(ln: { color?: string; visibleText: string }): string {
+  if (pageEffect.value === 'origin_wordcloud') {
+    if (ln.color === 'crimson') {
+      return 'text-center text-xl font-black tracking-widest !text-rose-600 py-1';
+    }
+    return '!text-slate-800';
+  }
+  if (pageEffect.value === 'timeline_echo' && ln.visibleText.startsWith('『')) {
+    return 'pl-3 border-l-2 border-sky-400/35 text-[13px] opacity-90 italic';
+  }
+  if (pageEffect.value === 'crimson_break') {
+    if (ln.visibleText.startsWith('『')) {
+      return 'pl-3 border-l-2 border-rose-400/40 text-[13px] opacity-85';
+    }
+    if (ln.color === 'crimson') {
+      return 'text-lg font-black tracking-wide text-center pt-1';
+    }
+  }
+  if (pageEffect.value === 'glitch_hint' && (ln.visibleText.includes('■') || ln.visibleText.includes('PROJECT'))) {
+    return 'font-mono text-center py-2 px-3 bg-amber-950/35 border border-amber-400/45 text-amber-200 tracking-wider';
+  }
+  return '';
 }
 
 function lineColorClass(color?: string): string {

@@ -19,9 +19,7 @@ export type AppRoutePath =
   | '/help/items'
   | '/help/calculator'
   | '/vnworld'
-  | '/record'
-  | '/admin'
-  | '/dev';
+  | '/record';
 
 const VALID_ROUTES = new Set<string>([
   '/',
@@ -43,8 +41,6 @@ const VALID_ROUTES = new Set<string>([
   '/help/calculator',
   '/vnworld',
   '/record',
-  '/admin',
-  '/dev',
 ]);
 
 function normalizePath(raw: string): AppRoutePath {
@@ -76,8 +72,6 @@ const ROUTE_TITLES: Record<AppRoutePath, string> = {
   '/help/calculator': '伤害计算器',
   '/vnworld': '平行世界',
   '/record': '历史战绩',
-  '/admin': '管理后台',
-  '/dev': '开发者工坊',
 };
 
 function syncDocumentTitle(path: AppRoutePath): void {

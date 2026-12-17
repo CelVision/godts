@@ -276,13 +276,13 @@
 <script setup lang="ts">
 import { computed, nextTick, onMounted, ref, watch } from 'vue';
 import {
+  apiAdminOverview,
   apiAdminResetRoom,
   apiDevApplyMapPreset,
   apiDevGetMap,
   apiDevListMaps,
   apiDevSaveMapSpatial,
-  apiRooms,
-} from '../../game/api';
+} from '../api';
 import type {
   DevMapDetail,
   DevMapSpatial,
@@ -466,7 +466,7 @@ async function resetMainRoom() {
   errorMsg.value = '';
   statusMsg.value = '';
   try {
-    const res = await apiRooms();
+    const res = await apiAdminOverview(props.token);
     const targetRoom = res.rooms.find((r) => r.mode === 'standard') || res.rooms[0];
     if (!targetRoom) {
       throw new Error('未找到可重置的房间');

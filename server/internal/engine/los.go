@@ -14,11 +14,12 @@ func obstacleBlocksBlast(ob config.RectObstacle) bool {
 	return ob.Kind == "wall" || ob.Kind == "pillar"
 }
 
-// segmentHitsRectTorus tests the directed torus segment (x1,y1) -> (x1+dx, y1+dy)
-// over parameter t in [tMin, tMax] against axis-aligned rectangle ob using slab intersection.
-func segmentHitsRectTorus(x1, y1, dx, dy float64, ob config.RectObstacle, tMin, tMax float64) bool {
+// segmentHitRectDistTorus tests the directed torus segment (x1,y1) -> (x1+dx, y1+dy)
+// over parameter t in [tMin, tMax] against axis-aligned rectangle ob using slab intersection,
+// returning the entry parameter t and whether an intersection occurred.
+func segmentHitRectDistTorus(x1, y1, dx, dy float64, ob config.RectObstacle, tMin, tMax float64) (float64, bool) {
 	if ob.W <= 0 || ob.H <= 0 {
-		return false
+		return 0, false
 	}
 	cx := WrapDelta(ob.X+ob.W*0.5-x1, MapSize)
 	cy := WrapDelta(ob.Y+ob.H*0.5-y1, MapSize)
@@ -30,7 +31,7 @@ func segmentHitsRectTorus(x1, y1, dx, dy float64, ob config.RectObstacle, tMin, 
 	const eps = 1e-9
 	if math.Abs(dx) < eps {
 		if 0 < rx0 || 0 > rx1 {
-			return false
+			return 0, false
 		}
 	} else {
 		invX := 1.0 / dx
@@ -46,13 +47,13 @@ func segmentHitsRectTorus(x1, y1, dx, dy float64, ob config.RectObstacle, tMin, 
 			tMax = tx1
 		}
 		if tMin > tMax {
-			return false
+			return 0, false
 		}
 	}
 
 	if math.Abs(dy) < eps {
 		if 0 < ry0 || 0 > ry1 {
-			return false
+			return 0, false
 		}
 	} else {
 		invY := 1.0 / dy
@@ -68,11 +69,21 @@ func segmentHitsRectTorus(x1, y1, dx, dy float64, ob config.RectObstacle, tMin, 
 			tMax = ty1
 		}
 		if tMin > tMax {
-			return false
+			return 0, false
 		}
 	}
 
-	return tMin <= tMax
+	if tMin > tMax {
+		return 0, false
+	}
+	return tMin, true
+}
+
+// segmentHitsRectTorus tests the directed torus segment (x1,y1) -> (x1+dx, y1+dy)
+// over parameter t in [tMin, tMax] against axis-aligned rectangle ob using slab intersection.
+func segmentHitsRectTorus(x1, y1, dx, dy float64, ob config.RectObstacle, tMin, tMax float64) bool {
+	_, ok := segmentHitRectDistTorus(x1, y1, dx, dy, ob, tMin, tMax)
+	return ok
 }
 
 func (z *MapZone) visionWalls() []config.RectObstacle {
@@ -80,8 +91,7 @@ func (z *MapZone) visionWalls() []config.RectObstacle {
 		return nil
 	}
 	head := &z.Obstacles[0]
-	sig := computeVisionWallsSig(z.Obstacles)
-	if !z.visionWallsReady || z.visionWallsSrcLen != len(z.Obstacles) || z.visionWallsSrcPtr != head || z.visionWallsSig != sig {
+	if !z.visionWallsReady || z.visionWallsGeoVer != z.GeoVersion || z.visionWallsSrcLen != len(z.Obstacles) || z.visionWallsSrcPtr != head {
 		z.RebuildStaticCaches()
 	}
 	return z.VisionWalls

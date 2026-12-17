@@ -150,6 +150,7 @@ func (w *SimWorld) AddPlayerWithEntrySpec(userID int64, name, avatar string, clu
 	w.syncActorGunStateLocked(w.actors[id])
 	initActorSkillDefaults(w.actors[id])
 	applyClubStarterProficiency(w.actors[id])
+	w.zoneIndexDirty = true
 	if w.Mode != "demo" && initExp > 0 {
 		w.checkLevelUpLocked(w.actors[id])
 	}
@@ -201,6 +202,7 @@ func (w *SimWorld) removePlayerLocked(id uint64) {
 	}
 	delete(w.actors, id)
 	delete(w.logs, id)
+	w.zoneIndexDirty = true
 	w.cleanupEmptyTeamLocked(oldTeam)
 	w.recountPlayersLocked()
 	if removedHuman {
@@ -499,6 +501,8 @@ func (w *SimWorld) SwitchClub(id uint64, clubID int) {
 	a.ReloadAmmoSlot = -1
 	w.syncActorGunStateLocked(a)
 	a.PendingBurstHits = 0
+	a.BurstTracker = nil
+	a.BurstWaveSeq = 0
 	a.BurstTimer = 0
 	a.IsAimingThrow = false
 	a.WasHoldingAttack = false

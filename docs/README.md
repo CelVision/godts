@@ -12,6 +12,8 @@
 | **路线看板** | [ROADMAP_AND_BACKLOG.md](./ROADMAP_AND_BACKLOG.md) | 长期 Milestone、Issues 进度追踪与阶段归档索引 |
 | **接口契约** | [dts2d_api_catalog.md](./dts2d_api_catalog.md) | HTTP / WebSocket 全量接口索引、缓存策略与前后端协作约定 |
 | **核心引擎** | [dts2d_gameplay_and_engine_design.md](./dts2d_gameplay_and_engine_design.md) | 2D 俯视角核心玩法、30Hz 权威物理/战斗/AI 引擎总体设计 |
+| **引擎台账** | [engine_audit_and_remediation_ledger.md](./engine_audit_and_remediation_ledger.md) | 现有 Go+PixiJS 引擎全链路审计评分、20 项底层 Bug 台账（`E-01`~`E-20`）与症结诊断 |
+| **玩法转型** | [gameplay_redesign_and_2d_adaptation_spec.md](./gameplay_redesign_and_2d_adaptation_spec.md) | `/grill-me` 收口：ARC Raiders 式 PvPvE、幸存者刷怪、五维局外、`B/b` 过热结界、35 图职能与 2.5D 管线策划案 |
 | **胜利与结局** | [victory_judge_and_endings_design.md](./victory_judge_and_endings_design.md) | Victory Judge 全结局条件（`end1~end7`/死斗）与多幕 `StoryModal` 规则 |
 | **房间生态** | [standard_big_room_34maps_plan.md](./standard_big_room_34maps_plan.md) | 35 图常驻公共大房间 + 11 图自建小房间规则与演进缺口盘点 |
 | **门户接入** | [portal_pages_integration_plan.md](./portal_pages_integration_plan.md) | 门户子页面接入、大厅情报合集与卷宗迁移动向 |

@@ -337,7 +337,7 @@ import {
   apiDevListNpcs,
   apiDevSaveMapSpawns,
   apiDevUpdateNpc,
-} from '../../game/api';
+} from '../api';
 import type {
   AdminCatalogItemEntry,
   DevMapDetail,

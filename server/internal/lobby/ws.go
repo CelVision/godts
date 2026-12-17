@@ -130,14 +130,12 @@ func (s *Server) handleWS(w http.ResponseWriter, r *http.Request) {
 
 	var userID int64
 	var activeTitleID int
-	wsIsAdmin := false
 	name := strings.TrimSpace(q.Get("name"))
 	avatar := strings.TrimSpace(q.Get("avatar"))
 	if s.Auth != nil {
 		if user, err := s.Auth.ExtractUser(r); err == nil && user != nil {
 			userID = user.ID
 			activeTitleID = user.ActiveTitleID
-			wsIsAdmin = user.Role == "admin"
 			if name == "" {
 				name = user.DisplayName
 			}
@@ -189,6 +187,15 @@ func (s *Server) handleWS(w http.ResponseWriter, r *http.Request) {
 			})
 			return
 		}
+	}
+
+	if s.Security != nil {
+		releaseWS, ok := s.Security.AcquireWSConn(s.clientIP(r))
+		if !ok {
+			writeError(w, http.StatusTooManyRequests, "当前 IP 实时连接数已达上限，请关闭多余标签页后重试")
+			return
+		}
+		defer releaseWS()
 	}
 
 	wsCfg := s.effectiveWSConfig()
@@ -370,6 +377,11 @@ func (s *Server) handleWS(w http.ResponseWriter, r *http.Request) {
 			if err := json.Unmarshal(env.Payload, &p); err == nil {
 				room.Sim.UseBagSlotWithTarget(sub.ActorID, p.Slot, p.TargetSlot, p.TextArg)
 			}
+		case "use_deathnote":
+			var p protocol.UseDeathNotePayload
+			if err := json.Unmarshal(env.Payload, &p); err == nil {
+				room.Sim.UseDeathNote(sub.ActorID, p.Slot, p.TargetName, p.Gender, p.Avatar, p.DeathCause)
+			}
 		case "equip_slot":
 			var p struct {
 				Slot int `json:"slot"`
@@ -428,11 +440,9 @@ func (s *Server) handleWS(w http.ResponseWriter, r *http.Request) {
 				room.Sim.UseSkill(sub.ActorID, p.SkillID, p.Choice)
 			}
 		case "buy_item":
-			var p struct {
-				ItemIdx int `json:"itemIdx"`
-			}
+			var p protocol.BuyItemPayload
 			if err := json.Unmarshal(env.Payload, &p); err == nil {
-				room.Sim.BuyShopItem(sub.ActorID, p.ItemIdx)
+				room.Sim.BuyShopItemQty(sub.ActorID, p.ItemIdx, p.Quantity)
 			}
 		case "teleport":
 			var p struct {
@@ -482,7 +492,7 @@ func (s *Server) handleWS(w http.ResponseWriter, r *http.Request) {
 				room.Sim.AdvanceRestrictionStage(sub.ActorID)
 			}
 		case "admin_spawn_item":
-			if room.Mode == "demo" || wsIsAdmin {
+			if room.Mode == "demo" {
 				var p struct {
 					TemplateID string   `json:"templateId"`
 					Effect     *int     `json:"effect,omitempty"`
@@ -494,7 +504,7 @@ func (s *Server) handleWS(w http.ResponseWriter, r *http.Request) {
 				}
 			}
 		case "admin_inspect_item":
-			if room.Mode == "demo" || wsIsAdmin {
+			if room.Mode == "demo" {
 				var p struct {
 					Slot int `json:"slot"`
 				}

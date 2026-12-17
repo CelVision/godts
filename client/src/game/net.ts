@@ -267,9 +267,10 @@ export class GameNetClient {
     if (!this.ws || this.ws.readyState !== WebSocket.OPEN) {
       return seq;
     }
+    const observedTick = this.lastServerTick > 2 ? this.lastServerTick - 2 : this.lastServerTick;
     const payload: InputPayload = {
       seq,
-      clientTick: this.lastServerTick,
+      clientTick: observedTick,
       moveX,
       moveY,
       aimYaw,

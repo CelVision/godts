@@ -53,7 +53,7 @@ SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 APP_DIR="/opt/dts2d"
 ENV_FILE="${APP_DIR}/dts2d.env"
 
-for required in "dts2d-server" "dts2d.service" "data" "web"; do
+for required in "dts2d-server" "dts2d.service" "data" "web" "admin-web"; do
   if [[ ! -e "${SCRIPT_DIR}/${required}" ]]; then
     echo "Missing required release artifact: ${SCRIPT_DIR}/${required}" >&2
     exit 1
@@ -82,6 +82,15 @@ fi
 mv "${APP_DIR}/web.new" "${APP_DIR}/web"
 rm -rf "${APP_DIR}/web.old"
 
+rm -rf "${APP_DIR}/admin-web.new"
+cp -a "${SCRIPT_DIR}/admin-web" "${APP_DIR}/admin-web.new"
+rm -rf "${APP_DIR}/admin-web.old"
+if [[ -d "${APP_DIR}/admin-web" ]]; then
+  mv "${APP_DIR}/admin-web" "${APP_DIR}/admin-web.old"
+fi
+mv "${APP_DIR}/admin-web.new" "${APP_DIR}/admin-web"
+rm -rf "${APP_DIR}/admin-web.old"
+
 if [[ -d "${APP_DIR}/data" ]]; then
   TS="$(date +%Y%m%d-%H%M%S)"
   cp -a "${APP_DIR}/data" "${APP_DIR}/backups/data-${TS}"
@@ -106,28 +115,52 @@ if [[ ! -f "$ENV_FILE" ]]; then
 
   LISTEN_ADDR="127.0.0.1:8080"
   WS_ORIGINS="same-origin"
+  TRUST_PROXY="true"
   if [[ "$BARE_HTTP" -eq 1 ]]; then
     LISTEN_ADDR=":80"
     WS_ORIGINS=""
+    TRUST_PROXY="false"
   fi
 
   cat >"$ENV_FILE" <<EOF
 DTS2D_ADDR=${LISTEN_ADDR}
+DTS2D_ADMIN_ADDR=127.0.0.1:9090
 DTS2D_AUTH_SECRET=${AUTH_SECRET}
 DTS2D_WS_COMPRESSION=context
 DTS2D_WS_ORIGINS=${WS_ORIGINS}
 DTS2D_WS_WRITE_TIMEOUT_MS=5000
+DTS2D_TRUST_PROXY=${TRUST_PROXY}
+DTS2D_TRUST_CLOUDFLARE=true
+DTS2D_REG_CHALLENGE=true
 EOF
   chmod 0640 "$ENV_FILE"
   echo "Initialized ${ENV_FILE} with generated DTS2D_AUTH_SECRET"
 else
   echo "Preserving existing ${ENV_FILE}"
+  if ! grep -q '^DTS2D_ADMIN_ADDR=' "$ENV_FILE"; then
+    echo "DTS2D_ADMIN_ADDR=127.0.0.1:9090" >> "$ENV_FILE"
+  fi
+  if ! grep -q '^DTS2D_TRUST_PROXY=' "$ENV_FILE"; then
+    if grep -q '^DTS2D_ADDR=:80$' "$ENV_FILE"; then
+      echo "DTS2D_TRUST_PROXY=false" >> "$ENV_FILE"
+    else
+      echo "DTS2D_TRUST_PROXY=true" >> "$ENV_FILE"
+    fi
+  fi
+  if ! grep -q '^DTS2D_TRUST_CLOUDFLARE=' "$ENV_FILE"; then
+    echo "DTS2D_TRUST_CLOUDFLARE=true" >> "$ENV_FILE"
+  fi
+  if ! grep -q '^DTS2D_REG_CHALLENGE=' "$ENV_FILE"; then
+    echo "DTS2D_REG_CHALLENGE=true" >> "$ENV_FILE"
+  fi
   if [[ "$BARE_HTTP" -eq 1 ]] && grep -q '^DTS2D_ADDR=127\.0\.0\.1:8080' "$ENV_FILE"; then
     sed -i 's/^DTS2D_ADDR=.*/DTS2D_ADDR=:80/' "$ENV_FILE"
     sed -i 's/^DTS2D_WS_ORIGINS=.*/DTS2D_WS_ORIGINS=/' "$ENV_FILE"
+    sed -i 's/^DTS2D_TRUST_PROXY=.*/DTS2D_TRUST_PROXY=false/' "$ENV_FILE"
   elif [[ -n "$DOMAIN" ]] && grep -q '^DTS2D_ADDR=:80' "$ENV_FILE"; then
     sed -i 's/^DTS2D_ADDR=.*/DTS2D_ADDR=127.0.0.1:8080/' "$ENV_FILE"
     sed -i 's/^DTS2D_WS_ORIGINS=.*/DTS2D_WS_ORIGINS=same-origin/' "$ENV_FILE"
+    sed -i 's/^DTS2D_TRUST_PROXY=.*/DTS2D_TRUST_PROXY=true/' "$ENV_FILE"
   fi
 fi
 

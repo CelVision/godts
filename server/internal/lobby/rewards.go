@@ -307,17 +307,8 @@ func (s *Server) handleSettleRewards(w http.ResponseWriter, r *http.Request) {
 		writeError(w, http.StatusMethodNotAllowed, "method not allowed")
 		return
 	}
-	if s.Auth == nil || s.Store == nil {
-		writeError(w, http.StatusServiceUnavailable, "auth unavailable")
-		return
-	}
-	actor, err := s.Auth.ExtractUser(r)
-	if err != nil {
-		writeError(w, http.StatusUnauthorized, "未登录或令牌已失效")
-		return
-	}
-	if actor.Role != "admin" {
-		writeError(w, http.StatusForbidden, "仅管理员可手动结算成就或头衔奖励")
+	actor, ok := s.requireAdmin(w, r)
+	if !ok {
 		return
 	}
 
@@ -378,6 +369,7 @@ func (s *Server) handleSettleRewards(w http.ResponseWriter, r *http.Request) {
 	updated, _ := s.Store.GetUserByID(r.Context(), target.ID)
 	titles, _ := s.Store.ListUserTitles(r.Context(), target.ID)
 	logs, _ := s.Store.ListUserRewardLogs(r.Context(), target.ID, 20)
+	s.recordAdminAudit(r, actor, "rewards.settle", target.Username, req, "ok")
 	writeJSON(w, http.StatusOK, protocol.RewardsSettleResponse[*store.User, store.UserTitleRecord, store.UserRewardLog, *TitleGrantResult, *AchievementSettleResult]{
 		User:           updated,
 		UnlockedTitles: titles,

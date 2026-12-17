@@ -18,7 +18,8 @@ powershell -ExecutionPolicy Bypass -File .\deploy\build-release.ps1
 内含：
 - `dts2d-server`（Linux amd64 纯 Go 静态二进制，零 CGO 依赖）
 - `data/`（`server/data/` 地图、物品、NPC、配方配置）
-- `web/`（编译后的 `client/dist/` 前端与 `/img/` 资源）
+- `web/`（编译后的玩家前端 `client/dist/` 与 `/img/` 资源）
+- `admin-web/`（独立编译的管理员控制台 `client/dist-admin/`，仅通过 `:9090` 管理端口访问）
 - `install-vm.sh`、`dts2d.service`、`dts2d.env.example`、`Caddyfile.example`
 
 ---
@@ -93,7 +94,28 @@ scp .\deploy\dist\dts2d-linux-amd64.tar.gz <USER>@<VM_IP>:~/
      - 查看 `/assets/index-*.js` 响应头，确认 `Content-Encoding: gzip` 且 `Cache-Control: public, max-age=31536000, immutable`
 3. **后续增量升级**：
    - 本机重新跑 `.\deploy\build-release.ps1` 并上传新的 `dts2d-linux-amd64.tar.gz`，重新解压执行 `install-vm.sh` 即可。
-   - **注意**：脚本会自动保留 `/opt/dts2d/dts2d.db` 账号战绩库和 `/opt/dts2d/dts2d.env` 密钥，同时先备份旧 `data/` 到 `/opt/dts2d/backups/`。如果你在服务器上的「开发者工坊」直接改过地图或掉落配置不想被安装包覆盖，升级时请追加 `--keep-data`：
+   - **注意**：脚本会自动保留 `/opt/dts2d/dts2d.db` 账号战绩库和 `/opt/dts2d/dts2d.env` 密钥，同时先备份旧 `data/` 到 `/opt/dts2d/backups/`。如果你在服务器上的管理后台「配置文件中心」或「开发者工坊」直接改过配置不想被安装包覆盖，升级时请追加 `--keep-data`：
      ```bash
      sudo bash /tmp/dts2d-release/install-vm.sh --keep-data
      ```
+
+---
+
+## 五、安全访问隔离的管理后台（`127.0.0.1:9090`）
+
+生产环境通过 `DTS2D_ADMIN_ADDR=127.0.0.1:9090` 仅监听回环地址，**不要在 GCP 防火墙放行 9090，也不要将其写入 Caddy 反代**。
+
+1. 在本机执行 SSH 隧道脚本建立本地端口转发：
+   ```powershell
+   powershell -ExecutionPolicy Bypass -File .\deploy\open-admin-tunnel.ps1 -ServerHost <VM公网IP> -User <SSH用户名>
+   ```
+2. 隧道保持运行期间，在本机浏览器打开 `http://127.0.0.1:9090`，使用管理员账号登录即可使用可视化数据库、配置中心、开发者工坊、审计日志与在线备份。
+3. 如需二次访问口令加固，可在 VM 的 `/opt/dts2d/dts2d.env` 追加一行 `DTS2D_ADMIN_ACCESS_KEY=<你的强口令>` 后执行 `sudo systemctl restart dts2d`。
+
+---
+
+## 六、Cloudflare 与反刷号安全配置（`dts2d.env`）
+
+- `install-vm.sh` 会自动启用 `DTS2D_TRUST_PROXY=true`、`DTS2D_TRUST_CLOUDFLARE=true` 与 `DTS2D_REG_CHALLENGE=true`：
+  - 当经 Caddy 转发的直接对端 IP 命中 Cloudflare 官方 IPv4/IPv6 CIDR 时，才采信 `CF-Connecting-IP`；灰云直连或绕过 CDN 的请求会自动忽略伪造的 `CF-Connecting-IP` 并回退到真实对端 IP，防止恶意请求头绕过限流。
+  - 默认开启内置 5×7 扭曲 PNG 注册验证码 + 蜜罐 + 多层限流。如需切换为 Cloudflare Turnstile，在 `/opt/dts2d/dts2d.env` 配置 `DTS2D_TURNSTILE_SITE_KEY`、`DTS2D_TURNSTILE_SECRET_KEY` 与 `DTS2D_TURNSTILE_HOSTNAMES=<正式域名>` 并重启 `dts2d` 即可生效。

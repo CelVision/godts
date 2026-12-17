@@ -175,6 +175,7 @@ func (w *SimWorld) usePoemOfRuinLocked(a *Actor, hotbarSlot int, it *config.Item
 	for id, npc := range w.actors {
 		if npc != nil && npc.IsBot && npc.Name == "红暮-自动托管" {
 			delete(w.actors, id)
+			w.zoneIndexDirty = true
 		}
 	}
 	if realRed := w.findNpcDef(1, "红暮"); realRed != nil {
@@ -395,6 +396,9 @@ func (w *SimWorld) buildEndingViewForLocked(viewer *Actor) *protocol.MatchEnding
 				cp.Title = replacer.Replace(pg.Title)
 				cp.BannerTitle = replacer.Replace(pg.BannerTitle)
 				cp.BannerSubtitle = replacer.Replace(pg.BannerSubtitle)
+				if len(pg.WordCloud) > 0 {
+					cp.WordCloud = append([]string(nil), pg.WordCloud...)
+				}
 				if len(pg.Lines) > 0 {
 					cp.Lines = make([]config.StoryLine, len(pg.Lines))
 					for j, ln := range pg.Lines {

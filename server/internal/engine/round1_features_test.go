@@ -169,7 +169,7 @@ func TestSpecialItemsAndBehaviorIDsRegistry(t *testing.T) {
 		{config.ItemSpec{Name: "【Alicemagic】", Kind: "ss", Effect: 30, Stack: 1}, config.BehaviorEquip, false, ""},
 		{config.ItemSpec{Name: "魂之结晶", Kind: "HM", Effect: 90, Stack: 1}, config.BehaviorUtilSongMax, false, ""},
 		{config.ItemSpec{Name: "歌手之魂", Kind: "HT", Effect: 90, Stack: 1}, config.BehaviorUtilSongHeal, false, ""},
-		{config.ItemSpec{Name: "■DeathNote■", Kind: "Y", Effect: 1, Stack: 1}, config.BehaviorDeferredStory, false, ""},
+		{config.ItemSpec{Name: "■DeathNote■", Kind: "Y", Effect: 1, Stack: 1}, config.BehaviorUtilDeathNote, true, "deathnote"},
 	}
 	for _, tc := range cases {
 		it := tc.item

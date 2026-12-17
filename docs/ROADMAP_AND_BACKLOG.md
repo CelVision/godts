@@ -1,7 +1,7 @@
 # 常磐大逃杀 2D（GODTS / PHPDTS-2D）长期任务看板与路线图（Roadmap & Backlog）
 
 > **定位**：项目唯一的长期研发任务总索引，与 GitHub 仓库 [`CelVision/godts` Issues](https://github.com/CelVision/godts/issues) **双轨联动维护**。  
-> **最后核对日期**：2026-12-14
+> **最后核对日期**：2026-12-17
 
 ---
 
@@ -15,6 +15,7 @@
      - [`M2 · 大厅页面与社团深度`](https://github.com/CelVision/godts/milestone/2)
      - [`M3 · 视听体验与内容完善`](https://github.com/CelVision/godts/milestone/3)
      - [`M4 · 长期拓展与高并发压测`](https://github.com/CelVision/godts/milestone/4)
+     - [`M5 · 玩法转型与 2D 实时动作重构`](https://github.com/CelVision/godts/milestone/5)
 2. **提交与更新约定**：
    - 新增大型需求先在 GitHub 创建 Epic 或子 Issue，并在本文档对应里程碑表格登记编号与链接。
    - Commit / PR 建议附带 `Refs #<编号>` 或 `Closes #<编号>`；阶段交付后同步勾选 Issue 内的 Checklist，并更新本文档状态列与「已完成阶段归档」。
@@ -32,20 +33,20 @@
 
 | Issue | Epic 主题 | 标签 | 状态 | 关联设计文档 |
 |---|---|---|---|---|
-| [#1](https://github.com/CelVision/godts/issues/1) | 游戏胜利判定机与全结局系统（`end1`~`end7` & 死斗模式） | `P0-core`, `area:engine` | 进行中（核心全通，余 `end7`/2D调优） | [victory_judge_and_endings_design.md](./victory_judge_and_endings_design.md) |
+| [#1](https://github.com/CelVision/godts/issues/1) | 游戏胜利判定机与全结局系统（`end1`~`end7` & 死斗模式） | `P0-core`, `area:engine` | 进行中（`end1`~`end7` & 死斗全闭环，待确认收口） | [victory_judge_and_endings_design.md](./victory_judge_and_endings_design.md) |
 | [#2](https://github.com/CelVision/godts/issues/2) | 通用剧情弹窗（`StoryModal`）与全结局双视角演出 | `P0-core`, `area:frontend`, `area:content` | 进行中（`StoryModal`+`end1~7`+`end3`全链已上线） | [victory_judge_and_endings_design.md](./victory_judge_and_endings_design.md) |
-| [#3](https://github.com/CelVision/godts/issues/3) | 成就局内自动判定引擎（`AchievementEvaluator`）与头衔全链路展示 | `P0-core`, `area:engine`, `area:frontend` | 进行中（74/89 自动判定已接通，余 15 项重设） | [player_profile_achievements_titles_plan.md](./archive/player_profile_achievements_titles_plan.md) |
+| [#3](https://github.com/CelVision/godts/issues/3) | 成就局内自动判定引擎（`AchievementEvaluator`）与头衔全链路展示 | `P0-core`, `area:engine`, `area:frontend` | 进行中（75/89 自动判定已接通，含 `#64 DeathNoter`） | [player_profile_achievements_titles_plan.md](./archive/player_profile_achievements_titles_plan.md) |
 
 ### Milestone 2：大厅页面与社团深度（P1 高优补全）
 
 | Issue | Epic 主题 | 标签 | 状态 | 关联设计文档 / 位置 |
 |---|---|---|---|---|
-| [#14](https://github.com/CelVision/godts/issues/14) | 死亡笔记（`■DeathNote■` / 四面假笔记）2D 交互弹窗与 `#64 DeathNoter` 成就 | `P2-medium`, `area:engine`, `area:frontend` | 待确认 | [items_special.go](../server/internal/engine/items_special.go) |
-| [#15](https://github.com/CelVision/godts/issues/15) | 幻境解离（`end7`）道具链（`『C.H.A.O.S』`/`『G.A.M.E.O.V.E.R』`）与完整 RP 业力机制 | `P1-high`, `area:engine`, `area:content` | 待确认 | [victory_judge_and_endings_design.md](./victory_judge_and_endings_design.md) |
+| [#14](https://github.com/CelVision/godts/issues/14) | 死亡笔记（`■DeathNote■` / 四面假笔记）2D 交互弹窗与 `#64 DeathNoter` 成就 | `P2-medium`, `area:engine`, `area:frontend` | 已完成（已闭环关单） | [items_deathnote_chaos.go](../server/internal/engine/items_deathnote_chaos.go) |
+| [#15](https://github.com/CelVision/godts/issues/15) | 幻境解离（`end7`）道具链（`『C.H.A.O.S』`/`『G.A.M.E.O.V.E.R』`）与完整 RP 业力机制 | `P1-high`, `area:engine`, `area:content` | 已完成（已闭环关单） | [items_deathnote_chaos.go](../server/internal/engine/items_deathnote_chaos.go) |
 | [#4](https://github.com/CelVision/godts/issues/4) | 上级社团、特殊社团与称号卡（含 `ZB`）转职体系 | `P1-high`, `area:engine`, `area:content` | 待开工 | [clubs_base6.json](../server/data/clubs_base6.json) |
-| [#5](https://github.com/CelVision/godts/issues/5) | 大厅实时状态页与站内信接通（`/map` `/news` `/alive` `/rank` `/messages`） | `P1-high`, `area:frontend`, `area:infra` | 进行中（`/map` `/news` `/winner` 已接通，余 `/alive` `/rank` `/messages`） | [portal_pages_integration_plan.md](./portal_pages_integration_plan.md) |
-| [#6](https://github.com/CelVision/godts/issues/6) | 游戏帮助百科与伤害预估计算器（`/help/*` 全 6 页数据化） | `P1-high`, `area:frontend`, `area:content` | 待开工（已对标 `legacy/` 出详规） | [portal_pages_integration_plan.md](./portal_pages_integration_plan.md) |
-| [#16](https://github.com/CelVision/godts/issues/16) | Neo 写实调查卷宗风格全站子页面渐进迁移（`/news` `/map` `/alive` `/winner` `/rank` `/entry` `/profile` `/help` `/messages`） | `P1-high`, `area:frontend`, `epic` | 待开工（首页已于 `v0.2.0-beta.6` 上线，分三批迁入子页） | [neo_dossier_ui_design_system.md](./neo_dossier_ui_design_system.md) |
+| [#5](https://github.com/CelVision/godts/issues/5) | 大厅实时状态页与站内信接通（`/map` `/news` `/alive` `/rank` `/messages`） | `P1-high`, `area:frontend`, `area:infra` | 已完成（已核验全页接通并关单） | [portal_pages_integration_plan.md](./portal_pages_integration_plan.md) |
+| [#6](https://github.com/CelVision/godts/issues/6) | 游戏帮助百科与伤害预估计算器（`/help/*` 全 6 页数据化） | `P1-high`, `area:frontend`, `area:content` | 已完成（全 6 页数据化与计算器已关单） | [HelpView.vue](../client/src/views/HelpView.vue) |
+| [#16](https://github.com/CelVision/godts/issues/16) | Neo 写实调查卷宗风格全站子页面渐进迁移（`/news` `/map` `/alive` `/winner` `/rank` `/entry` `/profile` `/help` `/messages`） | `P1-high`, `area:frontend`, `epic` | 进行中（首页、状态页、档案/注册/信箱及 `/help/*` 已迁入） | [neo_dossier_ui_design_system.md](./neo_dossier_ui_design_system.md) |
 | [#17](https://github.com/CelVision/godts/issues/17) | `/alive` 场外互动彩蛋评估：原版「切糕刚不灵（冠军竞猜）」与「切糕点外卖（快递员 NPC 赞助）」 | `P2-medium`, `area:engine`, `area:frontend`, `area:content`, `question` | 待确认 | [portal_pages_integration_plan.md](./portal_pages_integration_plan.md) |
 | [#7](https://github.com/CelVision/godts/issues/7) | 武器子分类占位补齐与原版特殊剧情道具实装 | `P1-high`, `area:engine`, `area:content` | 进行中（55 项特殊道具 + 破灭之诗子面板已上线，余武器子分类） | [phase6_weapon_subclass_design.md](./archive/phase6_weapon_subclass_design.md) |
 | [#12](https://github.com/CelVision/godts/issues/12) | 常驻 35 图公共大房间 + 玩家自建小房间体系（全量地图与道具长局目标） | `P1-high`, `area:engine`, `area:frontend`, `area:content` | 进行中（Phase A 已上线，待推进 Phase B） | [standard_big_room_34maps_plan.md](./standard_big_room_34maps_plan.md) |
@@ -65,24 +66,37 @@
 |---|---|---|---|---|
 | [#13](https://github.com/CelVision/godts/issues/13) | 联机二进制协议、反作弊加固、100 CCU 压测与新手训练靶场 | `P3-longterm`, `area:engine`, `area:infra`, `area:frontend` | 待开工 | [dts2d_gameplay_and_engine_design.md](./dts2d_gameplay_and_engine_design.md) |
 
+### Milestone 5：玩法转型与 2D 实时动作重构（Phase 1~3）
+
+| Issue | 主题 | 标签 | 状态 | 关联设计文档 / 台账 |
+|---|---|---|---|---|
+| [#19](https://github.com/CelVision/godts/issues/19) | **[Epic]** DTS-2D 玩法转型与 2D 实时动作重构总纲（Phase 1~3 拆分追踪） | `epic`, `P0-core`, `area:engine`, `area:frontend`, `area:content` | 进行中（P0 `E-01`~`E-08`、近战对齐、`'r'` 连击衰减与商店批量购买已基线完成） | [gameplay_redesign_and_2d_adaptation_spec.md](./gameplay_redesign_and_2d_adaptation_spec.md) |
+| [#20](https://github.com/CelVision/godts/issues/20) | **Phase 1A** · 引擎 P1 规则修复、快局密度缩放与对局节奏阀门（180 死自动连斗 / 死斗加速 / 1 图决赛圈） | `P0-core`, `area:engine`, `bug`, `enhancement` | 待开工 | [engine_audit_and_remediation_ledger.md](./engine_audit_and_remediation_ledger.md)（`E-12`, `E-16`, `E-17`） |
+| [#21](https://github.com/CelVision/godts/issues/21) | **Phase 1B** · 实时交互减负：独立副武器槽、摸尸去 CD、耗材批量使用与商店分类检索 | `P1-high`, `area:engine`, `area:frontend`, `enhancement` | 待开工（含前置拍板项 #5） | [gameplay_redesign_and_2d_adaptation_spec.md](./gameplay_redesign_and_2d_adaptation_spec.md)（`§4`, `§6`） |
+| [#22](https://github.com/CelVision/godts/issues/22) | **Phase 2A** · 战斗对策 2D 重构：`B/b` 可视过热结界、`n/y` 25% 递进贯穿、`h` 限伤刻度与近身三抽力场 | `P1-high`, `area:engine`, `area:frontend`, `enhancement` | 待开工（含前置拍板项 #2） | [engine_audit_and_remediation_ledger.md](./engine_audit_and_remediation_ledger.md)（`E-19`） |
+| [#23](https://github.com/CelVision/godts/issues/23) | **Phase 2B** · 武器原型修复（复合武/`WB` 弓箭）、6 系社团技能动作化与 2D 打击感/音效升级 | `P1-high`, `area:engine`, `area:frontend`, `area:art-audio`, `enhancement` | 待开工 | [engine_audit_and_remediation_ledger.md](./engine_audit_and_remediation_ledger.md)（`E-09`~`E-11`, `E-18`） |
+| [#24](https://github.com/CelVision/godts/issues/24) | **Phase 2C** · 幸存者刷怪割草波次（磁吸经验/声纹引战）、轻量寻路与动作化 Boss 攻坚框架 | `P1-high`, `area:engine`, `area:frontend`, `area:content`, `enhancement` | 待开工（含前置拍板项 #4） | [engine_audit_and_remediation_ledger.md](./engine_audit_and_remediation_ledger.md)（`E-13`, `E-14`） |
+| [#25](https://github.com/CelVision/godts/issues/25) | **Phase 3A** · 五维局外成长体系：2D 档案身份卡册（`C/M/B/A/S` + 蓄能冷却）与头衔/社团/黑市联动 | `P2-medium`, `area:engine`, `area:frontend`, `area:content`, `enhancement` | 待开工（含前置拍板项 #3） | [gameplay_redesign_and_2d_adaptation_spec.md](./gameplay_redesign_and_2d_adaptation_spec.md)（`§2`, `§6`） |
+| [#26](https://github.com/CelVision/godts/issues/26) | **Phase 3B** · 35 图职能分工、差异化地形布局、专属可交互地标装置与 Meshy/Blender 2.5D 资产管线 | `P2-medium`, `area:engine`, `area:content`, `area:art-audio`, `area:frontend`, `enhancement` | 待开工（含前置拍板项 #1） | [engine_audit_and_remediation_ledger.md](./engine_audit_and_remediation_ledger.md)（`E-15`） |
+
 ---
 
 ## 三、各 Epic 核心任务摘要（与 GitHub Issue 同步）
 
 ### M1 · 胜负结局与成就闭环
-- **#1 游戏胜利判定机与全结局系统**（core 已上线）：已落地 `tryConcludeMatchLocked` 幂等终局、`checkSurvivalEndingLocked`（`PeakPlayers >= 2` 防单人房误判；`end2` 最后幸存 / `end1` 全灭与三禁全封 / `end4` 空局 / `end6` GM 中止）、道具触发 `end3`（`游戏解除钥匙` + 同队胜利共享 + `+500` 积分结算）与 `end5`（`奇怪的按钮` 40%/30%/30% 骰点）、`MatchPhaseDuel`（`杏仁豆腐的ID卡` 停刷+清场死斗模式）；待后续确认/补全：`RP` 业力 + `『C.H.A.O.S』`/`『G.A.M.E.O.V.E.R』` → `end7` 2D 化触发流程。
+- **#1 游戏胜利判定机与全结局系统**（全链闭环）：已落地 `tryConcludeMatchLocked` 幂等终局、`checkSurvivalEndingLocked`（`PeakPlayers >= 2` 防单人房误判；`end2` 最后幸存 / `end1` 全灭与三禁全封 / `end4` 空局 / `end6` GM 中止）、道具触发 `end3`（`游戏解除钥匙` + 同队胜利共享 + `+500` 积分结算）、`end5`（`奇怪的按钮` 40%/30%/30% 骰点）、`MatchPhaseDuel`（`杏仁豆腐的ID卡` 停刷+清场死斗模式），以及完整 `RP` 业力 + `『C.H.A.O.S』` → 三卡 → `『G.A.M.E.O.V.E.R』` → `end7`（幻境解离）。
 - **#2 通用剧情弹窗与全结局双视角 & `end3` 剧情链**（core 已上线）：已迁移 `story_ne1~4` CG 至 `client/public/img/story/`，在 `dialogues.json` 补全 `endingStories`（12 套 `end1~end7` 胜者/非胜者多幕脚本），上线通用 `StoryModal.vue` 并接入 `GameArena.vue` 自动弹出与回看入口；同步实装完整原版 `end3` 任务链（`红暮-自动托管` 掉落 `挑战者之印` → 召唤 3 名 `typeId=7` 幻影执行官掉落 3 张 `社员专用的ID卡` → 3 合 1 合成 `游戏解除钥匙`）、平级线 `【我想要领略真正的红杀之力】` / `黑色碎片` / `破灭之诗`（替换真红暮+`■`+离子暴）及 `useItemRenameLocked` 关键剧情道具防伪拦截。
-- **#3 成就局内判定与头衔展示**（74/89 已上线）：已落地 30Hz 异步 `AchievementEvaluator` + `PlayerRuntime` 局内标记 + SQLite 切糕/积分/重复头衔转 50 切糕闭环，`achievements.json` 已开启 `74/89` `judgeReady: true`（含 `#67/#100/#101/#102` 及每日挑战 `#600` 联动），接入局内右上角成就 Toast 与 `activeTitle` 头衔微章；待后续拍板重设：`15/89` 不适用或依赖后续 2D 系统的成就判定规则与房间平衡向 `entryBonus` 开关。
+- **#3 成就局内判定与头衔展示**（75/89 已上线）：已落地 30Hz 异步 `AchievementEvaluator` + `PlayerRuntime` 局内标记 + SQLite 切糕/积分/重复头衔转 50 切糕闭环，`achievements.json` 已开启 `75/89` `judgeReady: true`（含 `#64/#67/#100/#101/#102` 及每日挑战 `#600` 联动），接入局内右上角成就 Toast 与 `activeTitle` 头衔微章；待后续拍板重设：`14/89` 成就判定规则与房间平衡向 `entryBonus` 开关。
 
 ### M2 · 大厅页面与社团深度
 - **#4 上级与特殊社团体系**：基于 `ClubSpec.tier` 与 `AttachClubLocked`，实装特殊/上级社团、`ZB` 称号卡（`「元素大师」称号卡` / `神秘的「🥚」`）局内转职及 `RightMenu.vue` 解锁条件展示。
-- **#5 大厅状态页与站内信**：`/map` 实时 2D 棋盘、`/news` 场外进行状况实时窥探与三态 `/winner` 均已上线；正按「**自底向上 4 层架构（Layer 1 引擎/仓储 → Layer 2 HTTP API/TS SDK → Layer 3 全门户功能页 → Layer 4 卷宗视觉迁移）**」一次性打通 `/alive`、`/rank`、`/messages` 及首页 `详报 →` `?room=` 透传；详见 [portal_pages_integration_plan.md](./portal_pages_integration_plan.md)。
-- **#6 帮助百科与伤害计算器**：纳入自底向上施工体系，Layer 2 提供公开只读 `/api/config/{maps,npcs,items,combat-math}`（含跨表材料出处反查与 Go 2D 战斗数学系数），Layer 3 一次接通 `/help/{intro,mix,map,npc,items,calculator}` 全 6 页。
+- **#5 大厅状态页与站内信（已闭环）**：`/map` 实时 2D 棋盘、`/news` 场外进行状况实时窥探（含首页 `详报 →` `?room=` 透传）、三态 `/winner`、`/alive`（防窥裁剪）、5 榜 `/rank` 与双表 `/messages`（含未读角标/批量领奖/100 切糕恢复/私信）已全部上线并验收。
+- **#6 帮助百科与伤害计算器（已闭环）**：`/help/{intro,mix,map,npc,items,calculator}` 全 6 页已拆分组件化并接入 `/api/config/{recipes,special-craft,shops,clubs,maps,npcs,items,combat-math}` 与精确 `ResolveCombatHit` 同源计算公式（双主题兼容）。
 - **#16 全站子页面卷宗视觉渐进迁移**：基于 [neo_dossier_ui_design_system.md](./neo_dossier_ui_design_system.md)，作为自底向上第 4 层（Layer 4）在全部功能底座完工后统一换装；保留经典版（`!isNeoUi`）、`GameArena.vue` 战斗 HUD 与 `/dev` 暗色工作台不动。
 - **#17 `/alive` 场外互动彩蛋评估**：记录原版 `alive.php` 中开局 10 分钟内「切糕刚不灵」冠军竞猜与停激活前「切糕外卖快递员 NPC」机制，待确认是否纳入 2D 版及开放范围。
 - **#7 武器占位与剧情道具**：已迁移 55 项原版特殊道具及 `破灭之诗` 全链 + `调制解调器` + 隔离式控制台子面板；待清理 `WB` 弓弩、复合武器（`WKP`/`WCP`/`WGK`）与素材刃占位，以及确认 4 个未收录搞笑按钮（`【我太帅/棒/强/牛啦！】`）与 23 项纯合成/纪念 `Y/Z` 道具方案；同步勾选 [item_catalog_refactor_plan.md](./archive/item_catalog_refactor_plan.md) Phase 6。
-- **#14 死亡笔记交互弹窗**：`■DeathNote■` 与 `四面亲手制作的■DeathNote■` 的 2D 跨图/视野目标录入交互方案及 `#64 DeathNoter` 成就判定待确认。
-- **#15 幻境解离与完整 RP 业力**：`『C.H.A.O.S』` → 三卡 → `『G.A.M.E.O.V.E.R』` 触发 `end7` 与完整 RP 业力增减规则待拍板。
+- **#14 死亡笔记交互弹窗（已闭环）**：`DeathNoteModal.vue` + `use_deathnote` WS 指令 + 无状态 `JudgeDeathNote`（名字/性别/头像精准校验 & 四面假笔记必反杀 & 防自杀/误伤队友）+ `#64 DeathNoter` 自动解锁已上线。
+- **#15 幻境解离与完整 RP 业力（已闭环）**：已接入击杀/下毒/扫尸/合成 RP 业力规则、`『T.E.R.R.A』`/`『A.Q.U.A』`/`『V.E.N.T.U.S』`/`『S.C.R.A.P』` 图鉴与 `『C.H.A.O.S』` → 三卡（元素大师直通） → `『G.A.M.E.O.V.E.R』` → `end7_chaos_dissolve`（小房拒绝）。
 - **#12 常驻 35 图大房间 + 自建小房间体系**（Phase A 已上线，[standard_big_room_34maps_plan.md](./standard_big_room_34maps_plan.md)）：已落地 35 图常驻 `standard` 公共大房间（30 分钟禁区 / 3 禁停激活+连斗+散队+关逃避+存活判胜 / 终局 5 分钟自动重开 `RoundNum++`）、玩家自建 11 图 `quick` 小房间（终局后自动解散销毁）以及对照 `index.php` 重构的 [LobbyView.vue](../client/src/components/LobbyView.vue)；下一阶段 Phase B~E 推进 Stage 3~5 刷物、商店阶段锁、NPC 补齐、`story_deferred` 剧情道具及地图 `events`。
 
 ### M3 · 视听体验与内容完善
@@ -93,6 +107,9 @@
 
 ### M4 · 长期拓展与高并发压测
 - **#13 协议性能、反作弊与训练靶场**：Protobuf/二进制快照、速率与位移反作弊、100 CCU 自动化压测、单人训练靶场与自定义键位/HUD 缩放。
+
+### M5 · 玩法转型与 2D 实时动作重构
+- **#19 玩法转型与 2D 实时动作重构总纲**（#20 ~ #26）：在完成 P0 引擎底盘（`E-01`~`E-08`）、近战贴图对齐、`'r'` 连击实中衰减与商店批量购买的基础上，按 Phase 1A/1B（止血修复、180 死自动连斗、死斗加速、1 图决赛圈、独立副武器槽与摸尸/耗材减负）→ Phase 2A/2B/2C（`B/b` 过热结界、`n/y` 递进贯穿、三抽力场、武器与 6 系动作技能、幸存者刷怪割草、轻量寻路与预警 Boss）→ Phase 3A/3B（五维局外身份卡册与 35 图职能装置 + Meshy/Blender 2.5D 预渲染管线）稳步推进；详见 [gameplay_redesign_and_2d_adaptation_spec.md](./gameplay_redesign_and_2d_adaptation_spec.md)。
 
 ---
 
@@ -121,6 +138,8 @@
 | [neo_battle_arena_docked_layout_design.md](./neo_battle_arena_docked_layout_design.md) | Neo 战斗页面四边外置边框与方案 B 瘦身布局规范 |
 | [standard_big_room_34maps_plan.md](./standard_big_room_34maps_plan.md) | **34/35 图常驻公共大房间 + 玩家小房间体系规划与全量现状缺口盘点（`#12`）** |
 | [dts2d_gameplay_and_engine_design.md](./dts2d_gameplay_and_engine_design.md) | 游戏规则与 30Hz 权威仿真引擎总体架构设计 |
+| [gameplay_redesign_and_2d_adaptation_spec.md](./gameplay_redesign_and_2d_adaptation_spec.md) | **玩法拆解与 2D 实时适配策划总纲（`#19`~`#26`）** |
+| [engine_audit_and_remediation_ledger.md](./engine_audit_and_remediation_ledger.md) | **引擎现状审计与修复台账（`E-01`~`E-20`）** |
 | [victory_judge_and_endings_design.md](./victory_judge_and_endings_design.md) | M1 胜利判定机（`end1~7`/死斗）与通用 `StoryModal` 详设 |
 | [dts2d_asset_manifest.md](./dts2d_asset_manifest.md) | 美术贴图资源清单与热替换规范（待补项归入 `#8`/`#9`） |
 

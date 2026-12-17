@@ -21,21 +21,23 @@ type CombatFloat struct {
 
 // CombatOpts configures an authoritative PHPDTS-2D hit settlement invocation.
 type CombatOpts struct {
-	WeaponKey         string  // Override weapon kind prefix (e.g. "WK", "WP", "WG", "WJ", "WC", "WD", "WF", "WN")
-	IsGunButt         bool    // True when empty WG/WJ uses emergency gun-butt melee (WP, wepe/5)
-	DmgMult           float64 // Skill / combo / burst multiplier (default 1.0)
-	TrueDmg           int     // Flat bonus true damage after physical mitigation
-	WfSpFactor        float64 // For WF: 0.5..1.0 based on SP spent (default 1.0 when <= 0 and not WF, or 0.5)
-	ExtraEx           string  // Extra elemental flags (e.g. "u" for WD blast, "i" for WF wave)
-	SourceLabel       string  // Display action label in logs
-	AllowMeleeWear    bool    // True for WK/WP hits (never true for empty whiffs)
-	SkipMultiHit      bool    // True for follow-up burst strikes
-	ArmedSkill        string  // Pre-armed battle skill ("c1_stalk", "c2_butcher", etc.)
-	DistM             float64 // Distance in meters between attacker and target
-	StealthBlastBonus float64 // Additional damage multiplier from stealth first-strike (c5_sneak)
-	HighExplosive     bool    // Bypasses mitigation/shields (c5_higheg)
-	EnchantBonusEx    string  // Chosen c3_enchant element ("u"|"i"|"p"|"e"|"w"|"d")
-	SkipMiniBlastVFX  bool    // True when caller (wd_mine / wg_cannon) spawns its own AOE explosion VFX/SFX
+	WeaponKey         string        // Override weapon kind prefix (e.g. "WK", "WP", "WG", "WJ", "WC", "WD", "WF", "WN")
+	IsGunButt         bool          // True when empty WG/WJ uses emergency gun-butt melee (WP, wepe/5)
+	DmgMult           float64       // Skill / combo / burst multiplier (default 1.0)
+	TrueDmg           int           // Flat bonus true damage after physical mitigation
+	WfSpFactor        float64       // For WF: 0.5..1.0 based on SP spent (default 1.0 when <= 0 and not WF, or 0.5)
+	ExtraEx           string        // Extra elemental flags (e.g. "u" for WD blast, "i" for WF wave)
+	SourceLabel       string        // Display action label in logs
+	AllowMeleeWear    bool          // True for WK/WP hits (never true for empty whiffs)
+	SkipMultiHit      bool          // True for follow-up burst strikes
+	ArmedSkill        string        // Pre-armed battle skill ("c1_stalk", "c2_butcher", etc.)
+	DistM             float64       // Distance in meters between attacker and target
+	StealthBlastBonus float64       // Additional damage multiplier from stealth first-strike (c5_sneak)
+	HighExplosive     bool          // Bypasses mitigation/shields (c5_higheg)
+	EnchantBonusEx    string        // Chosen c3_enchant element ("u"|"i"|"p"|"e"|"w"|"d")
+	SkipMiniBlastVFX  bool          // True when caller (wd_mine / wg_cannon) spawns its own AOE explosion VFX/SFX
+	Burst             *BurstTracker // Shared per-burst hit & decay tracker for 'r' weapons
+	BurstWave         int           // 0-based attack wave within this burst
 }
 
 // CombatOutcome summarizes the resolved 8-stage PHPDTS-2D combat exchange for callers and tests.
@@ -63,6 +65,11 @@ type CombatOutcome struct {
 	ArmorBrokenName    string
 	WeaponBroken       bool
 	MiniBlastTriggered bool
+	BurstHitNum        int
+	BurstMaxHits       int
+	BurstStepMult      float64
+	BurstCumMult       float64
+	BurstTotalDmg      int
 	Tags               []string
 	SummaryLog         string
 }
@@ -338,6 +345,23 @@ func (w *SimWorld) ResolveCombatHit(att, target *Actor, opts CombatOpts) CombatO
 		opts.DmgMult = 1.0
 	}
 
+	burstStepMult := 1.0
+	if opts.Burst != nil && opts.Burst.MaxHits > 1 {
+		hitNum, sm, cm, isNewHit := opts.Burst.ResolveHit(target.ID, opts.BurstWave)
+		out.BurstHitNum = hitNum
+		out.BurstMaxHits = opts.Burst.MaxHits
+		out.BurstStepMult = sm
+		out.BurstCumMult = cm
+		burstStepMult = sm
+		if isNewHit || hitNum > 0 {
+			if hitNum >= 3 {
+				out.Tags = append(out.Tags, fmt.Sprintf("连击%d/%d段·%.0f%%", hitNum, opts.Burst.MaxHits, sm*100))
+			} else {
+				out.Tags = append(out.Tags, fmt.Sprintf("连击%d/%d段", hitNum, opts.Burst.MaxHits))
+			}
+		}
+	}
+
 	wepKey := opts.WeaponKey
 	if wepKey == "" {
 		if att != nil {
@@ -443,40 +467,49 @@ func (w *SimWorld) ResolveCombatHit(att, target *Actor, opts CombatOpts) CombatO
 	extraBreakPasses := 0
 	butcherWearHalf := false
 	if opts.ArmedSkill != "" && att != nil {
+		refundBurstSafe := func(pct int) {
+			if opts.Burst != nil {
+				if opts.Burst.RageRefunded {
+					return
+				}
+				opts.Burst.RageRefunded = true
+			}
+			refundWeaponCFlagRage(att, pct)
+		}
 		switch opts.ArmedSkill {
 		case "c1_stalk":
 			forceClub1Crit = true
-			refundWeaponCFlagRage(att, 25)
+			refundBurstSafe(25)
 			out.Tags = append(out.Tags, "偷袭")
 		case "c1_bjack":
 			forceClub1Crit = true
 			spLost := maxInt(0, target.MaxSP-target.SP)
 			opts.TrueDmg += spLost
-			refundWeaponCFlagRage(att, 85)
+			refundBurstSafe(85)
 			out.Tags = append(out.Tags, "闷棍")
 		case "c2_butcher":
 			opts.TrueDmg += 30 + att.Level
 			butcherWearHalf = true
-			refundWeaponCFlagRage(att, 5)
+			refundBurstSafe(5)
 			out.Tags = append(out.Tags, "解牛")
 		case "c2_raiding":
 			finalMult *= 1.40
 			ignoreHalfDef = true
-			refundWeaponCFlagRage(att, 70)
+			refundBurstSafe(70)
 			out.Tags = append(out.Tags, "强袭")
 		case "c3_potential":
 			physMult *= 1.30
-			refundWeaponCFlagRage(att, 70)
+			refundBurstSafe(70)
 			out.Tags = append(out.Tags, "潜能")
 		case "c4_aiming":
 			physMult *= 1.25
-			refundWeaponCFlagRage(att, 20)
+			refundBurstSafe(20)
 			out.Tags = append(out.Tags, "瞄准")
 		case "c4_roar":
 			physMult *= 1.20
 			elemMult *= 1.80
 			extraBreakPasses += 2
-			refundWeaponCFlagRage(att, 75)
+			refundBurstSafe(75)
 			out.Tags = append(out.Tags, "咆哮")
 		case "c4_sniper":
 			physMult *= 1.80
@@ -484,23 +517,23 @@ func (w *SimWorld) ResolveCombatHit(att, target *Actor, opts CombatOpts) CombatO
 				out.Pierced = true
 				out.Tags = append(out.Tags, "穿杨贯穿!")
 			}
-			refundWeaponCFlagRage(att, 95)
+			refundBurstSafe(95)
 		case "c5_higheg":
 			ignoreAllDef = true
-			refundWeaponCFlagRage(att, 40)
+			refundBurstSafe(40)
 			out.Tags = append(out.Tags, "高能无视!")
 		case "c5_double":
 			out.Tags = append(out.Tags, "双响")
 		case "c9_lb":
 			physMult *= 2.0
-			if hasFlagToken(attWepFlags, "c") {
+			if (opts.Burst == nil || !opts.Burst.RageRefunded) && hasFlagToken(attWepFlags, "c") {
 				att.Rage = minInt(255, att.Rage+6)
 			}
-			refundWeaponCFlagRage(att, 40)
+			refundBurstSafe(40)
 			out.Tags = append(out.Tags, "必杀×2")
 		case "c9_heartfire":
 			finalMult *= 2.0
-			refundWeaponCFlagRage(att, 60)
+			refundBurstSafe(60)
 			out.Tags = append(out.Tags, "心火×2")
 		}
 	}
@@ -601,6 +634,9 @@ func (w *SimWorld) ResolveCombatHit(att, target *Actor, opts CombatOpts) CombatO
 		}
 		physF *= spFactor
 	}
+	if burstStepMult != 1.0 {
+		physF *= burstStepMult
+	}
 
 	// Stage 3: Physical Defense (B / A / single) vs Pierce ('n') / c4_sniper / c2_raiding / c5_higheg
 	defKey := w.gd.CombatMath.DefKind[mk]
@@ -627,7 +663,11 @@ func (w *SimWorld) ResolveCombatHit(att, target *Actor, opts CombatOpts) CombatO
 		physDmg = 1
 	}
 	if opts.TrueDmg > 0 {
-		physDmg += opts.TrueDmg
+		td := opts.TrueDmg
+		if burstStepMult != 1.0 {
+			td = maxInt(1, int(math.Round(float64(td)*burstStepMult)))
+		}
+		physDmg += td
 	}
 	out.PhysicalDmg = physDmg
 
@@ -696,7 +736,7 @@ func (w *SimWorld) ResolveCombatHit(att, target *Actor, opts CombatOpts) CombatO
 						val *= 1.0 + float64(att.EnchantStacks[ek])/100.0
 					}
 				}
-				val *= elemMult
+				val *= elemMult * burstStepMult
 				infCode := w.gd.CombatMath.ExInf[ex]
 				if infCode != "" && strings.Contains(target.Ailments, infCode) {
 					if pMult := w.gd.CombatMath.ExInfPunish[ex]; pMult > 0 {
@@ -739,7 +779,7 @@ func (w *SimWorld) ResolveCombatHit(att, target *Actor, opts CombatOpts) CombatO
 		}
 	}
 	if att != nil && att.ClubID == 2 && wepKey == "WK" && att.BuffTimers["c2_annihil"] > 0 {
-		annihilElem := maxInt(8, int(math.Round(baseAtt*0.35)))
+		annihilElem := maxInt(8, int(math.Round(baseAtt*0.35*burstStepMult)))
 		elemSum += annihilElem
 		logParts = append(logParts, fmt.Sprintf("歼灭斩伤 %d", annihilElem))
 	}
@@ -826,6 +866,14 @@ func (w *SimWorld) ResolveCombatHit(att, target *Actor, opts CombatOpts) CombatO
 		}
 	}
 	out.FinalDmg = finalDmg
+	burstSuffix := ""
+	if opts.Burst != nil && opts.Burst.MaxHits > 1 {
+		out.BurstTotalDmg = opts.Burst.RecordDamage(target.ID, finalDmg)
+		if out.BurstHitNum >= 2 {
+			burstSuffix = fmt.Sprintf("｜连击实中 %d/%d 段，本轮累计 %d 伤害（总倍率 ×%.1f）",
+				out.BurstHitNum, out.BurstMaxHits, out.BurstTotalDmg, out.BurstCumMult)
+		}
+	}
 
 	// Apply HP damage, Rage gain, Club 1 SP burn, Club 9 Iceheart purify
 	target.HP -= finalDmg
@@ -1010,7 +1058,7 @@ func (w *SimWorld) ResolveCombatHit(att, target *Actor, opts CombatOpts) CombatO
 	if len(out.Tags) > 0 {
 		tagStr = " [" + strings.Join(out.Tags, "·") + "]"
 	}
-	out.SummaryLog = fmt.Sprintf("[%s] 对 %s 造成 %d 伤害（%s）%s", srcName, target.Name, finalDmg, strings.Join(logParts, " + "), tagStr)
+	out.SummaryLog = fmt.Sprintf("[%s] 对 %s 造成 %d 伤害（%s）%s%s", srcName, target.Name, finalDmg, strings.Join(logParts, " + "), tagStr, burstSuffix)
 
 	if att != nil && !att.IsBot {
 		w.pushLog(att.ID, "combat", out.SummaryLog)
@@ -1020,7 +1068,7 @@ func (w *SimWorld) ResolveCombatHit(att, target *Actor, opts CombatOpts) CombatO
 		if att != nil {
 			attName = att.Name
 		}
-		w.pushLog(target.ID, "combat", fmt.Sprintf("受到 %s [%s] %d 伤害（%s）%s", attName, srcName, finalDmg, strings.Join(logParts, " + "), tagStr))
+		w.pushLog(target.ID, "combat", fmt.Sprintf("受到 %s [%s] %d 伤害（%s）%s%s", attName, srcName, finalDmg, strings.Join(logParts, " + "), tagStr, burstSuffix))
 	}
 
 	if z := w.zones[target.MapID]; z != nil {
@@ -1090,6 +1138,7 @@ func (w *SimWorld) ResolveCombatHit(att, target *Actor, opts CombatOpts) CombatO
 		}
 		target.HP = 0
 		target.Alive = false
+		w.zoneIndexDirty = true
 		w.spawnCorpseLocked(target)
 		lw, lwSuffix := w.actorLastWordLocked(target)
 		if att != nil {
@@ -1139,6 +1188,7 @@ func (w *SimWorld) ResolveCombatHit(att, target *Actor, opts CombatOpts) CombatO
 				}
 			}
 			if !att.IsBot && att.Player != nil {
+				w.applyKillRPLocked(att, target)
 				if target.IsBot {
 					w.recordRedDefeatLocked(att, target)
 					if target.NpcType == 90 || target.NpcType == 91 || target.NpcType == 92 {
@@ -1219,6 +1269,8 @@ func (w *SimWorld) ResolveCombatHit(att, target *Actor, opts CombatOpts) CombatO
 			}
 		} else {
 			w.recountPlayersLocked()
+			delete(w.actors, target.ID)
+			w.zoneIndexDirty = true
 		}
 	}
 

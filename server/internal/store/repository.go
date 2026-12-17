@@ -178,6 +178,49 @@ type MessageRecord struct {
 	DeletedAt  *time.Time `json:"deletedAt,omitempty"`
 }
 
+type AdminAuditLog struct {
+	ID          int64     `json:"id"`
+	AdminUserID int64     `json:"adminUserId"`
+	AdminName   string    `json:"adminName"`
+	Action      string    `json:"action"`
+	Target      string    `json:"target"`
+	DetailJSON  string    `json:"detailJson"`
+	RemoteAddr  string    `json:"remoteAddr"`
+	Status      string    `json:"status"`
+	CreatedAt   time.Time `json:"createdAt"`
+}
+
+type AdminTableColumn struct {
+	Name       string `json:"name"`
+	Type       string `json:"type"`
+	NotNull    bool   `json:"notNull"`
+	PrimaryKey bool   `json:"primaryKey"`
+	Redacted   bool   `json:"redacted"`
+}
+
+type AdminTableMeta struct {
+	Name     string             `json:"name"`
+	RowCount int64              `json:"rowCount"`
+	Columns  []AdminTableColumn `json:"columns"`
+}
+
+type AdminTableRowsResult struct {
+	Table   string
+	Total   int
+	Limit   int
+	Offset  int
+	Columns []string
+	Rows    [][]any
+}
+
+type AdminSQLQueryResult struct {
+	Columns    []string
+	Rows       [][]any
+	RowCount   int
+	Truncated  bool
+	DurationMs int64
+}
+
 // Repository abstracts persistence so SQLite can be swapped for PostgreSQL later.
 type Repository interface {
 	CountUsers(ctx context.Context) (int, error)
@@ -222,12 +265,21 @@ type Repository interface {
 	SoftDeleteMessages(ctx context.Context, userID int64, ids []int64) (int64, error)
 	HardDeleteMessages(ctx context.Context, userID int64, ids []int64, clearAll bool) (int64, error)
 	RecoverDeletedMessages(ctx context.Context, userID int64, ids []int64, costPerMsg int) (recoveredCount int, totalCost int, newCredits2 int, err error)
+	AddAdminAuditLog(ctx context.Context, entry AdminAuditLog) error
+	ListAdminAuditLogs(ctx context.Context, actionFilter string, limit, offset int) ([]AdminAuditLog, int, error)
+	ListAdminTables(ctx context.Context) ([]AdminTableMeta, error)
+	QueryAdminTableRows(ctx context.Context, table, search string, limit, offset int) (*AdminTableRowsResult, error)
+	RunAdminReadOnlySQL(ctx context.Context, query string, maxRows int) (*AdminSQLQueryResult, error)
+	AdminResetUserPassword(ctx context.Context, userID int64, passwordHash string) error
+	BackupSQLiteSnapshot(ctx context.Context, destPath string) error
 	Close() error
 }
 
 // SQLiteStore implements Repository on SQLite using WAL mode.
 type SQLiteStore struct {
-	db *sql.DB
+	db     *sql.DB
+	roDB   *sql.DB
+	dbPath string
 }
 
 func OpenSQLite(ctx context.Context, dbPath string) (*SQLiteStore, error) {
@@ -263,7 +315,28 @@ func OpenSQLite(ctx context.Context, dbPath string) (*SQLiteStore, error) {
 		return nil, fmt.Errorf("migrate matches columns: %w", err)
 	}
 
-	return &SQLiteStore{db: db}, nil
+	var roDB *sql.DB
+	if dbPath != ":memory:" && !strings.Contains(dbPath, "mode=memory") {
+		ro, err := sql.Open("sqlite", dbPath)
+		if err != nil {
+			_ = db.Close()
+			return nil, fmt.Errorf("open readonly sqlite %q: %w", dbPath, err)
+		}
+		ro.SetMaxOpenConns(1)
+		for _, pragma := range []string{
+			"PRAGMA query_only=ON;",
+			"PRAGMA busy_timeout=2000;",
+		} {
+			if _, err := ro.ExecContext(ctx, pragma); err != nil {
+				_ = ro.Close()
+				_ = db.Close()
+				return nil, fmt.Errorf("exec readonly %q: %w", pragma, err)
+			}
+		}
+		roDB = ro
+	}
+
+	return &SQLiteStore{db: db, roDB: roDB, dbPath: dbPath}, nil
 }
 
 type columnMigration struct {
@@ -331,7 +404,18 @@ func (s *SQLiteStore) DB() *sql.DB {
 }
 
 func (s *SQLiteStore) Close() error {
-	return s.db.Close()
+	var firstErr error
+	if s.roDB != nil {
+		if err := s.roDB.Close(); err != nil {
+			firstErr = err
+		}
+	}
+	if s.db != nil {
+		if err := s.db.Close(); err != nil && firstErr == nil {
+			firstErr = err
+		}
+	}
+	return firstErr
 }
 
 func (s *SQLiteStore) CountUsers(ctx context.Context) (int, error) {

@@ -33,6 +33,7 @@ func TestPortalAliveRankEncyclopediaAndMessagesEndpoints(t *testing.T) {
 	srv := lobby.NewServer(gd, repo, rooms, "", "")
 	srv.Auth = lobby.NewAuthService(repo, []byte("portal-api-test-secret"))
 	h := srv.Routes()
+	adminH := srv.AdminRoutes()
 
 	// 1. Register admin & player
 	recAdmin := doJSONReq(t, h, http.MethodPost, "/api/auth/register", "", map[string]any{
@@ -168,15 +169,15 @@ func TestPortalAliveRankEncyclopediaAndMessagesEndpoints(t *testing.T) {
 	}
 
 	// 5. Test /api/messages/* lifecycle & /api/auth/me unreadMessages
-	// Player cannot attach rewards or impersonate system
-	recBadSend := doJSONReq(t, h, http.MethodPost, "/api/messages/send", authPlayer.Token, map[string]any{
-		"toUsername": "portal_admin",
+	// On player plane, neither regular players nor admins can send system/enclosure mail (moved to Admin Plane)
+	recBadSend := doJSONReq(t, h, http.MethodPost, "/api/messages/send", authAdmin.Token, map[string]any{
+		"toUsername": "portal_player",
 		"title":      "cheat",
 		"asSystem":   true,
 		"enclosure":  map[string]any{"qiegao": 999},
 	})
 	if recBadSend.Code != http.StatusForbidden {
-		t.Fatalf("expected 403 when non-admin sends system/enclosure mail, got %d", recBadSend.Code)
+		t.Fatalf("expected 403 on player plane when sending system/enclosure mail, got %d", recBadSend.Code)
 	}
 
 	// Pre-grant title #5 to test duplicate-title -> 50 qiegao fallback during mail claim
@@ -185,8 +186,9 @@ func TestPortalAliveRankEncyclopediaAndMessagesEndpoints(t *testing.T) {
 		t.Fatalf("pre-grant title failed: %v", err)
 	}
 
-	// Admin sends system mail with 80 qiegao + duplicate title #5 (converts to +50 qiegao = +130 qiegao)
-	recSysSend := doJSONReq(t, h, http.MethodPost, "/api/messages/send", authAdmin.Token, map[string]any{
+	// Admin logs into Admin Plane and sends system mail with 80 qiegao + duplicate title #5 (converts to +50 qiegao = +130 qiegao)
+	adminTok := loginAdminForTest(t, adminH, "portal_admin", "pass1234")
+	recSysSend := doJSONReq(t, adminH, http.MethodPost, "/api/admin/messages/send", adminTok, map[string]any{
 		"toUsername": "portal_player",
 		"title":      "系统补贴通知",
 		"content":    "感谢参与测试，请查收切糕与头衔。",

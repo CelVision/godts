@@ -23,7 +23,8 @@ interface PendingInput {
   slowed: boolean;
   reloading: boolean;
   fireSlowLeft: number;
-  stealth: boolean;
+  camoStealth: boolean;
+  attackWindup: boolean;
   sprinting: boolean;
   phaseLeft: number;
   phaseWindupPct: number;
@@ -77,13 +78,41 @@ function stepPhysics(
   let nextX = x;
   let nextY = y;
 
-  const tryX = wrapCoord(x + dx);
-  if (!circleHitsObstacle(tryX, y, ACTOR_RADIUS, obstacles)) {
-    nextX = tryX;
+  if (dx !== 0) {
+    const tryX = wrapCoord(nextX + dx);
+    if (!circleHitsObstacle(tryX, nextY, ACTOR_RADIUS, obstacles)) {
+      nextX = tryX;
+    } else if (!circleHitsObstacle(nextX, nextY, ACTOR_RADIUS, obstacles)) {
+      let lo = 0;
+      let hi = 1;
+      for (let i = 0; i < 5; i++) {
+        const mid = (lo + hi) * 0.5;
+        if (!circleHitsObstacle(wrapCoord(nextX + dx * mid), nextY, ACTOR_RADIUS, obstacles)) {
+          lo = mid;
+        } else {
+          hi = mid;
+        }
+      }
+      nextX = wrapCoord(nextX + dx * lo);
+    }
   }
-  const tryY = wrapCoord(y + dy);
-  if (!circleHitsObstacle(nextX, tryY, ACTOR_RADIUS, obstacles)) {
-    nextY = tryY;
+  if (dy !== 0) {
+    const tryY = wrapCoord(nextY + dy);
+    if (!circleHitsObstacle(nextX, tryY, ACTOR_RADIUS, obstacles)) {
+      nextY = tryY;
+    } else if (!circleHitsObstacle(nextX, nextY, ACTOR_RADIUS, obstacles)) {
+      let lo = 0;
+      let hi = 1;
+      for (let i = 0; i < 5; i++) {
+        const mid = (lo + hi) * 0.5;
+        if (!circleHitsObstacle(nextX, wrapCoord(nextY + dy * mid), ACTOR_RADIUS, obstacles)) {
+          lo = mid;
+        } else {
+          hi = mid;
+        }
+      }
+      nextY = wrapCoord(nextY + dy * lo);
+    }
   }
   return { x: nextX, y: nextY };
 }
@@ -115,13 +144,17 @@ function computePredictSpeedFromFlags(
   slowed: boolean,
   reloading: boolean,
   fireSlowLeft: number,
-  stealth: boolean,
+  camoStealth: boolean,
+  attackWindup: boolean,
   sprinting: boolean,
   phaseLeft: number,
   phaseWindupPct: number,
   speedMps: number,
 ): number {
-  const baseSpeed = computeBaseSpeed(weaponKey, injuries, slowed, reloading, fireSlowLeft);
+  let baseSpeed = computeBaseSpeed(weaponKey, injuries, slowed, reloading, fireSlowLeft);
+  if (attackWindup) {
+    baseSpeed *= 0.45;
+  }
   if (phaseWindupPct > 0) {
     return baseSpeed * 0.45;
   }
@@ -131,7 +164,7 @@ function computePredictSpeedFromFlags(
   if (sprinting) {
     return speedMps > 0.1 ? speedMps : 4.2;
   }
-  if (stealth) {
+  if (camoStealth) {
     return 0.8;
   }
   return baseSpeed * (STANCE_SPEED_MULT[stance] ?? 1.0);
@@ -197,7 +230,8 @@ export class ClientPredictor {
       slowed: s.slowed,
       reloading: s.reloadLeft > 0,
       fireSlowLeft: s.fireSlowLeft ?? 0,
-      stealth: s.stealth,
+      camoStealth: !!s.camoStealth,
+      attackWindup: !!s.attackWindup,
       sprinting: s.sprinting,
       phaseLeft: s.phaseLeft ?? 0,
       phaseWindupPct: s.phaseWindupPct ?? 0,
@@ -217,7 +251,8 @@ export class ClientPredictor {
       entry.slowed,
       entry.reloading,
       entry.fireSlowLeft,
-      entry.stealth,
+      entry.camoStealth,
+      entry.attackWindup,
       entry.sprinting,
       entry.phaseLeft,
       entry.phaseWindupPct,
@@ -255,35 +290,45 @@ export class ClientPredictor {
       if (jumpDist > 3.5) {
         this.prevPredX = snap.self.x;
         this.prevPredY = snap.self.y;
-        this.visualErrX = 0;
-        this.visualErrY = 0;
       } else {
         this.prevPredX = this.predX;
         this.prevPredY = this.predY;
       }
+      this.visualErrX = 0;
+      this.visualErrY = 0;
       this.predX = snap.self.x;
       this.predY = snap.self.y;
+      this.lastSampledX = snap.self.x;
+      this.lastSampledY = snap.self.y;
       return;
     }
 
     let rx = snap.self.x;
     let ry = snap.self.y;
-    let remFireSlow = snap.self.fireSlowLeft ?? 0;
+    const authSelf = snap.self;
+    let remFireSlow = authSelf.fireSlowLeft ?? 0;
+    const authInjuries = authSelf.injuries || '';
+    const authCamoStealth = !!authSelf.camoStealth;
+    const authAttackWindup = !!authSelf.attackWindup;
+    const authPhaseLeft = authSelf.phaseLeft ?? 0;
+    const authPhaseWindupPct = authSelf.phaseWindupPct ?? 0;
+    const authSpeedMps = authSelf.speedMps ?? 0;
     const obstacles = snap.obstacles ?? [];
     for (const p of this.pending) {
       if (!p.canPredictMove) continue;
       const spd = computePredictSpeedFromFlags(
-        p.stance,
-        p.weaponKey,
-        p.injuries,
-        p.slowed,
-        p.reloading,
+        authSelf.stance,
+        authSelf.weaponKey,
+        authInjuries,
+        authSelf.slowed,
+        authSelf.reloadLeft > 0,
         remFireSlow,
-        p.stealth,
-        p.sprinting,
-        p.phaseLeft,
-        p.phaseWindupPct,
-        p.speedMps,
+        authCamoStealth,
+        authAttackWindup,
+        authSelf.sprinting,
+        authPhaseLeft,
+        authPhaseWindupPct,
+        authSpeedMps,
       );
       const next = stepPhysics(rx, ry, p.moveX, p.moveY, spd, obstacles);
       rx = next.x;

@@ -1,4 +1,5 @@
 import { Graphics, Sprite } from 'pixi.js';
+import type { WeaponSpriteMeta } from '../assets';
 import type { ProjectileView, SlashView } from '../types';
 import { easeOutCubic, easeOutQuint, parseHexColor } from './math';
 import { drawImpactStarBurst, drawRotatedPoly, drawSweptArcTrail } from './primitives';
@@ -20,6 +21,7 @@ export interface MeleeSwingAnim {
   arcDeg: number;
   color: number;
   sprite?: Sprite;
+  spriteMeta?: WeaponSpriteMeta;
 }
 
 export interface SmoothedPos {
@@ -197,16 +199,31 @@ export function renderMeleeSwingAnim(
   const sub = anim.subKind || '';
   const yaw = anim.yaw;
 
-  const setSprite = (wx: number, wy: number, rot: number, targetPx: number, anchorX: number, flipDir = dir) => {
+  const meta = anim.spriteMeta;
+  const setSprite = (
+    wx: number,
+    wy: number,
+    rot: number,
+    targetPx: number,
+    anchorX: number,
+    flipDir = dir,
+    anchorY = 0.5,
+    overrideAnchor = false,
+  ) => {
     if (!anim.sprite) return;
     anim.sprite.visible = fade > 0.02;
     anim.sprite.alpha = Math.min(1, fade * 1.15);
-    anim.sprite.anchor.set(anchorX, 0.5);
+    const sY = flipDir < 0 ? -1 : 1;
+    const ax = !overrideAnchor && meta ? meta.anchorX : anchorX;
+    const ay = !overrideAnchor && meta ? meta.anchorY : anchorY;
+    const nativeAng = meta ? meta.nativeAngle : 0;
+    const span = meta && meta.lengthSpan > 0 ? meta.lengthSpan : 1;
+    anim.sprite.anchor.set(ax, ay);
     const texW = Math.max(1, anim.sprite.texture.width);
-    const sc = targetPx / texW;
-    anim.sprite.scale.set(sc, sc * (flipDir < 0 ? -1 : 1));
+    const sc = targetPx / (texW * span);
+    anim.sprite.scale.set(sc, sc * sY);
     anim.sprite.position.set(wx, wy);
-    anim.sprite.rotation = rot;
+    anim.sprite.rotation = rot - sY * nativeAng;
   };
 
   // 1. Gun-butt close-quarters stock smash (light pistol-whip vs heavy stock bash)
@@ -231,12 +248,17 @@ export function renderMeleeSwingAnim(
       fade,
     );
     const gripDist = isLightPistol ? 10 : 13;
+    const gunAnchorX = meta && meta.nativeAngle !== 0 ? 1 - meta.anchorX : 0.80;
+    const gunAnchorY = meta && meta.nativeAngle !== 0 ? 1 - meta.anchorY : 0.50;
     setSprite(
       ox + Math.cos(curAng) * gripDist,
       oy + Math.sin(curAng) * gripDist,
       curAng + Math.PI,
       reachPx * (isLightPistol ? 0.62 : 0.82),
-      0.8,
+      gunAnchorX,
+      dir,
+      gunAnchorY,
+      true,
     );
     if (p > 0.55) {
       const tipX = ox + Math.cos(curAng) * (reachPx * 0.78);
@@ -368,8 +390,8 @@ export function renderMeleeSwingAnim(
     const fy = Math.sin(yaw);
     const rx = -fy;
     const ry = fx;
-    const thrustDist = 6 + lunge * (reachPx * 0.46);
-    setSprite(ox + fx * thrustDist, oy + fy * thrustDist, yaw, reachPx * 0.72, 0.16, 1);
+    const thrustDist = 4 + lunge * (reachPx * 0.30);
+    setSprite(ox + fx * thrustDist, oy + fy * thrustDist, yaw, reachPx * 0.70, 0.18, 1);
     for (const off of [-6, 0, 6]) {
       const sx0 = ox + rx * off + fx * 12;
       const sy0 = oy + ry * off + fy * 12;

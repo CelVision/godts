@@ -764,7 +764,7 @@
       "name": "DeathNoter",
       "maxStage": 1,
       "countInCompletion": true,
-      "judgeReady": false,
+      "judgeReady": true,
       "stages": [
         {
           "stage": 1,

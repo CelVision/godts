@@ -3,6 +3,7 @@ package engine
 import (
 	"math/rand"
 	"sync"
+	"sync/atomic"
 
 	"dts2d/internal/config"
 	"dts2d/internal/protocol"
@@ -48,6 +49,49 @@ type ChannelState struct {
 	CorpseID      uint64
 	ItemIdx       int
 	TargetSlot    int
+	Quantity      int
+}
+
+// BurstTracker tracks per-target landed hits and cumulative damage across a single 'r' multi-hit burst.
+type BurstTracker struct {
+	ID             uint64
+	MaxHits        int
+	TargetHits     map[uint64]int
+	TargetLastWave map[uint64]int
+	TargetTotalDmg map[uint64]int
+	RageRefunded   bool
+}
+
+// ResolveHit records a landed wave hit against targetID, deduplicating multiple pellets in the same wave.
+func (bt *BurstTracker) ResolveHit(targetID uint64, waveIdx int) (hitNum int, stepMult, cumMult float64, isNewHit bool) {
+	if bt == nil || bt.MaxHits <= 1 {
+		return 1, 1.0, 1.0, true
+	}
+	if bt.TargetHits == nil {
+		bt.TargetHits = make(map[uint64]int, 4)
+		bt.TargetLastWave = make(map[uint64]int, 4)
+	}
+	if cur, seen := bt.TargetHits[targetID]; seen && bt.TargetLastWave[targetID] == waveIdx {
+		s, c := JudgeMultiHitDecay(cur)
+		return cur, s, c, false
+	}
+	next := bt.TargetHits[targetID] + 1
+	bt.TargetHits[targetID] = next
+	bt.TargetLastWave[targetID] = waveIdx
+	s, c := JudgeMultiHitDecay(next)
+	return next, s, c, true
+}
+
+// RecordDamage accumulates total damage dealt to targetID across this burst and returns the new sum.
+func (bt *BurstTracker) RecordDamage(targetID uint64, dmg int) int {
+	if bt == nil || dmg <= 0 {
+		return dmg
+	}
+	if bt.TargetTotalDmg == nil {
+		bt.TargetTotalDmg = make(map[uint64]int, 4)
+	}
+	bt.TargetTotalDmg[targetID] += dmg
+	return bt.TargetTotalDmg[targetID]
 }
 
 // Actor represents a connected player or live AI bot inside one of the 11 active 60m x 60m maps.
@@ -133,6 +177,10 @@ type Actor struct {
 	BurstAimYaw      float64
 	BurstWepKey      string
 	BurstArmedSkill  string
+	BurstTracker     *BurstTracker
+	BurstWaveSeq     int
+	BurstFatigueMult float64
+	BurstWfSpFactor  float64
 	ComboStep        int
 	ComboResetT      float64
 	ShieldFlashLeft  float64
@@ -269,6 +317,8 @@ type Projectile struct {
 	PierceObstacles bool
 	PierceRemaining int
 	HitIDs          map[uint64]bool
+	Burst           *BurstTracker
+	BurstWave       int
 }
 
 type Mine struct {
@@ -333,9 +383,9 @@ type MapZone struct {
 	GeoVersion          uint64
 	VisionWalls         []config.RectObstacle
 	visionWallsReady    bool
+	visionWallsGeoVer   uint64
 	visionWallsSrcPtr   *config.RectObstacle
 	visionWallsSrcLen   int
-	visionWallsSig      uint64
 	Obstacles           []config.RectObstacle
 	Bushes              []config.RectObstacle
 	Scenery             []config.SceneryProp
@@ -352,16 +402,6 @@ type MapZone struct {
 	Floats              []CombatFloat
 	PendingBlasts       []PendingBlastWave
 	PendingBarrageShots []PendingBarrageShot
-}
-
-func computeVisionWallsSig(obstacles []config.RectObstacle) uint64 {
-	sig := uint64(len(obstacles)) * 1000003
-	for i, ob := range obstacles {
-		if obstacleBlocksVision(ob) {
-			sig ^= uint64(i+1)*0x9e3779b97f4a7c15 ^ uint64(ob.Kind[0])
-		}
-	}
-	return sig
 }
 
 // RebuildStaticCaches extracts vision/blast walls from z.Obstacles and bumps GeoVersion.
@@ -382,9 +422,9 @@ func (z *MapZone) RebuildStaticCaches() {
 	} else {
 		z.visionWallsSrcPtr = nil
 	}
-	z.visionWallsSig = computeVisionWallsSig(z.Obstacles)
 	z.visionWallsReady = true
 	z.GeoVersion++
+	z.visionWallsGeoVer = z.GeoVersion
 }
 
 // SnapshotCursor tracks per-subscriber static geometry and map-list versions to omit unchanged payloads.
@@ -412,6 +452,9 @@ type SimWorld struct {
 	rng                  *rand.Rand
 	nextID               uint64
 	currentTick          uint64
+	zoneIndexTick        uint64
+	zoneIndexDirty       bool
+	endedFast            atomic.Bool
 	SimTimeSec           float64
 	history              *PositionHistory
 	expiredActors        []uint64

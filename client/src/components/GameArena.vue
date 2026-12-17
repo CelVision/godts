@@ -1001,6 +1001,16 @@
       @teleport="onRadarTeleport"
     />
 
+    <!-- ■DeathNote■ Interactive Target Entry Modal -->
+    <DeathNoteModal
+      :open="Boolean(deathNoteModal)"
+      :bag-slot="deathNoteModal?.slot ?? 2"
+      :item-name="deathNoteModal?.itemName ?? '■DeathNote■'"
+      :is-neo="isNeoUi"
+      @close="deathNoteModal = null"
+      @submit="onDeathNoteSubmit"
+    />
+
     <!-- In-Game System Menu Overlay (Esc) -->
     <SystemMenuModal
       :open="systemMenuOpen"
@@ -1046,8 +1056,9 @@
 </template>
 
 <script setup lang="ts">
-import { computed, nextTick, onBeforeUnmount, onMounted, ref, watch } from 'vue';
+import { computed, markRaw, nextTick, onBeforeUnmount, onMounted, ref, shallowRef, watch } from 'vue';
 import BattleSpeechBar from './BattleSpeechBar.vue';
+import DeathNoteModal from './DeathNoteModal.vue';
 import EnemyIntelCard from './EnemyIntelCard.vue';
 import RadarScanModal from './RadarScanModal.vue';
 import RightMenu, { type MenuTabId } from './RightMenu.vue';
@@ -1137,13 +1148,14 @@ const rttMs = ref(0);
 const rollbackCount = ref(0);
 const activeRoomName = ref(props.roomName);
 const roomMode = ref<'standard' | 'quick' | 'demo' | string>('quick');
-const snap = ref<WorldSnapshot | null>(null);
+const snap = shallowRef<WorldSnapshot | null>(null);
 const viewportW = ref(typeof window !== 'undefined' ? window.innerWidth : 1920);
 const neoRightExpanded = ref(false);
 const neoTeleportModalOpen = ref(false);
 const clubs = ref<ClubInfoSummary[]>([]);
 const pendingTargetItem = ref<{ source: BagItemView } | null>(null);
 const targetTextArg = ref('');
+const deathNoteModal = ref<{ slot: number; itemName: string } | null>(null);
 const statusLogs = ref<LogEntry[]>([]);
 const newsLogs = ref<LogEntry[]>([]);
 const chatLogs = ref<LogEntry[]>([]);
@@ -1231,7 +1243,8 @@ const hideSystemCursorForReticle = computed(() => {
     !neoTeleportModalOpen.value &&
     !radarModalOpen.value &&
     !dragState.active &&
-    !pendingTargetItem.value
+    !pendingTargetItem.value &&
+    !deathNoteModal.value
   );
 });
 
@@ -1562,9 +1575,9 @@ watch(hideSystemCursorForReticle, (visible) => {
 }, { immediate: true });
 
 watch(
-  [systemMenuOpen, neoTeleportModalOpen, radarModalOpen, () => Boolean(pendingTargetItem.value)],
-  ([sys, tp, rad, tgt]) => {
-    if (!sys && !tp && !rad && !tgt && hasLastMouse) {
+  [systemMenuOpen, neoTeleportModalOpen, radarModalOpen, () => Boolean(pendingTargetItem.value), () => Boolean(deathNoteModal.value)],
+  ([sys, tp, rad, tgt, dn]) => {
+    if (!sys && !tp && !rad && !tgt && !dn && hasLastMouse) {
       nextTick(() => {
         canvasHovered.value = isArenaCanvasTarget(document.elementFromPoint(lastMouseX, lastMouseY));
       });
@@ -2204,6 +2217,11 @@ function onBagSlotClick(ev: Event, slotNum: number): void {
 function triggerBagSlotUse(slotNum: number): void {
   const item = bagItemAt(slotNum);
   if (!item) return;
+  if (item.needsTarget && item.targetKind === 'deathnote') {
+    clearHeldControls();
+    deathNoteModal.value = { slot: item.slot, itemName: item.name };
+    return;
+  }
   if (item.needsTarget) {
     clearHeldControls();
     targetTextArg.value = '';
@@ -2211,6 +2229,11 @@ function triggerBagSlotUse(slotNum: number): void {
     return;
   }
   net.sendCommand('use_slot', { slot: slotNum });
+}
+
+function onDeathNoteSubmit(payload: import('../game/types').UseDeathNotePayload): void {
+  net.sendCommand('use_deathnote', payload);
+  deathNoteModal.value = null;
 }
 
 function confirmTargetItemUse(targetSlot: number): void {
@@ -2284,7 +2307,10 @@ function onKeyDown(e: KeyboardEvent): void {
     e.preventDefault();
   }
   if (!keys.has(code) && code === 'Escape') {
-    if (pendingTargetItem.value) {
+    if (deathNoteModal.value) {
+      deathNoteModal.value = null;
+      clearHeldControls();
+    } else if (pendingTargetItem.value) {
       pendingTargetItem.value = null;
       clearHeldControls();
     } else if (radarModalOpen.value) {
@@ -2306,10 +2332,10 @@ function onKeyDown(e: KeyboardEvent): void {
     keys.add(code);
     return;
   }
-  if (systemMenuOpen.value || pendingTargetItem.value) {
+  if (systemMenuOpen.value || pendingTargetItem.value || deathNoteModal.value) {
     return;
   }
-  if (code === 'Enter' && !e.repeat && isNeoUi.value && !neoTeleportModalOpen.value && !radarModalOpen.value) {
+  if (code === 'Enter' && !e.repeat && isNeoUi.value && !neoTeleportModalOpen.value && !radarModalOpen.value && !deathNoteModal.value) {
     e.preventDefault();
     neoBottomCommsRef.value?.focusChatInput();
     return;
@@ -2565,6 +2591,7 @@ onMounted(async () => {
         lastSeenRadarSeq = 0;
         activeRadarReport.value = null;
         radarModalOpen.value = false;
+        deathNoteModal.value = null;
         if (info?.roomName) activeRoomName.value = info.roomName;
         if (info?.roomMode) roomMode.value = info.roomMode;
         if (info?.audio) {
@@ -2589,7 +2616,7 @@ onMounted(async () => {
         }
       },
       onSnapshot: (s) => {
-        snap.value = s;
+        snap.value = markRaw(s);
         if (s.eventStory?.pages?.length) {
           activeEventStory.value = s.eventStory;
           eventStoryOpen.value = true;

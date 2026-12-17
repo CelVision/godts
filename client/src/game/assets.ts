@@ -290,8 +290,58 @@ export function weaponKeyIconName(key?: string): string {
   return 'wep_wn';
 }
 
+export interface WeaponSpriteMeta {
+  nativeAngle: number;
+  anchorX: number;
+  anchorY: number;
+  lengthSpan: number;
+  groundRotation: number;
+}
+
+const DEFAULT_WEAPON_SPRITE_META: WeaponSpriteMeta = {
+  nativeAngle: 0,
+  anchorX: 0.2,
+  anchorY: 0.5,
+  lengthSpan: 1.0,
+  groundRotation: 0,
+};
+
+const WEAPON_SPRITE_META: Partial<Record<ItemIconKey, WeaponSpriteMeta>> = {
+  wep_wk_rapier: { nativeAngle: -Math.PI / 4, anchorX: 0.18, anchorY: 0.82, lengthSpan: 1.05, groundRotation: 0 },
+  wep_wk_blade: { nativeAngle: -Math.PI / 4, anchorX: 0.18, anchorY: 0.82, lengthSpan: 1.05, groundRotation: 0 },
+  wep_wk_sword: { nativeAngle: -Math.PI / 4, anchorX: 0.18, anchorY: 0.82, lengthSpan: 1.05, groundRotation: 0 },
+  wep_wk_claw: { nativeAngle: (3 * Math.PI) / 4, anchorX: 0.68, anchorY: 0.32, lengthSpan: 0.82, groundRotation: 0 },
+  wep_wp_club: { nativeAngle: -Math.PI / 4, anchorX: 0.18, anchorY: 0.82, lengthSpan: 1.02, groundRotation: 0 },
+  wep_wp_heavy_club: { nativeAngle: -Math.PI / 4, anchorX: 0.18, anchorY: 0.82, lengthSpan: 0.92, groundRotation: 0 },
+  wep_wp_gauntlet: { nativeAngle: -Math.PI / 4, anchorX: 0.25, anchorY: 0.76, lengthSpan: 0.78, groundRotation: 0 },
+  wep_wp_whip: { nativeAngle: -0.68, anchorX: 0.18, anchorY: 0.74, lengthSpan: 0.92, groundRotation: 0 },
+  wep_wp_brick: { nativeAngle: -0.57, anchorX: 0.35, anchorY: 0.60, lengthSpan: 0.82, groundRotation: 0 },
+  wep_compound: { nativeAngle: -Math.PI / 4, anchorX: 0.22, anchorY: 0.78, lengthSpan: 1.04, groundRotation: 0 },
+  wep_wg_semi: { nativeAngle: 0, anchorX: 0.80, anchorY: 0.50, lengthSpan: 0.88, groundRotation: -0.45 },
+  wep_wg_burst: { nativeAngle: 0, anchorX: 0.80, anchorY: 0.50, lengthSpan: 0.88, groundRotation: -0.45 },
+  wep_wg_shotgun: { nativeAngle: 0, anchorX: 0.80, anchorY: 0.50, lengthSpan: 0.88, groundRotation: -0.45 },
+  wep_wg_gas: { nativeAngle: 0, anchorX: 0.80, anchorY: 0.50, lengthSpan: 0.88, groundRotation: -0.45 },
+  wep_wg_laser: { nativeAngle: 0, anchorX: 0.80, anchorY: 0.50, lengthSpan: 0.88, groundRotation: -0.45 },
+  wep_wg_cannon: { nativeAngle: 0, anchorX: 0.80, anchorY: 0.50, lengthSpan: 0.88, groundRotation: -0.45 },
+  wep_wj_heavy: { nativeAngle: 0, anchorX: 0.80, anchorY: 0.50, lengthSpan: 0.88, groundRotation: -0.45 },
+  wep_wc_flat: { nativeAngle: -Math.PI / 4, anchorX: 0.50, anchorY: 0.50, lengthSpan: 0.95, groundRotation: 0 },
+  wep_wb_bow: { nativeAngle: -Math.PI / 4, anchorX: 0.50, anchorY: 0.50, lengthSpan: 0.95, groundRotation: 0 },
+};
+
 export function isDirectionalWeaponIcon(key: ItemIconKey): boolean {
   return DIRECTIONAL_ICONS.has(key);
+}
+
+export function getWeaponSpriteMeta(key: ItemIconKey): WeaponSpriteMeta {
+  return WEAPON_SPRITE_META[key] ?? DEFAULT_WEAPON_SPRITE_META;
+}
+
+export function resolveSwingWeaponIconKey(subKind?: string, kind?: string): ItemIconKey {
+  const wc = (subKind ?? '').trim();
+  if (wc && WEAPON_CLASS_TO_ICON[wc]) {
+    return WEAPON_CLASS_TO_ICON[wc];
+  }
+  return resolveItemIconKey({ kind, weaponClass: subKind });
 }
 
 export function resolveSwingWeaponTexture(
@@ -299,13 +349,8 @@ export function resolveSwingWeaponTexture(
   subKind?: string,
   kind?: string,
 ): Texture | null {
-  const wc = (subKind ?? '').trim();
-  if (wc && WEAPON_CLASS_TO_ICON[wc]) {
-    const k = WEAPON_CLASS_TO_ICON[wc];
-    if (reg.itemIcons[k]) return reg.itemIcons[k]!;
-  }
-  const fallbackKey = resolveItemIconKey({ kind, weaponClass: subKind });
-  return reg.itemIcons[fallbackKey] ?? null;
+  const k = resolveSwingWeaponIconKey(subKind, kind);
+  return reg.itemIcons[k] ?? null;
 }
 
 export interface SpriteRegistry {

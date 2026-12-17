@@ -34,7 +34,7 @@ export class FogPass {
   init(dpr = 1): void {
     const safeDpr = Math.min(2, Math.max(1, dpr));
     this.dpr = safeDpr;
-    const fogSize = Math.min(1024, Math.max(768, Math.round(512 * safeDpr)));
+    const fogSize = Math.min(512, Math.max(384, Math.round(384 * safeDpr)));
     const baseSize = Math.ceil(fogSize * 1.42);
 
     this.fogCanvas = document.createElement('canvas');
@@ -218,14 +218,26 @@ export class FogPass {
         this.maskLastHalfRad = halfRad;
       }
 
+      let hasNearWalls = false;
+      if (this.fogWalls.length > 0) {
+        const wallCheckR = extent / ppm + 8.0;
+        for (const ob of this.fogWalls) {
+          const ocx = wrapDelta(ob.x + ob.w * 0.5 - selfX, MAP_SIZE);
+          const ocy = wrapDelta(ob.y + ob.h * 0.5 - selfY, MAP_SIZE);
+          if (Math.hypot(ocx, ocy) <= wallCheckR + Math.max(ob.w, ob.h)) {
+            hasNearWalls = true;
+            break;
+          }
+        }
+      }
       const needsRedraw =
         maskDirty ||
         this.fogLastMapId !== snap.mapId ||
         this.fogLastObstacleCount !== obstacles.length ||
-        (moveDist > 0.005 && (this.fogWalls.length > 0 || scopeR > 0)) ||
-        (hasSector && yawDiff > 0.001) ||
+        (moveDist > 0.035 && (hasNearWalls || scopeR > 0)) ||
+        (hasSector && yawDiff > 0.015) ||
         Math.abs(scopeR - this.fogLastScopeR) > 0.5 ||
-        (scopeR > 0 && scopeDist > 0.5);
+        (scopeR > 0 && scopeDist > 2.0);
 
       if (needsRedraw) {
         const ctx = this.fogCanvas.getContext('2d');
@@ -267,7 +279,7 @@ export class FogPass {
           // Real-time 2D ray shadow volumes cast by solid walls and pillars.
           // Paint at normalized alpha 1.0 so overlapping faces clamp at 1.0 and
           // fogSprite.alpha blends the whole mask uniformly to fogMaxAlpha (0.90).
-          if (this.fogWalls.length > 0) {
+          if (hasNearWalls) {
             const maxRangeM = extent / ppm + 4.0;
             const projDist = size * 1.6;
             ctx.save();

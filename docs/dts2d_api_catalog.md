@@ -29,7 +29,7 @@
 | Method | Path | 鉴权 | DB / 缓存策略 | 前端主调用点 | 用途说明 |
 | :--- | :--- | :--- | :--- | :--- | :--- |
 | `GET` | `/healthz` | 公开 | 0 DB（纯内存） | 运维健康检查 | 返回 `tickRate`、`tick`、`mapSize`、`roomCount` |
-| `GET` | `/ws` | 可选 Token + Query 参数 | Join 时按 `userID` 预载 1 次生涯胜率到 `PlayerRuntime` 内存，战斗过程 0 DB；`WorldSnapshot` 对静态地形（`obstacles`/`bushes`/`scenery`，由 `staticIncluded` 标识）与 `maps` 列表（由 `mapsIncluded` 标识）按连接游标差量复用，仅在首帧/切图/地图状态或区内 NPC 数变更时下发 | `net.ts`（`GameArena.vue`） | 30Hz 实时战场双向 WebSocket（移动/攻击/合成/商店/传送/聊天等） |
+| `GET` | `/ws` | 可选 Token + Query 参数 | Join 时按 `userID` 预载 1 次生涯胜率到 `PlayerRuntime` 内存，战斗过程 0 DB；`WorldSnapshot` 对静态地形（`obstacles`/`bushes`/`scenery`，由 `staticIncluded` 标识）与 `maps` 列表（由 `mapsIncluded` 标识）按连接游标差量复用，仅在首帧/切图/地图状态或区内 NPC 数变更时下发；`ActorView` 新增 `camoStealth` 与 `attackWindup` 区分草丛隐蔽与爆系潜行/前摇减速；`buy_item` 指令通过 `BuyItemPayload` 支持可选 `quantity` 批量购买（可堆叠≤99、非堆叠≤20）；新增 `use_deathnote` 指令（`UseDeathNotePayload`：`slot`, `targetName`, `gender`, `avatar`, `deathCause`）承载 `■DeathNote■` 与假笔记跨图/反杀判定 | `net.ts`（`GameArena.vue`） | 30Hz 实时战场双向 WebSocket（移动/攻击/合成/商店/传送/聊天等） |
 
 ---
 
@@ -37,8 +37,9 @@
 
 | Method | Path | 鉴权 | DB / 缓存策略 | 前端主调用点 | 用途说明 |
 | :--- | :--- | :--- | :--- | :--- | :--- |
-| `POST` | `/api/auth/register` | 公开 | 写入 `users`（首用户自动为 `admin`） | `RegisterView.vue` | 新账号注册，签发 Token + `user` |
-| `POST` | `/api/auth/login` | 公开 | 查 `users` + `CountUnreadMessages` | `LobbyView.vue`（经 `App.vue`） | 登录并**一并返回 `unreadMessages`**（不再额外打未读数接口） |
+| `GET` | `/api/auth/register-challenge` | 公开 | 0 DB（纯内存 + HMAC 签发），单 IP `20次/5分` 限流、`Cache-Control: no-store` | `RegisterView.vue` | 下发注册人机验证挑战（默认内置抗篡改 PNG 验证码；配置 Turnstile 密钥后切换为 Turnstile SiteKey） |
+| `POST` | `/api/auth/register` | 公开 | IP/全局多层滑动窗口限流 + 蜜罐校验 + 单次人机挑战核验后才写 `users`（防撞库与哈希 CPU 耗尽） | `RegisterView.vue` | 新账号注册，签发 Token + `user` |
+| `POST` | `/api/auth/login` | 公开 | 防爆破锁定（单 IP `10次/10分`、单账号 `8次/10分`）+ 查 `users` + `CountUnreadMessages` | `LobbyView.vue`（经 `App.vue`） | 登录并**一并返回 `unreadMessages`**（不再额外打未读数接口） |
 | `GET` | `/api/auth/me` | 登录 | 查 `users` + `CountUnreadMessages` | `App.vue`（启动鉴权） | 校验本地 Token，返回 `user` 与 `unreadMessages` |
 | `GET` | `/api/session/status` | 公开（按 `roomId`+`sessionToken`） | 0 DB（纯内存） | `session.ts`（`App.vue` 暂离倒计时） | 查询挂机/暂离角色存活与 `disconnectLeftSec` |
 | `POST` | `/api/session/leave` | 公开（按 `roomId`+`sessionToken`） | 0 DB（纯内存） | `session.ts`（放弃在局角色） | 大厅主动放弃暂离/掉线角色 |
@@ -51,8 +52,8 @@
 | :--- | :--- | :--- | :--- | :--- | :--- |
 | `GET` | `/api/lobby/overview` | 公开 | **内存版本缓存（30s TTL，终局写库时 `ArchiveVersion` 立刻失效）** + 轻量 `ListRecentMatches(12)`（不读 `winner_json`/`news_json`、不跑 `COUNT(*)`） | `LobbyView.vue`（首屏 / 终局跃迁 / ≥30s 低频同步） | 返回版本、管理员公告、房间列表、`recentMatches`、全服在线与小房上限 |
 | `GET` | `/api/rooms` | 公开 | **0 DB（纯内存）** | `lobbyRoom.ts`（`LobbyView` 5s、`/map`、`/news`、`/alive`、`/entry`、`DevMapEditor`） | 获取实时房间摘要列表的唯一推荐轻量接口 |
-| `POST` | `/api/rooms` | 登录 | 0 DB（纯内存；普通玩家最多 2 间快速房） | `LobbyView.vue` | 新建快速模式房间（管理员可建 `demo`） |
-| `POST` | `/api/rooms/{id}/close` | 登录（房主/管理员） | 0 DB（纯内存；不可关闭 `room-1`） | `LobbyView.vue` | 解散快速模式小房间 |
+| `POST` | `/api/rooms` | 登录 | 0 DB（纯内存；玩家端强制 `quick` 快速房，每人最多 2 间） | `LobbyView.vue` | 新建快速模式房间（创建 `demo` 训练房收口至管理端 `POST /api/admin/rooms`） |
+| `POST` | `/api/rooms/{id}/close` | 登录（仅房主） | 0 DB（纯内存；不可关闭 `room-1`） | `LobbyView.vue` | 房主解散自己创建的快速小房间（强删他人房间收口至管理端） |
 | `GET` | `/api/rooms/{id}/maps` | 公开 | **0 DB（纯内存）**，严禁返回单图玩家数 | `StatusPagesView.vue`（`/map`） | 10×10 棋盘安全/预告/禁区态势与最新 `room` |
 | `GET` | `/api/rooms/{id}/news` | 公开 | **0 DB（纯内存）**，支持 `mode=last/all/chat`、`kind`、`limit`、**`afterSeq`** | `LobbyView.vue`、`/news`（5s 增量轮询） | 进行状况电文、分类计数、旧版红暮公告，以及**统一号外头版与字符画种子 `extra`** |
 | `GET` | `/api/rooms/{id}/alive` | 公开 | **正常 0 DB**（依赖 WS 入场预载；仅测试或未预载角色按缺失 `userID` 补查并回填内存），支持 `mode=last/all` | `StatusPagesView.vue`（`/alive` 5s 轮询） | 场外幸存者名单（隐去坐标/血量/装备；连斗/死斗隐队伍） |
@@ -72,10 +73,9 @@
 | `PUT/POST` | `/api/profile` / `/api/profile/me` | 登录 | 更新用户资料/宣言/佩戴头衔/修改密码 | `ProfileView.vue` | 唯一推荐的账号资料保存接口 |
 | `POST` | `/api/profile/daily/refresh` | 登录 | 冷却校验后刷新 3 个每日挑战 | `ProfileView.vue` | 手动刷新每日挑战 |
 | `POST` | `/api/profile/credits/exchange` | 登录 | 原子事务兑换积分与切糕并写 `user_reward_logs` | `ProfileView.vue` | 积分 ↔ 切糕双向兑换 |
-| `POST` | `/api/profile/rewards/settle` | 内部/管理员（本地密钥或管理员 Token） | 事务发放成就/头衔/切糕 | 内部结算 / 运维 | 手动或外部触发玩家奖励结算 |
 | `GET` | `/api/messages` | 登录 | 分页读取收件箱（`box=inbox`）或回收站（`box=trash`）与 `unreadCount` | `MessagesView.vue` | 站内信列表 |
 | `GET` | `/api/messages/unread-count` | 登录 | 仅按需查询未读数（登录已随 `/api/auth/login` 返回，普通用户登录后不再调用） | 保留按需刷新能力 | 查询未读邮件数量 |
-| `POST` | `/api/messages/send` | 登录（系统信/附件需管理员） | 写 `messages`（支持管理员全服广播） | `MessagesView.vue` | 发送私信或管理员公告/附件信 |
+| `POST` | `/api/messages/send` | 登录（仅普通私信；系统/群发/附件需走管理端口） | 写 `messages` | `MessagesView.vue` | 发送玩家间普通站内私信 |
 | `POST` | `/api/messages/read` | 登录 | 批量/全部标记已读，返回最新 `unreadCount` | `MessagesView.vue` | 标为已读 |
 | `POST` | `/api/messages/claim` | 登录 | 原子事务签收积分/切糕/头衔（重复头衔折算 50 切糕） | `MessagesView.vue` | 领取单封/一键全部邮件附件 |
 | `POST` | `/api/messages/delete` | 登录 | `inbox` 移入 `del_messages`；`trash` 永久删除 | `MessagesView.vue` | 删信 / 清空回收站 |
@@ -104,19 +104,38 @@
 
 ---
 
-## 七、管理员后台与开发工坊（均需 `role === 'admin'`）
+## 七、独立管理港口（`-admin-addr 127.0.0.1:9090`，玩家面返回 `404`）
+
+> 全部管理员与开发者接口仅挂载在 `AdminRoutes()`（默认监听回环 `127.0.0.1:9090`，通过 SSH 隧道/内网访问）。必须使用 `POST /api/admin/auth/login` 签发的 4 小时 `admin` 作用域令牌，所有写操作均受 Origin/Sec-Fetch-Site CSRF 校验并记入 `admin_audit_logs`。玩家端 7 天令牌在管理端口会被直接拒绝 (`401`)。
 
 | Method | Path | 前端主调用点 | 用途说明 |
 | :--- | :--- | :--- | :--- |
-| `GET` | `/api/admin/overview` | `AdminConsole.vue` | 读取全服账号、近期 20 场归档与运行房间概况 |
-| `POST` | `/api/admin/notice` | `AdminConsole.vue` | 更新大厅管理员广播公告 |
-| `POST/DELETE` | `/api/admin/rooms/{id}` / `/{advance,reset,abort}` | `AdminConsole.vue`、`DevMapEditor.vue` | 管理员推进禁区、重置回 0 禁、中止对局或强制删房 |
-| `GET` | `/api/admin/rooms/{id}/actors` | `AdminConsole.vue` | 查看指定房间活跃真人玩家列表 |
-| `POST` | `/api/admin/rooms/{id}/grant-item` | `AdminConsole.vue` | 向指定房间/玩家定向刷发道具 |
-| `POST` | `/api/admin/users/{id}/role` | `AdminConsole.vue` | 变更玩家/管理员权限 |
-| `GET` | `/api/admin/catalog/health` | `AdminConsole.vue`、`DevItemEditor.vue` | 物品目录完整性与失效引用体检 |
-| `GET` | `/api/admin/catalog/items` | `AdminConsole.vue`、`DevItemEditor.vue`、`DevLootEditor.vue`、`DevNpcEditor.vue` | 条件分页查询全量物品模板 |
-| `POST` | `/api/admin/catalog/validate` / `/reload` | `AdminConsole.vue`、`DevItemEditor.vue` | 校验或热重载 `server/data`（会递增静态配置 `ETag` 版本） |
+| `GET` | `/api/admin/auth/status` | `AdminApp.vue` | 查询是否启用二次访问口令 `DTS2D_ADMIN_ACCESS_KEY` 与监听模式 |
+| `POST` | `/api/admin/auth/login` | `AdminApp.vue` | 管理员登录（5次失败锁定10分钟防爆破），签发 4 小时管理令牌 |
+| `GET` | `/api/admin/auth/me` | `AdminApp.vue` | 校验当前管理令牌与过期时间 |
+| `POST` | `/api/admin/auth/logout` | `AdminApp.vue` | 吊销当前管理令牌并记入审计日志 |
+| `GET` | `/api/admin/overview` | `AdminOpsView.vue`、`AdminUsersMailView.vue` | 读取全服账号、近期 20 场归档与运行房间概况 |
+| `POST` | `/api/admin/notice` | `AdminOpsView.vue` | 更新大厅管理员广播公告 |
+| `POST` | `/api/admin/rooms` | `AdminOpsView.vue` | 管理员新建 `quick` 或 `demo` 练习训练房 |
+| `POST/DELETE` | `/api/admin/rooms/{id}` / `/{advance,reset,abort}` | `AdminOpsView.vue`、`DevMapEditor.vue` | 管理员推进禁区、重置回 0 禁、中止对局或强制删房 |
+| `GET` | `/api/admin/rooms/{id}/actors` | `AdminOpsView.vue` | 查看指定房间活跃真人玩家列表 |
+| `POST` | `/api/admin/rooms/{id}/grant-item` | `AdminOpsView.vue` | 向指定房间/玩家定向刷发道具 |
+| `POST` | `/api/admin/users/{id}/role` | `AdminUsersMailView.vue` | 变更玩家/管理员权限（保留最后一位管理员） |
+| `POST` | `/api/admin/users/{id}/credits` | `AdminUsersMailView.vue` | 管理员调账积分/切糕并写入 `user_reward_logs` |
+| `POST` | `/api/admin/users/{id}/password` | `AdminUsersMailView.vue` | 管理员重置指定账号密码 |
+| `POST` | `/api/admin/messages/send` | `AdminUsersMailView.vue` | 以系统名义发送私信、全服群发广播及奖励附件 |
+| `POST` | `/api/admin/rewards/settle` | `AdminUsersMailView.vue` | 手动颁发头衔或结算成就进度 |
+| `GET` | `/api/admin/catalog/health` | `AdminOpsView.vue` | 物品目录完整性与失效引用体检 |
+| `GET` | `/api/admin/catalog/items` | `AdminOpsView.vue`、`Dev*Editor` | 条件分页查询全量物品模板 |
+| `POST` | `/api/admin/catalog/validate` / `/reload` | `AdminOpsView.vue` | 校验或热重载 `server/data`（会递增静态配置 `ETag` 版本） |
+| `GET` | `/api/admin/db/tables` / `/{table}` | `AdminDbExplorerView.vue` | 白名单数据表结构与分页浏览（`password_hash` 强制脱敏） |
+| `POST` | `/api/admin/db/query` | `AdminDbExplorerView.vue` | 受限只读 SQL 诊断（`mode=ro`、`2s` 超时、200 行上限、`password_hash` 脱敏） |
+| `GET` | `/api/admin/configs` | `AdminConfigCenterView.vue` | 枚举 `server/data/` 白名单 `.json` 文件列表 |
+| `GET` | `/api/admin/configs/refs` | `AdminConfigCenterView.vue` | 返回物品模板、NPC 与地图名称轻量字典，供可视化 JSON 阅读器/选择器实时反查中文名 |
+| `GET/PUT` | `/api/admin/configs/file` | `AdminConfigCenterView.vue` | 读取或原子保存白名单 `.json` 配置（SHA256 冲突保护 + `LoadAll` 严格校验 + 失败自动回滚 + 热重载） |
+| `GET` | `/api/admin/audit` | `AdminAuditBackupView.vue` | 分页查询 `admin_audit_logs` 管理操作审计记录 |
+| `POST` | `/api/admin/backup/db` | `AdminAuditBackupView.vue` | `VACUUM INTO` 生成一致性 SQLite 在线快照并流式下载 |
+| `POST` | `/api/admin/backup/data` | `AdminAuditBackupView.vue` | 仅打包 `server/data/` 白名单 JSON 的 `.tar.gz` 归档下载（绝不含 `.env`） |
 | `GET` | `/api/dev/maps` | `DevMapEditor.vue`、`DevLootEditor.vue`、`DevNpcEditor.vue` | 列出可编辑地图（`0..34`） |
 | `GET/PUT` | `/api/dev/maps/{id}` / `/spatial` / `/spatial/apply-preset` / `/spawns` / `/rebalance-loot` | `DevMapEditor.vue`、`DevLootEditor.vue`、`DevNpcEditor.vue` | 读取、保存地图拓扑、刷物/NPC 池与一键平衡 |
 | `GET/POST/PUT/DELETE` | `/api/dev/npcs` / `/api/dev/npcs/{id}` | `DevNpcEditor.vue` | NPC 配置增删改查 |
@@ -136,4 +155,6 @@
 
 ## 九、变更登记（协作用）
 
+- **2026-12-18**：落地**玩家面基础网络安全与反垃圾注册防线**：新增 `GET /api/auth/register-challenge`（内置 5×7 扭曲位图 PNG 验证码 + HMAC 单次防重放令牌 + 最小人工填写耗时 + 隐藏蜜罐字段，同时支持可选 Cloudflare Turnstile Siteverify）、多层注册与登录/建房/发信滑动窗口限流、同 IP 并发 WS 连接上限、`TrustedProxies` + `TrustCloudflare` 经 Cloudflare CIDR 校验的真实客户端 IP 解析（防灰云/绕过 CDN 场景下的 `CF-Connecting-IP` 与 `X-Forwarded-For` 伪造）、全站玩家面安全响应头与请求体大小封顶（`/api/auth/*` 16KiB、其他写接口 64KiB）。
+- **2026-12-16**：实施**方案 A 双端口隔离与可视化后台**：拆分 `Routes()`（玩家面 `:8080`）与 `AdminRoutes()`（回环管理面 `127.0.0.1:9090`），彻底清理玩家 SPA `/admin`/`/dev` 界面与端口残留特权；新增 4 小时管理作用域令牌、防爆破限流、CSRF/安全头、`admin_audit_logs` 审计表、白名单 SQLite 只读浏览器、配置中心热重载与在线快照备份接口。
 - **2026-12-15**：建立全量接口协作清单；落地 `ListRecentMatches` 瘦身 + `ArchiveVersion` 30s 内存缓存、`GET /api/rooms` + `ensureLobbyRooms()` 去瀑布流、`/api/rooms/{id}/alive` 入场预载（零重复查库）、`/news` `afterSeq` 增量轮询、`POST /api/auth/login` 随附 `unreadMessages`、`/api/config/*` 弱 `ETag` + `configCache.ts` 单会话内存缓存，移除 `apiUpdateProfile`/`apiClubs` 死代码。

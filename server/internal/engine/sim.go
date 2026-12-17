@@ -461,6 +461,8 @@ func (w *SimWorld) Step(tickNum uint64) {
 
 	throttleIdleZones := len(w.zones) > 15
 	w.syncZoneIndexLocked(true)
+	w.zoneIndexTick = tickNum
+	w.zoneIndexDirty = false
 
 	for _, a := range w.actors {
 		w.tickCooldowns(a)
@@ -537,6 +539,8 @@ func (w *SimWorld) Step(tickNum uint64) {
 	}
 
 	w.syncZoneIndexLocked(true)
+	w.zoneIndexTick = tickNum
+	w.zoneIndexDirty = false
 
 	for _, z := range w.zones {
 		w.stepProjectiles(z)

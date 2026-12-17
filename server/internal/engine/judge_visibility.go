@@ -90,8 +90,18 @@ func (w *SimWorld) isHiddenFrom(target, viewer *Actor, d2 float64) bool {
 		for _, sm := range z.Smokes {
 			targetInSmoke := TorusDistSq(target.X, target.Y, sm.X, sm.Y, MapSize) <= sm.RadiusM*sm.RadiusM
 			viewerInSmoke := TorusDistSq(viewer.X, viewer.Y, sm.X, sm.Y, MapSize) <= sm.RadiusM*sm.RadiusM
-			if targetInSmoke && !viewerInSmoke {
-				return true
+			if !viewerInSmoke {
+				if targetInSmoke {
+					return true
+				}
+				dx := WrapDelta(target.X-viewer.X, MapSize)
+				dy := WrapDelta(target.Y-viewer.Y, MapSize)
+				dist := math.Hypot(dx, dy)
+				if dist > 1e-6 {
+					if _, hit := segmentCircleHitTorus(viewer.X, viewer.Y, dx/dist, dy/dist, dist, sm.X, sm.Y, sm.RadiusM); hit {
+						return true
+					}
+				}
 			}
 		}
 		if segmentBlockedByVisionWall(z, viewer.X, viewer.Y, target.X, target.Y) {

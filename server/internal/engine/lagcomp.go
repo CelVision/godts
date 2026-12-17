@@ -131,6 +131,28 @@ func segmentCircleHitTorus(sx, sy, dirX, dirY, segLen, cx, cy, r float64) (float
 	return 0, false
 }
 
+// segmentObstacleHitDist returns the earliest distance in [0, dist] where a directed torus
+// ray from (sx, sy) along unit vector (dirX, dirY) hits any obstacle in z.Obstacles.
+func segmentObstacleHitDist(z *MapZone, sx, sy, dirX, dirY, dist float64) (float64, bool) {
+	if z == nil || dist <= 0 || len(z.Obstacles) == 0 {
+		return 0, false
+	}
+	dx := dirX * dist
+	dy := dirY * dist
+	bestT := 2.0
+	hit := false
+	for _, ob := range z.Obstacles {
+		if t, ok := segmentHitRectDistTorus(sx, sy, dx, dy, ob, 0.0, 1.0); ok && t < bestT {
+			bestT = t
+			hit = true
+		}
+	}
+	if !hit {
+		return 0, false
+	}
+	return bestT * dist, true
+}
+
 // segmentBlockedByObstacle tests a directed torus ray analytically against zone obstacles via Slab intersection.
 func segmentBlockedByObstacle(z *MapZone, sx, sy, dirX, dirY, dist float64) bool {
 	if z == nil || dist <= 0 || len(z.Obstacles) == 0 {

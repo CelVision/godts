@@ -116,9 +116,11 @@ func TestProtocolGoTSContract(t *testing.T) {
 		{WorldSnapshot{}, "WorldSnapshot"},
 		{TeammateView{}, "TeammateView"},
 		{LogEventPayload{}, "LogEntry"},
+		{BuyItemPayload{}, "BuyItemPayload"},
 		{LeaderboardEntryView{}, "LeaderboardEntry"},
 		{LeaderboardResponse{}, "RankResponse"},
 		{CombatMathConstants{}, "CombatMathConstants"},
+		{RegisterChallengeResponse{}, "RegisterChallengeResponse"},
 	}
 
 	for _, pair := range pairs {
@@ -129,6 +131,51 @@ func TestProtocolGoTSContract(t *testing.T) {
 		for _, fieldName := range goJSONFields(t, pair.goType) {
 			if !tsFields[fieldName] {
 				t.Errorf("contract drift: Go %T json field %q missing from TypeScript interface %s", pair.goType, fieldName, pair.tsName)
+			}
+		}
+	}
+}
+
+func TestAdminProtocolGoTSContract(t *testing.T) {
+	tsPath := filepath.Join("..", "..", "..", "client", "src", "admin", "types.ts")
+	raw, err := os.ReadFile(tsPath)
+	if err != nil {
+		t.Fatalf("read %s: %v", tsPath, err)
+	}
+	tsInterfaces := parseTSInterfaces(t, string(raw))
+
+	pairs := []struct {
+		goType any
+		tsName string
+	}{
+		{AdminAuthStatusResponse{}, "AdminAuthStatusResponse"},
+		{AdminAuthLoginResponse[any]{}, "AdminAuthLoginResponse"},
+		{AdminAuthMeResponse[any]{}, "AdminAuthMeResponse"},
+		{AdminDbColumnInfo{}, "AdminDbColumnInfo"},
+		{AdminDbTableSummary{}, "AdminDbTableSummary"},
+		{AdminDbTablesResponse{}, "AdminDbTablesResponse"},
+		{AdminDbTableRowsResponse{}, "AdminDbTableRowsResponse"},
+		{AdminDbQueryResponse{}, "AdminDbQueryResponse"},
+		{AdminConfigFileSummary{}, "AdminConfigFileSummary"},
+		{AdminConfigsListResponse{}, "AdminConfigsListResponse"},
+		{AdminConfigFileContentResponse{}, "AdminConfigFileContentResponse"},
+		{AdminConfigSaveResponse{}, "AdminConfigSaveResponse"},
+		{AdminConfigRefItem{}, "AdminConfigRefItem"},
+		{AdminConfigRefNpc{}, "AdminConfigRefNpc"},
+		{AdminConfigRefMap{}, "AdminConfigRefMap"},
+		{AdminConfigRefsResponse{}, "AdminConfigRefsResponse"},
+		{AdminAuditListResponse[any]{}, "AdminAuditListResponse"},
+		{AdminUserCreditsResponse[any]{}, "AdminUserCreditsResponse"},
+	}
+
+	for _, pair := range pairs {
+		tsFields, ok := tsInterfaces[pair.tsName]
+		if !ok {
+			t.Fatalf("missing TypeScript interface %q in client/src/admin/types.ts", pair.tsName)
+		}
+		for _, fieldName := range goJSONFields(t, pair.goType) {
+			if !tsFields[fieldName] {
+				t.Errorf("admin contract drift: Go %T json field %q missing from TypeScript interface %s", pair.goType, fieldName, pair.tsName)
 			}
 		}
 	}

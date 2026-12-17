@@ -112,9 +112,6 @@
                   >
                     【{{ activeUserTitle.name }}】
                   </span>
-                  <span v-if="user.role === 'admin'" class="text-[11px] font-mono text-[#b91c1c] font-bold">
-                    管理员
-                  </span>
                 </div>
                 <div class="text-[19px] font-black leading-tight mt-1 truncate" style="font-family: var(--dossier-font-head);">
                   {{ user.displayName }}
@@ -130,8 +127,7 @@
 
             <div class="mt-2.5 pt-2 border-t border-dashed border-[#c6beae] flex flex-wrap items-center justify-between gap-2 text-[12px]">
               <div class="flex flex-wrap gap-x-3 gap-y-1">
-                <a v-if="user.role === 'admin'" href="/admin" @click.prevent="go('/admin')">管理后台</a>
-                <span v-else class="font-mono text-[11px] text-[#766d60]">编号 #{{ user.id }}</span>
+                <span class="font-mono text-[11px] text-[#766d60]">编号 #{{ user.id }}</span>
               </div>
               <a href="#logout" @click.prevent="$emit('logout')">退出</a>
             </div>
@@ -202,7 +198,7 @@
         <section class="neo-dossier-sec mb-0">
           <h2 class="neo-dossier-sec-title">
             <span class="neo-dossier-sec-mark">{{ activeMode === 'quick' && selectedQuickRoom ? '快速模式战况播报' : '大房间战况播报' }}</span>
-            <a href="/news" class="text-[12px] font-normal" @click.prevent="go('/news')">详报 →</a>
+            <a :href="activeDisplayRoom?.id ? `/news?room=${encodeURIComponent(activeDisplayRoom.id)}` : '/news'" class="text-[12px] font-normal" @click.prevent="go('/news', activeDisplayRoom?.id ? { room: activeDisplayRoom.id } : undefined)">详报 →</a>
           </h2>
           <ul v-if="latestFeedEvents.length > 0" class="neo-dossier-feed m-0 p-0 list-none">
             <li v-for="ev in latestFeedEvents" :key="ev.seq">
@@ -760,9 +756,9 @@
                 ，优胜者：<span class="yellow b">{{ lastBigWinnerText }}</span>
               </template>
               <a
-                href="/news"
+                :href="bigRoom?.id ? `/news?room=${encodeURIComponent(bigRoom.id)}` : '/news'"
                 class="clan underline ml-2 text-[11px]"
-                @click.prevent="go('/news')"
+                @click.prevent="go('/news', bigRoom?.id ? { room: bigRoom.id } : undefined)"
               >[查看本局进行状况]</a>
               <a
                 href="/winner"
@@ -861,12 +857,9 @@
                     <img :src="`/img/${user.avatar}`" alt="avatar" class="w-7 h-7 object-cover border border-[#555]" />
                     <span class="clan b">{{ user.displayName }}</span>
                     <span class="grey text-xs">({{ user.username }})</span>
-                    <span :class="user.role === 'admin' ? 'yellow b' : 'evergreen'">
-                      [{{ user.role === 'admin' ? '管理员' : '参展者' }}]
-                    </span>
+                    <span class="evergreen">[参展者]</span>
                   </div>
                   <div class="flex items-center gap-1.5">
-                    <button v-if="user.role === 'admin'" type="button" class="dts-classic-btn yellow" @click="go('/admin')">管理后台</button>
                     <button type="button" class="dts-classic-btn red" @click="$emit('logout')">退出登录</button>
                   </div>
                 </div>
@@ -1095,7 +1088,6 @@ const activeUserTitle = computed<{ name: string; rarity: string }>(() => {
   const id = props.user?.activeTitleId ?? 0;
   const hit = titlesCatalog.value.find((t) => t.id === id);
   if (hit) return { name: hit.name, rarity: hit.rarity || 'grey' };
-  if (props.user?.role === 'admin') return { name: '调查课管理员', rarity: 'magenta' };
   return { name: '参展者', rarity: 'grey' };
 });
 
@@ -1320,8 +1312,8 @@ function feedTagClass(kind: string): string {
   return '';
 }
 
-function go(target: AppRoutePath): void {
-  navigateTo(target);
+function go(target: AppRoutePath, query?: Record<string, string | number | undefined | null>): void {
+  navigateTo(target, query);
 }
 
 function phaseLabel(rm: RoomSummary): string {
@@ -1343,7 +1335,6 @@ function dossierPhaseLabel(rm: RoomSummary | null): string {
 
 function canCloseSmallRoom(rm: RoomSummary): boolean {
   if (!props.user || rm.permanent) return false;
-  if (props.user.role === 'admin') return true;
   return rm.ownerUserId !== undefined && rm.ownerUserId === props.user.id;
 }
 

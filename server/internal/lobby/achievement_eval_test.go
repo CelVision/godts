@@ -109,11 +109,16 @@ func TestAchievementEvaluatorNPCAndHuntAndPoem67Rules(t *testing.T) {
 		TargetUserID: 998, TargetUsedPoemOfRuin: true,
 		KillerJoinSimSec: 50, TargetJoinSimSec: 20, KillCause: "trap",
 	})
-	assertAchProgress(t, repo, user.ID, 2, 0, 2)
+	srv.Eval.ProcessEvent(ctx, engine.GameEvent{
+		Type: engine.GameEventPlayerKill, RoomMode: "standard", UserID: user.ID,
+		TargetUserID: 997, KillCause: "deathnote",
+	})
+	assertAchProgress(t, repo, user.ID, 2, 0, 3)
 	assertAchProgress(t, repo, user.ID, 60, 1, 1)
 	assertAchProgress(t, repo, user.ID, 61, 1, 1)
 	assertAchProgress(t, repo, user.ID, 62, 1, 1)
 	assertAchProgress(t, repo, user.ID, 63, 1, 1)
+	assertAchProgress(t, repo, user.ID, 64, 1, 1)
 	assertAchProgress(t, repo, user.ID, 65, 1, 1)
 	assertAchProgress(t, repo, user.ID, 66, 1, 1)
 	assertAchProgress(t, repo, user.ID, 67, 2, 1)

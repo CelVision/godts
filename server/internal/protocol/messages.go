@@ -256,7 +256,9 @@ type ActorView struct {
 	SuperArmor        bool    `json:"superArmor"`
 	Invulnerable      bool    `json:"invulnerable"`
 	Stealth           bool    `json:"stealth"`
+	CamoStealth       bool    `json:"camoStealth,omitempty"`
 	BushRevealed      bool    `json:"bushRevealed,omitempty"`
+	AttackWindup      bool    `json:"attackWindup,omitempty"`
 	Sprinting         bool    `json:"sprinting"`
 	Dashing           bool    `json:"dashing,omitempty"`
 	Rolling           bool    `json:"rolling,omitempty"`
@@ -519,4 +521,17 @@ type LogEventPayload struct {
 	Sender  string `json:"sender,omitempty"`
 	TeamID  string `json:"teamId,omitempty"`
 	Text    string `json:"text"`
+}
+
+type BuyItemPayload struct {
+	ItemIdx  int `json:"itemIdx"`
+	Quantity int `json:"quantity,omitempty"`
+}
+
+type UseDeathNotePayload struct {
+	Slot       int    `json:"slot"`
+	TargetName string `json:"targetName"`
+	Gender     string `json:"gender"`
+	Avatar     string `json:"avatar"`
+	DeathCause string `json:"deathCause,omitempty"`
 }

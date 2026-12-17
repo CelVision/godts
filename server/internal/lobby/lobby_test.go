@@ -38,6 +38,25 @@ func doJSONReq(t *testing.T, handler http.Handler, method, path, token string, b
 	return rec
 }
 
+func loginAdminForTest(t *testing.T, adminHandler http.Handler, username, password string) string {
+	t.Helper()
+	rec := doJSONReq(t, adminHandler, http.MethodPost, "/api/admin/auth/login", "", map[string]any{
+		"username": username,
+		"password": password,
+	})
+	if rec.Code != http.StatusOK {
+		t.Fatalf("admin login %q failed: %d %s", username, rec.Code, rec.Body.String())
+	}
+	var out struct {
+		Token string `json:"token"`
+	}
+	_ = json.Unmarshal(rec.Body.Bytes(), &out)
+	if out.Token == "" {
+		t.Fatalf("empty admin token returned for %q", username)
+	}
+	return out.Token
+}
+
 func TestAuthMultiRoomRBACAndMatchSettlement(t *testing.T) {
 	ctx, cancel := context.WithCancel(context.Background())
 	defer cancel()
@@ -56,6 +75,7 @@ func TestAuthMultiRoomRBACAndMatchSettlement(t *testing.T) {
 	srv := lobby.NewServer(gd, repo, rooms, "", "")
 	srv.Auth = lobby.NewAuthService(repo, []byte("test-secret-key-for-unit-tests"))
 	h := srv.Routes()
+	adminH := srv.AdminRoutes()
 
 	// 1. Register first user -> automatically becomes admin
 	rec1 := doJSONReq(t, h, http.MethodPost, "/api/auth/register", "", map[string]any{
@@ -114,15 +134,25 @@ func TestAuthMultiRoomRBACAndMatchSettlement(t *testing.T) {
 		t.Fatalf("/api/auth/me expected 200, got %d", recMe.Code)
 	}
 
-	// 4. RBAC on /api/admin/*
-	if r401 := doJSONReq(t, h, http.MethodGet, "/api/admin/overview", "", nil); r401.Code != http.StatusUnauthorized {
+	// 4. Isolation & RBAC on /api/admin/*
+	if r404 := doJSONReq(t, h, http.MethodGet, "/api/admin/overview", auth1.Token, nil); r404.Code != http.StatusNotFound {
+		t.Fatalf("player mux admin overview expected 404, got %d", r404.Code)
+	}
+	if r401 := doJSONReq(t, adminH, http.MethodGet, "/api/admin/overview", "", nil); r401.Code != http.StatusUnauthorized {
 		t.Fatalf("unauthenticated admin overview expected 401, got %d", r401.Code)
 	}
-	if r403 := doJSONReq(t, h, http.MethodGet, "/api/admin/overview", auth2.Token, nil); r403.Code != http.StatusForbidden {
-		t.Fatalf("player admin overview expected 403, got %d", r403.Code)
+	if rPlayerTok := doJSONReq(t, adminH, http.MethodGet, "/api/admin/overview", auth1.Token, nil); rPlayerTok.Code != http.StatusUnauthorized {
+		t.Fatalf("player-scoped token on admin plane expected 401, got %d", rPlayerTok.Code)
 	}
-	if r200 := doJSONReq(t, h, http.MethodGet, "/api/admin/overview", auth1.Token, nil); r200.Code != http.StatusOK {
-		t.Fatalf("admin overview expected 200, got %d", r200.Code)
+	if r403 := doJSONReq(t, adminH, http.MethodPost, "/api/admin/auth/login", "", map[string]any{
+		"username": "player_beta",
+		"password": "pass5678",
+	}); r403.Code != http.StatusForbidden {
+		t.Fatalf("non-admin login on admin plane expected 403, got %d", r403.Code)
+	}
+	adminTok1 := loginAdminForTest(t, adminH, "admin_alpha", "pass1234")
+	if r200 := doJSONReq(t, adminH, http.MethodGet, "/api/admin/overview", adminTok1, nil); r200.Code != http.StatusOK {
+		t.Fatalf("admin overview expected 200, got %d: %s", r200.Code, r200.Body.String())
 	}
 
 	// 5. Create room + admin notice + advance 3 stages to trigger SQLite settlement + reset + delete
@@ -141,7 +171,7 @@ func TestAuthMultiRoomRBACAndMatchSettlement(t *testing.T) {
 		t.Fatalf("expected 2 active rooms, got %d", len(rooms.ListRooms()))
 	}
 
-	recNotice := doJSONReq(t, h, http.MethodPost, "/api/admin/notice", auth1.Token, map[string]any{
+	recNotice := doJSONReq(t, adminH, http.MethodPost, "/api/admin/notice", adminTok1, map[string]any{
 		"text": "系统通知：今晚 22:00 开启连斗赛。",
 	})
 	if recNotice.Code != http.StatusOK || rooms.AdminNotice() != "系统通知：今晚 22:00 开启连斗赛。" {
@@ -150,7 +180,7 @@ func TestAuthMultiRoomRBACAndMatchSettlement(t *testing.T) {
 
 	roomID := createdPayload.Room.ID
 	for stage := 1; stage <= 3; stage++ {
-		recAdv := doJSONReq(t, h, http.MethodPost, "/api/admin/rooms/"+roomID+"/advance", auth1.Token, nil)
+		recAdv := doJSONReq(t, adminH, http.MethodPost, "/api/admin/rooms/"+roomID+"/advance", adminTok1, nil)
 		if recAdv.Code != http.StatusOK {
 			t.Fatalf("advance room stage %d failed: %d %s", stage, recAdv.Code, recAdv.Body.String())
 		}
@@ -164,20 +194,21 @@ func TestAuthMultiRoomRBACAndMatchSettlement(t *testing.T) {
 		t.Fatalf("expected 1 settled match in SQLite for %s, got %+v (err=%v)", roomID, matches, err)
 	}
 
-	recReset := doJSONReq(t, h, http.MethodPost, "/api/admin/rooms/"+roomID+"/reset", auth1.Token, nil)
+	recReset := doJSONReq(t, adminH, http.MethodPost, "/api/admin/rooms/"+roomID+"/reset", adminTok1, nil)
 	if recReset.Code != http.StatusOK || rm.Summary().Phase != string(engine.MatchPhaseActive) || rm.Summary().RestrictStage != 0 {
 		t.Fatalf("expected room reset to active 0禁, got %d %+v", recReset.Code, rm.Summary())
 	}
 
-	recPromote := doJSONReq(t, h, http.MethodPost, "/api/admin/users/2/role", auth1.Token, map[string]any{"role": "admin"})
+	recPromote := doJSONReq(t, adminH, http.MethodPost, "/api/admin/users/2/role", adminTok1, map[string]any{"role": "admin"})
 	if recPromote.Code != http.StatusOK {
 		t.Fatalf("promote user failed: %d %s", recPromote.Code, recPromote.Body.String())
 	}
-	if rPromoted := doJSONReq(t, h, http.MethodGet, "/api/admin/overview", auth2.Token, nil); rPromoted.Code != http.StatusOK {
+	adminTok2 := loginAdminForTest(t, adminH, "player_beta", "pass5678")
+	if rPromoted := doJSONReq(t, adminH, http.MethodGet, "/api/admin/overview", adminTok2, nil); rPromoted.Code != http.StatusOK {
 		t.Fatalf("promoted user should access admin overview, got %d", rPromoted.Code)
 	}
 
-	recDel := doJSONReq(t, h, http.MethodDelete, "/api/admin/rooms/"+roomID, auth1.Token, nil)
+	recDel := doJSONReq(t, adminH, http.MethodDelete, "/api/admin/rooms/"+roomID, adminTok1, nil)
 	if recDel.Code != http.StatusOK || len(rooms.ListRooms()) != 1 {
 		t.Fatalf("delete room failed: %d (remaining=%d)", recDel.Code, len(rooms.ListRooms()))
 	}
@@ -366,6 +397,7 @@ func TestAdminCatalogEndpointsRBACValidateReloadAndGrant(t *testing.T) {
 	srv := lobby.NewServer(gd, repo, rooms, "", "")
 	srv.Auth = lobby.NewAuthService(repo, []byte("test-secret-catalog-admin"))
 	h := srv.Routes()
+	adminH := srv.AdminRoutes()
 
 	// Register admin (#1) and regular player (#2)
 	rec1 := doJSONReq(t, h, http.MethodPost, "/api/auth/register", "", map[string]any{
@@ -384,19 +416,24 @@ func TestAdminCatalogEndpointsRBACValidateReloadAndGrant(t *testing.T) {
 	}
 	_ = json.Unmarshal(rec2.Body.Bytes(), &auth2)
 
-	// Non-admin must be rejected cleanly on all /api/admin/catalog/* endpoints
-	if r := doJSONReq(t, h, http.MethodGet, "/api/admin/catalog/health", "", nil); r.Code != http.StatusUnauthorized {
+	adminTok := loginAdminForTest(t, adminH, "cat_admin", "pass1234")
+
+	// Player plane returns 404 for /api/admin/catalog/*; Admin plane rejects unauth & player tokens with 401
+	if r := doJSONReq(t, h, http.MethodGet, "/api/admin/catalog/health", adminTok, nil); r.Code != http.StatusNotFound {
+		t.Fatalf("player plane /api/admin/catalog/health expected 404, got %d", r.Code)
+	}
+	if r := doJSONReq(t, adminH, http.MethodGet, "/api/admin/catalog/health", "", nil); r.Code != http.StatusUnauthorized {
 		t.Fatalf("unauth health expected 401, got %d", r.Code)
 	}
-	if r := doJSONReq(t, h, http.MethodGet, "/api/admin/catalog/items?q=磨刀石", auth2.Token, nil); r.Code != http.StatusForbidden {
-		t.Fatalf("player catalog search expected 403, got %d", r.Code)
+	if r := doJSONReq(t, adminH, http.MethodGet, "/api/admin/catalog/items?q=磨刀石", auth2.Token, nil); r.Code != http.StatusUnauthorized {
+		t.Fatalf("player token catalog search expected 401, got %d", r.Code)
 	}
-	if r := doJSONReq(t, h, http.MethodPost, "/api/admin/catalog/reload", auth2.Token, nil); r.Code != http.StatusForbidden {
-		t.Fatalf("player catalog reload expected 403, got %d", r.Code)
+	if r := doJSONReq(t, adminH, http.MethodPost, "/api/admin/catalog/reload", auth1.Token, nil); r.Code != http.StatusUnauthorized {
+		t.Fatalf("player-scoped token for admin user on admin plane expected 401, got %d", r.Code)
 	}
 
 	// Admin health + validate + search + reload
-	rHealth := doJSONReq(t, h, http.MethodGet, "/api/admin/catalog/health", auth1.Token, nil)
+	rHealth := doJSONReq(t, adminH, http.MethodGet, "/api/admin/catalog/health", adminTok, nil)
 	if rHealth.Code != http.StatusOK {
 		t.Fatalf("admin health expected 200, got %d: %s", rHealth.Code, rHealth.Body.String())
 	}
@@ -408,7 +445,7 @@ func TestAdminCatalogEndpointsRBACValidateReloadAndGrant(t *testing.T) {
 		t.Fatalf("unexpected health report: %+v", healthResp.Health)
 	}
 
-	rItems := doJSONReq(t, h, http.MethodGet, "/api/admin/catalog/items?q=磨刀石&limit=20", auth1.Token, nil)
+	rItems := doJSONReq(t, adminH, http.MethodGet, "/api/admin/catalog/items?q=磨刀石&limit=20", adminTok, nil)
 	if rItems.Code != http.StatusOK {
 		t.Fatalf("admin catalog items expected 200, got %d", rItems.Code)
 	}
@@ -425,21 +462,36 @@ func TestAdminCatalogEndpointsRBACValidateReloadAndGrant(t *testing.T) {
 	}
 	targetTID := itemsResp.Items[0].Template.TemplateID
 
-	rVal := doJSONReq(t, h, http.MethodPost, "/api/admin/catalog/validate", auth1.Token, nil)
+	rVal := doJSONReq(t, adminH, http.MethodPost, "/api/admin/catalog/validate", adminTok, nil)
 	if rVal.Code != http.StatusOK || !strings.Contains(rVal.Body.String(), `"ok":true`) {
 		t.Fatalf("admin validate failed: %d %s", rVal.Code, rVal.Body.String())
 	}
-	rReload := doJSONReq(t, h, http.MethodPost, "/api/admin/catalog/reload", auth1.Token, nil)
+	rReload := doJSONReq(t, adminH, http.MethodPost, "/api/admin/catalog/reload", adminTok, nil)
 	if rReload.Code != http.StatusOK || !strings.Contains(rReload.Body.String(), `"reloaded":true`) {
 		t.Fatalf("admin reload failed: %d %s", rReload.Code, rReload.Body.String())
 	}
 
-	// Create a sandbox demo room and grant an item to an online player in it
-	rDemo := doJSONReq(t, h, http.MethodPost, "/api/rooms", auth1.Token, map[string]any{
+	// Player plane POST /api/rooms with mode="demo" MUST be forced to "quick" even for admin user
+	rPlayerDemoAttempt := doJSONReq(t, h, http.MethodPost, "/api/rooms", auth1.Token, map[string]any{
+		"name": "玩家端尝试Demo", "mode": "demo",
+	})
+	if rPlayerDemoAttempt.Code != http.StatusCreated {
+		t.Fatalf("player POST /api/rooms expected 201, got %d", rPlayerDemoAttempt.Code)
+	}
+	var pDemoOut struct {
+		Room engine.RoomSummary `json:"room"`
+	}
+	_ = json.Unmarshal(rPlayerDemoAttempt.Body.Bytes(), &pDemoOut)
+	if pDemoOut.Room.Mode != "quick" {
+		t.Fatalf("player plane MUST force demo -> quick even for admin token, got %s", pDemoOut.Room.Mode)
+	}
+
+	// Create a sandbox demo room on Admin Plane and grant an item to an online player in it
+	rDemo := doJSONReq(t, adminH, http.MethodPost, "/api/admin/rooms", adminTok, map[string]any{
 		"name": "图鉴调试沙盒", "mode": "demo",
 	})
 	if rDemo.Code != http.StatusCreated {
-		t.Fatalf("create demo room failed: %d", rDemo.Code)
+		t.Fatalf("create demo room failed: %d %s", rDemo.Code, rDemo.Body.String())
 	}
 	var demoPayload struct {
 		Room engine.RoomSummary `json:"room"`
@@ -449,19 +501,19 @@ func TestAdminCatalogEndpointsRBACValidateReloadAndGrant(t *testing.T) {
 	actorID := demoRoom.Sim.AddPlayer("调试角色", "f_0.gif", 2)
 
 	// Quick room guard requires allowQuick=true
-	rQuickGuard := doJSONReq(t, h, http.MethodPost, "/api/admin/rooms/room-1/grant-item", auth1.Token, map[string]any{
+	rQuickGuard := doJSONReq(t, adminH, http.MethodPost, "/api/admin/rooms/room-1/grant-item", adminTok, map[string]any{
 		"templateId": targetTID,
 	})
 	if rQuickGuard.Code != http.StatusBadRequest {
 		t.Fatalf("expected quick room grant without allowQuick=true to be blocked (400), got %d", rQuickGuard.Code)
 	}
 
-	rActors := doJSONReq(t, h, http.MethodGet, "/api/admin/rooms/"+demoPayload.Room.ID+"/actors", auth1.Token, nil)
+	rActors := doJSONReq(t, adminH, http.MethodGet, "/api/admin/rooms/"+demoPayload.Room.ID+"/actors", adminTok, nil)
 	if rActors.Code != http.StatusOK || !strings.Contains(rActors.Body.String(), `"调试角色"`) {
 		t.Fatalf("expected room actors list to include 调试角色, got %d %s", rActors.Code, rActors.Body.String())
 	}
 
-	rGrant := doJSONReq(t, h, http.MethodPost, "/api/admin/rooms/"+demoPayload.Room.ID+"/grant-item", auth1.Token, map[string]any{
+	rGrant := doJSONReq(t, adminH, http.MethodPost, "/api/admin/rooms/"+demoPayload.Room.ID+"/grant-item", adminTok, map[string]any{
 		"actorId":    actorID,
 		"templateId": targetTID,
 		"stack":      7,
@@ -541,8 +593,8 @@ func TestAdminCatalogEndpointsRBACValidateReloadAndGrant(t *testing.T) {
 		t.Fatalf("expected demo WS actor %d to exist", demoWSActor)
 	}
 
-	// Non-admin in quick room must be blocked from admin_spawn_item
-	wsQuickURL := "ws" + strings.TrimPrefix(ts.URL, "http") + "/ws?roomId=room-1&name=wsPlayerQuick&club=2&token=" + auth2.Token
+	// Even an admin user token in a non-demo room must be blocked from WS admin_spawn_item
+	wsQuickURL := "ws" + strings.TrimPrefix(ts.URL, "http") + "/ws?roomId=room-1&name=wsPlayerQuick&club=2&token=" + auth1.Token
 	cQuick, _, err := websocket.Dial(ctx, wsQuickURL, nil)
 	if err != nil {
 		t.Fatalf("ws dial quick failed: %v", err)
@@ -555,7 +607,7 @@ func TestAdminCatalogEndpointsRBACValidateReloadAndGrant(t *testing.T) {
 	if qcp, ok := qRoom.Sim.GetActorCopy(quickActor); ok {
 		for _, it := range qcp.Inventory {
 			if it.TemplateID == targetTID {
-				t.Fatalf("non-admin player in quick room must NOT be able to execute ws admin_spawn_item!")
+				t.Fatalf("quick room must NOT allow ws admin_spawn_item even for admin account!")
 			}
 		}
 	}

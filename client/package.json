@@ -5,7 +5,10 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
-    "build": "vue-tsc --noEmit && vite build",
+    "dev:admin": "vite --config vite.admin.config.ts",
+    "build": "vue-tsc --noEmit && npm run build:player && npm run build:admin",
+    "build:player": "vite build",
+    "build:admin": "vite build --config vite.admin.config.ts",
     "typecheck": "vue-tsc --noEmit",
     "lint": "eslint src",
     "preview": "vite preview"

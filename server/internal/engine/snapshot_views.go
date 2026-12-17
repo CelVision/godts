@@ -10,6 +10,16 @@ import (
 	"dts2d/internal/protocol"
 )
 
+func ensureItemCompiled(it *config.ItemSpec) {
+	if it == nil {
+		return
+	}
+	if it.BehaviorID != "" && it.ItemID != "" && (len(it.Flags) == 0 || it.FlagsMask != 0) && (!strings.HasPrefix(it.Kind, "W") || it.WeaponClass != "") {
+		return
+	}
+	_ = it.Compile()
+}
+
 func (w *SimWorld) toActorView(a *Actor, isSelf bool) protocol.ActorView {
 	club := w.gd.ClubsByID[a.ClubID]
 	wepKey := w.equippedWeaponKey(a)
@@ -144,7 +154,9 @@ func (w *SimWorld) toActorView(a *Actor, isSelf bool) protocol.ActorView {
 		SuperArmor:        a.IsCharging || (matched && a.ClubID == 1 && a.AttackWindup > 0) || (a.AttackWindup > 0 && a.PendingAtkSkill == "c1_stalk"),
 		Invulnerable:      a.PhaseLeft > 0 || isTeleportInvuln(a),
 		Stealth:           a.IsStealthing || a.PhaseLeft > 0 || (inBushNow && a.BushRevealLeft <= 0),
+		CamoStealth:       a.IsStealthing,
 		BushRevealed:      inBushNow && a.BushRevealLeft > 0,
+		AttackWindup:      a.AttackWindup > 0,
 		Sprinting:         a.IsSprinting,
 		Dashing:           a.DashLeft > 0,
 		Rolling:           a.RollLeft > 0,
@@ -256,7 +268,7 @@ func (w *SimWorld) toActorView(a *Actor, isSelf bool) protocol.ActorView {
 		}
 		for _, slot := range []string{"weapon", "body", "head", "arm", "foot", "accessory"} {
 			if eq := a.Equipment[slot]; eq != nil {
-				_ = eq.Compile()
+				ensureItemCompiled(eq)
 				view.Equipment = append(view.Equipment, protocol.EquipSlotView{
 					Slot: slot, TemplateID: eq.TemplateID, ItemID: eq.ItemID, OriginName: eq.OriginName, EnhanceLv: eq.EnhanceLv, BehaviorID: eq.BehaviorID, WeaponClass: weaponClassForItem(eq), Name: eq.Name, Kind: eq.Kind, Effect: eq.Effect, Stack: eq.Stack, MaxStack: resolveItemMaxStack(w.gd, eq), Flags: append([]string(nil), eq.Flags...),
 				})
@@ -369,7 +381,7 @@ func resolveItemMaxStack(gd *config.GameData, it *config.ItemSpec) int {
 }
 
 func (w *SimWorld) buildBagItemView(slot int, it config.ItemSpec) protocol.BagItemView {
-	_ = it.Compile()
+	ensureItemCompiled(&it)
 	meta := config.ResolveItemBehavior(&it)
 	var gd *config.GameData
 	if w != nil {

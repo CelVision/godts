@@ -5,7 +5,7 @@ import pluginVue from 'eslint-plugin-vue';
 
 export default [
   {
-    ignores: ['dist/**', 'node_modules/**'],
+    ignores: ['dist/**', 'dist-admin/**', 'node_modules/**'],
   },
   js.configs.recommended,
   ...tseslint.configs.recommended,
@@ -36,13 +36,13 @@ export default [
         'error',
         {
           name: 'fetch',
-          message: 'Direct fetch() is forbidden outside src/game/api.ts and src/game/configCache.ts.',
+          message: 'Direct fetch() is forbidden outside src/game/api.ts, src/game/configCache.ts, and src/admin/api.ts.',
         },
       ],
     },
   },
   {
-    files: ['src/game/api.ts', 'src/game/configCache.ts'],
+    files: ['src/game/api.ts', 'src/game/configCache.ts', 'src/admin/api.ts'],
     rules: {
       'no-restricted-globals': 'off',
     },

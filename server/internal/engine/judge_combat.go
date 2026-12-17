@@ -330,3 +330,19 @@ func weaponAmmoCount(wep *config.ItemSpec) int {
 	}
 	return wep.Stack
 }
+
+// JudgeMultiHitDecay computes per-hit and cumulative damage multipliers for PHPDTS 'r' multi-hit combos
+// based strictly on how many segments actually landed on a given target:
+// Hit 1: 1.0x (cum 1.0x), Hit 2: 1.0x (cum 2.0x), Hit 3: 0.8x (cum 2.8x), Hit 4+: 0.6x (cum 2.8 + (n-3)*0.6).
+func JudgeMultiHitDecay(landedHit int) (stepMult float64, cumMult float64) {
+	switch {
+	case landedHit <= 1:
+		return 1.0, 1.0
+	case landedHit == 2:
+		return 1.0, 2.0
+	case landedHit == 3:
+		return 0.8, 2.8
+	default:
+		return 0.6, 2.8 + float64(landedHit-3)*0.6
+	}
+}

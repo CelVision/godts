@@ -1,298 +1,69 @@
 <template>
-  <div class="mx-auto max-w-[960px] space-y-4">
+  <div class="mx-auto max-w-[980px] space-y-4 pb-6">
     <!-- Top Help Sub-Navigation (.menutbl) -->
     <div class="overflow-x-auto">
-    <table class="dts-table menutbl w-full min-w-[540px]">
-      <tbody>
-        <tr>
-          <td class="b2">
-            <a href="/help/intro" :class="{ 'is-active': section === 'intro' }" @click.prevent="go('/help/intro')">
-              &gt;&gt; 玩法介绍与社团
-            </a>
-          </td>
-          <td class="b2">
-            <a href="/help/mix" :class="{ 'is-active': section === 'mix' }" @click.prevent="go('/help/mix')">
-              &gt;&gt; 合成表一览
-            </a>
-          </td>
-          <td class="b2">
-            <a href="/help/map" :class="{ 'is-active': section === 'map' }" @click.prevent="go('/help/map')">
-              &gt;&gt; 地图百科与刷新
-            </a>
-          </td>
-          <td class="b2">
-            <a href="/help/npc" :class="{ 'is-active': section === 'npc' }" @click.prevent="go('/help/npc')">
-              &gt;&gt; NPC 图鉴
-            </a>
-          </td>
-          <td class="b2">
-            <a href="/help/items" :class="{ 'is-active': section === 'items' }" @click.prevent="go('/help/items')">
-              &gt;&gt; 道具商店图鉴
-            </a>
-          </td>
-          <td class="b2">
-            <a href="/help/calculator" :class="{ 'is-active': section === 'calculator' }" @click.prevent="go('/help/calculator')">
-              &gt;&gt; 伤害计算器
-            </a>
-          </td>
-        </tr>
-      </tbody>
-    </table>
+      <table class="dts-table menutbl w-full min-w-[540px]">
+        <tbody>
+          <tr>
+            <td class="b2">
+              <a href="/help/intro" :class="{ 'is-active': section === 'intro' }" @click.prevent="go('/help/intro')">
+                &gt;&gt; 玩法介绍与社团
+              </a>
+            </td>
+            <td class="b2">
+              <a href="/help/mix" :class="{ 'is-active': section === 'mix' }" @click.prevent="go('/help/mix')">
+                &gt;&gt; 合成表一览
+              </a>
+            </td>
+            <td class="b2">
+              <a href="/help/map" :class="{ 'is-active': section === 'map' }" @click.prevent="go('/help/map')">
+                &gt;&gt; 地图百科与刷新
+              </a>
+            </td>
+            <td class="b2">
+              <a href="/help/npc" :class="{ 'is-active': section === 'npc' }" @click.prevent="go('/help/npc')">
+                &gt;&gt; NPC 图鉴
+              </a>
+            </td>
+            <td class="b2">
+              <a href="/help/items" :class="{ 'is-active': section === 'items' }" @click.prevent="go('/help/items')">
+                &gt;&gt; 道具商店图鉴
+              </a>
+            </td>
+            <td class="b2">
+              <a href="/help/calculator" :class="{ 'is-active': section === 'calculator' }" @click.prevent="go('/help/calculator')">
+                &gt;&gt; 伤害计算器
+              </a>
+            </td>
+          </tr>
+        </tbody>
+      </table>
     </div>
 
     <!-- Scoped Help Body -->
-    <div class="dts-help-intro space-y-4">
-      <!-- 1. 玩法介绍 (/help/intro) -->
-      <template v-if="section === 'intro'">
-        <div class="subtitle2 border-b border-[#2e5946] pb-1">一、游戏基础介绍与 2D 实时操纵指南</div>
-        <p class="text-[13px] leading-relaxed">
-          ACFUN大逃杀2D 保留原版多区探索、补给合成、禁区推进、社团专精与 NPC 首领对抗机制，并将战斗升级为 30Hz 实时 90m×90m 环形拓扑微操战场。进入房间时由系统随机空降到开放安全区，落地后按 <b>[M]</b> 或 <b>[Tab]</b> 打开战术终端挂载社团、合成或进行 2D 棋盘区域传送。
-        </p>
-
-        <div class="overflow-x-auto">
-        <table class="dts-table w-full text-center">
-          <tbody>
-            <tr>
-              <td class="b1" colspan="4">核心按键与实时交互总览</td>
-            </tr>
-            <tr>
-              <td class="b2 whitespace-nowrap">移动与位移</td>
-              <td class="b3 text-left">WASD / 方向键移动；Space / Shift 触发社团身法位移</td>
-              <td class="b2 whitespace-nowrap">攻击与战术技</td>
-              <td class="b3 text-left">鼠标左键 / J 普攻（投系长按引导）；E 触发斩系偏折 / 爆系烟雾弹；Z/X/C 怒气技</td>
-            </tr>
-            <tr>
-              <td class="b2 whitespace-nowrap">换弹与起爆</td>
-              <td class="b3 text-left">R 手动换弹；爆系鼠标右键同步起爆已就绪遥控爆炸物（其余五系右键暂空）</td>
-              <td class="b2 whitespace-nowrap">探索与终端</td>
-              <td class="b3 text-left">Ctrl 切换姿态；F 开箱/拾取/摸尸；M / Tab 战术终端与棋盘传送；2~7 快捷使用</td>
-            </tr>
-          </tbody>
-        </table>
-        </div>
-
-        <div class="subtitle2 border-b border-[#2e5946] pb-1 pt-2">二、六系社团专精与武器匹配规则</div>
-        <div class="overflow-x-auto">
-        <table class="dts-table w-full text-center">
-          <tbody>
-            <tr>
-              <td class="b1" colspan="5">基础六系社团对应表（进场后在技能树下拉挂载）</td>
-            </tr>
-            <tr>
-              <td class="b2">武器系</td>
-              <td class="b2">代表社团</td>
-              <td class="b2">身法位移</td>
-              <td class="b2">特殊操作 (E / 右键)</td>
-              <td class="b2">武器匹配说明</td>
-            </tr>
-            <tr>
-              <td class="b3 yellow b whitespace-nowrap">殴 / 斩 / 投 / 射 / 爆 / 灵</td>
-              <td class="b3">拳 / 剑 / 投 / 射 / 爆 / 灵 六大社团</td>
-              <td class="b3">冲撞 / 突进 / 疾跑 / 翻滚 / 潜行 / 相位</td>
-              <td class="b3">斩：E 偏折；爆：E 烟雾弹 + 右键起爆；其余暂留空</td>
-              <td class="b3 text-left">装备与本社团不匹配系别武器时，仍可使用基础攻击与基础地雷，但所有社团主动与被动将暂时禁用。</td>
-            </tr>
-          </tbody>
-        </table>
-        </div>
-
-        <div class="subtitle2 border-b border-[#2e5946] pb-1 pt-2">三、公共大房间与快速小房间规则</div>
-        <div class="text-xs leading-relaxed space-y-1.5 text-slate-300">
-          <div>• <b class="evergreen">常驻公共大房间（35 图全量）</b>：每 <b>30 分钟</b>新增 3 处禁区；第 3 禁起进入<b>停激活与连斗阶段</b>（强制散队、关闭自动躲避禁区并停止新玩家进场）；终局后间隔 <b>5 分钟</b>自动重开下一回。</div>
-          <div>• <b class="clan">玩家自建小房间（11 图快速）</b>：每 <b>10 分钟</b>推进禁区，第 3 禁全部封闭触发强制结束，终局后自动解散并销毁房间。</div>
-          <div>• <b class="yellow">多种胜利与剧情结局</b>：除最后幸存（end2）外，击败无月之影红暮可推进「挑战者之印 → 幻影执行官 → 游戏解除钥匙」实现解锁胜利（end3）；亦可触发破灭之诗解锁战场控制子面板。</div>
-        </div>
-      </template>
-
-      <!-- 2. 合成表一览 (/help/mix) -->
-      <template v-else-if="section === 'mix'">
-        <div class="subtitle2 border-b border-[#2e5946] pb-1">道具与装备合成公式一览（页面框架）</div>
-        <div class="flex flex-wrap items-center gap-2 text-xs">
-          <span>分类筛选:</span>
-          <button
-            v-for="cat in mixCats"
-            :key="cat"
-            type="button"
-            class="dts-classic-btn"
-            :class="{ 'dts-tab-active': mixCat === cat }"
-            @click="mixCat = cat"
-          >{{ cat }}</button>
-          <input v-model="searchQuery" type="text" placeholder="搜索公式名称/材料..." class="ml-auto w-56" />
-        </div>
-        <table class="dts-table w-full">
-          <thead>
-            <tr>
-              <td class="b1" colspan="4">合 成 公 式 清 单</td>
-            </tr>
-            <tr>
-              <td class="b2">合成产物</td>
-              <td class="b2">类别</td>
-              <td class="b2">所需素材列表</td>
-              <td class="b2">效果 / 耐久 / 特殊属性</td>
-            </tr>
-          </thead>
-          <tbody>
-            <tr>
-              <td class="b3 grey py-6" colspan="4">合成表结构与检索栏已就绪，待填充全量配方数据。</td>
-            </tr>
-          </tbody>
-        </table>
-      </template>
-
-      <!-- 3. 地图百科 (/help/map) -->
-      <template v-else-if="section === 'map'">
-        <div class="subtitle2 border-b border-[#2e5946] pb-1">虚拟幻境地图百科与资源刷新一览（页面框架）</div>
-        <div class="flex flex-wrap items-center gap-2 text-xs">
-          <span>规则视野:</span>
-          <button
-            type="button"
-            class="dts-classic-btn"
-            :class="{ 'dts-tab-active': mapMode === 'quick' }"
-            @click="mapMode = 'quick'"
-          >11 区快速模式 (Quick)</button>
-          <button
-            type="button"
-            class="dts-classic-btn"
-            :class="{ 'dts-tab-active': mapMode === 'normal' }"
-            @click="mapMode = 'normal'"
-          >35 区常规全图 (Normal)</button>
-        </div>
-        <table class="dts-table w-full">
-          <thead>
-            <tr>
-              <td class="b1" colspan="5">区域资源与危险度百科 [{{ mapMode === 'quick' ? '快速 11 区' : '常规 35 区' }}]</td>
-            </tr>
-            <tr>
-              <td class="b2">ID</td>
-              <td class="b2">区域名称</td>
-              <td class="b2">生态分类</td>
-              <td class="b2">核心掉落与商店</td>
-              <td class="b2">常驻/禁区刷新 NPC</td>
-            </tr>
-          </thead>
-          <tbody>
-            <tr>
-              <td class="b3 grey py-6" colspan="5">地图百科栏目框架已搭建，后续可填入 35 张地图地形图、宝箱与掉落清单。</td>
-            </tr>
-          </tbody>
-        </table>
-      </template>
-
-      <!-- 4. NPC 图鉴 (/help/npc) -->
-      <template v-else-if="section === 'npc'">
-        <div class="subtitle2 border-b border-[#2e5946] pb-1">NPC 势力与多阶段头目图鉴（页面框架）</div>
-        <div class="flex flex-wrap gap-2 text-xs">
-          <button
-            v-for="st in npcStages"
-            :key="st"
-            type="button"
-            class="dts-classic-btn"
-            :class="{ 'dts-tab-active': npcStage === st }"
-            @click="npcStage = st"
-          >{{ st }}</button>
-        </div>
-        <div class="grid grid-cols-1 md:grid-cols-2 gap-3 pt-1">
-          <div class="p-3 bg-[#101318] border border-[#333] flex gap-3 items-start">
-            <div class="icon flex items-center justify-center grey text-xs">头像预留</div>
-            <div class="flex-1 text-xs space-y-1">
-              <div class="yellow b">当前筛选：{{ npcStage }}</div>
-              <div class="evergreen">属性 / 武器 / 刷新阶段 / 击杀掉落</div>
-              <div class="grey">后续在此填充 0 禁小兵、1 禁全息/真职人、2 禁杏仁豆腐/黑幕、数据碎片三女主与红暮等 Boss 档案。</div>
-            </div>
-          </div>
-        </div>
-      </template>
-
-      <!-- 5. 道具商店图鉴 (/help/items) -->
-      <template v-else-if="section === 'items'">
-        <div class="subtitle2 border-b border-[#2e5946] pb-1">武器防具、补给与商店物品图鉴（页面框架）</div>
-        <div class="flex flex-wrap gap-2 text-xs">
-          <button
-            v-for="tab in itemCats"
-            :key="tab"
-            type="button"
-            class="dts-classic-btn"
-            :class="{ 'dts-tab-active': itemCat === tab }"
-            @click="itemCat = tab"
-          >{{ tab }}</button>
-        </div>
-        <table class="dts-table w-full">
-          <thead>
-            <tr>
-              <td class="b1" colspan="5">{{ itemCat }} 目录清单</td>
-            </tr>
-            <tr>
-              <td class="b2">名称</td>
-              <td class="b2">代码</td>
-              <td class="b2">效果 / 耐久</td>
-              <td class="b2">价格 / 获取途径</td>
-              <td class="b2">附带属性</td>
-            </tr>
-          </thead>
-          <tbody>
-            <tr>
-              <td class="b3 grey py-6" colspan="5">道具商店图鉴列表框体已搭建完毕，待写入具体条目。</td>
-            </tr>
-          </tbody>
-        </table>
-      </template>
-
-      <!-- 6. 伤害计算器 (/help/calculator) -->
-      <template v-else-if="section === 'calculator'">
-        <div class="subtitle2 border-b border-[#2e5946] pb-1">ACFUN大逃杀2D 战斗伤害预估计算器（页面框架）</div>
-        <table class="dts-table w-full max-w-[700px]">
-          <tbody>
-            <tr><td class="b1" colspan="4">攻防参数输入面板</td></tr>
-            <tr>
-              <td class="b2">进攻方攻击力</td>
-              <td class="b3"><input type="number" value="120" class="w-24" disabled /></td>
-              <td class="b2">武器系别</td>
-              <td class="b3">
-                <select disabled>
-                  <option>斩系（锐器）</option>
-                  <option>殴系（钝器）</option>
-                  <option>WC 投系</option>
-                  <option>WG 射系</option>
-                  <option>WD 爆系</option>
-                  <option>WF 灵系</option>
-                </select>
-              </td>
-            </tr>
-            <tr>
-              <td class="b2">对应熟练度</td>
-              <td class="b3"><input type="number" value="50" class="w-24" disabled /></td>
-              <td class="b2">受击方防御力</td>
-              <td class="b3"><input type="number" value="80" class="w-24" disabled /></td>
-            </tr>
-            <tr>
-              <td class="b1" colspan="4">预期单次命中伤害预估： <span class="yellow">-- ~ -- 点</span>（后续接入精确伤害公式）</td>
-            </tr>
-          </tbody>
-        </table>
-      </template>
+    <div class="dts-help-intro p-3 sm:p-4 space-y-4">
+      <HelpIntroTab v-if="section === 'intro'" />
+      <HelpMixTab v-else-if="section === 'mix'" />
+      <HelpMapTab v-else-if="section === 'map'" />
+      <HelpNpcTab v-else-if="section === 'npc'" />
+      <HelpItemsTab v-else-if="section === 'items'" />
+      <HelpCalculatorTab v-else-if="section === 'calculator'" />
     </div>
   </div>
 </template>
 
 <script setup lang="ts">
-import { ref } from 'vue';
+import HelpCalculatorTab from '../components/help/HelpCalculatorTab.vue';
+import HelpIntroTab from '../components/help/HelpIntroTab.vue';
+import HelpItemsTab from '../components/help/HelpItemsTab.vue';
+import HelpMapTab from '../components/help/HelpMapTab.vue';
+import HelpMixTab from '../components/help/HelpMixTab.vue';
+import HelpNpcTab from '../components/help/HelpNpcTab.vue';
 import { navigateTo, type AppRoutePath } from '../router';
 
 defineProps<{
   section: 'intro' | 'mix' | 'map' | 'npc' | 'items' | 'calculator';
 }>();
-
-const mixCats = ['全部公式', '兵器合成', '防具合成', '补给合成', '同调超限'];
-const mixCat = ref(mixCats[0]);
-const searchQuery = ref('');
-
-const mapMode = ref<'quick' | 'normal'>('quick');
-
-const npcStages = ['全部 NPC', '0禁 · 普通杂兵', '1禁 · 全息与真职人', '2禁 · 杏仁豆腐与黑幕', '数据碎片三女主 / Boss'];
-const npcStage = ref(npcStages[0]);
-
-const itemCats = ['商店目录', '六系武器', '防具饰品', '恢复补给', '陷阱与特殊物'];
-const itemCat = ref(itemCats[0]);
 
 function go(path: AppRoutePath): void {
   navigateTo(path);

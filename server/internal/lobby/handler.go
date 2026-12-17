@@ -33,10 +33,14 @@ type Server struct {
 	Store              store.Repository
 	Rooms              *engine.RoomManager
 	Auth               *AuthService
+	Security           *SecurityGuard
 	Eval               *AchievementEvaluator
 	WS                 WSConfig
 	ImgDir             string
 	WebDir             string
+	AdminWebDir        string
+	AdminAddrMode      string
+	adminLimiter       *adminLoginLimiter
 }
 
 func (s *Server) configVersion() uint64 {
@@ -78,14 +82,17 @@ func (s *Server) swapGameData(next *config.GameData) {
 }
 
 func NewServer(gd *config.GameData, repo store.Repository, rooms *engine.RoomManager, imgDir, webDir string) *Server {
+	authSvc := NewAuthService(repo, nil)
 	s := &Server{
-		GameData: gd,
-		Store:    repo,
-		Rooms:    rooms,
-		Auth:     NewAuthService(repo, nil),
-		WS:       LoadWSConfigFromEnv(),
-		ImgDir:   imgDir,
-		WebDir:   webDir,
+		GameData:     gd,
+		Store:        repo,
+		Rooms:        rooms,
+		Auth:         authSvc,
+		Security:     NewSecurityGuard(LoadSecurityConfigFromEnv(), authSvc.ChallengeSigningKey()),
+		WS:           LoadWSConfigFromEnv(),
+		ImgDir:       imgDir,
+		WebDir:       webDir,
+		adminLimiter: newAdminLoginLimiter(),
 	}
 	s.configVer.Store(1)
 	if repo != nil {
@@ -95,6 +102,20 @@ func NewServer(gd *config.GameData, repo store.Repository, rooms *engine.RoomMan
 		}
 	}
 	return s
+}
+
+// SetAdminWebDir configures the static bundle directory served by AdminRoutes().
+func (s *Server) SetAdminWebDir(dir string) {
+	if s != nil {
+		s.AdminWebDir = dir
+	}
+}
+
+// SetAdminAddrMode records whether the admin plane listens on loopback or remote mode.
+func (s *Server) SetAdminAddrMode(mode string) {
+	if s != nil {
+		s.AdminAddrMode = mode
+	}
 }
 
 // Close gracefully flushes and shuts down background lobby workers.
@@ -128,6 +149,7 @@ func (s *Server) Routes() http.Handler {
 	mux.HandleFunc("/api/messages/delete", s.handleMessagesDelete)
 	mux.HandleFunc("/api/messages/recover", s.handleMessagesRecover)
 
+	mux.HandleFunc("/api/auth/register-challenge", s.handleRegisterChallenge)
 	mux.HandleFunc("/api/auth/register", s.handleRegister)
 	mux.HandleFunc("/api/auth/login", s.handleLogin)
 	mux.HandleFunc("/api/auth/me", s.handleMe)
@@ -142,19 +164,6 @@ func (s *Server) Routes() http.Handler {
 	mux.HandleFunc("/api/rooms/", s.handleRoomAction)
 	mux.HandleFunc("/api/session/status", s.handleSessionStatus)
 	mux.HandleFunc("/api/session/leave", s.handleSessionLeave)
-
-	mux.HandleFunc("/api/admin/overview", s.handleAdminOverview)
-	mux.HandleFunc("/api/admin/notice", s.handleAdminNotice)
-	mux.HandleFunc("/api/admin/rooms/", s.handleAdminRoomDispatch)
-	mux.HandleFunc("/api/admin/users/", s.handleAdminUserDispatch)
-	mux.HandleFunc("/api/admin/catalog/", s.handleAdminCatalogDispatch)
-
-	mux.HandleFunc("/api/dev/maps", s.handleDevMaps)
-	mux.HandleFunc("/api/dev/maps/", s.handleDevMapDispatch)
-	mux.HandleFunc("/api/dev/npcs", s.handleDevNpcs)
-	mux.HandleFunc("/api/dev/npcs/", s.handleDevNpcDispatch)
-	mux.HandleFunc("/api/dev/items", s.handleDevItems)
-	mux.HandleFunc("/api/dev/items/", s.handleDevItemDispatch)
 
 	mux.HandleFunc("/ws", s.handleWS)
 
@@ -173,21 +182,85 @@ func (s *Server) Routes() http.Handler {
 		}
 	}
 
-	return withGzip(mux)
+	return s.withPlayerSecurity(withGzip(mux))
 }
 
-func (s *Server) handleSPA(w http.ResponseWriter, r *http.Request) {
+// AdminRoutes serves the isolated operator/developer plane (typically loopback 127.0.0.1:9090).
+func (s *Server) AdminRoutes() http.Handler {
+	mux := http.NewServeMux()
+	mux.HandleFunc("/healthz", s.handleHealth)
+	mux.HandleFunc("/api/admin/auth/status", s.handleAdminAuthStatus)
+	mux.HandleFunc("/api/admin/auth/login", s.handleAdminAuthLogin)
+	mux.HandleFunc("/api/admin/auth/me", s.handleAdminAuthMe)
+	mux.HandleFunc("/api/admin/auth/logout", s.handleAdminAuthLogout)
+
+	mux.HandleFunc("/api/admin/overview", s.handleAdminOverview)
+	mux.HandleFunc("/api/admin/notice", s.handleAdminNotice)
+	mux.HandleFunc("/api/admin/rooms", s.handleAdminCreateRoom)
+	mux.HandleFunc("/api/admin/rooms/", s.handleAdminRoomDispatch)
+	mux.HandleFunc("/api/admin/users/", s.handleAdminUserDispatch)
+	mux.HandleFunc("/api/admin/catalog/", s.handleAdminCatalogDispatch)
+	mux.HandleFunc("/api/admin/messages/send", s.handleAdminMessagesSend)
+	mux.HandleFunc("/api/admin/rewards/settle", s.handleSettleRewards)
+
+	mux.HandleFunc("/api/admin/db/tables", s.handleAdminDbTables)
+	mux.HandleFunc("/api/admin/db/tables/", s.handleAdminDbTableRows)
+	mux.HandleFunc("/api/admin/db/query", s.handleAdminDbQuery)
+
+	mux.HandleFunc("/api/admin/configs", s.handleAdminConfigsList)
+	mux.HandleFunc("/api/admin/configs/refs", s.handleAdminConfigRefs)
+	mux.HandleFunc("/api/admin/configs/file", s.handleAdminConfigFile)
+
+	mux.HandleFunc("/api/admin/audit", s.handleAdminAuditLogs)
+	mux.HandleFunc("/api/admin/backup/db", s.handleAdminBackupDB)
+	mux.HandleFunc("/api/admin/backup/data", s.handleAdminBackupData)
+
+	mux.HandleFunc("/api/dev/maps", s.handleDevMaps)
+	mux.HandleFunc("/api/dev/maps/", s.handleDevMapDispatch)
+	mux.HandleFunc("/api/dev/npcs", s.handleDevNpcs)
+	mux.HandleFunc("/api/dev/npcs/", s.handleDevNpcDispatch)
+	mux.HandleFunc("/api/dev/items", s.handleDevItems)
+	mux.HandleFunc("/api/dev/items/", s.handleDevItemDispatch)
+
+	if s.ImgDir != "" {
+		if info, err := os.Stat(s.ImgDir); err == nil && info.IsDir() {
+			mux.Handle("/img/", withCacheControl(
+				http.StripPrefix("/img/", http.FileServer(http.Dir(s.ImgDir))),
+				"public, max-age=604800",
+			))
+		}
+	}
+
+	if s.AdminWebDir != "" {
+		if info, err := os.Stat(s.AdminWebDir); err == nil && info.IsDir() {
+			mux.HandleFunc("/", s.handleAdminSPA)
+		}
+	}
+
+	return withAdminSecurityHeaders(withGzip(mux))
+}
+
+func (s *Server) serveSPABundle(w http.ResponseWriter, r *http.Request, webDir string, entryFiles ...string) {
 	if strings.HasPrefix(r.URL.Path, "/api/") || strings.HasPrefix(r.URL.Path, "/img/") || r.URL.Path == "/ws" {
 		http.NotFound(w, r)
 		return
 	}
+	resolveEntry := func() string {
+		for _, candidate := range entryFiles {
+			p := filepath.Join(webDir, candidate)
+			if info, err := os.Stat(p); err == nil && !info.IsDir() {
+				return p
+			}
+		}
+		return filepath.Join(webDir, "index.html")
+	}
 	cleanPath := filepath.Clean(strings.TrimPrefix(r.URL.Path, "/"))
 	if cleanPath == "." || cleanPath == "" {
 		w.Header().Set("Cache-Control", "no-cache")
-		http.ServeFile(w, r, filepath.Join(s.WebDir, "index.html"))
+		http.ServeFile(w, r, resolveEntry())
 		return
 	}
-	full := filepath.Join(s.WebDir, cleanPath)
+	full := filepath.Join(webDir, cleanPath)
 	if info, err := os.Stat(full); err == nil && !info.IsDir() {
 		if r.Method == http.MethodGet || r.Method == http.MethodHead {
 			w.Header().Set("Cache-Control", cacheControlForWebPath(cleanPath))
@@ -196,7 +269,15 @@ func (s *Server) handleSPA(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 	w.Header().Set("Cache-Control", "no-cache")
-	http.ServeFile(w, r, filepath.Join(s.WebDir, "index.html"))
+	http.ServeFile(w, r, resolveEntry())
+}
+
+func (s *Server) handleSPA(w http.ResponseWriter, r *http.Request) {
+	s.serveSPABundle(w, r, s.WebDir, "index.html")
+}
+
+func (s *Server) handleAdminSPA(w http.ResponseWriter, r *http.Request) {
+	s.serveSPABundle(w, r, s.AdminWebDir, "admin.html", "index.html")
 }
 
 func (s *Server) handleHealth(w http.ResponseWriter, r *http.Request) {
@@ -275,21 +356,21 @@ func (s *Server) handleRooms(w http.ResponseWriter, r *http.Request) {
 			writeError(w, http.StatusUnauthorized, "请先登录账号后再新建房间")
 			return
 		}
+		if s.Security != nil {
+			if ok, retryAfter := s.Security.AllowRoomCreate(user.ID, s.clientIP(r)); !ok {
+				writeTooManyRequests(w, retryAfter, "创建房间过于频繁，请稍后再试")
+				return
+			}
+		}
 		var req struct {
 			Name string `json:"name"`
 			Mode string `json:"mode"`
 		}
-		if err := json.NewDecoder(r.Body).Decode(&req); err != nil {
-			writeError(w, http.StatusBadRequest, "请求格式错误")
+		if !decodeJSONBody(w, r, &req) {
 			return
 		}
-		mode := strings.TrimSpace(req.Mode)
-		if user.Role != "admin" {
-			mode = "quick"
-		} else if mode != "demo" {
-			mode = "quick"
-		}
-		room, err := s.Rooms.CreateRoomWithOwner(req.Name, mode, user.DisplayName, user.ID, user.Role == "admin")
+		// Player plane always creates non-privileged quick small rooms.
+		room, err := s.Rooms.CreateRoomWithOwner(req.Name, "quick", user.DisplayName, user.ID, false)
 		if errors.Is(err, engine.ErrUserRoomLimit) {
 			writeError(w, http.StatusBadRequest, "每位玩家同时最多可创建 2 个小房间")
 			return
@@ -430,14 +511,15 @@ func (s *Server) handleRoomAction(w http.ResponseWriter, r *http.Request) {
 			writeError(w, http.StatusUnauthorized, "请先登录账号")
 			return
 		}
-		err = s.Rooms.CloseSmallRoom(roomID, user.ID, user.Role == "admin")
+		// Player plane only permits the room owner to close their small room.
+		err = s.Rooms.CloseSmallRoom(roomID, user.ID, false)
 		switch {
 		case errors.Is(err, engine.ErrRoomNotFound):
 			writeError(w, http.StatusNotFound, "房间不存在或已解散")
 		case errors.Is(err, engine.ErrPermanentRoomGuard):
 			writeError(w, http.StatusBadRequest, "常驻公共大房间不可关闭或解散")
 		case errors.Is(err, engine.ErrRoomForbidden):
-			writeError(w, http.StatusForbidden, "仅房主或管理员可解散此小房间")
+			writeError(w, http.StatusForbidden, "仅房主可解散此小房间")
 		case err != nil:
 			writeError(w, http.StatusInternalServerError, "解散小房间失败")
 		default:

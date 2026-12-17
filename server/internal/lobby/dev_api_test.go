@@ -69,6 +69,7 @@ func TestDevStudioAPIRBACPersistenceAndRollback(t *testing.T) {
 	srv := lobby.NewServer(gd, repo, rooms, "", "")
 	srv.Auth = lobby.NewAuthService(repo, []byte("test-secret-key-for-dev-studio"))
 	h := srv.Routes()
+	adminH := srv.AdminRoutes()
 
 	// 1. Register admin (first user) and regular player (second user)
 	recAdmin := doJSONReq(t, h, http.MethodPost, "/api/auth/register", "", map[string]any{
@@ -95,16 +96,21 @@ func TestDevStudioAPIRBACPersistenceAndRollback(t *testing.T) {
 	}
 	_ = json.Unmarshal(recPlayer.Body.Bytes(), &playerAuth)
 
-	// Non-admin must be rejected with 403
-	if recForbidden := doJSONReq(t, h, http.MethodGet, "/api/dev/maps", playerAuth.Token, nil); recForbidden.Code != http.StatusForbidden {
-		t.Fatalf("expected 403 for non-admin on /api/dev/maps, got %d", recForbidden.Code)
+	adminTok := loginAdminForTest(t, adminH, "dev_admin", "password123")
+
+	// Player plane returns 404 for /api/dev/*; Admin plane rejects player tokens with 401
+	if recNotFound := doJSONReq(t, h, http.MethodGet, "/api/dev/maps", adminTok, nil); recNotFound.Code != http.StatusNotFound {
+		t.Fatalf("expected 404 on player plane /api/dev/maps, got %d", recNotFound.Code)
+	}
+	if recUnauthorized := doJSONReq(t, adminH, http.MethodGet, "/api/dev/maps", playerAuth.Token, nil); recUnauthorized.Code != http.StatusUnauthorized {
+		t.Fatalf("expected 401 for player token on admin plane /api/dev/maps, got %d", recUnauthorized.Code)
 	}
 
 	// 2. Map listing, detail, custom spatial save & reload verification
-	if recList := doJSONReq(t, h, http.MethodGet, "/api/dev/maps", adminAuth.Token, nil); recList.Code != http.StatusOK {
+	if recList := doJSONReq(t, adminH, http.MethodGet, "/api/dev/maps", adminTok, nil); recList.Code != http.StatusOK {
 		t.Fatalf("GET /api/dev/maps expected 200, got %d: %s", recList.Code, recList.Body.String())
 	}
-	recMap0 := doJSONReq(t, h, http.MethodGet, "/api/dev/maps/0?branch=0", adminAuth.Token, nil)
+	recMap0 := doJSONReq(t, adminH, http.MethodGet, "/api/dev/maps/0?branch=0", adminTok, nil)
 	if recMap0.Code != http.StatusOK {
 		t.Fatalf("GET /api/dev/maps/0 expected 200, got %d: %s", recMap0.Code, recMap0.Body.String())
 	}
@@ -128,7 +134,7 @@ func TestDevStudioAPIRBACPersistenceAndRollback(t *testing.T) {
 		W:     4,
 		H:     1.2,
 	})
-	recPutSpatial := doJSONReq(t, h, http.MethodPut, "/api/dev/maps/0/spatial", adminAuth.Token, map[string]any{
+	recPutSpatial := doJSONReq(t, adminH, http.MethodPut, "/api/dev/maps/0/spatial", adminTok, map[string]any{
 		"branchIdx": 0,
 		"spatial":   customSpatial,
 	})
@@ -151,7 +157,7 @@ func TestDevStudioAPIRBACPersistenceAndRollback(t *testing.T) {
 	}
 
 	// 3. Rebalance loot (dryRun & apply)
-	recRebDry := doJSONReq(t, h, http.MethodPost, "/api/dev/maps/0/rebalance-loot", adminAuth.Token, map[string]any{
+	recRebDry := doJSONReq(t, adminH, http.MethodPost, "/api/dev/maps/0/rebalance-loot", adminTok, map[string]any{
 		"branchIdx":           0,
 		"rareEffectMin":       150,
 		"smallChestEffectMin": 55,
@@ -162,7 +168,7 @@ func TestDevStudioAPIRBACPersistenceAndRollback(t *testing.T) {
 	if recRebDry.Code != http.StatusOK {
 		t.Fatalf("rebalance-loot dryRun expected 200, got %d: %s", recRebDry.Code, recRebDry.Body.String())
 	}
-	recRebApply := doJSONReq(t, h, http.MethodPost, "/api/dev/maps/0/rebalance-loot", adminAuth.Token, map[string]any{
+	recRebApply := doJSONReq(t, adminH, http.MethodPost, "/api/dev/maps/0/rebalance-loot", adminTok, map[string]any{
 		"branchIdx":           0,
 		"rareEffectMin":       150,
 		"smallChestEffectMin": 55,
@@ -175,7 +181,7 @@ func TestDevStudioAPIRBACPersistenceAndRollback(t *testing.T) {
 	}
 
 	// 4. NPC Create -> Update -> Delete CRUD
-	recCreateNpc := doJSONReq(t, h, http.MethodPost, "/api/dev/npcs", adminAuth.Token, map[string]any{
+	recCreateNpc := doJSONReq(t, adminH, http.MethodPost, "/api/dev/npcs", adminTok, map[string]any{
 		"typeId":        11,
 		"name":          "测试巡逻兵",
 		"gender":        "m",
@@ -198,15 +204,15 @@ func TestDevStudioAPIRBACPersistenceAndRollback(t *testing.T) {
 	}
 	npcPath := fmt.Sprintf("/api/dev/npcs/%d", createdNpcResp.NPC.ID)
 	createdNpcResp.NPC.Name = "测试巡逻兵_修改"
-	if recUpdNpc := doJSONReq(t, h, http.MethodPut, npcPath, adminAuth.Token, createdNpcResp.NPC); recUpdNpc.Code != http.StatusOK {
+	if recUpdNpc := doJSONReq(t, adminH, http.MethodPut, npcPath, adminTok, createdNpcResp.NPC); recUpdNpc.Code != http.StatusOK {
 		t.Fatalf("PUT %s expected 200, got %d: %s", npcPath, recUpdNpc.Code, recUpdNpc.Body.String())
 	}
-	if recDelNpc := doJSONReq(t, h, http.MethodDelete, npcPath, adminAuth.Token, nil); recDelNpc.Code != http.StatusOK {
+	if recDelNpc := doJSONReq(t, adminH, http.MethodDelete, npcPath, adminTok, nil); recDelNpc.Code != http.StatusOK {
 		t.Fatalf("DELETE %s expected 200, got %d: %s", npcPath, recDelNpc.Code, recDelNpc.Body.String())
 	}
 
 	// 5. Item Template Create -> Update -> Delete + Validation Guard
-	recBadItem := doJSONReq(t, h, http.MethodPost, "/api/dev/items", adminAuth.Token, map[string]any{
+	recBadItem := doJSONReq(t, adminH, http.MethodPost, "/api/dev/items", adminTok, map[string]any{
 		"name": "",
 		"kind": "WP",
 	})
@@ -214,7 +220,7 @@ func TestDevStudioAPIRBACPersistenceAndRollback(t *testing.T) {
 		t.Fatalf("expected 400 for empty item name, got %d", recBadItem.Code)
 	}
 
-	recCreateItem := doJSONReq(t, h, http.MethodPost, "/api/dev/items", adminAuth.Token, map[string]any{
+	recCreateItem := doJSONReq(t, adminH, http.MethodPost, "/api/dev/items", adminTok, map[string]any{
 		"templateId": "wp_dev_test_baton",
 		"name":       "开发测试短棍",
 		"kind":       "WP",
@@ -225,7 +231,7 @@ func TestDevStudioAPIRBACPersistenceAndRollback(t *testing.T) {
 	if recCreateItem.Code != http.StatusCreated {
 		t.Fatalf("POST /api/dev/items expected 201, got %d: %s", recCreateItem.Code, recCreateItem.Body.String())
 	}
-	if recUpdItem := doJSONReq(t, h, http.MethodPut, "/api/dev/items/wp_dev_test_baton", adminAuth.Token, map[string]any{
+	if recUpdItem := doJSONReq(t, adminH, http.MethodPut, "/api/dev/items/wp_dev_test_baton", adminTok, map[string]any{
 		"templateId": "wp_dev_test_baton",
 		"name":       "开发测试短棍II",
 		"kind":       "WP",
@@ -235,7 +241,7 @@ func TestDevStudioAPIRBACPersistenceAndRollback(t *testing.T) {
 	}); recUpdItem.Code != http.StatusOK {
 		t.Fatalf("PUT /api/dev/items expected 200, got %d: %s", recUpdItem.Code, recUpdItem.Body.String())
 	}
-	if recDelItem := doJSONReq(t, h, http.MethodDelete, "/api/dev/items/wp_dev_test_baton", adminAuth.Token, nil); recDelItem.Code != http.StatusOK {
+	if recDelItem := doJSONReq(t, adminH, http.MethodDelete, "/api/dev/items/wp_dev_test_baton", adminTok, nil); recDelItem.Code != http.StatusOK {
 		t.Fatalf("DELETE /api/dev/items expected 200, got %d: %s", recDelItem.Code, recDelItem.Body.String())
 	}
 }

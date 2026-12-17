@@ -217,6 +217,15 @@ func (s *Server) handleMessagesUnreadCount(w http.ResponseWriter, r *http.Reques
 	writeJSON(w, http.StatusOK, protocol.UnreadCountResponse{UnreadCount: unread})
 }
 
+type messageSendRequest struct {
+	ToUsername   string            `json:"toUsername"`
+	Title        string            `json:"title"`
+	Content      string            `json:"content"`
+	AsSystem     bool              `json:"asSystem"`
+	BroadcastAll bool              `json:"broadcastAll"`
+	Enclosure    *MessageEnclosure `json:"enclosure"`
+}
+
 func (s *Server) handleMessagesSend(w http.ResponseWriter, r *http.Request) {
 	if r.Method != http.MethodPost {
 		writeError(w, http.StatusMethodNotAllowed, "method not allowed")
@@ -231,20 +240,37 @@ func (s *Server) handleMessagesSend(w http.ResponseWriter, r *http.Request) {
 		writeError(w, http.StatusUnauthorized, "请先登录账号")
 		return
 	}
-
-	var req struct {
-		ToUsername   string            `json:"toUsername"`
-		Title        string            `json:"title"`
-		Content      string            `json:"content"`
-		AsSystem     bool              `json:"asSystem"`
-		BroadcastAll bool              `json:"broadcastAll"`
-		Enclosure    *MessageEnclosure `json:"enclosure"`
+	if s.Security != nil {
+		if ok, retryAfter := s.Security.AllowMailSend(user.ID, s.clientIP(r)); !ok {
+			writeTooManyRequests(w, retryAfter, "发送站内信过于频繁，请稍后再试")
+			return
+		}
 	}
+	var req messageSendRequest
+	if !decodeJSONBody(w, r, &req) {
+		return
+	}
+	s.sendMessageFromActor(w, r, user, req, false)
+}
+
+func (s *Server) handleAdminMessagesSend(w http.ResponseWriter, r *http.Request) {
+	if r.Method != http.MethodPost {
+		writeError(w, http.StatusMethodNotAllowed, "method not allowed")
+		return
+	}
+	admin, ok := s.requireAdmin(w, r)
+	if !ok {
+		return
+	}
+	var req messageSendRequest
 	if err := json.NewDecoder(r.Body).Decode(&req); err != nil {
 		writeError(w, http.StatusBadRequest, "请求格式错误")
 		return
 	}
+	s.sendMessageFromActor(w, r, admin, req, true)
+}
 
+func (s *Server) sendMessageFromActor(w http.ResponseWriter, r *http.Request, user *store.User, req messageSendRequest, allowAdminOptions bool) {
 	title := strings.TrimSpace(req.Title)
 	if title == "" || utf8.RuneCountInString(title) > 80 {
 		writeError(w, http.StatusBadRequest, "标题长度需在 1~80 字之间")
@@ -257,9 +283,9 @@ func (s *Server) handleMessagesSend(w http.ResponseWriter, r *http.Request) {
 	}
 
 	hasAttachment := req.Enclosure != nil && !req.Enclosure.IsEmpty()
-	if user.Role != "admin" {
+	if !allowAdminOptions {
 		if req.AsSystem || req.BroadcastAll || hasAttachment {
-			writeError(w, http.StatusForbidden, "仅管理员可发送系统邮件、全服群发或附带奖励附件")
+			writeError(w, http.StatusForbidden, "仅管理员后台可发送系统邮件、全服群发或附带奖励附件")
 			return
 		}
 	}
@@ -290,12 +316,12 @@ func (s *Server) handleMessagesSend(w http.ResponseWriter, r *http.Request) {
 	if senderName == "" {
 		senderName = user.Username
 	}
-	if req.AsSystem && user.Role == "admin" {
+	if allowAdminOptions && req.AsSystem {
 		senderUID = 0
 		senderName = "系统"
 	}
 
-	if req.BroadcastAll && user.Role == "admin" {
+	if allowAdminOptions && req.BroadcastAll {
 		users, err := s.Store.ListUsers(r.Context())
 		if err != nil {
 			writeError(w, http.StatusInternalServerError, "读取收件人列表失败")
@@ -314,6 +340,10 @@ func (s *Server) handleMessagesSend(w http.ResponseWriter, r *http.Request) {
 				sentCount++
 			}
 		}
+		s.recordAdminAudit(r, user, "mail.broadcast", "all", struct {
+			Title     string `json:"title"`
+			SentCount int    `json:"sentCount"`
+		}{Title: title, SentCount: sentCount}, "ok")
 		writeJSON(w, http.StatusCreated, protocol.MessagesSendBroadcastResponse{
 			SentCount:    sentCount,
 			BroadcastAll: true,
@@ -349,6 +379,12 @@ func (s *Server) handleMessagesSend(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 
+	if allowAdminOptions {
+		s.recordAdminAudit(r, user, "mail.send", target.Username, struct {
+			Title    string `json:"title"`
+			AsSystem bool   `json:"asSystem"`
+		}{Title: title, AsSystem: req.AsSystem}, "ok")
+	}
 	writeJSON(w, http.StatusCreated, protocol.MessagesSendSingleResponse[MailMessageView]{
 		SentCount: 1,
 		Message: MailMessageView{

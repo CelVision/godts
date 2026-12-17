@@ -145,7 +145,11 @@ func (w *SimWorld) refreshMapsCacheLocked() []int {
 func (w *SimWorld) BuildSnapshotFor(tickNum, viewerID uint64) (protocol.WorldSnapshot, []protocol.LogEventPayload, bool) {
 	w.mu.Lock()
 	defer w.mu.Unlock()
-	w.syncZoneIndexLocked(false)
+	if w.zoneIndexDirty || w.zoneIndexTick != w.currentTick {
+		w.syncZoneIndexLocked(false)
+		w.zoneIndexTick = w.currentTick
+		w.zoneIndexDirty = false
+	}
 	nextMapIDs := w.refreshMapsCacheLocked()
 	return w.buildSnapshotLocked(tickNum, viewerID, nextMapIDs, nil)
 }
@@ -157,7 +161,11 @@ func (w *SimWorld) BuildSnapshotsForSubscribers(tickNum uint64, subs []*Subscrib
 	}
 	w.mu.Lock()
 	defer w.mu.Unlock()
-	w.syncZoneIndexLocked(false)
+	if w.zoneIndexDirty || w.zoneIndexTick != w.currentTick {
+		w.syncZoneIndexLocked(false)
+		w.zoneIndexTick = w.currentTick
+		w.zoneIndexDirty = false
+	}
 	nextMapIDs := w.refreshMapsCacheLocked()
 	out := make([]SubscriberSnapshot, 0, len(subs))
 	for _, sub := range subs {
@@ -421,18 +429,36 @@ func (w *SimWorld) buildSnapshotLocked(tickNum, viewerID uint64, nextMapIDs []in
 		}
 	}
 	for _, s := range z.Slashes {
+		if s.OwnerID != viewer.ID {
+			rVis := maxVisR + s.RadiusM + 1.0
+			if TorusDistSq(viewer.X, viewer.Y, s.X, s.Y, MapSize) > rVis*rVis || segmentBlockedByVisionWall(z, viewer.X, viewer.Y, s.X, s.Y) {
+				continue
+			}
+		}
 		snap.Slashes = append(snap.Slashes, protocol.SlashView{
 			ID: s.ID, OwnerID: s.OwnerID, Kind: s.Kind, SubKind: s.SubKind, ComboStep: s.ComboStep, Elem: s.Elem, Color: s.Color, Colors: s.Colors,
 			X: s.X, Y: s.Y, Yaw: s.Yaw, MinRadiusM: s.MinRadiusM, RadiusM: s.RadiusM, WidthM: s.WidthM, ArcDeg: s.ArcDeg, TTL: s.TTL,
 		})
 	}
 	for _, sm := range z.Smokes {
+		rVis := maxVisR + sm.RadiusM + 1.0
+		if TorusDistSq(viewer.X, viewer.Y, sm.X, sm.Y, MapSize) > rVis*rVis || segmentBlockedByVisionWall(z, viewer.X, viewer.Y, sm.X, sm.Y) {
+			continue
+		}
 		snap.Smokes = append(snap.Smokes, protocol.SmokeView{ID: sm.ID, X: sm.X, Y: sm.Y, RadiusM: sm.RadiusM, TTL: sm.TTL})
 	}
 	for _, sp := range z.SoundPings {
 		snap.SoundPings = append(snap.SoundPings, protocol.SoundPingView{ID: sp.ID, Kind: sp.Kind, X: sp.X, Y: sp.Y, TTL: sp.TTL})
 	}
-	snap.CombatFloats = toCombatFloatViews(z.Floats)
+	floatVisR2 := (maxVisR + 2.0) * (maxVisR + 2.0)
+	for _, f := range z.Floats {
+		if TorusDistSq(viewer.X, viewer.Y, f.X, f.Y, MapSize) > floatVisR2 || segmentBlockedByVisionWall(z, viewer.X, viewer.Y, f.X, f.Y) {
+			continue
+		}
+		snap.CombatFloats = append(snap.CombatFloats, protocol.CombatFloatView{
+			ID: f.ID, X: f.X, Y: f.Y, Text: f.Text, Tags: f.Tags, Color: f.Color, TTL: f.TTL,
+		})
+	}
 	for i, it := range viewer.Inventory {
 		if it.Name == "" {
 			continue

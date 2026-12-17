@@ -112,3 +112,18 @@ CREATE TABLE IF NOT EXISTS del_messages (
 );
 
 CREATE INDEX IF NOT EXISTS idx_del_messages_receiver ON del_messages(receiver_id, id DESC);
+
+CREATE TABLE IF NOT EXISTS admin_audit_logs (
+    id            INTEGER PRIMARY KEY AUTOINCREMENT,
+    admin_user_id INTEGER NOT NULL DEFAULT 0,
+    admin_name    TEXT NOT NULL DEFAULT '',
+    action        TEXT NOT NULL,
+    target        TEXT NOT NULL DEFAULT '',
+    detail_json   TEXT NOT NULL DEFAULT '{}',
+    remote_addr   TEXT NOT NULL DEFAULT '',
+    status        TEXT NOT NULL DEFAULT 'ok',
+    created_at    DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP
+);
+
+CREATE INDEX IF NOT EXISTS idx_admin_audit_logs_created ON admin_audit_logs(id DESC);
+CREATE INDEX IF NOT EXISTS idx_admin_audit_logs_action ON admin_audit_logs(action, id DESC);

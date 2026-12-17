@@ -217,6 +217,20 @@ func (r *Room) MatchDBID() int64 {
 	return r.matchDBID
 }
 
+// TriggerSettleAsync performs a lock-free fast-path check and settles asynchronously on match end.
+func (r *Room) TriggerSettleAsync() {
+	if !r.Sim.IsEndedFast() {
+		return
+	}
+	r.metaMu.RLock()
+	already := r.settled || r.settling
+	r.metaMu.RUnlock()
+	if already {
+		return
+	}
+	go r.CheckAndSettle()
+}
+
 func (r *Room) CheckAndSettle() {
 	ms := r.Sim.MatchSnapshot()
 	if !ms.IsEnded() {
@@ -803,7 +817,7 @@ func (r *Room) Run(ctx context.Context) {
 func (r *Room) Step() {
 	tickNum := r.tick.Add(1)
 	r.Sim.Step(tickNum)
-	r.CheckAndSettle()
+	r.TriggerSettleAsync()
 
 	if expired := r.Sim.DrainExpiredActors(); len(expired) > 0 {
 		r.subMu.Lock()

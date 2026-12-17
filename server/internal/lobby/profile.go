@@ -112,8 +112,6 @@ func (s *Server) handleProfileDispatch(w http.ResponseWriter, r *http.Request) {
 		s.handleRefreshDaily(w, r)
 	case "credits/exchange":
 		s.handleExchangeCredits(w, r)
-	case "rewards/settle":
-		s.handleSettleRewards(w, r)
 	default:
 		if strings.Contains(sub, "/") {
 			writeError(w, http.StatusNotFound, "未知档案接口")

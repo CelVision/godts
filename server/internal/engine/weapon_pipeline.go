@@ -19,6 +19,8 @@ type detonateMineEntry struct {
 	ElemEx       string
 	HighEx       bool
 	Waves        int
+	Burst        *BurstTracker
+	BurstWave    int
 }
 
 // PendingBlastWave schedules a deferred WD detonation wave across participating mines
@@ -53,6 +55,8 @@ type PendingBarrageShot struct {
 	SourceLbl  string
 	SharedHit  map[uint64]bool
 	AllowBurst bool
+	Burst      *BurstTracker
+	BurstWave  int
 }
 
 func weaponClassForItem(it *config.ItemSpec) string {
@@ -261,6 +265,8 @@ func (w *SimWorld) executeBlastWaveLocked(z *MapZone, owner *Actor, ownerID uint
 					StealthBlastBonus: dm.StealthBonus,
 					HighExplosive:     dm.HighEx,
 					SkipMiniBlastVFX:  true,
+					Burst:             dm.Burst,
+					BurstWave:         dm.BurstWave,
 				})
 			}
 		}
@@ -308,6 +314,8 @@ func (w *SimWorld) stepPendingBarragesLocked(z *MapZone) {
 					WfSpFactor:  ps.WfSpFactor,
 					SourceLabel: ps.SourceLbl,
 					ArmedSkill:  ps.ArmedSkill,
+					Burst:       ps.Burst,
+					BurstWave:   ps.BurstWave,
 				}, ps.SharedHit)
 			case "blast":
 				w.detonateBarragePointLocked(z, owner, ps.X, ps.Y, ps.RadiusM, ps.Color, CombatOpts{
@@ -317,9 +325,14 @@ func (w *SimWorld) stepPendingBarragesLocked(z *MapZone) {
 					WfSpFactor:  ps.WfSpFactor,
 					SourceLabel: ps.SourceLbl,
 					ArmedSkill:  ps.ArmedSkill,
+					Burst:       ps.Burst,
+					BurstWave:   ps.BurstWave,
 				}, ps.SharedHit)
 			case "proj":
-				w.spawnStyledProjectileLocked(z, owner, "wf_orb", ps.X, ps.Y, ps.Yaw, ps.SpeedMps, ps.RangeM, ps.RadiusM, "WF", ps.DmgMult, ps.TrueDmg, ps.WfSpFactor, ps.ArmedSkill, ps.Shape, ps.SubPattern, ps.SpeedCurve, ps.Color, ps.Colors, true, 0, ps.SharedHit)
+				if p := w.spawnStyledProjectileLocked(z, owner, "wf_orb", ps.X, ps.Y, ps.Yaw, ps.SpeedMps, ps.RangeM, ps.RadiusM, "WF", ps.DmgMult, ps.TrueDmg, ps.WfSpFactor, ps.ArmedSkill, ps.Shape, ps.SubPattern, ps.SpeedCurve, ps.Color, ps.Colors, true, 0, ps.SharedHit); p != nil {
+					p.Burst = ps.Burst
+					p.BurstWave = ps.BurstWave
+				}
 			}
 			continue
 		}
@@ -543,6 +556,7 @@ func (w *SimWorld) triggerWPChargeAttackLocked(z *MapZone, a *Actor, prof config
 		}
 	}
 
+	burst, extra := w.prepareMultiHitBurstLocked(a, wepKey, 0)
 	opts := CombatOpts{
 		WeaponKey:      wepKey,
 		DmgMult:        dmgMult,
@@ -550,9 +564,11 @@ func (w *SimWorld) triggerWPChargeAttackLocked(z *MapZone, a *Actor, prof config
 		SourceLabel:    srcLabel,
 		AllowMeleeWear: true,
 		ArmedSkill:     armedSkill,
+		Burst:          burst,
+		BurstWave:      0,
 	}
 	w.performMeleeGeometryLocked(z, a, shape, wepKey, prof.WeaponClass, "", minRngM, rngM, widthM, arcDeg, opts, 0)
-	w.maybeQueueMultiHitLocked(a, wepKey)
+	w.queueMultiHitFollowupsLocked(a, wepKey, burst, extra, armedSkill, fatigueMult, 1.0)
 }
 
 func (w *SimWorld) raycastObstacleDistLocked(z *MapZone, ox, oy, yaw, maxDist float64) float64 {
@@ -560,13 +576,8 @@ func (w *SimWorld) raycastObstacleDistLocked(z *MapZone, ox, oy, yaw, maxDist fl
 		return maxDist
 	}
 	dx, dy := math.Cos(yaw), math.Sin(yaw)
-	step := 0.25
-	for d := step; d <= maxDist; d += step {
-		px := WrapCoord(ox+dx*d, MapSize)
-		py := WrapCoord(oy+dy*d, MapSize)
-		if pointInsideObstacle(z, px, py) {
-			return math.Max(0.2, d-step*0.5)
-		}
+	if hitDist, hit := segmentObstacleHitDist(z, ox, oy, dx, dy, maxDist); hit {
+		return math.Max(0.05, hitDist)
 	}
 	return maxDist
 }
@@ -605,7 +616,19 @@ func (w *SimWorld) fireBeamStrikeLocked(z *MapZone, att *Actor, ox, oy, yaw, ran
 	if halfW < 0.28 {
 		halfW = 0.28
 	}
-	candIDs := z.Grid.QueryRadius(ox, oy, hitLen+widthM+1.0)
+	queryR := hitLen + widthM + 1.0
+	if rewindTick, _ := w.attackerRewindTick(att); rewindTick > 0 {
+		queryR += 3.5
+	}
+	var beamBuf [32]uint64
+	candIDs := z.Grid.QueryRadiusInto(ox, oy, queryR, beamBuf[:0])
+	checkStrip := func(tx, ty, tr float64) bool {
+		dx := WrapDelta(tx-ox, MapSize)
+		dy := WrapDelta(ty-oy, MapSize)
+		fwd := dx*fx + dy*fy
+		side := math.Abs(dx*rx + dy*ry)
+		return fwd >= -0.2 && fwd <= hitLen+tr && side <= halfW+tr
+	}
 	for _, cid := range candIDs {
 		if cid == att.ID {
 			continue
@@ -621,11 +644,16 @@ func (w *SimWorld) fireBeamStrikeLocked(z *MapZone, att *Actor, ox, oy, yaw, ran
 		if tr <= 0 {
 			tr = ActorRadius
 		}
-		dx := WrapDelta(target.X-ox, MapSize)
-		dy := WrapDelta(target.Y-oy, MapSize)
-		fwd := dx*fx + dy*fy
-		side := math.Abs(dx*rx + dy*ry)
-		if fwd >= -0.2 && fwd <= hitLen+tr && side <= halfW+tr && !segmentBlockedByBlastWall(z, ox, oy, target.X, target.Y) {
+		hitX, hitY := target.X, target.Y
+		matched := checkStrip(hitX, hitY, tr)
+		if !matched {
+			rtx, rty := w.resolveTargetPosForAttacker(z, att, target)
+			if (rtx != target.X || rty != target.Y) && checkStrip(rtx, rty, tr) {
+				matched = true
+				hitX, hitY = rtx, rty
+			}
+		}
+		if matched && !segmentBlockedByBlastWall(z, ox, oy, hitX, hitY) {
 			if sharedHit != nil {
 				sharedHit[cid] = true
 			}
@@ -788,7 +816,7 @@ func (w *SimWorld) stepProjectileMotionLocked(z *MapZone, p *Projectile) {
 	}
 }
 
-func (w *SimWorld) deliverGunSubclassLocked(z *MapZone, a *Actor, prof config.WeaponActionSpec, wepKey string, dmgMult, rangeM float64, armedSkill string, isFollowup bool) {
+func (w *SimWorld) deliverGunSubclassLocked(z *MapZone, a *Actor, prof config.WeaponActionSpec, wepKey string, dmgMult, rangeM float64, armedSkill string, isFollowup bool, burst *BurstTracker, burstWave int) {
 	wep := a.Equipment["weapon"]
 	elem := primaryElemForItem(wep, "")
 	color := elemColorHex(elem)
@@ -813,6 +841,8 @@ func (w *SimWorld) deliverGunSubclassLocked(z *MapZone, a *Actor, prof config.We
 			DmgMult:     dmgMult,
 			SourceLabel: srcLabel,
 			ArmedSkill:  armedSkill,
+			Burst:       burst,
+			BurstWave:   burstWave,
 		}, nil)
 	case "proj_shotgun":
 		minP := prof.PelletsMin
@@ -836,7 +866,10 @@ func (w *SimWorld) deliverGunSubclassLocked(z *MapZone, a *Actor, prof config.We
 			pyaw := normalizeAngle(a.AimYaw + off)
 			sx := WrapCoord(a.X+math.Cos(pyaw)*(ActorRadius+0.25), MapSize)
 			sy := WrapCoord(a.Y+math.Sin(pyaw)*(ActorRadius+0.25), MapSize)
-			w.spawnStyledProjectileLocked(z, a, "shotgun", sx, sy, pyaw, prof.ProjectileMps, rangeM, 0.16, wepKey, dmgMult*0.32, 0, 1.0, armedSkill, "pellet", "", "", "#fde047", nil, true, 0, nil)
+			if p := w.spawnStyledProjectileLocked(z, a, "shotgun", sx, sy, pyaw, prof.ProjectileMps, rangeM, 0.16, wepKey, dmgMult*0.32, 0, 1.0, armedSkill, "pellet", "", "", "#fde047", nil, true, 0, nil); p != nil {
+				p.Burst = burst
+				p.BurstWave = burstWave
+			}
 		}
 		z.SoundPings = append(z.SoundPings, SoundPing{ID: w.allocID(), Kind: "gunshot", X: a.X, Y: a.Y, TTL: 2.0})
 	case "proj_gas":
@@ -849,7 +882,10 @@ func (w *SimWorld) deliverGunSubclassLocked(z *MapZone, a *Actor, prof config.We
 		if rad < 0.35 {
 			rad = 0.42
 		}
-		w.spawnStyledProjectileLocked(z, a, "gas", sx, sy, a.AimYaw, prof.ProjectileMps, rangeM, rad, wepKey, dmgMult, 0, 1.0, armedSkill, "gas", "", "", color, nil, true, 0, nil)
+		if p := w.spawnStyledProjectileLocked(z, a, "gas", sx, sy, a.AimYaw, prof.ProjectileMps, rangeM, rad, wepKey, dmgMult, 0, 1.0, armedSkill, "gas", "", "", color, nil, true, 0, nil); p != nil {
+			p.Burst = burst
+			p.BurstWave = burstWave
+		}
 		z.SoundPings = append(z.SoundPings, SoundPing{ID: w.allocID(), Kind: "gunshot", X: a.X, Y: a.Y, TTL: 1.6})
 	case "proj_cannon":
 		dist := a.LastInput.AimDistM
@@ -902,6 +938,8 @@ func (w *SimWorld) deliverGunSubclassLocked(z *MapZone, a *Actor, prof config.We
 			MaxRangeM:       dist,
 			ArmedSkill:      armedSkill,
 			HitIDs:          make(map[uint64]bool),
+			Burst:           burst,
+			BurstWave:       burstWave,
 		}
 		z.SoundPings = append(z.SoundPings, SoundPing{ID: w.allocID(), Kind: "gunshot", X: a.X, Y: a.Y, TTL: 2.2})
 	default:
@@ -912,6 +950,8 @@ func (w *SimWorld) deliverGunSubclassLocked(z *MapZone, a *Actor, prof config.We
 				DmgMult:     dmgMult,
 				SourceLabel: srcLabel,
 				ArmedSkill:  armedSkill,
+				Burst:       burst,
+				BurstWave:   burstWave,
 			}
 			if w.tryLagCompBulletHit(z, a, a.AimYaw, prof.ProjectileMps, rangeM, opts) {
 				z.SoundPings = append(z.SoundPings, SoundPing{ID: w.allocID(), Kind: "gunshot", X: a.X, Y: a.Y, TTL: 2.2})
@@ -928,12 +968,14 @@ func (w *SimWorld) deliverGunSubclassLocked(z *MapZone, a *Actor, prof config.We
 		if p != nil {
 			p.PierceObstacles = armedSkill == "c4_sniper"
 			p.PierceRemaining = pierceTargets
+			p.Burst = burst
+			p.BurstWave = burstWave
 		}
 		z.SoundPings = append(z.SoundPings, SoundPing{ID: w.allocID(), Kind: "gunshot", X: a.X, Y: a.Y, TTL: 2.2})
 	}
 }
 
-func (w *SimWorld) deliverWFAttackLocked(z *MapZone, a *Actor, prof config.WeaponActionSpec, hitRatio, fatigueMult, wfFactor float64, armedSkill string, isFollowup bool) {
+func (w *SimWorld) deliverWFAttackLocked(z *MapZone, a *Actor, prof config.WeaponActionSpec, hitRatio, fatigueMult, wfFactor float64, armedSkill string, isFollowup bool, burst *BurstTracker, burstWave int) {
 	wep := a.Equipment["weapon"]
 	var spec *config.BarrageSpec
 	if wep != nil {
@@ -971,6 +1013,8 @@ func (w *SimWorld) deliverWFAttackLocked(z *MapZone, a *Actor, prof config.Weapo
 			ExtraEx:     ailment,
 			SourceLabel: "灵符波动",
 			ArmedSkill:  armedSkill,
+			Burst:       burst,
+			BurstWave:   burstWave,
 		}, trueDmg, slowSec, ailment)
 		return
 	}
@@ -1022,9 +1066,11 @@ func (w *SimWorld) deliverWFAttackLocked(z *MapZone, a *Actor, prof config.Weapo
 					X: sx, Y: sy, Yaw: pyaw, RangeM: rangeM, SpeedMps: spd, RadiusM: rad,
 					DmgMult: dmgMult, TrueDmg: trueDmg, WfSpFactor: wfFactor, ArmedSkill: armedSkill,
 					Shape: spec.Shape, Color: col, Colors: spec.Colors, SourceLbl: wep.Name, SharedHit: sharedHit,
+					Burst: burst, BurstWave: burstWave,
 				})
-			} else {
-				w.spawnStyledProjectileLocked(z, a, "wf_orb", sx, sy, pyaw, spd, rangeM, rad, "WF", dmgMult, trueDmg, wfFactor, armedSkill, spec.Shape, "", spec.SpeedCurve, col, spec.Colors, true, 0, sharedHit)
+			} else if p := w.spawnStyledProjectileLocked(z, a, "wf_orb", sx, sy, pyaw, spd, rangeM, rad, "WF", dmgMult, trueDmg, wfFactor, armedSkill, spec.Shape, "", spec.SpeedCurve, col, spec.Colors, true, 0, sharedHit); p != nil {
+				p.Burst = burst
+				p.BurstWave = burstWave
 			}
 		}
 
@@ -1059,9 +1105,11 @@ func (w *SimWorld) deliverWFAttackLocked(z *MapZone, a *Actor, prof config.Weapo
 					X: sx, Y: sy, Yaw: pyaw, RangeM: rangeM, SpeedMps: spd, RadiusM: rad,
 					DmgMult: dmgMult, TrueDmg: trueDmg, WfSpFactor: wfFactor, ArmedSkill: armedSkill,
 					Shape: spec.Shape, SpeedCurve: spec.SpeedCurve, Color: col, Colors: spec.Colors, SourceLbl: wep.Name, SharedHit: sharedHit,
+					Burst: burst, BurstWave: burstWave,
 				})
-			} else {
-				w.spawnStyledProjectileLocked(z, a, "wf_orb", sx, sy, pyaw, spd, rangeM, rad, "WF", dmgMult, trueDmg, wfFactor, armedSkill, spec.Shape, "", spec.SpeedCurve, col, spec.Colors, true, 0, sharedHit)
+			} else if p := w.spawnStyledProjectileLocked(z, a, "wf_orb", sx, sy, pyaw, spd, rangeM, rad, "WF", dmgMult, trueDmg, wfFactor, armedSkill, spec.Shape, "", spec.SpeedCurve, col, spec.Colors, true, 0, sharedHit); p != nil {
+				p.Burst = burst
+				p.BurstWave = burstWave
 			}
 		}
 
@@ -1085,6 +1133,7 @@ func (w *SimWorld) deliverWFAttackLocked(z *MapZone, a *Actor, prof config.Weapo
 					X: nx, Y: ny, Yaw: yaw, RangeM: rangeM, SpeedMps: spd, RadiusM: rad,
 					DmgMult: dmgMult, TrueDmg: trueDmg, WfSpFactor: wfFactor, ArmedSkill: armedSkill,
 					Shape: "needle", Color: col, SourceLbl: wep.Name, SharedHit: sharedHit,
+					Burst: burst, BurstWave: burstWave,
 				})
 			}
 		case "alternate_orbit_bolt":
@@ -1101,7 +1150,10 @@ func (w *SimWorld) deliverWFAttackLocked(z *MapZone, a *Actor, prof config.Weapo
 			rx, ry := -math.Sin(yaw), math.Cos(yaw)
 			sx := WrapCoord(a.X+rx*side+math.Cos(yaw)*0.3, MapSize)
 			sy := WrapCoord(a.Y+ry*side+math.Sin(yaw)*0.3, MapSize)
-			w.spawnStyledProjectileLocked(z, a, "wf_orb", sx, sy, yaw, spd, rangeM, rad, "WF", dmgMult, trueDmg, wfFactor, armedSkill, spec.Shape, "", "", col, spec.Colors, true, 0, sharedHit)
+			if p := w.spawnStyledProjectileLocked(z, a, "wf_orb", sx, sy, yaw, spd, rangeM, rad, "WF", dmgMult, trueDmg, wfFactor, armedSkill, spec.Shape, "", "", col, spec.Colors, true, 0, sharedHit); p != nil {
+				p.Burst = burst
+				p.BurstWave = burstWave
+			}
 		case "side_converge":
 			dist := clampFloat(a.LastInput.AimDistM, 2.0, rangeM)
 			tx := WrapCoord(a.X+math.Cos(yaw)*dist, MapSize)
@@ -1114,6 +1166,8 @@ func (w *SimWorld) deliverWFAttackLocked(z *MapZone, a *Actor, prof config.Weapo
 				if p != nil {
 					p.TargetX, p.TargetY = tx, ty
 					p.CurvePhase = float64(0)
+					p.Burst = burst
+					p.BurstWave = burstWave
 					_ = i
 				}
 			}
@@ -1135,7 +1189,7 @@ func (w *SimWorld) deliverWFAttackLocked(z *MapZone, a *Actor, prof config.Weapo
 				ty := WrapCoord(a.Y+math.Sin(yaw)*dist, MapSize)
 				byaw := math.Atan2(WrapDelta(ty-oy, MapSize), WrapDelta(tx-ox, MapSize))
 				w.fireBeamStrikeLocked(z, a, ox, oy, byaw, rangeM, bw, "wf_beam", col, spec.Colors, CombatOpts{
-					WeaponKey: "WF", DmgMult: dmgMult, TrueDmg: trueDmg, WfSpFactor: wfFactor, SourceLabel: wep.Name, ArmedSkill: armedSkill,
+					WeaponKey: "WF", DmgMult: dmgMult, TrueDmg: trueDmg, WfSpFactor: wfFactor, SourceLabel: wep.Name, ArmedSkill: armedSkill, Burst: burst, BurstWave: burstWave,
 				}, sharedHit)
 			}
 		default: // "helix"
@@ -1156,6 +1210,8 @@ func (w *SimWorld) deliverWFAttackLocked(z *MapZone, a *Actor, prof config.Weapo
 				p := w.spawnStyledProjectileLocked(z, a, "wf_orb", sx, sy, yaw, spd, rangeM, rad, "WF", dmgMult, trueDmg, wfFactor, armedSkill, spec.Shape, "helix", "helix", col, spec.Colors, true, 0, sharedHit)
 				if p != nil {
 					p.CurvePhase = phase
+					p.Burst = burst
+					p.BurstWave = burstWave
 				}
 			}
 		}
@@ -1176,6 +1232,7 @@ func (w *SimWorld) deliverWFAttackLocked(z *MapZone, a *Actor, prof config.Weapo
 					X: px, Y: py, Yaw: yaw, RangeM: segLen + 0.5, WidthM: bw,
 					DmgMult: dmgMult, TrueDmg: trueDmg, WfSpFactor: wfFactor, ArmedSkill: armedSkill,
 					Shape: spec.Shape, Color: primaryCol, Colors: spec.Colors, SourceLbl: wep.Name, SharedHit: sharedHit,
+					Burst: burst, BurstWave: burstWave,
 				})
 			}
 			return
@@ -1183,7 +1240,7 @@ func (w *SimWorld) deliverWFAttackLocked(z *MapZone, a *Actor, prof config.Weapo
 		delay := spec.DelaySec
 		if delay <= 0 {
 			w.fireBeamStrikeLocked(z, a, a.X, a.Y, yaw, rangeM, bw, spec.Shape, primaryCol, spec.Colors, CombatOpts{
-				WeaponKey: "WF", DmgMult: dmgMult, TrueDmg: trueDmg, WfSpFactor: wfFactor, SourceLabel: wep.Name, ArmedSkill: armedSkill,
+				WeaponKey: "WF", DmgMult: dmgMult, TrueDmg: trueDmg, WfSpFactor: wfFactor, SourceLabel: wep.Name, ArmedSkill: armedSkill, Burst: burst, BurstWave: burstWave,
 			}, sharedHit)
 			return
 		}
@@ -1195,12 +1252,16 @@ func (w *SimWorld) deliverWFAttackLocked(z *MapZone, a *Actor, prof config.Weapo
 			X: a.X, Y: a.Y, Yaw: yaw, RangeM: rangeM, WidthM: bw,
 			DmgMult: dmgMult, TrueDmg: trueDmg, WfSpFactor: wfFactor, ArmedSkill: armedSkill,
 			Shape: spec.Shape, Color: primaryCol, Colors: spec.Colors, SourceLbl: wep.Name, SharedHit: sharedHit,
+			Burst: burst, BurstWave: burstWave,
 		})
 
 	case "speed_curve_knife":
 		sx := WrapCoord(a.X+math.Cos(yaw)*(ActorRadius+0.25), MapSize)
 		sy := WrapCoord(a.Y+math.Sin(yaw)*(ActorRadius+0.25), MapSize)
-		w.spawnStyledProjectileLocked(z, a, "wf_orb", sx, sy, yaw, spd, rangeM, rad, "WF", dmgMult, trueDmg, wfFactor, armedSkill, spec.Shape, spec.SpeedCurve, spec.SpeedCurve, primaryCol, spec.Colors, true, 0, sharedHit)
+		if p := w.spawnStyledProjectileLocked(z, a, "wf_orb", sx, sy, yaw, spd, rangeM, rad, "WF", dmgMult, trueDmg, wfFactor, armedSkill, spec.Shape, spec.SpeedCurve, spec.SpeedCurve, primaryCol, spec.Colors, true, 0, sharedHit); p != nil {
+			p.Burst = burst
+			p.BurstWave = burstWave
+		}
 
 	case "reverse_converge":
 		cnt := spec.Count
@@ -1221,7 +1282,10 @@ func (w *SimWorld) deliverWFAttackLocked(z *MapZone, a *Actor, prof config.Weapo
 			sx := WrapCoord(a.X+math.Cos(syaw)*rangeM, MapSize)
 			sy := WrapCoord(a.Y+math.Sin(syaw)*rangeM, MapSize)
 			pyaw := normalizeAngle(revYaw + frac*spreadRad)
-			w.spawnStyledProjectileLocked(z, a, "wf_orb", sx, sy, pyaw, spd, rangeM, rad, "WF", dmgMult, trueDmg, wfFactor, armedSkill, spec.Shape, "reverse", "", primaryCol, spec.Colors, true, 0, sharedHit)
+			if p := w.spawnStyledProjectileLocked(z, a, "wf_orb", sx, sy, pyaw, spd, rangeM, rad, "WF", dmgMult, trueDmg, wfFactor, armedSkill, spec.Shape, "reverse", "", primaryCol, spec.Colors, true, 0, sharedHit); p != nil {
+				p.Burst = burst
+				p.BurstWave = burstWave
+			}
 		}
 
 	case "homing_surround":
@@ -1244,7 +1308,10 @@ func (w *SimWorld) deliverWFAttackLocked(z *MapZone, a *Actor, prof config.Weapo
 		if best == nil {
 			sx := WrapCoord(a.X+math.Cos(yaw)*(ActorRadius+0.25), MapSize)
 			sy := WrapCoord(a.Y+math.Sin(yaw)*(ActorRadius+0.25), MapSize)
-			w.spawnStyledProjectileLocked(z, a, "wf_orb", sx, sy, yaw, spd, rangeM, rad, "WF", dmgMult, trueDmg, wfFactor, armedSkill, "knife", "", "", primaryCol, spec.Colors, true, 0, sharedHit)
+			if p := w.spawnStyledProjectileLocked(z, a, "wf_orb", sx, sy, yaw, spd, rangeM, rad, "WF", dmgMult, trueDmg, wfFactor, armedSkill, "knife", "", "", primaryCol, spec.Colors, true, 0, sharedHit); p != nil {
+				p.Burst = burst
+				p.BurstWave = burstWave
+			}
 			return
 		}
 		ang := w.rng.Float64() * 2.0 * math.Pi
@@ -1252,7 +1319,10 @@ func (w *SimWorld) deliverWFAttackLocked(z *MapZone, a *Actor, prof config.Weapo
 		sx := WrapCoord(best.X+math.Cos(ang)*spawnR, MapSize)
 		sy := WrapCoord(best.Y+math.Sin(ang)*spawnR, MapSize)
 		inYaw := normalizeAngle(ang + math.Pi)
-		w.spawnStyledProjectileLocked(z, a, "wf_orb", sx, sy, inYaw, spd, spawnR+1.2, rad, "WF", dmgMult, trueDmg, wfFactor, armedSkill, "knife", "", "", primaryCol, spec.Colors, true, 0, sharedHit)
+		if p := w.spawnStyledProjectileLocked(z, a, "wf_orb", sx, sy, inYaw, spd, spawnR+1.2, rad, "WF", dmgMult, trueDmg, wfFactor, armedSkill, "knife", "", "", primaryCol, spec.Colors, true, 0, sharedHit); p != nil {
+			p.Burst = burst
+			p.BurstWave = burstWave
+		}
 
 	case "lob_explode_wave":
 		blastR := spec.BlastRadiusM
@@ -1284,12 +1354,16 @@ func (w *SimWorld) deliverWFAttackLocked(z *MapZone, a *Actor, prof config.Weapo
 					X: px, Y: py, RadiusM: blastR,
 					DmgMult: dmgMult, TrueDmg: trueDmg, WfSpFactor: wfFactor, ArmedSkill: armedSkill,
 					Color: col, SourceLbl: wep.Name, SharedHit: sharedHit,
+					Burst: burst, BurstWave: burstWave,
 				})
 			}
 		case "end_blast":
 			sx := WrapCoord(a.X+math.Cos(yaw)*(ActorRadius+0.25), MapSize)
 			sy := WrapCoord(a.Y+math.Sin(yaw)*(ActorRadius+0.25), MapSize)
-			w.spawnStyledProjectileLocked(z, a, "wf_orb", sx, sy, yaw, spd, rangeM, rad, "WF", dmgMult, trueDmg, wfFactor, armedSkill, spec.Shape, "end_blast", "", primaryCol, spec.Colors, true, blastR, sharedHit)
+			if p := w.spawnStyledProjectileLocked(z, a, "wf_orb", sx, sy, yaw, spd, rangeM, rad, "WF", dmgMult, trueDmg, wfFactor, armedSkill, spec.Shape, "end_blast", "", primaryCol, spec.Colors, true, blastR, sharedHit); p != nil {
+				p.Burst = burst
+				p.BurstWave = burstWave
+			}
 		default: // "lob_blast" (St. Elmo Pillar)
 			dist := clampFloat(a.LastInput.AimDistM, 1.8, rangeM)
 			tx := WrapCoord(a.X+math.Cos(yaw)*dist, MapSize)
@@ -1304,6 +1378,7 @@ func (w *SimWorld) deliverWFAttackLocked(z *MapZone, a *Actor, prof config.Weapo
 				TargetX: tx, TargetY: ty, LandRadiusM: blastR, Lobbed: true,
 				TrueDamage: trueDmg, DistLeft: dist, DistM: dist, MaxRangeM: dist, ArmedSkill: armedSkill,
 				SharedHitIDs: sharedHit, HitIDs: make(map[uint64]bool),
+				Burst: burst, BurstWave: burstWave,
 			}
 		}
 	}

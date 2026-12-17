@@ -197,7 +197,7 @@ func TestProfileTitlesAchievementsAndDailyAPIs(t *testing.T) {
 		t.Fatalf("expected qiegao_to_credits exchange 200, got %d: %s", exOk.Code, exOk.Body.String())
 	}
 
-	// Regular user (2nd registered user) cannot call admin /api/profile/rewards/settle (403); admin can (200)
+	// /api/profile/rewards/settle is removed from player plane (404); admin plane requires admin token
 	reg2 := doJSONReq(t, srv.Routes(), http.MethodPost, "/api/auth/register", "", map[string]any{
 		"username":    "marisa",
 		"password":    "pass1234",
@@ -211,17 +211,23 @@ func TestProfileTitlesAchievementsAndDailyAPIs(t *testing.T) {
 		Token string `json:"token"`
 	}
 	_ = json.Unmarshal(reg2.Body.Bytes(), &auth2)
-	forb := doJSONReq(t, srv.Routes(), http.MethodPost, "/api/profile/rewards/settle", auth2.Token, map[string]any{
+	if removed := doJSONReq(t, srv.Routes(), http.MethodPost, "/api/profile/rewards/settle", authOut.Token, map[string]any{
 		"titleId": 1,
-	})
-	if forb.Code != http.StatusForbidden {
-		t.Fatalf("expected regular player calling /api/profile/rewards/settle to get 403, got %d", forb.Code)
+	}); removed.Code != http.StatusNotFound {
+		t.Fatalf("expected /api/profile/rewards/settle on player plane to return 404, got %d", removed.Code)
 	}
-	admOk := doJSONReq(t, srv.Routes(), http.MethodPost, "/api/profile/rewards/settle", authOut.Token, map[string]any{
+	adminH := srv.AdminRoutes()
+	if forb := doJSONReq(t, adminH, http.MethodPost, "/api/admin/rewards/settle", auth2.Token, map[string]any{
+		"titleId": 1,
+	}); forb.Code != http.StatusUnauthorized {
+		t.Fatalf("expected player token calling /api/admin/rewards/settle to get 401, got %d", forb.Code)
+	}
+	adminTok := loginAdminForTest(t, adminH, "reimu", "newpass99")
+	admOk := doJSONReq(t, adminH, http.MethodPost, "/api/admin/rewards/settle", adminTok, map[string]any{
 		"username": "marisa",
 		"titleId":  2,
 	})
 	if admOk.Code != http.StatusOK {
-		t.Fatalf("expected admin /api/profile/rewards/settle to succeed 200, got %d: %s", admOk.Code, admOk.Body.String())
+		t.Fatalf("expected admin /api/admin/rewards/settle to succeed 200, got %d: %s", admOk.Code, admOk.Body.String())
 	}
 }

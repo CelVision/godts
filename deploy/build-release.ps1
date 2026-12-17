@@ -12,7 +12,7 @@ $StagingDir = Join-Path $DistDir 'staging'
 $TarballPath = Join-Path $DistDir 'dts2d-linux-amd64.tar.gz'
 
 if (-not $SkipFrontendBuild) {
-    Write-Host '[1/4] Building Vue/PixiJS frontend (client/dist)...' -ForegroundColor Cyan
+    Write-Host '[1/4] Building Player & Admin Vue/PixiJS SPAs (client/dist & client/dist-admin)...' -ForegroundColor Cyan
     & npm --prefix $ClientDir run build
     if ($LASTEXITCODE -ne 0) {
         throw "Frontend build failed with exit code $LASTEXITCODE"
@@ -20,8 +20,12 @@ if (-not $SkipFrontendBuild) {
 }
 
 $WebDist = Join-Path $ClientDir 'dist'
+$AdminWebDist = Join-Path $ClientDir 'dist-admin'
 if (-not (Test-Path (Join-Path $WebDist 'index.html'))) {
-    throw "Missing frontend dist at $WebDist"
+    throw "Missing player frontend dist at $WebDist"
+}
+if (-not (Test-Path (Join-Path $AdminWebDist 'admin.html'))) {
+    throw "Missing admin frontend dist at $AdminWebDist"
 }
 
 Write-Host '[2/4] Cross-compiling dts2d-server for linux/amd64 (CGO_ENABLED=0)...' -ForegroundColor Cyan
@@ -52,9 +56,10 @@ finally {
     Pop-Location
 }
 
-Write-Host '[3/4] Staging server/data, client/dist -> web/, and deploy scripts...' -ForegroundColor Cyan
+Write-Host '[3/4] Staging server/data, client/dist -> web/, client/dist-admin -> admin-web/, and deploy scripts...' -ForegroundColor Cyan
 Copy-Item -Recurse -Force (Join-Path $ServerDir 'data') (Join-Path $StagingDir 'data')
 Copy-Item -Recurse -Force $WebDist (Join-Path $StagingDir 'web')
+Copy-Item -Recurse -Force $AdminWebDist (Join-Path $StagingDir 'admin-web')
 
 foreach ($f in @('install-vm.sh', 'dts2d.service', 'dts2d.env.example', 'Caddyfile.example')) {
     $src = Join-Path $PSScriptRoot $f

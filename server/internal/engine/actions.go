@@ -84,6 +84,8 @@ func (w *SimWorld) resetWeaponRuntimeLocked(a *Actor, wepKey string) {
 	a.FireSlowLeft = 0
 	a.ReloadAmmoSlot = -1
 	a.PendingBurstHits = 0
+	a.BurstTracker = nil
+	a.BurstWaveSeq = 0
 	a.BurstTimer = 0
 	a.IsAtkCharging = false
 	a.AtkChargeElapsed = 0
@@ -416,6 +418,7 @@ func (w *SimWorld) finalizeMixConsumeAndGrantLocked(a *Actor, bagSlots []int, ch
 	}
 	if !a.IsBot && a.Player != nil {
 		a.Player.UsedCraft = true
+		a.RP = ApplyRPDelta(a.RP, -30)
 		switch chosen.Type {
 		case "synchro":
 			w.broadcastTypedNewsLocked("syncmix", "item", fmt.Sprintf("【同调合成】「%s」同调合成了「%s」！", a.Name, res.Name), "")
@@ -461,8 +464,13 @@ func consumeMixMaterialLocked(it *config.ItemSpec) {
 
 // UpgradeSkill is implemented in skills.go alongside UseSkill for the full 6-club skill tree.
 
-// BuyShopItem starts a 0.6s short channel to purchase an item from shop_catalog.
+// BuyShopItem starts a 0.6s short channel to purchase 1 item from shop_catalog.
 func (w *SimWorld) BuyShopItem(id uint64, itemIdx int) {
+	w.BuyShopItemQty(id, itemIdx, 1)
+}
+
+// BuyShopItemQty starts a 0.6s short channel to purchase quantity items from shop_catalog.
+func (w *SimWorld) BuyShopItemQty(id uint64, itemIdx, quantity int) {
 	w.mu.Lock()
 	defer w.mu.Unlock()
 	a, ok := w.actors[id]
@@ -482,19 +490,28 @@ func (w *SimWorld) BuyShopItem(id uint64, itemIdx int) {
 		return
 	}
 	entry := w.gd.Shops.Items[itemIdx]
-	if a.Money < entry.Price {
-		w.pushLog(id, "system", fmt.Sprintf("金钱不足，需要 %d 元（当前 %d 元）。", entry.Price, a.Money))
+	sample := entry.Item.Clone()
+	_ = sample.Compile()
+	mergeable := mergeFamilyForItem(&sample) != "" && sample.Stack > 0
+	qty, _, errMsg := JudgeShopPurchase(entry.Price, a.Money, quantity, mergeable)
+	if errMsg != "" {
+		w.pushLog(id, "system", errMsg)
 		return
+	}
+	lbl := fmt.Sprintf("购买「%s」", entry.Item.Name)
+	if qty > 1 {
+		lbl = fmt.Sprintf("购买「%s」×%d", entry.Item.Name, qty)
 	}
 	a.Channel = ChannelState{
 		Active:        true,
 		Kind:          "buy_shop",
-		Label:         fmt.Sprintf("购买「%s」", entry.Item.Name),
+		Label:         lbl,
 		TotalSec:      0.6,
 		LeftSec:       0.6,
 		MoveCancels:   true,
 		DamageCancels: true,
 		ItemIdx:       itemIdx,
+		Quantity:      qty,
 	}
 }
 
@@ -865,6 +882,7 @@ func (w *SimWorld) finishChannel(a *Actor) {
 						pa.Kills++
 						pa.Player.HasPlayerKill = true
 						w.recordPlayerPvPKillLocked(pa)
+						w.applyKillRPLocked(pa, a)
 						w.emitGameEventLocked(GameEvent{
 							Type:                 GameEventPlayerKill,
 							UserID:               pa.Player.UserID,
@@ -925,19 +943,59 @@ func (w *SimWorld) finishChannel(a *Actor) {
 			return
 		}
 		entry := w.gd.Shops.Items[ch.ItemIdx]
-		if a.Money < entry.Price {
+		sample := entry.Item.Clone()
+		_ = sample.Compile()
+		mergeable := mergeFamilyForItem(&sample) != "" && sample.Stack > 0
+		qty, totalPrice, errMsg := JudgeShopPurchase(entry.Price, a.Money, ch.Quantity, mergeable)
+		if errMsg != "" {
 			w.pushLog(a.ID, "system", "金钱不足，购买取消。")
 			return
 		}
-		a.Money -= entry.Price
-		bought := entry.Item.Clone()
-		_ = bought.Compile()
-		if destKind, slot, merged, totalStk := w.acquireItemLocked(a, bought); slot > 0 {
-			w.pushLog(a.ID, "loot", formatAcquireLog(fmt.Sprintf("完成购买 (-%d元)", entry.Price), bought.Name, destKind, slot, merged, totalStk))
+		a.Money -= totalPrice
+		if mergeable {
+			bought := sample.Clone()
+			bought.Stack *= qty
+			if destKind, slot, merged, totalStk := w.acquireItemLocked(a, bought); slot > 0 {
+				srcDesc := fmt.Sprintf("完成购买 (-%d元)", totalPrice)
+				if qty > 1 {
+					srcDesc = fmt.Sprintf("完成购买 ×%d (-%d元)", qty, totalPrice)
+				}
+				w.pushLog(a.ID, "loot", formatAcquireLog(srcDesc, bought.Name, destKind, slot, merged, totalStk))
+			} else {
+				gid := w.allocID()
+				w.addGroundItemLocked(z, &GroundItem{ID: gid, Item: bought, X: a.X, Y: a.Y, Tier: "ground"})
+				w.pushLog(a.ID, "loot", fmt.Sprintf("完成购买「%s」×%d（共 %d 份，-%d元），因包裹满掉落在地面。", bought.Name, qty, bought.Stack, totalPrice))
+			}
+			return
+		}
+		if qty == 1 {
+			bought := sample.Clone()
+			if destKind, slot, merged, totalStk := w.acquireItemLocked(a, bought); slot > 0 {
+				w.pushLog(a.ID, "loot", formatAcquireLog(fmt.Sprintf("完成购买 (-%d元)", totalPrice), bought.Name, destKind, slot, merged, totalStk))
+			} else {
+				gid := w.allocID()
+				w.addGroundItemLocked(z, &GroundItem{ID: gid, Item: bought, X: a.X, Y: a.Y, Tier: "ground"})
+				w.pushLog(a.ID, "loot", fmt.Sprintf("完成购买「%s」(-%d元)，因包裹满掉落在地面。", bought.Name, totalPrice))
+			}
+			return
+		}
+		bagged, dropped := 0, 0
+		for i := 0; i < qty; i++ {
+			bought := sample.Clone()
+			if _, slot, _, _ := w.acquireItemLocked(a, bought); slot > 0 {
+				bagged++
+			} else {
+				gid := w.allocID()
+				w.addGroundItemLocked(z, &GroundItem{ID: gid, Item: bought, X: a.X, Y: a.Y, Tier: "ground"})
+				dropped++
+			}
+		}
+		if dropped == 0 {
+			w.pushLog(a.ID, "loot", fmt.Sprintf("完成购买「%s」×%d (-%d元)，已全部放入背包或装备。", sample.Name, qty, totalPrice))
+		} else if bagged == 0 {
+			w.pushLog(a.ID, "loot", fmt.Sprintf("完成购买「%s」×%d (-%d元)，因包裹满全部掉落在地面。", sample.Name, qty, totalPrice))
 		} else {
-			gid := w.allocID()
-			w.addGroundItemLocked(z, &GroundItem{ID: gid, Item: bought, X: a.X, Y: a.Y, Tier: "ground"})
-			w.pushLog(a.ID, "loot", fmt.Sprintf("完成购买「%s」(-%d元)，因包裹满掉落在地面。", bought.Name, entry.Price))
+			w.pushLog(a.ID, "loot", fmt.Sprintf("完成购买「%s」×%d (-%d元)，%d 件放入背包，%d 件因包裹满掉落在地面。", sample.Name, qty, totalPrice, bagged, dropped))
 		}
 
 	case "loot_corpse":

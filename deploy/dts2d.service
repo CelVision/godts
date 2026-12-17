@@ -9,8 +9,9 @@ User=dts2d
 Group=dts2d
 WorkingDirectory=/opt/dts2d
 Environment=DTS2D_ADDR=127.0.0.1:8080
+Environment=DTS2D_ADMIN_ADDR=127.0.0.1:9090
 EnvironmentFile=-/opt/dts2d/dts2d.env
-ExecStart=/opt/dts2d/dts2d-server -addr ${DTS2D_ADDR} -data /opt/dts2d/data -db /opt/dts2d/dts2d.db -web-dir /opt/dts2d/web -img-dir /opt/dts2d/web/img
+ExecStart=/opt/dts2d/dts2d-server -addr ${DTS2D_ADDR} -admin-addr ${DTS2D_ADMIN_ADDR} -data /opt/dts2d/data -db /opt/dts2d/dts2d.db -web-dir /opt/dts2d/web -admin-web-dir /opt/dts2d/admin-web -img-dir /opt/dts2d/web/img
 Restart=always
 RestartSec=3
 LimitNOFILE=65535

@@ -152,6 +152,15 @@ func (w *SimWorld) UseBagSlotWithTarget(id uint64, hotbarSlot int, targetSlot in
 	case config.BehaviorStoryPoemOfRuin:
 		w.usePoemOfRuinLocked(a, hotbarSlot, itemPtr)
 
+	case config.BehaviorUtilDeathNote:
+		w.pushLog(id, "system", fmt.Sprintf("请在弹出的「%s」界面中填写目标姓名、性别、头像与死因。", it.Name))
+
+	case config.BehaviorStoryChaos:
+		w.useChaosLocked(a, hotbarSlot, itemPtr)
+
+	case config.BehaviorEndingGameOver:
+		w.useGameOverLocked(a, hotbarSlot, itemPtr)
+
 	case config.BehaviorFireseedData:
 		w.useFireseedDataLocked(a, hotbarSlot, itemPtr)
 
@@ -751,7 +760,10 @@ func (w *SimWorld) useRenameEquipLocked(a *Actor, hotbarSlot int, tagItem *confi
 		clean = string(runes[:24])
 	}
 	switch clean {
-	case "琉璃血", "社员专用的ID卡", "游戏解除钥匙", "冰炎钥匙·炎", "冰炎钥匙·冰":
+	case "琉璃血", "社员专用的ID卡", "游戏解除钥匙", "冰炎钥匙·炎", "冰炎钥匙·冰",
+		"■DeathNote■", "四面亲手制作的■DeathNote■",
+		"『C.H.A.O.S』", "『T.E.R.R.A』", "『A.Q.U.A』", "『V.E.N.T.U.S』",
+		"『G.A.M.E.O.V.E.R』", "『S.C.R.A.P』", "黑色发卡":
 		consumeOneItemStack(w, a, hotbarSlot, tagItem)
 		if clean == "社员专用的ID卡" {
 			w.pushLog(a.ID, "combat", "呵呵，你知道的太少了。你头晕脑胀地躺到了地上，失去了意识……")
@@ -806,7 +818,8 @@ func (w *SimWorld) usePoisonLocked(a *Actor, hotbarSlot int, poison *config.Item
 	foodPtr.Meta = fmt.Sprintf("poisoner:%d:%s", a.ID, a.Name)
 	_ = foodPtr.Compile()
 	consumeOneItemStack(w, a, hotbarSlot, poison)
-	w.pushLog(a.ID, "loot", fmt.Sprintf("小心翼翼地将「%s」掺入了 [%d]「%s」中（类别已变为 %s）。", poison.Name, targetBagSlot, foodPtr.Name, foodPtr.Kind))
+	a.RP = ApplyRPDelta(a.RP, 30)
+	w.pushLog(a.ID, "loot", fmt.Sprintf("小心翼翼地将「%s」掺入了 [%d]「%s」中（类别已变为 %s，RP +30）。", poison.Name, targetBagSlot, foodPtr.Name, foodPtr.Kind))
 }
 
 func (w *SimWorld) useRadarLocked(a *Actor, hotbarSlot int, radar *config.ItemSpec) {
@@ -1373,6 +1386,10 @@ func (w *SimWorld) useCorpseSweepLocked(a *Actor, hotbarSlot int, fish *config.I
 		}
 	}
 	consumeOneItemStack(w, a, hotbarSlot, fish)
+	if cleared > 0 {
+		rpGain := minInt(5, cleared) * 10
+		a.RP = ApplyRPDelta(a.RP, rpGain)
+	}
 	w.pushLog(a.ID, "loot", fmt.Sprintf("使用了「%s」，一阵怪风吹走了战场上的 %d 具尸体！", fishName, cleared))
 	w.broadcastTypedNewsLocked("corpseclear", "item", fmt.Sprintf("【清理战场】「%s」使用了「%s」，%d 具尸体被吸走了！", a.Name, fishName, cleared), "")
 	if !a.IsBot && a.Player != nil {

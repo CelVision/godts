@@ -11,7 +11,8 @@ WORKDIR /app/backend
 COPY backend/composer.json backend/composer.lock ./
 RUN composer install --no-dev --no-scripts --no-autoloader --ignore-platform-req=ext-pdo_mysql
 
-FROM php:8.1-fpm
+# Archived legacy PHP runtime reference (inactive in production; pinned >= 8.3.36 for PHP2Shell CVE-2026-109618 / CVE-2026-109619)
+FROM php:8.3.36-fpm
 RUN docker-php-ext-install mysqli pdo_mysql sockets
 
 WORKDIR /mnt/dts

@@ -49,17 +49,13 @@ func (w *SimWorld) spendAttackStaminaLocked(a *Actor, wepKey string, prof config
 	return fatigueMult, wfSpFactor
 }
 
-func (w *SimWorld) maybeQueueMultiHitLocked(a *Actor, wepKey string) {
+func (w *SimWorld) prepareMultiHitBurstLocked(a *Actor, wepKey string, postInitialStackCap int) (*BurstTracker, int) {
 	if a == nil || a.PendingBurstHits > 0 {
-		return
+		return nil, 0
 	}
 	wep := a.Equipment["weapon"]
-	if wep == nil {
-		return
-	}
-	prof := w.weaponProfileForActor(a)
-	if !hasFlagToken(wep.Flags, "r") {
-		return
+	if wep == nil || !hasFlagToken(wep.Flags, "r") {
+		return nil, 0
 	}
 	pk := profKeyForWeapon(wepKey)
 	skill := a.Proficiencies[pk]
@@ -71,22 +67,36 @@ func (w *SimWorld) maybeQueueMultiHitLocked(a *Actor, wepKey string) {
 	if (wepKey == "WG" || wepKey == "WJ") && extra > a.MagAmmo {
 		extra = a.MagAmmo
 	}
-	if (wepKey == "WF" || wepKey == "WC") && wep.Stack > 0 && extra > wep.Stack {
-		extra = wep.Stack
+	if (wepKey == "WF" || wepKey == "WC") && wep.Stack > 0 && extra > postInitialStackCap {
+		extra = postInitialStackCap
 	}
-	if extra > 0 {
-		interval := prof.BurstIntervalSec
-		if interval <= 0 {
-			interval = 0.08
-		}
-		a.PendingBurstHits = extra
-		a.BurstTimer = interval
-		a.BurstAimYaw = a.AimYaw
-		a.BurstWepKey = wepKey
-		a.BurstDelivery = prof.Delivery
-		a.BurstWepClass = prof.WeaponClass
-		a.BurstRangeM = a.AimDistM
+	if extra <= 0 {
+		return nil, 0
 	}
+	return &BurstTracker{ID: w.allocID(), MaxHits: 1 + extra}, extra
+}
+
+func (w *SimWorld) queueMultiHitFollowupsLocked(a *Actor, wepKey string, burst *BurstTracker, extra int, armedSkill string, fatigueMult, wfSpFactor float64) {
+	if a == nil || a.PendingBurstHits > 0 || burst == nil || extra <= 0 {
+		return
+	}
+	prof := w.weaponProfileForActor(a)
+	interval := prof.BurstIntervalSec
+	if interval <= 0 {
+		interval = 0.08
+	}
+	a.PendingBurstHits = extra
+	a.BurstTimer = interval
+	a.BurstAimYaw = a.AimYaw
+	a.BurstWepKey = wepKey
+	a.BurstDelivery = prof.Delivery
+	a.BurstWepClass = prof.WeaponClass
+	a.BurstRangeM = a.AimDistM
+	a.BurstArmedSkill = armedSkill
+	a.BurstTracker = burst
+	a.BurstWaveSeq = 0
+	a.BurstFatigueMult = fatigueMult
+	a.BurstWfSpFactor = wfSpFactor
 }
 
 func (w *SimWorld) gunSkillModifiersLocked(a *Actor, armedSkill string) (spreadMult, rangeBonus, speedMult float64, pierceObs bool, pierceTargets int) {
@@ -172,6 +182,8 @@ func (w *SimWorld) fireBurstFollowupLocked(z *MapZone, a *Actor) {
 	}
 	if w.equippedWeaponKey(a) != wepKey {
 		a.PendingBurstHits = 0
+		a.BurstTracker = nil
+		a.BurstWaveSeq = 0
 		return
 	}
 	prof := w.weaponProfileForActor(a)
@@ -183,6 +195,12 @@ func (w *SimWorld) fireBurstFollowupLocked(z *MapZone, a *Actor) {
 		}
 	}
 	hitRatio := w.ComputeHitRatio(a, wepKey)
+	baseFatigue := a.BurstFatigueMult
+	if baseFatigue <= 0 {
+		baseFatigue = 1.0
+	}
+	burst := a.BurstTracker
+	waveSeq := a.BurstWaveSeq
 	switch wepKey {
 	case "WK", "WP", "WN":
 		a.FireSlowLeft = 0.50
@@ -194,10 +212,13 @@ func (w *SimWorld) fireBurstFollowupLocked(z *MapZone, a *Actor) {
 		}
 		w.performMeleeGeometryLocked(z, a, shape, wepKey, prof.WeaponClass, "", 0, rngM, prof.WidthM, arcDeg, CombatOpts{
 			WeaponKey:      wepKey,
-			DmgMult:        0.78,
+			DmgMult:        baseFatigue,
 			SourceLabel:    "连击追击",
 			AllowMeleeWear: wepKey == "WK" || wepKey == "WP",
 			SkipMultiHit:   true,
+			ArmedSkill:     a.BurstArmedSkill,
+			Burst:          burst,
+			BurstWave:      waveSeq,
 		}, 0)
 		if n := len(z.Slashes); n > 0 {
 			z.Slashes[n-1].ComboStep = ((a.ComboStep + a.PendingBurstHits) % 3) + 1
@@ -205,28 +226,34 @@ func (w *SimWorld) fireBurstFollowupLocked(z *MapZone, a *Actor) {
 	case "WF":
 		a.FireSlowLeft = 0.50
 		matched := w.isClubWeaponMatched(a)
-		fatigueMult := 1.0
-		if matched && a.SP < 5 {
+		fatigueMult := baseFatigue
+		if matched && a.SP < 5 && fatigueMult > 0.55 {
 			fatigueMult = 0.55
 		}
-		w.deliverWFAttackLocked(z, a, prof, hitRatio, 0.72*fatigueMult, 0.85, a.BurstArmedSkill, true)
+		wfFactor := a.BurstWfSpFactor
+		if wfFactor <= 0 {
+			wfFactor = 0.85
+		}
+		w.deliverWFAttackLocked(z, a, prof, hitRatio, fatigueMult, wfFactor, a.BurstArmedSkill, true, burst, waveSeq)
 		w.consumeWeaponStackOnAttackLocked(a)
 	case "WG", "WJ":
 		w.syncActorGunStateLocked(a)
 		if a.MagAmmo <= 0 || a.ReloadLeft > 0 {
 			a.PendingBurstHits = 0
+			a.BurstTracker = nil
+			a.BurstWaveSeq = 0
 			return
 		}
 		w.consumeGunAmmoLocked(a, 1)
 		a.FireSlowLeft = 0.50
-		fatigueMult := 1.0
-		if !a.IsBot && prof.StaminaCost > 0 && a.SP < prof.StaminaCost {
+		fatigueMult := baseFatigue
+		if !a.IsBot && prof.StaminaCost > 0 && a.SP < prof.StaminaCost && fatigueMult > 0.55 {
 			fatigueMult = 0.55
 		}
 		_, rangeBonus, _, _, _ := w.gunSkillModifiersLocked(a, a.BurstArmedSkill)
 		origYaw := a.AimYaw
 		a.AimYaw = w.rollGunAimYawLocked(a, wepKey, prof, a.BurstArmedSkill)
-		w.deliverGunSubclassLocked(z, a, prof, wepKey, 0.75*fatigueMult, prof.RangeM+rangeBonus, a.BurstArmedSkill, true)
+		w.deliverGunSubclassLocked(z, a, prof, wepKey, fatigueMult, prof.RangeM+rangeBonus, a.BurstArmedSkill, true, burst, waveSeq)
 		a.AimYaw = origYaw
 		rule := gunAmmoRuleForItem(a.Equipment["weapon"])
 		if a.MagAmmo == 0 && rule.CanReload && (a.IsBot || w.findCompatibleAmmoSlot(a, a.Equipment["weapon"]) >= 0) {
@@ -259,12 +286,18 @@ func (w *SimWorld) fireBurstFollowupLocked(z *MapZone, a *Actor) {
 			}
 			scaled := clampFloat(dist*scale, 1.8, prof.RangeM)
 			w.markBushAttackRevealLocked(z, a)
-			w.spawnLobbedProjectileEx(z, a, throwYaw, prof.ProjectileMps, scaled, rad, "WC", 0.75, homing, a.BurstArmedSkill)
+			if p := w.spawnLobbedProjectileEx(z, a, throwYaw, prof.ProjectileMps, scaled, rad, "WC", baseFatigue, homing, a.BurstArmedSkill); p != nil {
+				p.Burst = burst
+				p.BurstWave = waveSeq
+			}
 		} else {
 			sx := WrapCoord(a.X+math.Cos(throwYaw)*(ActorRadius+0.25), MapSize)
 			sy := WrapCoord(a.Y+math.Sin(throwYaw)*(ActorRadius+0.25), MapSize)
 			w.markBushAttackRevealLocked(z, a)
-			w.spawnStyledProjectileLocked(z, a, "thrown", sx, sy, throwYaw, prof.ProjectileMps, prof.RangeM, math.Max(0.40, prof.WidthM*0.5), "WC", 0.75, 0, 1.0, a.BurstArmedSkill, "thrown", "", "", "#fde047", nil, true, 0, nil)
+			if p := w.spawnStyledProjectileLocked(z, a, "thrown", sx, sy, throwYaw, prof.ProjectileMps, prof.RangeM, math.Max(0.40, prof.WidthM*0.5), "WC", baseFatigue, 0, 1.0, a.BurstArmedSkill, "thrown", "", "", "#fde047", nil, true, 0, nil); p != nil {
+				p.Burst = burst
+				p.BurstWave = waveSeq
+			}
 		}
 		w.consumeWeaponStackOnAttackLocked(a)
 	}
@@ -307,14 +340,17 @@ func (w *SimWorld) triggerAttack(z *MapZone, a *Actor) {
 		if prof.Delivery == "melee_rect" {
 			shape = "rect"
 		}
+		burst, extra := w.prepareMultiHitBurstLocked(a, wepKey, 0)
 		w.performMeleeGeometryLocked(z, a, shape, "WK", prof.WeaponClass, "", 0, rngM, prof.WidthM, arcDeg, CombatOpts{
 			WeaponKey:      "WK",
 			DmgMult:        mult,
 			SourceLabel:    "斩击",
 			AllowMeleeWear: true,
 			ArmedSkill:     armedSkill,
+			Burst:          burst,
+			BurstWave:      0,
 		}, 0)
-		w.maybeQueueMultiHitLocked(a, wepKey)
+		w.queueMultiHitFollowupsLocked(a, wepKey, burst, extra, armedSkill, fatigueMult, 1.0)
 	case "WP", "WN":
 		if wepKey == "WP" && prof.ChargeMaxSec > 0 && !a.IsBot {
 			if armedSkill != "" {
@@ -339,10 +375,15 @@ func (w *SimWorld) triggerAttack(z *MapZone, a *Actor) {
 		if matched && a.ClubID == 9 && a.SP < int(prof.StaminaCost) {
 			fatigueMult = 0.65
 		}
-		w.deliverWFAttackLocked(z, a, prof, hitRatio, fatigueMult, wfSpFactor, armedSkill, false)
+		wepWF := a.Equipment["weapon"]
+		postInitialWF := 0
+		if wepWF != nil && wepWF.Stack > 1 {
+			postInitialWF = wepWF.Stack - 1
+		}
+		burstWF, extraWF := w.prepareMultiHitBurstLocked(a, wepKey, postInitialWF)
+		w.deliverWFAttackLocked(z, a, prof, hitRatio, fatigueMult, wfSpFactor, armedSkill, false, burstWF, 0)
 		w.consumeWeaponStackOnAttackLocked(a)
-		a.BurstArmedSkill = armedSkill
-		w.maybeQueueMultiHitLocked(a, wepKey)
+		w.queueMultiHitFollowupsLocked(a, wepKey, burstWF, extraWF, armedSkill, fatigueMult, wfSpFactor)
 	case "WC": // WC: Guided lobbed throw (release distance)
 		maxR := prof.RangeM
 		if matched && a.ClubID == 3 {
@@ -400,13 +441,13 @@ func (w *SimWorld) triggerAttack(z *MapZone, a *Actor) {
 		_, rangeBonus, speedMult, pierceObs, pierceTargets := w.gunSkillModifiersLocked(a, armedSkill)
 		effRange := prof.RangeM + rangeBonus
 		effSpeed := prof.ProjectileMps * speedMult
+		burstGun, extraGun := w.prepareMultiHitBurstLocked(a, wepKey, 0)
 		if prof.Delivery != "" && prof.Delivery != "proj_flat" {
 			origYaw := a.AimYaw
 			a.AimYaw = shotYaw
-			w.deliverGunSubclassLocked(z, a, prof, wepKey, fatigueMult, effRange, armedSkill, false)
+			w.deliverGunSubclassLocked(z, a, prof, wepKey, fatigueMult, effRange, armedSkill, false, burstGun, 0)
 			a.AimYaw = origYaw
-			a.BurstArmedSkill = armedSkill
-			w.maybeQueueMultiHitLocked(a, wepKey)
+			w.queueMultiHitFollowupsLocked(a, wepKey, burstGun, extraGun, armedSkill, fatigueMult, 1.0)
 			if a.MagAmmo == 0 && rule.CanReload && (a.IsBot || w.findCompatibleAmmoSlot(a, wep) >= 0) {
 				w.startReloadLocked(a, -1)
 			}
@@ -417,13 +458,17 @@ func (w *SimWorld) triggerAttack(z *MapZone, a *Actor) {
 			DmgMult:     fatigueMult,
 			SourceLabel: "射击",
 			ArmedSkill:  armedSkill,
+			Burst:       burstGun,
+			BurstWave:   0,
 		}
 		if pierceTargets > 0 || !w.tryLagCompBulletHit(z, a, shotYaw, effSpeed, effRange, opts) {
-			w.spawnProjectileEx(z, a, "bullet", shotYaw, effSpeed, effRange, wepKey, fatigueMult, 0, 0, "", 0, armedSkill, pierceObs, pierceTargets)
+			if p := w.spawnProjectileEx(z, a, "bullet", shotYaw, effSpeed, effRange, wepKey, fatigueMult, 0, 0, "", 0, armedSkill, pierceObs, pierceTargets); p != nil {
+				p.Burst = burstGun
+				p.BurstWave = 0
+			}
 		}
 		z.SoundPings = append(z.SoundPings, SoundPing{ID: w.allocID(), Kind: "gunshot", X: a.X, Y: a.Y, TTL: 1.8})
-		a.BurstArmedSkill = armedSkill
-		w.maybeQueueMultiHitLocked(a, wepKey)
+		w.queueMultiHitFollowupsLocked(a, wepKey, burstGun, extraGun, armedSkill, fatigueMult, 1.0)
 		if a.MagAmmo == 0 && rule.CanReload && (a.IsBot || w.findCompatibleAmmoSlot(a, wep) >= 0) {
 			w.startReloadLocked(a, -1)
 		}
@@ -570,15 +615,18 @@ func (w *SimWorld) finishDelayedAttack(z *MapZone, a *Actor) {
 	a.PendingAtkSkill = ""
 	rngM := prof.RangeM * (0.80 + 0.20*hitRatio)
 	arcDeg := prof.ArcDeg * (0.75 + 0.25*hitRatio)
+	burstWP, extraWP := w.prepareMultiHitBurstLocked(a, wepKey, 0)
 	w.performMeleeGeometryLocked(z, a, "sector", wepKey, prof.WeaponClass, "", 0, rngM, prof.WidthM, arcDeg, CombatOpts{
 		WeaponKey:      wepKey,
 		DmgMult:        dmgMult,
 		SourceLabel:    srcLabel,
 		AllowMeleeWear: wepKey == "WP",
 		ArmedSkill:     armedSkill,
+		Burst:          burstWP,
+		BurstWave:      0,
 	}, stun)
 	if isStun && len(z.Slashes) > 0 {
 		z.Slashes[len(z.Slashes)-1].ComboStep = 3
 	}
-	w.maybeQueueMultiHitLocked(a, wepKey)
+	w.queueMultiHitFollowupsLocked(a, wepKey, burstWP, extraWP, armedSkill, fatigueMult, 1.0)
 }

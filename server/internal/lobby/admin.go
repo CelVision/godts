@@ -15,13 +15,17 @@ import (
 )
 
 func (s *Server) requireAdmin(w http.ResponseWriter, r *http.Request) (*store.User, bool) {
-	user, err := s.Auth.ExtractUser(r)
-	if err != nil {
-		writeError(w, http.StatusUnauthorized, "需要登录后访问管理员接口")
+	if s.Auth == nil {
+		writeError(w, http.StatusServiceUnavailable, "auth unavailable")
 		return nil, false
 	}
-	if user.Role != "admin" {
-		writeError(w, http.StatusForbidden, "权限不足：仅管理员可执行此操作")
+	user, _, err := s.Auth.ExtractAdminUser(r)
+	if err != nil {
+		if strings.Contains(err.Error(), "admin role required") {
+			writeError(w, http.StatusForbidden, "权限不足：仅管理员可执行此操作")
+			return nil, false
+		}
+		writeError(w, http.StatusUnauthorized, "需要登录管理后台令牌后访问管理员接口")
 		return nil, false
 	}
 	return user, true
@@ -57,7 +61,8 @@ func (s *Server) handleAdminNotice(w http.ResponseWriter, r *http.Request) {
 		writeError(w, http.StatusMethodNotAllowed, "method not allowed")
 		return
 	}
-	if _, ok := s.requireAdmin(w, r); !ok {
+	admin, ok := s.requireAdmin(w, r)
+	if !ok {
 		return
 	}
 	var req struct {
@@ -68,12 +73,54 @@ func (s *Server) handleAdminNotice(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 	notice := s.Rooms.SetAdminNotice(req.Text)
+	s.recordAdminAudit(r, admin, "notice.update", "global", struct {
+		Text string `json:"text"`
+	}{Text: notice}, "ok")
 	writeJSON(w, http.StatusOK, protocol.AdminNoticeResponse{AdminNotice: notice})
+}
+
+func (s *Server) handleAdminCreateRoom(w http.ResponseWriter, r *http.Request) {
+	if r.Method != http.MethodPost {
+		writeError(w, http.StatusMethodNotAllowed, "method not allowed")
+		return
+	}
+	admin, ok := s.requireAdmin(w, r)
+	if !ok {
+		return
+	}
+	var req struct {
+		Name string `json:"name"`
+		Mode string `json:"mode"`
+	}
+	if err := json.NewDecoder(r.Body).Decode(&req); err != nil {
+		writeError(w, http.StatusBadRequest, "请求格式错误")
+		return
+	}
+	mode := strings.TrimSpace(req.Mode)
+	if mode != "demo" {
+		mode = "quick"
+	}
+	room, err := s.Rooms.CreateRoomWithOwner(req.Name, mode, admin.DisplayName, admin.ID, true)
+	if errors.Is(err, engine.ErrTooManyRooms) {
+		writeError(w, http.StatusBadRequest, "已达到最大同时开启房间数上限")
+		return
+	}
+	if err != nil {
+		writeError(w, http.StatusInternalServerError, "创建房间失败")
+		return
+	}
+	sum := room.Summary()
+	s.recordAdminAudit(r, admin, "room.create", sum.ID, struct {
+		Name string `json:"name"`
+		Mode string `json:"mode"`
+	}{Name: sum.Name, Mode: sum.Mode}, "ok")
+	writeJSON(w, http.StatusCreated, protocol.RoomEnvelope[engine.RoomSummary]{Room: sum})
 }
 
 // handleAdminRoomDispatch routes /api/admin/rooms/{id}/advance, /reset, and DELETE /api/admin/rooms/{id}.
 func (s *Server) handleAdminRoomDispatch(w http.ResponseWriter, r *http.Request) {
-	if _, ok := s.requireAdmin(w, r); !ok {
+	admin, ok := s.requireAdmin(w, r)
+	if !ok {
 		return
 	}
 	rest := strings.TrimPrefix(r.URL.Path, "/api/admin/rooms/")
@@ -96,6 +143,7 @@ func (s *Server) handleAdminRoomDispatch(w http.ResponseWriter, r *http.Request)
 		case err != nil:
 			writeError(w, http.StatusInternalServerError, err.Error())
 		default:
+			s.recordAdminAudit(r, admin, "room.delete", roomID, nil, "ok")
 			writeJSON(w, http.StatusOK, protocol.DeletedResponse[string]{Deleted: roomID})
 		}
 		return
@@ -144,6 +192,11 @@ func (s *Server) handleAdminRoomDispatch(w http.ResponseWriter, r *http.Request)
 				writeError(w, http.StatusBadRequest, err.Error())
 				return
 			}
+			s.recordAdminAudit(r, admin, "room.grant_item", roomID, struct {
+				ActorID    uint64 `json:"actorId"`
+				TemplateID string `json:"templateId"`
+				Delivery   string `json:"delivery"`
+			}{ActorID: req.ActorID, TemplateID: granted.TemplateID, Delivery: delivery}, "ok")
 			writeJSON(w, http.StatusOK, protocol.AdminGrantItemResponse{
 				Granted:  granted,
 				Delivery: delivery,
@@ -170,6 +223,7 @@ func (s *Server) handleAdminRoomDispatch(w http.ResponseWriter, r *http.Request)
 			writeError(w, http.StatusInternalServerError, err.Error())
 			return
 		}
+		s.recordAdminAudit(r, admin, "room."+action, roomID, nil, "ok")
 		rm, _ := s.Rooms.GetRoom(roomID)
 		writeJSON(w, http.StatusOK, protocol.RoomEnvelope[engine.RoomSummary]{Room: rm.Summary()})
 		return
@@ -178,14 +232,15 @@ func (s *Server) handleAdminRoomDispatch(w http.ResponseWriter, r *http.Request)
 	writeError(w, http.StatusMethodNotAllowed, "method not allowed")
 }
 
-// handleAdminUserDispatch handles POST /api/admin/users/{id}/role.
+// handleAdminUserDispatch handles POST /api/admin/users/{id}/{role,credits,password}.
 func (s *Server) handleAdminUserDispatch(w http.ResponseWriter, r *http.Request) {
-	if _, ok := s.requireAdmin(w, r); !ok {
+	admin, ok := s.requireAdmin(w, r)
+	if !ok {
 		return
 	}
 	rest := strings.TrimPrefix(r.URL.Path, "/api/admin/users/")
 	parts := strings.Split(strings.Trim(rest, "/"), "/")
-	if len(parts) != 2 || parts[1] != "role" || r.Method != http.MethodPost {
+	if len(parts) != 2 || r.Method != http.MethodPost {
 		writeError(w, http.StatusNotFound, "未知用户管理路由")
 		return
 	}
@@ -194,48 +249,131 @@ func (s *Server) handleAdminUserDispatch(w http.ResponseWriter, r *http.Request)
 		writeError(w, http.StatusBadRequest, "无效用户 ID")
 		return
 	}
-	var req struct {
-		Role string `json:"role"`
-	}
-	if err := json.NewDecoder(r.Body).Decode(&req); err != nil {
-		writeError(w, http.StatusBadRequest, "请求格式错误")
-		return
-	}
-	if req.Role != "admin" && req.Role != "player" {
-		writeError(w, http.StatusBadRequest, "role 必须为 admin 或 player")
-		return
-	}
 
-	if req.Role == "player" {
-		users, err := s.Store.ListUsers(r.Context())
-		if err == nil {
-			adminCnt := 0
-			targetIsAdmin := false
-			for _, u := range users {
-				if u.Role == "admin" {
-					adminCnt++
-					if u.ID == targetID {
-						targetIsAdmin = true
+	switch parts[1] {
+	case "role":
+		var req struct {
+			Role string `json:"role"`
+		}
+		if err := json.NewDecoder(r.Body).Decode(&req); err != nil {
+			writeError(w, http.StatusBadRequest, "请求格式错误")
+			return
+		}
+		if req.Role != "admin" && req.Role != "player" {
+			writeError(w, http.StatusBadRequest, "role 必须为 admin 或 player")
+			return
+		}
+
+		if req.Role == "player" {
+			users, err := s.Store.ListUsers(r.Context())
+			if err == nil {
+				adminCnt := 0
+				targetIsAdmin := false
+				for _, u := range users {
+					if u.Role == "admin" {
+						adminCnt++
+						if u.ID == targetID {
+							targetIsAdmin = true
+						}
 					}
 				}
-			}
-			if targetIsAdmin && adminCnt <= 1 {
-				writeError(w, http.StatusBadRequest, "不能降级最后一位管理员")
-				return
+				if targetIsAdmin && adminCnt <= 1 {
+					writeError(w, http.StatusBadRequest, "不能降级最后一位管理员")
+					return
+				}
 			}
 		}
-	}
 
-	if err := s.Store.UpdateUserRole(r.Context(), targetID, req.Role); err != nil {
-		writeError(w, http.StatusInternalServerError, "更新角色失败")
-		return
+		if err := s.Store.UpdateUserRole(r.Context(), targetID, req.Role); err != nil {
+			writeError(w, http.StatusInternalServerError, "更新角色失败")
+			return
+		}
+		updated, err := s.Store.GetUserByID(r.Context(), targetID)
+		if err != nil {
+			writeError(w, http.StatusNotFound, "用户不存在")
+			return
+		}
+		s.recordAdminAudit(r, admin, "user.role", updated.Username, struct {
+			UserID int64  `json:"userId"`
+			Role   string `json:"role"`
+		}{UserID: targetID, Role: req.Role}, "ok")
+		writeJSON(w, http.StatusOK, protocol.AdminUserResponse[*store.User]{User: updated})
+
+	case "credits":
+		var req struct {
+			DeltaCredits  int    `json:"deltaCredits"`
+			DeltaCredits2 int    `json:"deltaCredits2"`
+			Note          string `json:"note"`
+		}
+		if err := json.NewDecoder(r.Body).Decode(&req); err != nil {
+			writeError(w, http.StatusBadRequest, "请求格式错误")
+			return
+		}
+		if req.DeltaCredits == 0 && req.DeltaCredits2 == 0 {
+			writeError(w, http.StatusBadRequest, "积分或切糕变动值不能全为 0")
+			return
+		}
+		if _, err := s.Store.GetUserByID(r.Context(), targetID); err != nil {
+			writeError(w, http.StatusNotFound, "用户不存在")
+			return
+		}
+		if _, _, err := s.Store.AddUserCredits(r.Context(), targetID, req.DeltaCredits, req.DeltaCredits2); err != nil {
+			writeError(w, http.StatusInternalServerError, "调整余额失败")
+			return
+		}
+		note := strings.TrimSpace(req.Note)
+		if note == "" {
+			note = "admin:" + admin.Username
+		}
+		_ = s.Store.AddUserRewardLog(r.Context(), store.UserRewardLog{
+			UserID:        targetID,
+			Kind:          "admin_adjust",
+			DeltaCredits:  req.DeltaCredits,
+			DeltaCredits2: req.DeltaCredits2,
+			Note:          note,
+		})
+		updated, err := s.Store.GetUserByID(r.Context(), targetID)
+		if err != nil {
+			writeError(w, http.StatusInternalServerError, "读取用户失败")
+			return
+		}
+		s.recordAdminAudit(r, admin, "user.credits", updated.Username, req, "ok")
+		writeJSON(w, http.StatusOK, protocol.AdminUserCreditsResponse[*store.User]{
+			User:          updated,
+			DeltaCredits:  req.DeltaCredits,
+			DeltaCredits2: req.DeltaCredits2,
+		})
+
+	case "password":
+		var req struct {
+			NewPassword string `json:"newPassword"`
+		}
+		if err := json.NewDecoder(r.Body).Decode(&req); err != nil {
+			writeError(w, http.StatusBadRequest, "请求格式错误")
+			return
+		}
+		if len(req.NewPassword) < 6 || len(req.NewPassword) > 72 {
+			writeError(w, http.StatusBadRequest, "新密码长度需在 6~72 位之间")
+			return
+		}
+		hash, err := HashPassword(req.NewPassword)
+		if err != nil {
+			writeError(w, http.StatusInternalServerError, "密码加密失败")
+			return
+		}
+		if err := s.Store.AdminResetUserPassword(r.Context(), targetID, hash); err != nil {
+			writeError(w, http.StatusNotFound, "用户不存在或重置失败")
+			return
+		}
+		s.recordAdminAudit(r, admin, "user.password_reset", strconv.FormatInt(targetID, 10), nil, "ok")
+		writeJSON(w, http.StatusOK, protocol.AdminUserPasswordResponse{
+			UserID:  targetID,
+			Updated: true,
+		})
+
+	default:
+		writeError(w, http.StatusNotFound, "未知用户管理路由")
 	}
-	updated, err := s.Store.GetUserByID(r.Context(), targetID)
-	if err != nil {
-		writeError(w, http.StatusNotFound, "用户不存在")
-		return
-	}
-	writeJSON(w, http.StatusOK, protocol.AdminUserResponse[*store.User]{User: updated})
 }
 
 type adminCatalogItemEntry struct {
@@ -246,7 +384,8 @@ type adminCatalogItemEntry struct {
 
 // handleAdminCatalogDispatch handles /api/admin/catalog/{items,health,validate,reload}.
 func (s *Server) handleAdminCatalogDispatch(w http.ResponseWriter, r *http.Request) {
-	if _, ok := s.requireAdmin(w, r); !ok {
+	admin, ok := s.requireAdmin(w, r)
+	if !ok {
 		return
 	}
 	action := strings.Trim(strings.TrimPrefix(r.URL.Path, "/api/admin/catalog/"), "/")
@@ -385,6 +524,7 @@ func (s *Server) handleAdminCatalogDispatch(w http.ResponseWriter, r *http.Reque
 		if s.Rooms != nil {
 			s.Rooms.SetGameData(next)
 		}
+		s.recordAdminAudit(r, admin, "catalog.reload", "server/data", next.Health, "ok")
 		writeJSON(w, http.StatusOK, protocol.AdminCatalogReloadResponse{Reloaded: true, Health: next.Health})
 
 	default:

@@ -11,9 +11,10 @@ import {
 import {
   getBiomeForMap,
   getOrLoadPortrait,
-  isDirectionalWeaponIcon,
+  getWeaponSpriteMeta,
   loadArenaTextures,
   resolveItemIconKey,
+  resolveSwingWeaponIconKey,
   resolveSwingWeaponTexture,
   type BiomeId,
   type SpriteRegistry,
@@ -133,13 +134,23 @@ export class ArenaRenderer {
     smoothed: SmoothedPos;
     history: Array<{ tick: number; x: number; y: number }>;
     lastSampleTick: number;
+    moveYaw: number;
+    moveIdleSec: number;
   }>();
   private itemNodes = new Map<number, {
     root: Container;
     aura: Graphics;
     sprite: Sprite | null;
     label: Text;
-    directional: boolean;
+    groundRotation: number;
+  }>();
+  private projInterp = new Map<number, {
+    snapTick: number;
+    x: number;
+    y: number;
+    vx: number;
+    vy: number;
+    snapMs: number;
   }>();
 
   public showDebugRings = false;
@@ -306,10 +317,40 @@ export class ArenaRenderer {
     this.burstAnims.clear();
   }
 
+  private destroyPooledRoot(layer: Container, root: Container): void {
+    layer.removeChild(root);
+    root.destroy({ children: true });
+  }
+
+  private clearPooledNodes(): void {
+    for (const node of this.chestNodes.values()) {
+      this.destroyPooledRoot(this.staticWorldPass.propLayer, node.root);
+    }
+    this.chestNodes.clear();
+    for (const node of this.corpseNodes.values()) {
+      this.destroyPooledRoot(this.corpseLayer, node.root);
+    }
+    this.corpseNodes.clear();
+    for (const node of this.actorNodes.values()) {
+      this.destroyPooledRoot(this.actorLayer, node.root);
+    }
+    this.actorNodes.clear();
+    for (const node of this.itemNodes.values()) {
+      this.destroyPooledRoot(this.itemSenseLayer, node.root);
+    }
+    this.itemNodes.clear();
+    for (const node of this.floatNodes.values()) {
+      this.destroyPooledRoot(this.floatLayer, node.root);
+    }
+    this.floatNodes.clear();
+  }
+
   destroy(): void {
     this.clearActiveVfxAnims();
     this.seenSlashIds.clear();
     this.seenBurstIds.clear();
+    this.projInterp.clear();
+    this.clearPooledNodes();
     this.mobilityParticles = [];
     this.staticWorldPass.clearPools();
     this.telegraphSprites = [];
@@ -468,6 +509,8 @@ export class ArenaRenderer {
     if (snap.mapId !== this.lastMapId) {
       this.lastMapId = snap.mapId;
       this.clearActiveVfxAnims();
+      this.projInterp.clear();
+      this.mobilityParticles = [];
       this.camX = selfX;
       this.camY = selfY;
       this.unwrappedCamX = selfX;
@@ -476,6 +519,7 @@ export class ArenaRenderer {
       for (const node of this.actorNodes.values()) {
         node.history.length = 0;
         node.lastSampleTick = -1;
+        node.moveIdleSec = 1;
       }
     } else {
       const camAlpha = 1 - Math.exp(-22 * Math.max(0.001, Math.min(0.1, dtSec)));
@@ -570,8 +614,8 @@ export class ArenaRenderer {
       aimDistM: effectiveAimDistM,
     };
     const visibleActors = [renderSelf, ...(snap.actors ?? [])];
+    this.syncActors(visibleActors, snap.tick, dtSec, snap.self.id, snap.self.teamId ?? '', toScreenX, toScreenY, ppm);
     this.syncMobilityFX(visibleActors, dtSec, toScreenX, toScreenY, ppm);
-    this.syncActors(visibleActors, snap.tick, snap.self.id, snap.self.teamId ?? '', toScreenX, toScreenY, ppm);
 
     this.vfxGfx.clear();
     const sxSelf = toScreenX(selfX);
@@ -852,9 +896,27 @@ export class ArenaRenderer {
       }
     }
 
+    const activeProjIDs = new Set<number>();
+    const nowPerfMs = performance.now();
     for (const p of snap.projectiles ?? []) {
-      const px = toScreenX(p.x);
-      const py = toScreenY(p.y);
+      activeProjIDs.add(p.id);
+      let entry = this.projInterp.get(p.id);
+      if (!entry || entry.snapTick !== snap.tick) {
+        entry = {
+          snapTick: snap.tick,
+          x: p.x,
+          y: p.y,
+          vx: p.vx,
+          vy: p.vy,
+          snapMs: nowPerfMs,
+        };
+        this.projInterp.set(p.id, entry);
+      }
+      const leadSec = Math.min(0.055, Math.max(0, (nowPerfMs - entry.snapMs) / 1000));
+      const worldX = wrapCoord(entry.x + entry.vx * leadSec, MAP_SIZE);
+      const worldY = wrapCoord(entry.y + entry.vy * leadSec, MAP_SIZE);
+      const px = toScreenX(worldX);
+      const py = toScreenY(worldY);
       if (p.lobbed && p.targetX !== undefined && p.targetY !== undefined) {
         const tx = toScreenX(p.targetX);
         const ty = toScreenY(p.targetY);
@@ -891,6 +953,11 @@ export class ArenaRenderer {
             drawDashedCircle(this.telegraphGfx, tx, ty, rPx, 12, 0.5, { color: ringCol, width: 1.3, alpha: 0.42 });
           }
         }
+      }
+    }
+    for (const id of this.projInterp.keys()) {
+      if (!activeProjIDs.has(id)) {
+        this.projInterp.delete(id);
       }
     }
     this.finalizeTelegraphFrame();
@@ -968,6 +1035,7 @@ export class ArenaRenderer {
         let anim = this.slashAnims.get(s.id);
         if (!anim && !this.seenSlashIds.has(s.id)) {
           this.seenSlashIds.set(s.id, nowMs);
+          const iconKey = resolveSwingWeaponIconKey(s.subKind, s.kind);
           const tex = resolveSwingWeaponTexture(this.reg, s.subKind, s.kind);
           let spr: Sprite | undefined;
           if (tex && s.kind !== 'WN' && s.subKind !== 'wn_unarmed') {
@@ -993,6 +1061,7 @@ export class ArenaRenderer {
             arcDeg: s.arcDeg,
             color: parseHexColor(s.color, 0x38bdf8),
             sprite: spr,
+            spriteMeta: getWeaponSpriteMeta(iconKey),
           };
           this.slashAnims.set(s.id, anim);
         } else if (anim) {
@@ -1319,7 +1388,7 @@ export class ArenaRenderer {
     }
     for (const [id, node] of this.chestNodes.entries()) {
       if (!active.has(id)) {
-        this.staticWorldPass.propLayer.removeChild(node.root);
+        this.destroyPooledRoot(this.staticWorldPass.propLayer, node.root);
         this.chestNodes.delete(id);
       }
     }
@@ -1386,15 +1455,16 @@ export class ArenaRenderer {
     }
     for (const [id, node] of this.corpseNodes.entries()) {
       if (!active.has(id)) {
-        this.corpseLayer.removeChild(node.root);
+        this.destroyPooledRoot(this.corpseLayer, node.root);
         this.corpseNodes.delete(id);
       }
     }
   }
 
-  private syncActors(actors: ActorView[], snapTick: number, selfId: number, selfTeamId: string, toScreenX: (x: number) => number, toScreenY: (y: number) => number, ppm: number): void {
+  private syncActors(actors: ActorView[], snapTick: number, dtSec: number, selfId: number, selfTeamId: string, toScreenX: (x: number) => number, toScreenY: (y: number) => number, ppm: number): void {
     const aliveIDs = new Set<number>();
     this.lastScreenActors = [];
+    const safeDt = Math.max(0.001, Math.min(0.1, dtSec));
 
     for (const a of actors) {
       aliveIDs.add(a.id);
@@ -1443,9 +1513,14 @@ export class ArenaRenderer {
           smoothed: { x: a.x, y: a.y },
           history: [{ tick: snapTick, x: a.x, y: a.y }],
           lastSampleTick: snapTick,
+          moveYaw: a.aimYaw,
+          moveIdleSec: 1,
         };
         this.actorNodes.set(a.id, node);
       }
+
+      const prevSmoothX = node.smoothed.x;
+      const prevSmoothY = node.smoothed.y;
 
       if (a.id === selfId) {
         node.smoothed.x = a.x;
@@ -1498,6 +1573,27 @@ export class ArenaRenderer {
             const t = Math.max(0, Math.min(1, (this.interpTick - s0.tick) / span));
             node.smoothed.x = wrapCoord(s0.x + wrapDelta(s1.x - s0.x, MAP_SIZE) * t, MAP_SIZE);
             node.smoothed.y = wrapCoord(s0.y + wrapDelta(s1.y - s0.y, MAP_SIZE) * t, MAP_SIZE);
+          }
+        }
+      }
+
+      const mdx = wrapDelta(node.smoothed.x - prevSmoothX, MAP_SIZE);
+      const mdy = wrapDelta(node.smoothed.y - prevSmoothY, MAP_SIZE);
+      const mStep = Math.hypot(mdx, mdy);
+      if (mStep > 0.002 && mStep < 4.5) {
+        node.moveYaw = Math.atan2(mdy, mdx);
+        node.moveIdleSec = 0;
+      } else {
+        node.moveIdleSec = Math.min(1, node.moveIdleSec + safeDt);
+        if (a.id !== selfId && node.history.length >= 2 && node.moveIdleSec > 0.08) {
+          const prev = node.history[node.history.length - 2];
+          const last = node.history[node.history.length - 1];
+          const hdx = wrapDelta(last.x - prev.x, MAP_SIZE);
+          const hdy = wrapDelta(last.y - prev.y, MAP_SIZE);
+          const hStep = Math.hypot(hdx, hdy);
+          if (hStep > 0.004 && hStep < 4.5) {
+            node.moveYaw = Math.atan2(hdy, hdx);
+            node.moveIdleSec = 0;
           }
         }
       }
@@ -1562,10 +1658,11 @@ export class ArenaRenderer {
         node.ring.circle(0, 0, radiusPx + 6).stroke({ color: 0xf8fafc, width: 1.6, alpha: 0.48 });
       }
       if (a.dashing) {
-        node.ring.arc(0, 0, radiusPx + 8, a.aimYaw - 1.05, a.aimYaw + 1.05).stroke({ color: 0xf8fafc, width: 2.8, alpha: 0.86 });
+        const dy = node.moveIdleSec < 0.15 ? node.moveYaw : a.aimYaw;
+        node.ring.arc(0, 0, radiusPx + 8, dy - 1.05, dy + 1.05).stroke({ color: 0xf8fafc, width: 2.8, alpha: 0.86 });
       }
       if (a.charging) {
-        const fy = a.aimYaw;
+        const fy = node.moveIdleSec < 0.12 ? node.moveYaw : a.aimYaw;
         const rFront = radiusPx + 12;
         const rSide = radiusPx + 4;
         node.ring
@@ -1660,7 +1757,7 @@ export class ArenaRenderer {
 
     for (const [id, node] of this.actorNodes.entries()) {
       if (!aliveIDs.has(id)) {
-        this.actorLayer.removeChild(node.root);
+        this.destroyPooledRoot(this.actorLayer, node.root);
         this.actorNodes.delete(id);
       }
     }
@@ -1676,21 +1773,26 @@ export class ArenaRenderer {
     const dt = Math.max(0.001, Math.min(0.1, dtSec));
     for (const a of actors) {
       if (!a.alive) continue;
+      const node = this.actorNodes.get(a.id);
+      const ax = node ? node.smoothed.x : a.x;
+      const ay = node ? node.smoothed.y : a.y;
+      const moveYaw = node ? node.moveYaw : a.aimYaw;
+      const isMoving = node ? node.moveIdleSec < 0.09 : true;
       if (a.dashing || a.sprinting) {
-        if (a.dashing || Math.random() < 0.55) {
-          const backYaw = a.aimYaw + Math.PI;
+        if ((a.dashing || isMoving) && (a.dashing || Math.random() < 0.55)) {
+          const backYaw = moveYaw + Math.PI;
           const spreadSide = (Math.random() - 0.5) * 0.72;
-          const rx = -Math.sin(a.aimYaw) * spreadSide;
-          const ry = Math.cos(a.aimYaw) * spreadSide;
+          const rx = -Math.sin(moveYaw) * spreadSide;
+          const ry = Math.cos(moveYaw) * spreadSide;
           const speed = a.dashing ? 2.4 : 1.4;
           const maxLife = a.dashing ? 0.24 : 0.20;
           this.mobilityParticles.push({
             kind: 'wind',
-            x: wrapCoord(a.x + Math.cos(backYaw) * 0.25 + rx, MAP_SIZE),
-            y: wrapCoord(a.y + Math.sin(backYaw) * 0.25 + ry, MAP_SIZE),
+            x: wrapCoord(ax + Math.cos(backYaw) * 0.25 + rx, MAP_SIZE),
+            y: wrapCoord(ay + Math.sin(backYaw) * 0.25 + ry, MAP_SIZE),
             vx: Math.cos(backYaw) * speed,
             vy: Math.sin(backYaw) * speed,
-            yaw: a.aimYaw,
+            yaw: moveYaw,
             lenM: a.dashing ? 0.85 : 0.55,
             radM: a.dashing ? 1.8 : 1.2,
             life: maxLife,
@@ -1701,12 +1803,12 @@ export class ArenaRenderer {
       }
       if (a.rolling || a.charging) {
         if (Math.random() < 0.75) {
-          const backYaw = a.aimYaw + Math.PI + (Math.random() - 0.5) * 0.8;
+          const backYaw = moveYaw + Math.PI + (Math.random() - 0.5) * 0.8;
           const maxLife = 0.34;
           this.mobilityParticles.push({
             kind: 'dust',
-            x: wrapCoord(a.x + Math.cos(backYaw) * 0.28 + (Math.random() - 0.5) * 0.32, MAP_SIZE),
-            y: wrapCoord(a.y + Math.sin(backYaw) * 0.28 + (Math.random() - 0.5) * 0.32, MAP_SIZE),
+            x: wrapCoord(ax + Math.cos(backYaw) * 0.28 + (Math.random() - 0.5) * 0.32, MAP_SIZE),
+            y: wrapCoord(ay + Math.sin(backYaw) * 0.28 + (Math.random() - 0.5) * 0.32, MAP_SIZE),
             vx: Math.cos(backYaw) * (0.9 + Math.random() * 0.6),
             vy: Math.sin(backYaw) * (0.9 + Math.random() * 0.6),
             yaw: backYaw,
@@ -1759,7 +1861,7 @@ export class ArenaRenderer {
       active.add(it.id);
       const iconKey = resolveItemIconKey(it);
       const iconTex = this.reg.itemIcons[iconKey] ?? null;
-      const directional = isDirectionalWeaponIcon(iconKey);
+      const groundRotation = getWeaponSpriteMeta(iconKey).groundRotation;
       let node = this.itemNodes.get(it.id);
       if (!node) {
         const root = new Container();
@@ -1773,7 +1875,7 @@ export class ArenaRenderer {
           sprite.anchor.set(0.5);
           sprite.width = 24;
           sprite.height = 24;
-          sprite.rotation = directional ? -0.58 : 0;
+          sprite.rotation = groundRotation;
         }
         const label = new Text({
           text: it.name,
@@ -1791,7 +1893,7 @@ export class ArenaRenderer {
         if (sprite) root.addChild(sprite);
         root.addChild(label);
         this.itemSenseLayer.addChild(root);
-        node = { root, aura, sprite, label, directional };
+        node = { root, aura, sprite, label, groundRotation };
         this.itemNodes.set(it.id, node);
       }
       if (!node.sprite && iconTex) {
@@ -1799,7 +1901,7 @@ export class ArenaRenderer {
         spr.anchor.set(0.5);
         spr.width = 24;
         spr.height = 24;
-        spr.rotation = directional ? -0.58 : 0;
+        spr.rotation = groundRotation;
         node.root.addChildAt(spr, 1);
         node.sprite = spr;
       }
@@ -1810,7 +1912,7 @@ export class ArenaRenderer {
     }
     for (const [id, node] of this.itemNodes.entries()) {
       if (!active.has(id)) {
-        this.itemSenseLayer.removeChild(node.root);
+        this.destroyPooledRoot(this.itemSenseLayer, node.root);
         this.itemNodes.delete(id);
       }
     }
@@ -1869,7 +1971,7 @@ export class ArenaRenderer {
     }
     for (const [id, node] of this.floatNodes.entries()) {
       if (!active.has(id)) {
-        this.floatLayer.removeChild(node.root);
+        this.destroyPooledRoot(this.floatLayer, node.root);
         this.floatNodes.delete(id);
       }
     }

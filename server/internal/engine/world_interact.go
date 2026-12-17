@@ -299,12 +299,24 @@ func (w *SimWorld) detonateMinesLocked(a *Actor) {
 		}
 	}
 
+	var burst *BurstTracker
+	if maxWaves > 1 {
+		burst = &BurstTracker{ID: w.allocID(), MaxHits: maxWaves}
+		for i := range wave0Entries {
+			wave0Entries[i].Burst = burst
+			wave0Entries[i].BurstWave = 0
+		}
+	}
+
 	mineHits := w.executeBlastWaveLocked(z, a, id, wave0Entries, nil, 0)
 	for wIdx := 1; wIdx < maxWaves; wIdx++ {
 		var laterEntries []detonateMineEntry
 		for _, dm := range wave0Entries {
 			if dm.Waves > wIdx {
-				laterEntries = append(laterEntries, dm)
+				dmCopy := dm
+				dmCopy.Burst = burst
+				dmCopy.BurstWave = wIdx
+				laterEntries = append(laterEntries, dmCopy)
 			}
 		}
 		if len(laterEntries) > 0 {

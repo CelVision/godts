@@ -767,6 +767,8 @@ type StoryPage struct {
 	Image          string      `json:"image,omitempty"`
 	BannerTitle    string      `json:"bannerTitle,omitempty"`
 	BannerSubtitle string      `json:"bannerSubtitle,omitempty"`
+	Effect         string      `json:"effect,omitempty"`
+	WordCloud      []string    `json:"wordCloud,omitempty"`
 	Lines          []StoryLine `json:"lines"`
 }
 

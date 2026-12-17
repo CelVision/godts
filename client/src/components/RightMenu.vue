@@ -1054,13 +1054,34 @@
                   class="px-1 py-0.2 text-[10px] bg-[#1a2234] border border-[#475569] text-cyan-200 font-normal"
                 >{{ fl.label }}</span>
               </div>
-              <div class="text-xs text-amber-300 font-mono">价格: ￥{{ entry.it.price }}</div>
+              <div class="text-xs text-amber-300 font-mono">
+                单价: ￥{{ entry.it.price }}
+                <template v-if="shopQtyFor(entry.origIdx, entry.it.item) > 1">
+                  ｜合计: <b class="text-amber-200">￥{{ entry.it.price * shopQtyFor(entry.origIdx, entry.it.item) }}</b>
+                </template>
+              </div>
             </div>
-            <button
-              class="dts-btn shrink-0"
-              :disabled="!snap.self.inShopMap"
-              @click="$emit('cmd', 'buy_item', { itemIdx: entry.origIdx })"
-            >购买</button>
+            <div class="flex items-center gap-1.5 shrink-0">
+              <input
+                type="number"
+                min="1"
+                :max="maxShopQtyFor(entry.it.item)"
+                step="1"
+                inputmode="numeric"
+                class="w-14 bg-[#0b0e14] border border-[#3b4252] focus:border-[#98fb98] px-1.5 py-1 text-xs font-mono text-center text-slate-100 outline-none"
+                :value="shopQtyInput[entry.origIdx] ?? '1'"
+                title="购买数量（默认 1，可自定义输入）"
+                @click.stop
+                @input="onShopQtyInput(entry.origIdx, ($event.target as HTMLInputElement).value, entry.it.item)"
+                @blur="normalizeShopQty(entry.origIdx, entry.it.item)"
+                @keydown.enter.prevent="submitShopBuy(entry.origIdx, entry.it.item)"
+              />
+              <button
+                class="dts-btn shrink-0"
+                :disabled="!snap.self.inShopMap || (snap.self.money ?? 0) < entry.it.price * shopQtyFor(entry.origIdx, entry.it.item)"
+                @click="submitShopBuy(entry.origIdx, entry.it.item)"
+              >购买</button>
+            </div>
           </div>
         </div>
       </template>
@@ -1337,7 +1358,7 @@
 </template>
 
 <script setup lang="ts">
-import { computed, onMounted, ref, watch } from 'vue';
+import { computed, onMounted, reactive, ref, watch } from 'vue';
 import {
   getClubsCatalog,
   getRecipesCatalog,
@@ -1892,6 +1913,50 @@ const filteredShopItems = computed(() => {
   }
   return out;
 });
+
+const shopQtyInput = reactive<Record<number, string>>({});
+
+function isShopItemStackable(it: ShopCatalog['items'][number]['item']): boolean {
+  if (!it || (it.stack ?? 0) <= 0) return false;
+  const k = it.kind || '';
+  if (/^(HH|HS|HB|HR|HM|HT|PH|PS|PB|PR|PM)/.test(k) || k === 'P') return true;
+  if (/^(WC|WD|WF|GA|GB|TN)/.test(k)) return true;
+  return ['C', 'M', 'V', 'B', 'Y'].includes(k.charAt(0));
+}
+
+function maxShopQtyFor(it: ShopCatalog['items'][number]['item']): number {
+  return isShopItemStackable(it) ? 99 : 20;
+}
+
+function shopQtyFor(idx: number, it: ShopCatalog['items'][number]['item']): number {
+  const maxQty = maxShopQtyFor(it);
+  const raw = shopQtyInput[idx];
+  if (raw === undefined || raw === '') return 1;
+  const parsed = Number.parseInt(raw, 10);
+  if (!Number.isFinite(parsed) || parsed < 1) return 1;
+  return Math.min(maxQty, parsed);
+}
+
+function onShopQtyInput(idx: number, raw: string, it: ShopCatalog['items'][number]['item']): void {
+  const digits = raw.replace(/\D+/g, '');
+  if (!digits) {
+    shopQtyInput[idx] = '';
+    return;
+  }
+  const parsed = Number.parseInt(digits, 10);
+  const maxQty = maxShopQtyFor(it);
+  shopQtyInput[idx] = String(Math.min(maxQty, Math.max(1, parsed)));
+}
+
+function normalizeShopQty(idx: number, it: ShopCatalog['items'][number]['item']): void {
+  shopQtyInput[idx] = String(shopQtyFor(idx, it));
+}
+
+function submitShopBuy(idx: number, it: ShopCatalog['items'][number]['item']): void {
+  const qty = shopQtyFor(idx, it);
+  shopQtyInput[idx] = String(qty);
+  emit('cmd', 'buy_item', { itemIdx: idx, quantity: qty });
+}
 
 function bagItemAt(slotNum: number): BagItemView | undefined {
   return props.snap.inventory?.find((x) => x.slot === slotNum);

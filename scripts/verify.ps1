@@ -72,7 +72,7 @@ try {
   Write-Section '3. Client Raw fetch() Boundary Check'
   $fetchHits = New-Object System.Collections.Generic.List[string]
   if (Test-Path 'client/src') {
-    $allowedFetch = @('client\src\game\api.ts', 'client\src\game\configCache.ts')
+    $allowedFetch = @('client\src\game\api.ts', 'client\src\game\configCache.ts', 'client\src\admin\api.ts')
     $matches = Get-ChildItem 'client/src' -Recurse -File -Include '*.ts','*.vue' |
       Select-String -Pattern '\bfetch\s*\('
     foreach ($m in $matches) {

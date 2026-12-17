@@ -47,6 +47,57 @@ func (w *SimWorld) effectiveDef(a *Actor) int {
 	return def
 }
 
+func resolveObstacleOverlap(z *MapZone, cx, cy, r float64) (float64, float64) {
+	if z == nil || len(z.Obstacles) == 0 || !circleHitsAnyObstacle(z, cx, cy, r) {
+		return cx, cy
+	}
+	for _, ob := range z.Obstacles {
+		ox := ob.X + ob.W*0.5
+		oy := ob.Y + ob.H*0.5
+		rx := ox + WrapDelta(cx-ox, MapSize)
+		ry := oy + WrapDelta(cy-oy, MapSize)
+		closestX := math.Max(ob.X, math.Min(rx, ob.X+ob.W))
+		closestY := math.Max(ob.Y, math.Min(ry, ob.Y+ob.H))
+		dx := rx - closestX
+		dy := ry - closestY
+		d2 := dx*dx + dy*dy
+		if d2 >= r*r {
+			continue
+		}
+		if d2 > 1e-12 {
+			d := math.Sqrt(d2)
+			push := (r - d) + 1e-4
+			cx = WrapCoord(cx+(dx/d)*push, MapSize)
+			cy = WrapCoord(cy+(dy/d)*push, MapSize)
+		} else {
+			// Circle center is inside the rectangle; push out along the shortest axis to an edge.
+			leftDist := rx - ob.X
+			rightDist := (ob.X + ob.W) - rx
+			topDist := ry - ob.Y
+			botDist := (ob.Y + ob.H) - ry
+			minDist := leftDist
+			px, py := -(leftDist + r + 1e-4), 0.0
+			if rightDist < minDist {
+				minDist = rightDist
+				px, py = rightDist+r+1e-4, 0
+			}
+			if topDist < minDist {
+				minDist = topDist
+				px, py = 0, -(topDist + r + 1e-4)
+			}
+			if botDist < minDist {
+				px, py = 0, botDist+r+1e-4
+			}
+			cx = WrapCoord(cx+px, MapSize)
+			cy = WrapCoord(cy+py, MapSize)
+		}
+		if !circleHitsAnyObstacle(z, cx, cy, r) {
+			break
+		}
+	}
+	return cx, cy
+}
+
 func (w *SimWorld) moveActorWithSlide(z *MapZone, a *Actor, dx, dy float64) {
 	if dx == 0 && dy == 0 {
 		return
@@ -55,13 +106,46 @@ func (w *SimWorld) moveActorWithSlide(z *MapZone, a *Actor, dx, dy float64) {
 	if r <= 0 {
 		r = ActorRadius
 	}
-	nx := WrapCoord(a.X+dx, MapSize)
-	if !circleHitsAnyObstacle(z, nx, a.Y, r) {
-		a.X = nx
+	a.X, a.Y = resolveObstacleOverlap(z, a.X, a.Y, r)
+	if dx != 0 {
+		nx := WrapCoord(a.X+dx, MapSize)
+		if !circleHitsAnyObstacle(z, nx, a.Y, r) {
+			a.X = nx
+		} else {
+			lo, hi := 0.0, 1.0
+			for i := 0; i < 5; i++ {
+				mid := 0.5 * (lo + hi)
+				tx := WrapCoord(a.X+dx*mid, MapSize)
+				if !circleHitsAnyObstacle(z, tx, a.Y, r) {
+					lo = mid
+				} else {
+					hi = mid
+				}
+			}
+			if lo > 0 {
+				a.X = WrapCoord(a.X+dx*lo, MapSize)
+			}
+		}
 	}
-	ny := WrapCoord(a.Y+dy, MapSize)
-	if !circleHitsAnyObstacle(z, a.X, ny, r) {
-		a.Y = ny
+	if dy != 0 {
+		ny := WrapCoord(a.Y+dy, MapSize)
+		if !circleHitsAnyObstacle(z, a.X, ny, r) {
+			a.Y = ny
+		} else {
+			lo, hi := 0.0, 1.0
+			for i := 0; i < 5; i++ {
+				mid := 0.5 * (lo + hi)
+				ty := WrapCoord(a.Y+dy*mid, MapSize)
+				if !circleHitsAnyObstacle(z, a.X, ty, r) {
+					lo = mid
+				} else {
+					hi = mid
+				}
+			}
+			if lo > 0 {
+				a.Y = WrapCoord(a.Y+dy*lo, MapSize)
+			}
+		}
 	}
 }
 

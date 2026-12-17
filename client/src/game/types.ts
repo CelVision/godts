@@ -117,7 +117,9 @@ export interface ActorView {
   superArmor: boolean;
   invulnerable: boolean;
   stealth: boolean;
+  camoStealth?: boolean;
   bushRevealed?: boolean;
+  attackWindup?: boolean;
   sprinting: boolean;
   dashing?: boolean;
   rolling?: boolean;
@@ -376,6 +378,8 @@ export interface StoryPage {
   image?: string;
   bannerTitle?: string;
   bannerSubtitle?: string;
+  effect?: 'origin_wordcloud' | 'timeline_echo' | 'crimson_break' | 'glitch_hint' | 'epilogue' | string;
+  wordCloud?: string[];
   lines: StoryLine[];
 }
 
@@ -1475,11 +1479,16 @@ export interface ConfigCombatMathResponse {
     dmgFluc: Record<string, number>;
     skillDmg: Record<string, number>;
     defKind: Record<string, string>;
+    exAttack?: string[];
     exDefKind: Record<string, string>;
+    exGoodWep?: Record<string, string>;
     exBaseDmg: Record<string, number>;
     exMaxDmg: Record<string, number>;
     exWepDmg: Record<string, number>;
     exSkillDmg: Record<string, number>;
+    exDmgFluc?: Record<string, number>;
+    exInf?: Record<string, string>;
+    exInfPunish?: Record<string, number>;
     plsAttackModifier: number[];
     plsDefendModifier: number[];
     infAttP: Record<string, number>;
@@ -1564,4 +1573,28 @@ export interface MessagesSendRequest {
     qiegao?: number;
     titleIds?: number[];
   };
+}
+
+export interface BuyItemPayload {
+  itemIdx: number;
+  quantity?: number;
+}
+
+export interface UseDeathNotePayload {
+  slot: number;
+  targetName: string;
+  gender: 'm' | 'f' | string;
+  avatar: string;
+  deathCause?: string;
+}
+
+export interface RegisterChallengeResponse {
+  enabled: boolean;
+  mode: 'captcha' | 'turnstile' | 'none' | string;
+  challengeId?: string;
+  challengeToken?: string;
+  imageDataUri?: string;
+  prompt?: string;
+  expiresInSec?: number;
+  turnstileSiteKey?: string;
 }

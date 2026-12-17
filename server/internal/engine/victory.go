@@ -73,6 +73,11 @@ func (w *SimWorld) collectTeamWinnersLocked(trigger *Actor) ([]uint64, []int64, 
 	return actorIDs, userIDs, names
 }
 
+// IsEndedFast performs a lock-free check for whether the match has concluded.
+func (w *SimWorld) IsEndedFast() bool {
+	return w != nil && w.endedFast.Load()
+}
+
 // tryConcludeMatchLocked atomically locks match conclusion so multiple simultaneous deaths
 // in the same tick or chained handlers can never conclude or broadcast a match twice.
 func (w *SimWorld) tryConcludeMatchLocked(req MatchEndRequest) bool {
@@ -82,6 +87,7 @@ func (w *SimWorld) tryConcludeMatchLocked(req MatchEndRequest) bool {
 
 	w.recountPlayersLocked()
 	w.Match.Phase = MatchPhaseEnded
+	w.endedFast.Store(true)
 	w.Match.RestrictSec = 0
 	w.Match.EndingType = req.EndingType
 	w.Match.WinMode = req.WinMode
@@ -344,6 +350,9 @@ func (w *SimWorld) activateDuelModeLocked(a *Actor, hotbarSlot int, card *config
 			delete(w.actors, id)
 			removedNPCs++
 		}
+	}
+	if removedNPCs > 0 {
+		w.zoneIndexDirty = true
 	}
 
 	var uid int64

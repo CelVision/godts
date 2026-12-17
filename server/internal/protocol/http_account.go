@@ -1,5 +1,30 @@
 package protocol
 
+// RegisterRequest captures POST /api/auth/register payloads including anti-spam verification fields.
+type RegisterRequest struct {
+	Username        string `json:"username"`
+	Password        string `json:"password"`
+	DisplayName     string `json:"displayName,omitempty"`
+	Avatar          string `json:"avatar,omitempty"`
+	ChallengeID     string `json:"challengeId,omitempty"`
+	ChallengeToken  string `json:"challengeToken,omitempty"`
+	ChallengeAnswer string `json:"challengeAnswer,omitempty"`
+	TurnstileToken  string `json:"turnstileToken,omitempty"`
+	Website         string `json:"website,omitempty"`
+}
+
+// RegisterChallengeResponse serves GET /api/auth/register-challenge.
+type RegisterChallengeResponse struct {
+	Enabled          bool   `json:"enabled"`
+	Mode             string `json:"mode"`
+	ChallengeID      string `json:"challengeId,omitempty"`
+	ChallengeToken   string `json:"challengeToken,omitempty"`
+	ImageDataURI     string `json:"imageDataUri,omitempty"`
+	Prompt           string `json:"prompt,omitempty"`
+	ExpiresInSec     int    `json:"expiresInSec,omitempty"`
+	TurnstileSiteKey string `json:"turnstileSiteKey,omitempty"`
+}
+
 // RegisterResponse serves POST /api/auth/register.
 type RegisterResponse[U any] struct {
 	Token string `json:"token"`

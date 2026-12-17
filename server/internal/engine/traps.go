@@ -252,6 +252,7 @@ func (w *SimWorld) stepTrapsLocked(a *Actor, z *MapZone) {
 			}
 			w.broadcastTypedNewsLocked("death27", "kill", msg+lwSuffix, lw)
 			if !owner.IsBot && owner.Player != nil {
+				w.applyKillRPLocked(owner, a)
 				if a.IsBot {
 					w.recordRedDefeatLocked(owner, a)
 					if a.NpcType == 90 || a.NpcType == 91 || a.NpcType == 92 {
@@ -312,6 +313,7 @@ func (w *SimWorld) stepTrapsLocked(a *Actor, z *MapZone) {
 			}
 			w.tryEvolveHeroineWithKiller(a, killerName)
 			delete(w.actors, a.ID)
+			w.zoneIndexDirty = true
 			w.recountPlayersLocked()
 		} else if w.Mode == "demo" {
 			a.HP = a.MaxHP

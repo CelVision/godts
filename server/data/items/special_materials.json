@@ -3106,7 +3106,7 @@
       "kind": "Y",
       "effect": 1,
       "stack": 1,
-      "behaviorId": "passive_misc",
+      "behaviorId": "story_chaos",
       "tags": [
         "name:『C.H.A.O.S』"
       ]
@@ -3204,7 +3204,7 @@
       "flags": [
         "z"
       ],
-      "behaviorId": "story_deferred",
+      "behaviorId": "util_deathnote",
       "tags": [
         "name:四面亲手制作的■DeathNote■"
       ]
@@ -3218,7 +3218,7 @@
       "flags": [
         "z"
       ],
-      "behaviorId": "story_deferred",
+      "behaviorId": "util_deathnote",
       "tags": [
         "name:■DeathNote■"
       ]
@@ -3229,7 +3229,7 @@
       "kind": "Y",
       "effect": 1,
       "stack": 1,
-      "behaviorId": "story_deferred",
+      "behaviorId": "util_deathnote",
       "tags": [
         "name:■DeathNote■"
       ]
@@ -3401,9 +3401,62 @@
       "flags": [
         "v"
       ],
-      "behaviorId": "passive_misc",
+      "behaviorId": "ending_gameover",
       "tags": [
         "name:『G.A.M.E.O.V.E.R』"
+      ]
+    },
+    {
+      "templateId": "itm_y_t_e_r_r_a_7e01a101",
+      "name": "『T.E.R.R.A』",
+      "kind": "Y",
+      "effect": 1,
+      "stack": 1,
+      "flags": [
+        "z"
+      ],
+      "behaviorId": "passive_misc",
+      "tags": [
+        "name:『T.E.R.R.A』"
+      ]
+    },
+    {
+      "templateId": "itm_y_a_q_u_a_7e01a102",
+      "name": "『A.Q.U.A』",
+      "kind": "Y",
+      "effect": 1,
+      "stack": 1,
+      "flags": [
+        "x"
+      ],
+      "behaviorId": "passive_misc",
+      "tags": [
+        "name:『A.Q.U.A』"
+      ]
+    },
+    {
+      "templateId": "itm_y_v_e_n_t_u_s_7e01a103",
+      "name": "『V.E.N.T.U.S』",
+      "kind": "Y",
+      "effect": 1,
+      "stack": 1,
+      "flags": [
+        "Z"
+      ],
+      "behaviorId": "passive_misc",
+      "tags": [
+        "name:『V.E.N.T.U.S』"
+      ]
+    },
+    {
+      "templateId": "itm_y_s_c_r_a_p_7e01a104",
+      "name": "『S.C.R.A.P』",
+      "kind": "Y",
+      "effect": 1,
+      "stack": 1,
+      "behaviorId": "passive_misc",
+      "tags": [
+        "name:『S.C.R.A.P』"
       ]
     },
     {

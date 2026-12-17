@@ -38,6 +38,7 @@ func TestPermanentBigRoomAutoRestartAndSmallRoomAutoDestroy(t *testing.T) {
 	srv := lobby.NewServer(gd, repo, rooms, "", "")
 	defer srv.Close()
 	h := srv.Routes()
+	adminH := srv.AdminRoutes()
 	ts := httptest.NewServer(h)
 	defer ts.Close()
 
@@ -69,8 +70,13 @@ func TestPermanentBigRoomAutoRestartAndSmallRoomAutoDestroy(t *testing.T) {
 	}
 	_ = json.Unmarshal(aliceReg.Body.Bytes(), &aliceAuth)
 
-	// 1. Permanent big room cannot be deleted
-	if delRec := doJSONReq(t, h, http.MethodDelete, "/api/admin/rooms/room-1", adminAuth.Token, nil); delRec.Code != http.StatusBadRequest {
+	adminTok := loginAdminForTest(t, adminH, "admin_big", "password123")
+
+	// 1. Player plane returns 404 on admin room delete; Admin plane enforces permanent room-1 guard (400)
+	if delPlayer := doJSONReq(t, h, http.MethodDelete, "/api/admin/rooms/room-1", adminTok, nil); delPlayer.Code != http.StatusNotFound {
+		t.Fatalf("expected player plane DELETE /api/admin/rooms/room-1 to return 404, got %d", delPlayer.Code)
+	}
+	if delRec := doJSONReq(t, adminH, http.MethodDelete, "/api/admin/rooms/room-1", adminTok, nil); delRec.Code != http.StatusBadRequest {
 		t.Fatalf("expected permanent room-1 delete rejected with 400, got %d: %s", delRec.Code, delRec.Body.String())
 	}
 
@@ -91,14 +97,17 @@ func TestPermanentBigRoomAutoRestartAndSmallRoomAutoDestroy(t *testing.T) {
 		t.Fatalf("expected non-admin room forced to 11-map non-permanent quick, got %+v", crBody.Room)
 	}
 
-	// 3. Non-owner gets 403 closing another player's small room
+	// 3. Non-owner (even admin user on player plane) gets 403 closing another player's small room
 	if forbidden := doJSONReq(t, h, http.MethodPost, "/api/rooms/"+smallID+"/close", aliceAuth.Token, nil); forbidden.Code != http.StatusForbidden {
 		t.Fatalf("expected 403 when non-owner tries closing small room, got %d", forbidden.Code)
+	}
+	if forbiddenAdm := doJSONReq(t, h, http.MethodPost, "/api/rooms/"+smallID+"/close", adminAuth.Token, nil); forbiddenAdm.Code != http.StatusForbidden {
+		t.Fatalf("expected 403 on player plane when admin tries closing another player's small room, got %d", forbiddenAdm.Code)
 	}
 
 	// 4. Advance small room 3 stages -> ended -> auto-destroyed after grace
 	for i := 0; i < 3; i++ {
-		if adv := doJSONReq(t, h, http.MethodPost, "/api/admin/rooms/"+smallID+"/advance", adminAuth.Token, nil); adv.Code != http.StatusOK {
+		if adv := doJSONReq(t, adminH, http.MethodPost, "/api/admin/rooms/"+smallID+"/advance", adminTok, nil); adv.Code != http.StatusOK {
 			t.Fatalf("advance small room stage %d failed: %d", i+1, adv.Code)
 		}
 	}
@@ -122,7 +131,7 @@ func TestPermanentBigRoomAutoRestartAndSmallRoomAutoDestroy(t *testing.T) {
 
 	// 5. Big room reaches Stage 3 (empty -> end4) -> WS & entry-prepare block new entry -> auto-restarts RoundNum=2!
 	for i := 0; i < 3; i++ {
-		if adv := doJSONReq(t, h, http.MethodPost, "/api/admin/rooms/room-1/advance", adminAuth.Token, nil); adv.Code != http.StatusOK {
+		if adv := doJSONReq(t, adminH, http.MethodPost, "/api/admin/rooms/room-1/advance", adminTok, nil); adv.Code != http.StatusOK {
 			t.Fatalf("advance big room stage %d failed: %d", i+1, adv.Code)
 		}
 	}

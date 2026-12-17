@@ -416,7 +416,6 @@
                     maxlength="24"
                     class="w-full sm:w-64"
                     placeholder="输入收件人用户名或昵称..."
-                    :disabled="composeBroadcastAll"
                   />
                 </td>
               </tr>
@@ -444,44 +443,6 @@
                   ></textarea>
                 </td>
               </tr>
-
-              <!-- Admin Only System / Broadcast / Reward Attachments -->
-              <template v-if="user.role === 'admin'">
-                <tr>
-                  <td class="b2">管理员权限</td>
-                  <td class="b3 text-left space-y-1.5">
-                    <div class="flex flex-wrap gap-4">
-                      <label class="inline-flex items-center gap-1.5 cursor-pointer">
-                        <input v-model="composeAsSystem" type="checkbox" />
-                        <span>以「系统」身份发信</span>
-                      </label>
-                      <label class="inline-flex items-center gap-1.5 cursor-pointer">
-                        <input v-model="composeBroadcastAll" type="checkbox" />
-                        <span>全服群发给所有注册账号</span>
-                      </label>
-                    </div>
-                  </td>
-                </tr>
-                <tr>
-                  <td class="b2">随信奖励附件</td>
-                  <td class="b3 text-left">
-                    <div class="flex flex-wrap items-center gap-3">
-                      <label class="inline-flex items-center gap-1">
-                        <span>积分</span>
-                        <input v-model.number="composeCredits" type="number" min="0" class="w-20" />
-                      </label>
-                      <label class="inline-flex items-center gap-1">
-                        <span>切糕</span>
-                        <input v-model.number="composeQiegao" type="number" min="0" class="w-20" />
-                      </label>
-                      <label class="inline-flex items-center gap-1">
-                        <span>头衔 ID</span>
-                        <input v-model="composeTitleIdsRaw" type="text" placeholder="如 1,5" class="w-28" />
-                      </label>
-                    </div>
-                  </td>
-                </tr>
-              </template>
 
               <tr>
                 <td class="b3 text-right" colspan="2">
@@ -546,11 +507,6 @@ const feedbackKind = ref<'ok' | 'error'>('ok');
 const composeTo = ref('');
 const composeTitle = ref('');
 const composeContent = ref('');
-const composeAsSystem = ref(false);
-const composeBroadcastAll = ref(false);
-const composeCredits = ref(0);
-const composeQiegao = ref(0);
-const composeTitleIdsRaw = ref('');
 const sendingMail = ref(false);
 
 const allVisibleSelected = computed(
@@ -786,8 +742,6 @@ function replyTo(m: MailMessageItem): void {
   composeTo.value = m.senderName;
   composeTitle.value = m.title.startsWith('Re:') ? m.title : `Re: ${m.title}`;
   composeContent.value = '';
-  composeAsSystem.value = false;
-  composeBroadcastAll.value = false;
   activeBox.value = 'compose';
 }
 
@@ -798,43 +752,23 @@ async function submitCompose(): Promise<void> {
     showFeedback('请输入信件标题。', 'error');
     return;
   }
-  if (!composeBroadcastAll.value && !composeTo.value.trim()) {
+  if (!composeTo.value.trim()) {
     showFeedback('请输入收件人账号或昵称。', 'error');
     return;
   }
   const body: MessagesSendRequest = {
+    toUsername: composeTo.value.trim(),
     title,
     content: composeContent.value.trim(),
   };
-  if (!composeBroadcastAll.value) {
-    body.toUsername = composeTo.value.trim();
-  }
-  if (props.user?.role === 'admin') {
-    if (composeAsSystem.value) body.asSystem = true;
-    if (composeBroadcastAll.value) body.broadcastAll = true;
-    const titleIds = composeTitleIdsRaw.value
-      .split(/[,，\s]+/)
-      .map((s) => Number(s.trim()))
-      .filter((n) => Number.isInteger(n) && n > 0);
-    if (composeCredits.value > 0 || composeQiegao.value > 0 || titleIds.length > 0) {
-      body.enclosure = {
-        credits: composeCredits.value > 0 ? composeCredits.value : undefined,
-        qiegao: composeQiegao.value > 0 ? composeQiegao.value : undefined,
-        titleIds: titleIds.length > 0 ? titleIds : undefined,
-      };
-    }
-  }
 
   sendingMail.value = true;
   try {
-    const res = await apiSendMessage(props.token, body);
-    showFeedback(res.broadcastAll ? `全服系统信投递完成（共 ${res.sentCount} 名收件人）。` : '站内信发送成功！');
+    await apiSendMessage(props.token, body);
+    showFeedback('站内信发送成功！');
     composeTo.value = '';
     composeTitle.value = '';
     composeContent.value = '';
-    composeCredits.value = 0;
-    composeQiegao.value = 0;
-    composeTitleIdsRaw.value = '';
   } catch (e: any) {
     showFeedback(e?.message || '发送站内信失败', 'error');
   } finally {

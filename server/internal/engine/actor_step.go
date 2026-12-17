@@ -172,6 +172,7 @@ func (w *SimWorld) stepCatchupMoveLocked(a *Actor, in protocol.InputFrame) {
 		}
 	}
 	w.moveActorWithSlide(z, a, mx*spd*Dt, my*spd*Dt)
+	w.stepTrapsLocked(a, z)
 }
 
 func (w *SimWorld) stepActor(a *Actor) {
@@ -342,6 +343,7 @@ func (w *SimWorld) stepActor(a *Actor) {
 		a.BurstTimer -= Dt
 		if a.BurstTimer <= 0 {
 			a.PendingBurstHits--
+			a.BurstWaveSeq++
 			burstProf := w.weaponProfileForActor(a)
 			interval := burstProf.BurstIntervalSec
 			if interval <= 0 {
@@ -349,6 +351,10 @@ func (w *SimWorld) stepActor(a *Actor) {
 			}
 			a.BurstTimer = interval
 			w.fireBurstFollowupLocked(z, a)
+			if a.PendingBurstHits <= 0 {
+				a.BurstTracker = nil
+				a.BurstWaveSeq = 0
+			}
 		}
 	}
 
@@ -593,6 +599,8 @@ func (w *SimWorld) stepActor(a *Actor) {
 			a.PhaseLeft = club.Mobility.DurationSec
 			a.AttackWindup = 0
 			a.PendingBurstHits = 0
+			a.BurstTracker = nil
+			a.BurstWaveSeq = 0
 			a.BurstTimer = 0
 			w.clearAllNpcAggroLocked(a.ID)
 		}

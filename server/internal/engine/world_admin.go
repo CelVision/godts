@@ -92,6 +92,7 @@ func (w *SimWorld) AdminResetMatchFresh() {
 			delete(w.actors, id)
 		}
 	}
+	w.zoneIndexDirty = true
 	w.resetMatchLocked(0, false)
 }
 
@@ -251,6 +252,8 @@ func (w *SimWorld) RespawnBots(requesterID uint64) {
 }
 
 func (w *SimWorld) resetMatchLocked(requesterID uint64, logReset bool) {
+	w.endedFast.Store(false)
+	w.zoneIndexDirty = true
 	for id, a := range w.actors {
 		if a.IsBot {
 			delete(w.actors, id)

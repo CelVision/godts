@@ -69,18 +69,6 @@
       @auth-success="onAuthSuccess"
     />
 
-    <AdminConsole
-      v-else-if="currentPath === '/admin'"
-      :token="token"
-      :user="user"
-    />
-
-    <DevStudioView
-      v-else-if="currentPath === '/dev'"
-      :token="token"
-      :user="user"
-    />
-
     <StatusPagesView
       v-else-if="currentPath === '/map'"
       mode="map"
@@ -147,7 +135,6 @@
 
 <script setup lang="ts">
 import { onBeforeUnmount, onMounted, ref, watch } from 'vue';
-import AdminConsole from './components/AdminConsole.vue';
 import AppShell from './components/AppShell.vue';
 import GameArena from './components/GameArena.vue';
 import LobbyView from './components/LobbyView.vue';
@@ -163,7 +150,6 @@ import {
 import type { AuthUser } from './game/types';
 import { currentPath, navigateTo } from './router';
 import EntryView from './views/EntryView.vue';
-import DevStudioView from './views/DevStudioView.vue';
 import ExtraView from './views/ExtraView.vue';
 import HelpView from './views/HelpView.vue';
 import MessagesView from './views/MessagesView.vue';
@@ -224,7 +210,7 @@ function onLogout(): void {
   unreadMessages.value = 0;
   localStorage.removeItem(TOKEN_STORAGE_KEY);
   invalidateAchievementsCatalogCache();
-  if (currentPath.value === '/admin' || currentPath.value === '/profile' || currentPath.value === '/messages') {
+  if (currentPath.value === '/profile' || currentPath.value === '/messages') {
     navigateTo('/');
   }
 }

@@ -229,7 +229,7 @@ import {
   apiDevCreateItem,
   apiDevDeleteItem,
   apiDevUpdateItem,
-} from '../../game/api';
+} from '../api';
 import { resolveItemIconKey } from '../../game/assets';
 import type {
   AdminCatalogItemEntry,

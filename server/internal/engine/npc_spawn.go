@@ -319,6 +319,7 @@ func (w *SimWorld) spawnNpcFromDef(mapID int, def *config.NpcDef, x, y float64) 
 	}
 	w.syncActorGunStateLocked(a)
 	w.actors[id] = a
+	w.zoneIndexDirty = true
 	return a
 }
 

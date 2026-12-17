@@ -63,6 +63,8 @@ func (w *SimWorld) consumeGunAmmoLocked(a *Actor, shots int) {
 		wep.Stack = -1 // legacy $weps = $nosta when ammo runs dry
 		a.MagAmmo = 0
 		a.PendingBurstHits = 0
+		a.BurstTracker = nil
+		a.BurstWaveSeq = 0
 		w.pushLog(a.ID, "combat", fmt.Sprintf("「%s」弹药用光了！", wep.Name))
 		return
 	}

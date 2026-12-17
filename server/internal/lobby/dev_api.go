@@ -258,7 +258,8 @@ func cloneMapDef(src *config.MapDef) *config.MapDef {
 }
 
 func (s *Server) handleDevMapDispatch(w http.ResponseWriter, r *http.Request) {
-	if _, ok := s.requireAdmin(w, r); !ok {
+	admin, ok := s.requireAdmin(w, r)
+	if !ok {
 		return
 	}
 	rest := strings.Trim(strings.TrimPrefix(r.URL.Path, "/api/dev/maps/"), "/")
@@ -386,6 +387,7 @@ func (s *Server) handleDevMapDispatch(w http.ResponseWriter, r *http.Request) {
 			return
 		}
 		eff, _, custom := computeEffectiveMapSpatial(nextGD.MapsByID[mapID], req.BranchIdx)
+		s.recordAdminAudit(r, admin, "dev.map_spatial", fmt.Sprintf("map_%02d", mapID), nil, "ok")
 		writeJSON(w, http.StatusOK, protocol.DevSpatialSaveResponse{
 			Saved:            true,
 			HasCustomSpatial: custom,
@@ -433,6 +435,7 @@ func (s *Server) handleDevMapDispatch(w http.ResponseWriter, r *http.Request) {
 			return
 		}
 		eff, _, custom := computeEffectiveMapSpatial(nextGD.MapsByID[mapID], req.BranchIdx)
+		s.recordAdminAudit(r, admin, "dev.map_preset", fmt.Sprintf("map_%02d", mapID), req, "ok")
 		writeJSON(w, http.StatusOK, protocol.DevSpatialSaveResponse{
 			Saved:            true,
 			HasCustomSpatial: custom,
@@ -530,6 +533,7 @@ func (s *Server) handleDevMapDispatch(w http.ResponseWriter, r *http.Request) {
 			writeError(w, http.StatusBadRequest, err.Error())
 			return
 		}
+		s.recordAdminAudit(r, admin, "dev.map_spawns", fmt.Sprintf("map_%02d", mapID), nil, "ok")
 		writeJSON(w, http.StatusOK, protocol.DevSpawnsSaveResponse[devResolvedSpawn]{
 			Saved:          true,
 			ResolvedSpawns: resolveSpawnsView(nextGD, nextGD.MapsByID[mapID].Branches[req.BranchIdx].ItemSpawns),
@@ -624,6 +628,7 @@ func (s *Server) handleDevMapDispatch(w http.ResponseWriter, r *http.Request) {
 			writeError(w, http.StatusBadRequest, err.Error())
 			return
 		}
+		s.recordAdminAudit(r, admin, "dev.map_rebalance", fmt.Sprintf("map_%02d", mapID), nil, "ok")
 		writeJSON(w, http.StatusOK, protocol.DevRebalanceLootResponse[devLootRebalanceStats, devResolvedSpawn]{
 			BeforeStats:   beforeStats,
 			AfterStats:    afterStats,
@@ -703,7 +708,8 @@ func validateAndNormalizeNpcInput(gd *config.GameData, in *config.NpcDef) error 
 }
 
 func (s *Server) handleDevNpcs(w http.ResponseWriter, r *http.Request) {
-	if _, ok := s.requireAdmin(w, r); !ok {
+	admin, ok := s.requireAdmin(w, r)
+	if !ok {
 		return
 	}
 	gd := s.currentGameData()
@@ -768,6 +774,7 @@ func (s *Server) handleDevNpcs(w http.ResponseWriter, r *http.Request) {
 			writeError(w, http.StatusBadRequest, err.Error())
 			return
 		}
+		s.recordAdminAudit(r, admin, "dev.npc_create", strconv.Itoa(req.ID), req.Name, "ok")
 		writeJSON(w, http.StatusCreated, protocol.DevNpcMutationResponse{
 			NPC:   nextGD.NPCsByID[req.ID],
 			Saved: true,
@@ -779,7 +786,8 @@ func (s *Server) handleDevNpcs(w http.ResponseWriter, r *http.Request) {
 }
 
 func (s *Server) handleDevNpcDispatch(w http.ResponseWriter, r *http.Request) {
-	if _, ok := s.requireAdmin(w, r); !ok {
+	admin, ok := s.requireAdmin(w, r)
+	if !ok {
 		return
 	}
 	idStr := strings.Trim(strings.TrimPrefix(r.URL.Path, "/api/dev/npcs/"), "/")
@@ -826,6 +834,7 @@ func (s *Server) handleDevNpcDispatch(w http.ResponseWriter, r *http.Request) {
 			writeError(w, http.StatusBadRequest, err.Error())
 			return
 		}
+		s.recordAdminAudit(r, admin, "dev.npc_update", strconv.Itoa(npcID), req.Name, "ok")
 		writeJSON(w, http.StatusOK, protocol.DevNpcMutationResponse{NPC: nextGD.NPCsByID[npcID], Saved: true})
 
 	case http.MethodDelete:
@@ -836,6 +845,7 @@ func (s *Server) handleDevNpcDispatch(w http.ResponseWriter, r *http.Request) {
 			writeError(w, http.StatusBadRequest, err.Error())
 			return
 		}
+		s.recordAdminAudit(r, admin, "dev.npc_delete", strconv.Itoa(npcID), nil, "ok")
 		writeJSON(w, http.StatusOK, protocol.DeletedResponse[int]{Deleted: npcID})
 
 	default:
@@ -858,7 +868,8 @@ func collectDomainItems(gd *config.GameData, category string) []config.ItemTempl
 }
 
 func (s *Server) handleDevItems(w http.ResponseWriter, r *http.Request) {
-	if _, ok := s.requireAdmin(w, r); !ok {
+	admin, ok := s.requireAdmin(w, r)
+	if !ok {
 		return
 	}
 	if r.Method != http.MethodPost {
@@ -901,6 +912,7 @@ func (s *Server) handleDevItems(w http.ResponseWriter, r *http.Request) {
 		writeError(w, http.StatusBadRequest, err.Error())
 		return
 	}
+	s.recordAdminAudit(r, admin, "dev.item_create", req.TemplateID, req.Name, "ok")
 	writeJSON(w, http.StatusCreated, protocol.DevItemMutationResponse{
 		Template: nextGD.TemplatesByID[req.TemplateID],
 		Category: category,
@@ -909,7 +921,8 @@ func (s *Server) handleDevItems(w http.ResponseWriter, r *http.Request) {
 }
 
 func (s *Server) handleDevItemDispatch(w http.ResponseWriter, r *http.Request) {
-	if _, ok := s.requireAdmin(w, r); !ok {
+	admin, ok := s.requireAdmin(w, r)
+	if !ok {
 		return
 	}
 	templateID := strings.Trim(strings.TrimPrefix(r.URL.Path, "/api/dev/items/"), "/")
@@ -984,6 +997,7 @@ func (s *Server) handleDevItemDispatch(w http.ResponseWriter, r *http.Request) {
 			writeError(w, http.StatusBadRequest, err.Error())
 			return
 		}
+		s.recordAdminAudit(r, admin, "dev.item_update", templateID, req.Name, "ok")
 		writeJSON(w, http.StatusOK, protocol.DevItemMutationResponse{
 			Template: nextGD.TemplatesByID[templateID],
 			Category: newCat,
@@ -1013,6 +1027,7 @@ func (s *Server) handleDevItemDispatch(w http.ResponseWriter, r *http.Request) {
 			writeError(w, http.StatusBadRequest, err.Error())
 			return
 		}
+		s.recordAdminAudit(r, admin, "dev.item_delete", templateID, nil, "ok")
 		writeJSON(w, http.StatusOK, protocol.DeletedResponse[string]{Deleted: templateID})
 
 	default:

@@ -183,6 +183,8 @@ func (e *AchievementEvaluator) ProcessEvent(ctx context.Context, ev engine.GameE
 		} else if ev.KillCause == "trap" {
 			e.advanceCumulative(ctx, ev.RoomID, ev.UserID, 63, 1)
 			e.advanceDailyDelta(ctx, ev.RoomID, ev.UserID, 606, 1)
+		} else if ev.KillCause == "deathnote" {
+			e.advanceCumulative(ctx, ev.RoomID, ev.UserID, 64, 1)
 		}
 		if ev.TargetUsedMobilePC {
 			e.advanceCumulative(ctx, ev.RoomID, ev.UserID, 65, 1)

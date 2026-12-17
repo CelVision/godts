@@ -87,6 +87,9 @@ const (
 	BehaviorUtilSummonDianche    = "util_summon_dianche"
 	BehaviorUtilRngBlessing      = "util_rng_blessing"
 	BehaviorUtilSelfDestructCool = "util_self_destruct_cool"
+	BehaviorUtilDeathNote        = "util_deathnote"
+	BehaviorStoryChaos           = "story_chaos"
+	BehaviorEndingGameOver       = "ending_gameover"
 	BehaviorDeferredStory        = "story_deferred"
 )
 
@@ -95,7 +98,7 @@ type ItemBehaviorMeta struct {
 	BehaviorID    string
 	DefaultItemID string
 	NeedsTarget   bool
-	TargetKind    string // "" | "food" | "gem_equip" | "rename_item"
+	TargetKind    string // "" | "food" | "gem_equip" | "rename_item" | "deathnote"
 }
 
 var exactSpecialNameMap = map[string]string{
@@ -125,8 +128,10 @@ var exactSpecialNameMap = map[string]string{
 	"人品探测器":              BehaviorUtilMirror,
 	"风祭河水":               BehaviorUtilWater,
 	"水果刀":                BehaviorUtilKnife,
-	"■DeathNote■":        BehaviorDeferredStory,
-	"四面亲手制作的■DeathNote■": BehaviorDeferredStory,
+	"■DeathNote■":        BehaviorUtilDeathNote,
+	"四面亲手制作的■DeathNote■": BehaviorUtilDeathNote,
+	"『C.H.A.O.S』":        BehaviorStoryChaos,
+	"『G.A.M.E.O.V.E.R』":  BehaviorEndingGameOver,
 	"✦NPC钥匙·一阶段":         BehaviorStoryNPCKey1,
 	"✦✦NPC钥匙·二阶段":        BehaviorStoryNPCKey2,
 	"✦种火定点移位装置✦":         BehaviorUtilFireseedWarp,
@@ -212,6 +217,9 @@ func ResolveItemBehavior(it *ItemSpec) ItemBehaviorMeta {
 		case BehaviorModRenameEquip:
 			meta.NeedsTarget = true
 			meta.TargetKind = "rename_item"
+		case BehaviorUtilDeathNote:
+			meta.NeedsTarget = true
+			meta.TargetKind = "deathnote"
 		}
 		return meta
 	}

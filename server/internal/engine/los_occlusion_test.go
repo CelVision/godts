@@ -134,6 +134,7 @@ func TestBuildingWallVisionOcclusion(t *testing.T) {
 
 	// Changing obstacle Kind from "wall" to low "cover" must restore line of sight.
 	z.Obstacles[0].Kind = "cover"
+	z.RebuildStaticCaches()
 	snapCover, _, _ := w.BuildSnapshotFor(2, p1)
 	sawEnemyWithCover := false
 	sawItemWithCover := false
@@ -243,6 +244,7 @@ func TestWallSplashAndExplosionOcclusion(t *testing.T) {
 
 	// 5. Low cover does NOT block blast splash
 	z.Obstacles[0].Kind = "cover"
+	z.RebuildStaticCaches()
 	setupActors()
 	w.mu.Lock()
 	w.executeBlastWaveLocked(z, owner, ownerID, []detonateMineEntry{

@@ -144,6 +144,7 @@ func (w *SimWorld) spawnNpcFromDef(mapID int, def *config.NpcDef, x, y float64) 
 		att = 26
 		defStat = 14
 	case 92: // 种火 (0禁哨兵小怪)
+		// TODO(#22): restore legacy 17 HP / 99999 DEF + overheat nullify grind once Issue #22 lands.
 		tier = "minion"
 		radius = 0.45
 		speedMult = 1.0 / 3.0
@@ -206,6 +207,25 @@ func (w *SimWorld) spawnNpcFromDef(mapID int, def *config.NpcDef, x, y float64) 
 			att = 52
 			defStat = 38
 		}
+	case 15: // 抹杀使徒 【SANMA_TK】
+		tier = "boss"
+		radius = 0.62
+		speedMult = 0.85
+		if def.Stats.MaxHP > 0 {
+			hp = def.Stats.MaxHP
+		} else {
+			hp = 900
+		}
+		if def.Stats.Att > 0 {
+			att = def.Stats.Att
+		} else {
+			att = 900
+		}
+		if def.Stats.Def > 0 {
+			defStat = def.Stats.Def
+		} else {
+			defStat = 400
+		}
 	case 99: // 迷之搬运工 (3禁+补给)
 		tier = "artisan"
 		radius = 0.54
@@ -263,38 +283,50 @@ func (w *SimWorld) spawnNpcFromDef(mapID int, def *config.NpcDef, x, y float64) 
 			skillChoices["lock_"+skID] = "1"
 		}
 	}
-	// Stagger initial patrol phases/timers deterministically by NPC ID so mobs never walk in lockstep
-	initAngle := float64((id*137)%360) * (math.Pi / 180.0)
+	// Resolve blueprint AI profile (falling back to placeholder profiles) and seed independent per-NPC SplitMix64 PRNG.
+	prof := w.resolveBlueprintProfile(&Actor{IsBot: true, Tier: tier, NpcType: def.TypeID, Name: def.Name})
+	rngState := mixSeed64(id ^ (uint64(def.ID) << 16) ^ (uint64(mapID) << 32) ^ 0x9e3779b97f4a7c15)
+	npcRT := &NPCRuntime{
+		TypeID:           def.TypeID,
+		DefID:            def.ID,
+		ProfileID:        prof.ID,
+		Profile:          prof,
+		Faction:          prof.Faction,
+		Disposition:      prof.Disposition,
+		Interactive:      prof.Interactive,
+		State:            NPCStateIdle,
+		Evolved:          evolved,
+		BossPhase:        1,
+		RngState:         rngState,
+		DecisionCooldown: 0,
+		HomeX:            x,
+		HomeY:            y,
+		CustomVars:       make(map[string]any),
+	}
+	initAngle := npcRandFloat(npcRT, id) * math.Pi * 2
 	initStrafeDir := 1.0
-	if id%2 == 1 {
+	if npcRandFloat(npcRT, id) < 0.5 {
 		initStrafeDir = -1.0
 	}
-	initStrafeTimer := 0.75 + float64(id%7)*0.22
-	initThinkTimer := float64(id%5) * 0.25
+	initStrafeTimer := npcRandRange(npcRT, id, prof.Combat.StrafeFlipMinSec, prof.Combat.StrafeFlipMaxSec)
+	initThinkTimer := npcRandRange(npcRT, id, 0, 0.45)
 
 	a := &Actor{
-		ID:       id,
-		MapID:    mapID,
-		Name:     def.Name,
-		IsBot:    true,
-		Tier:     tier,
-		NpcType:  def.TypeID,
-		NpcDefID: def.ID,
-		Evolved:  evolved,
-		NPC: &NPCRuntime{
-			TypeID:     def.TypeID,
-			DefID:      def.ID,
-			Evolved:    evolved,
-			BossPhase:  1,
-			HomeX:      x,
-			HomeY:      y,
-			CustomVars: make(map[string]any),
-		},
+		ID:             id,
+		MapID:          mapID,
+		Name:           def.Name,
+		IsBot:          true,
+		Tier:           tier,
+		NpcType:        def.TypeID,
+		NpcDefID:       def.ID,
+		Evolved:        evolved,
+		NPC:            npcRT,
 		Level:          npcLevel,
 		RadiusM:        radius,
 		SpeedMult:      speedMult,
 		Avatar:         avatar,
 		ClubID:         clubID,
+		Faction:        prof.Faction,
 		StanceIdx:      1, // combat
 		X:              x,
 		Y:              y,
@@ -317,6 +349,7 @@ func (w *SimWorld) spawnNpcFromDef(mapID int, def *config.NpcDef, x, y float64) 
 		BotStrafeDir:   initStrafeDir,
 		BotStrafeTimer: initStrafeTimer,
 	}
+	w.initSpecialNpcRuntimeLocked(a)
 	w.syncActorGunStateLocked(a)
 	w.actors[id] = a
 	w.zoneIndexDirty = true

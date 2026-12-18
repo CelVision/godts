@@ -169,6 +169,8 @@ type ActorView struct {
 	ClubTier        string   `json:"clubTier,omitempty"`
 	ClubTags        []string `json:"clubTags,omitempty"`
 	TeamID          string   `json:"teamId,omitempty"`
+	Relation        string   `json:"relation,omitempty"`    // "self" | "ally" | "friendly" | "neutral" | "hostile"
+	Interactive     bool     `json:"interactive,omitempty"` // true when NPC supports talk/trade/quest interaction
 	WeaponKey       string   `json:"weaponKey"`
 	WeaponClass     string   `json:"weaponClass,omitempty"`
 	WeaponName      string   `json:"weaponName"`

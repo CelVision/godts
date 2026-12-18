@@ -328,6 +328,7 @@ func (w *SimWorld) tryEvolveHeroineWithKiller(target *Actor, killerName string) 
 	if target.NPC != nil {
 		target.NPC.Evolved = true
 		target.NPC.BossPhase = 2
+		w.applyProfileToNpcLocked(target, w.resolveBlueprintProfile(target))
 	}
 	target.Alive = true
 	if evoDef.Stats.Level > 0 {

@@ -48,7 +48,7 @@ func (w *SimWorld) tryLagCompBulletHit(z *MapZone, att *Actor, yaw, speed, range
 	var bestTarget *Actor
 	bestProj := rewindDist + 999
 	for _, target := range z.Actors {
-		if target.ID == att.ID || target.MapID != z.Meta.ID || !target.Alive || target.PhaseLeft > 0 || target.DeflectLeft > 0 || isTeleportInvuln(target) || areTeammates(att, target) {
+		if target.ID == att.ID || target.MapID != z.Meta.ID || !target.Alive || target.PhaseLeft > 0 || target.DeflectLeft > 0 || isTeleportInvuln(target) || areCombatAllies(att, target) {
 			continue
 		}
 		h, ok := w.history.Lookup(lookupTick, target.ID)
@@ -146,7 +146,7 @@ func (w *SimWorld) evalMeleeSweepTickLocked(z *MapZone, att *Actor, sw *ActiveMe
 			continue
 		}
 		target := w.actors[cid]
-		if target == nil || !target.Alive || target.MapID != att.MapID || target.PhaseLeft > 0 || isTeleportInvuln(target) || areTeammates(att, target) {
+		if target == nil || !target.Alive || target.MapID != att.MapID || target.PhaseLeft > 0 || isTeleportInvuln(target) || areCombatAllies(att, target) {
 			continue
 		}
 		tr := target.RadiusM
@@ -199,7 +199,7 @@ func (w *SimWorld) performMagicWave(z *MapZone, att *Actor, lengthM, widthM floa
 			continue
 		}
 		target := w.actors[cid]
-		if target == nil || !target.Alive || target.MapID != att.MapID || target.PhaseLeft > 0 || isTeleportInvuln(target) || areTeammates(att, target) {
+		if target == nil || !target.Alive || target.MapID != att.MapID || target.PhaseLeft > 0 || isTeleportInvuln(target) || areCombatAllies(att, target) {
 			continue
 		}
 		tr := target.RadiusM
@@ -410,7 +410,7 @@ func (w *SimWorld) detonateLobImpact(z *MapZone, p *Projectile) {
 			continue
 		}
 		target := w.actors[cid]
-		if target == nil || target.MapID != z.Meta.ID || !target.Alive || target.PhaseLeft > 0 || isTeleportInvuln(target) || areTeammates(owner, target) {
+		if target == nil || target.MapID != z.Meta.ID || !target.Alive || target.PhaseLeft > 0 || isTeleportInvuln(target) || areCombatAllies(owner, target) {
 			continue
 		}
 		if p.SharedHitIDs != nil && p.SharedHitIDs[target.ID] {
@@ -558,7 +558,7 @@ func (w *SimWorld) stepProjectiles(z *MapZone) {
 					continue
 				}
 				target := w.actors[cid]
-				if target == nil || target.MapID != z.Meta.ID || !target.Alive || target.PhaseLeft > 0 || isTeleportInvuln(target) || areTeammates(owner, target) || target.DeflectLeft <= 0 {
+				if target == nil || target.MapID != z.Meta.ID || !target.Alive || target.PhaseLeft > 0 || isTeleportInvuln(target) || areCombatAllies(owner, target) || target.DeflectLeft <= 0 {
 					continue
 				}
 				if p.HitIDs != nil && p.HitIDs[target.ID] {
@@ -638,7 +638,7 @@ func (w *SimWorld) stepProjectiles(z *MapZone) {
 					continue
 				}
 				target := w.actors[cid]
-				if target == nil || target.MapID != z.Meta.ID || !target.Alive || target.PhaseLeft > 0 || isTeleportInvuln(target) || areTeammates(owner, target) {
+				if target == nil || target.MapID != z.Meta.ID || !target.Alive || target.PhaseLeft > 0 || isTeleportInvuln(target) || areCombatAllies(owner, target) {
 					continue
 				}
 				if p.HitIDs != nil && p.HitIDs[target.ID] {
@@ -770,7 +770,7 @@ func (w *SimWorld) findHomingTarget(z *MapZone, p *Projectile) *Actor {
 			continue
 		}
 		a := w.actors[cid]
-		if a == nil || a.MapID != z.Meta.ID || !a.Alive || a.PhaseLeft > 0 || a.IsStealthing || areTeammates(owner, a) {
+		if a == nil || a.MapID != z.Meta.ID || !a.Alive || a.PhaseLeft > 0 || a.IsStealthing || areCombatAllies(owner, a) {
 			continue
 		}
 		dx := WrapDelta(a.X-p.X, MapSize)

@@ -103,7 +103,7 @@ func (w *SimWorld) stepTrapsLocked(a *Actor, z *MapZone) {
 	if isTeleportInvuln(a) {
 		return
 	}
-	if a.Player != nil && a.Player.TrapImmuneLeft > 0 {
+	if a.TrapImmuneLeft > 0 {
 		return
 	}
 
@@ -112,6 +112,11 @@ func (w *SimWorld) stepTrapsLocked(a *Actor, z *MapZone) {
 		// Invariant: NPCs NEVER trigger game-spawned natural map traps (OwnerID == 0).
 		if a.IsBot && tr.OwnerID == 0 {
 			continue
+		}
+		if a.IsBot && tr.OwnerID != 0 {
+			if owner := w.actors[tr.OwnerID]; owner != nil && owner.IsBot && areCombatAllies(owner, a) {
+				continue
+			}
 		}
 		if TorusDistSq(a.X, a.Y, tr.X, tr.Y, MapSize) <= tr.RadiusM*tr.RadiusM {
 			triggered = tr
@@ -123,9 +128,7 @@ func (w *SimWorld) stepTrapsLocked(a *Actor, z *MapZone) {
 	}
 
 	delete(z.Traps, triggered.ID)
-	if a.Player != nil {
-		a.Player.TrapImmuneLeft = TrapTriggerImmuneSec
-	}
+	a.TrapImmuneLeft = TrapTriggerImmuneSec
 
 	// 1. Check natural dud / misfire rate (wild traps) OR evasion rate
 	if triggered.OwnerID == 0 && triggered.Kind != "TOc" {
@@ -231,107 +234,25 @@ func (w *SimWorld) stepTrapsLocked(a *Actor, z *MapZone) {
 		}
 	}
 
+	if a.HP > 0 {
+		w.provokeNpcLocked(a, owner)
+	}
+
 	if a.HP <= 0 {
-		a.Alive = false
-		if a.Player != nil {
-			a.Player.Eliminated = true
-		}
-		w.spawnCorpseLocked(a)
-		lw, lwSuffix := w.actorLastWordLocked(a)
+		newsBody := ""
 		if owner != nil {
-			owner.Kills++
-			if !owner.IsBot {
-				expGain := calcLegacyKillExp(owner.Level, a.Level)
-				owner.Exp += expGain
-				w.checkLevelUpLocked(owner)
-				w.pushLog(owner.ID, "combat", fmt.Sprintf("你的陷阱「%s」击杀了「%s」（+%d 经验）！", triggered.Name, a.Name, expGain))
-			}
-			msg := fmt.Sprintf("【战况快报】「%s」因触发了「%s」设置的陷阱「%s」被杀死！", a.Name, owner.Name, triggered.Name)
-			if owner.Player != nil && owner.Player.KillMsg != "" {
-				msg += fmt.Sprintf(" —— %s：「%s」", owner.Name, owner.Player.KillMsg)
-			}
-			w.broadcastTypedNewsLocked("death27", "kill", msg+lwSuffix, lw)
-			if !owner.IsBot && owner.Player != nil {
-				w.applyKillRPLocked(owner, a)
-				if a.IsBot {
-					w.recordRedDefeatLocked(owner, a)
-					if a.NpcType == 90 || a.NpcType == 91 || a.NpcType == 92 {
-						owner.Player.KilledMinionOrSeed = true
-					}
-					w.emitGameEventLocked(GameEvent{
-						Type:          GameEventNPCKill,
-						UserID:        owner.Player.UserID,
-						ActorID:       owner.ID,
-						Name:          owner.Name,
-						TeamID:        owner.TeamID,
-						TargetName:    a.Name,
-						TargetNpcType: a.NpcType,
-						TargetTier:    a.Tier,
-						KillCause:     "trap",
-					})
-				} else if a.ID != owner.ID {
-					w.recordPlayerPvPKillLocked(owner)
-					var tgtUID int64
-					var tgtPK, tgtPC, tgtW, tgtPoem bool
-					var tgtJoin float64
-					if a.Player != nil {
-						tgtUID = a.Player.UserID
-						tgtPK = a.Player.HasPlayerKill
-						tgtPC = a.Player.UsedMobilePC
-						tgtW = a.Player.ChangedWeather
-						tgtPoem = a.Player.UsedPoemOfRuin
-						tgtJoin = a.Player.JoinSimSec
-					}
-					owner.Player.HasPlayerKill = true
-					w.emitGameEventLocked(GameEvent{
-						Type:                 GameEventPlayerKill,
-						UserID:               owner.Player.UserID,
-						ActorID:              owner.ID,
-						Name:                 owner.Name,
-						TeamID:               owner.TeamID,
-						TargetUserID:         tgtUID,
-						TargetName:           a.Name,
-						TargetHasPlayerKill:  tgtPK,
-						TargetUsedMobilePC:   tgtPC,
-						TargetChangedWeather: tgtW,
-						TargetUsedPoemOfRuin: tgtPoem,
-						KillerJoinSimSec:     owner.Player.JoinSimSec,
-						TargetJoinSimSec:     tgtJoin,
-						InDuelPhase:          w.Match.Phase == MatchPhaseDuel,
-						KillCause:            "trap",
-					})
-				}
-			}
-		} else {
-			w.broadcastTypedNewsLocked("death27", "kill", fmt.Sprintf("【战况快报】「%s」因触发了陷阱「%s」被杀死！%s", a.Name, triggered.Name, lwSuffix), lw)
+			newsBody = fmt.Sprintf("【战况快报】「%s」因触发了「%s」设置的陷阱「%s」被杀死！", a.Name, owner.Name, triggered.Name)
 		}
-		w.triggerKillAndLastWordSpeechLocked(owner, a)
-		if a.IsBot {
-			killerName := ""
-			if owner != nil {
-				killerName = owner.Name
-			}
-			w.tryEvolveHeroineWithKiller(a, killerName)
-			delete(w.actors, a.ID)
-			w.zoneIndexDirty = true
-			w.recountPlayersLocked()
-		} else if w.Mode == "demo" {
-			a.HP = a.MaxHP
-			a.SP = a.MaxSP
-			a.Injuries = ""
-			a.Ailments = ""
-			a.ShieldFlashLeft = 0
-			a.X, a.Y = MapCenter, MapCenter
-			a.Alive = true
-			if a.Player != nil {
-				a.Player.Eliminated = false
-			}
-			w.pushLog(a.ID, "combat", "生命归零，测试沙盒模式已在广场中心复活重置。")
-			w.recountPlayersLocked()
-		} else {
-			w.recountPlayersLocked()
-			w.checkSurvivalEndingLocked()
-		}
+		w.resolveActorFatalLocked(ActorFatalRequest{
+			Target:       a,
+			Killer:       owner,
+			Cause:        "trap",
+			DeathCode:    "death27",
+			NewsBody:     newsBody,
+			NoKillerNews: fmt.Sprintf("【战况快报】「%s」因触发了陷阱「%s」被杀死！", a.Name, triggered.Name),
+			GrantKill:    owner != nil,
+			TrapName:     triggered.Name,
+		})
 	}
 }
 

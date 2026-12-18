@@ -47,6 +47,8 @@ func NpcTypeName(typeID int) string {
 		return "武神"
 	case 22:
 		return "天神"
+	case 24:
+		return "制作组"
 	case 25:
 		return "佣兵"
 	case 26:

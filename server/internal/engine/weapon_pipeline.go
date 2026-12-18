@@ -247,7 +247,7 @@ func (w *SimWorld) executeBlastWaveLocked(z *MapZone, owner *Actor, ownerID uint
 				continue
 			}
 			target := w.actors[cid]
-			if target == nil || !target.Alive || target.MapID != z.Meta.ID || target.PhaseLeft > 0 || isTeleportInvuln(target) || areTeammates(owner, target) {
+			if target == nil || !target.Alive || target.MapID != z.Meta.ID || target.PhaseLeft > 0 || isTeleportInvuln(target) || areCombatAllies(owner, target) {
 				continue
 			}
 			tr := target.RadiusM
@@ -637,7 +637,7 @@ func (w *SimWorld) fireBeamStrikeLocked(z *MapZone, att *Actor, ox, oy, yaw, ran
 			continue
 		}
 		target := w.actors[cid]
-		if target == nil || !target.Alive || target.MapID != z.Meta.ID || target.PhaseLeft > 0 || isTeleportInvuln(target) || areTeammates(att, target) {
+		if target == nil || !target.Alive || target.MapID != z.Meta.ID || target.PhaseLeft > 0 || isTeleportInvuln(target) || areCombatAllies(att, target) {
 			continue
 		}
 		tr := target.RadiusM
@@ -695,7 +695,7 @@ func (w *SimWorld) detonateBarragePointLocked(z *MapZone, att *Actor, px, py, bl
 			continue
 		}
 		target := w.actors[cid]
-		if target == nil || !target.Alive || target.MapID != z.Meta.ID || target.PhaseLeft > 0 || isTeleportInvuln(target) || areTeammates(att, target) {
+		if target == nil || !target.Alive || target.MapID != z.Meta.ID || target.PhaseLeft > 0 || isTeleportInvuln(target) || areCombatAllies(att, target) {
 			continue
 		}
 		tr := target.RadiusM
@@ -1296,7 +1296,7 @@ func (w *SimWorld) deliverWFAttackLocked(z *MapZone, a *Actor, prof config.Weapo
 				continue
 			}
 			cand := w.actors[cid]
-			if cand == nil || !cand.Alive || cand.MapID != z.Meta.ID || cand.PhaseLeft > 0 || isTeleportInvuln(cand) || areTeammates(a, cand) || w.isHiddenFrom(cand, a, TorusDistSq(a.X, a.Y, cand.X, cand.Y, MapSize)) {
+			if cand == nil || !cand.Alive || cand.MapID != z.Meta.ID || cand.PhaseLeft > 0 || isTeleportInvuln(cand) || areCombatAllies(a, cand) || w.isHiddenFrom(cand, a, TorusDistSq(a.X, a.Y, cand.X, cand.Y, MapSize)) {
 				continue
 			}
 			d2 := TorusDistSq(a.X, a.Y, cand.X, cand.Y, MapSize)

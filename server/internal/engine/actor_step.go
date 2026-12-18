@@ -39,6 +39,7 @@ func (w *SimWorld) tickCooldowns(a *Actor) {
 		a.RecoilFXKind = ""
 	}
 	dec(&a.IceheartCDLeft)
+	dec(&a.TrapImmuneLeft)
 	for k, v := range a.SkillCDs {
 		if v > Dt {
 			a.SkillCDs[k] = v - Dt
@@ -54,7 +55,6 @@ func (w *SimWorld) tickCooldowns(a *Actor) {
 		}
 	}
 	if a.Player != nil {
-		dec(&a.Player.TrapImmuneLeft)
 		if a.Player.RadarLeftSec > 0 {
 			a.Player.RadarLeftSec -= Dt
 			if a.Player.RadarLeftSec <= 0 {
@@ -176,6 +176,13 @@ func (w *SimWorld) stepCatchupMoveLocked(a *Actor, in protocol.InputFrame) {
 }
 
 func (w *SimWorld) stepActor(a *Actor) {
+	w.stepActorWithDt(a, Dt)
+}
+
+func (w *SimWorld) stepActorWithDt(a *Actor, dt float64) {
+	if dt <= 0 {
+		dt = Dt
+	}
 	in := a.LastInput
 	z := w.zones[a.MapID]
 	if z == nil {
@@ -185,7 +192,7 @@ func (w *SimWorld) stepActor(a *Actor) {
 	// Handle 3s + 1s cross-map teleport state machine
 	if a.TeleportActive {
 		prevLeft := a.TeleportLeft
-		a.TeleportLeft -= Dt
+		a.TeleportLeft -= dt
 		if a.TeleportLeft <= 0 {
 			a.TeleportLeft = 0
 			a.TeleportActive = false
@@ -311,7 +318,7 @@ func (w *SimWorld) stepActor(a *Actor) {
 		return
 	}
 	if a.StaggerLeft > 0 {
-		a.StaggerLeft -= Dt
+		a.StaggerLeft -= dt
 		if a.StaggerLeft < 0 {
 			a.StaggerLeft = 0
 		}
@@ -320,7 +327,7 @@ func (w *SimWorld) stepActor(a *Actor) {
 
 	if a.IsCharging {
 		diff := normalizeAngle(in.AimYaw - a.AimYaw)
-		maxTurn := 1.8 * Dt
+		maxTurn := 1.8 * dt
 		if diff > maxTurn {
 			diff = maxTurn
 		} else if diff < -maxTurn {
@@ -332,7 +339,7 @@ func (w *SimWorld) stepActor(a *Actor) {
 	}
 
 	if a.AttackWindup > 0 {
-		a.AttackWindup -= Dt
+		a.AttackWindup -= dt
 		if a.AttackWindup <= 0 {
 			a.AttackWindup = 0
 			w.finishDelayedAttack(z, a)
@@ -340,7 +347,7 @@ func (w *SimWorld) stepActor(a *Actor) {
 	}
 
 	if a.PendingBurstHits > 0 && a.AttackWindup == 0 {
-		a.BurstTimer -= Dt
+		a.BurstTimer -= dt
 		if a.BurstTimer <= 0 {
 			a.PendingBurstHits--
 			a.BurstWaveSeq++
@@ -517,19 +524,19 @@ func (w *SimWorld) stepActor(a *Actor) {
 
 	switch {
 	case a.DashLeft > 0:
-		stepT := math.Min(a.DashLeft, Dt)
-		vx = a.DashVX * (stepT / Dt)
-		vy = a.DashVY * (stepT / Dt)
-		a.DashLeft -= Dt
+		stepT := math.Min(a.DashLeft, dt)
+		vx = a.DashVX * (stepT / dt)
+		vy = a.DashVY * (stepT / dt)
+		a.DashLeft -= dt
 		if a.DashLeft < 1e-6 {
 			a.DashLeft = 0
 		}
 
 	case a.RollLeft > 0:
-		stepT := math.Min(a.RollLeft, Dt)
-		vx = a.RollVX * (stepT / Dt)
-		vy = a.RollVY * (stepT / Dt)
-		a.RollLeft -= Dt
+		stepT := math.Min(a.RollLeft, dt)
+		vx = a.RollVX * (stepT / dt)
+		vy = a.RollVY * (stepT / dt)
+		a.RollLeft -= dt
 		if a.RollLeft < 1e-6 {
 			a.RollLeft = 0
 		}
@@ -540,7 +547,7 @@ func (w *SimWorld) stepActor(a *Actor) {
 			a.ChargeElapsed = 0
 			break
 		}
-		a.ChargeElapsed += Dt
+		a.ChargeElapsed += dt
 		accel := club.Mobility.AccelSec
 		ratio := math.Min(1.0, a.ChargeElapsed/accel)
 		mobMax := club.Mobility.SpeedMps
@@ -556,7 +563,7 @@ func (w *SimWorld) stepActor(a *Actor) {
 				continue
 			}
 			target := w.actors[cid]
-			if target == nil || !target.Alive || target.MapID != a.MapID || target.PhaseLeft > 0 || isTeleportInvuln(target) || areTeammates(a, target) {
+			if target == nil || !target.Alive || target.MapID != a.MapID || target.PhaseLeft > 0 || isTeleportInvuln(target) || areCombatAllies(a, target) {
 				continue
 			}
 			if TorusDistSq(a.X, a.Y, target.X, target.Y, MapSize) <= (ActorRadius*2.2)*(ActorRadius*2.2) {
@@ -591,7 +598,7 @@ func (w *SimWorld) stepActor(a *Actor) {
 			a.PhaseWindup = 0
 			break
 		}
-		a.PhaseWindup -= Dt
+		a.PhaseWindup -= dt
 		spd := baseSpeed * 0.45
 		vx, vy = mx*spd, my*spd
 		if a.PhaseWindup <= 1e-6 {
@@ -610,7 +617,7 @@ func (w *SimWorld) stepActor(a *Actor) {
 			a.PhaseLeft = 0
 			break
 		}
-		a.PhaseLeft -= Dt
+		a.PhaseLeft -= dt
 		if a.PhaseLeft < 1e-6 {
 			a.PhaseLeft = 0
 		}
@@ -649,7 +656,7 @@ func (w *SimWorld) stepActor(a *Actor) {
 
 	a.CurrentSpeed = math.Hypot(vx, vy)
 	if a.CurrentSpeed < 0.05 {
-		a.StationarySec += Dt
+		a.StationarySec += dt
 	} else {
 		a.StationarySec = 0
 	}
@@ -658,7 +665,7 @@ func (w *SimWorld) stepActor(a *Actor) {
 		if strings.ContainsAny(a.Injuries, "f") || strings.ContainsAny(a.Ailments, "ei") {
 			drainRate += 4.0
 		}
-		a.StaminaMoveAccum += Dt * drainRate
+		a.StaminaMoveAccum += dt * drainRate
 		for a.StaminaMoveAccum >= 1.0 {
 			a.StaminaMoveAccum -= 1.0
 			if a.SP > 0 {
@@ -670,7 +677,24 @@ func (w *SimWorld) stepActor(a *Actor) {
 	} else {
 		a.StaminaMoveAccum = 0
 	}
-	w.moveActorWithSlide(z, a, vx*Dt, vy*Dt)
+	dx, dy := vx*dt, vy*dt
+	if dt > Dt && a.IsBot {
+		// Substep throttled unpopulated-zone bot moves so large dt jumps cannot tunnel thin walls.
+		if moveDist := math.Hypot(dx, dy); moveDist > 0.30 {
+			steps := int(math.Ceil(moveDist / 0.30))
+			if steps > 10 {
+				steps = 10
+			}
+			sdx, sdy := dx/float64(steps), dy/float64(steps)
+			for i := 0; i < steps; i++ {
+				w.moveActorWithSlide(z, a, sdx, sdy)
+			}
+		} else {
+			w.moveActorWithSlide(z, a, dx, dy)
+		}
+	} else {
+		w.moveActorWithSlide(z, a, dx, dy)
+	}
 	w.stepActiveSwingsLocked(z, a)
 	w.stepTrapsLocked(a, z)
 

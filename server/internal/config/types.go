@@ -892,6 +892,7 @@ type GameData struct {
 	MapsByID         map[int]*MapDef
 	NPCs             NpcCatalog
 	NPCsByID         map[int]*NpcDef
+	AITemplates      AITemplateCatalog
 	SpawnRules       SpawnRules
 	Recipes          RecipesCatalog
 	Shops            ShopCatalog

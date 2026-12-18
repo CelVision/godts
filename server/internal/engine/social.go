@@ -68,6 +68,7 @@ func (w *SimWorld) SendChat(id uint64, scope, rawText string) {
 			w.logs[other.ID] = append(w.logs[other.ID], ev)
 		}
 	}
+	w.handleSanmaChatQueryLocked(text)
 }
 
 // CreateTeam creates a password-protected squad (blocked once combo/duel phase begins).

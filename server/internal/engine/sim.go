@@ -31,15 +31,16 @@ func NewSimWorldWithMode(gd *config.GameData, seed int64, mode string) *SimWorld
 		mode = "quick"
 	}
 	w := &SimWorld{
-		Mode:     mode,
-		roundNum: 1,
-		gd:       gd,
-		rng:      rand.New(rand.NewSource(seed)),
-		nextID:   100,
-		history:  NewPositionHistory(),
-		zones:    make(map[int]*MapZone),
-		actors:   make(map[uint64]*Actor),
-		logs:     make(map[uint64][]protocol.LogEventPayload),
+		Mode:       mode,
+		roundNum:   1,
+		gd:         gd,
+		aiProfiles: compileAITemplateCatalog(&gd.AITemplates),
+		rng:        rand.New(rand.NewSource(seed)),
+		nextID:     100,
+		history:    NewPositionHistory(),
+		zones:      make(map[int]*MapZone),
+		actors:     make(map[uint64]*Actor),
+		logs:       make(map[uint64][]protocol.LogEventPayload),
 		Match: MatchState{
 			Rules:       rules,
 			Phase:       MatchPhaseActive,
@@ -489,7 +490,11 @@ func (w *SimWorld) Step(tickNum uint64) {
 			a.Player.SurvivalSec += Dt
 		}
 		if a.IsBot {
-			if throttleIdleZones && !w.isZoneActiveLocked(a.MapID) && (tickNum%10) != (a.ID%10) {
+			if throttleIdleZones && !w.isZoneActiveLocked(a.MapID) {
+				if (tickNum % 10) != (a.ID % 10) {
+					continue
+				}
+				w.driveBotWithDt(a, Dt*10)
 				continue
 			}
 			w.driveBot(a)
@@ -500,7 +505,12 @@ func (w *SimWorld) Step(tickNum uint64) {
 		if !a.Alive {
 			continue
 		}
-		if a.IsBot && throttleIdleZones && !w.isZoneActiveLocked(a.MapID) && (tickNum%10) != (a.ID%10) {
+		if a.IsBot && throttleIdleZones && !w.isZoneActiveLocked(a.MapID) {
+			if (tickNum % 10) != (a.ID % 10) {
+				continue
+			}
+			w.stepActorWithDt(a, Dt*10)
+			a.LastInput.ActionBit &= protocol.ActionHoldMobility | protocol.ActionHoldAttack
 			continue
 		}
 		if !a.IsBot && (len(a.InputQueue) > 0 || a.LastQueuedSeq > 0) {
@@ -577,6 +587,17 @@ func (w *SimWorld) clearAllNpcAggroLocked(targetID uint64) {
 		if a.IsBot && a.NPC != nil && a.NPC.AggroTargetID == targetID {
 			a.NPC.AggroTargetID = 0
 			a.NPC.AggroTimer = 0
+			a.NPC.ProvokeBonusLeft = 0
+			a.NPC.HasLastSeen = false
+			a.NPC.AlertLeft = 0
+			if a.NPC.State == NPCStateCombat || a.NPC.State == NPCStateAlert {
+				prof := w.resolveActorAIProfile(a)
+				if prof.Patrol.Mode == "guard" {
+					a.NPC.State = NPCStateReturn
+				} else {
+					a.NPC.State = NPCStateIdle
+				}
+			}
 		}
 	}
 }

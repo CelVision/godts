@@ -948,16 +948,17 @@ func TestNpcAIProfilesAttackRatesAndBushStealth(t *testing.T) {
 	pID := w.AddPlayer("bush_tester", "f_0.gif", 2)
 	p := w.actors[pID]
 	p.MapID = 0
-	// Place player 1.5m from minion and trigger one minion attack
+	// Place player 1.5m from defensive T90 minion, provoke it, and trigger one minion attack
 	sampleMinion.X, sampleMinion.Y = 30.0, 30.0
 	sampleMinion.NPC.HomeX, sampleMinion.NPC.HomeY = 30.0, 30.0
 	sampleMinion.BotThinkTimer = 0
 	sampleMinion.AttackCD = 0
 	p.X, p.Y = 31.5, 30.0
+	w.provokeNpcLocked(sampleMinion, p)
 	w.driveBot(sampleMinion)
 	w.stepActor(sampleMinion)
-	if sampleMinion.BotThinkTimer < 6.5 {
-		t.Fatalf("expected 20%% speed minion BotThinkTimer scaled (~6.75s), got %v", sampleMinion.BotThinkTimer)
+	if sampleMinion.BotThinkTimer < 6.0 {
+		t.Fatalf("expected 20%% speed minion BotThinkTimer scaled (~6.75s +-8%%), got %v", sampleMinion.BotThinkTimer)
 	}
 	if sampleMinion.AttackCD < 1.2 {
 		t.Fatalf("expected 20%% speed minion AttackCD scaled by 5x, got %v", sampleMinion.AttackCD)

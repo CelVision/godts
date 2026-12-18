@@ -32,6 +32,8 @@ export interface ActorView {
   clubTier?: string;
   clubTags?: string[];
   teamId?: string;
+  relation?: string;
+  interactive?: boolean;
   weaponKey: string;
   weaponClass?: string;
   weaponName: string;

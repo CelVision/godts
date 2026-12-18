@@ -8,22 +8,58 @@ import (
 	"dts2d/internal/protocol"
 )
 
-func (w *SimWorld) computeNpcIdleMoveLocked(z *MapZone, b *Actor, arch string) (mx, my, yaw float64) {
+func actorCollisionRadius(b *Actor) float64 {
+	if b != nil && b.RadiusM > 0 {
+		return b.RadiusM
+	}
+	return ActorRadius
+}
+
+func npcIdleResetState(prof *CompiledAIProfile) string {
+	if prof != nil && prof.Patrol.Mode == "guard" {
+		return NPCStateReturn
+	}
+	return NPCStateIdle
+}
+
+func (w *SimWorld) computeNpcIdleMoveLocked(z *MapZone, b *Actor, prof *CompiledAIProfile, stepDt float64) (mx, my, yaw float64) {
 	if b.NPC == nil {
 		return 0, 0, b.AimYaw
 	}
-	if arch == "guard" {
+	patrol := prof.Patrol
+	if patrol.Mode == "guard" {
 		dx := WrapDelta(b.NPC.HomeX-b.X, MapSize)
 		dy := WrapDelta(b.NPC.HomeY-b.Y, MapSize)
 		if dist := math.Hypot(dx, dy); dist > 2.2 {
-			return dx / dist, dy / dist, math.Atan2(dy, dx)
+			b.NPC.State = NPCStateReturn
+			retSpd := patrol.ReturnSpeedScale
+			if retSpd <= 0 {
+				return 0, 0, b.AimYaw
+			}
+			return (dx / dist) * retSpd, (dy / dist) * retSpd, math.Atan2(dy, dx)
 		}
-		lookYaw := normalizeAngle(b.AimYaw + math.Sin(b.BotPatrolAngle)*Dt*0.4)
+		b.NPC.State = NPCStateIdle
+		if patrol.SpeedScale == 0 {
+			return 0, 0, b.AimYaw
+		}
+		scanRate := patrol.ScanRate
+		if scanRate <= 0 {
+			scanRate = 0.40
+		}
+		lookYaw := normalizeAngle(b.AimYaw + math.Sin(b.BotPatrolAngle)*stepDt*scanRate)
 		return 0, 0, lookYaw
 	}
 
+	if patrol.Mode == "orbit_target" {
+		b.NPC.State = NPCStateIdle
+		if mx, my, yaw, ok := w.computeNpcOrbitMoveLocked(z, b, patrol.OrbitRadiusM, patrol.SpeedScale); ok {
+			return mx, my, yaw
+		}
+	}
+
+	b.NPC.State = NPCStateIdle
 	if b.NPC.IdlePauseLeft > 0 {
-		b.NPC.IdlePauseLeft -= Dt
+		b.NPC.IdlePauseLeft -= stepDt
 		if b.NPC.IdlePauseLeft < 0 {
 			b.NPC.IdlePauseLeft = 0
 		}
@@ -31,48 +67,67 @@ func (w *SimWorld) computeNpcIdleMoveLocked(z *MapZone, b *Actor, arch string) (
 	}
 
 	reachR := 1.4
-	needNewTarget := !b.NPC.HasIdleTarget
+	if b.NPC.HasIdleTarget {
+		if b.NPC.IdleTargetTTL > 0 {
+			b.NPC.IdleTargetTTL -= stepDt
+			if b.NPC.IdleTargetTTL <= 0 {
+				b.NPC.HasIdleTarget = false
+				b.NPC.IdleTargetTTL = 0
+			}
+		}
+	}
 	if b.NPC.HasIdleTarget {
 		dx := WrapDelta(b.NPC.IdleTargetX-b.X, MapSize)
 		dy := WrapDelta(b.NPC.IdleTargetY-b.Y, MapSize)
 		if math.Hypot(dx, dy) <= reachR {
 			b.NPC.HasIdleTarget = false
-			if arch == "patrol" {
-				b.NPC.IdlePauseLeft = 0.7 + w.rng.Float64()*0.9
-			} else {
-				b.NPC.IdlePauseLeft = 0.25 + w.rng.Float64()*0.45
-			}
+			b.NPC.IdleTargetTTL = 0
+			b.NPC.IdlePauseLeft = npcRandRange(b.NPC, b.ID, patrol.PauseMinSec, patrol.PauseMaxSec)
 			return 0, 0, b.AimYaw
 		}
 	}
 
-	if needNewTarget {
-		roamMin, roamMax := 5.0, 12.0
-		if arch == "skirmisher" {
-			roamMin, roamMax = 7.0, 16.0
-		} else if arch == "hunter" {
-			roamMin, roamMax = 9.0, 22.0
+	if !b.NPC.HasIdleTarget {
+		roamMin, roamMax := patrol.RoamMinM, patrol.RoamMaxM
+		if roamMax <= roamMin {
+			roamMin, roamMax = 5.0, 12.0
 		}
 		anchorX, anchorY := b.X, b.Y
-		if arch == "patrol" && w.rng.Float64() < 0.35 {
+		if patrol.HomePullChance > 0 && npcRandFloat(b.NPC, b.ID) < patrol.HomePullChance {
 			anchorX, anchorY = b.NPC.HomeX, b.NPC.HomeY
 		}
-		for attempt := 0; attempt < 8; attempt++ {
-			ang := w.rng.Float64() * math.Pi * 2
-			dist := roamMin + w.rng.Float64()*(roamMax-roamMin)
-			candX := WrapCoord(anchorX+math.Cos(ang)*dist, MapSize)
-			candY := WrapCoord(anchorY+math.Sin(ang)*dist, MapSize)
-			if z == nil || !circleHitsAnyObstacle(z, candX, candY, ActorRadius+0.4) {
-				b.NPC.IdleTargetX = candX
-				b.NPC.IdleTargetY = candY
+		clearR := actorCollisionRadius(b) + 0.35
+		ttl := patrol.IdleTargetTTLSec
+		if ttl <= 0 {
+			ttl = 12.0
+		}
+		if patrol.Mode == "roam_sparse" {
+			if cx, cy, ok := w.computeNpcSparseRoamTargetLocked(z, b, anchorX, anchorY, roamMin, roamMax, clearR); ok {
+				b.NPC.IdleTargetX = cx
+				b.NPC.IdleTargetY = cy
 				b.NPC.HasIdleTarget = true
-				break
+				b.NPC.IdleTargetTTL = ttl
+			}
+		} else {
+			for attempt := 0; attempt < 8; attempt++ {
+				ang := npcRandFloat(b.NPC, b.ID) * math.Pi * 2
+				dist := roamMin + npcRandFloat(b.NPC, b.ID)*(roamMax-roamMin)
+				candX := WrapCoord(anchorX+math.Cos(ang)*dist, MapSize)
+				candY := WrapCoord(anchorY+math.Sin(ang)*dist, MapSize)
+				if z == nil || !circleHitsAnyObstacle(z, candX, candY, clearR) {
+					b.NPC.IdleTargetX = candX
+					b.NPC.IdleTargetY = candY
+					b.NPC.HasIdleTarget = true
+					b.NPC.IdleTargetTTL = ttl
+					break
+				}
 			}
 		}
 		if !b.NPC.HasIdleTarget {
 			b.NPC.IdleTargetX = WrapCoord(b.X+math.Cos(b.BotPatrolAngle)*4.0, MapSize)
 			b.NPC.IdleTargetY = WrapCoord(b.Y+math.Sin(b.BotPatrolAngle)*4.0, MapSize)
 			b.NPC.HasIdleTarget = true
+			b.NPC.IdleTargetTTL = ttl
 		}
 	}
 
@@ -82,34 +137,41 @@ func (w *SimWorld) computeNpcIdleMoveLocked(z *MapZone, b *Actor, arch string) (
 	if dist < 1e-4 {
 		return 0, 0, b.AimYaw
 	}
-	spdScale := 0.55
-	if arch == "skirmisher" {
-		spdScale = 0.72
-	} else if arch == "hunter" {
-		spdScale = 0.85
+	spdScale := patrol.SpeedScale
+	if spdScale <= 0 {
+		spdScale = 0.55
 	}
 	return (dx / dist) * spdScale, (dy / dist) * spdScale, math.Atan2(dy, dx)
 }
 
-func (w *SimWorld) steerAroundObstaclesLocked(z *MapZone, b *Actor, desiredX, desiredY float64) (float64, float64) {
+func (w *SimWorld) steerAroundObstaclesLocked(z *MapZone, b *Actor, desiredX, desiredY, stepDt float64) (float64, float64) {
 	mag := math.Hypot(desiredX, desiredY)
+	if b.NPC != nil {
+		if mag <= 0.15 {
+			b.NPC.StuckSec = 0
+		} else if b.NPC.HasLastPos {
+			moved := math.Hypot(WrapDelta(b.X-b.NPC.LastX, MapSize), WrapDelta(b.Y-b.NPC.LastY, MapSize))
+			minMove := 0.04 * (stepDt / Dt)
+			if moved < minMove {
+				b.NPC.StuckSec += stepDt
+			}
+		}
+	}
 	if z == nil || mag < 1e-4 {
 		return desiredX, desiredY
 	}
 	nx, ny := desiredX/mag, desiredY/mag
-	r := b.RadiusM
-	if r <= 0 {
-		r = ActorRadius
-	}
+	r := actorCollisionRadius(b)
 	probeDist := r + 0.95
 	aheadX := WrapCoord(b.X+nx*probeDist, MapSize)
 	aheadY := WrapCoord(b.Y+ny*probeDist, MapSize)
 	blocked := circleHitsAnyObstacle(z, aheadX, aheadY, r+0.08)
 
-	if b.NPC != nil {
-		if blocked {
-			b.NPC.StuckSec += Dt
-		} else {
+	if b.NPC != nil && !blocked {
+		// Decay stuck timer only when moving forward cleanly or not pinned.
+		if !b.NPC.HasLastPos {
+			b.NPC.StuckSec = 0
+		} else if math.Hypot(WrapDelta(b.X-b.NPC.LastX, MapSize), WrapDelta(b.Y-b.NPC.LastY, MapSize)) >= 0.04*(stepDt/Dt) {
 			b.NPC.StuckSec = 0
 		}
 	}
@@ -119,6 +181,9 @@ func (w *SimWorld) steerAroundObstaclesLocked(z *MapZone, b *Actor, desiredX, de
 
 	baseAng := math.Atan2(ny, nx)
 	sign := b.BotStrafeDir
+	if b.NPC != nil && b.NPC.SteerAvoidLeft > 0 && b.NPC.SteerAvoidDir != 0 {
+		sign = b.NPC.SteerAvoidDir
+	}
 	if sign == 0 {
 		sign = 1
 	}
@@ -129,6 +194,12 @@ func (w *SimWorld) steerAroundObstaclesLocked(z *MapZone, b *Actor, desiredX, de
 			px := WrapCoord(b.X+cx*probeDist, MapSize)
 			py := WrapCoord(b.Y+cy*probeDist, MapSize)
 			if !circleHitsAnyObstacle(z, px, py, r+0.08) {
+				if b.NPC != nil {
+					b.NPC.SteerAvoidDir = s
+					if b.NPC.SteerAvoidLeft <= 0 {
+						b.NPC.SteerAvoidLeft = npcRandRange(b.NPC, b.ID, 0.6, 1.1)
+					}
+				}
 				if deg >= 70 && b.BotStrafeTimer < 0.8 {
 					b.BotStrafeDir = s
 					b.BotStrafeTimer = 1.4
@@ -137,13 +208,47 @@ func (w *SimWorld) steerAroundObstaclesLocked(z *MapZone, b *Actor, desiredX, de
 			}
 		}
 	}
-	// Emergency backstep if boxed into a corner
 	bx := WrapCoord(b.X-nx*probeDist, MapSize)
 	by := WrapCoord(b.Y-ny*probeDist, MapSize)
 	if !circleHitsAnyObstacle(z, bx, by, r+0.05) {
 		return -nx * mag * 0.7, -ny * mag * 0.7
 	}
 	return 0, 0
+}
+
+func (w *SimWorld) computeNpcSeparationLocked(z *MapZone, b *Actor, sepR float64) (float64, float64) {
+	if z == nil || sepR <= 0 || len(z.Actors) <= 1 {
+		return 0, 0
+	}
+	var buf [16]uint64
+	ids := z.Grid.QueryRadiusInto(b.X, b.Y, sepR, buf[:0])
+	var sx, sy float64
+	sepR2 := sepR * sepR
+	for _, oid := range ids {
+		if oid == b.ID {
+			continue
+		}
+		other := w.actors[oid]
+		if other == nil || !other.Alive || !other.IsBot || other.MapID != b.MapID || !areCombatAllies(b, other) {
+			continue
+		}
+		dx := WrapDelta(b.X-other.X, MapSize)
+		dy := WrapDelta(b.Y-other.Y, MapSize)
+		d2 := dx*dx + dy*dy
+		if d2 <= 1e-6 || d2 >= sepR2 {
+			continue
+		}
+		d := math.Sqrt(d2)
+		weight := (sepR - d) / sepR
+		sx += (dx / d) * weight
+		sy += (dy / d) * weight
+	}
+	mag := math.Hypot(sx, sy)
+	if mag > 0.55 {
+		sx = sx / mag * 0.55
+		sy = sy / mag * 0.55
+	}
+	return sx, sy
 }
 
 func (w *SimWorld) fireBossDanmaku(z *MapZone, b *Actor) {
@@ -156,9 +261,101 @@ func (w *SimWorld) fireBossDanmaku(z *MapZone, b *Actor) {
 	z.SoundPings = append(z.SoundPings, SoundPing{ID: w.allocID(), Kind: "gunshot", X: b.X, Y: b.Y, TTL: 1.8})
 }
 
+func (w *SimWorld) scanNpcTargetLocked(z *MapZone, b *Actor, prof *CompiledAIProfile, disp string, provokedID uint64) *Actor {
+	if disp == DispositionPassive {
+		return nil
+	}
+	basePassiveR, baseAggroR := JudgeBotAggroRadii(b.Tier, b.NpcType, b.Evolved)
+	if prof.PassiveSightM > 0 {
+		basePassiveR = prof.PassiveSightM
+	}
+	if prof.AggroLeashM > 0 {
+		baseAggroR = prof.AggroLeashM
+	}
+	if b.NPC != nil && b.NPC.ProvokeBonusLeft > 0 && prof.Perception.ProvokeLeashMult > 1.0 {
+		baseAggroR *= prof.Perception.ProvokeLeashMult
+	}
+	weatherMult := WeatherVisionMult(w.Match.WeatherID)
+	var nearest *Actor
+	bestD2 := math.MaxFloat64
+
+	evalCandidate := func(cand *Actor) {
+		if cand == nil || !cand.Alive || cand.MapID != b.MapID || cand.ID == b.ID {
+			return
+		}
+		if b.Faction == FactionFriendly && cand.IsBot && cand.Faction == FactionNeutral {
+			return
+		}
+		if areCombatAllies(b, cand) || isActorPhasedOrGhost(cand) {
+			return
+		}
+		d2 := TorusDistSq(b.X, b.Y, cand.X, cand.Y, MapSize)
+		stealthScale := JudgeBotAggroScale(cand.ClubID, cand.SkillLevels["c5_sneak"], cand.Level, cand.SkillChoices["c5_focus"])
+		effPassive, effAggro := JudgeEffectiveVisionRadii(basePassiveR, baseAggroR, weatherMult, stealthScale, prof.Perception.WeatherScaled)
+		if w.isHiddenFrom(cand, b, d2) || d2 >= bestD2 || d2 >= effAggro*effAggro {
+			return
+		}
+		if cand.ID == provokedID {
+			bestD2 = d2
+			nearest = cand
+			return
+		}
+		if disp == DispositionAggressive && d2 <= effPassive*effPassive &&
+			JudgeInFovCone(b.X, b.Y, b.AimYaw, cand.X, cand.Y, prof.Perception.FovDeg) {
+			bestD2 = d2
+			nearest = cand
+		}
+	}
+
+	if b.Faction == FactionFriendly {
+		if z != nil {
+			for _, cand := range z.Actors {
+				if cand.IsBot {
+					evalCandidate(cand)
+				}
+			}
+		}
+		return nearest
+	}
+
+	candidates := w.humanActors
+	if w.humanActorsSynced || len(candidates) > 0 {
+		for _, cand := range candidates {
+			evalCandidate(cand)
+		}
+	} else {
+		for _, cand := range w.actors {
+			if !cand.IsBot {
+				evalCandidate(cand)
+			}
+		}
+	}
+	if b.Faction == FactionHostileAll && z != nil {
+		for _, cand := range z.Actors {
+			if cand.IsBot {
+				evalCandidate(cand)
+			}
+		}
+	}
+	return nearest
+}
+
 func (w *SimWorld) driveBot(b *Actor) {
+	w.driveBotWithDt(b, Dt)
+}
+
+func (w *SimWorld) driveBotWithDt(b *Actor, stepDt float64) {
+	if stepDt <= 0 {
+		stepDt = Dt
+	}
 	z := w.zones[b.MapID]
-	arch := npcAIArchetype(b)
+	prof := w.resolveActorAIProfile(b)
+	arch := prof.Archetype
+	if arch == "" {
+		arch = npcAIArchetype(b)
+	}
+	disp := effectiveActorDisposition(b, prof)
+
 	angStep := 0.42
 	switch arch {
 	case "guard":
@@ -168,17 +365,11 @@ func (w *SimWorld) driveBot(b *Actor) {
 	case "hunter":
 		angStep = 0.36
 	}
-	b.BotPatrolAngle += Dt * angStep
-	b.BotThinkTimer -= Dt
-	b.BotStrafeTimer -= Dt
+	b.BotPatrolAngle += stepDt * angStep
+	b.BotThinkTimer -= stepDt
+	b.BotStrafeTimer -= stepDt
 	if b.BotStrafeTimer <= 0 {
-		baseStrafe := 1.75 + float64(b.ID%4)*0.2
-		if arch == "skirmisher" {
-			baseStrafe = 1.35 + float64(b.ID%3)*0.2
-		} else if arch == "hunter" {
-			baseStrafe = 1.55 + float64(b.ID%3)*0.25
-		}
-		b.BotStrafeTimer = baseStrafe
+		b.BotStrafeTimer = npcRandRange(b.NPC, b.ID, prof.Combat.StrafeFlipMinSec, prof.Combat.StrafeFlipMaxSec)
 		if b.BotStrafeDir >= 0 {
 			b.BotStrafeDir = -1
 		} else {
@@ -186,18 +377,59 @@ func (w *SimWorld) driveBot(b *Actor) {
 		}
 	}
 
+	decTimer := func(v *float64) {
+		if *v > 0 {
+			*v -= stepDt
+			if *v < 0 {
+				*v = 0
+			}
+		}
+	}
+
 	var provokedID uint64
 	if b.NPC != nil {
-		if b.NPC.AggroTargetID != 0 {
+		decTimer(&b.NPC.ProvokeBonusLeft)
+		decTimer(&b.NPC.SteerAvoidLeft)
+		decTimer(&b.NPC.DecisionCooldown)
+		if b.NpcType == 15 {
+			w.stepSanmaAILocked(b, stepDt)
+		}
+		w.stepNpcWanderBroadcastLocked(b, prof, stepDt)
+		if disp == DispositionPassive {
+			b.NPC.AggroTargetID = 0
+			b.NPC.AggroTimer = 0
+			b.NPC.ProvokeBonusLeft = 0
+			b.NPC.HasLastSeen = false
+			b.NPC.AlertLeft = 0
+		} else if b.NPC.AggroTargetID != 0 {
 			tgt := w.actors[b.NPC.AggroTargetID]
-			if tgt == nil || !tgt.Alive || tgt.MapID != b.MapID || isActorPhasedOrGhost(tgt) ||
-				w.isHiddenFrom(tgt, b, TorusDistSq(b.X, b.Y, tgt.X, tgt.Y, MapSize)) {
+			if tgt == nil || !tgt.Alive || tgt.MapID != b.MapID || isActorPhasedOrGhost(tgt) || areCombatAllies(b, tgt) {
 				b.NPC.AggroTargetID = 0
 				b.NPC.AggroTimer = 0
+				b.NPC.ProvokeBonusLeft = 0
+				b.NPC.HasLastSeen = false
+				b.NPC.AlertLeft = 0
+				if b.NPC.State == NPCStateCombat || b.NPC.State == NPCStateAlert {
+					b.NPC.State = npcIdleResetState(prof)
+				}
+			} else if w.isHiddenFrom(tgt, b, TorusDistSq(b.X, b.Y, tgt.X, tgt.Y, MapSize)) {
+				// Immediately drop live target lock on LOS/bush/smoke break while keeping frozen last-seen memory.
+				b.NPC.AggroTargetID = 0
+				b.NPC.AggroTimer = 0
+				if b.NPC.HasLastSeen {
+					memSec := prof.Perception.AlertMemorySec
+					if memSec <= 0 {
+						memSec = 3.0
+					}
+					b.NPC.AlertLeft = math.Max(b.NPC.AlertLeft, memSec)
+					b.NPC.State = NPCStateAlert
+				} else if b.NPC.State == NPCStateCombat {
+					b.NPC.State = npcIdleResetState(prof)
+				}
 			}
 		}
 		if b.NPC.AggroTimer > 0 {
-			b.NPC.AggroTimer -= Dt
+			b.NPC.AggroTimer -= stepDt
 			if b.NPC.AggroTimer <= 0 {
 				b.NPC.AggroTimer = 0
 				b.NPC.AggroTargetID = 0
@@ -206,50 +438,20 @@ func (w *SimWorld) driveBot(b *Actor) {
 		provokedID = b.NPC.AggroTargetID
 	}
 
-	passiveR, aggroR := JudgeBotAggroRadii(b.Tier, b.NpcType, b.Evolved)
 	var nearest *Actor
-	bestD2 := aggroR * aggroR
-	candidates := w.humanActors
-	if w.humanActorsSynced || len(candidates) > 0 {
-		for _, cand := range candidates {
-			if !cand.Alive || cand.MapID != b.MapID {
-				continue
-			}
-			d2 := TorusDistSq(b.X, b.Y, cand.X, cand.Y, MapSize)
-			scale := JudgeBotAggroScale(cand.ClubID, cand.SkillLevels["c5_sneak"], cand.Level, cand.SkillChoices["c5_focus"])
-			effPassive := passiveR * scale
-			effAggro := aggroR * scale
-			if w.isHiddenFrom(cand, b, d2) || d2 >= bestD2 || d2 >= effAggro*effAggro {
-				continue
-			}
-			if cand.ID == provokedID || d2 <= effPassive*effPassive {
-				bestD2 = d2
-				nearest = cand
-			}
-		}
-	} else {
-		for _, cand := range w.actors {
-			if cand.IsBot || !cand.Alive || cand.MapID != b.MapID {
-				continue
-			}
-			d2 := TorusDistSq(b.X, b.Y, cand.X, cand.Y, MapSize)
-			scale := JudgeBotAggroScale(cand.ClubID, cand.SkillLevels["c5_sneak"], cand.Level, cand.SkillChoices["c5_focus"])
-			effPassive := passiveR * scale
-			effAggro := aggroR * scale
-			if w.isHiddenFrom(cand, b, d2) || d2 >= bestD2 || d2 >= effAggro*effAggro {
-				continue
-			}
-			if cand.ID == provokedID || d2 <= effPassive*effPassive {
-				bestD2 = d2
-				nearest = cand
-			}
+	fleeing := b.NPC != nil && b.NPC.State == NPCStateFlee
+	displaced := b.NPC != nil && b.NPC.HasLastPos && TorusDistSq(b.X, b.Y, b.NPC.LastX, b.NPC.LastY, MapSize) > 0.64
+	if !fleeing && disp != DispositionPassive && (b.NPC == nil || b.NPC.DecisionCooldown <= 0 || stepDt > Dt || b.NPC.State == NPCStateCombat || provokedID != 0 || displaced) {
+		nearest = w.scanNpcTargetLocked(z, b, prof, disp, provokedID)
+		if b.NPC != nil && prof.Perception.DecisionStepSec > 0 {
+			b.NPC.DecisionCooldown = prof.Perception.DecisionStepSec * npcRandRange(b.NPC, b.ID, 0.8, 1.2)
 		}
 	}
 
 	finalizeMoveAndYaw := func(desiredMX, desiredMY, desiredYaw float64, actionBit uint32, aimDistM float64, maxTurnRate float64) {
-		steeredMX, steeredMY := w.steerAroundObstaclesLocked(z, b, desiredMX, desiredMY)
+		steeredMX, steeredMY := w.steerAroundObstaclesLocked(z, b, desiredMX, desiredMY, stepDt)
 		if b.NPC != nil {
-			alpha := math.Min(1.0, Dt*8.5)
+			alpha := math.Min(1.0, stepDt*8.5)
 			b.NPC.SmoothMoveX += (steeredMX - b.NPC.SmoothMoveX) * alpha
 			b.NPC.SmoothMoveY += (steeredMY - b.NPC.SmoothMoveY) * alpha
 			if math.Hypot(desiredMX, desiredMY) < 0.01 && math.Hypot(b.NPC.SmoothMoveX, b.NPC.SmoothMoveY) < 0.05 {
@@ -257,9 +459,12 @@ func (w *SimWorld) driveBot(b *Actor) {
 				b.NPC.SmoothMoveY = 0
 			}
 			steeredMX, steeredMY = b.NPC.SmoothMoveX, b.NPC.SmoothMoveY
+			b.NPC.LastX = b.X
+			b.NPC.LastY = b.Y
+			b.NPC.HasLastPos = true
 		}
 		diff := normalizeAngle(desiredYaw - b.AimYaw)
-		maxStep := maxTurnRate * Dt
+		maxStep := maxTurnRate * stepDt
 		if diff > maxStep {
 			diff = maxStep
 		} else if diff < -maxStep {
@@ -278,17 +483,65 @@ func (w *SimWorld) driveBot(b *Actor) {
 	if nearest == nil {
 		if b.NPC != nil {
 			b.NPC.CombatMoveMode = 0
+			if b.NPC.State == NPCStateFlee {
+				if mx, my, yaw, active := w.computeNpcFleeMoveLocked(b, stepDt); active {
+					sepX, sepY := w.computeNpcSeparationLocked(z, b, prof.Combat.SeparationRadiusM)
+					finalizeMoveAndYaw(mx+sepX, my+sepY, yaw, 0, 0, prof.Combat.CombatTurnRate)
+					return
+				}
+			}
 			if b.NPC.StuckSec >= 0.85 {
 				b.NPC.HasIdleTarget = false
+				b.NPC.IdleTargetTTL = 0
 				b.NPC.StuckSec = 0
 			}
+			if b.NPC.State == NPCStateAlert && b.NPC.HasLastSeen && b.NPC.AlertLeft > 0 {
+				b.NPC.AlertLeft -= stepDt
+				adx := WrapDelta(b.NPC.LastSeenX-b.X, MapSize)
+				ady := WrapDelta(b.NPC.LastSeenY-b.Y, MapSize)
+				dist := math.Hypot(adx, ady)
+				var mx, my, yaw float64
+				if dist > 1.5 {
+					spd := prof.Patrol.SpeedScale
+					if spd <= 0 {
+						spd = 0.65
+					}
+					mx, my = (adx/dist)*spd, (ady/dist)*spd
+					yaw = math.Atan2(ady, adx)
+				} else {
+					scanRate := prof.Patrol.ScanRate
+					if scanRate <= 0 {
+						scanRate = 0.40
+					}
+					yaw = normalizeAngle(b.AimYaw + math.Sin(b.BotPatrolAngle)*stepDt*scanRate*1.5)
+				}
+				if b.NPC.AlertLeft <= 0 {
+					b.NPC.AlertLeft = 0
+					b.NPC.HasLastSeen = false
+					b.NPC.State = npcIdleResetState(prof)
+				}
+				sepX, sepY := w.computeNpcSeparationLocked(z, b, prof.Combat.SeparationRadiusM)
+				finalizeMoveAndYaw(mx+sepX, my+sepY, yaw, 0, 0, prof.Combat.IdleTurnRate)
+				return
+			}
 		}
-		mx, my, yaw := w.computeNpcIdleMoveLocked(z, b, arch)
-		finalizeMoveAndYaw(mx, my, yaw, 0, 0, 2.8)
+		mx, my, yaw := w.computeNpcIdleMoveLocked(z, b, prof, stepDt)
+		sepX, sepY := w.computeNpcSeparationLocked(z, b, prof.Combat.SeparationRadiusM)
+		repX, repY := w.computeNpcSameTierRepelLocked(z, b, prof.Patrol.RepelSameTierRadiusM)
+		finalizeMoveAndYaw(mx+sepX+repX, my+sepY+repY, yaw, 0, 0, prof.Combat.IdleTurnRate)
 		return
 	}
 
 	if b.NPC != nil {
+		b.NPC.State = NPCStateCombat
+		b.NPC.LastSeenX = nearest.X
+		b.NPC.LastSeenY = nearest.Y
+		b.NPC.HasLastSeen = true
+		memSec := prof.Perception.AlertMemorySec
+		if memSec <= 0 {
+			memSec = 3.0
+		}
+		b.NPC.AlertLeft = memSec
 		b.NPC.IdlePauseLeft = 0
 	}
 
@@ -299,20 +552,20 @@ func (w *SimWorld) driveBot(b *Actor) {
 		dist = 1e-4
 	}
 	fx, fy := dx/dist, dy/dist
-	// Check obstacle clearance along current strafe vector before keeping it
 	if b.BotStrafeDir == 0 {
 		b.BotStrafeDir = 1
 	}
 	sx, sy := -fy*b.BotStrafeDir, fx*b.BotStrafeDir
+	clearR := actorCollisionRadius(b) + 0.2
 	if z != nil && b.BotStrafeTimer < 1.2 {
 		checkX := WrapCoord(b.X+sx*1.3, MapSize)
 		checkY := WrapCoord(b.Y+sy*1.3, MapSize)
-		if circleHitsAnyObstacle(z, checkX, checkY, ActorRadius+0.2) {
+		if circleHitsAnyObstacle(z, checkX, checkY, clearR) {
 			oppX := WrapCoord(b.X-sx*1.3, MapSize)
 			oppY := WrapCoord(b.Y-sy*1.3, MapSize)
-			if !circleHitsAnyObstacle(z, oppX, oppY, ActorRadius+0.2) {
+			if !circleHitsAnyObstacle(z, oppX, oppY, clearR) {
 				b.BotStrafeDir = -b.BotStrafeDir
-				b.BotStrafeTimer = 1.6
+				b.BotStrafeTimer = npcRandRange(b.NPC, b.ID, 1.2, 1.8)
 				sx, sy = -sx, -sy
 			}
 		}
@@ -332,33 +585,62 @@ func (w *SimWorld) driveBot(b *Actor) {
 	}
 
 	dmx, dmy := JudgeBotDesiredStrafe(arch, mode, fx, fy, sx, sy)
+	if prof.Combat.MoveStyle == "hold" {
+		dmx, dmy = 0, 0
+	} else if mode == -1 && prof.Combat.RetreatSpeedScale > 0 && prof.Combat.RetreatSpeedScale < 1.0 {
+		dmx *= prof.Combat.RetreatSpeedScale
+		dmy *= prof.Combat.RetreatSpeedScale
+	} else if mode == -1 && prof.Combat.RetreatSpeedScale == 0 {
+		dmx, dmy = 0, 0
+	}
+	sepX, sepY := w.computeNpcSeparationLocked(z, b, prof.Combat.SeparationRadiusM)
+	repX, repY := w.computeNpcSameTierRepelLocked(z, b, prof.Patrol.RepelSameTierRadiusM)
+	dmx += sepX + repX
+	dmy += sepY + repY
 
 	var actionBit uint32
-	if arch == "hunter" && b.MobilityCD == 0 && w.isClubWeaponMatched(b) {
+	if prof.Combat.AllowMobility && b.MobilityCD == 0 && w.isClubWeaponMatched(b) {
 		if (ranges.IsCloseMelee && dist > 3.2 && dist < 7.5) || (!ranges.IsCloseMelee && dist < 3.5) {
 			actionBit |= protocol.ActionMobilityTap
 		}
 	}
 
+	shotBlocked := false
+	if prof.Combat.RequireClearShot && wepKey != "WD" && z != nil && dist > 0.35 {
+		if rayDist := dist - 0.2; rayDist > 0.1 {
+			shotBlocked = segmentBlockedByObstacle(z, b.X, b.Y, fx, fy, rayDist)
+		}
+	}
+	if shotBlocked {
+		// Peek laterally around low cover instead of dumping shots into the obstacle.
+		dmx = sx*0.85 + fx*0.35 + sepX
+		dmy = sy*0.85 + fy*0.35 + sepY
+	}
+
 	aimDistM := math.Min(11.5, math.Max(2.0, dist))
 	cadence := JudgeBotAttackCadence(b.Tier)
 	rate := npcAttackSpeedMult(b)
+	nextThink := func() float64 {
+		j := prof.Combat.CadenceJitterPct
+		if j <= 0 {
+			return cadence / rate
+		}
+		return (cadence * npcRandRange(b.NPC, b.ID, 1.0-j, 1.0+j)) / rate
+	}
 
-	if b.BotThinkTimer <= 0 && b.AttackCD == 0 && dist <= ranges.AtkRange {
-		if b.NpcType == 6 && b.Name == "Acg_Xilin" {
-			if z != nil {
-				w.fireBossDanmaku(z, b)
-				b.BotThinkTimer = 1.3 / rate
-				finalizeMoveAndYaw(dmx, dmy, desiredYaw, actionBit, aimDistM, 6.5)
-				return
-			}
+	if b.BotThinkTimer <= 0 && b.AttackCD == 0 && dist <= ranges.AtkRange && !shotBlocked {
+		if b.NpcType == 6 && b.Name == "Acg_Xilin" && z != nil {
+			w.fireBossDanmaku(z, b)
+			b.BotThinkTimer = (1.3 * npcRandRange(b.NPC, b.ID, 1.0-prof.Combat.CadenceJitterPct, 1.0+prof.Combat.CadenceJitterPct)) / rate
+			finalizeMoveAndYaw(dmx, dmy, desiredYaw, actionBit, aimDistM, prof.Combat.CombatTurnRate)
+			return
 		}
 		bClub := w.gd.ClubsByID[b.ClubID]
-		if (b.Tier == "artisan" || b.Tier == "boss") && b.ActiveCD == 0 && bClub != nil && bClub.Active.ID != "" && w.isClubWeaponMatched(b) && !strings.HasPrefix(wepKey, "WD") {
+		if prof.Combat.AllowActive && (b.Tier == "artisan" || b.Tier == "boss") && b.ActiveCD == 0 && bClub != nil && bClub.Active.ID != "" && w.isClubWeaponMatched(b) && !strings.HasPrefix(wepKey, "WD") {
 			actionBit |= protocol.ActionActive
 		} else {
 			skipAttack := false
-			if wepKey == "WD" && z != nil && nearest != nil {
+			if wepKey == "WD" && z != nil {
 				botDeployed := 0
 				hasArmingOrCovering := false
 				for _, m := range z.Mines {
@@ -378,12 +660,11 @@ func (w *SimWorld) driveBot(b *Actor) {
 				actionBit |= protocol.ActionAttack
 			}
 		}
-		b.BotThinkTimer = cadence / rate
-	} else if dist > ranges.AtkRange+0.5 && nearest != nil {
+		b.BotThinkTimer = nextThink()
+	} else if dist > ranges.AtkRange+0.5 {
 		w.triggerNpcOutOfRangeSpeechLocked(b, nearest)
 	}
 
-	// WD bots detonate armed mines when target comes within blast radius
 	if wepKey == "WD" && z != nil {
 		for _, m := range z.Mines {
 			if m.OwnerID == b.ID && m.ArmLeft == 0 && TorusDistSq(m.X, m.Y, nearest.X, nearest.Y, MapSize) <= m.RadiusM*m.RadiusM {
@@ -393,7 +674,7 @@ func (w *SimWorld) driveBot(b *Actor) {
 		}
 	}
 
-	finalizeMoveAndYaw(dmx, dmy, desiredYaw, actionBit, aimDistM, 6.5)
+	finalizeMoveAndYaw(dmx, dmy, desiredYaw, actionBit, aimDistM, prof.Combat.CombatTurnRate)
 }
 
 // AllBotsSummary returns live bot ActorViews across all maps for tests and diagnostics.

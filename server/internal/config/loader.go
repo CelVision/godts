@@ -295,6 +295,10 @@ func LoadAll(dataDir string) (*GameData, error) {
 		}
 	}
 
+	if err := loadAITemplates(dataDir, gd); err != nil {
+		return nil, err
+	}
+
 	computeCatalogHealth(gd)
 	return gd, nil
 }

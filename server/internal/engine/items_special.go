@@ -1422,9 +1422,7 @@ func (w *SimWorld) useDeployTrapLocked(a *Actor, hotbarSlot int, trapItem *confi
 		RadiusM:   TrapTriggerRadiusM,
 		Flags:     append([]string(nil), trapItem.Flags...),
 	}
-	if a.Player != nil {
-		a.Player.TrapImmuneLeft = TrapTriggerImmuneSec
-	}
+	a.TrapImmuneLeft = TrapTriggerImmuneSec
 	name := trapItem.Name
 	consumeOneItemStack(w, a, hotbarSlot, trapItem)
 	w.pushLog(a.ID, "combat", fmt.Sprintf("你在脚下埋设了陷阱「%s」（1m 伤害圈，1.5s 触发保护内请远离）。", name))

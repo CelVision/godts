@@ -21,6 +21,10 @@ func ensureItemCompiled(it *config.ItemSpec) {
 }
 
 func (w *SimWorld) toActorView(a *Actor, isSelf bool) protocol.ActorView {
+	return w.toActorViewFor(nil, a, isSelf)
+}
+
+func (w *SimWorld) toActorViewFor(viewer, a *Actor, isSelf bool) protocol.ActorView {
 	club := w.gd.ClubsByID[a.ClubID]
 	wepKey := w.equippedWeaponKey(a)
 	matched := w.isClubWeaponMatched(a)
@@ -108,9 +112,22 @@ func (w *SimWorld) toActorView(a *Actor, isSelf bool) protocol.ActorView {
 		activeTitle = a.Player.ActiveTitle
 		activeTitleCss = a.Player.ActiveTitleCss
 	}
+	relation := RelationSelf
+	if !isSelf && viewer != nil {
+		disp := ""
+		if a.NPC != nil {
+			disp = a.NPC.Disposition
+		}
+		relation = JudgeActorRelation(
+			viewer.ID, viewer.IsBot, viewer.TeamID, viewer.Faction,
+			a.ID, a.IsBot, a.TeamID, a.Faction, disp,
+		)
+	}
+	interactive := a.NPC != nil && a.NPC.Interactive
+
 	view := protocol.ActorView{
 		ID:                a.ID,
-		Name:              a.Name,
+		Name:              npcDisplayName(a),
 		ActiveTitle:       activeTitle,
 		ActiveTitleCss:    activeTitleCss,
 		IsBot:             a.IsBot,
@@ -126,6 +143,8 @@ func (w *SimWorld) toActorView(a *Actor, isSelf bool) protocol.ActorView {
 		ClubTier:          clubTier,
 		ClubTags:          clubTags,
 		TeamID:            a.TeamID,
+		Relation:          relation,
+		Interactive:       interactive,
 		WeaponKey:         wepKey,
 		WeaponClass:       prof.WeaponClass,
 		WeaponName:        wepName,

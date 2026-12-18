@@ -96,25 +96,27 @@ func (bt *BurstTracker) RecordDamage(targetID uint64, dmg int) int {
 
 // Actor represents a connected player or live AI bot inside one of the 11 active 60m x 60m maps.
 type Actor struct {
-	ID        uint64
-	MapID     int
-	Name      string
-	IsBot     bool
-	Tier      string // "player" | "minion" | "hologram" | "artisan" | "boss"
-	Player    *PlayerRuntime
-	NPC       *NPCRuntime
-	NpcType   int
-	NpcDefID  int
-	Evolved   bool
-	Level     int
-	RadiusM   float64
-	SpeedMult float64
-	Avatar    string
-	ClubID    int
-	TeamID    string
-	StanceIdx int
-	X, Y      float64
-	AimYaw    float64
+	ID             uint64
+	MapID          int
+	Name           string
+	IsBot          bool
+	Tier           string // "player" | "minion" | "hologram" | "artisan" | "boss"
+	Player         *PlayerRuntime
+	NPC            *NPCRuntime
+	NpcType        int
+	NpcDefID       int
+	Evolved        bool
+	Level          int
+	RadiusM        float64
+	SpeedMult      float64
+	Avatar         string
+	ClubID         int
+	TeamID         string
+	Faction        string
+	TrapImmuneLeft float64
+	StanceIdx      int
+	X, Y           float64
+	AimYaw         float64
 
 	HP, MaxHP        int
 	SP, MaxSP        int
@@ -449,6 +451,7 @@ type SimWorld struct {
 	roomID               string
 	onGameEvent          func(GameEvent)
 	gd                   *config.GameData
+	aiProfiles           map[string]*CompiledAIProfile
 	rng                  *rand.Rand
 	nextID               uint64
 	currentTick          uint64

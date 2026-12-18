@@ -241,7 +241,7 @@ func (w *SimWorld) buildSnapshotLocked(tickNum, viewerID uint64, nextMapIDs []in
 			continue
 		}
 		if w.canSeeActor(viewer, a) {
-			snap.Actors = append(snap.Actors, w.toActorView(a, false))
+			snap.Actors = append(snap.Actors, w.toActorViewFor(viewer, a, false))
 		}
 	}
 	sort.Slice(snap.Actors, func(i, j int) bool { return snap.Actors[i].ID < snap.Actors[j].ID })

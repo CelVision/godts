@@ -1,0 +1,615 @@
+{
+  "version": "1.0.0",
+  "templates": {
+    "base_fodder_roam": {
+      "archetype": "patrol",
+      "faction": "npc",
+      "disposition": "defensive",
+      "perception": {
+        "fovDeg": 360,
+        "weatherScaled": false,
+        "alertMemorySec": 2.5,
+        "provokeLeashMult": 1.6,
+        "provokeChaseSec": 6.0,
+        "decisionStepSec": 0.12
+      },
+      "patrol": {
+        "mode": "roam_sparse",
+        "speedScale": 0.50,
+        "returnSpeedScale": 0.55,
+        "roamMinM": 5.0,
+        "roamMaxM": 12.0,
+        "homePullChance": 0.15,
+        "pauseMinSec": 0.8,
+        "pauseMaxSec": 1.8,
+        "idleTargetTTLSec": 12.0,
+        "scanRate": 0.35
+      },
+      "combat": {
+        "moveStyle": "linear",
+        "retreatSpeedScale": 0.25,
+        "cadenceJitterPct": 0.08,
+        "strafeFlipMinSec": 1.9,
+        "strafeFlipMaxSec": 2.6,
+        "requireClearShot": true,
+        "allowMobility": false,
+        "allowActive": false,
+        "separationRadiusM": 1.6,
+        "idleTurnRate": 2.6,
+        "combatTurnRate": 5.8
+      }
+    },
+    "base_sentry_turret": {
+      "archetype": "guard",
+      "faction": "npc",
+      "disposition": "defensive",
+      "perception": {
+        "fovDeg": 360,
+        "weatherScaled": false,
+        "alertMemorySec": 2.0,
+        "provokeLeashMult": 1.0,
+        "provokeChaseSec": 4.0,
+        "decisionStepSec": 0.12
+      },
+      "patrol": {
+        "mode": "guard",
+        "speedScale": 0.35,
+        "returnSpeedScale": 0.55,
+        "idleTargetTTLSec": 10.0,
+        "scanRate": 0.40
+      },
+      "combat": {
+        "moveStyle": "hold",
+        "retreatSpeedScale": 0.0,
+        "cadenceJitterPct": 0.10,
+        "strafeFlipMinSec": 2.0,
+        "strafeFlipMaxSec": 2.8,
+        "requireClearShot": true,
+        "allowMobility": false,
+        "allowActive": false,
+        "separationRadiusM": 1.2,
+        "idleTurnRate": 2.8,
+        "combatTurnRate": 5.5
+      }
+    },
+    "base_courier_orbit": {
+      "archetype": "patrol",
+      "faction": "neutral",
+      "disposition": "passive",
+      "interactive": false,
+      "specialHook": "courier_smoke_drop",
+      "perception": {
+        "fovDeg": 360,
+        "weatherScaled": false,
+        "alertMemorySec": 0.0,
+        "provokeLeashMult": 1.0,
+        "provokeChaseSec": 0.0,
+        "decisionStepSec": 0.15
+      },
+      "patrol": {
+        "mode": "orbit_target",
+        "speedScale": 0.85,
+        "returnSpeedScale": 0.85,
+        "orbitRadiusM": 3.0,
+        "idleTargetTTLSec": 10.0,
+        "scanRate": 0.5
+      },
+      "combat": {
+        "moveStyle": "hold",
+        "retreatSpeedScale": 0.0,
+        "requireClearShot": false,
+        "allowMobility": false,
+        "allowActive": false,
+        "separationRadiusM": 1.0,
+        "idleTurnRate": 3.6,
+        "combatTurnRate": 3.6,
+        "vanishDropOnHit": true,
+        "ignoreAggroOnHit": true
+      }
+    },
+    "base_mascot_wander": {
+      "archetype": "patrol",
+      "faction": "neutral",
+      "disposition": "passive",
+      "interactive": false,
+      "perception": {
+        "fovDeg": 360,
+        "weatherScaled": false,
+        "alertMemorySec": 0.0,
+        "provokeLeashMult": 1.0,
+        "provokeChaseSec": 0.0,
+        "decisionStepSec": 0.25
+      },
+      "patrol": {
+        "mode": "roam_free",
+        "speedScale": 0.58,
+        "returnSpeedScale": 0.58,
+        "roamMinM": 6.0,
+        "roamMaxM": 16.0,
+        "pauseMinSec": 0.0,
+        "pauseMaxSec": 0.2,
+        "idleTargetTTLSec": 14.0,
+        "scanRate": 0.45
+      },
+      "combat": {
+        "moveStyle": "hold",
+        "retreatSpeedScale": 0.0,
+        "requireClearShot": false,
+        "allowMobility": false,
+        "allowActive": false,
+        "separationRadiusM": 1.4,
+        "idleTurnRate": 2.8,
+        "combatTurnRate": 2.8,
+        "ignoreAggroOnHit": true
+      }
+    },
+    "mascot_doll_interactive": {
+      "extends": "base_mascot_wander",
+      "interactive": true
+    },
+    "mascot_bento_overheat": {
+      "extends": "base_mascot_wander",
+      "specialHook": "bento_overheat_cap_5pct"
+    },
+    "mascot_singer_broadcast": {
+      "extends": "base_mascot_wander",
+      "patrol": {
+        "broadcastIntervalSec": 28.0,
+        "broadcastLines": [
+          "♪ 啦啦啦～虚拟幻境今日也在正常运转～",
+          "♪ 路过的调查员，别忘了在禁区前收好补给喔～",
+          "♪ 晚风吹过英灵殿，愿歌声替你驱散迷雾～"
+        ]
+      }
+    },
+    "base_roaming_aura_neutral": {
+      "archetype": "patrol",
+      "faction": "neutral",
+      "disposition": "defensive",
+      "interactive": false,
+      "specialHook": "fairy_aura_field_pending_22",
+      "perception": {
+        "fovDeg": 360,
+        "weatherScaled": false,
+        "alertMemorySec": 1.5,
+        "provokeLeashMult": 1.0,
+        "provokeChaseSec": 2.5,
+        "decisionStepSec": 0.14
+      },
+      "patrol": {
+        "mode": "roam_free",
+        "speedScale": 0.62,
+        "returnSpeedScale": 0.62,
+        "roamMinM": 8.0,
+        "roamMaxM": 18.0,
+        "pauseMinSec": 0.3,
+        "pauseMaxSec": 0.8,
+        "idleTargetTTLSec": 14.0,
+        "scanRate": 0.5
+      },
+      "combat": {
+        "moveStyle": "linear",
+        "retreatSpeedScale": 0.4,
+        "cadenceJitterPct": 0.12,
+        "strafeFlipMinSec": 1.6,
+        "strafeFlipMaxSec": 2.2,
+        "requireClearShot": true,
+        "allowMobility": false,
+        "allowActive": false,
+        "separationRadiusM": 1.8,
+        "idleTurnRate": 2.8,
+        "combatTurnRate": 5.2
+      }
+    },
+    "base_elite_crab": {
+      "archetype": "skirmisher",
+      "faction": "npc",
+      "disposition": "aggressive",
+      "perception": {
+        "fovDeg": 140,
+        "weatherScaled": true,
+        "alertMemorySec": 3.5,
+        "provokeLeashMult": 1.8,
+        "provokeChaseSec": 6.0,
+        "decisionStepSec": 0.09
+      },
+      "patrol": {
+        "mode": "roam_home",
+        "speedScale": 0.62,
+        "returnSpeedScale": 0.68,
+        "roamMinM": 5.0,
+        "roamMaxM": 11.0,
+        "homePullChance": 0.55,
+        "pauseMinSec": 0.5,
+        "pauseMaxSec": 1.2,
+        "idleTargetTTLSec": 12.0,
+        "scanRate": 0.45
+      },
+      "combat": {
+        "moveStyle": "strafe",
+        "retreatSpeedScale": 0.45,
+        "cadenceJitterPct": 0.14,
+        "strafeFlipMinSec": 1.4,
+        "strafeFlipMaxSec": 2.1,
+        "requireClearShot": true,
+        "allowMobility": false,
+        "allowActive": false,
+        "separationRadiusM": 1.6,
+        "idleTurnRate": 3.0,
+        "combatTurnRate": 6.2
+      }
+    },
+    "base_artisan_guard": {
+      "archetype": "skirmisher",
+      "faction": "npc",
+      "disposition": "aggressive",
+      "perception": {
+        "fovDeg": 150,
+        "weatherScaled": false,
+        "alertMemorySec": 2.2,
+        "provokeLeashMult": 1.2,
+        "provokeChaseSec": 4.0,
+        "decisionStepSec": 0.10
+      },
+      "patrol": {
+        "mode": "roam_home",
+        "speedScale": 0.42,
+        "returnSpeedScale": 0.50,
+        "roamMinM": 4.0,
+        "roamMaxM": 9.0,
+        "homePullChance": 0.65,
+        "pauseMinSec": 0.8,
+        "pauseMaxSec": 1.6,
+        "idleTargetTTLSec": 12.0,
+        "scanRate": 0.35
+      },
+      "combat": {
+        "moveStyle": "hold",
+        "retreatSpeedScale": 0.25,
+        "cadenceJitterPct": 0.12,
+        "strafeFlipMinSec": 1.9,
+        "strafeFlipMaxSec": 2.6,
+        "requireClearShot": true,
+        "allowMobility": false,
+        "allowActive": false,
+        "separationRadiusM": 1.6,
+        "idleTurnRate": 2.4,
+        "combatTurnRate": 5.0
+      }
+    },
+    "hunter_tofu_base": {
+      "archetype": "hunter",
+      "faction": "npc",
+      "disposition": "aggressive",
+      "passiveSightM": 18.0,
+      "aggroLeashM": 18.0,
+      "perception": {
+        "fovDeg": 360,
+        "weatherScaled": false,
+        "alertMemorySec": 4.0,
+        "provokeLeashMult": 1.6,
+        "provokeChaseSec": 6.5,
+        "decisionStepSec": 0.06
+      },
+      "patrol": {
+        "mode": "roam_free",
+        "speedScale": 0.80,
+        "returnSpeedScale": 0.80,
+        "roamMinM": 9.0,
+        "roamMaxM": 20.0,
+        "homePullChance": 0.0,
+        "pauseMinSec": 0.3,
+        "pauseMaxSec": 0.7,
+        "idleTargetTTLSec": 14.0,
+        "scanRate": 0.45
+      },
+      "combat": {
+        "moveStyle": "kite",
+        "retreatSpeedScale": 0.65,
+        "cadenceJitterPct": 0.12,
+        "strafeFlipMinSec": 1.5,
+        "strafeFlipMaxSec": 2.2,
+        "requireClearShot": true,
+        "allowMobility": true,
+        "allowActive": false,
+        "separationRadiusM": 1.7,
+        "idleTurnRate": 3.0,
+        "combatTurnRate": 6.5
+      }
+    },
+    "hunter_assassin_wk": {
+      "extends": "hunter_tofu_base",
+      "combat": {
+        "moveStyle": "rush",
+        "allowMobility": true
+      }
+    },
+    "hunter_sapper_wd": {
+      "extends": "hunter_tofu_base",
+      "combat": {
+        "moveStyle": "kite",
+        "allowMobility": false
+      }
+    },
+    "boss_barrage_gunner": {
+      "archetype": "hunter",
+      "faction": "npc",
+      "disposition": "aggressive",
+      "passiveSightM": 19.0,
+      "aggroLeashM": 20.0,
+      "perception": {
+        "fovDeg": 360,
+        "weatherScaled": false,
+        "alertMemorySec": 4.0,
+        "provokeLeashMult": 1.5,
+        "provokeChaseSec": 7.0,
+        "decisionStepSec": 0.06
+      },
+      "patrol": {
+        "mode": "roam_home",
+        "speedScale": 0.72,
+        "returnSpeedScale": 0.72,
+        "roamMinM": 6.0,
+        "roamMaxM": 14.0,
+        "homePullChance": 0.45,
+        "pauseMinSec": 0.4,
+        "pauseMaxSec": 0.9,
+        "idleTargetTTLSec": 12.0,
+        "scanRate": 0.45
+      },
+      "combat": {
+        "moveStyle": "kite",
+        "retreatSpeedScale": 0.42,
+        "cadenceJitterPct": 0.10,
+        "strafeFlipMinSec": 1.5,
+        "strafeFlipMaxSec": 2.2,
+        "requireClearShot": true,
+        "allowMobility": false,
+        "allowActive": true,
+        "separationRadiusM": 2.0,
+        "idleTurnRate": 3.0,
+        "combatTurnRate": 6.5
+      }
+    },
+    "boss_enforcer_trio": {
+      "extends": "boss_barrage_gunner",
+      "passiveSightM": 16.0,
+      "aggroLeashM": 18.0,
+      "perception": {
+        "fovDeg": 180
+      },
+      "patrol": {
+        "mode": "roam_home",
+        "speedScale": 0.65,
+        "homePullChance": 0.60
+      },
+      "combat": {
+        "moveStyle": "linear",
+        "retreatSpeedScale": 0.35
+      }
+    },
+    "boss_heroine_phase1": {
+      "archetype": "hunter",
+      "faction": "npc",
+      "disposition": "defensive",
+      "passiveSightM": 3.85,
+      "aggroLeashM": 9.8,
+      "perception": {
+        "fovDeg": 360,
+        "weatherScaled": false,
+        "alertMemorySec": 2.5,
+        "provokeLeashMult": 1.4,
+        "provokeChaseSec": 5.0,
+        "decisionStepSec": 0.10
+      },
+      "patrol": {
+        "mode": "roam_sparse",
+        "speedScale": 0.50,
+        "returnSpeedScale": 0.55,
+        "roamMinM": 5.0,
+        "roamMaxM": 12.0,
+        "pauseMinSec": 0.8,
+        "pauseMaxSec": 1.6,
+        "idleTargetTTLSec": 12.0,
+        "scanRate": 0.35
+      },
+      "combat": {
+        "moveStyle": "linear",
+        "retreatSpeedScale": 0.25,
+        "cadenceJitterPct": 0.10,
+        "strafeFlipMinSec": 1.8,
+        "strafeFlipMaxSec": 2.4,
+        "requireClearShot": true,
+        "allowMobility": false,
+        "allowActive": false,
+        "separationRadiusM": 1.6,
+        "idleTurnRate": 2.6,
+        "combatTurnRate": 5.5
+      }
+    },
+    "boss_heroine_phase2": {
+      "extends": "hunter_tofu_base",
+      "specialHook": "heroine_phase2_pending_2b2",
+      "combat": {
+        "allowActive": true
+      }
+    },
+    "boss_crimson_auto": {
+      "extends": "boss_barrage_gunner",
+      "specialHook": "crimson_auto_pending_2b2",
+      "passiveSightM": 11.0,
+      "aggroLeashM": 18.0,
+      "patrol": {
+        "mode": "roam_home",
+        "homePullChance": 0.75
+      }
+    },
+    "boss_sanma_tracker": {
+      "archetype": "hunter",
+      "faction": "npc",
+      "disposition": "defensive",
+      "specialHook": "sanma_tracker",
+      "perception": {
+        "fovDeg": 360,
+        "weatherScaled": false,
+        "alertMemorySec": 6.0,
+        "provokeLeashMult": 2.0,
+        "provokeChaseSec": 8.0,
+        "decisionStepSec": 0.08
+      },
+      "patrol": {
+        "mode": "roam_home",
+        "speedScale": 0.75,
+        "returnSpeedScale": 0.75,
+        "roamMinM": 6.0,
+        "roamMaxM": 14.0,
+        "homePullChance": 0.35,
+        "pauseMinSec": 0.4,
+        "pauseMaxSec": 1.0,
+        "idleTargetTTLSec": 12.0,
+        "scanRate": 0.45
+      },
+      "combat": {
+        "moveStyle": "strafe",
+        "retreatSpeedScale": 0.5,
+        "cadenceJitterPct": 0.12,
+        "strafeFlipMinSec": 1.3,
+        "strafeFlipMaxSec": 1.9,
+        "requireClearShot": true,
+        "allowMobility": true,
+        "allowActive": true,
+        "separationRadiusM": 1.6,
+        "idleTurnRate": 3.0,
+        "combatTurnRate": 6.8
+      }
+    },
+    "t91_disguised_flee": {
+      "extends": "base_fodder_roam",
+      "specialHook": "t91_disguise_flee_summon_sanma"
+    },
+    "boss_valkyrie_base": {
+      "extends": "boss_barrage_gunner",
+      "patrol": {
+        "mode": "roam_home",
+        "repelSameTierRadiusM": 18.0
+      }
+    },
+    "boss_deity_dormant": {
+      "extends": "boss_barrage_gunner",
+      "disposition": "defensive",
+      "specialHook": "deity_shrine_pending_2b2",
+      "patrol": {
+        "mode": "guard",
+        "speedScale": 0.0,
+        "returnSpeedScale": 0.55
+      }
+    },
+    "boss_glitch_dormant": {
+      "extends": "boss_barrage_gunner",
+      "disposition": "defensive",
+      "specialHook": "glitch_phantom_pending_2b2",
+      "patrol": {
+        "mode": "guard",
+        "speedScale": 0.0,
+        "returnSpeedScale": 0.0
+      }
+    },
+    "scp_hazard_base": {
+      "extends": "hunter_tofu_base",
+      "faction": "hostile_all",
+      "specialHook": "scp_anomaly_pending_2b2",
+      "passiveSightM": 11.0,
+      "aggroLeashM": 14.0,
+      "patrol": {
+        "mode": "roam_home",
+        "homePullChance": 0.70
+      }
+    },
+    "echo_puzzle_base": {
+      "extends": "base_sentry_turret",
+      "faction": "neutral",
+      "disposition": "defensive",
+      "interactive": true,
+      "specialHook": "echo_puzzle_pending_2b2"
+    },
+    "merc_fodder_friendly": {
+      "extends": "base_fodder_roam",
+      "faction": "friendly",
+      "disposition": "aggressive",
+      "passiveSightM": 12.0,
+      "aggroLeashM": 14.0
+    },
+    "merc_elite_friendly": {
+      "extends": "base_elite_crab",
+      "faction": "friendly",
+      "disposition": "aggressive"
+    },
+    "merc_hunter_friendly": {
+      "extends": "hunter_tofu_base",
+      "faction": "friendly",
+      "disposition": "aggressive"
+    },
+    "merc_boss_friendly": {
+      "extends": "boss_barrage_gunner",
+      "faction": "friendly",
+      "disposition": "aggressive"
+    }
+  },
+  "bindings": {
+    "byName": {
+      "11:便当盒": "mascot_bento_overheat",
+      "21:黑色奪魂曲": "mascot_bento_overheat",
+      "14:守卫者 静流": "boss_heroine_phase2",
+      "14:战斗模式 梦美": "boss_heroine_phase2",
+      "14:本气（？） 叶留佳": "boss_heroine_phase2",
+      "1:红暮-自动托管": "boss_crimson_auto",
+      "5:冴月 麟": "hunter_assassin_wk",
+      "5:某四面": "hunter_sapper_wd",
+      "25:肥宅": "merc_fodder_friendly",
+      "25:春原 阳平": "merc_fodder_friendly",
+      "25:真猎人": "merc_fodder_friendly",
+      "25:彩虹独角兽": "merc_elite_friendly",
+      "25:海星王": "merc_elite_friendly",
+      "25:红帽少年": "merc_elite_friendly",
+      "25:海豹部队": "merc_elite_friendly",
+      "25:FV4202": "merc_hunter_friendly",
+      "25:圣德太子": "merc_hunter_friendly",
+      "25:Chuck Norris": "merc_boss_friendly",
+      "25:萨鲁法尔大王": "merc_boss_friendly"
+    },
+    "byType": {
+      "90": "base_fodder_roam",
+      "91": "t91_disguised_flee",
+      "92": "base_sentry_turret",
+      "99": "base_courier_orbit",
+      "2": "base_elite_crab",
+      "5": "hunter_tofu_base",
+      "6": "boss_barrage_gunner",
+      "7": "boss_enforcer_trio",
+      "11": "base_artisan_guard",
+      "12": "boss_barrage_gunner",
+      "13": "base_roaming_aura_neutral",
+      "14": "boss_heroine_phase1",
+      "15": "boss_sanma_tracker",
+      "1": "boss_crimson_auto",
+      "4": "boss_glitch_dormant",
+      "9": "mascot_doll_interactive",
+      "19": "boss_crimson_auto",
+      "20": "hunter_tofu_base",
+      "21": "boss_valkyrie_base",
+      "22": "boss_deity_dormant",
+      "24": "boss_barrage_gunner",
+      "26": "mascot_singer_broadcast",
+      "25": "merc_elite_friendly",
+      "88": "scp_hazard_base",
+      "89": "echo_puzzle_base"
+    },
+    "byTier": {
+      "minion": "base_fodder_roam",
+      "hologram": "base_elite_crab",
+      "artisan": "base_artisan_guard",
+      "boss": "boss_barrage_gunner",
+      "special": "base_elite_crab"
+    }
+  }
+}

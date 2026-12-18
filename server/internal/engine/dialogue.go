@@ -493,7 +493,9 @@ func (w *SimWorld) bossDownStateFlagsLocked() (rDown, bDown bool) {
 			}
 		}
 	}
-	return hasR && !aliveR, hasB && !aliveB
+	rFlag, _ := w.Match.Vars["rdown"].(bool)
+	bFlag, _ := w.Match.Vars["bdown"].(bool)
+	return w.Match.RedDefeated || rFlag || (hasR && !aliveR), bFlag || (hasB && !aliveB)
 }
 
 func (w *SimWorld) storyPutChatLocked(eventType string) {

@@ -310,11 +310,10 @@ func TestPhase1HeroineWeakenedStatsAndAggroRadius(t *testing.T) {
 		t.Fatalf("expected Phase-1 heroine attack speed mult 0.25, got %v", got)
 	}
 
-	// Verify -30% aggro radius (3.85m passive instead of 5.5m): at 4.6m unprovoked she stays idle, at 3.2m she aggros
-	// Also ensure player is in combat stance (not stealth) and not in a bush so isHiddenFrom does not mask aggro.
+	// Verify Phase-1 heroine is defensive (does not bite passersby unprovoked) and engages once provoked within leash.
 	p.StanceIdx = 1
 	p.IsStealthing = false
-	h.X = WrapCoord(p.X+4.6, MapSize)
+	h.X = WrapCoord(p.X+3.2, MapSize)
 	h.Y = p.Y
 	h.BotThinkTimer = 0
 	h.AttackCD = 0
@@ -322,17 +321,14 @@ func TestPhase1HeroineWeakenedStatsAndAggroRadius(t *testing.T) {
 	w.humanActors = []*Actor{p}
 	w.driveBot(h)
 	if h.NPC.IdlePauseLeft == 0 || h.LastInput.ActionBit != 0 {
-		t.Fatalf("expected Phase-1 heroine NOT to aggro unprovoked player at 4.6m (>3.85m), idleLeft=%v input=%+v", h.NPC.IdlePauseLeft, h.LastInput)
+		t.Fatalf("expected defensive Phase-1 heroine NOT to aggro unprovoked player at 3.2m, idleLeft=%v input=%+v", h.NPC.IdlePauseLeft, h.LastInput)
 	}
 
-	h.X = WrapCoord(p.X+3.2, MapSize)
-	h.Y = p.Y
-	h.BotThinkTimer = 0
-	h.AttackCD = 0
+	w.provokeNpcLocked(h, p)
 	h.NPC.IdlePauseLeft = 1.0
 	w.driveBot(h)
 	if h.NPC.IdlePauseLeft != 0 {
-		t.Fatalf("expected Phase-1 heroine to engage player at 3.2m (<=3.85m), idleLeft=%v input=%+v", h.NPC.IdlePauseLeft, h.LastInput)
+		t.Fatalf("expected provoked Phase-1 heroine to engage player at 3.2m, idleLeft=%v input=%+v", h.NPC.IdlePauseLeft, h.LastInput)
 	}
 
 	// Verify Phase-2 evolution restores full speed (1.0) and boss attack speed (0.50)

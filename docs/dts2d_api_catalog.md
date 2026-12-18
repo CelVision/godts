@@ -29,7 +29,7 @@
 | Method | Path | 鉴权 | DB / 缓存策略 | 前端主调用点 | 用途说明 |
 | :--- | :--- | :--- | :--- | :--- | :--- |
 | `GET` | `/healthz` | 公开 | 0 DB（纯内存） | 运维健康检查 | 返回 `tickRate`、`tick`、`mapSize`、`roomCount` |
-| `GET` | `/ws` | 可选 Token + Query 参数 | Join 时按 `userID` 预载 1 次生涯胜率到 `PlayerRuntime` 内存，战斗过程 0 DB；`WorldSnapshot` 对静态地形（`obstacles`/`bushes`/`scenery`，由 `staticIncluded` 标识）与 `maps` 列表（由 `mapsIncluded` 标识）按连接游标差量复用，仅在首帧/切图/地图状态或区内 NPC 数变更时下发；`ActorView` 新增 `camoStealth` 与 `attackWindup` 区分草丛隐蔽与爆系潜行/前摇减速；`buy_item` 指令通过 `BuyItemPayload` 支持可选 `quantity` 批量购买（可堆叠≤99、非堆叠≤20）；新增 `use_deathnote` 指令（`UseDeathNotePayload`：`slot`, `targetName`, `gender`, `avatar`, `deathCause`）承载 `■DeathNote■` 与假笔记跨图/反杀判定 | `net.ts`（`GameArena.vue`） | 30Hz 实时战场双向 WebSocket（移动/攻击/合成/商店/传送/聊天等） |
+| `GET` | `/ws` | 可选 Token + Query 参数 | Join 时按 `userID` 预载 1 次生涯胜率到 `PlayerRuntime` 内存，战斗过程 0 DB；`WorldSnapshot` 对静态地形（`obstacles`/`bushes`/`scenery`，由 `staticIncluded` 标识）与 `maps` 列表（由 `mapsIncluded` 标识）按连接游标差量复用，仅在首帧/切图/地图状态或区内 NPC 数变更时下发；`ActorView` 新增 `camoStealth` 与 `attackWindup` 区分草丛隐蔽与爆系潜行/前摇减速，并新增可选语义字段 `relation`（`self`/`ally`/`friendly`/`neutral`/`hostile`）与 `interactive` 标识客户端显示阵营关系与可交互 NPC；`buy_item` 指令通过 `BuyItemPayload` 支持可选 `quantity` 批量购买（可堆叠≤99、非堆叠≤20）；新增 `use_deathnote` 指令（`UseDeathNotePayload`：`slot`, `targetName`, `gender`, `avatar`, `deathCause`）承载 `■DeathNote■` 与假笔记跨图/反杀判定 | `net.ts`（`GameArena.vue`） | 30Hz 实时战场双向 WebSocket（移动/攻击/合成/商店/传送/聊天等） |
 
 ---
 
@@ -155,6 +155,7 @@
 
 ## 九、变更登记（协作用）
 
+- **2026-12-19**：**NPC Step 2A 底座**在 `WorldSnapshot.actors`（`ActorView`）新增两个可选语义字段 `relation`（`self`/`ally`/`friendly`/`neutral`/`hostile`）与 `interactive`（布尔值，标识可交互 NPC），同步更新 `server/internal/protocol/messages.go` 与 `client/src/game/types.ts`（通过 `TestProtocolGoTSContract` 契约校验）。
 - **2026-12-18**：落地**玩家面基础网络安全与反垃圾注册防线**：新增 `GET /api/auth/register-challenge`（内置 5×7 扭曲位图 PNG 验证码 + HMAC 单次防重放令牌 + 最小人工填写耗时 + 隐藏蜜罐字段，同时支持可选 Cloudflare Turnstile Siteverify）、多层注册与登录/建房/发信滑动窗口限流、同 IP 并发 WS 连接上限、`TrustedProxies` + `TrustCloudflare` 经 Cloudflare CIDR 校验的真实客户端 IP 解析（防灰云/绕过 CDN 场景下的 `CF-Connecting-IP` 与 `X-Forwarded-For` 伪造）、全站玩家面安全响应头与请求体大小封顶（`/api/auth/*` 16KiB、其他写接口 64KiB）。
 - **2026-12-16**：实施**方案 A 双端口隔离与可视化后台**：拆分 `Routes()`（玩家面 `:8080`）与 `AdminRoutes()`（回环管理面 `127.0.0.1:9090`），彻底清理玩家 SPA `/admin`/`/dev` 界面与端口残留特权；新增 4 小时管理作用域令牌、防爆破限流、CSRF/安全头、`admin_audit_logs` 审计表、白名单 SQLite 只读浏览器、配置中心热重载与在线快照备份接口。
 - **2026-12-15**：建立全量接口协作清单；落地 `ListRecentMatches` 瘦身 + `ArchiveVersion` 30s 内存缓存、`GET /api/rooms` + `ensureLobbyRooms()` 去瀑布流、`/api/rooms/{id}/alive` 入场预载（零重复查库）、`/news` `afterSeq` 增量轮询、`POST /api/auth/login` 随附 `unreadMessages`、`/api/config/*` 弱 `ETag` + `configCache.ts` 单会话内存缓存，移除 `apiUpdateProfile`/`apiClubs` 死代码。

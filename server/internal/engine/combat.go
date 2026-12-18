@@ -303,7 +303,7 @@ func (w *SimWorld) checkDamageRecordLocked(att, target *Actor, dmg int) {
 // ResolveCombatHit executes the full 8-stage PHPDTS-2D combat settlement pipeline.
 func (w *SimWorld) ResolveCombatHit(att, target *Actor, opts CombatOpts) CombatOutcome {
 	out := CombatOutcome{}
-	if target == nil || !target.Alive || isActorPhasedOrGhost(target) || areTeammates(att, target) {
+	if target == nil || !target.Alive || isActorPhasedOrGhost(target) || areCombatAllies(att, target) {
 		out.Skipped = true
 		return out
 	}
@@ -913,10 +913,7 @@ func (w *SimWorld) ResolveCombatHit(att, target *Actor, opts CombatOpts) CombatO
 		target.Player.DamageTaken += finalDmg
 	}
 	w.markCombatBossBGM(att, target)
-	if target.IsBot && target.NPC != nil && att != nil && !isActorPhasedOrGhost(att) {
-		target.NPC.AggroTargetID = att.ID
-		target.NPC.AggroTimer = 6.0
-	}
+	w.provokeNpcLocked(target, att)
 
 	// Stage 6: High-Damage Recoil (>= 1000) & HP Control ('H') & c9_iceheart (-80%)
 	if att != nil && att.Alive && finalDmg >= 1000 && !opts.IsGunButt {
@@ -1129,21 +1126,8 @@ func (w *SimWorld) ResolveCombatHit(att, target *Actor, opts CombatOpts) CombatO
 	}
 
 	if target.HP <= 0 {
-		attNameForEvo := ""
+		var deathCode, msg, killLog string
 		if att != nil {
-			attNameForEvo = att.Name
-		}
-		if target.IsBot && w.tryEvolveHeroineWithKiller(target, attNameForEvo) {
-			return out
-		}
-		target.HP = 0
-		target.Alive = false
-		w.zoneIndexDirty = true
-		w.spawnCorpseLocked(target)
-		lw, lwSuffix := w.actorLastWordLocked(target)
-		if att != nil {
-			att.Kills++
-			var deathCode, msg string
 			switch wepKey {
 			case "WN":
 				deathCode = "death20"
@@ -1170,108 +1154,33 @@ func (w *SimWorld) ResolveCombatHit(att, target *Actor, opts CombatOpts) CombatO
 				deathCode = "death28"
 				msg = fmt.Sprintf("【击杀播报】%s 被 %s 使用 [%s] 击杀！（造成 %d 伤害）", target.Name, att.Name, srcName, finalDmg)
 			}
-			if att.Player != nil && att.Player.KillMsg != "" {
-				msg += fmt.Sprintf(" —— %s：「%s」", att.Name, att.Player.KillMsg)
-			} else if att.IsBot {
-				if npcKill := w.lookupNpcKillMsgLocked(att); npcKill != "" {
-					msg += fmt.Sprintf(" —— %s：「%s」", att.Name, npcKill)
-				}
-			}
-			w.broadcastTypedNewsLocked(deathCode, "kill", msg+lwSuffix, lw)
 			if !att.IsBot {
 				if att.ClubID == 4 && att.Level >= 8 {
 					gold := att.Level * 2
 					att.Money += gold
-					w.pushLog(att.ID, "combat", fmt.Sprintf("击败 %s！（[%s] 最终 %d 伤害，「掠夺」额外获得 +%d 金钱｜战利品与金钱已留在尸体上）", target.Name, srcName, finalDmg, gold))
+					killLog = fmt.Sprintf("击败 %s！（[%s] 最终 %d 伤害，「掠夺」额外获得 +%d 金钱｜战利品与金钱已留在尸体上）", target.Name, srcName, finalDmg, gold)
 				} else {
-					w.pushLog(att.ID, "combat", fmt.Sprintf("击败 %s！（[%s] 最终 %d 伤害｜战利品与金钱已留在尸体上）", target.Name, srcName, finalDmg))
-				}
-			}
-			if !att.IsBot && att.Player != nil {
-				w.applyKillRPLocked(att, target)
-				if target.IsBot {
-					w.recordRedDefeatLocked(att, target)
-					if target.NpcType == 90 || target.NpcType == 91 || target.NpcType == 92 {
-						att.Player.KilledMinionOrSeed = true
-					}
-					w.emitGameEventLocked(GameEvent{
-						Type:          GameEventNPCKill,
-						UserID:        att.Player.UserID,
-						ActorID:       att.ID,
-						Name:          att.Name,
-						TeamID:        att.TeamID,
-						TargetName:    target.Name,
-						TargetNpcType: target.NpcType,
-						TargetTier:    target.Tier,
-						KillCause:     "combat",
-					})
-				} else if target.ID != att.ID {
-					w.recordPlayerPvPKillLocked(att)
-					var tgtUID int64
-					var tgtPK, tgtPC, tgtW, tgtPoem bool
-					var tgtJoin float64
-					if target.Player != nil {
-						tgtUID = target.Player.UserID
-						tgtPK = target.Player.HasPlayerKill
-						tgtPC = target.Player.UsedMobilePC
-						tgtW = target.Player.ChangedWeather
-						tgtPoem = target.Player.UsedPoemOfRuin
-						tgtJoin = target.Player.JoinSimSec
-					}
-					att.Player.HasPlayerKill = true
-					w.emitGameEventLocked(GameEvent{
-						Type:                 GameEventPlayerKill,
-						UserID:               att.Player.UserID,
-						ActorID:              att.ID,
-						Name:                 att.Name,
-						TeamID:               att.TeamID,
-						TargetUserID:         tgtUID,
-						TargetName:           target.Name,
-						TargetHasPlayerKill:  tgtPK,
-						TargetUsedMobilePC:   tgtPC,
-						TargetChangedWeather: tgtW,
-						TargetUsedPoemOfRuin: tgtPoem,
-						KillerJoinSimSec:     att.Player.JoinSimSec,
-						TargetJoinSimSec:     tgtJoin,
-						InDuelPhase:          w.Match.Phase == MatchPhaseDuel,
-						KillCause:            "combat",
-					})
+					killLog = fmt.Sprintf("击败 %s！（[%s] 最终 %d 伤害｜战利品与金钱已留在尸体上）", target.Name, srcName, finalDmg)
 				}
 			}
 		} else {
-			w.broadcastTypedNewsLocked("death13", "kill", fmt.Sprintf("【阵亡播报】%s 因意外事故倒在了战场中。%s", target.Name, lwSuffix), lw)
+			deathCode = "death13"
 		}
-		w.triggerKillAndLastWordSpeechLocked(att, target)
-		if target.IsBot {
-			if strings.Contains(target.Name, "红暮") {
-				w.storyPutChatLocked("rdown")
-			} else if strings.Contains(target.Name, "蓝凝") {
-				w.storyPutChatLocked("bdown")
-			}
+		// Only grant kill credit when target doesn't evolve; preserve Club 4 gold rollback on evolution.
+		if target.IsBot && att != nil && !att.IsBot && att.ClubID == 4 && att.Level >= 8 && target.NpcType == 14 && !target.Evolved {
+			att.Money = maxInt(0, att.Money-att.Level*2)
 		}
-		if !target.IsBot {
-			if w.Mode == "demo" {
-				target.HP = target.MaxHP
-				target.SP = target.MaxSP
-				target.Injuries = ""
-				target.Ailments = ""
-				target.ShieldFlashLeft = 0
-				target.X, target.Y = MapCenter, MapCenter
-				target.Alive = true
-				w.pushLog(target.ID, "combat", "生命归零，已在广场中心复活重置。")
-			} else {
-				if target.Player != nil {
-					target.Player.Eliminated = true
-				}
-				w.pushLog(target.ID, "combat", "你在战场上阵亡了！请返回大厅查看战绩或重新登记参战。")
-				w.recountPlayersLocked()
-				w.checkSurvivalEndingLocked()
-			}
-		} else {
-			w.recountPlayersLocked()
-			delete(w.actors, target.ID)
-			w.zoneIndexDirty = true
-		}
+		w.resolveActorFatalLocked(ActorFatalRequest{
+			Target:       target,
+			Killer:       att,
+			Cause:        "combat",
+			DeathCode:    deathCode,
+			NewsBody:     msg,
+			NoKillerNews: fmt.Sprintf("【阵亡播报】%s 因意外事故倒在了战场中。", target.Name),
+			KillLogText:  killLog,
+			VictimLog:    "你在战场上阵亡了！请返回大厅查看战绩或重新登记参战。",
+			GrantKill:    att != nil,
+		})
 	}
 
 	return out

@@ -1,6 +1,12 @@
 {
   "id": 34,
   "name": "英灵殿",
+  "templatePool": [
+    {
+      "templateId": "m34_valhalla",
+      "weight": 100
+    }
+  ],
   "branches": [
     {
       "branchId": 0,

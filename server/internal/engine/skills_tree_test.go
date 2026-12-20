@@ -25,14 +25,14 @@ func TestLegacyExpStagesAndUnlimitedUniversalSkills(t *testing.T) {
 	wq := NewSimWorldWithMode(gd, 111, "quick")
 	p0 := wq.AddPlayerWithEntrySpec(1, "p0", "f_0.gif", 1, nil, 0)
 	a0 := wq.actors[p0]
-	if a0.Exp != 0 || a0.Level != 0 || a0.Proficiencies["WP"] != 70 {
-		t.Fatalf("expected stage 0 WP starter Exp=0 Lv=0 WP=70, got exp=%d lv=%d wp=%d", a0.Exp, a0.Level, a0.Proficiencies["WP"])
+	if a0.Exp != 0 || a0.Level != 0 || a0.Proficiencies["WP"] != 50 {
+		t.Fatalf("expected stage 0 WP starter Exp=0 Lv=0 WP=50, got exp=%d lv=%d wp=%d", a0.Exp, a0.Level, a0.Proficiencies["WP"])
 	}
 
 	t1 := RollEntryStarterLoadout(gd, nil, "room-1", 2, "m", 1, 3)
 	p1 := wq.AddPlayerWithEntrySpec(2, "p1", "m_1.gif", 9, &t1, 0)
 	a1 := wq.actors[p1]
-	if a1.Exp != 40 || a1.Level < 2 || a1.SkillPoints < 2 || a1.Proficiencies["WF"] < 60 {
+	if a1.Exp != 40 || a1.Level < 2 || a1.SkillPoints < 2 || a1.Proficiencies["WF"] < 40 {
 		t.Fatalf("expected stage 1 entry (40 exp) auto-level & WF+40: exp=%d lv=%d sp=%d wf=%d",
 			a1.Exp, a1.Level, a1.SkillPoints, a1.Proficiencies["WF"])
 	}

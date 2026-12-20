@@ -1,0 +1,575 @@
+{
+  "templateId": "m33_daisy_hill",
+  "slotId": 33,
+  "branchId": 0,
+  "name": "雏菊之丘",
+  "description": "风祭森林的最深处。\n被盛开的雏菊花覆盖着的山丘。\n山丘上貌似有个身影坐着，\n还是离她远一点为妙。",
+  "tag": "equip",
+  "bg": "33",
+  "thumbnail": "location/33.jpg",
+  "biomeId": "daisy_forest",
+  "isIndoor": false,
+  "weatherExposure": 1,
+  "flags": [
+    "deepzone",
+    "lockbranch"
+  ],
+  "events": [
+    "kagari_hill"
+  ],
+  "spatial": {
+    "width": 90,
+    "height": 90,
+    "landmarks": [
+      {
+        "name": "雏菊之丘中心",
+        "kind": "zone_center",
+        "x": 45,
+        "y": 45
+      }
+    ],
+    "chestPoints": [
+      {
+        "x": 22,
+        "y": 22
+      },
+      {
+        "x": 68,
+        "y": 68
+      }
+    ],
+    "obstacles": [
+      {
+        "id": "m33_cabin_nw_n",
+        "kind": "wall",
+        "style": "wood_wall",
+        "x": 77,
+        "y": 12,
+        "w": 1,
+        "h": 14
+      },
+      {
+        "id": "m33_cabin_nw_sw",
+        "kind": "wall",
+        "style": "wood_wall",
+        "x": 66,
+        "y": 11.999999999999998,
+        "w": 1,
+        "h": 5.3
+      },
+      {
+        "id": "m33_cabin_nw_se",
+        "kind": "wall",
+        "style": "wood_wall",
+        "x": 66,
+        "y": 20.7,
+        "w": 1,
+        "h": 5.3
+      },
+      {
+        "id": "m33_cabin_nw_w",
+        "kind": "wall",
+        "style": "wood_wall",
+        "x": 67,
+        "y": 12,
+        "w": 10,
+        "h": 1
+      },
+      {
+        "id": "m33_cabin_nw_en",
+        "kind": "wall",
+        "style": "wood_wall",
+        "x": 73.69999999999999,
+        "y": 25,
+        "w": 3.3,
+        "h": 1
+      },
+      {
+        "id": "m33_cabin_nw_es",
+        "kind": "wall",
+        "style": "wood_wall",
+        "x": 67,
+        "y": 25,
+        "w": 3.3,
+        "h": 1
+      },
+      {
+        "id": "m33_lodge_se_nw",
+        "kind": "wall",
+        "style": "wood_wall",
+        "x": 24,
+        "y": 64,
+        "w": 1,
+        "h": 5.3
+      },
+      {
+        "id": "m33_lodge_se_ne",
+        "kind": "wall",
+        "style": "wood_wall",
+        "x": 24,
+        "y": 72.7,
+        "w": 1,
+        "h": 5.3
+      },
+      {
+        "id": "m33_lodge_se_s",
+        "kind": "wall",
+        "style": "wood_wall",
+        "x": 13,
+        "y": 64,
+        "w": 1,
+        "h": 14
+      },
+      {
+        "id": "m33_lodge_se_wn",
+        "kind": "wall",
+        "style": "wood_wall",
+        "x": 20.699999999999996,
+        "y": 64,
+        "w": 3.3,
+        "h": 1
+      },
+      {
+        "id": "m33_lodge_se_ws",
+        "kind": "wall",
+        "style": "wood_wall",
+        "x": 13.999999999999991,
+        "y": 64,
+        "w": 3.3,
+        "h": 1
+      },
+      {
+        "id": "m33_lodge_se_e",
+        "kind": "wall",
+        "style": "wood_wall",
+        "x": 14,
+        "y": 77,
+        "w": 10,
+        "h": 1
+      },
+      {
+        "id": "m33_tree_ne1",
+        "kind": "tree",
+        "style": "pine",
+        "x": 73,
+        "y": 65,
+        "w": 3,
+        "h": 3
+      },
+      {
+        "id": "m33_tree_ne2",
+        "kind": "tree",
+        "style": "oak",
+        "x": 64.80000000000001,
+        "y": 75,
+        "w": 3.2,
+        "h": 3.2
+      },
+      {
+        "id": "m33_tree_sw1",
+        "kind": "tree",
+        "style": "oak",
+        "x": 19.800000000000004,
+        "y": 14.000000000000002,
+        "w": 3.2,
+        "h": 3.2
+      },
+      {
+        "id": "m33_tree_sw2",
+        "kind": "tree",
+        "style": "pine",
+        "x": 13,
+        "y": 23,
+        "w": 3,
+        "h": 3
+      },
+      {
+        "id": "m33_stone_mid1",
+        "kind": "cover",
+        "style": "forest_stone",
+        "x": 61.2,
+        "y": 30,
+        "w": 2.8,
+        "h": 3.2
+      },
+      {
+        "id": "m33_stone_mid2",
+        "kind": "cover",
+        "style": "forest_stone",
+        "x": 27.200000000000003,
+        "y": 58,
+        "w": 2.8,
+        "h": 3.2
+      },
+      {
+        "id": "m33_stone_e",
+        "kind": "cover",
+        "style": "forest_stone",
+        "x": 57.2,
+        "y": 62,
+        "w": 2.8,
+        "h": 2.8
+      }
+    ],
+    "bushes": [
+      {
+        "id": "m33_bush_n",
+        "kind": "bush",
+        "x": 72.5,
+        "y": 42,
+        "w": 4.5,
+        "h": 6
+      },
+      {
+        "id": "m33_bush_s",
+        "kind": "bush",
+        "x": 13,
+        "y": 42,
+        "w": 4.5,
+        "h": 6
+      },
+      {
+        "id": "m33_bush_w",
+        "kind": "bush",
+        "x": 41.5,
+        "y": 12,
+        "w": 6,
+        "h": 4.5
+      },
+      {
+        "id": "m33_bush_e",
+        "kind": "bush",
+        "x": 41.5,
+        "y": 73.5,
+        "w": 6,
+        "h": 4.5
+      },
+      {
+        "id": "m33_bush_nw_f",
+        "kind": "bush",
+        "x": 71.5,
+        "y": 29,
+        "w": 4.5,
+        "h": 5.5
+      },
+      {
+        "id": "m33_bush_ne_f",
+        "kind": "bush",
+        "x": 63.5,
+        "y": 57,
+        "w": 4.5,
+        "h": 5.5
+      },
+      {
+        "id": "m33_bush_sw_f",
+        "kind": "bush",
+        "x": 29.5,
+        "y": 16,
+        "w": 4.5,
+        "h": 5.5
+      },
+      {
+        "id": "m33_bush_se_f",
+        "kind": "bush",
+        "x": 12.5,
+        "y": 55,
+        "w": 4.5,
+        "h": 5.5
+      }
+    ],
+    "scenery": [
+      {
+        "id": "m33_path_ns",
+        "kind": "road",
+        "style": "dirt",
+        "x": 6,
+        "y": 42,
+        "w": 78,
+        "h": 6
+      },
+      {
+        "id": "m33_path_ew",
+        "kind": "road",
+        "style": "dirt",
+        "x": 42,
+        "y": 6,
+        "w": 6,
+        "h": 78
+      },
+      {
+        "id": "m33_glade",
+        "kind": "plaza",
+        "style": "meadow",
+        "label": "林间空地",
+        "x": 36,
+        "y": 36,
+        "w": 18,
+        "h": 18
+      },
+      {
+        "id": "m33_flower_nw",
+        "kind": "flower_bed",
+        "style": "daisy",
+        "x": 54,
+        "y": 13,
+        "w": 6,
+        "h": 10
+      },
+      {
+        "id": "m33_flower_se",
+        "kind": "flower_bed",
+        "style": "daisy",
+        "x": 28,
+        "y": 66,
+        "w": 6,
+        "h": 10
+      },
+      {
+        "id": "m33_cabin_nw_floor",
+        "kind": "floor_wood",
+        "style": "forest",
+        "label": "林间木屋",
+        "x": 66,
+        "y": 12,
+        "w": 12,
+        "h": 14
+      },
+      {
+        "id": "m33_lodge_se_floor",
+        "kind": "floor_wood",
+        "style": "forest",
+        "label": "守林小屋",
+        "x": 13,
+        "y": 64,
+        "w": 12,
+        "h": 14
+      }
+    ]
+  },
+  "itemSpawns": [
+    {
+      "areaStage": 0,
+      "count": 7,
+      "spawnTier": "ground",
+      "item": {
+        "templateId": "wep_wc_db22d327"
+      }
+    },
+    {
+      "areaStage": 0,
+      "count": 7,
+      "spawnTier": "ground",
+      "item": {
+        "templateId": "wep_wk_43dbb421"
+      }
+    },
+    {
+      "areaStage": 0,
+      "count": 7,
+      "spawnTier": "ground",
+      "item": {
+        "templateId": "wep_wk_e6083aa6"
+      }
+    },
+    {
+      "areaStage": 0,
+      "count": 7,
+      "spawnTier": "ground",
+      "item": {
+        "templateId": "wep_wp_49051d20"
+      }
+    },
+    {
+      "areaStage": 0,
+      "count": 10,
+      "spawnTier": "ground",
+      "item": {
+        "templateId": "wep_wd_5424e9f5"
+      }
+    },
+    {
+      "areaStage": 0,
+      "count": 7,
+      "spawnTier": "ground",
+      "item": {
+        "templateId": "wep_wg_9mm_97123cb5"
+      }
+    },
+    {
+      "areaStage": 0,
+      "count": 7,
+      "spawnTier": "ground",
+      "item": {
+        "templateId": "wep_wf_83a840fc"
+      }
+    },
+    {
+      "areaStage": 0,
+      "count": 10,
+      "spawnTier": "ground",
+      "item": {
+        "templateId": "arm_db_d1274e0e"
+      }
+    },
+    {
+      "areaStage": 0,
+      "count": 5,
+      "spawnTier": "ground",
+      "item": {
+        "templateId": "arm_dh_93280774"
+      }
+    },
+    {
+      "areaStage": 0,
+      "count": 5,
+      "spawnTier": "ground",
+      "item": {
+        "templateId": "arm_da_da8c0eb0"
+      }
+    },
+    {
+      "areaStage": 0,
+      "count": 5,
+      "spawnTier": "ground",
+      "item": {
+        "templateId": "arm_df_32cd7e0b"
+      }
+    },
+    {
+      "areaStage": 0,
+      "count": 5,
+      "spawnTier": "ground",
+      "item": {
+        "templateId": "acc_a_6825287a"
+      }
+    },
+    {
+      "areaStage": 0,
+      "count": 5,
+      "spawnTier": "ground",
+      "item": {
+        "templateId": "con_hb_d2fa6015"
+      }
+    },
+    {
+      "areaStage": 0,
+      "count": 5,
+      "spawnTier": "ground",
+      "item": {
+        "templateId": "con_pb_bef0e4b5"
+      }
+    },
+    {
+      "areaStage": 0,
+      "count": 20,
+      "spawnTier": "ground",
+      "item": {
+        "templateId": "con_hs_aefdb2a7"
+      }
+    },
+    {
+      "areaStage": 0,
+      "count": 20,
+      "spawnTier": "ground",
+      "item": {
+        "templateId": "con_hb_77256d9e"
+      }
+    },
+    {
+      "areaStage": 0,
+      "count": 7,
+      "spawnTier": "ground",
+      "item": {
+        "templateId": "con_hm_6a062396"
+      }
+    },
+    {
+      "areaStage": 0,
+      "count": 7,
+      "spawnTier": "ground",
+      "item": {
+        "templateId": "con_ht_e342e89d"
+      }
+    },
+    {
+      "areaStage": 1,
+      "count": 3,
+      "spawnTier": "ground",
+      "item": {
+        "templateId": "wep_wc_c100b10f"
+      }
+    },
+    {
+      "areaStage": 1,
+      "count": 3,
+      "spawnTier": "ground",
+      "item": {
+        "templateId": "wep_wk_2e800243"
+      }
+    },
+    {
+      "areaStage": 1,
+      "count": 3,
+      "spawnTier": "ground",
+      "item": {
+        "templateId": "wep_wp_3d47b464"
+      }
+    },
+    {
+      "areaStage": 1,
+      "count": 3,
+      "spawnTier": "ground",
+      "item": {
+        "templateId": "wep_wd_cb365c1b"
+      }
+    },
+    {
+      "areaStage": 1,
+      "count": 3,
+      "spawnTier": "ground",
+      "item": {
+        "templateId": "wep_wg_727622ae"
+      }
+    },
+    {
+      "areaStage": 1,
+      "count": 3,
+      "spawnTier": "ground",
+      "item": {
+        "templateId": "wep_wf_01a7400f"
+      }
+    },
+    {
+      "areaStage": 1,
+      "count": 5,
+      "spawnTier": "ground",
+      "item": {
+        "templateId": "trp_tn_2a0fedc0"
+      }
+    },
+    {
+      "areaStage": 1,
+      "count": 5,
+      "spawnTier": "ground",
+      "item": {
+        "templateId": "trp_to_0f9a55db"
+      }
+    },
+    {
+      "areaStage": 1,
+      "count": 1,
+      "spawnTier": "ground",
+      "item": {
+        "templateId": "wep_wg_378ac278"
+      }
+    },
+    {
+      "areaStage": 2,
+      "count": 1,
+      "spawnTier": "ground",
+      "item": {
+        "templateId": "wep_wg_c295ce85"
+      }
+    }
+  ]
+}

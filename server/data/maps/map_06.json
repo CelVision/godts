@@ -2,6 +2,16 @@
   "id": 6,
   "name": "梦幻馆",
   "tag": "equip",
+  "templatePool": [
+    {
+      "templateId": "m06_dream_manor",
+      "weight": 50
+    },
+    {
+      "templateId": "m06_scarlet_manor",
+      "weight": 50
+    }
+  ],
   "branches": [
     {
       "branchId": 0,

@@ -16,6 +16,7 @@
       :winners="matchDetail.winners"
       @back="openWinnerList"
       @view-news="openWinnerCmd('news', matchDetail.match.id)"
+      @view-report="openArchiveReportFromDetail"
       @open-player="openPlayerProfile"
     />
   </template>
@@ -246,7 +247,29 @@
                 <div class="text-[10px] grey truncate max-w-[110px]" :title="m.roomName">{{ m.roomName }}</div>
               </td>
               <td class="b3 whitespace-nowrap">
-                <span v-if="m.winnerTitle" :class="titleRarityCssClass(m.winnerTitleCss)">{{ m.winnerTitle }}</span>
+                <template v-if="m.winnerTitles && m.winnerTitles.length > 1">
+                  <div class="flex flex-col gap-0.5">
+                    <div
+                      v-for="wt in m.winnerTitles"
+                      :key="`${m.id}-wt-${wt.actorId}`"
+                      class="flex items-center gap-1"
+                    >
+                      <TitleBadge
+                        v-if="wt.title || wt.titleId"
+                        :title-id="wt.titleId"
+                        :name="wt.title"
+                        :css-class="wt.cssClass"
+                      />
+                      <span v-else class="grey">-</span>
+                    </div>
+                  </div>
+                </template>
+                <TitleBadge
+                  v-else-if="m.winnerTitle || m.winnerTitleId"
+                  :title-id="m.winnerTitleId"
+                  :name="m.winnerTitle"
+                  :css-class="m.winnerTitleCss"
+                />
                 <span v-else class="grey">-</span>
               </td>
               <td class="b3 whitespace-nowrap">
@@ -316,6 +339,15 @@
                     type="button"
                     class="dts-classic-btn"
                     :disabled="!canShowWinnerInfo(m)"
+                    :title="canShowWinnerInfo(m) ? '查看优胜者胜利调查报告（支持导出 PNG）' : '本局无优胜者胜利报告'"
+                    @click="openArchiveReportByMatchId(m.id)"
+                  >
+                    {{ isNeoUi ? '胜利报告' : '📋 报告' }}
+                  </button>
+                  <button
+                    type="button"
+                    class="dts-classic-btn"
+                    :disabled="!canShowWinnerInfo(m)"
                     :title="canShowWinnerInfo(m) ? '查看优胜者终局角色资料与装备' : '本局无优胜者角色快照'"
                     @click="openWinnerCmd('info', m.id)"
                   >
@@ -376,12 +408,35 @@
       </div>
     </div>
   </template>
+
+  <!-- Shared Victory Report Overlay hydrated strictly from persisted winners + news archive -->
+  <InvestigationReportSheet
+    v-if="reportModalView"
+    :report="reportModalView"
+    :allow-manifesto-edit="Boolean(token && reportModalView.matchId)"
+    :save-manifesto-fn="saveArchiveManifesto"
+  >
+    <template #actions>
+      <button
+        v-if="reportModalWinners.length > 1"
+        type="button"
+        class="dossier-btn"
+        @click="cycleArchiveReportWinner"
+      >
+        切换共同优胜者 ({{ reportModalWinnerIdx + 1 }}/{{ reportModalWinners.length }})
+      </button>
+      <button type="button" class="dossier-btn" @click="closeArchiveReport">
+        关闭报告
+      </button>
+    </template>
+  </InvestigationReportSheet>
 </template>
 
 <script setup lang="ts">
 import { computed, ref, watch } from 'vue';
+import InvestigationReportSheet from '../report/InvestigationReportSheet.vue';
 import WinnerProfilePanel from '../WinnerProfilePanel.vue';
-import { apiMatchDetail, apiMatchesArchive } from '../../game/api';
+import { apiMatchDetail, apiMatchesArchive, apiUpdateMatchManifesto } from '../../game/api';
 import {
   endingModeLabel,
   formatDateTimeReadable,
@@ -392,16 +447,35 @@ import {
   newsKindBadgeLabel,
   newsKindColorClass,
   roomModeChineseLabel,
-  titleRarityCssClass,
 } from '../../game/archiveMeta';
+import { buildVictoryReportFromArchive } from '../../game/reportBuilder';
+import TitleBadge from '../TitleBadge.vue';
 import type {
+  AuthUser,
+  InvestigationReportView,
   MatchArchiveSummary,
   MatchDetailResponse,
   MatchNewsEntry,
+  WinnerActorSnapshot,
 } from '../../game/types';
 import { isNeoUi } from '../../game/uiTheme';
 import { routeSearch } from '../../router';
 import { openPlayerProfile, openWinnerCmd, openWinnerList } from './statusHelpers';
+
+const props = defineProps<{
+  token?: string;
+  user?: AuthUser | null;
+}>();
+
+const reportModalDetail = ref<MatchDetailResponse | null>(null);
+const reportModalWinnerIdx = ref(0);
+const reportModalWinners = computed(() => reportModalDetail.value?.winners ?? []);
+const reportModalView = computed<InvestigationReportView | null>(() => {
+  const det = reportModalDetail.value;
+  if (!det || !det.winners?.length) return null;
+  const w = det.winners[reportModalWinnerIdx.value] ?? det.winners[0];
+  return buildVictoryReportFromArchive(det.match, w, det.news ?? [], props.user?.id);
+});
 
 const archiveMatches = ref<MatchArchiveSummary[]>([]);
 const archiveTotal = ref(0);
@@ -526,6 +600,53 @@ async function loadMatchDetailById(id: number): Promise<void> {
   } finally {
     loadingDetail.value = false;
   }
+}
+
+async function openArchiveReportByMatchId(id: number): Promise<void> {
+  if (!id || id <= 0) return;
+  try {
+    const det = matchDetail.value?.match?.id === id ? matchDetail.value : await apiMatchDetail(id);
+    if (!det?.winners?.length) return;
+    reportModalDetail.value = det;
+    reportModalWinnerIdx.value = 0;
+  } catch {
+    // ignore transient load failure
+  }
+}
+
+function openArchiveReportFromDetail(winner: WinnerActorSnapshot | null): void {
+  const det = matchDetail.value;
+  if (!det?.winners?.length) return;
+  reportModalDetail.value = det;
+  const idx = winner ? det.winners.findIndex((w) => w.actorId === winner.actorId && w.name === winner.name) : 0;
+  reportModalWinnerIdx.value = idx >= 0 ? idx : 0;
+}
+
+function cycleArchiveReportWinner(): void {
+  if (reportModalWinners.value.length <= 1) return;
+  reportModalWinnerIdx.value = (reportModalWinnerIdx.value + 1) % reportModalWinners.value.length;
+}
+
+function closeArchiveReport(): void {
+  reportModalDetail.value = null;
+  reportModalWinnerIdx.value = 0;
+}
+
+async function saveArchiveManifesto(text: string): Promise<string> {
+  const det = reportModalDetail.value;
+  if (!props.token || !det) throw new Error('请先登录后再保存胜者宣言');
+  const res = await apiUpdateMatchManifesto(props.token, det.match.id, text);
+  const target = det.winners[reportModalWinnerIdx.value] ?? det.winners[0];
+  if (target) {
+    target.manifesto = res.manifesto;
+    if (!target.motto) target.motto = res.manifesto;
+  }
+  if (reportModalWinnerIdx.value === 0) {
+    det.match.winnerMotto = res.manifesto;
+    const row = archiveMatches.value.find((m) => m.id === det.match.id);
+    if (row) row.winnerMotto = res.manifesto;
+  }
+  return res.manifesto;
 }
 
 function syncWinnerView(): void {

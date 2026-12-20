@@ -107,6 +107,7 @@ func (w *SimWorld) UseDeathNote(id uint64, hotbarSlot int, targetName, gender, a
 		}
 		w.spawnCorpseLocked(a)
 		lw, lwSuffix := w.actorLastWordLocked(a)
+		w.freezeDeathRecordLocked(a, 30, "", noteName, lw)
 		w.broadcastTypedNewsLocked("death30", "kill", fmt.Sprintf("【战况快报】「%s」%s，当场倒地身亡！%s", a.Name, res.DeathCause, lwSuffix), lw)
 		w.triggerKillAndLastWordSpeechLocked(nil, a)
 		w.recountPlayersLocked()
@@ -141,11 +142,12 @@ func (w *SimWorld) UseDeathNote(id uint64, hotbarSlot int, targetName, gender, a
 		w.applyKillRPLocked(a, target)
 		w.spawnCorpseLocked(target)
 		lw, lwSuffix := w.actorLastWordLocked(target)
+		w.freezeDeathRecordLocked(target, 28, "", a.Name, lw)
 		msg := fmt.Sprintf("【死亡笔记】「%s」被「%s」写入 ■DeathNote■，因「%s」突然身亡！", target.Name, a.Name, res.DeathCause)
 		if a.Player != nil && a.Player.KillMsg != "" {
 			msg += fmt.Sprintf(" —— %s：「%s」", a.Name, a.Player.KillMsg)
 		}
-		w.broadcastTypedNewsLocked("death27", "kill", msg+lwSuffix, lw)
+		w.broadcastTypedNewsLocked("death28", "kill", msg+lwSuffix, lw)
 		w.pushLog(target.ID, "combat", fmt.Sprintf("你的名字被写入了 ■DeathNote■（死因：%s），你失去了生命……", res.DeathCause))
 		w.pushLog(a.ID, "combat", fmt.Sprintf("「%s」已被 ■DeathNote■ 抹杀！", target.Name))
 

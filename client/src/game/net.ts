@@ -74,6 +74,7 @@ export class GameNetClient {
   private cachedBushes: ObstacleView[] = [];
   private cachedScenery: SceneryView[] = [];
   private cachedMaps: MapListEntry[] = [];
+  private cachedShopStock: number[] = [];
 
   private resetSnapshotCaches(): void {
     this.cachedStaticMapId = -1;
@@ -81,6 +82,7 @@ export class GameNetClient {
     this.cachedBushes = [];
     this.cachedScenery = [];
     this.cachedMaps = [];
+    this.cachedShopStock = [];
   }
 
   private sessionStorageKey(): string {
@@ -191,6 +193,11 @@ export class GameNetClient {
             this.cachedMaps = snap.maps ?? [];
           } else if (this.cachedMaps.length > 0) {
             snap.maps = this.cachedMaps;
+          }
+          if (snap.shopStockIncluded || snap.shopStock !== undefined) {
+            this.cachedShopStock = snap.shopStock ?? [];
+          } else if (this.cachedShopStock.length > 0) {
+            snap.shopStock = this.cachedShopStock;
           }
           this.lastServerTick = snap.tick;
           cb.onSnapshot(snap);

@@ -43,14 +43,81 @@ type EventEnvelope struct {
 
 // --- M1/M2.1 30Hz Snapshot DTOs ---
 
+type NpcTierKillsView struct {
+	Minion   int `json:"minion"`
+	Hologram int `json:"hologram"`
+	Artisan  int `json:"artisan"`
+	Boss     int `json:"boss"`
+	Special  int `json:"special"`
+	Total    int `json:"total"`
+}
+
+type ReportTimelineEntry struct {
+	ElapsedSec int    `json:"elapsedSec"`
+	NewsType   string `json:"newsType,omitempty"`
+	Text       string `json:"text"`
+	IsFatal    bool   `json:"isFatal,omitempty"`
+}
+
+type ReportCommentLine struct {
+	Who  string `json:"who"` // "e" | "p"
+	Text string `json:"text"`
+}
+
+type InvestigationReportView struct {
+	Kind             string                `json:"kind"` // "death" | "victory" | "dissolve"
+	StateCode        int                   `json:"stateCode,omitempty"`
+	EndingType       string                `json:"endingType,omitempty"`
+	Headline         string                `json:"headline"`
+	Narrative        string                `json:"narrative,omitempty"`
+	KillerName       string                `json:"killerName,omitempty"`
+	LastWord         string                `json:"lastWord,omitempty"`
+	RoomID           string                `json:"roomId,omitempty"`
+	MatchID          int64                 `json:"matchId,omitempty"`
+	RoomMode         string                `json:"roomMode,omitempty"`
+	ActorName        string                `json:"actorName"`
+	Avatar           string                `json:"avatar"`
+	ActiveTitleID    int                   `json:"activeTitleId,omitempty"`
+	ActiveTitle      string                `json:"activeTitle,omitempty"`
+	ActiveTitleCss   string                `json:"activeTitleCss,omitempty"`
+	ClubName         string                `json:"clubName"`
+	Level            int                   `json:"level"`
+	FinalMapName     string                `json:"finalMapName"`
+	WeatherName      string                `json:"weatherName"`
+	SurvivalSec      int                   `json:"survivalSec"`
+	MaxDamage        int                   `json:"maxDamage"`
+	DamageDealt      int                   `json:"damageDealt"`
+	DamageTaken      int                   `json:"damageTaken"`
+	PlayerKills      int                   `json:"playerKills"`
+	NpcKills         NpcTierKillsView      `json:"npcKills"`
+	Money            int                   `json:"money"`
+	Equipment        []EquipSlotView       `json:"equipment"`
+	Bag              []BagItemView         `json:"bag"`
+	Timeline         []ReportTimelineEntry `json:"timeline,omitempty"`
+	Comments         []ReportCommentLine   `json:"comments,omitempty"` // death-only (【Ｅ】/【Ｐ】)
+	Manifesto        string                `json:"manifesto,omitempty"`
+	CanEditManifesto bool                  `json:"canEditManifesto,omitempty"`
+}
+
 type MatchEndingView struct {
-	EndingType  string             `json:"endingType"`
-	Title       string             `json:"title"`
-	WinMode     int                `json:"winMode"`
-	IsWinner    bool               `json:"isWinner"`
-	WinnerNames []string           `json:"winnerNames,omitempty"`
-	Reason      string             `json:"reason,omitempty"`
-	Pages       []config.StoryPage `json:"pages,omitempty"`
+	EndingType  string                   `json:"endingType"`
+	MatchID     int64                    `json:"matchId,omitempty"`
+	Title       string                   `json:"title"`
+	WinMode     int                      `json:"winMode"`
+	IsWinner    bool                     `json:"isWinner"`
+	WinnerNames []string                 `json:"winnerNames,omitempty"`
+	Reason      string                   `json:"reason,omitempty"`
+	Pages       []config.StoryPage       `json:"pages,omitempty"`
+	Report      *InvestigationReportView `json:"report,omitempty"`
+}
+
+type DeathReportView struct {
+	StateCode  int                      `json:"stateCode,omitempty"`
+	DeathCause string                   `json:"deathCause,omitempty"`
+	KillerName string                   `json:"killerName,omitempty"`
+	LastWord   string                   `json:"lastWord,omitempty"`
+	Pages      []config.StoryPage       `json:"pages,omitempty"`
+	Report     *InvestigationReportView `json:"report,omitempty"`
 }
 
 type EventStoryView struct {
@@ -64,6 +131,10 @@ type WorldSnapshot struct {
 	RoomMode           string            `json:"roomMode"`
 	MapID              int               `json:"mapId"`
 	MapName            string            `json:"mapName"`
+	TemplateID         string            `json:"templateId,omitempty"`
+	BiomeID            string            `json:"biomeId,omitempty"`
+	WeatherExposure    *float64          `json:"weatherExposure,omitempty"`
+	IsIndoor           bool              `json:"isIndoor,omitempty"`
 	Self               ActorView         `json:"self"`
 	Actors             []ActorView       `json:"actors"`
 	Items              []GroundItemView  `json:"items"`
@@ -75,6 +146,8 @@ type WorldSnapshot struct {
 	NearCorpseID       uint64            `json:"nearCorpseId,omitempty"`
 	StaticIncluded     bool              `json:"staticIncluded,omitempty"`
 	MapsIncluded       bool              `json:"mapsIncluded,omitempty"`
+	ShopStockIncluded  bool              `json:"shopStockIncluded,omitempty"`
+	ShopStock          []int             `json:"shopStock,omitempty"`
 	Obstacles          []ObstacleView    `json:"obstacles,omitempty"`
 	Bushes             []ObstacleView    `json:"bushes,omitempty"`
 	Scenery            []SceneryView     `json:"scenery,omitempty"`
@@ -103,6 +176,7 @@ type WorldSnapshot struct {
 	WinMode            int               `json:"winMode,omitempty"`
 	WinnerNames        []string          `json:"winnerNames,omitempty"`
 	Ending             *MatchEndingView  `json:"ending,omitempty"`
+	Death              *DeathReportView  `json:"death,omitempty"`
 	ConsoleAPI         int               `json:"consoleApi,omitempty"`
 	ConsoleAPIMax      int               `json:"consoleApiMax,omitempty"`
 	EventStory         *EventStoryView   `json:"eventStory,omitempty"`
@@ -125,6 +199,9 @@ type CorpseView struct {
 type MapListEntry struct {
 	ID             int    `json:"id"`
 	Name           string `json:"name"`
+	TemplateID     string `json:"templateId,omitempty"`
+	BiomeID        string `json:"biomeId,omitempty"`
+	Thumbnail      string `json:"thumbnail,omitempty"`
 	Tag            string `json:"tag"`
 	Description    string `json:"description"`
 	GridCoord      string `json:"gridCoord,omitempty"`
@@ -155,6 +232,7 @@ type ActorView struct {
 	ID              uint64   `json:"id"`
 	Name            string   `json:"name"`
 	ActiveTitle     string   `json:"activeTitle,omitempty"`
+	ActiveTitleID   int      `json:"activeTitleId,omitempty"`
 	ActiveTitleCss  string   `json:"activeTitleCss,omitempty"`
 	IsBot           bool     `json:"isBot"`
 	Tier            string   `json:"tier"` // "player" | "minion" | "hologram" | "artisan" | "boss"
@@ -172,6 +250,8 @@ type ActorView struct {
 	Relation        string   `json:"relation,omitempty"`    // "self" | "ally" | "friendly" | "neutral" | "hostile"
 	Interactive     bool     `json:"interactive,omitempty"` // true when NPC supports talk/trade/quest interaction
 	WeaponKey       string   `json:"weaponKey"`
+	WeaponModeIdx   int      `json:"weaponModeIdx,omitempty"`
+	WeaponAltKey    string   `json:"weaponAltKey,omitempty"`
 	WeaponClass     string   `json:"weaponClass,omitempty"`
 	WeaponName      string   `json:"weaponName"`
 	WeaponMatched   bool     `json:"weaponMatched"`
@@ -181,6 +261,13 @@ type ActorView struct {
 	WeaponStack     int      `json:"weaponStack,omitempty"`
 	WeaponMaxStack  int      `json:"weaponMaxStack,omitempty"`
 	WeaponFlags     []string `json:"weaponFlags,omitempty"`
+	OffhandKey      string   `json:"offhandKey,omitempty"`
+	OffhandName     string   `json:"offhandName,omitempty"`
+	OffhandClass    string   `json:"offhandClass,omitempty"`
+	OffhandEffect   int      `json:"offhandEffect,omitempty"`
+	OffhandStack    int      `json:"offhandStack,omitempty"`
+	OffhandMaxStack int      `json:"offhandMaxStack,omitempty"`
+	OffhandFlags    []string `json:"offhandFlags,omitempty"`
 	Stance          string   `json:"stance"`
 	X               float64  `json:"x"`
 	Y               float64  `json:"y"`
@@ -219,6 +306,7 @@ type ActorView struct {
 	Proficiencies     map[string]int     `json:"proficiencies,omitempty"`
 	Equipment         []EquipSlotView    `json:"equipment,omitempty"`
 	SkillLevels       map[string]int     `json:"skillLevels,omitempty"`
+	GrantedSkills     []string           `json:"grantedSkills,omitempty"`
 	ArmedSkillID      string             `json:"armedSkillId,omitempty"`
 	SkillCDs          map[string]float64 `json:"skillCds,omitempty"`
 	SkillUses         map[string]int     `json:"skillUses,omitempty"`
@@ -273,6 +361,9 @@ type ActorView struct {
 	Stunned           bool    `json:"stunned"`
 	Slowed            bool    `json:"slowed"`
 	ShieldFlashLeft   float64 `json:"shieldFlashLeft,omitempty"`
+	BarrierMask       uint8   `json:"barrierMask,omitempty"`    // 1=B(phys) 2=b(elem) 4=h(cap) 8=broken
+	BarrierHeatPct    float64 `json:"barrierHeatPct,omitempty"` // 0..1 normalized overheat gauge
+	DrainAuraMask     uint8   `json:"drainAuraMask,omitempty"`  // 1=+(skill) 2=*(soul) 4=-(mind)
 	UnbrokenTalent    bool    `json:"unbrokenTalent"`
 	AimingThrow       bool    `json:"aimingThrow,omitempty"`
 	AimDistM          float64 `json:"aimDistM,omitempty"`
@@ -519,10 +610,17 @@ type TeammateView struct {
 }
 
 type LogEventPayload struct {
-	Channel string `json:"channel"` // "combat" | "loot" | "system" | "chat_public" | "chat_team" | "broadcast"
+	Channel string `json:"channel"` // "combat" | "loot" | "system" | "chat_public" | "chat_team" | "broadcast" | "achievement"
 	Sender  string `json:"sender,omitempty"`
 	TeamID  string `json:"teamId,omitempty"`
 	Text    string `json:"text"`
+}
+
+type UseSlotPayload struct {
+	Slot       int    `json:"slot"`
+	TargetSlot int    `json:"targetSlot,omitempty"`
+	TextArg    string `json:"textArg,omitempty"`
+	Quantity   int    `json:"quantity,omitempty"`
 }
 
 type BuyItemPayload struct {

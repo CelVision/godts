@@ -2,6 +2,12 @@
   "id": 30,
   "name": "天使队移动格纳库",
   "tag": "equip",
+  "templatePool": [
+    {
+      "templateId": "m30_angel_hangar",
+      "weight": 100
+    }
+  ],
   "branches": [
     {
       "branchId": 0,
@@ -189,35 +195,6 @@
           }
         }
       ],
-      "spatial": {
-        "width": 90,
-        "height": 90,
-        "landmarks": [
-          {
-            "name": "天使队移动格纳库中心",
-            "kind": "zone_center",
-            "x": 45,
-            "y": 45
-          }
-        ],
-        "chestPoints": [
-          {
-            "x": 22,
-            "y": 22
-          },
-          {
-            "x": 68,
-            "y": 68
-          }
-        ]
-      }
-    },
-    {
-      "branchId": 1,
-      "name": "",
-      "bg": "30",
-      "isIndoor": false,
-      "tag": "equip",
       "spatial": {
         "width": 90,
         "height": 90,

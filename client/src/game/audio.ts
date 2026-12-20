@@ -1,5 +1,6 @@
 import { reactive } from 'vue';
 import type { AudioCatalog, AudioTrack } from './types';
+import type { WeatherQualityMode } from './weatherSettings';
 
 export interface PlaylistTrack extends AudioTrack {
   id: number;
@@ -14,6 +15,7 @@ export interface AudioStateView {
   volumePct: number;
   muted: boolean;
   autoEvent: boolean;
+  weatherAmbience: boolean;
   currentTrackName: string;
   currentTrackIndex: number;
   playlistLength: number;
@@ -25,6 +27,7 @@ const KEY_VOL = 'dts2d_bgm_volume';
 const KEY_MUTED = 'dts2d_bgm_muted';
 const KEY_AUTO_EVENT = 'dts2d_bgm_auto_event';
 const KEY_PAUSED = 'dts2d_bgm_paused';
+const KEY_WEATHER_AMB = 'dts2d_weather_ambience';
 
 function readBoolLS(key: string, fallback: boolean): boolean {
   try {
@@ -78,6 +81,13 @@ export class GameAudioManager {
   private switchTimer: number | null = null;
   private consecutiveErrors = 0;
   private gestureBound = false;
+  private userGestured = false;
+  private ambNoiseSrc: AudioBufferSourceNode | null = null;
+  private ambFilter: BiquadFilterNode | null = null;
+  private ambGain: GainNode | null = null;
+  private ambTargetWeatherId = -1;
+  private ambTargetExposure = 1.0;
+  private ambTargetQuality: WeatherQualityMode = 'full';
 
   public state = reactive<AudioStateView>({
     ready: false,
@@ -88,6 +98,7 @@ export class GameAudioManager {
     volumePct: Math.max(0, Math.min(100, Math.round(readNumLS(KEY_VOL, 20) ?? 20))),
     muted: readBoolLS(KEY_MUTED, false),
     autoEvent: readBoolLS(KEY_AUTO_EVENT, true),
+    weatherAmbience: readBoolLS(KEY_WEATHER_AMB, true),
     currentTrackName: '等待曲目加载',
     currentTrackIndex: 0,
     playlistLength: 0,
@@ -96,6 +107,8 @@ export class GameAudioManager {
   });
 
   private onFirstGesture = (): void => {
+    this.userGestured = true;
+    this.refreshWeatherAmbience();
     if (!this.audioEl || this.state.pausedByUser) return;
     if (this.state.autoplayBlocked || (this.audioEl.paused && this.playlist.length > 0)) {
       this.tryPlay();
@@ -156,6 +169,23 @@ export class GameAudioManager {
       this.audioEl.removeAttribute('src');
       this.audioEl.load();
       this.audioEl = null;
+    }
+    if (this.ambNoiseSrc) {
+      try {
+        this.ambNoiseSrc.stop();
+        this.ambNoiseSrc.disconnect();
+      } catch {
+        // ignore if already stopped
+      }
+      this.ambNoiseSrc = null;
+    }
+    if (this.ambFilter) {
+      this.ambFilter.disconnect();
+      this.ambFilter = null;
+    }
+    if (this.ambGain) {
+      this.ambGain.disconnect();
+      this.ambGain = null;
     }
   }
 
@@ -369,6 +399,105 @@ export class GameAudioManager {
   private applyVolume(): void {
     if (this.audioEl) {
       this.audioEl.volume = this.effectiveVolume();
+    }
+    this.refreshWeatherAmbience();
+  }
+
+  setWeatherAmbience(enabled: boolean): void {
+    this.state.weatherAmbience = enabled;
+    writeLS(KEY_WEATHER_AMB, enabled ? '1' : '0');
+    this.refreshWeatherAmbience();
+  }
+
+  syncWeatherAmbience(weatherId: number, exposure: number, quality: WeatherQualityMode): void {
+    this.ambTargetWeatherId = weatherId;
+    this.ambTargetExposure = Math.max(0, Math.min(1, exposure));
+    this.ambTargetQuality = quality;
+    this.refreshWeatherAmbience();
+  }
+
+  private resolveAmbienceProfile(weatherId: number): { type: BiquadFilterType; freq: number; q: number; gain: number } {
+    switch (weatherId) {
+      case 3: // 小雨
+        return { type: 'bandpass', freq: 1450, q: 0.7, gain: 0.045 };
+      case 4: // 暴雨
+      case 6: // 雷雨
+        return { type: 'lowpass', freq: 1150, q: 0.8, gain: 0.085 };
+      case 5: // 台风
+      case 11: // 龙卷风
+      case 12: // 暴风雪
+        return { type: 'bandpass', freq: 420, q: 1.6, gain: 0.075 };
+      case 7: // 下雪
+      case 8: // 起雾
+      case 9: // 浓雾
+      case 13: // 冰雹
+        return { type: 'lowpass', freq: 520, q: 0.7, gain: 0.032 };
+      case 14: // 离子暴
+      case 15: // 辐射尘
+        return { type: 'bandpass', freq: 680, q: 1.8, gain: 0.038 };
+      default:
+        return { type: 'lowpass', freq: 600, q: 0.7, gain: 0 };
+    }
+  }
+
+  private refreshWeatherAmbience(): void {
+    if (typeof window === 'undefined') return;
+    const prof = this.resolveAmbienceProfile(this.ambTargetWeatherId);
+    const active = this.state.weatherAmbience && !this.state.muted && this.ambTargetQuality !== 'off' && prof.gain > 0;
+    const finalGain = active
+      ? prof.gain * this.effectiveVolume() * (this.ambTargetQuality === 'simple' ? 0.65 : 1.0) * (0.25 + 0.75 * this.ambTargetExposure)
+      : 0;
+
+    if (finalGain <= 0.0005) {
+      if (this.ambGain && this.sfxCtx) {
+        this.ambGain.gain.setTargetAtTime(0, this.sfxCtx.currentTime, 0.18);
+      }
+      return;
+    }
+    if (!this.userGestured) return;
+
+    const AC = window.AudioContext || (window as unknown as { webkitAudioContext?: typeof AudioContext }).webkitAudioContext;
+    if (!AC) return;
+    try {
+      if (!this.sfxCtx) this.sfxCtx = new AC();
+      if (this.sfxCtx.state === 'suspended') {
+        void this.sfxCtx.resume();
+      }
+      const ctx = this.sfxCtx;
+      if (!this.ambNoiseSrc || !this.ambFilter || !this.ambGain) {
+        const len = ctx.sampleRate * 2;
+        const buf = ctx.createBuffer(1, len, ctx.sampleRate);
+        const ch = buf.getChannelData(0);
+        // Gentle 1-pole filtered pink-ish noise for soft rain/wind texture
+        let last = 0;
+        for (let i = 0; i < len; i++) {
+          const white = Math.random() * 2 - 1;
+          last = last * 0.92 + white * 0.08;
+          ch[i] = Math.max(-1, Math.min(1, last * 4.5));
+        }
+        const src = ctx.createBufferSource();
+        src.buffer = buf;
+        src.loop = true;
+        const filt = ctx.createBiquadFilter();
+        filt.type = prof.type;
+        filt.frequency.value = prof.freq;
+        filt.Q.value = prof.q;
+        const gain = ctx.createGain();
+        gain.gain.value = 0;
+        src.connect(filt).connect(gain).connect(ctx.destination);
+        src.start();
+        this.ambNoiseSrc = src;
+        this.ambFilter = filt;
+        this.ambGain = gain;
+      }
+      const now = ctx.currentTime;
+      const finalFreq = prof.freq * (0.45 + 0.55 * this.ambTargetExposure);
+      this.ambFilter.type = prof.type;
+      this.ambFilter.frequency.setTargetAtTime(finalFreq, now, 0.25);
+      this.ambFilter.Q.setTargetAtTime(prof.q, now, 0.25);
+      this.ambGain.gain.setTargetAtTime(finalGain, now, 0.25);
+    } catch {
+      // ignore WebAudio restrictions silently
     }
   }
 

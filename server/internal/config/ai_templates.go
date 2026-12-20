@@ -30,9 +30,30 @@ type AITemplateDef struct {
 	PassiveSightM *float64              `json:"passiveSightM,omitempty"`
 	AggroLeashM   *float64              `json:"aggroLeashM,omitempty"`
 	SpecialHook   string                `json:"specialHook,omitempty"`
+	DefaultSkills []string              `json:"defaultSkills,omitempty"`
 	Perception    *AITemplatePerception `json:"perception,omitempty"`
 	Patrol        *AITemplatePatrol     `json:"patrol,omitempty"`
 	Combat        *AITemplateCombat     `json:"combat,omitempty"`
+	Sequences     []AISequenceDef       `json:"sequences,omitempty"`
+}
+
+// AISequenceDef defines a reusable data-driven Boss telegraphed move or multi-phase barrage.
+type AISequenceDef struct {
+	ID          string  `json:"id"`
+	MinPhase    int     `json:"minPhase,omitempty"` // 1 or 2
+	CooldownSec float64 `json:"cooldownSec"`
+	RangeMinM   float64 `json:"rangeMinM,omitempty"`
+	RangeMaxM   float64 `json:"rangeMaxM,omitempty"`
+	WindupSec   float64 `json:"windupSec,omitempty"`
+	Kind        string  `json:"kind"` // "barrage_fan" | "telegraph_circle" | "telegraph_sector" | "telegraph_laser" | "lobbed_volley" | "pillar_aoe" | "dash_strike"
+	RadiusM     float64 `json:"radiusM,omitempty"`
+	WidthM      float64 `json:"widthM,omitempty"`
+	ArcDeg      float64 `json:"arcDeg,omitempty"`
+	Count       int     `json:"count,omitempty"`
+	DmgMult     float64 `json:"dmgMult,omitempty"`
+	HazardKind  string  `json:"hazardKind,omitempty"` // "" | "fire" | "frost_fire"
+	HazardSec   float64 `json:"hazardSec,omitempty"`
+	WarnKanji   bool    `json:"warnKanji,omitempty"`
 }
 
 type AITemplatePerception struct {
@@ -94,6 +115,10 @@ var (
 	validAIMoveStyles = map[string]bool{
 		"": true, "hold": true, "linear": true, "strafe": true, "kite": true, "rush": true,
 	}
+	validAISeqKinds = map[string]bool{
+		"barrage_fan": true, "telegraph_circle": true, "telegraph_sector": true,
+		"telegraph_laser": true, "lobbed_volley": true, "pillar_aoe": true, "dash_strike": true,
+	}
 )
 
 func loadAITemplates(dataDir string, gd *GameData) error {
@@ -127,6 +152,11 @@ func (c *AITemplateCatalog) Validate() error {
 		}
 		if def.Combat != nil && !validAIMoveStyles[def.Combat.MoveStyle] {
 			return fmt.Errorf("ai_templates %q invalid combat.moveStyle %q", id, def.Combat.MoveStyle)
+		}
+		for si, sq := range def.Sequences {
+			if !validAISeqKinds[sq.Kind] {
+				return fmt.Errorf("ai_templates %q sequences[%d] invalid kind %q", id, si, sq.Kind)
+			}
 		}
 		// Detect unknown parents or cycles in Extends chain.
 		seen := map[string]bool{id: true}

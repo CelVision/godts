@@ -13,6 +13,7 @@
 | **接口契约** | [dts2d_api_catalog.md](./dts2d_api_catalog.md) | HTTP / WebSocket 全量接口索引、缓存策略与前后端协作约定 |
 | **核心引擎** | [dts2d_gameplay_and_engine_design.md](./dts2d_gameplay_and_engine_design.md) | 2D 俯视角核心玩法、30Hz 权威物理/战斗/AI 引擎总体设计 |
 | **NPC 设计** | [npc_behavior_design_spec.md](./npc_behavior_design_spec.md) | 23 个 `typeId`、126 条 NPC 行为模板、Boss 招式编排与未落地 Issue 依赖清单 |
+| **技能架构** | [modular_skill_architecture.md](./modular_skill_architecture.md) | 原版全量技能与功能二次对齐、统一 `skills.json` 模组、玩家/NPC 双驱动器、头衔独占技与 DIY NPC 组装规范 |
 | **引擎台账** | [engine_audit_and_remediation_ledger.md](./engine_audit_and_remediation_ledger.md) | 现有 Go+PixiJS 引擎全链路审计评分、20 项底层 Bug 台账（`E-01`~`E-20`）与症结诊断 |
 | **玩法转型** | [gameplay_redesign_and_2d_adaptation_spec.md](./gameplay_redesign_and_2d_adaptation_spec.md) | `/grill-me` 收口：ARC Raiders 式 PvPvE、幸存者刷怪、五维局外、`B/b` 过热结界、35 图职能与 2.5D 管线策划案 |
 | **多端与 3D 评估** | [standalone_client_and_3d_architecture_evaluation.md](./standalone_client_and_3d_architecture_evaluation.md) | 独立客户端拆分架构、Go 后端性能上限、俯视角 3D 迁移评估（Unity/Godot/UE）及去浏览器/换协议隐患清单 |
@@ -21,6 +22,9 @@
 | **门户接入** | [portal_pages_integration_plan.md](./portal_pages_integration_plan.md) | 门户子页面接入、大厅情报合集与卷宗迁移动向 |
 | **视觉规范** | [neo_dossier_ui_design_system.md](./neo_dossier_ui_design_system.md) | Neo 写实调查卷宗大厅 UI 设计规范、版式与字体规范 |
 | **战斗布局** | [neo_battle_arena_docked_layout_design.md](./neo_battle_arena_docked_layout_design.md) | Neo 战斗页面四边外置边框与方案 B 瘦身交互规范 |
+| **战场渲染** | [battlefield_rendering_architecture.md](./battlefield_rendering_architecture.md) | PixiJS v8 26 层战场渲染栈、地图装置/NPC/弹幕/迷雾管线与天气系统一~三期工作记录 |
+| **渲染重构** | [render_pipeline_prefab_migration_plan.md](./render_pipeline_prefab_migration_plan.md) | 方案 B 战场渲染管线性能优化与迁移施工案：声明式 Prefab 注册表、Split-Layer 合批、零 GC 对象池与 B1~B4 拆解路线 |
+| **地图预制体** | [map_prefab_and_rotation_plan.md](./map_prefab_and_rotation_plan.md) | 整图 Prefab 模板化（35 主图 + 7 命名双分支独立建档）、轮换直载与前后端群系/天气解耦方案（MP1~MP4） |
 | **美术资产** | [dts2d_asset_manifest.md](./dts2d_asset_manifest.md) | 道具/武器/地形/UI 贴图清单、复用路径与 `assets.ts` 对应关系 |
 
 ---

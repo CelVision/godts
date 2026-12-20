@@ -89,8 +89,9 @@ func (s *Server) handleAdminCreateRoom(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 	var req struct {
-		Name string `json:"name"`
-		Mode string `json:"mode"`
+		Name              string `json:"name"`
+		Mode              string `json:"mode"`
+		TitlePerksEnabled *bool  `json:"titlePerksEnabled,omitempty"`
 	}
 	if err := json.NewDecoder(r.Body).Decode(&req); err != nil {
 		writeError(w, http.StatusBadRequest, "请求格式错误")
@@ -100,7 +101,7 @@ func (s *Server) handleAdminCreateRoom(w http.ResponseWriter, r *http.Request) {
 	if mode != "demo" {
 		mode = "quick"
 	}
-	room, err := s.Rooms.CreateRoomWithOwner(req.Name, mode, admin.DisplayName, admin.ID, true)
+	room, err := s.Rooms.CreateRoomWithOptions(req.Name, mode, admin.DisplayName, admin.ID, true, req.TitlePerksEnabled)
 	if errors.Is(err, engine.ErrTooManyRooms) {
 		writeError(w, http.StatusBadRequest, "已达到最大同时开启房间数上限")
 		return

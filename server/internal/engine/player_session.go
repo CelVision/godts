@@ -133,7 +133,7 @@ func (w *SimWorld) AddPlayerWithEntrySpec(userID int64, name, avatar string, clu
 		LastDamagedAgo: 10.0,
 		ReloadAmmoSlot: -1,
 		Proficiencies: map[string]int{
-			"WP": 20, "WK": 20, "WC": 20, "WG": 20, "WD": 20, "WF": 20,
+			"WP": 0, "WK": 0, "WC": 0, "WG": 0, "WD": 0, "WF": 0,
 		},
 		SkillLevels:      map[string]int{},
 		SkillPointsSpent: map[string]int{},
@@ -150,6 +150,7 @@ func (w *SimWorld) AddPlayerWithEntrySpec(userID int64, name, avatar string, clu
 	w.syncActorGunStateLocked(w.actors[id])
 	initActorSkillDefaults(w.actors[id])
 	applyClubStarterProficiency(w.actors[id])
+	w.SyncActorClubSkillsLocked(w.actors[id])
 	w.zoneIndexDirty = true
 	if w.Mode != "demo" && initExp > 0 {
 		w.checkLevelUpLocked(w.actors[id])
@@ -251,6 +252,82 @@ func (w *SimWorld) SetPlayerTitle(actorID uint64, titleName, titleCSS string) {
 	if a, ok := w.actors[actorID]; ok && a != nil && a.Player != nil {
 		a.Player.ActiveTitle = strings.TrimSpace(titleName)
 		a.Player.ActiveTitleCss = strings.TrimSpace(titleCSS)
+	}
+}
+
+// ApplyPlayerTitle binds an account title ID (including ID 0 参展者), grants its title_only exclusive skills,
+// and applies legacy entryBonus perks once on fresh match entry when Match.Rules.TitlePerksEnabled is true.
+func (w *SimWorld) ApplyPlayerTitle(actorID uint64, titleID int, applyEntryBonus bool) {
+	w.mu.Lock()
+	defer w.mu.Unlock()
+	a, ok := w.actors[actorID]
+	if !ok || a == nil || a.IsBot || a.Player == nil {
+		return
+	}
+	a.Player.ActiveTitleID = titleID
+	var tSpec *config.TitleSpec
+	if w.gd != nil && w.gd.TitlesByID != nil {
+		tSpec = w.gd.TitlesByID[titleID]
+	}
+	if tSpec != nil {
+		a.Player.ActiveTitle = strings.TrimSpace(tSpec.Name)
+		a.Player.ActiveTitleCss = strings.TrimSpace(tSpec.CSSClass)
+	} else {
+		a.Player.ActiveTitle = ""
+		a.Player.ActiveTitleCss = ""
+	}
+
+	// Revoke previous title skills and grant configured title_only skills.
+	w.RevokeSkillsBySourceLocked(a, SkillSourceTitle)
+	granted := make(map[string]bool)
+	if w.gd != nil {
+		for _, sid := range w.gd.Skills.TitleGrants[titleID] {
+			if !granted[sid] {
+				granted[sid] = true
+				w.GrantSkillLocked(a, ActorSkillInstance{ID: sid, Source: SkillSourceTitle, Active: true})
+			}
+		}
+	}
+	if tSpec != nil {
+		for _, sid := range tSpec.ExclusiveSkills {
+			if !granted[sid] {
+				granted[sid] = true
+				w.GrantSkillLocked(a, ActorSkillInstance{ID: sid, Source: SkillSourceTitle, Active: true})
+			}
+		}
+	}
+
+	if applyEntryBonus && !a.Player.TitleEntryApplied && w.Match.Rules.TitlePerksEnabled && tSpec != nil {
+		a.Player.TitleEntryApplied = true
+		plan := ParseTitleEntryBonus(tSpec.EntryBonus)
+		for pk, delta := range plan.ProfDeltas {
+			if a.Proficiencies == nil {
+				a.Proficiencies = make(map[string]int)
+			}
+			a.Proficiencies[pk] += delta
+		}
+		if plan.MoneyDelta != 0 {
+			a.Money = maxInt(0, a.Money+plan.MoneyDelta)
+		}
+		if plan.Cheater {
+			a.Player.TitleCheater = true
+		}
+		for slot, it := range plan.Equip {
+			cp := it.Clone()
+			_ = cp.Compile()
+			if a.Equipment == nil {
+				a.Equipment = make(map[string]*config.ItemSpec)
+			}
+			a.Equipment[slot] = &cp
+		}
+		for _, it := range plan.Items {
+			cp := it.Clone()
+			_ = cp.Compile()
+			w.giveItemOrDropLocked(a, cp, fmt.Sprintf("头衔「%s」", tSpec.Name))
+		}
+		if a.HasSkill("title_aura_banner") {
+			w.pushLog(a.ID, "system", fmt.Sprintf("【特使印记】已加载头衔「%s」档案配置。", tSpec.Name))
+		}
 	}
 }
 
@@ -513,6 +590,7 @@ func (w *SimWorld) SwitchClub(id uint64, clubID int) {
 	a.PendingAtkSkill = ""
 	initActorSkillDefaults(a)
 	applyClubStarterProficiency(a)
+	w.SyncActorClubSkillsLocked(a)
 	if (c.PrimaryWeaponKey == "WG" || c.PrimaryWeaponKey == "WJ") && w.findCompatibleAmmoSlot(a, a.Equipment["weapon"]) < 0 && len(a.Inventory) < MaxBagSlots {
 		ammoItem := w.gd.NewItemBySpec(config.ItemSpec{Name: "手枪子弹", Kind: "GB", Effect: 1, Stack: 24})
 		if c.PrimaryWeaponKey == "WJ" {

@@ -126,10 +126,14 @@ func (w *SimWorld) actorVisionBonusM(a *Actor) float64 {
 }
 
 func (w *SimWorld) actorItemSenseM(a *Actor, base float64) float64 {
-	if a != nil && a.ClubID == 5 && a.Level >= 3 && a.SkillChoices != nil && a.SkillChoices["c5_focus"] == "2" {
-		return base + 3.0 // c5_focus 探物
+	r := base
+	if a != nil && actorHasSkill(a, "c5_focus", 5) && a.Level >= 3 && a.SkillChoice("c5_focus", "0") == "2" {
+		r += 3.0 // c5_focus 探物
 	}
-	return base
+	if a != nil && !a.IsBot && a.HasSkill("title_sense_boost") {
+		r += 2.0 // 头衔独占：寻星嗅觉
+	}
+	return r
 }
 
 func (w *SimWorld) canSeeActor(viewer, target *Actor) bool {

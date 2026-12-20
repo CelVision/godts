@@ -2,6 +2,16 @@
   "id": 14,
   "name": "光坂高校",
   "tag": "shop",
+  "templatePool": [
+    {
+      "templateId": "m14_hikarizaka",
+      "weight": 50
+    },
+    {
+      "templateId": "m14_sumisora",
+      "weight": 50
+    }
+  ],
   "branches": [
     {
       "branchId": 0,

@@ -303,6 +303,7 @@ func (s *Server) handleAdminConfigRefs(w http.ResponseWriter, r *http.Request) {
 	items := make(map[string]protocol.AdminConfigRefItem)
 	npcs := make(map[string]protocol.AdminConfigRefNpc)
 	maps := make(map[string]protocol.AdminConfigRefMap)
+	skills := make(map[string]protocol.AdminConfigRefSkill)
 	if gd != nil {
 		for _, tmpl := range gd.Templates {
 			if tmpl == nil || tmpl.TemplateID == "" {
@@ -330,11 +331,24 @@ func (s *Server) handleAdminConfigRefs(w http.ResponseWriter, r *http.Request) {
 				Name: m.Name,
 			}
 		}
+		for _, sk := range gd.Skills.Skills {
+			skills[sk.ID] = protocol.AdminConfigRefSkill{
+				ID:               sk.ID,
+				Name:             sk.Name,
+				Scope:            string(sk.Scope),
+				Kind:             sk.Kind,
+				DIYAllowed:       sk.DIYAllowed,
+				MaxLevel:         sk.MaxLevel,
+				Desc:             sk.Desc,
+				DefaultAITrigger: sk.AITrigger,
+			}
+		}
 	}
 	writeJSON(w, http.StatusOK, protocol.AdminConfigRefsResponse{
-		Items: items,
-		NPCs:  npcs,
-		Maps:  maps,
+		Items:  items,
+		NPCs:   npcs,
+		Maps:   maps,
+		Skills: skills,
 	})
 }
 

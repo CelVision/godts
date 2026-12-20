@@ -133,3 +133,60 @@ type CombatMathResponse[W any, P any] struct {
 	WeaponProfiles []P                 `json:"weaponProfiles"`
 	Constants      CombatMathConstants `json:"constants"`
 }
+
+// RoomGambleTargetStat summarizes aggregate bets placed on one alive participant.
+type RoomGambleTargetStat struct {
+	ActorID     uint64 `json:"actorId"`
+	UserID      int64  `json:"userId,omitempty"`
+	DisplayName string `json:"displayName"`
+	TotalStake  int    `json:"totalStake"`
+	BettorCount int    `json:"bettorCount"`
+}
+
+// RoomGambleSummary embeds 切糕刚不灵 state inside GET /api/rooms/{id}/alive.
+type RoomGambleSummary struct {
+	Allowed         bool                   `json:"allowed"`
+	Open            bool                   `json:"open"`
+	Reason          string                 `json:"reason,omitempty"`
+	CurrentOdds     float64                `json:"currentOdds"`
+	TotalPool       int                    `json:"totalPool"`
+	PerBetCap       int                    `json:"perBetCap"`
+	UserStakeCap    int                    `json:"userStakeCap"`
+	MyCredits2      int                    `json:"myCredits2"`
+	MyTotalStake    int                    `json:"myTotalStake"`
+	MyTargetActorID uint64                 `json:"myTargetActorId,omitempty"`
+	MyTargetName    string                 `json:"myTargetName,omitempty"`
+	MyLockedOdds    float64                `json:"myLockedOdds,omitempty"`
+	Targets         []RoomGambleTargetStat `json:"targets"`
+}
+
+// RoomGambleRequest places a qiegao bet via POST /api/rooms/{id}/alive/gamble.
+type RoomGambleRequest struct {
+	TargetActorID uint64 `json:"targetActorId"`
+	Amount        int    `json:"amount"`
+}
+
+// RoomGambleResponse confirms a placed bet and returns updated pool state.
+type RoomGambleResponse struct {
+	TargetActorID uint64            `json:"targetActorId"`
+	TargetName    string            `json:"targetName"`
+	Amount        int               `json:"amount"`
+	LockedOdds    float64           `json:"lockedOdds"`
+	NewCredits2   int               `json:"newCredits2"`
+	Summary       RoomGambleSummary `json:"summary"`
+}
+
+// RoomSponsorRequest dispatches a sponsored courier via POST /api/rooms/{id}/alive/sponsor.
+type RoomSponsorRequest struct {
+	TargetActorID uint64 `json:"targetActorId"`
+	ShopIndex     int    `json:"shopIndex"`
+}
+
+// RoomSponsorResponse confirms a dispatched courier delivery.
+type RoomSponsorResponse struct {
+	TargetActorID uint64 `json:"targetActorId"`
+	TargetName    string `json:"targetName"`
+	ItemName      string `json:"itemName"`
+	CostQiegao    int    `json:"costQiegao"`
+	NewCredits2   int    `json:"newCredits2"`
+}

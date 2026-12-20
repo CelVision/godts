@@ -2,6 +2,12 @@
   "id": 9,
   "name": "墓地",
   "tag": "equip",
+  "templatePool": [
+    {
+      "templateId": "m09_graveyard",
+      "weight": 100
+    }
+  ],
   "branches": [
     {
       "branchId": 0,
@@ -301,35 +307,6 @@
           }
         }
       ],
-      "spatial": {
-        "width": 90,
-        "height": 90,
-        "landmarks": [
-          {
-            "name": "墓地中心",
-            "kind": "zone_center",
-            "x": 45,
-            "y": 45
-          }
-        ],
-        "chestPoints": [
-          {
-            "x": 22,
-            "y": 22
-          },
-          {
-            "x": 68,
-            "y": 68
-          }
-        ]
-      }
-    },
-    {
-      "branchId": 1,
-      "name": "",
-      "bg": "9",
-      "isIndoor": false,
-      "tag": "equip",
       "spatial": {
         "width": 90,
         "height": 90,

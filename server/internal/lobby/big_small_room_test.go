@@ -105,8 +105,8 @@ func TestPermanentBigRoomAutoRestartAndSmallRoomAutoDestroy(t *testing.T) {
 		t.Fatalf("expected 403 on player plane when admin tries closing another player's small room, got %d", forbiddenAdm.Code)
 	}
 
-	// 4. Advance small room 3 stages -> ended -> auto-destroyed after grace
-	for i := 0; i < 3; i++ {
+	// 4. Advance small room 4 stages (with 1-map final showdown) -> ended -> auto-destroyed after grace
+	for i := 0; i < 4; i++ {
 		if adv := doJSONReq(t, adminH, http.MethodPost, "/api/admin/rooms/"+smallID+"/advance", adminTok, nil); adv.Code != http.StatusOK {
 			t.Fatalf("advance small room stage %d failed: %d", i+1, adv.Code)
 		}

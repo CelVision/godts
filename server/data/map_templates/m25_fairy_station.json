@@ -1,0 +1,395 @@
+{
+  "templateId": "m25_fairy_station",
+  "slotId": 25,
+  "branchId": 0,
+  "name": "妖精驿站",
+  "description": "一间孤独的小屋子。\n貌似没有人住在这里了。\n门上贴着告示：\nTRAIN WITH MY HOLOGRAM IF YOU WANT TO --- GA-04",
+  "tag": "growth",
+  "bg": "25",
+  "thumbnail": "location/25.jpg",
+  "biomeId": "daisy_forest",
+  "isIndoor": false,
+  "weatherExposure": 1,
+  "spatial": {
+    "width": 90,
+    "height": 90,
+    "landmarks": [
+      {
+        "name": "妖精驿站中心",
+        "kind": "zone_center",
+        "x": 45,
+        "y": 45
+      }
+    ],
+    "chestPoints": [
+      {
+        "x": 22,
+        "y": 22
+      },
+      {
+        "x": 68,
+        "y": 68
+      }
+    ],
+    "obstacles": [
+      {
+        "id": "m25_cabin_nw_n",
+        "kind": "wall",
+        "style": "wood_wall",
+        "x": 77,
+        "y": 12,
+        "w": 1,
+        "h": 14
+      },
+      {
+        "id": "m25_cabin_nw_sw",
+        "kind": "wall",
+        "style": "wood_wall",
+        "x": 66,
+        "y": 11.999999999999998,
+        "w": 1,
+        "h": 5.3
+      },
+      {
+        "id": "m25_cabin_nw_se",
+        "kind": "wall",
+        "style": "wood_wall",
+        "x": 66,
+        "y": 20.7,
+        "w": 1,
+        "h": 5.3
+      },
+      {
+        "id": "m25_cabin_nw_w",
+        "kind": "wall",
+        "style": "wood_wall",
+        "x": 67,
+        "y": 12,
+        "w": 10,
+        "h": 1
+      },
+      {
+        "id": "m25_cabin_nw_en",
+        "kind": "wall",
+        "style": "wood_wall",
+        "x": 73.69999999999999,
+        "y": 25,
+        "w": 3.3,
+        "h": 1
+      },
+      {
+        "id": "m25_cabin_nw_es",
+        "kind": "wall",
+        "style": "wood_wall",
+        "x": 67,
+        "y": 25,
+        "w": 3.3,
+        "h": 1
+      },
+      {
+        "id": "m25_lodge_se_nw",
+        "kind": "wall",
+        "style": "wood_wall",
+        "x": 24,
+        "y": 64,
+        "w": 1,
+        "h": 5.3
+      },
+      {
+        "id": "m25_lodge_se_ne",
+        "kind": "wall",
+        "style": "wood_wall",
+        "x": 24,
+        "y": 72.7,
+        "w": 1,
+        "h": 5.3
+      },
+      {
+        "id": "m25_lodge_se_s",
+        "kind": "wall",
+        "style": "wood_wall",
+        "x": 13,
+        "y": 64,
+        "w": 1,
+        "h": 14
+      },
+      {
+        "id": "m25_lodge_se_wn",
+        "kind": "wall",
+        "style": "wood_wall",
+        "x": 20.699999999999996,
+        "y": 64,
+        "w": 3.3,
+        "h": 1
+      },
+      {
+        "id": "m25_lodge_se_ws",
+        "kind": "wall",
+        "style": "wood_wall",
+        "x": 13.999999999999991,
+        "y": 64,
+        "w": 3.3,
+        "h": 1
+      },
+      {
+        "id": "m25_lodge_se_e",
+        "kind": "wall",
+        "style": "wood_wall",
+        "x": 14,
+        "y": 77,
+        "w": 10,
+        "h": 1
+      },
+      {
+        "id": "m25_tree_ne1",
+        "kind": "tree",
+        "style": "pine",
+        "x": 73,
+        "y": 65,
+        "w": 3,
+        "h": 3
+      },
+      {
+        "id": "m25_tree_ne2",
+        "kind": "tree",
+        "style": "oak",
+        "x": 64.80000000000001,
+        "y": 75,
+        "w": 3.2,
+        "h": 3.2
+      },
+      {
+        "id": "m25_tree_sw1",
+        "kind": "tree",
+        "style": "oak",
+        "x": 19.800000000000004,
+        "y": 14.000000000000002,
+        "w": 3.2,
+        "h": 3.2
+      },
+      {
+        "id": "m25_tree_sw2",
+        "kind": "tree",
+        "style": "pine",
+        "x": 13,
+        "y": 23,
+        "w": 3,
+        "h": 3
+      },
+      {
+        "id": "m25_stone_mid1",
+        "kind": "cover",
+        "style": "forest_stone",
+        "x": 61.2,
+        "y": 30,
+        "w": 2.8,
+        "h": 3.2
+      },
+      {
+        "id": "m25_stone_mid2",
+        "kind": "cover",
+        "style": "forest_stone",
+        "x": 27.200000000000003,
+        "y": 58,
+        "w": 2.8,
+        "h": 3.2
+      },
+      {
+        "id": "m25_stone_e",
+        "kind": "cover",
+        "style": "forest_stone",
+        "x": 57.2,
+        "y": 62,
+        "w": 2.8,
+        "h": 2.8
+      }
+    ],
+    "bushes": [
+      {
+        "id": "m25_bush_n",
+        "kind": "bush",
+        "x": 72.5,
+        "y": 42,
+        "w": 4.5,
+        "h": 6
+      },
+      {
+        "id": "m25_bush_s",
+        "kind": "bush",
+        "x": 13,
+        "y": 42,
+        "w": 4.5,
+        "h": 6
+      },
+      {
+        "id": "m25_bush_w",
+        "kind": "bush",
+        "x": 41.5,
+        "y": 12,
+        "w": 6,
+        "h": 4.5
+      },
+      {
+        "id": "m25_bush_e",
+        "kind": "bush",
+        "x": 41.5,
+        "y": 73.5,
+        "w": 6,
+        "h": 4.5
+      },
+      {
+        "id": "m25_bush_nw_f",
+        "kind": "bush",
+        "x": 71.5,
+        "y": 29,
+        "w": 4.5,
+        "h": 5.5
+      },
+      {
+        "id": "m25_bush_ne_f",
+        "kind": "bush",
+        "x": 63.5,
+        "y": 57,
+        "w": 4.5,
+        "h": 5.5
+      },
+      {
+        "id": "m25_bush_sw_f",
+        "kind": "bush",
+        "x": 29.5,
+        "y": 16,
+        "w": 4.5,
+        "h": 5.5
+      },
+      {
+        "id": "m25_bush_se_f",
+        "kind": "bush",
+        "x": 12.5,
+        "y": 55,
+        "w": 4.5,
+        "h": 5.5
+      }
+    ],
+    "scenery": [
+      {
+        "id": "m25_path_ns",
+        "kind": "road",
+        "style": "dirt",
+        "x": 6,
+        "y": 42,
+        "w": 78,
+        "h": 6
+      },
+      {
+        "id": "m25_path_ew",
+        "kind": "road",
+        "style": "dirt",
+        "x": 42,
+        "y": 6,
+        "w": 6,
+        "h": 78
+      },
+      {
+        "id": "m25_glade",
+        "kind": "plaza",
+        "style": "meadow",
+        "label": "林间空地",
+        "x": 36,
+        "y": 36,
+        "w": 18,
+        "h": 18
+      },
+      {
+        "id": "m25_flower_nw",
+        "kind": "flower_bed",
+        "style": "daisy",
+        "x": 54,
+        "y": 13,
+        "w": 6,
+        "h": 10
+      },
+      {
+        "id": "m25_flower_se",
+        "kind": "flower_bed",
+        "style": "daisy",
+        "x": 28,
+        "y": 66,
+        "w": 6,
+        "h": 10
+      },
+      {
+        "id": "m25_cabin_nw_floor",
+        "kind": "floor_wood",
+        "style": "forest",
+        "label": "林间木屋",
+        "x": 66,
+        "y": 12,
+        "w": 12,
+        "h": 14
+      },
+      {
+        "id": "m25_lodge_se_floor",
+        "kind": "floor_wood",
+        "style": "forest",
+        "label": "守林小屋",
+        "x": 13,
+        "y": 64,
+        "w": 12,
+        "h": 14
+      }
+    ]
+  },
+  "itemSpawns": [
+    {
+      "areaStage": 0,
+      "count": 8,
+      "spawnTier": "ground",
+      "item": {
+        "templateId": "con_me_47c503a6"
+      }
+    },
+    {
+      "areaStage": 0,
+      "count": 4,
+      "spawnTier": "ground",
+      "item": {
+        "templateId": "con_ma_252a68ea"
+      }
+    },
+    {
+      "areaStage": 0,
+      "count": 4,
+      "spawnTier": "ground",
+      "item": {
+        "templateId": "con_md_9fa8169f"
+      }
+    },
+    {
+      "areaStage": 1,
+      "count": 4,
+      "spawnTier": "ground",
+      "item": {
+        "templateId": "con_me_47c503a6",
+        "stack": 4
+      }
+    },
+    {
+      "areaStage": 1,
+      "count": 4,
+      "spawnTier": "ground",
+      "item": {
+        "templateId": "con_ma_252a68ea",
+        "stack": 4
+      }
+    },
+    {
+      "areaStage": 1,
+      "count": 4,
+      "spawnTier": "ground",
+      "item": {
+        "templateId": "con_md_9fa8169f",
+        "stack": 4
+      }
+    }
+  ]
+}

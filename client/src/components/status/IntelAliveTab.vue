@@ -66,6 +66,17 @@
     </div>
   </div>
 
+  <!-- 切糕刚不灵 & 切糕点外卖 -->
+  <AliveQiegaoPanel
+    v-if="aliveData?.gamble"
+    :room-id="roomId"
+    :room="aliveData.room"
+    :players="aliveData.players"
+    :gamble="aliveData.gamble"
+    :sponsor-open="aliveData.sponsorOpen"
+    @refresh-alive="loadRoomAlive"
+  />
+
   <!-- Survivors Table -->
   <div :class="isNeoUi ? 'neo-dossier-ledger-wrap' : 'overflow-x-auto'">
     <table class="dts-table w-full text-xs">
@@ -119,7 +130,12 @@
             </div>
           </td>
           <td class="b3 whitespace-nowrap">
-            <span v-if="p.activeTitle" :class="titleRarityCssClass(p.activeTitleCss)">{{ p.activeTitle }}</span>
+            <TitleBadge
+              v-if="p.activeTitle || p.activeTitleId"
+              :title-id="p.activeTitleId"
+              :name="p.activeTitle"
+              :css-class="p.activeTitleCss"
+            />
             <span v-else class="grey">参展者</span>
           </td>
           <td class="b3 whitespace-nowrap">
@@ -153,9 +169,11 @@
 <script setup lang="ts">
 import { computed, onBeforeUnmount, onMounted, ref, watch } from 'vue';
 import { apiRoomAlive } from '../../game/api';
-import { formatHMSDuration, roomModeChineseLabel, titleRarityCssClass } from '../../game/archiveMeta';
+import { formatHMSDuration, roomModeChineseLabel } from '../../game/archiveMeta';
 import type { RoomAliveResponse, RoomSummary } from '../../game/types';
 import { isNeoUi } from '../../game/uiTheme';
+import TitleBadge from '../TitleBadge.vue';
+import AliveQiegaoPanel from './AliveQiegaoPanel.vue';
 import { openPlayerProfile } from './statusHelpers';
 
 const props = defineProps<{

@@ -343,16 +343,22 @@ func TestMultiWepSwap_MobilePC_Anya_SoulGem_AndSinging(t *testing.T) {
 	if p.TeleportActive {
 		t.Fatalf("expected restricted Shop Map 0 teleport to lock again after Stage 1 cleared hack")
 	}
-	// Re-hack in Stage 2, then verify Stage 3 still triggers forced end & kills all remaining alive actors (全部禁死)
+	// Re-hack in Stage 2, then verify Stage 3 clears hack & leaves 1 final map open, and Stage 4 forces end1_all_restricted (全部禁死)
 	w.AdvanceRestrictionStage(pid) // 1禁 -> 2禁
 	w.Match.Hacked = true
-	w.AdvanceRestrictionStage(pid) // 2禁 -> 3禁
+	w.AdvanceRestrictionStage(pid) // 2禁 -> 3禁 (1-map final showdown)
+	if w.Match.IsEnded() || w.Match.Hacked || len(w.openMapIDsLocked()) != 1 {
+		t.Fatalf("expected Stage 3 to clear hack and leave 1 final map open, ended=%v hacked=%v open=%d",
+			w.Match.IsEnded(), w.Match.Hacked, len(w.openMapIDsLocked()))
+	}
+	w.Match.Hacked = true
+	w.AdvanceRestrictionStage(pid) // 3禁 -> 4禁
 	if !w.Match.IsEnded() || w.Match.EndingType != "end1_all_restricted" || w.Match.Hacked {
-		t.Fatalf("expected Stage 3 to force end1_all_restricted even if hacked before Stage 3, phase=%s end=%s hacked=%v",
+		t.Fatalf("expected Stage 4 to force end1_all_restricted even if hacked before Stage 4, phase=%s end=%s hacked=%v",
 			w.Match.Phase, w.Match.EndingType, w.Match.Hacked)
 	}
 	if p.Alive || p.HP != 0 {
-		t.Fatalf("expected Stage 3 all-restricted ending to kill surviving players (全部禁死), alive=%v hp=%d", p.Alive, p.HP)
+		t.Fatalf("expected Stage 4 all-restricted ending to kill surviving players (全部禁死), alive=%v hp=%d", p.Alive, p.HP)
 	}
 }
 

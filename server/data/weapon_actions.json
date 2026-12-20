@@ -16,7 +16,8 @@
       "blastRadiusM": 1.4,
       "staminaCost": 9,
       "noPierce": true,
-      "reverseAim": true
+      "reverseAim": true,
+      "homingDegPerS": 75
     },
     "WD": {
       "kind": "WD",
@@ -172,7 +173,8 @@
       "blastRadiusM": 1.4,
       "staminaCost": 9,
       "noPierce": true,
-      "reverseAim": true
+      "reverseAim": true,
+      "homingDegPerS": 75
     },
     "wc_lob": {
       "kind": "WC",
@@ -190,7 +192,8 @@
       "staminaCost": 9,
       "noPierce": true,
       "reverseAim": true,
-      "lobScale": 2
+      "lobScale": 2,
+      "homingDegPerS": 75
     },
     "wd_mine": {
       "kind": "WD",

@@ -31,9 +31,13 @@
             <tbody>
               <tr>
                 <td class="b1 px-2 text-left" colspan="3">
-                  <span :class="titleRarityCssClass(currentWinner.activeTitleCss)" class="mr-1.5">
-                    {{ currentWinner.activeTitle || '参展者' }}
-                  </span>
+                  <TitleBadge
+                    :title-id="currentWinner.activeTitleId"
+                    :name="currentWinner.activeTitle"
+                    :css-class="currentWinner.activeTitleCss"
+                    fallback="参展者"
+                    class="mr-1.5"
+                  />
                   <button
                     type="button"
                     class="evergreen b underline hover:opacity-80 cursor-pointer"
@@ -280,6 +284,13 @@
 
                 <div class="pt-2 border-t border-slate-700/60 flex flex-col gap-2">
                   <button
+                    type="button"
+                    :class="isNeoUi ? 'neo-pill-btn text-xs w-full font-bold' : 'dts-classic-btn yellow w-full'"
+                    @click="$emit('view-report', currentWinner)"
+                  >
+                    {{ isNeoUi ? '查看胜利报告' : '📋 查看胜利报告' }}
+                  </button>
+                  <button
                     v-if="match.hasNewsLog"
                     type="button"
                     :class="isNeoUi ? 'neo-pill-btn text-xs w-full' : 'dts-classic-btn evergreen w-full'"
@@ -312,8 +323,8 @@ import {
   formatDateTimeReadable,
   formatHMSDuration,
   roomModeChineseLabel,
-  titleRarityCssClass,
 } from '../game/archiveMeta';
+import TitleBadge from './TitleBadge.vue';
 import type { ArchivedItemSnapshot, MatchArchiveSummary, WinnerActorSnapshot } from '../game/types';
 import { isNeoUi } from '../game/uiTheme';
 
@@ -325,6 +336,7 @@ const props = defineProps<{
 defineEmits<{
   (e: 'back'): void;
   (e: 'view-news'): void;
+  (e: 'view-report', winner: WinnerActorSnapshot | null): void;
   (e: 'open-player', username: string): void;
 }>();
 

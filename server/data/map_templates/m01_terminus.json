@@ -1,0 +1,413 @@
+{
+  "templateId": "m01_terminus",
+  "slotId": 1,
+  "branchId": 0,
+  "name": "端点",
+  "description": "蓝白色的大地上仿佛有种令人心悸的波动在回荡。\n还是快离开吧。",
+  "tag": "growth",
+  "bg": "1",
+  "thumbnail": "location/1.jpg",
+  "biomeId": "moonless",
+  "isIndoor": true,
+  "weatherExposure": 0.22,
+  "spatial": {
+    "width": 90,
+    "height": 90,
+    "landmarks": [
+      {
+        "name": "端点中心",
+        "kind": "zone_center",
+        "x": 45,
+        "y": 45
+      }
+    ],
+    "chestPoints": [
+      {
+        "x": 22,
+        "y": 22
+      },
+      {
+        "x": 68,
+        "y": 68
+      }
+    ],
+    "obstacles": [
+      {
+        "id": "m1_bunk_nw_n",
+        "kind": "wall",
+        "style": "moonless_wall",
+        "x": 77,
+        "y": 12,
+        "w": 1,
+        "h": 14
+      },
+      {
+        "id": "m1_bunk_nw_sw",
+        "kind": "wall",
+        "style": "moonless_wall",
+        "x": 65,
+        "y": 12,
+        "w": 1,
+        "h": 5.1
+      },
+      {
+        "id": "m1_bunk_nw_se",
+        "kind": "wall",
+        "style": "moonless_wall",
+        "x": 65,
+        "y": 20.9,
+        "w": 1,
+        "h": 5.1
+      },
+      {
+        "id": "m1_bunk_nw_w",
+        "kind": "wall",
+        "style": "moonless_wall",
+        "x": 66,
+        "y": 12,
+        "w": 11,
+        "h": 1
+      },
+      {
+        "id": "m1_bunk_nw_en",
+        "kind": "wall",
+        "style": "moonless_wall",
+        "x": 73.4,
+        "y": 25,
+        "w": 3.6,
+        "h": 1
+      },
+      {
+        "id": "m1_bunk_nw_es",
+        "kind": "wall",
+        "style": "moonless_wall",
+        "x": 66,
+        "y": 25,
+        "w": 3.6,
+        "h": 1
+      },
+      {
+        "id": "m1_bunk_se_nw",
+        "kind": "wall",
+        "style": "moonless_wall",
+        "x": 24,
+        "y": 64,
+        "w": 1,
+        "h": 5.1
+      },
+      {
+        "id": "m1_bunk_se_ne",
+        "kind": "wall",
+        "style": "moonless_wall",
+        "x": 24,
+        "y": 72.9,
+        "w": 1,
+        "h": 5.1
+      },
+      {
+        "id": "m1_bunk_se_s",
+        "kind": "wall",
+        "style": "moonless_wall",
+        "x": 12,
+        "y": 64,
+        "w": 1,
+        "h": 14
+      },
+      {
+        "id": "m1_bunk_se_wn",
+        "kind": "wall",
+        "style": "moonless_wall",
+        "x": 20.400000000000002,
+        "y": 64,
+        "w": 3.6,
+        "h": 1
+      },
+      {
+        "id": "m1_bunk_se_ws",
+        "kind": "wall",
+        "style": "moonless_wall",
+        "x": 12.999999999999996,
+        "y": 64,
+        "w": 3.6,
+        "h": 1
+      },
+      {
+        "id": "m1_bunk_se_e",
+        "kind": "wall",
+        "style": "moonless_wall",
+        "x": 13,
+        "y": 77,
+        "w": 11,
+        "h": 1
+      },
+      {
+        "id": "m1_pil_ne1",
+        "kind": "pillar",
+        "style": "moonless_wall",
+        "x": 68.6,
+        "y": 66,
+        "w": 3.4,
+        "h": 3.4
+      },
+      {
+        "id": "m1_pil_ne2",
+        "kind": "cover",
+        "style": "moonless_wall",
+        "x": 62.2,
+        "y": 73,
+        "w": 2.8,
+        "h": 3.2
+      },
+      {
+        "id": "m1_pil_sw1",
+        "kind": "pillar",
+        "style": "moonless_wall",
+        "x": 20.599999999999998,
+        "y": 18,
+        "w": 3.4,
+        "h": 3.4
+      },
+      {
+        "id": "m1_pil_sw2",
+        "kind": "cover",
+        "style": "moonless_wall",
+        "x": 14.199999999999994,
+        "y": 25,
+        "w": 2.8,
+        "h": 3.2
+      }
+    ],
+    "bushes": [
+      {
+        "id": "m1_bush_n",
+        "kind": "bush",
+        "x": 73.5,
+        "y": 42,
+        "w": 4.5,
+        "h": 6
+      },
+      {
+        "id": "m1_bush_s",
+        "kind": "bush",
+        "x": 12,
+        "y": 42,
+        "w": 4.5,
+        "h": 6
+      },
+      {
+        "id": "m1_bush_w",
+        "kind": "bush",
+        "x": 41.25,
+        "y": 12,
+        "w": 6,
+        "h": 4.5
+      },
+      {
+        "id": "m1_bush_e",
+        "kind": "bush",
+        "x": 41.25,
+        "y": 73.5,
+        "w": 6,
+        "h": 4.5
+      },
+      {
+        "id": "m1_bush_ne",
+        "kind": "bush",
+        "x": 69.6,
+        "y": 58,
+        "w": 4.4,
+        "h": 4.8
+      },
+      {
+        "id": "m1_bush_sw",
+        "kind": "bush",
+        "x": 17.599999999999998,
+        "y": 27,
+        "w": 4.4,
+        "h": 4.8
+      }
+    ],
+    "scenery": [
+      {
+        "id": "m1_runic_arena",
+        "kind": "runic_circle",
+        "style": "moonless",
+        "label": "无月核心阵",
+        "x": 35,
+        "y": 35,
+        "w": 20,
+        "h": 20
+      },
+      {
+        "id": "m1_axis_ns",
+        "kind": "floor_stone",
+        "style": "moonless",
+        "x": 8,
+        "y": 42.5,
+        "w": 74,
+        "h": 5
+      },
+      {
+        "id": "m1_axis_ew",
+        "kind": "floor_stone",
+        "style": "moonless",
+        "x": 42.5,
+        "y": 8,
+        "w": 5,
+        "h": 74
+      },
+      {
+        "id": "m1_bunk_nw_floor",
+        "kind": "floor_stone",
+        "style": "moonless",
+        "label": "黑曜哨所",
+        "x": 65,
+        "y": 12,
+        "w": 13,
+        "h": 14
+      },
+      {
+        "id": "m1_bunk_se_floor",
+        "kind": "floor_stone",
+        "style": "moonless",
+        "label": "黑曜禁库",
+        "x": 12,
+        "y": 64,
+        "w": 13,
+        "h": 14
+      }
+    ]
+  },
+  "itemSpawns": [
+    {
+      "areaStage": 0,
+      "count": 3,
+      "spawnTier": "ground",
+      "item": {
+        "templateId": "itm_x_1213d9f8"
+      }
+    },
+    {
+      "areaStage": 1,
+      "count": 3,
+      "spawnTier": "ground",
+      "item": {
+        "templateId": "itm_x_1213d9f8"
+      }
+    },
+    {
+      "areaStage": 0,
+      "count": 6,
+      "spawnTier": "ground",
+      "item": {
+        "templateId": "trp_tn_1f967461"
+      }
+    },
+    {
+      "areaStage": 0,
+      "count": 4,
+      "spawnTier": "ground",
+      "item": {
+        "templateId": "trp_to_b5abdd76"
+      }
+    },
+    {
+      "areaStage": 0,
+      "count": 5,
+      "spawnTier": "ground",
+      "item": {
+        "templateId": "amm_gbe_552b3a42",
+        "stack": 20
+      }
+    },
+    {
+      "areaStage": 99,
+      "count": 5,
+      "spawnTier": "ground",
+      "item": {
+        "templateId": "amm_gbe_552b3a42",
+        "stack": 20
+      }
+    },
+    {
+      "areaStage": 0,
+      "count": 5,
+      "spawnTier": "ground",
+      "item": {
+        "templateId": "amm_gb_827ba73e"
+      }
+    },
+    {
+      "areaStage": 99,
+      "count": 7,
+      "spawnTier": "ground",
+      "item": {
+        "templateId": "con_hs_46952f73"
+      }
+    },
+    {
+      "areaStage": 0,
+      "count": 7,
+      "spawnTier": "ground",
+      "item": {
+        "templateId": "con_hs_46952f73"
+      }
+    },
+    {
+      "areaStage": 1,
+      "count": 0,
+      "spawnTier": "ground",
+      "item": {
+        "templateId": "con_hs_46952f73"
+      }
+    },
+    {
+      "areaStage": 99,
+      "count": 3,
+      "spawnTier": "ground",
+      "item": {
+        "templateId": "con_ps_4591cc36"
+      }
+    },
+    {
+      "areaStage": 0,
+      "count": 5,
+      "spawnTier": "ground",
+      "item": {
+        "templateId": "wep_wc_061f8658"
+      }
+    },
+    {
+      "areaStage": 0,
+      "count": 7,
+      "spawnTier": "ground",
+      "item": {
+        "templateId": "wep_wd_ied_8d8f2ae0"
+      }
+    },
+    {
+      "areaStage": 1,
+      "count": 3,
+      "spawnTier": "ground",
+      "item": {
+        "templateId": "wep_wd_ied_286ee2e0"
+      }
+    },
+    {
+      "areaStage": 1,
+      "count": 2,
+      "spawnTier": "ground",
+      "item": {
+        "templateId": "arm_dh_21e4b7cd"
+      }
+    },
+    {
+      "areaStage": 0,
+      "count": 3,
+      "spawnTier": "ground",
+      "item": {
+        "templateId": "acc_a_f2a25934"
+      }
+    }
+  ]
+}

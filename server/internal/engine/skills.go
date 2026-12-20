@@ -55,6 +55,7 @@ func (w *SimWorld) AttachClubLocked(a *Actor, clubID int, source string) error {
 	a.PendingAtkSkill = ""
 	initActorSkillDefaults(a)
 	applyClubStarterProficiency(a)
+	w.SyncActorClubSkillsLocked(a)
 
 	bonusText := ""
 	switch clubID {
@@ -316,6 +317,11 @@ func (w *SimWorld) UpgradeSkill(id uint64, skillID string) {
 		a.SkillPoints -= cost
 		a.SkillLevels[skillID] = curLv + 1
 		a.SkillPointsSpent[skillID] += cost
+		if a.Skills != nil {
+			if inst, ok := a.Skills.Entries[skillID]; ok {
+				inst.Level = curLv + 1
+			}
+		}
 		if skillID == "wd_multi_mine" {
 			w.pushLog(id, "system", fmt.Sprintf("升级「%s」至 Lv.%d（消耗 %d 点），最大同时部署爆炸物提升至 %d 枚！",
 				sk.Name, a.SkillLevels[skillID], cost, w.maxDeployedMines(a)))
@@ -406,6 +412,11 @@ func (w *SimWorld) UseSkill(id uint64, skillID, choice string) {
 			}
 		}
 		a.SkillChoices[sk.ID] = next
+		if a.Skills != nil {
+			if inst, ok := a.Skills.Entries[sk.ID]; ok {
+				inst.Choice = next
+			}
+		}
 		switch sk.ID {
 		case "c1_veteran":
 			w.pushLog(id, "system", fmt.Sprintf("切换「百战」专精防御武器系为：【%s】（受到该系武器伤害 -30%%）。", WeaponKeyLabel(next)))
@@ -444,6 +455,7 @@ func (w *SimWorld) UseSkill(id uint64, skillID, choice string) {
 			}
 			a.BuffTimers["c2_annihil"] = 25.0
 			a.SkillCDs["c2_annihil"] = sk.CooldownSec
+			w.GrantSkillLocked(a, ActorSkillInstance{ID: "buff_annihil", Source: SkillSourceBuff, Active: true, TimeLeft: 25.0})
 			w.pushLog(id, "combat", "主动技能「歼灭」发动！25 秒内斩系攻击 20% 概率造成 200% 终伤并附带基础攻击属性斩伤。")
 		case "c9_charge":
 			if a.Rage >= 255 {

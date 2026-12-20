@@ -141,9 +141,10 @@ func TestNewsLegacyParityNoLocationLeakAndReset(t *testing.T) {
 	wep := gd.NewItemBySpec(config.ItemSpec{Name: "太刀测试", Kind: "WK", Effect: 300, Stack: 30})
 	_ = wep.Compile()
 	a1.Equipment["weapon"] = &wep
+	a1.StanceIdx = 1 // combat stance for deterministic fatal hit
 	a2.MapID = a1.MapID
 	a2.X, a2.Y = a1.X+1.0, a1.Y
-	a2.HP = 50
+	a2.HP = 1
 	w.ResolveCombatHit(a1, a2, CombatOpts{})
 	w.mu.Unlock()
 

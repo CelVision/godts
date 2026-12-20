@@ -152,12 +152,23 @@ func pointClearOfObstaclesList(obs []config.RectObstacle, x, y, r float64) bool 
 	return true
 }
 
-// BuildDefaultMapSpatial synthesizes a biome-authentic architectural layout with enterable rooms,
-// courtyard props, scenery floors/roads/ponds, stealth bushes, and guaranteed center/test safety.
+// BuildDefaultMapSpatial synthesizes a biome-authentic architectural layout using the template's biomeId
+// (or BiomeForMapID fallback when meta.BiomeID is empty) with guaranteed center/test safety.
 func BuildDefaultMapSpatial(meta ActiveMapMeta) config.MapSpatial {
-	biome := BiomeForMapID(meta.ID)
-	rot := meta.ID % 4
-	if meta.ID == 0 {
+	biome := meta.BiomeID
+	if !config.ValidBiomeID(biome) {
+		biome = BiomeForMapID(meta.ID)
+	}
+	return BuildDefaultMapSpatialForBiome(meta, biome)
+}
+
+// BuildDefaultMapSpatialForBiome synthesizes a biome-authentic architectural layout for an explicit biome ID.
+func BuildDefaultMapSpatialForBiome(meta ActiveMapMeta, biome string) config.MapSpatial {
+	if !config.ValidBiomeID(biome) {
+		biome = BiomeForMapID(meta.ID)
+	}
+	rot := (meta.ID + meta.BranchIdx*2) % 4
+	if meta.ID == 0 && meta.BranchIdx == 0 {
 		rot = 0
 	}
 
@@ -166,6 +177,9 @@ func BuildDefaultMapSpatial(meta ActiveMapMeta) config.MapSpatial {
 	var scenery []config.SceneryProp
 	var chestPts []config.Vec2
 	prefix := fmt.Sprintf("m%d", meta.ID)
+	if meta.BranchIdx > 0 {
+		prefix = fmt.Sprintf("m%d_b%d", meta.ID, meta.BranchIdx)
+	}
 
 	addCover := func(id, kind, style string, x, y, w, h float64) {
 		obs = append(obs, config.RectObstacle{ID: prefix + "_" + id, Kind: kind, Style: style, X: x, Y: y, W: w, H: h})

@@ -40,6 +40,7 @@ func (w *SimWorld) tickCooldowns(a *Actor) {
 	}
 	dec(&a.IceheartCDLeft)
 	dec(&a.TrapImmuneLeft)
+	w.TickActorSkillsLocked(a, Dt)
 	for k, v := range a.SkillCDs {
 		if v > Dt {
 			a.SkillCDs[k] = v - Dt
@@ -62,8 +63,17 @@ func (w *SimWorld) tickCooldowns(a *Actor) {
 				a.Player.RadarMarkers = nil
 			}
 		}
+		if a.Player.WaveKillDecayLeft > 0 {
+			a.Player.WaveKillDecayLeft -= Dt
+			if a.Player.WaveKillDecayLeft <= 0 {
+				a.Player.WaveKillDecayLeft = 0
+				a.Player.WaveKillStreak = 0
+			}
+		}
 	}
 	a.LastDamagedAgo += Dt
+	a.BarrierLastHitAgo += Dt
+	a.BarrierHeatPct, a.BarrierBroken = JudgeBarrierDecay(a.BarrierHeatPct, a.BarrierBroken, a.LastDamagedAgo, Dt)
 	if a.ReloadLeft > 0 {
 		a.ReloadLeft -= Dt
 		if a.ReloadLeft <= 0 {

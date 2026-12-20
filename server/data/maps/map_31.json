@@ -2,6 +2,12 @@
   "id": 31,
   "name": "和田町研究所",
   "tag": "growth",
+  "templatePool": [
+    {
+      "templateId": "m31_wadamachi_lab",
+      "weight": 100
+    }
+  ],
   "branches": [
     {
       "branchId": 0,
@@ -37,35 +43,6 @@
           }
         }
       ],
-      "spatial": {
-        "width": 90,
-        "height": 90,
-        "landmarks": [
-          {
-            "name": "和田町研究所中心",
-            "kind": "zone_center",
-            "x": 45,
-            "y": 45
-          }
-        ],
-        "chestPoints": [
-          {
-            "x": 22,
-            "y": 22
-          },
-          {
-            "x": 68,
-            "y": 68
-          }
-        ]
-      }
-    },
-    {
-      "branchId": 1,
-      "name": "",
-      "bg": "31",
-      "isIndoor": false,
-      "tag": "growth",
       "spatial": {
         "width": 90,
         "height": 90,

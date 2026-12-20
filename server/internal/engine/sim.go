@@ -90,13 +90,18 @@ func (w *SimWorld) seedUniverse() {
 		metas = DrawQuickModeMaps(w.gd, w.rng)
 	}
 	for _, meta := range metas {
-		sp := BuildDefaultMapSpatial(meta)
-		if mDef := w.gd.MapsByID[meta.ID]; mDef != nil && meta.BranchIdx >= 0 && meta.BranchIdx < len(mDef.Branches) {
-			saved := mDef.Branches[meta.BranchIdx].Spatial
-			if len(saved.Obstacles) > 0 || len(saved.Scenery) > 0 || len(saved.Bushes) > 0 {
-				sp = saved
-			} else if len(saved.ChestPoints) > 0 {
-				sp.ChestPoints = append([]config.Vec2(nil), saved.ChestPoints...)
+		var sp config.MapSpatial
+		if tmpl := w.gd.MapTemplatesByID[meta.TemplateID]; tmpl != nil {
+			sp = tmpl.Spatial
+		} else {
+			sp = BuildDefaultMapSpatial(meta)
+			if mDef := w.gd.MapsByID[meta.ID]; mDef != nil && meta.BranchIdx >= 0 && meta.BranchIdx < len(mDef.Branches) {
+				saved := mDef.Branches[meta.BranchIdx].Spatial
+				if len(saved.Obstacles) > 0 || len(saved.Scenery) > 0 || len(saved.Bushes) > 0 {
+					sp = saved
+				} else if len(saved.ChestPoints) > 0 {
+					sp.ChestPoints = append([]config.Vec2(nil), saved.ChestPoints...)
+				}
 			}
 		}
 		z := &MapZone{
@@ -161,7 +166,7 @@ func (w *SimWorld) stockZoneChestsLocked(z *MapZone) {
 		return
 	}
 
-	rarePool, groundPool := SplitMapLoot(w.gd, w.gd.MapsByID[z.Meta.ID], z.Meta.BranchIdx)
+	rarePool, groundPool := SplitMapLootForMeta(w.gd, z.Meta)
 	for ci, pt := range largePts {
 		var boxLoot []config.ItemSpec
 		perChest := 5
@@ -225,7 +230,7 @@ func (w *SimWorld) seedMapPoolsLocked(stage int) {
 		if z == nil {
 			continue
 		}
-		_, groundPool := SplitMapLoot(w.gd, w.gd.MapsByID[mid], z.Meta.BranchIdx)
+		_, groundPool := SplitMapLootForMeta(w.gd, z.Meta)
 		if mid == 0 {
 			craftStarters := []config.ItemSpec{
 				w.gd.NewItemBySpec(config.ItemSpec{Name: "杂炊", Kind: "HS", Effect: 60, Stack: 2}),
@@ -320,6 +325,16 @@ func (w *SimWorld) initMatchScheduleLocked() {
 	w.Match.WinnerUserIDs = nil
 	w.Match.DuelStarted = false
 	w.Match.PeakPlayers = 0
+	w.Match.TotalDeaths = 0
+	w.Match.ShopStock = make(map[int]int, len(w.gd.Shops.Items))
+	for i, it := range w.gd.Shops.Items {
+		if it.Num > 0 {
+			w.Match.ShopStock[i] = it.Num
+		} else {
+			w.Match.ShopStock[i] = -1
+		}
+	}
+	w.Match.ShopStockVer++
 	w.Match.StartedAtSimSec = w.SimTimeSec
 	w.Match.Hacked = false
 	w.Match.HackLeftSec = 0
@@ -351,6 +366,12 @@ func (w *SimWorld) equippedWeaponKey(a *Actor) string {
 		return "WN"
 	}
 	k := wep.Kind
+	if p, s, ok := ParseCompoundWeaponKeys(k); ok {
+		if a.WeaponModeIdx == 1 {
+			return s
+		}
+		return p
+	}
 	switch {
 	case strings.HasPrefix(k, "WK"):
 		return "WK"
@@ -377,11 +398,8 @@ func (w *SimWorld) isClubWeaponMatched(a *Actor) bool {
 	if w.gd.ClubsByID[a.ClubID] == nil {
 		return false
 	}
-	kind := "WN"
-	if wep := a.Equipment["weapon"]; wep != nil && wep.Kind != "" {
-		kind = wep.Kind
-	}
-	wepClubID, ok := ClubIDForWeaponKind(kind)
+	wepKey := w.equippedWeaponKey(a)
+	wepClubID, ok := ClubIDForWeaponKind(wepKey)
 	return ok && wepClubID == a.ClubID
 }
 
@@ -564,6 +582,10 @@ func (w *SimWorld) Step(tickNum uint64) {
 		}
 		w.stepPendingBlastsLocked(z)
 		w.stepPendingBarragesLocked(z)
+		w.stepGroundHazardsLocked(z)
+		if w.isZoneActiveLocked(z.Meta.ID) {
+			w.stepMagneticOrbsLocked(z)
+		}
 		w.decayFX(z)
 	}
 	if w.aliveHumanCount > 0 {

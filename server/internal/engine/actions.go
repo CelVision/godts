@@ -65,6 +65,7 @@ func (w *SimWorld) addBagItemLocked(a *Actor, item config.ItemSpec) int {
 }
 
 func (w *SimWorld) resetWeaponRuntimeLocked(a *Actor, wepKey string) {
+	a.WeaponModeIdx = 0
 	a.IsCharging = false
 	a.ChargeElapsed = 0
 	a.DashLeft = 0
@@ -166,7 +167,7 @@ func (w *SimWorld) UnequipSlot(id uint64, slot string) {
 		return
 	}
 	switch slot {
-	case "weapon", "body", "head", "arm", "foot", "accessory":
+	case "weapon", "offhand", "body", "head", "arm", "foot", "accessory":
 	default:
 		return
 	}
@@ -464,6 +465,34 @@ func consumeMixMaterialLocked(it *config.ItemSpec) {
 
 // UpgradeSkill is implemented in skills.go alongside UseSkill for the full 6-club skill tree.
 
+func (w *SimWorld) shopStockLeftLocked(itemIdx int) int {
+	if w.Match.ShopStock == nil {
+		if itemIdx >= 0 && itemIdx < len(w.gd.Shops.Items) && w.gd.Shops.Items[itemIdx].Num > 0 {
+			return w.gd.Shops.Items[itemIdx].Num
+		}
+		return -1
+	}
+	v, ok := w.Match.ShopStock[itemIdx]
+	if !ok {
+		return -1
+	}
+	return v
+}
+
+func (w *SimWorld) consumeShopStockLocked(itemIdx, qty int) {
+	if w.Match.ShopStock == nil || qty <= 0 {
+		return
+	}
+	if v, ok := w.Match.ShopStock[itemIdx]; ok && v >= 0 {
+		next := v - qty
+		if next < 0 {
+			next = 0
+		}
+		w.Match.ShopStock[itemIdx] = next
+		w.Match.ShopStockVer++
+	}
+}
+
 // BuyShopItem starts a 0.6s short channel to purchase 1 item from shop_catalog.
 func (w *SimWorld) BuyShopItem(id uint64, itemIdx int) {
 	w.BuyShopItemQty(id, itemIdx, 1)
@@ -493,9 +522,14 @@ func (w *SimWorld) BuyShopItemQty(id uint64, itemIdx, quantity int) {
 	sample := entry.Item.Clone()
 	_ = sample.Compile()
 	mergeable := mergeFamilyForItem(&sample) != "" && sample.Stack > 0
-	qty, _, errMsg := JudgeShopPurchase(entry.Price, a.Money, quantity, mergeable)
+	effPrice := JudgeTitleShopDiscountPrice(entry.Price, !a.IsBot && a.HasSkill("title_shop_haggle"))
+	qty, _, errMsg := JudgeShopPurchase(effPrice, a.Money, quantity, mergeable)
 	if errMsg != "" {
 		w.pushLog(id, "system", errMsg)
+		return
+	}
+	if availErr := JudgeShopAvailability(entry.Area, w.Match.RestrictStage, w.Mode, w.shopStockLeftLocked(itemIdx), qty); availErr != "" {
+		w.pushLog(id, "system", availErr)
 		return
 	}
 	lbl := fmt.Sprintf("购买「%s」", entry.Item.Name)
@@ -515,9 +549,10 @@ func (w *SimWorld) BuyShopItemQty(id uint64, itemIdx, quantity int) {
 	}
 }
 
-// StartLootCorpse starts a 0.8s short channel to take money (itemIdx == -1) or an item from a nearby corpse.
+// StartLootCorpse immediately takes money (itemIdx == -1) or an item from a nearby corpse (no 0.8s channel CD).
 // targetSlot == 1 equips weapons (or reloads compatible ammo);
-// targetSlot in 2..7 merges compatible stacks or swaps/replaces that exact bag slot on completion; 0 auto-picks/merges.
+// targetSlot == 8 equips weapons into the independent offhand slot;
+// targetSlot in 2..7 merges compatible stacks or swaps/replaces that exact bag slot; 0 auto-picks/merges.
 func (w *SimWorld) StartLootCorpse(id uint64, corpseID uint64, itemIdx int, targetSlot ...int) {
 	w.mu.Lock()
 	defer w.mu.Unlock()
@@ -539,10 +574,9 @@ func (w *SimWorld) StartLootCorpse(id uint64, corpseID uint64, itemIdx int, targ
 		return
 	}
 	dest := 0
-	if len(targetSlot) > 0 && (targetSlot[0] == 1 || (targetSlot[0] >= 2 && targetSlot[0] <= 7)) {
+	if len(targetSlot) > 0 && (targetSlot[0] == 1 || targetSlot[0] == OffhandHotbarSlot || (targetSlot[0] >= 2 && targetSlot[0] <= 7)) {
 		dest = targetSlot[0]
 	}
-	label := fmt.Sprintf("搜刮「%s」金钱 ￥%d", cp.Name, cp.Money)
 	if itemIdx >= 0 {
 		if itemIdx >= len(cp.Items) {
 			return
@@ -558,24 +592,81 @@ func (w *SimWorld) StartLootCorpse(id uint64, corpseID uint64, itemIdx int, targ
 				w.pushLog(id, "loot", fmt.Sprintf("「%s」不是武器或可用弹药，无法放入 [1] 主武器槽位。", targetItem.Name))
 				return
 			}
-		}
-		if dest > 0 {
-			label = fmt.Sprintf("摸取「%s」→[%d]", cp.Items[itemIdx].Name, dest)
-		} else {
-			label = fmt.Sprintf("摸取「%s」", cp.Items[itemIdx].Name)
+		} else if dest == OffhandHotbarSlot && (EquipSlotForKind(targetItem.Kind) != "weapon" || targetItem.Kind == "WN") {
+			w.pushLog(id, "loot", fmt.Sprintf("「%s」不是武器，无法放入副武器槽。", targetItem.Name))
+			return
 		}
 	}
-	a.Channel = ChannelState{
-		Active:        true,
-		Kind:          "loot_corpse",
-		Label:         label,
-		TotalSec:      0.8,
-		LeftSec:       0.8,
-		MoveCancels:   true,
-		DamageCancels: true,
-		CorpseID:      corpseID,
-		ItemIdx:       itemIdx,
-		TargetSlot:    dest,
+	w.lootCorpseLocked(a, z, corpseID, itemIdx, dest)
+}
+
+func (w *SimWorld) lootCorpseLocked(a *Actor, z *MapZone, corpseID uint64, itemIdx, dest int) {
+	cp := z.Corpses[corpseID]
+	if cp == nil {
+		return
+	}
+	if !a.IsBot && a.Player != nil && cp.NpcType == 14 {
+		a.Player.LootedN14Corpse = true
+	}
+	if itemIdx == -1 {
+		if cp.Money > 0 {
+			a.Money += cp.Money
+			w.pushLog(a.ID, "loot", fmt.Sprintf("从「%s」尸体拿取 ￥%d。", cp.Name, cp.Money))
+			cp.Money = 0
+		}
+	} else if itemIdx >= 0 && itemIdx < len(cp.Items) {
+		item := cp.Items[itemIdx].Clone()
+		_ = item.Compile()
+		if dest == 1 {
+			displaced, okEquip := w.equipOrMergeToWeaponLocked(a, z, item, "从尸体摸取")
+			if okEquip {
+				cp.Items = append(cp.Items[:itemIdx], cp.Items[itemIdx+1:]...)
+				if displaced != nil {
+					gid := w.allocID()
+					w.addGroundItemLocked(z, &GroundItem{ID: gid, Item: *displaced, X: a.X, Y: a.Y, Tier: "ground"})
+					w.pushLog(a.ID, "loot", fmt.Sprintf("原武器「%s」因包裹已满掉落在脚下。", displaced.Name))
+				}
+			}
+		} else if dest == OffhandHotbarSlot {
+			displaced, okEquip := w.equipOrSwapToOffhandLocked(a, item, "从尸体摸取")
+			if okEquip {
+				cp.Items = append(cp.Items[:itemIdx], cp.Items[itemIdx+1:]...)
+				if displaced != nil {
+					gid := w.allocID()
+					w.addGroundItemLocked(z, &GroundItem{ID: gid, Item: *displaced, X: a.X, Y: a.Y, Tier: "ground"})
+					w.pushLog(a.ID, "loot", fmt.Sprintf("原副武器「%s」因包裹已满掉落在脚下。", displaced.Name))
+				}
+			}
+		} else if dest >= 2 && dest <= 7 {
+			cp.Items = append(cp.Items[:itemIdx], cp.Items[itemIdx+1:]...)
+			if existing, hasOld := w.bagSlotPtrLocked(a, dest); hasOld {
+				_ = existing.Compile()
+				if okMerge, _ := canMergeItems(existing, &item, true); okMerge {
+					mergedStk, turnedPoison, anyPoison := mergeIntoItemLocked(existing, &item)
+					w.pushLog(a.ID, "loot", formatManualMergeLog("从尸体摸取", item.Name, dest, mergedStk, turnedPoison, anyPoison))
+				} else {
+					oldItem := existing.Clone()
+					w.setBagSlotLocked(a, dest, item)
+					gid := w.allocID()
+					w.addGroundItemLocked(z, &GroundItem{ID: gid, Item: oldItem, X: a.X, Y: a.Y, Tier: "ground"})
+					w.pushLog(a.ID, "loot", fmt.Sprintf("从尸体摸取「%s」替换 %d 号位，「%s」掉落在脚边。", item.Name, dest, oldItem.Name))
+				}
+			} else {
+				w.setBagSlotLocked(a, dest, item)
+				w.pushLog(a.ID, "loot", fmt.Sprintf("从尸体摸取「%s」放入背包 %d 号位。", item.Name, dest))
+			}
+		} else if destKind, slot, merged, totalStk := w.acquireItemLocked(a, item); slot > 0 {
+			cp.Items = append(cp.Items[:itemIdx], cp.Items[itemIdx+1:]...)
+			w.pushLog(a.ID, "loot", formatAcquireLog("从尸体摸取", item.Name, destKind, slot, merged, totalStk))
+		} else {
+			cp.Items = append(cp.Items[:itemIdx], cp.Items[itemIdx+1:]...)
+			gid := w.allocID()
+			w.addGroundItemLocked(z, &GroundItem{ID: gid, Item: item, X: a.X, Y: a.Y, Tier: "ground"})
+			w.pushLog(a.ID, "loot", fmt.Sprintf("包裹已满，「%s」掉落在地面。", item.Name))
+		}
+	}
+	if cp.Money == 0 && len(cp.Items) == 0 {
+		delete(z.Corpses, cp.ID)
 	}
 }
 
@@ -614,6 +705,20 @@ func (w *SimWorld) PickupGroundItem(id uint64, itemID uint64, targetSlot int) {
 			dropID := w.allocID()
 			w.addGroundItemLocked(z, &GroundItem{ID: dropID, Item: *displaced, X: a.X, Y: a.Y, Tier: "ground"})
 			w.pushLog(id, "loot", fmt.Sprintf("原武器「%s」因包裹已满掉落在脚下。", displaced.Name))
+		}
+		return
+	}
+
+	if targetSlot == OffhandHotbarSlot {
+		displaced, okEquip := w.equipOrSwapToOffhandLocked(a, gi.Item.Clone(), "直接拾取")
+		if !okEquip {
+			return
+		}
+		w.removeGroundItemLocked(z, itemID)
+		if displaced != nil {
+			dropID := w.allocID()
+			w.addGroundItemLocked(z, &GroundItem{ID: dropID, Item: *displaced, X: a.X, Y: a.Y, Tier: "ground"})
+			w.pushLog(id, "loot", fmt.Sprintf("原副武器「%s」因包裹已满掉落在脚下。", displaced.Name))
 		}
 		return
 	}
@@ -658,7 +763,10 @@ func (w *SimWorld) SwapBagSlots(id uint64, fromSlot, toSlot int) {
 	if !ok || !a.Alive {
 		return
 	}
-	if fromSlot < 1 || fromSlot > 7 || toSlot < 1 || toSlot > 7 || fromSlot == toSlot {
+	if fromSlot < 1 || fromSlot > OffhandHotbarSlot || toSlot < 1 || toSlot > OffhandHotbarSlot || fromSlot == toSlot {
+		return
+	}
+	if w.handleSwapOffhandSlotLocked(a, fromSlot, toSlot) {
 		return
 	}
 
@@ -753,6 +861,10 @@ func (w *SimWorld) DropBagSlot(id uint64, hotbarSlot int) {
 	if !ok || !a.Alive {
 		return
 	}
+	if hotbarSlot == OffhandHotbarSlot {
+		w.dropOffhandLocked(a)
+		return
+	}
 	if hotbarSlot == 1 {
 		eq := a.Equipment["weapon"]
 		if eq == nil || eq.Name == "" || eq.Kind == "WN" {
@@ -815,6 +927,14 @@ func (w *SimWorld) finishChannel(a *Actor) {
 			w.pushLog(a.ID, "loot", fmt.Sprintf("服用「%s」回复 +%d 生命！", it.Name, it.Effect))
 			if !a.IsBot && a.Player != nil {
 				w.emitGameEventLocked(GameEvent{Type: GameEventConsumeFood, UserID: a.Player.UserID, ActorID: a.ID, Name: a.Name, ItemName: it.Name, ItemKind: it.Kind, Effect: it.Effect, IsPoisoned: false})
+				if it.Name == "像围棋子一样的饼干" {
+					a.Player.AteWeiqi = true
+				} else if it.Name == "桔黄色的果酱" {
+					a.Player.AteJelly = true
+				}
+				if a.Alive && a.Player.AteWeiqi && a.Player.AteJelly {
+					w.emitGameEventLocked(GameEvent{Type: GameEventAchievementHint, UserID: a.Player.UserID, ActorID: a.ID, Name: a.Name, AchievementID: 501})
+				}
 			}
 		case strings.HasPrefix(it.Kind, "HS"):
 			if a.SP < a.MaxSP {
@@ -823,6 +943,14 @@ func (w *SimWorld) finishChannel(a *Actor) {
 			w.pushLog(a.ID, "loot", fmt.Sprintf("饮用「%s」回复 +%d 体力！", it.Name, it.Effect))
 			if !a.IsBot && a.Player != nil {
 				w.emitGameEventLocked(GameEvent{Type: GameEventConsumeFood, UserID: a.Player.UserID, ActorID: a.ID, Name: a.Name, ItemName: it.Name, ItemKind: it.Kind, Effect: it.Effect, IsPoisoned: false})
+				if it.Name == "像围棋子一样的饼干" {
+					a.Player.AteWeiqi = true
+				} else if it.Name == "桔黄色的果酱" {
+					a.Player.AteJelly = true
+				}
+				if a.Alive && a.Player.AteWeiqi && a.Player.AteJelly {
+					w.emitGameEventLocked(GameEvent{Type: GameEventAchievementHint, UserID: a.Player.UserID, ActorID: a.ID, Name: a.Name, AchievementID: 501})
+				}
 			}
 		case strings.HasPrefix(it.Kind, "HB") || strings.HasPrefix(it.Kind, "HR"):
 			if a.HP < a.MaxHP {
@@ -834,6 +962,14 @@ func (w *SimWorld) finishChannel(a *Actor) {
 			w.pushLog(a.ID, "loot", fmt.Sprintf("使用「%s」回复 +%d HP / +%d SP！", it.Name, it.Effect, it.Effect))
 			if !a.IsBot && a.Player != nil {
 				w.emitGameEventLocked(GameEvent{Type: GameEventConsumeFood, UserID: a.Player.UserID, ActorID: a.ID, Name: a.Name, ItemName: it.Name, ItemKind: it.Kind, Effect: it.Effect, IsPoisoned: false})
+				if it.Name == "像围棋子一样的饼干" {
+					a.Player.AteWeiqi = true
+				} else if it.Name == "桔黄色的果酱" {
+					a.Player.AteJelly = true
+				}
+				if a.Alive && a.Player.AteWeiqi && a.Player.AteJelly {
+					w.emitGameEventLocked(GameEvent{Type: GameEventAchievementHint, UserID: a.Player.UserID, ActorID: a.ID, Name: a.Name, AchievementID: 501})
+				}
 			}
 		case strings.HasPrefix(it.Kind, "P"):
 			dmg := maxInt(20, it.Effect)
@@ -870,6 +1006,13 @@ func (w *SimWorld) finishChannel(a *Actor) {
 				}
 				w.spawnCorpseLocked(a)
 				lw, lwSuffix := w.actorLastWordLocked(a)
+				if !a.IsBot && a.Player != nil {
+					killer := poisoner
+					if killer == "" {
+						killer = "剧毒"
+					}
+					w.freezeDeathRecordLocked(a, 26, "", killer, lw)
+				}
 				deathMsg := fmt.Sprintf("【战况快报】「%s」因食用了有毒的「%s」被毒死！", a.Name, it.Name)
 				if poisoner != "" {
 					deathMsg = fmt.Sprintf("【战况快报】「%s」因食用了「%s」下毒的「%s」被毒死！", a.Name, poisoner, it.Name)
@@ -915,16 +1058,8 @@ func (w *SimWorld) finishChannel(a *Actor) {
 				a.Ailments = a.Ailments[1:]
 			}
 			w.pushLog(a.ID, "loot", fmt.Sprintf("使用「%s」治愈了一项伤势/异常。", it.Name))
-		case strings.HasPrefix(it.Kind, "ME"):
-			expGain := int(math.Round(float64(LegacyBaseExp)*2.0*(float64(it.Effect)/10.0))) + w.rng.Intn(6)
-			if expGain < 1 {
-				expGain = 1
-			}
-			a.Exp += expGain
-			w.pushLog(a.ID, "loot", fmt.Sprintf("服用经验药物「%s」，获得 +%d 经验！", it.Name, expGain))
-			w.checkLevelUpLocked(a)
-		case w.applyDiminishingStatOrBookLocked(a, it):
-			// Handled inside applyDiminishingStatOrBookLocked (MA/MD/MH/MS/MV & VP/VK/VG/VC/VD/VF/VV)
+		case w.applyStatOrBookEffectLocked(a, it):
+			// Handled inside applyStatOrBookEffectLocked (ME/MA/MD/MH/MS/MV & VP/VK/VG/VC/VD/VF/VV)
 		default:
 			return
 		}
@@ -946,11 +1081,17 @@ func (w *SimWorld) finishChannel(a *Actor) {
 		sample := entry.Item.Clone()
 		_ = sample.Compile()
 		mergeable := mergeFamilyForItem(&sample) != "" && sample.Stack > 0
-		qty, totalPrice, errMsg := JudgeShopPurchase(entry.Price, a.Money, ch.Quantity, mergeable)
+		effPrice := JudgeTitleShopDiscountPrice(entry.Price, !a.IsBot && a.HasSkill("title_shop_haggle"))
+		qty, totalPrice, errMsg := JudgeShopPurchase(effPrice, a.Money, ch.Quantity, mergeable)
 		if errMsg != "" {
 			w.pushLog(a.ID, "system", "金钱不足，购买取消。")
 			return
 		}
+		if availErr := JudgeShopAvailability(entry.Area, w.Match.RestrictStage, w.Mode, w.shopStockLeftLocked(ch.ItemIdx), qty); availErr != "" {
+			w.pushLog(a.ID, "system", availErr)
+			return
+		}
+		w.consumeShopStockLocked(ch.ItemIdx, qty)
 		a.Money -= totalPrice
 		if mergeable {
 			bought := sample.Clone()
@@ -1002,65 +1143,45 @@ func (w *SimWorld) finishChannel(a *Actor) {
 		if z == nil {
 			return
 		}
-		cp := z.Corpses[ch.CorpseID]
-		if cp == nil {
-			return
-		}
-		if ch.ItemIdx == -1 {
-			if cp.Money > 0 {
-				a.Money += cp.Money
-				w.pushLog(a.ID, "loot", fmt.Sprintf("从「%s」尸体拿取 ￥%d。", cp.Name, cp.Money))
-				cp.Money = 0
-			}
-		} else if ch.ItemIdx >= 0 && ch.ItemIdx < len(cp.Items) {
-			item := cp.Items[ch.ItemIdx].Clone()
-			_ = item.Compile()
-			if ch.TargetSlot == 1 {
-				displaced, okEquip := w.equipOrMergeToWeaponLocked(a, z, item, "从尸体摸取")
-				if okEquip {
-					cp.Items = append(cp.Items[:ch.ItemIdx], cp.Items[ch.ItemIdx+1:]...)
-					if displaced != nil {
-						gid := w.allocID()
-						w.addGroundItemLocked(z, &GroundItem{ID: gid, Item: *displaced, X: a.X, Y: a.Y, Tier: "ground"})
-						w.pushLog(a.ID, "loot", fmt.Sprintf("原武器「%s」因包裹已满掉落在脚下。", displaced.Name))
-					}
-				}
-			} else if ch.TargetSlot >= 2 && ch.TargetSlot <= 7 {
-				cp.Items = append(cp.Items[:ch.ItemIdx], cp.Items[ch.ItemIdx+1:]...)
-				if existing, hasOld := w.bagSlotPtrLocked(a, ch.TargetSlot); hasOld {
-					_ = existing.Compile()
-					if okMerge, _ := canMergeItems(existing, &item, true); okMerge {
-						mergedStk, turnedPoison, anyPoison := mergeIntoItemLocked(existing, &item)
-						w.pushLog(a.ID, "loot", formatManualMergeLog("从尸体摸取", item.Name, ch.TargetSlot, mergedStk, turnedPoison, anyPoison))
-					} else {
-						oldItem := existing.Clone()
-						w.setBagSlotLocked(a, ch.TargetSlot, item)
-						gid := w.allocID()
-						w.addGroundItemLocked(z, &GroundItem{ID: gid, Item: oldItem, X: a.X, Y: a.Y, Tier: "ground"})
-						w.pushLog(a.ID, "loot", fmt.Sprintf("从尸体摸取「%s」替换 %d 号位，「%s」掉落在脚边。", item.Name, ch.TargetSlot, oldItem.Name))
-					}
-				} else {
-					w.setBagSlotLocked(a, ch.TargetSlot, item)
-					w.pushLog(a.ID, "loot", fmt.Sprintf("从尸体摸取「%s」放入背包 %d 号位。", item.Name, ch.TargetSlot))
-				}
-			} else if destKind, slot, merged, totalStk := w.acquireItemLocked(a, item); slot > 0 {
-				cp.Items = append(cp.Items[:ch.ItemIdx], cp.Items[ch.ItemIdx+1:]...)
-				w.pushLog(a.ID, "loot", formatAcquireLog("从尸体摸取", item.Name, destKind, slot, merged, totalStk))
-			} else {
-				cp.Items = append(cp.Items[:ch.ItemIdx], cp.Items[ch.ItemIdx+1:]...)
-				gid := w.allocID()
-				w.addGroundItemLocked(z, &GroundItem{ID: gid, Item: item, X: a.X, Y: a.Y, Tier: "ground"})
-				w.pushLog(a.ID, "loot", fmt.Sprintf("包裹已满，「%s」掉落在地面。", item.Name))
-			}
-		}
-		if cp.Money == 0 && len(cp.Items) == 0 {
-			delete(z.Corpses, cp.ID)
-		}
+		w.lootCorpseLocked(a, z, ch.CorpseID, ch.ItemIdx, ch.TargetSlot)
 	}
 }
 
+func isInstantStatOrBookKind(kind string) bool {
+	switch {
+	case strings.HasPrefix(kind, "MA"),
+		strings.HasPrefix(kind, "MD"),
+		strings.HasPrefix(kind, "MH"),
+		strings.HasPrefix(kind, "MS"),
+		strings.HasPrefix(kind, "MV"),
+		strings.HasPrefix(kind, "ME"):
+		return true
+	case kind == "VP" || kind == "VK" || kind == "VG" || kind == "VC" || kind == "VD" || kind == "VF" || kind == "VV":
+		return true
+	default:
+		return false
+	}
+}
+
+func (w *SimWorld) applyStatOrBookEffectLocked(a *Actor, it *config.ItemSpec) bool {
+	if it == nil {
+		return false
+	}
+	if strings.HasPrefix(it.Kind, "ME") {
+		expGain := int(math.Round(float64(LegacyBaseExp)*2.0*(float64(it.Effect)/10.0))) + w.rng.Intn(6)
+		if expGain < 1 {
+			expGain = 1
+		}
+		a.Exp += expGain
+		w.pushLog(a.ID, "loot", fmt.Sprintf("服用经验药物「%s」，获得 +%d 经验！", it.Name, expGain))
+		w.checkLevelUpLocked(a)
+		return true
+	}
+	return w.applyDiminishingStatOrBookLocked(a, it)
+}
+
 func (w *SimWorld) channelRuleForItem(it config.ItemSpec) (float64, bool, bool, bool) {
-	if it.Kind == "P🎆" {
+	if it.Kind == "P🎆" || isInstantStatOrBookKind(it.Kind) {
 		return 0, false, false, false
 	}
 	if it.BehaviorID == config.BehaviorBandage || strings.Contains(it.Name, "绷带") {
@@ -1069,7 +1190,7 @@ func (w *SimWorld) channelRuleForItem(it config.ItemSpec) (float64, bool, bool, 
 		}
 		return 2.2, true, true, true
 	}
-	for _, prefix := range []string{"HH", "HS", "HB", "HR", "PB", "PH", "PS", "PR", "P", "C", "M", "VP", "VK", "VG", "VC", "VD", "VF", "VV"} {
+	for _, prefix := range []string{"HH", "HS", "HB", "HR", "PB", "PH", "PS", "PR", "P", "C", "M"} {
 		if strings.HasPrefix(it.Kind, prefix) {
 			if r, ok := w.gd.Items.Rules[prefix]; ok && r.ChannelSec > 0 {
 				return r.ChannelSec, r.MoveCancels, r.DamageCancels, true

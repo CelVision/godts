@@ -1,0 +1,442 @@
+{
+  "templateId": "m26_keyblade_graveyard",
+  "slotId": 26,
+  "branchId": 0,
+  "name": "键刃墓场",
+  "description": "代表火与血的牺牲的曾经的战场。\n冰封的力量已经不在。\n你仍然感觉到一股苍凉的杀气！是你的错觉么！",
+  "tag": "equip",
+  "bg": "26",
+  "thumbnail": "location/26.jpg",
+  "biomeId": "wasteland_grave",
+  "isIndoor": false,
+  "weatherExposure": 1,
+  "events": [
+    "kagari_graveyard"
+  ],
+  "spatial": {
+    "width": 90,
+    "height": 90,
+    "landmarks": [
+      {
+        "name": "键刃墓场中心",
+        "kind": "zone_center",
+        "x": 45,
+        "y": 45
+      }
+    ],
+    "chestPoints": [
+      {
+        "x": 22,
+        "y": 22
+      },
+      {
+        "x": 68,
+        "y": 68
+      }
+    ],
+    "obstacles": [
+      {
+        "id": "m26_ruin_nw_nw",
+        "kind": "wall",
+        "style": "ruin_wall",
+        "x": 72.6,
+        "y": 76.9,
+        "w": 5.4,
+        "h": 1.1
+      },
+      {
+        "id": "m26_ruin_nw_ne",
+        "kind": "wall",
+        "style": "ruin_wall",
+        "x": 63,
+        "y": 76.9,
+        "w": 5.4,
+        "h": 1.1
+      },
+      {
+        "id": "m26_ruin_nw_sw",
+        "kind": "wall",
+        "style": "ruin_wall",
+        "x": 72.6,
+        "y": 65,
+        "w": 5.4,
+        "h": 1.1
+      },
+      {
+        "id": "m26_ruin_nw_se",
+        "kind": "wall",
+        "style": "ruin_wall",
+        "x": 63,
+        "y": 65,
+        "w": 5.4,
+        "h": 1.1
+      },
+      {
+        "id": "m26_ruin_nw_w",
+        "kind": "wall",
+        "style": "ruin_wall",
+        "x": 76.9,
+        "y": 66.1,
+        "w": 1.1,
+        "h": 10.8
+      },
+      {
+        "id": "m26_ruin_nw_en",
+        "kind": "wall",
+        "style": "ruin_wall",
+        "x": 63,
+        "y": 73.6,
+        "w": 1.1,
+        "h": 3.3000000000000003
+      },
+      {
+        "id": "m26_ruin_nw_es",
+        "kind": "wall",
+        "style": "ruin_wall",
+        "x": 63,
+        "y": 66.1,
+        "w": 1.1,
+        "h": 3.3000000000000003
+      },
+      {
+        "id": "m26_mono_nw",
+        "kind": "cover",
+        "style": "grave_monolith",
+        "x": 69.2,
+        "y": 70.2,
+        "w": 2.8,
+        "h": 2.8
+      },
+      {
+        "id": "m26_ruin_se_nw",
+        "kind": "wall",
+        "style": "ruin_wall",
+        "x": 21.599999999999994,
+        "y": 24.900000000000006,
+        "w": 5.4,
+        "h": 1.1
+      },
+      {
+        "id": "m26_ruin_se_ne",
+        "kind": "wall",
+        "style": "ruin_wall",
+        "x": 12,
+        "y": 24.900000000000006,
+        "w": 5.4,
+        "h": 1.1
+      },
+      {
+        "id": "m26_ruin_se_sw",
+        "kind": "wall",
+        "style": "ruin_wall",
+        "x": 21.599999999999994,
+        "y": 13,
+        "w": 5.4,
+        "h": 1.1
+      },
+      {
+        "id": "m26_ruin_se_se",
+        "kind": "wall",
+        "style": "ruin_wall",
+        "x": 12,
+        "y": 13,
+        "w": 5.4,
+        "h": 1.1
+      },
+      {
+        "id": "m26_ruin_se_wn",
+        "kind": "wall",
+        "style": "ruin_wall",
+        "x": 25.900000000000006,
+        "y": 21.60000000000001,
+        "w": 1.1,
+        "h": 3.3000000000000003
+      },
+      {
+        "id": "m26_ruin_se_ws",
+        "kind": "wall",
+        "style": "ruin_wall",
+        "x": 25.900000000000006,
+        "y": 14.099999999999994,
+        "w": 1.1,
+        "h": 3.3000000000000003
+      },
+      {
+        "id": "m26_ruin_se_e",
+        "kind": "wall",
+        "style": "ruin_wall",
+        "x": 12,
+        "y": 14.100000000000009,
+        "w": 1.1,
+        "h": 10.8
+      },
+      {
+        "id": "m26_mono_se",
+        "kind": "cover",
+        "style": "grave_monolith",
+        "x": 18.200000000000003,
+        "y": 18.200000000000003,
+        "w": 2.8,
+        "h": 2.8
+      },
+      {
+        "id": "m26_mono_ne1",
+        "kind": "pillar",
+        "style": "grave_monolith",
+        "x": 24,
+        "y": 72,
+        "w": 3,
+        "h": 3
+      },
+      {
+        "id": "m26_mono_ne2",
+        "kind": "pillar",
+        "style": "grave_monolith",
+        "x": 14,
+        "y": 66,
+        "w": 3,
+        "h": 3
+      },
+      {
+        "id": "m26_mono_ne3",
+        "kind": "cover",
+        "style": "grave_monolith",
+        "x": 22.599999999999994,
+        "y": 60.6,
+        "w": 3.4,
+        "h": 2.4
+      },
+      {
+        "id": "m26_mono_sw1",
+        "kind": "pillar",
+        "style": "grave_monolith",
+        "x": 72,
+        "y": 22,
+        "w": 3,
+        "h": 3
+      },
+      {
+        "id": "m26_mono_sw2",
+        "kind": "pillar",
+        "style": "grave_monolith",
+        "x": 63,
+        "y": 14,
+        "w": 3,
+        "h": 3
+      }
+    ],
+    "bushes": [
+      {
+        "id": "m26_bush_n",
+        "kind": "bush",
+        "x": 42,
+        "y": 72.5,
+        "w": 6,
+        "h": 4.5
+      },
+      {
+        "id": "m26_bush_s",
+        "kind": "bush",
+        "x": 42,
+        "y": 13,
+        "w": 6,
+        "h": 4.5
+      },
+      {
+        "id": "m26_bush_w",
+        "kind": "bush",
+        "x": 73.5,
+        "y": 42,
+        "w": 4.5,
+        "h": 6
+      },
+      {
+        "id": "m26_bush_e",
+        "kind": "bush",
+        "x": 12,
+        "y": 42,
+        "w": 4.5,
+        "h": 6
+      },
+      {
+        "id": "m26_bush_nw",
+        "kind": "bush",
+        "x": 56.5,
+        "y": 65.5,
+        "w": 4.5,
+        "h": 4.5
+      },
+      {
+        "id": "m26_bush_se",
+        "kind": "bush",
+        "x": 29.5,
+        "y": 20.5,
+        "w": 4.5,
+        "h": 4.5
+      }
+    ],
+    "scenery": [
+      {
+        "id": "m26_ruin_pad",
+        "kind": "ruin_pad",
+        "style": "grave",
+        "label": "遗迹荒坛",
+        "x": 35,
+        "y": 35,
+        "w": 20,
+        "h": 20
+      },
+      {
+        "id": "m26_causeway_ew",
+        "kind": "floor_stone",
+        "style": "cracked",
+        "x": 8,
+        "y": 42,
+        "w": 74,
+        "h": 6
+      },
+      {
+        "id": "m26_ruin_nw_floor",
+        "kind": "floor_stone",
+        "style": "cracked",
+        "label": "残破遗迹",
+        "x": 63,
+        "y": 65,
+        "w": 15,
+        "h": 13
+      },
+      {
+        "id": "m26_ruin_se_floor",
+        "kind": "floor_stone",
+        "style": "cracked",
+        "label": "墓碑回廊",
+        "x": 12,
+        "y": 13,
+        "w": 15,
+        "h": 13
+      }
+    ]
+  },
+  "itemSpawns": [
+    {
+      "areaStage": 0,
+      "count": 4,
+      "spawnTier": "ground",
+      "item": {
+        "templateId": "wep_wk_0b25d6b6"
+      }
+    },
+    {
+      "areaStage": 0,
+      "count": 5,
+      "spawnTier": "ground",
+      "item": {
+        "templateId": "wep_wk_d_cd3448bf"
+      }
+    },
+    {
+      "areaStage": 0,
+      "count": 3,
+      "spawnTier": "ground",
+      "item": {
+        "templateId": "wep_wk_10820f26"
+      }
+    },
+    {
+      "areaStage": 0,
+      "count": 5,
+      "spawnTier": "ground",
+      "item": {
+        "templateId": "wep_wk_3db2de9d"
+      }
+    },
+    {
+      "areaStage": 0,
+      "count": 4,
+      "spawnTier": "ground",
+      "item": {
+        "templateId": "wep_wk_7193d9d9"
+      }
+    },
+    {
+      "areaStage": 0,
+      "count": 4,
+      "spawnTier": "ground",
+      "item": {
+        "templateId": "wep_wk_0cd20359"
+      }
+    },
+    {
+      "areaStage": 0,
+      "count": 5,
+      "spawnTier": "ground",
+      "item": {
+        "templateId": "wep_wk_6ba6345e"
+      }
+    },
+    {
+      "areaStage": 0,
+      "count": 5,
+      "spawnTier": "ground",
+      "item": {
+        "templateId": "wep_wk_3a1c9c70"
+      }
+    },
+    {
+      "areaStage": 0,
+      "count": 3,
+      "spawnTier": "ground",
+      "item": {
+        "templateId": "wep_wk_9e45d58a"
+      }
+    },
+    {
+      "areaStage": 0,
+      "count": 6,
+      "spawnTier": "ground",
+      "item": {
+        "templateId": "wep_wk_15f510b0"
+      }
+    },
+    {
+      "areaStage": 0,
+      "count": 5,
+      "spawnTier": "ground",
+      "item": {
+        "templateId": "wep_wk_oathkeeper_1c480732"
+      }
+    },
+    {
+      "areaStage": 0,
+      "count": 5,
+      "spawnTier": "ground",
+      "item": {
+        "templateId": "wep_wk_oblivion_4d8b81d2"
+      }
+    },
+    {
+      "areaStage": 1,
+      "count": 2,
+      "spawnTier": "ground",
+      "item": {
+        "templateId": "wep_wk_blade_e93513c8"
+      }
+    },
+    {
+      "areaStage": 1,
+      "count": 2,
+      "spawnTier": "ground",
+      "item": {
+        "templateId": "wep_wk_2f2d04ad"
+      }
+    },
+    {
+      "areaStage": 1,
+      "count": 2,
+      "spawnTier": "ground",
+      "item": {
+        "templateId": "wep_wk_19c33848"
+      }
+    }
+  ]
+}

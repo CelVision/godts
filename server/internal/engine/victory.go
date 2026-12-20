@@ -199,18 +199,20 @@ func (w *SimWorld) checkSurvivalEndingLocked() bool {
 			ActorID:    a.ID,
 			UserID:     uid,
 			Name:       a.Name,
+			TeamID:     a.TeamID,
 			Alive:      a.Alive,
 			Eliminated: elim,
 		})
 	}
 	dec := JudgeSurvivalEnding(SurvivalJudgeInput{
-		Mode:          w.Mode,
-		Ended:         w.Match.IsEnded(),
-		Phase:         w.Match.Phase,
-		RestrictStage: w.Match.RestrictStage,
-		PeakPlayers:   w.Match.PeakPlayers,
-		ValidPlayers:  w.Match.ValidPlayers,
-		Candidates:    cands,
+		Mode:                w.Mode,
+		Ended:               w.Match.IsEnded(),
+		Phase:               w.Match.Phase,
+		RestrictStage:       w.Match.RestrictStage,
+		PeakPlayers:         w.Match.PeakPlayers,
+		ValidPlayers:        w.Match.ValidPlayers,
+		DisbandTeamsOnCombo: w.Match.Rules.DisbandTeamsOnCombo,
+		Candidates:          cands,
 	})
 	if !dec.ShouldEnd {
 		return false
@@ -218,7 +220,17 @@ func (w *SimWorld) checkSurvivalEndingLocked() bool {
 	var trigger *Actor
 	var winnerIDs []uint64
 	var winnerNames []string
-	if dec.WinnerID > 0 {
+	if len(dec.WinnerIDs) > 1 {
+		winnerIDs = dec.WinnerIDs
+		for _, wid := range winnerIDs {
+			if wa := w.actors[wid]; wa != nil {
+				winnerNames = append(winnerNames, wa.Name)
+			}
+		}
+		if dec.WinnerID > 0 {
+			trigger = w.actors[dec.WinnerID]
+		}
+	} else if dec.WinnerID > 0 {
 		trigger = w.actors[dec.WinnerID]
 		winnerIDs = []uint64{dec.WinnerID}
 		winnerNames = []string{dec.WinnerName}
@@ -315,6 +327,7 @@ func (w *SimWorld) useStrangeButtonLocked(a *Actor, hotbarSlot int, btn *config.
 		}
 		w.spawnCorpseLocked(a)
 		lw, lwSuffix := w.actorLastWordLocked(a)
+		w.freezeDeathRecordLocked(a, 30, "", btnName, lw)
 		w.broadcastTypedNewsLocked("death30", "kill", fmt.Sprintf("【战况快报】「%s」按下了「%s」结果当场炸得粉身碎骨！%s", a.Name, btnName, lwSuffix), lw)
 		w.triggerKillAndLastWordSpeechLocked(nil, a)
 		w.recountPlayersLocked()
@@ -343,6 +356,7 @@ func (w *SimWorld) activateDuelModeLocked(a *Actor, hotbarSlot int, card *config
 
 	w.Match.Phase = MatchPhaseDuel
 	w.Match.DuelStarted = true
+	w.Match.RestrictSec = JudgeDuelRestrictInterval(w.Mode, w.Match.RestrictSec)
 
 	removedNPCs := 0
 	for id, act := range w.actors {

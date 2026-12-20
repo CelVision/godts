@@ -24,7 +24,16 @@ func main() {
 	src := flag.String("src", "../legacy/backend/gamedata/config", "legacy PHP/JSON config directory")
 	dst := flag.String("dst", "./data", "target normalized Go JSON data directory")
 	forceOverwrite := flag.Bool("force-overwrite-catalog", false, "override protection and overwrite catalog-migrated server/data files")
+	exportTemplates := flag.Bool("export-map-templates", false, "export 42 independent map_templates/*.json from existing server/data/maps without touching legacy catalog")
 	flag.Parse()
+
+	if *exportTemplates {
+		if err := exportMapTemplates(*dst); err != nil {
+			log.Fatalf("export-map-templates failed: %v", err)
+		}
+		log.Printf("export-map-templates completed successfully -> %s/map_templates", *dst)
+		return
+	}
 
 	if !*forceOverwrite {
 		if info, err := os.Stat(filepath.Join(*dst, "items")); err == nil && info.IsDir() {

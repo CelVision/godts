@@ -2,6 +2,16 @@
   "id": 5,
   "name": "指挥中心",
   "tag": "growth",
+  "templatePool": [
+    {
+      "templateId": "m05_command",
+      "weight": 50
+    },
+    {
+      "templateId": "m05_ruined_river",
+      "weight": 50
+    }
+  ],
   "branches": [
     {
       "branchId": 0,

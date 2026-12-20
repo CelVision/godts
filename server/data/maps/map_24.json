@@ -2,6 +2,12 @@
   "id": 24,
   "name": "永恒的世界",
   "tag": "seed",
+  "templatePool": [
+    {
+      "templateId": "m24_eternal_world",
+      "weight": 100
+    }
+  ],
   "branches": [
     {
       "branchId": 0,
@@ -109,38 +115,6 @@
           }
         }
       ],
-      "npcSpawns": {
-        "92": 1
-      },
-      "spatial": {
-        "width": 90,
-        "height": 90,
-        "landmarks": [
-          {
-            "name": "永恒的世界中心",
-            "kind": "zone_center",
-            "x": 45,
-            "y": 45
-          }
-        ],
-        "chestPoints": [
-          {
-            "x": 22,
-            "y": 22
-          },
-          {
-            "x": 68,
-            "y": 68
-          }
-        ]
-      }
-    },
-    {
-      "branchId": 1,
-      "name": "",
-      "bg": "24",
-      "isIndoor": false,
-      "tag": "seed",
       "npcSpawns": {
         "92": 1
       },

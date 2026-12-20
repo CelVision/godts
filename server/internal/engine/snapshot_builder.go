@@ -125,6 +125,9 @@ func (w *SimWorld) refreshMapsCacheLocked() []int {
 		w.mapsCache = append(w.mapsCache, protocol.MapListEntry{
 			ID:             mz.Meta.ID,
 			Name:           mz.Meta.Name,
+			TemplateID:     mz.Meta.TemplateID,
+			BiomeID:        mz.Meta.BiomeID,
+			Thumbnail:      mz.Meta.Thumbnail,
 			Tag:            mz.Meta.Tag,
 			Description:    mz.Meta.Description,
 			GridCoord:      mz.Meta.GridCoord,
@@ -206,6 +209,9 @@ func (w *SimWorld) buildSnapshotLocked(tickNum, viewerID uint64, nextMapIDs []in
 		RoomMode:           w.Mode,
 		MapID:              z.Meta.ID,
 		MapName:            z.Meta.Name,
+		TemplateID:         z.Meta.TemplateID,
+		BiomeID:            z.Meta.BiomeID,
+		IsIndoor:           z.Meta.IsIndoor,
 		Self:               w.toActorView(viewer, true),
 		MatchPhase:         string(w.Match.Phase),
 		RestrictStage:      w.Match.RestrictStage,
@@ -219,10 +225,15 @@ func (w *SimWorld) buildSnapshotLocked(tickNum, viewerID uint64, nextMapIDs []in
 		WinMode:            w.Match.WinMode,
 		WinnerNames:        append([]string(nil), w.Match.WinnerNames...),
 		Ending:             w.buildEndingViewForLocked(viewer),
+		Death:              w.buildDeathViewForLocked(viewer),
 		ConsoleAPI:         w.Match.ConsoleAPI,
 		ConsoleAPIMax:      w.Match.ConsoleAPIMax,
 		LastInputSq:        ackSeq,
 		ServerTimeMs:       time.Now().UnixMilli(),
+	}
+	if z.Meta.HasExposure {
+		exp := z.Meta.WeatherExposure
+		snap.WeatherExposure = &exp
 	}
 	if viewer.Player != nil && viewer.Player.PendingEventStory != nil {
 		snap.EventStory = viewer.Player.PendingEventStory
@@ -499,6 +510,17 @@ func (w *SimWorld) buildSnapshotLocked(tickNum, viewerID uint64, nextMapIDs []in
 		snap.Maps = append([]protocol.MapListEntry(nil), w.mapsCache...)
 		if cursor != nil {
 			cursor.MapsVer = w.mapsCacheVer
+		}
+	}
+	if w.gd != nil && len(w.gd.Shops.Items) > 0 && (cursor == nil || !cursor.Initialized || cursor.ShopStockVer != w.Match.ShopStockVer) {
+		stockArr := make([]int, len(w.gd.Shops.Items))
+		for i := range stockArr {
+			stockArr[i] = w.shopStockLeftLocked(i)
+		}
+		snap.ShopStockIncluded = true
+		snap.ShopStock = stockArr
+		if cursor != nil {
+			cursor.ShopStockVer = w.Match.ShopStockVer
 		}
 	}
 	if cursor != nil {

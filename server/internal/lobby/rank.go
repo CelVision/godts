@@ -25,7 +25,21 @@ func (s *Server) handleRoomAlive(w http.ResponseWriter, r *http.Request, roomID 
 		return
 	}
 
-	snap := room.Sim.ExportRoomAlive(room.Summary(), r.URL.Query().Get("mode"))
+	summary := room.Summary()
+	snap := room.Sim.ExportRoomAlive(summary, r.URL.Query().Get("mode"))
+	var viewerUserID int64
+	var viewerCredits2 int
+	if s.Auth != nil {
+		if user, err := s.Auth.ExtractUser(r); err == nil && user != nil {
+			viewerUserID = user.ID
+			viewerCredits2 = user.Credits2
+		}
+	}
+	if s.AliveQiegao != nil {
+		snap.Gamble = s.AliveQiegao.BuildSummary(summary, viewerUserID, viewerCredits2)
+	}
+	allowed, _ := JudgeAliveQiegaoAllowed(summary)
+	snap.SponsorOpen = allowed && summary.EntryOpen && summary.Phase != "ended"
 	if s.Store != nil && len(snap.Players) > 0 {
 		missingIDs := make([]int64, 0, len(snap.Players))
 		seenMissing := make(map[int64]bool)

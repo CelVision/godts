@@ -53,6 +53,7 @@ type RoomSummary struct {
 	RoundNum              int        `json:"roundNum"`
 	Phase                 string     `json:"phase"`
 	EntryOpen             bool       `json:"entryOpen"`
+	TitlePerksEnabled     bool       `json:"titlePerksEnabled"`
 	AutoEscape            bool       `json:"autoEscape"`
 	RestrictStage         int        `json:"restrictStage"`
 	MaxRestrictStages     int        `json:"maxRestrictStages"`
@@ -202,6 +203,9 @@ func (r *Room) SetMatchHook(matchDBID int64, onEnded func(*Room)) {
 	r.settled = false
 	r.onMatchEnded = onEnded
 	r.metaMu.Unlock()
+	if r.Sim != nil {
+		r.Sim.SetMatchDBID(matchDBID)
+	}
 }
 
 func (r *Room) MarkUnsettled(matchDBID int64) {
@@ -209,6 +213,9 @@ func (r *Room) MarkUnsettled(matchDBID int64) {
 	r.matchDBID = matchDBID
 	r.settled = false
 	r.metaMu.Unlock()
+	if r.Sim != nil {
+		r.Sim.SetMatchDBID(matchDBID)
+	}
 }
 
 func (r *Room) MatchDBID() int64 {
@@ -412,6 +419,7 @@ func (r *Room) Summary() RoomSummary {
 		RoundNum:              roundNum,
 		Phase:                 string(ms.Phase),
 		EntryOpen:             ms.EntryOpen(),
+		TitlePerksEnabled:     ms.Rules.TitlePerksEnabled,
 		AutoEscape:            ms.AutoEscapeEnabled(),
 		RestrictStage:         ms.RestrictStage,
 		MaxRestrictStages:     ms.Rules.MaxRestrictStages,

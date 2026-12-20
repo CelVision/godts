@@ -29,7 +29,7 @@
 | Method | Path | 鉴权 | DB / 缓存策略 | 前端主调用点 | 用途说明 |
 | :--- | :--- | :--- | :--- | :--- | :--- |
 | `GET` | `/healthz` | 公开 | 0 DB（纯内存） | 运维健康检查 | 返回 `tickRate`、`tick`、`mapSize`、`roomCount` |
-| `GET` | `/ws` | 可选 Token + Query 参数 | Join 时按 `userID` 预载 1 次生涯胜率到 `PlayerRuntime` 内存，战斗过程 0 DB；`WorldSnapshot` 对静态地形（`obstacles`/`bushes`/`scenery`，由 `staticIncluded` 标识）与 `maps` 列表（由 `mapsIncluded` 标识）按连接游标差量复用，仅在首帧/切图/地图状态或区内 NPC 数变更时下发；`ActorView` 新增 `camoStealth` 与 `attackWindup` 区分草丛隐蔽与爆系潜行/前摇减速，并新增可选语义字段 `relation`（`self`/`ally`/`friendly`/`neutral`/`hostile`）与 `interactive` 标识客户端显示阵营关系与可交互 NPC；`buy_item` 指令通过 `BuyItemPayload` 支持可选 `quantity` 批量购买（可堆叠≤99、非堆叠≤20）；新增 `use_deathnote` 指令（`UseDeathNotePayload`：`slot`, `targetName`, `gender`, `avatar`, `deathCause`）承载 `■DeathNote■` 与假笔记跨图/反杀判定 | `net.ts`（`GameArena.vue`） | 30Hz 实时战场双向 WebSocket（移动/攻击/合成/商店/传送/聊天等） |
+| `GET` | `/ws` | 可选 Token + Query 参数 | Join 时按 `userID` 预载 1 次生涯胜率到 `PlayerRuntime` 内存，战斗过程 0 DB；`WorldSnapshot` 对静态地形（`obstacles`/`bushes`/`scenery`，由 `staticIncluded` 标识）与 `maps` 列表（由 `mapsIncluded` 标识）按连接游标差量复用，仅在首帧/切图/地图状态或区内 NPC 数变更时下发；`ActorView` 新增 `camoStealth` 与 `attackWindup` 区分草丛隐蔽与爆系潜行/前摇减速，新增可选语义字段 `relation`（`self`/`ally`/`friendly`/`neutral`/`hostile`）与 `interactive`，以及 `#22` 战斗对策可视字段 `barrierMask`（`1=B`/`2=b`/`4=h`/`8=broken`）、`barrierHeatPct`（`0..1`）与 `drainAuraMask`（`1=+`/`2=*`/`4=-`）；`buy_item` 指令通过 `BuyItemPayload` 支持可选 `quantity` 批量购买（可堆叠≤99、非堆叠≤20）；新增 `use_deathnote` 指令（`UseDeathNotePayload`：`slot`, `targetName`, `gender`, `avatar`, `deathCause`）承载 `■DeathNote■` 与假笔记跨图/反杀判定 | `net.ts`（`GameArena.vue`） | 30Hz 实时战场双向 WebSocket（移动/攻击/合成/商店/传送/聊天等） |
 
 ---
 
@@ -56,7 +56,9 @@
 | `POST` | `/api/rooms/{id}/close` | 登录（仅房主） | 0 DB（纯内存；不可关闭 `room-1`） | `LobbyView.vue` | 房主解散自己创建的快速小房间（强删他人房间收口至管理端） |
 | `GET` | `/api/rooms/{id}/maps` | 公开 | **0 DB（纯内存）**，严禁返回单图玩家数 | `StatusPagesView.vue`（`/map`） | 10×10 棋盘安全/预告/禁区态势与最新 `room` |
 | `GET` | `/api/rooms/{id}/news` | 公开 | **0 DB（纯内存）**，支持 `mode=last/all/chat`、`kind`、`limit`、**`afterSeq`** | `LobbyView.vue`、`/news`（5s 增量轮询） | 进行状况电文、分类计数、旧版红暮公告，以及**统一号外头版与字符画种子 `extra`** |
-| `GET` | `/api/rooms/{id}/alive` | 公开 | **正常 0 DB**（依赖 WS 入场预载；仅测试或未预载角色按缺失 `userID` 补查并回填内存），支持 `mode=last/all` | `StatusPagesView.vue`（`/alive` 5s 轮询） | 场外幸存者名单（隐去坐标/血量/装备；连斗/死斗隐队伍） |
+| `GET` | `/api/rooms/{id}/alive` | 公开（可选登录读取个人切糕与押注） | **正常 0 DB**（依赖 WS 入场预载；仅测试或未预载角色按缺失 `userID` 补查并回填内存），支持 `mode=last/all` | `StatusPagesView.vue`（`/alive` 5s 轮询） | 场外幸存者名单（隐去坐标/血量/装备；连斗/死斗隐队伍），附带 `gamble` 切糕刚不灵摘要与 `sponsorOpen` |
+| `POST` | `/api/rooms/{id}/alive/gamble` | 登录 | 原子事务扣除 `credits2` 并写 `user_reward_logs`；终局通过 `GameEventMatchEnd` 幂等派奖/退款 | `AliveQiegaoPanel.vue` | 切糕刚不灵冠军竞猜押注（仅常驻标准大房间且入场开放期；赔率 `5.0x`→`1.5x` 线性衰减；单局上限 `1000`，奖池 `>=8000` 单笔上限 `50`） |
+| `POST` | `/api/rooms/{id}/alive/sponsor` | 登录 | 原子事务扣除 `credits2`（失败立即退款）并扣减 `Match.ShopStock` | `AliveQiegaoPanel.vue` | 切糕点外卖：向指定存活玩家派遣 `T99 迷之搬运工` 空投单件商店补给（不泄露坐标；禁自送/禁并发多只搬运工） |
 | `POST/GET` | `/api/rooms/{id}/entry-prepare` | 可选登录 | 0 DB（纯内存校验/签发随机出身配给票据） | `EntryView.vue` | 校验宣言、派发/刷新入场装备包与 `EntryStories` |
 
 ---
@@ -66,7 +68,8 @@
 | Method | Path | 鉴权 | DB / 缓存策略 | 前端主调用点 | 用途说明 |
 | :--- | :--- | :--- | :--- | :--- | :--- |
 | `GET` | `/api/matches` | 公开 | `ListMatchesArchive` 分页查询 | `StatusPagesView.vue`（`/winner`） | 历届终局归档列表（含 `limit`/`offset` 与 `total`） |
-| `GET` | `/api/matches/{id}` | 公开 | 按主键读单局 `summary_json`、`winner_json`、`news_json` | `StatusPagesView.vue`（`/winner?cmd=info/news`） | 查看单局优胜者完整快照或全量战局存档 |
+| `GET` | `/api/matches/{id}` | 公开 | 按主键读单局 `summary_json`、`winner_json`、`news_json` | `StatusPagesView.vue`（`/winner?cmd=info/news`、`胜利报告`） | 查看单局优胜者完整快照、胜利调查报告或全量战局存档 |
+| `POST` | `/api/matches/{id}/manifesto` | 登录（仅本局优胜者） | 更新 `matches.winner_json`（及主优胜者 `summary_json.winnerMotto`）并递增 `ArchiveVersion` 失效大厅缓存；长度截断 120 字符 | `GameArena.vue`、`WinnerArchiveTab.vue`（经 `InvestigationReportSheet.vue`） | 优胜者在终局或历史优胜报告内填写/封缄「胜者宣言」 |
 | `GET` | `/api/rank` | 公开 | `ListLeaderboard` SQL 聚合分页（`tab=credits/credits2/winrate/kills/damage`，`q` 搜索） | `StatusPagesView.vue`（`/rank`） | 全服参展者排行榜 |
 | `GET` | `/api/profile` / `/api/profile/me` | 登录 | 查当前登录玩家战绩、最近 15 场、头衔、成就、每日挑战、奖励流水 | `ProfileView.vue` | 读取本人完整账号档案 |
 | `GET` | `/api/profile/{username}` | 公开（带 Token 可判断 `isSelf`） | 查指定账号公开档案（非本人屏蔽未解锁隐藏成就与奖励流水） | `ProfileView.vue` | 查阅任意玩家公开主页 |
@@ -155,7 +158,31 @@
 
 ## 九、变更登记（协作用）
 
+- **2026-12-20（MapPrefab MP1/MP2 · #33/#34）**：
+  - `WorldSnapshot` 增量携带当前槽位实际选中的独立地图模板契约：`templateId`、`biomeId`、`weatherExposure`（`*float64` 指针，确保 `0.0` 完整室内值不被 `omitempty` 吞掉）、`isIndoor`；
+  - `MapListEntry` 增量携带 `templateId`、`biomeId`、`thumbnail`；`/api/config/maps` 公共契约保持不变，继续严禁泄露 `spatial`（`obstacles` / `bushes` / `scenery` / `chestPoints`）；
+  - 前端 `resolveBiome(snap.biomeId, snap.mapId)`、`WeatherPass` 与 `audioMgr.syncWeatherAmbience` 改为以服务端下发 `biomeId` / `weatherExposure` 为权威源，仅在缺少字段的老快照/回放时回退 `MAP_BIOME_TABLE` / `getMapWeatherExposure`。
+- **2026-12-19（调查报告与胜者宣言上线）**：
+  - 新增 `server/data/death_reports.json`（完整导出 33 条原版阵亡标题/叙述与 `【Ｅ】`/`【Ｐ】` 便签吐槽）；死亡报告**严禁落库**，仅随 `WorldSnapshot.death`（新增 `stateCode` 与 `report: InvestigationReportView`）单次下发，支持客户端 2× PNG 导出；
+  - `MatchEndingView` 新增可选 `matchId` 与 `report: InvestigationReportView`（胜利/解离报告严格清空 `comments`，绝不展示 `【Ｅ】`/`【Ｐ】` 便签）；`WinnerActorSnapshot` 扩展 `playerKills`、`npcKills`、`damageTaken`、`maxDamage`、`weatherName`、`manifesto`；
+  - 新增 `POST /api/matches/{id}/manifesto`（登录且须为本局 `winners` 成员，401/403 校验），写回 `matches.winner_json` 与主优胜者 `summary_json.winnerMotto` 并递增 `ArchiveVersion`；
+  - `/winner`（`WinnerArchiveTab.vue` / `WinnerProfilePanel.vue`）接入 `查看胜利报告` 入口，复用 `InvestigationReportSheet.vue` 与 `reportBuilder.ts` 从归档 `winners` + `news` 还原报告并支持优胜者补写宣言。
+- **2026-12-19（#2 / #3 / #21 二批）**：
+  - `WorldSnapshot` 新增可选 `death`（`DeathReportView`：`deathCause`、`killerName`、`lastWord`、`pages`），仅在 `!self.alive && matchPhase != "ended"` 时下发，承载 `dead_local` 阵亡剧情弹窗；
+  - `POST /api/rooms` 与 `POST /api/admin/rooms` 请求体支持可选 `titlePerksEnabled?: boolean` 开关（默认 `true`）；
+  - `MatchArchiveSummary` 新增 `winnerTitles?: WinnerTitleBrief[]` 列出合作胜利全部优胜者头衔（首位保留触发结局道具的主攻手）；
+  - 属性强化药与技能书（`MA`/`MD`/`MH`/`MS`/`MV`/`ME`/`VP`..`VV`）改为无读条即时生效且禁止批量使用。
+- **2026-12-19（#2 / #3 / #21 第一批）**：
+  - `WorldSnapshot` 新增 `shopStockIncluded` 与 `shopStock`（按连接游标 `ShopStockVer` 差量同步商店剩余库存，`client/src/game/net.ts` 缓存复用）；
+  - `ActorView` 新增副手武器摘要字段 `offhandKey`、`offhandName`、`offhandClass`、`offhandEffect`、`offhandStack`、`offhandMaxStack`、`offhandFlags`（并在 `equipment` 列表中包含 `"offhand"` 槽位）；
+  - WS `use_slot` 载荷（`UseSlotPayload`）新增可选 `quantity` 支持即时强化/修补类道具（磨刀石/钉/针线包/纽扣）批量使用（单次 ≤99，失败/碎裂自动中止）；WS 新增 `swap_offhand` 指令（快捷键 `Q`），原子交换主手与副手武器并保留枪械弹匣存弹；
+  - `loot_corpse` 移除 0.8s 摸尸读条改为立即执行，`pickup_item`/`loot_chest`/`loot_corpse`/`swap_bag_slots`/`drop_slot` 均支持槽位 `8`（副手）；
+  - `RoomSummary` 新增只读字段 `titlePerksEnabled`；`RoomAlivePlayer`、`WinnerActorSnapshot` 新增 `activeTitleId`，`MatchArchiveSummary` 新增 `winnerTitleId`；`LogEventPayload.channel` 支持 `"achievement"` 实时推送成就解锁提示。
+- **2026-12-19**：**Issue #22 战斗对策重构**在 `ActorView` 新增可选字段 `barrierMask`、`barrierHeatPct`、`drainAuraMask`，同步更新 `server/internal/protocol/messages.go`、`client/src/game/types.ts` 与 `renderer.ts` 外环可视化。
 - **2026-12-19**：**NPC Step 2A 底座**在 `WorldSnapshot.actors`（`ActorView`）新增两个可选语义字段 `relation`（`self`/`ally`/`friendly`/`neutral`/`hostile`）与 `interactive`（布尔值，标识可交互 NPC），同步更新 `server/internal/protocol/messages.go` 与 `client/src/game/types.ts`（通过 `TestProtocolGoTSContract` 契约校验）。
 - **2026-12-18**：落地**玩家面基础网络安全与反垃圾注册防线**：新增 `GET /api/auth/register-challenge`（内置 5×7 扭曲位图 PNG 验证码 + HMAC 单次防重放令牌 + 最小人工填写耗时 + 隐藏蜜罐字段，同时支持可选 Cloudflare Turnstile Siteverify）、多层注册与登录/建房/发信滑动窗口限流、同 IP 并发 WS 连接上限、`TrustedProxies` + `TrustCloudflare` 经 Cloudflare CIDR 校验的真实客户端 IP 解析（防灰云/绕过 CDN 场景下的 `CF-Connecting-IP` 与 `X-Forwarded-For` 伪造）、全站玩家面安全响应头与请求体大小封顶（`/api/auth/*` 16KiB、其他写接口 64KiB）。
+- **2026-12-19（复合武器滚轮切换）**：`ActorView` 新增可选字段 `weaponModeIdx`（当前激活模组索引 `0`/`1`）与 `weaponAltKey`（非空表示手持双系复合武器 `w_compound` / `WXY`，值对应另一系子键如 `WG`/`WK`）；WS 新增上行指令 `compound_mode_switch`（payload `{ delta: number }`），仅切换复合武器当前攻防模组并后台保留装填进度，与 `j` 词条变形指令 `weapon_swap` 相互独立。
+- **2026-12-19（技能模块化一期）**：`ActorView` 新增可选字段 `activeTitleId` 与 `grantedSkills`（非社团来源技能列表，如头衔独占/NPC 独占/Buff）；`GET /api/admin/configs/refs` 新增 `skills` 技能模组字典（`AdminConfigRefSkill`）供 DIY NPC 组装器复用；`POST / PUT /api/dev/npcs` 强校验 `skills[]` 禁止挂载 `player_only` / `title_only` 技能。
+- **2026-12-19**：新增 `#17` `/alive` 切糕刚不灵与切糕点外卖接口（`POST /api/rooms/{id}/alive/gamble`、`POST /api/rooms/{id}/alive/sponsor`），并在 `GET /api/rooms/{id}/alive` 内嵌 `gamble` 与 `sponsorOpen`（复用现有轮询，零新增轮询通道）。
 - **2026-12-16**：实施**方案 A 双端口隔离与可视化后台**：拆分 `Routes()`（玩家面 `:8080`）与 `AdminRoutes()`（回环管理面 `127.0.0.1:9090`），彻底清理玩家 SPA `/admin`/`/dev` 界面与端口残留特权；新增 4 小时管理作用域令牌、防爆破限流、CSRF/安全头、`admin_audit_logs` 审计表、白名单 SQLite 只读浏览器、配置中心热重载与在线快照备份接口。
 - **2026-12-15**：建立全量接口协作清单；落地 `ListRecentMatches` 瘦身 + `ArchiveVersion` 30s 内存缓存、`GET /api/rooms` + `ensureLobbyRooms()` 去瀑布流、`/api/rooms/{id}/alive` 入场预载（零重复查库）、`/news` `afterSeq` 增量轮询、`POST /api/auth/login` 随附 `unreadMessages`、`/api/config/*` 弱 `ETag` + `configCache.ts` 单会话内存缓存，移除 `apiUpdateProfile`/`apiClubs` 死代码。

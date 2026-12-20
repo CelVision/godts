@@ -1730,7 +1730,7 @@
           {
             "speaker": "红暮",
             "color": "ltcrimson",
-            "text": "“究竟是谁把「电子病毒核弹 (E.V.A. Bombarment)」偷偷植入幻境的！？”"
+            "text": "“究竟是谁把「电子病毒核弹 (E.V.A. Bombardment)」偷偷植入幻境的！？”"
           },
           {
             "speaker": "冰炎",
@@ -2081,7 +2081,7 @@
         "lines": [
           {
             "color": "crimson",
-            "text": "最终禁区合拢，全部 11 处区域已无任何安全落脚点。"
+            "text": "最终禁区合拢，全部区域已无任何安全落脚点。"
           },
           {
             "text": "在时间与空间彻底封锁的警报声中，所有滞留战场的参战者均已阵亡。"
@@ -2124,6 +2124,32 @@
           {
             "color": "yellow",
             "text": "本局已被管理员强制中止，准备开启新轮次对局。"
+          }
+        ]
+      }
+    ],
+    "dead_local": [
+      {
+        "id": "dead_local_0",
+        "title": "信号中断 · 阵亡记录",
+        "bannerTitle": "■ SIGNAL LOST · TERMINATED ■",
+        "bannerSubtitle": "你已阵亡",
+        "lines": [
+          {
+            "color": "crimson",
+            "text": "{playerName} 的生命体征已归零，本次虚拟幻境同步就此终止。"
+          },
+          {
+            "color": "yellow",
+            "text": "死因记录：{deathCause}"
+          },
+          {
+            "color": "ltcrimson",
+            "text": "致命来源：{killerName}"
+          },
+          {
+            "color": "slate",
+            "text": "临终遗言：{lastWord}"
           }
         ]
       }

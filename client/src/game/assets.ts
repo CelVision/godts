@@ -107,6 +107,13 @@ const MAP_BIOME_TABLE: Record<number, BiomeId> = {
   34: 'moonless',
 };
 
+export function resolveBiome(biomeId?: string, mapId = 0): BiomeVisualStyle {
+  if (biomeId && Object.prototype.hasOwnProperty.call(BIOME_STYLES, biomeId)) {
+    return BIOME_STYLES[biomeId as BiomeId];
+  }
+  return getBiomeForMap(mapId);
+}
+
 export function getBiomeForMap(mapId: number): BiomeVisualStyle {
   const id = MAP_BIOME_TABLE[mapId] ?? 'moonless';
   return BIOME_STYLES[id];
@@ -368,6 +375,13 @@ export interface SpriteRegistry {
   aimChargeArc: Texture | null;
   aimScopeLens: Texture | null;
   aimMineRing: Texture | null;
+  weatherMistPuff: Texture | null;
+  weatherCloudEdge: Texture | null;
+  weatherSunbeam: Texture | null;
+  weatherLightningArc: Texture | null;
+  weatherRainDrop: Texture | null;
+  weatherSnowflake: Texture | null;
+  weatherOrbGlow: Texture | null;
   reticles: Partial<Record<'wg' | 'wc' | 'melee' | 'wd' | 'wf', Texture>>;
   itemIcons: Partial<Record<ItemIconKey, Texture>>;
   biomeGrounds: Partial<Record<BiomeId, Texture>>;
@@ -377,12 +391,13 @@ export interface SpriteRegistry {
   archFloors: Partial<Record<'wood' | 'tile' | 'metal' | 'water', Texture>>;
   archProps: Partial<Record<'torii' | 'fountain' | 'tree_forest' | 'tree_sakura' | 'tree_snow' | 'runic_circle', Texture>>;
   portraits: Map<string, Texture>;
+  circularPortraits: Map<string, Texture>;
 }
 
 const loadingPortraits = new Set<string>();
 
-export async function loadArenaTextures(): Promise<SpriteRegistry> {
-  const reg: SpriteRegistry = {
+export function createEmptySpriteRegistry(): SpriteRegistry {
+  return {
     groundMoonless: null,
     coverCrate: null,
     chestSupply: null,
@@ -397,6 +412,13 @@ export async function loadArenaTextures(): Promise<SpriteRegistry> {
     aimChargeArc: null,
     aimScopeLens: null,
     aimMineRing: null,
+    weatherMistPuff: null,
+    weatherCloudEdge: null,
+    weatherSunbeam: null,
+    weatherLightningArc: null,
+    weatherRainDrop: null,
+    weatherSnowflake: null,
+    weatherOrbGlow: null,
     reticles: {},
     itemIcons: {},
     biomeGrounds: {},
@@ -406,7 +428,12 @@ export async function loadArenaTextures(): Promise<SpriteRegistry> {
     archFloors: {},
     archProps: {},
     portraits: new Map(),
+    circularPortraits: new Map(),
   };
+}
+
+export async function loadArenaTextures(): Promise<SpriteRegistry> {
+  const reg: SpriteRegistry = createEmptySpriteRegistry();
 
   const tryLoad = async (url: string, pixelArt = false): Promise<Texture | null> => {
     try {
@@ -470,6 +497,13 @@ export async function loadArenaTextures(): Promise<SpriteRegistry> {
     pTreeSakura,
     pTreeSnow,
     pRunic,
+    wMistPuff,
+    wCloudEdge,
+    wSunbeam,
+    wLightningArc,
+    wRainDrop,
+    wSnowflake,
+    wOrbGlow,
     ...iconTexList
   ] = await Promise.all([
     tryLoad('/assets/ground_moonless.png'),
@@ -521,6 +555,13 @@ export async function loadArenaTextures(): Promise<SpriteRegistry> {
     tryLoad('/assets/props/prop_tree_sakura.png'),
     tryLoad('/assets/props/prop_tree_snow_pine.png'),
     tryLoad('/assets/props/prop_runic_circle.png'),
+    tryLoad('/assets/vfx/weather_mist_puff.png'),
+    tryLoad('/assets/vfx/weather_cloud_edge.png'),
+    tryLoad('/assets/vfx/weather_sunbeam.png'),
+    tryLoad('/assets/vfx/weather_lightning_arc.png'),
+    tryLoad('/assets/vfx/weather_rain_drop.png'),
+    tryLoad('/assets/vfx/weather_snowflake.png'),
+    tryLoad('/assets/vfx/weather_orb_glow.png'),
     ...ITEM_ICON_KEYS.map((k) => tryLoad(`/assets/items/${k}.png`, false)),
   ]);
 
@@ -538,6 +579,13 @@ export async function loadArenaTextures(): Promise<SpriteRegistry> {
   reg.aimChargeArc = aimChargeArc;
   reg.aimScopeLens = aimScopeLens;
   reg.aimMineRing = aimMineRing;
+  reg.weatherMistPuff = wMistPuff;
+  reg.weatherCloudEdge = wCloudEdge;
+  reg.weatherSunbeam = wSunbeam;
+  reg.weatherLightningArc = wLightningArc;
+  reg.weatherRainDrop = wRainDrop;
+  reg.weatherSnowflake = wSnowflake;
+  reg.weatherOrbGlow = wOrbGlow;
   if (retWg) reg.reticles.wg = retWg;
   if (retWc) reg.reticles.wc = retWc;
   if (retMelee) reg.reticles.melee = retMelee;
@@ -612,4 +660,71 @@ export function getOrLoadPortrait(reg: SpriteRegistry, avatarFile: string): Text
   };
   img.src = `/img/${key}`;
   return null;
+}
+
+/**
+ * Bake an offscreen circular portrait texture once per avatar + DPR bucket to
+ * eliminate per-actor WebGL Stencil masks in ActorPass (Split-Layer batching).
+ * Preserves legacy 1:1 square draw fit so visuals match the masked baseline.
+ */
+export function getOrLoadCircularPortrait(
+  reg: SpriteRegistry,
+  avatarFile: string,
+  dpr = 1,
+): Texture | null {
+  const key = avatarFile || 'f_0.gif';
+  const sizePx = Math.min(128, Math.max(64, Math.round(64 * Math.min(2, Math.max(1, dpr)))));
+  const cacheKey = `${key}@${sizePx}`;
+  const cached = reg.circularPortraits.get(cacheKey);
+  if (cached) return cached;
+
+  const rawTex = getOrLoadPortrait(reg, key);
+  if (!rawTex) return null;
+
+  const resource = rawTex.source?.resource;
+  if (!resource) return rawTex;
+
+  try {
+    const canvas = document.createElement('canvas');
+    canvas.width = sizePx;
+    canvas.height = sizePx;
+    const ctx = canvas.getContext('2d');
+    if (!ctx) return rawTex;
+
+    const src = resource as CanvasImageSource & { naturalWidth?: number; naturalHeight?: number; width?: number; height?: number };
+    const srcW = Math.max(1, Number(src.naturalWidth ?? src.width ?? sizePx));
+    const srcH = Math.max(1, Number(src.naturalHeight ?? src.height ?? sizePx));
+    const side = Math.min(srcW, srcH);
+    const sx = (srcW - side) * 0.5;
+    const sy = (srcH - side) * 0.5;
+
+    const r = sizePx * 0.5;
+    ctx.clearRect(0, 0, sizePx, sizePx);
+    ctx.save();
+    ctx.beginPath();
+    ctx.arc(r, r, r - 0.5, 0, Math.PI * 2);
+    ctx.closePath();
+    ctx.clip();
+    ctx.drawImage(src, sx, sy, side, side, 0, 0, sizePx, sizePx);
+    ctx.restore();
+
+    const baked = Texture.from(canvas);
+    baked.source.autoGenerateMipmaps = false;
+    baked.source.scaleMode = 'linear';
+    reg.circularPortraits.set(cacheKey, baked);
+    return baked;
+  } catch {
+    return rawTex;
+  }
+}
+
+export function destroyCircularPortraits(reg: SpriteRegistry): void {
+  for (const tex of reg.circularPortraits.values()) {
+    try {
+      tex.destroy(true);
+    } catch {
+      // Ignore already-destroyed textures during teardown
+    }
+  }
+  reg.circularPortraits.clear();
 }

@@ -2,6 +2,12 @@
   "id": 27,
   "name": "花菱商厦",
   "tag": "shop",
+  "templatePool": [
+    {
+      "templateId": "m27_hanabishi_mall",
+      "weight": 100
+    }
+  ],
   "branches": [
     {
       "branchId": 0,
@@ -53,35 +59,6 @@
           }
         }
       ],
-      "spatial": {
-        "width": 90,
-        "height": 90,
-        "landmarks": [
-          {
-            "name": "花菱商厦中心",
-            "kind": "zone_center",
-            "x": 45,
-            "y": 45
-          }
-        ],
-        "chestPoints": [
-          {
-            "x": 22,
-            "y": 22
-          },
-          {
-            "x": 68,
-            "y": 68
-          }
-        ]
-      }
-    },
-    {
-      "branchId": 1,
-      "name": "",
-      "bg": "27",
-      "isIndoor": false,
-      "tag": "shop",
       "spatial": {
         "width": 90,
         "height": 90,

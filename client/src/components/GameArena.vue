@@ -115,6 +115,19 @@
             <div class="text-xs text-slate-100 leading-snug">{{ toast.text }}</div>
           </div>
         </div>
+
+        <!-- NEO MODE: Compact Cursor Lock (Pointer Lock) Toggle -->
+        <button
+          v-if="isNeoUi && snap"
+          type="button"
+          data-ui-panel="true"
+          class="absolute bottom-2 right-2 z-20 px-2 py-0.5 text-[10px] font-mono rounded-xs border cursor-pointer transition-colors"
+          :class="cursorLocked ? 'border-emerald-400/80 bg-emerald-950/85 text-emerald-200' : 'border-slate-600/70 bg-[#070a0f]/80 text-slate-300 hover:border-teal-400'"
+          :title="cursorLocked ? '已锁定光标到战场画布，按 Esc 或 L 解除' : '将光标锁定到战场画布内（快捷键 L）'"
+          @click="onCursorLockBtnClick($event)"
+        >
+          {{ cursorLocked ? '已锁光标 · Esc' : '[L] 光标锁定' }}
+        </button>
       </div>
 
       <!-- NEO MODE: Docked Action Bar directly below the pure viewport -->
@@ -132,6 +145,7 @@
         @open-skills="openSkillsTab"
         @sing="clickSingHud"
         @weapon-swap="clickWeaponSwapHud"
+        @compound-switch="clickCompoundSwitchHud"
         @detonate="sendCmd($event, 'detonate')"
       />
     </div>
@@ -212,6 +226,7 @@
     <!-- Multi-Act Event Story Modal (e.g. Poem of Ruin) -->
     <StoryModal
       :open="!endingStoryOpen && eventStoryOpen && (activeEventStory?.pages?.length ?? 0) > 0"
+      mode="event"
       :pages="activeEventStory?.pages ?? []"
       :badge-text="activeEventStory?.badgeText || '世界异变'"
       :finish-label="activeEventStory?.finishLabel || '继续战斗 [Space]'"
@@ -225,12 +240,83 @@
       :badge-text="endingTitleLabel(snap?.endingType)"
       :is-winner="didSelfWin"
       :winner-names="snap?.winnerNames ?? []"
-      @close="endingStoryOpen = false"
+      @close="onEndingStoryClose"
     />
 
-    <!-- Match Ended Settlement Overlay -->
+    <!-- Transition Animation Overlay (Death Time-Rewind / Victory Dawn / END #7 Dissolve) -->
+    <ReportTransitionOverlay
+      :active="reportTransitionActive"
+      :mode="reportTransitionMode"
+      :report="reportTransitionTarget"
+      @done="onReportTransitionDone"
+    />
+
+    <!-- Battlefield-first Death Moment Modal (NO DB persistence for death reports) -->
+    <DeathMomentModal
+      :open="Boolean(snap && !snap.self.alive && snap.matchPhase !== 'ended' && deathStage === 'modal')"
+      :state-code="snap?.death?.stateCode"
+      :headline="snap?.death?.deathCause"
+      :killer-name="snap?.death?.killerName"
+      :last-word="snap?.death?.lastWord"
+      :map-name="snap?.mapName"
+      :report="snap?.death?.report ?? null"
+      @spectate="deathStage = 'spectate'"
+      @start-rewind="startDeathRewind"
+    />
+
+    <!-- Spectating Floating Pill after dismissing DeathMomentModal -->
     <div
-      v-if="snap?.matchPhase === 'ended' && !endingStoryOpen"
+      v-if="snap && !snap.self.alive && snap.matchPhase !== 'ended' && deathStage === 'spectate'"
+      data-ui-panel="true"
+      class="fixed bottom-4 right-4 z-40 flex items-center gap-2"
+    >
+      <button
+        type="button"
+        class="px-3.5 py-2 text-xs font-bold border border-amber-300/80 bg-[#7f1d1d]/95 hover:bg-[#991b1b] text-[#fff7e6] shadow-lg cursor-pointer"
+        @click="startDeathRewind"
+      >
+        撰写调查报告
+      </button>
+      <button type="button" class="dts-btn py-2 px-3 text-xs font-bold" @click="onReEntry">重新登记</button>
+      <button type="button" class="dts-btn py-2 px-3 text-xs font-bold" @click="onLeaveRoom">返回大厅</button>
+    </div>
+
+    <!-- Full Archival Investigation Report Sheet (Death / Victory / END #7 Dissolve) -->
+    <InvestigationReportSheet
+      v-if="activeReportSheetView"
+      :report="activeReportSheetView"
+      :play-entrance="reportPlayEntrance"
+      :allow-manifesto-edit="Boolean(snap?.matchPhase === 'ended' && token && activeReportSheetView.matchId)"
+      :save-manifesto-fn="submitEndingManifesto"
+    >
+      <template #actions>
+        <button
+          v-if="snap?.matchPhase !== 'ended'"
+          type="button"
+          class="dossier-btn"
+          @click="deathStage = 'spectate'"
+        >
+          留场观战
+        </button>
+        <button
+          v-if="snap?.matchPhase === 'ended' && (snap?.ending?.pages?.length ?? 0) > 0"
+          type="button"
+          class="dossier-btn"
+          @click="replayEndingStory"
+        >
+          重看结局剧情
+        </button>
+        <button type="button" class="dossier-btn" @click="onReEntry">
+          {{ snap?.matchPhase === 'ended' ? '前往整备登记' : '重新登记参战' }}
+        </button>
+        <button type="button" class="dossier-btn" @click="onViewWinners">查看优胜榜</button>
+        <button type="button" class="dossier-btn" @click="onLeaveRoom">返回大厅</button>
+      </template>
+    </InvestigationReportSheet>
+
+    <!-- Match Ended Settlement Overlay (shown for non-winners or when report sheet dismissed) -->
+    <div
+      v-if="snap?.matchPhase === 'ended' && !endingStoryOpen && endingStage === 'summary'"
       data-ui-panel="true"
       class="fixed inset-0 z-50 bg-black/75 flex items-center justify-center p-4"
     >
@@ -263,6 +349,13 @@
         </div>
         <div class="flex flex-wrap gap-2">
           <button
+            v-if="snap.ending?.report"
+            class="dts-btn py-2 px-3 text-sm font-bold text-emerald-200 border-emerald-500/60"
+            @click="startEndingReportTransition"
+          >
+            查看本局报告
+          </button>
+          <button
             v-if="(snap.ending?.pages?.length ?? 0) > 0"
             class="dts-btn py-2 px-3 text-sm font-bold text-amber-300 border-amber-500/60"
             @click="endingStoryOpen = true"
@@ -276,40 +369,8 @@
           >
             前往整备登记
           </button>
-          <button class="dts-btn flex-1 py-2 text-base font-bold" @click="onLeaveRoom">
-            返回大厅
-          </button>
-        </div>
-      </div>
-    </div>
-
-    <!-- Player Elimination Overlay -->
-    <div
-      v-else-if="snap && !snap.self.alive"
-      data-ui-panel="true"
-      class="fixed inset-0 z-50 bg-black/75 flex items-center justify-center p-4"
-    >
-      <div
-        class="max-w-md w-full p-6 text-center space-y-4"
-        :class="isNeoUi ? 'neo-frame-9slice' : 'dts-panel border-rose-500/80'"
-      >
-        <div class="text-2xl font-bold text-rose-400">你在战场上阵亡了</div>
-        <div class="text-sm text-slate-300">你的遗体与装备已留在了「{{ snap.mapName }}」战场中。</div>
-        <div
-          class="grid grid-cols-3 gap-2 p-3 text-sm font-mono neo-tabular"
-          :class="isNeoUi ? 'neo-panel-soft' : 'bg-[#0c0f15] border border-[#2c3342]'"
-        >
-          <div>击杀: <b class="text-[#98fb98]">{{ snap.self.kills }}</b></div>
-          <div>等级: <b class="text-sky-300">Lv.{{ snap.self.level }}</b></div>
-          <div>金钱: <b class="text-amber-300">￥{{ snap.self.money ?? 0 }}</b></div>
-        </div>
-        <div class="flex gap-2">
-          <button
-            class="flex-1 py-2 text-base font-bold"
-            :class="isNeoUi ? 'neo-cta-primary' : 'dts-btn active'"
-            @click="onReEntry"
-          >
-            重新登记参战
+          <button class="dts-btn py-2 px-3 text-sm font-bold text-cyan-200 border-cyan-500/50" @click="onViewWinners">
+            查看优胜榜
           </button>
           <button class="dts-btn flex-1 py-2 text-base font-bold" @click="onLeaveRoom">
             返回大厅
@@ -380,8 +441,8 @@
           <div class="flex items-center gap-1.5 min-w-0">
             <span
               v-if="snap.self.activeTitle"
-              class="px-1.5 py-0.5 text-[10px] bg-amber-950/85 border border-amber-500/60 text-amber-200 shrink-0 font-bold"
-            >【{{ snap.self.activeTitle }}】</span>
+              class="px-1.5 py-0.5 text-[10px] bg-slate-950/90 border border-slate-600/75 shrink-0 font-bold"
+            ><TitleBadge :title-id="snap.self.activeTitleId" :name="snap.self.activeTitle" :css-class="snap.self.activeTitleCss" bracketed /></span>
             <span class="font-bold text-[#cceafa] truncate">{{ snap.self.name }} · {{ snap.self.clubName }}</span>
             <button
               v-if="snap.self.clubId === 0"
@@ -426,6 +487,13 @@
         </div>
         <div class="w-full h-3 bg-[#0b0d12] border border-[#3b4252] transition-all" :class="ailmentBorderClass">
           <div class="h-full bg-emerald-400 transition-all duration-75" :style="{ width: `${pct(snap.self.hp, snap.self.maxHp)}%` }"></div>
+        </div>
+        <div
+          class="flex items-center gap-3 text-[11px] font-mono text-slate-400 -mt-0.5"
+          :title="`基础攻 ${snap.self.baseAtt ?? 0} / 基础防 ${snap.self.baseDef ?? 0}｜含装备、姿态、天气、地形、伤病实时修正`"
+        >
+          <span>攻 <b class="text-amber-300">{{ snap.self.att ?? snap.self.baseAtt ?? 0 }}</b></span>
+          <span>防 <b class="text-cyan-300">{{ snap.self.def ?? snap.self.baseDef ?? 0 }}</b></span>
         </div>
         <div class="text-[13px] flex justify-between items-center gap-2">
           <span>体力 {{ snap.self.sp }}/{{ snap.self.maxSp }}</span>
@@ -694,6 +762,17 @@
           <button class="dts-btn !py-0.5 !px-2 text-xs" @click="doZoom($event, 4)">+</button>
         </div>
       </div>
+      <div class="text-xs text-slate-300 flex justify-between items-center">
+        <span>光标绑定 [ L ]</span>
+        <button
+          type="button"
+          class="dts-btn !py-0.5 !px-2 text-xs font-mono"
+          :class="cursorLocked ? '!border-emerald-400/80 text-emerald-200' : ''"
+          @click="onCursorLockBtnClick($event)"
+        >
+          {{ cursorLocked ? '已锁定 · Esc' : '锁定光标' }}
+        </button>
+      </div>
       <div class="text-xs text-slate-400 flex justify-between gap-2">
         <span>RTT {{ rttMs > 0 ? `${rttMs}ms` : '--' }} · 回滚 {{ rollbackCount }}</span>
         <span :class="connected ? 'text-emerald-300' : 'text-amber-300'">{{ connected ? 'WS 在线' : '重连中' }}</span>
@@ -787,6 +866,15 @@
         <div class="text-[11px] font-mono" :class="(snap?.self.singCd ?? 0) > 0 ? 'text-amber-300' : 'text-fuchsia-200'">
           {{ (snap?.self.singCd ?? 0) > 0 ? `${(snap?.self.singCd ?? 0).toFixed(1)}s` : `歌唱 -${equippedSongCardHud.effect}` }}
         </div>
+      </button>
+      <button
+        v-if="snap?.self.weaponAltKey"
+        class="px-2 py-1 border border-teal-500/70 bg-teal-950/35 hover:border-teal-300 text-center cursor-pointer"
+        title="鼠标滚轮或点击切换复合武器主/副攻击模组（后台保留装填进度）"
+        @click="clickCompoundSwitchHud($event)"
+      >
+        <div class="text-[10px] text-teal-300 font-bold">[滚轮] 切模组</div>
+        <div class="text-[11px] font-mono text-amber-200">{{ weaponShortLabel(snap.self.weaponKey) }} ⇄ {{ weaponShortLabel(snap.self.weaponAltKey) }}</div>
       </button>
       <button
         v-if="snap?.self.weaponFlags?.includes('j')"
@@ -1032,6 +1120,7 @@
       @audio-volume="(p) => audioMgr.setVolumePct(p)"
       @audio-mute="audioMgr.toggleMute()"
       @audio-toggle-auto="audioMgr.setAutoEvent(!audioState.autoEvent)"
+      @audio-toggle-weather-amb="audioMgr.setWeatherAmbience(!audioState.weatherAmbience)"
     />
 
     <!-- Floating Drag Ghost Card (Pointer-based Cross-Panel Dragging) -->
@@ -1062,9 +1151,14 @@ import DeathNoteModal from './DeathNoteModal.vue';
 import EnemyIntelCard from './EnemyIntelCard.vue';
 import RadarScanModal from './RadarScanModal.vue';
 import RightMenu, { type MenuTabId } from './RightMenu.vue';
+import DeathMomentModal from './report/DeathMomentModal.vue';
+import InvestigationReportSheet from './report/InvestigationReportSheet.vue';
+import ReportTransitionOverlay, { type TransitionMode } from './report/ReportTransitionOverlay.vue';
+import { apiUpdateMatchManifesto } from '../game/api';
 import StoryModal from './StoryModal.vue';
 import SystemMenuModal from './SystemMenuModal.vue';
 import TacticalRadar from './TacticalRadar.vue';
+import TitleBadge from './TitleBadge.vue';
 import NeoActionBar from './neo/NeoActionBar.vue';
 import NeoBottomComms from './neo/NeoBottomComms.vue';
 import NeoLeftBag from './neo/NeoLeftBag.vue';
@@ -1093,6 +1187,8 @@ import {
 } from '../game/net';
 import { ClientPredictor } from '../game/predictor';
 import { ArenaRenderer, MAP_SIZE } from '../game/renderer';
+import { getMapWeatherExposure } from '../game/renderer/weatherProfiles';
+import { weatherQuality } from '../game/weatherSettings';
 import { GameAudioManager } from '../game/audio';
 import { ammoKindLabel, formatDurability, formatItemFlags, itemKindLabel, weaponKeyLabel, weaponShortLabel } from '../game/itemMeta';
 import { getWepChangeInfo, loadSpecialCraftCatalog } from '../game/crafting';
@@ -1132,6 +1228,7 @@ const emit = defineEmits<{
     mapName?: string;
   }): void;
   (e: 'exit-lobby'): void;
+  (e: 'view-winners'): void;
   (e: 're-entry'): void;
 }>();
 
@@ -1163,11 +1260,85 @@ const achievementToasts = ref<Array<{ id: number; text: string }>>([]);
 let achievementToastSeq = 0;
 const endingStoryOpen = ref(false);
 const shownEndingKey = ref('');
+const deathStage = ref<'none' | 'modal' | 'spectate' | 'transition' | 'report'>('none');
+const endingStage = ref<'summary' | 'transition' | 'report'>('summary');
+const shownDeathKey = ref('');
+const reportPlayEntrance = ref(false);
 const eventStoryOpen = ref(false);
 const activeEventStory = ref<EventStoryView | null>(null);
 const radarModalOpen = ref(false);
 const activeRadarReport = ref<RadarReportView | null>(null);
 let lastSeenRadarSeq = 0;
+
+const reportTransitionActive = computed(() =>
+  (snap.value?.matchPhase === 'ended' && endingStage.value === 'transition') ||
+  (Boolean(snap.value && !snap.value.self.alive && snap.value.matchPhase !== 'ended') && deathStage.value === 'transition'),
+);
+
+const reportTransitionMode = computed<TransitionMode>(() => {
+  if (snap.value?.matchPhase === 'ended') {
+    return snap.value.endingType === 'end7_chaos_dissolve' ? 'dissolve' : 'victory';
+  }
+  return 'death';
+});
+
+const reportTransitionTarget = computed(() => {
+  if (snap.value?.matchPhase === 'ended') return snap.value.ending?.report ?? null;
+  return snap.value?.death?.report ?? null;
+});
+
+const activeReportSheetView = computed(() => {
+  const s = snap.value;
+  if (!s) return null;
+  if (s.matchPhase === 'ended' && endingStage.value === 'report' && !endingStoryOpen.value) {
+    return s.ending?.report ?? null;
+  }
+  if (!s.self.alive && s.matchPhase !== 'ended' && deathStage.value === 'report') {
+    return s.death?.report ?? null;
+  }
+  return null;
+});
+
+function startDeathRewind(): void {
+  reportPlayEntrance.value = true;
+  deathStage.value = 'transition';
+}
+
+function startEndingReportTransition(): void {
+  reportPlayEntrance.value = true;
+  endingStage.value = 'transition';
+}
+
+function onEndingStoryClose(): void {
+  endingStoryOpen.value = false;
+  if (didSelfWin.value && snap.value?.ending?.report) {
+    startEndingReportTransition();
+  } else {
+    endingStage.value = 'summary';
+  }
+}
+
+function onReportTransitionDone(): void {
+  if (snap.value?.matchPhase === 'ended') {
+    endingStage.value = 'report';
+  } else {
+    deathStage.value = 'report';
+  }
+}
+
+function replayEndingStory(): void {
+  endingStage.value = 'summary';
+  endingStoryOpen.value = true;
+}
+
+async function submitEndingManifesto(text: string): Promise<string> {
+  const rep = snap.value?.ending?.report;
+  if (!props.token || !rep?.matchId) {
+    throw new Error('当前对局档案尚未就绪，请稍后在历史优胜榜填写。');
+  }
+  const res = await apiUpdateMatchManifesto(props.token, rep.matchId, text);
+  return res.manifesto;
+}
 
 const didSelfWin = computed(() => {
   const s = snap.value;
@@ -1227,6 +1398,11 @@ const logMinimized = ref(false);
 const zoomPct = ref(100);
 const audioMgr = new GameAudioManager();
 const audioState = audioMgr.state;
+watch(weatherQuality, (q) => {
+  if (snap.value) {
+    audioMgr.syncWeatherAmbience(snap.value.weatherId, snap.value.weatherExposure ?? getMapWeatherExposure(snap.value.mapId), q);
+  }
+});
 
 const NEO_DOCK_TABS: MenuTabId[] = ['equip', 'craft', 'teleport', 'skills', 'shop', 'team'];
 const systemMenuOpen = ref(false);
@@ -1235,6 +1411,10 @@ const menuTab = ref<MenuTabId>('equip');
 const lastNonTeleportTab = ref<MenuTabId>('equip');
 const hoveredEnemy = ref<ActorView | null>(null);
 const canvasHovered = ref(false);
+const cursorLocked = ref(false);
+let lockedMouseX = 0;
+let lockedMouseY = 0;
+let lastWheelSwitchMs = 0;
 const hideSystemCursorForReticle = computed(() => {
   return (
     canvasHovered.value &&
@@ -1490,47 +1670,61 @@ const dragGhostHint = computed<{ text: string; textClass: string; borderClass: s
       ? { text: cap.hint, textClass: 'text-[#98fb98]', borderClass: 'border-[#98fb98] bg-[#12261a]/95' }
       : { text: cap.hint, textClass: 'text-rose-300', borderClass: 'border-rose-500 bg-[#251015]/95' };
   }
+  if (tgt.kind === 'offhand') {
+    if (src.sourceKind === 'offhand') {
+      return { text: '副手武器槽（按 Q 一键与主手切换）', textClass: 'text-slate-300', borderClass: 'border-slate-400 bg-[#10141c]/95' };
+    }
+    if (!src.item.kind.startsWith('W')) {
+      return { text: '副手槽仅限武器放入', textClass: 'text-rose-300', borderClass: 'border-rose-500 bg-[#251015]/95' };
+    }
+    if (src.sourceKind === 'weapon') {
+      return { text: '松手交换主手与副手武器 [Q]', textClass: 'text-cyan-200', borderClass: 'border-cyan-400 bg-[#10212b]/95' };
+    }
+    return { text: '松手装备至 [Q/副] 副手武器槽', textClass: 'text-cyan-200', borderClass: 'border-cyan-400 bg-[#10212b]/95' };
+  }
   if (tgt.kind === 'bag' && tgt.slot) {
     const dst = bagItemAt(tgt.slot);
     if (src.sourceKind === 'bag' && src.fromSlot === tgt.slot) {
       return { text: '原槽位（拖到其它槽位合并或互换，拖到地图丢弃）', textClass: 'text-slate-300', borderClass: 'border-slate-400 bg-[#10141c]/95' };
     }
     if (!dst) {
-      if (src.sourceKind === 'weapon') {
-        return { text: `松手卸下主武器并放入空槽 [${tgt.slot}]`, textClass: 'text-[#98fb98]', borderClass: 'border-[#98fb98] bg-[#12261a]/95' };
+      if (src.sourceKind === 'weapon' || src.sourceKind === 'offhand') {
+        const label = src.sourceKind === 'offhand' ? '副手武器' : '主武器';
+        return { text: `松手卸下${label}并放入空槽 [${tgt.slot}]`, textClass: 'text-[#98fb98]', borderClass: 'border-[#98fb98] bg-[#12261a]/95' };
       }
-      const prefix = src.sourceKind === 'corpse' ? '读条摸取并' : '松手';
-      return { text: `${prefix}放入空槽 [${tgt.slot}]`, textClass: 'text-[#98fb98]', borderClass: 'border-[#98fb98] bg-[#12261a]/95' };
+      return { text: `松手放入空槽 [${tgt.slot}]`, textClass: 'text-[#98fb98]', borderClass: 'border-[#98fb98] bg-[#12261a]/95' };
     }
-    if (src.sourceKind === 'weapon') {
+    if (src.sourceKind === 'weapon' || src.sourceKind === 'offhand') {
+      const label = src.sourceKind === 'offhand' ? '副手武器' : '主武器';
       if (!dst.kind.startsWith('W')) {
-        return { text: '非武器无法与 [1] 主武器互换（请拖至空槽或武器槽）', textClass: 'text-rose-300', borderClass: 'border-rose-500 bg-[#251015]/95' };
+        return { text: `非武器无法与${label}互换（请拖至空槽或武器槽）`, textClass: 'text-rose-300', borderClass: 'border-rose-500 bg-[#251015]/95' };
       }
-      const wMerge = canMergeItemsPreview(dst, src.item, false);
-      if (wMerge.canMerge) {
-        return { text: `松手与 [${tgt.slot}] 同类武器合并`, textClass: 'text-[#98fb98]', borderClass: 'border-[#98fb98] bg-[#12261a]/95' };
+      if (src.sourceKind === 'weapon') {
+        const wMerge = canMergeItemsPreview(dst, src.item, false);
+        if (wMerge.canMerge) {
+          return { text: `松手与 [${tgt.slot}] 同类武器合并`, textClass: 'text-[#98fb98]', borderClass: 'border-[#98fb98] bg-[#12261a]/95' };
+        }
       }
-      return { text: `松手与 [${tgt.slot}] 主武器互换`, textClass: 'text-cyan-200', borderClass: 'border-cyan-400 bg-[#10212b]/95' };
+      return { text: `松手与 [${tgt.slot}] ${label}互换`, textClass: 'text-cyan-200', borderClass: 'border-cyan-400 bg-[#10212b]/95' };
     }
     const mergeInfo = canMergeItemsPreview(dst, src.item, true);
     if (mergeInfo.canMerge) {
-      const prefix = src.sourceKind === 'corpse' ? '读条摸取并' : '松手';
       if (mergeInfo.willTurnPoison) {
         return {
-          text: `${prefix}合并到 [${tgt.slot}]（⚠️ 混入毒物，数量 +${src.item.stack}）`,
+          text: `松手合并到 [${tgt.slot}]（⚠️ 混入毒物，数量 +${src.item.stack}）`,
           textClass: 'text-rose-200',
           borderClass: 'border-rose-400 bg-[#2a1216]/95',
         };
       }
       if (mergeInfo.anyPoison) {
         return {
-          text: `${prefix}合并到 [${tgt.slot}]（毒食数量 +${src.item.stack}）`,
+          text: `松手合并到 [${tgt.slot}]（毒食数量 +${src.item.stack}）`,
           textClass: 'text-amber-200',
           borderClass: 'border-amber-400 bg-[#261c0c]/95',
         };
       }
       return {
-        text: `${prefix}合并到 [${tgt.slot}]（数量 +${src.item.stack}）`,
+        text: `松手合并到 [${tgt.slot}]（数量 +${src.item.stack}）`,
         textClass: 'text-[#98fb98]',
         borderClass: 'border-[#98fb98] bg-[#12261a]/95',
       };
@@ -1541,12 +1735,15 @@ const dragGhostHint = computed<{ text: string; textClass: string; borderClass: s
     if (src.sourceKind === 'chest') {
       return { text: `松手替换 [${tgt.slot}]（原物放回箱内）`, textClass: 'text-amber-300', borderClass: 'border-amber-400 bg-[#261c0c]/95' };
     }
-    const prefix = src.sourceKind === 'corpse' ? '读条摸取并' : '松手';
-    return { text: `${prefix}替换 [${tgt.slot}]（原物掉在脚边）`, textClass: 'text-amber-300', borderClass: 'border-amber-400 bg-[#261c0c]/95' };
+    return { text: `松手替换 [${tgt.slot}]（原物掉在脚边）`, textClass: 'text-amber-300', borderClass: 'border-amber-400 bg-[#261c0c]/95' };
   }
-  if (tgt.kind === 'map' && (src.sourceKind === 'bag' || src.sourceKind === 'weapon')) {
+  if (tgt.kind === 'map' && (src.sourceKind === 'bag' || src.sourceKind === 'weapon' || src.sourceKind === 'offhand')) {
     return {
-      text: src.sourceKind === 'weapon' ? '松手将 [1] 主武器丢弃至角色脚边地面' : '松手丢弃至角色脚边地面',
+      text: src.sourceKind === 'weapon'
+        ? '松手将 [1] 主武器丢弃至角色脚边地面'
+        : src.sourceKind === 'offhand'
+          ? '松手将 [Q/副] 副手武器丢弃至角色脚边地面'
+          : '松手丢弃至角色脚边地面',
       textClass: 'text-rose-300',
       borderClass: 'border-rose-400 bg-[#2b1015]/95',
     };
@@ -1577,7 +1774,11 @@ watch(hideSystemCursorForReticle, (visible) => {
 watch(
   [systemMenuOpen, neoTeleportModalOpen, radarModalOpen, () => Boolean(pendingTargetItem.value), () => Boolean(deathNoteModal.value)],
   ([sys, tp, rad, tgt, dn]) => {
-    if (!sys && !tp && !rad && !tgt && !dn && hasLastMouse) {
+    if (sys || tp || rad || tgt || dn) {
+      exitCursorLock();
+      return;
+    }
+    if (hasLastMouse) {
       nextTick(() => {
         canvasHovered.value = isArenaCanvasTarget(document.elementFromPoint(lastMouseX, lastMouseY));
       });
@@ -1730,6 +1931,76 @@ function clickWeaponSwapHud(ev: Event): void {
   net.sendCommand('weapon_swap', { slot: 1 });
 }
 
+function clickCompoundSwitchHud(ev: Event): void {
+  blurTarget(ev);
+  net.sendCommand('compound_mode_switch', { delta: 1 });
+}
+
+function getArenaCanvasEl(): HTMLCanvasElement | null {
+  return canvasHost.value?.querySelector('canvas') ?? null;
+}
+
+function initLockedMouseCoords(): void {
+  const host = canvasHost.value;
+  if (!host) return;
+  const rect = host.getBoundingClientRect();
+  const minX = rect.left + 4;
+  const maxX = Math.max(minX, rect.right - 4);
+  const minY = rect.top + 4;
+  const maxY = Math.max(minY, rect.bottom - 4);
+  if (hasLastMouse) {
+    lockedMouseX = Math.max(minX, Math.min(maxX, lastMouseX));
+    lockedMouseY = Math.max(minY, Math.min(maxY, lastMouseY));
+  } else {
+    lockedMouseX = rect.left + rect.width * 0.5;
+    lockedMouseY = rect.top + rect.height * 0.5;
+  }
+}
+
+function exitCursorLock(): void {
+  const canvas = getArenaCanvasEl();
+  if (canvas && document.pointerLockElement === canvas) {
+    document.exitPointerLock?.();
+  }
+}
+
+function toggleCursorLock(): void {
+  const canvas = getArenaCanvasEl();
+  if (!canvas) return;
+  if (document.pointerLockElement === canvas) {
+    document.exitPointerLock?.();
+    return;
+  }
+  if (systemMenuOpen.value || neoTeleportModalOpen.value || radarModalOpen.value || pendingTargetItem.value || deathNoteModal.value) {
+    return;
+  }
+  initLockedMouseCoords();
+  try {
+    const res = canvas.requestPointerLock?.() as unknown as Promise<void> | undefined;
+    if (res && typeof res.catch === 'function') {
+      res.catch(() => { /* ignore user/browser pointer lock denial */ });
+    }
+  } catch {
+    /* ignore unsupported/denied pointer lock */
+  }
+}
+
+function onCursorLockBtnClick(ev: Event): void {
+  blurTarget(ev);
+  toggleCursorLock();
+}
+
+function onPointerLockChange(): void {
+  const canvas = getArenaCanvasEl();
+  const locked = Boolean(canvas && document.pointerLockElement === canvas);
+  cursorLocked.value = locked;
+  if (locked) {
+    initLockedMouseCoords();
+    canvasHovered.value = true;
+    updateAimFromPointer(lockedMouseX, lockedMouseY);
+  }
+}
+
 function clickQuickSwitch(ev: Event, skillId: string): void {
   blurTarget(ev);
   net.sendCommand('use_skill', { skillId });
@@ -1834,6 +2105,12 @@ function onLeaveRoom(): void {
   systemMenuOpen.value = false;
   net.explicitLeave();
   emit('exit-lobby');
+}
+
+function onViewWinners(): void {
+  systemMenuOpen.value = false;
+  net.explicitLeave();
+  emit('view-winners');
 }
 
 const keys = new Set<string>();
@@ -1970,6 +2247,10 @@ function hotbarSlotClass(slotNum: number): string {
 function handleDragCommit(src: DragSource, target: DropTarget): void {
   if (target.kind === 'weapon') {
     if (src.sourceKind === 'weapon') return;
+    if (src.sourceKind === 'offhand') {
+      net.sendCommand('swap_offhand');
+      return;
+    }
     const isWeapon = src.item.kind.startsWith('W');
     const isAmmo = src.item.kind.startsWith('GB');
     if (!isWeapon && !isAmmo) return;
@@ -1989,11 +2270,36 @@ function handleDragCommit(src: DragSource, target: DropTarget): void {
     return;
   }
 
+  if (target.kind === 'offhand') {
+    if (src.sourceKind === 'offhand') return;
+    if (src.sourceKind === 'weapon') {
+      net.sendCommand('swap_offhand');
+      return;
+    }
+    if (!src.item.kind.startsWith('W')) return;
+    if (src.sourceKind === 'bag' && src.fromSlot) {
+      net.sendCommand('swap_bag_slots', { fromSlot: src.fromSlot, toSlot: 8 });
+    } else if (src.sourceKind === 'ground' && src.itemId) {
+      net.sendCommand('pickup_item', { itemId: src.itemId, targetSlot: 8 });
+    } else if (src.sourceKind === 'chest' && src.chestId != null && src.chestItemIdx != null) {
+      net.sendCommand('loot_chest', { chestId: src.chestId, itemIdx: src.chestItemIdx, targetSlot: 8 });
+    } else if (src.sourceKind === 'corpse' && src.corpseId != null && src.corpseItemIdx != null) {
+      net.sendCommand('loot_corpse', { corpseId: src.corpseId, itemIdx: src.corpseItemIdx, targetSlot: 8 });
+    }
+    return;
+  }
+
   if (target.kind === 'bag' && target.slot) {
     if (src.sourceKind === 'weapon') {
       const dst = bagItemAt(target.slot);
       if (dst && !dst.kind.startsWith('W')) return;
       net.sendCommand('swap_bag_slots', { fromSlot: 1, toSlot: target.slot });
+      return;
+    }
+    if (src.sourceKind === 'offhand') {
+      const dst = bagItemAt(target.slot);
+      if (dst && !dst.kind.startsWith('W')) return;
+      net.sendCommand('swap_bag_slots', { fromSlot: 8, toSlot: target.slot });
       return;
     }
     if (src.sourceKind === 'ground' && src.itemId) {
@@ -2011,6 +2317,8 @@ function handleDragCommit(src: DragSource, target: DropTarget): void {
   if (target.kind === 'map') {
     if (src.sourceKind === 'weapon') {
       net.sendCommand('drop_slot', { slot: 1 });
+    } else if (src.sourceKind === 'offhand') {
+      net.sendCommand('drop_slot', { slot: 8 });
     } else if (src.sourceKind === 'bag' && src.fromSlot) {
       net.sendCommand('drop_slot', { slot: src.fromSlot });
     }
@@ -2373,6 +2681,15 @@ function onKeyDown(e: KeyboardEvent): void {
     if (code === 'KeyZ') triggerSkillSlot('Z');
     if (code === 'KeyX') triggerSkillSlot('X');
     if (code === 'KeyC') triggerSkillSlot('C');
+    if (code === 'KeyL' && !e.ctrlKey && !e.metaKey && !e.altKey) {
+      e.preventDefault();
+      toggleCursorLock();
+      return;
+    }
+    if (code === 'KeyQ' && !e.ctrlKey && !e.metaKey && !e.altKey) {
+      net.sendCommand('swap_offhand');
+      return;
+    }
     if (code === 'KeyR') net.sendCommand('reload');
     if (code === 'KeyF') handleInteractKey();
     if (code === 'KeyE' && activeClub.value?.active?.id) pendingActive = true;
@@ -2426,6 +2743,26 @@ function isArenaCanvasTarget(target: EventTarget | null): boolean {
 
 function onPointerMove(e: PointerEvent): void {
   shiftHeld = e.shiftKey;
+  if (cursorLocked.value) {
+    const host = canvasHost.value;
+    if (host) {
+      const rect = host.getBoundingClientRect();
+      const minX = rect.left + 4;
+      const maxX = Math.max(minX, rect.right - 4);
+      const minY = rect.top + 4;
+      const maxY = Math.max(minY, rect.bottom - 4);
+      lockedMouseX = Math.max(minX, Math.min(maxX, lockedMouseX + e.movementX));
+      lockedMouseY = Math.max(minY, Math.min(maxY, lockedMouseY + e.movementY));
+    }
+    canvasHovered.value = true;
+    updateAimFromPointer(lockedMouseX, lockedMouseY);
+    if (!systemMenuOpen.value && !dragState.active) {
+      hoveredEnemy.value = renderer.hitTestEnemyAtScreen(lockedMouseX, lockedMouseY);
+    } else {
+      hoveredEnemy.value = null;
+    }
+    return;
+  }
   canvasHovered.value = isArenaCanvasTarget(e.target);
   updateAimFromPointer(e.clientX, e.clientY);
   if (!systemMenuOpen.value && !dragState.active && canvasHovered.value) {
@@ -2448,18 +2785,20 @@ function isUiInteractionTarget(target: EventTarget | null): boolean {
 
 function onMouseDown(e: MouseEvent): void {
   if (systemMenuOpen.value || pendingTargetItem.value || isDragOrRecent()) return;
-  if (isUiInteractionTarget(e.target)) return;
+  if (!cursorLocked.value && isUiInteractionTarget(e.target)) return;
+  const px = cursorLocked.value ? lockedMouseX : e.clientX;
+  const py = cursorLocked.value ? lockedMouseY : e.clientY;
   const self = snap.value?.self;
   if (e.button === 0) {
     lmbHeld = true;
     holdSentTick = false;
     reverseAimLockUntilSend = false;
-    updateAimFromPointer(e.clientX, e.clientY);
+    updateAimFromPointer(px, py);
     if (!isReverseSlingshotWeapon(self) && !isChargeAttackWeapon(self)) {
       pendingAttack = true;
     }
   } else {
-    updateAimFromPointer(e.clientX, e.clientY);
+    updateAimFromPointer(px, py);
   }
   if (e.button === 2) {
     if (self && (self.weaponKey === 'WD' || (self.armedMines + self.pendingMines) > 0)) {
@@ -2480,10 +2819,12 @@ function onMouseUp(e: MouseEvent): void {
       reverseAimLockUntilSend = false;
       return;
     }
+    const px = cursorLocked.value ? lockedMouseX : e.clientX;
+    const py = cursorLocked.value ? lockedMouseY : e.clientY;
     const self = snap.value?.self;
     if (isReverseSlingshotWeapon(self)) {
       reverseAimLockUntilSend = true;
-      updateAimFromPointer(e.clientX, e.clientY);
+      updateAimFromPointer(px, py);
       if (!holdSentTick) {
         pendingAttack = true;
       }
@@ -2493,13 +2834,42 @@ function onMouseUp(e: MouseEvent): void {
         pendingAttack = true;
       }
       lmbHeld = false;
-      updateAimFromPointer(e.clientX, e.clientY);
+      updateAimFromPointer(px, py);
     }
   }
 }
 
+function onWheel(e: WheelEvent): void {
+  if (e.deltaY === 0 || !snap.value?.self.weaponAltKey) return;
+  if (
+    systemMenuOpen.value ||
+    neoTeleportModalOpen.value ||
+    radarModalOpen.value ||
+    pendingTargetItem.value ||
+    deathNoteModal.value ||
+    snap.value.matchPhase === 'ended'
+  ) {
+    return;
+  }
+  if (!cursorLocked.value) {
+    const el = e.target as HTMLElement | null;
+    if (el?.closest('[data-ui-panel="true"], input, textarea, select, .dts-panel, .neo-hud-frame')) {
+      return;
+    }
+  }
+  e.preventDefault();
+  const now = performance.now();
+  if (now - lastWheelSwitchMs < 90) return;
+  lastWheelSwitchMs = now;
+  net.sendCommand('compound_mode_switch', { delta: e.deltaY > 0 ? 1 : -1 });
+}
+
 function onContextMenu(e: MouseEvent): void {
-  if (isArenaCanvasTarget(e.target)) e.preventDefault();
+  const el = e.target as HTMLElement | null;
+  if (el && (el.tagName === 'INPUT' || el.tagName === 'TEXTAREA' || el.isContentEditable)) {
+    return;
+  }
+  e.preventDefault();
 }
 
 function onWindowResize(): void {
@@ -2564,7 +2934,9 @@ onMounted(async () => {
   window.addEventListener('pointermove', onPointerMove, { passive: true });
   window.addEventListener('mousedown', onMouseDown);
   window.addEventListener('mouseup', onMouseUp);
-  window.addEventListener('contextmenu', onContextMenu);
+  window.addEventListener('wheel', onWheel, { passive: false });
+  window.addEventListener('contextmenu', onContextMenu, { capture: true });
+  document.addEventListener('pointerlockchange', onPointerLockChange);
 
   net.connect(
     {
@@ -2627,20 +2999,38 @@ onMounted(async () => {
           radarModalOpen.value = true;
         }
         if (s.matchPhase === 'ended') {
+          deathStage.value = 'none';
           const endKey = `${s.endingType || 'ended'}:${(s.winnerNames || []).join(',')}`;
           if (shownEndingKey.value !== endKey) {
             shownEndingKey.value = endKey;
+            endingStage.value = 'summary';
             if ((s.ending?.pages?.length ?? 0) > 0) {
               endingStoryOpen.value = true;
+            } else if (s.ending?.isWinner && s.ending?.report) {
+              startEndingReportTransition();
             }
           }
-        } else if (shownEndingKey.value !== '') {
-          shownEndingKey.value = '';
-          endingStoryOpen.value = false;
+        } else {
+          if (shownEndingKey.value !== '') {
+            shownEndingKey.value = '';
+            endingStoryOpen.value = false;
+            endingStage.value = 'summary';
+          }
+          if (!s.self.alive) {
+            const deathKey = `${s.self.id}:${s.death?.stateCode || 0}:${s.death?.deathCause || ''}`;
+            if (shownDeathKey.value !== deathKey) {
+              shownDeathKey.value = deathKey;
+              deathStage.value = 'modal';
+            }
+          } else if (s.self.alive && shownDeathKey.value !== '') {
+            shownDeathKey.value = '';
+            deathStage.value = 'none';
+          }
         }
         predictor.reconcile(s);
         rollbackCount.value = predictor.rollbackCount;
         audioMgr.syncBooks(s.bgmBooks, s.bgmReason, s.mapId);
+        audioMgr.syncWeatherAmbience(s.weatherId, s.weatherExposure ?? getMapWeatherExposure(s.mapId), weatherQuality.value);
         for (const sp of s.soundPings ?? []) {
           if (!seenSoundPingIds.has(sp.id)) {
             seenSoundPingIds.add(sp.id);
@@ -2792,7 +3182,10 @@ onBeforeUnmount(() => {
   window.removeEventListener('pointermove', onPointerMove);
   window.removeEventListener('mousedown', onMouseDown);
   window.removeEventListener('mouseup', onMouseUp);
-  window.removeEventListener('contextmenu', onContextMenu);
+  window.removeEventListener('wheel', onWheel);
+  window.removeEventListener('contextmenu', onContextMenu, { capture: true });
+  document.removeEventListener('pointerlockchange', onPointerLockChange);
+  exitCursorLock();
   canvasResizeObserver?.disconnect();
   canvasResizeObserver = null;
   if (resizeRafId !== null) cancelAnimationFrame(resizeRafId);

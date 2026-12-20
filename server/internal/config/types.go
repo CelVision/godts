@@ -260,10 +260,11 @@ type MapSummaryEntry struct {
 }
 
 type MapDef struct {
-	ID       int         `json:"id"`
-	Name     string      `json:"name"`
-	Tag      string      `json:"tag,omitempty"`
-	Branches []MapBranch `json:"branches"`
+	ID           int                 `json:"id"`
+	Name         string              `json:"name"`
+	Tag          string              `json:"tag,omitempty"`
+	TemplatePool []TemplatePoolEntry `json:"templatePool,omitempty"`
+	Branches     []MapBranch         `json:"branches"`
 }
 
 type MapBranch struct {
@@ -353,6 +354,7 @@ type NpcDef struct {
 	Inventory     []ItemSpec       `json:"inventory,omitempty"`
 	Drops         []ItemSpec       `json:"drops,omitempty"`
 	ClubSkills    map[string]any   `json:"clubSkills,omitempty"`
+	Skills        []NpcSkillGrant  `json:"skills,omitempty"`
 	EvolveTo      string           `json:"evolveTo,omitempty"`
 	Probability   float64          `json:"probability,omitempty"`
 }
@@ -826,6 +828,7 @@ type TitleSpec struct {
 	Tooltip         string         `json:"tooltip,omitempty"`
 	Img             string         `json:"img,omitempty"`
 	EntryBonus      map[string]any `json:"entryBonus,omitempty"`
+	ExclusiveSkills []string       `json:"exclusiveSkills,omitempty"`
 }
 
 type TitlesFile struct {
@@ -877,6 +880,23 @@ type AchievementsFile struct {
 
 // --- Loaded GameData Container + Runtime Indexes ---
 
+type DeathReportComment struct {
+	Who  string `json:"who"` // "e" | "p"
+	Text string `json:"text"`
+}
+
+type DeathReportSpec struct {
+	Code      int                  `json:"code"`
+	Title     string               `json:"title"`
+	Narrative string               `json:"narrative"`
+	Comments  []DeathReportComment `json:"comments,omitempty"`
+}
+
+type DeathReportsFile struct {
+	Version string                      `json:"version"`
+	Entries map[string]*DeathReportSpec `json:"entries"`
+}
+
 type GameData struct {
 	DataDir         string `json:"-"`
 	CatalogLoaded   bool
@@ -887,32 +907,39 @@ type GameData struct {
 	WhereUsed       map[string][]ItemUsageRef
 	Health          CatalogHealthReport
 
-	MapIndex         MapIndex
-	Maps             []MapDef
-	MapsByID         map[int]*MapDef
-	NPCs             NpcCatalog
-	NPCsByID         map[int]*NpcDef
-	AITemplates      AITemplateCatalog
-	SpawnRules       SpawnRules
-	Recipes          RecipesCatalog
-	Shops            ShopCatalog
-	LootPools        LootPoolsCatalog
-	SpecialCraft     SpecialCraftCatalog
-	SetItems         SetItemsCatalog
-	Audio            AudioCatalog
-	CombatMath       CombatMath
-	Weapons          WeaponActionsCatalog
-	Clubs            ClubsBase6Catalog
-	ClubsByID        map[int]*ClubSpec
-	ClubSkillsByID   map[int]map[string]*ClubTreeSkill
-	Items            ItemsBehaviorCatalog
-	Dialogues        DialoguesFile
-	NpcChatByKey     map[string]*NpcChatProfile
-	Titles           TitlesFile
-	TitlesByID       map[int]*TitleSpec
-	TitlesByName     map[string]*TitleSpec
-	Achievements     AchievementsFile
-	AchievementsByID map[int]*AchievementSpec
+	MapIndex           MapIndex
+	Maps               []MapDef
+	MapsByID           map[int]*MapDef
+	MapTemplates       []*MapTemplate
+	MapTemplatesByID   map[string]*MapTemplate
+	MapTemplatesLoaded bool
+	NPCs               NpcCatalog
+	NPCsByID           map[int]*NpcDef
+	AITemplates        AITemplateCatalog
+	SpawnRules         SpawnRules
+	Recipes            RecipesCatalog
+	Shops              ShopCatalog
+	LootPools          LootPoolsCatalog
+	SpecialCraft       SpecialCraftCatalog
+	SetItems           SetItemsCatalog
+	Audio              AudioCatalog
+	CombatMath         CombatMath
+	Weapons            WeaponActionsCatalog
+	Clubs              ClubsBase6Catalog
+	ClubsByID          map[int]*ClubSpec
+	ClubSkillsByID     map[int]map[string]*ClubTreeSkill
+	Skills             SkillCatalog
+	SkillsByID         map[string]*SkillModuleDef
+	Items              ItemsBehaviorCatalog
+	Dialogues          DialoguesFile
+	DeathReports       DeathReportsFile
+	DeathReportsByID   map[int]*DeathReportSpec
+	NpcChatByKey       map[string]*NpcChatProfile
+	Titles             TitlesFile
+	TitlesByID         map[int]*TitleSpec
+	TitlesByName       map[string]*TitleSpec
+	Achievements       AchievementsFile
+	AchievementsByID   map[int]*AchievementSpec
 }
 
 // NewItem instantiates a deep-cloned runtime ItemSpec from the central catalog by templateId.

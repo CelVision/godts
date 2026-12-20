@@ -1,0 +1,412 @@
+{
+  "templateId": "m06_scarlet_manor",
+  "slotId": 6,
+  "branchId": 1,
+  "name": "红魔馆",
+  "description": "坐落于雾之湖湖畔的洋馆。建筑内阴暗逼仄，大雾弥漫，是恶魔居住的地方。\n自动防御系统还在忠实地工作着，看来需要随时保持警惕。",
+  "tag": "equip",
+  "bg": "6",
+  "thumbnail": "location/6.jpg",
+  "biomeId": "shrine_eastern",
+  "isIndoor": true,
+  "weatherExposure": 0.22,
+  "_needsAuthoring": true,
+  "spatial": {
+    "width": 90,
+    "height": 90,
+    "landmarks": [
+      {
+        "name": "红魔馆中心",
+        "kind": "zone_center",
+        "x": 45,
+        "y": 45
+      }
+    ],
+    "chestPoints": [
+      {
+        "x": 22,
+        "y": 22
+      },
+      {
+        "x": 68,
+        "y": 68
+      }
+    ],
+    "obstacles": [
+      {
+        "id": "m6_b1_shrine_main_n",
+        "kind": "wall",
+        "style": "shrine_wall",
+        "x": 31,
+        "y": 9,
+        "w": 28,
+        "h": 1
+      },
+      {
+        "id": "m6_b1_shrine_main_sw",
+        "kind": "wall",
+        "style": "shrine_wall",
+        "x": 31,
+        "y": 23,
+        "w": 11.6,
+        "h": 1
+      },
+      {
+        "id": "m6_b1_shrine_main_se",
+        "kind": "wall",
+        "style": "shrine_wall",
+        "x": 47.4,
+        "y": 23,
+        "w": 11.6,
+        "h": 1
+      },
+      {
+        "id": "m6_b1_shrine_main_wn",
+        "kind": "wall",
+        "style": "shrine_wall",
+        "x": 31,
+        "y": 10,
+        "w": 1,
+        "h": 4.1
+      },
+      {
+        "id": "m6_b1_shrine_main_ws",
+        "kind": "wall",
+        "style": "shrine_wall",
+        "x": 31,
+        "y": 18.9,
+        "w": 1,
+        "h": 4.1
+      },
+      {
+        "id": "m6_b1_shrine_main_en",
+        "kind": "wall",
+        "style": "shrine_wall",
+        "x": 58,
+        "y": 10,
+        "w": 1,
+        "h": 4.1
+      },
+      {
+        "id": "m6_b1_shrine_main_es",
+        "kind": "wall",
+        "style": "shrine_wall",
+        "x": 58,
+        "y": 18.9,
+        "w": 1,
+        "h": 4.1
+      },
+      {
+        "id": "m6_b1_shrine_altar",
+        "kind": "cover",
+        "style": "shrine_pillar",
+        "x": 43,
+        "y": 13.5,
+        "w": 4,
+        "h": 2.4
+      },
+      {
+        "id": "m6_b1_lantern_nw",
+        "kind": "pillar",
+        "style": "shrine_pillar",
+        "x": 33,
+        "y": 28,
+        "w": 2.4,
+        "h": 2.4
+      },
+      {
+        "id": "m6_b1_lantern_ne",
+        "kind": "pillar",
+        "style": "shrine_pillar",
+        "x": 54.6,
+        "y": 28,
+        "w": 2.4,
+        "h": 2.4
+      },
+      {
+        "id": "m6_b1_lantern_sw",
+        "kind": "pillar",
+        "style": "shrine_pillar",
+        "x": 33,
+        "y": 58,
+        "w": 2.4,
+        "h": 2.4
+      },
+      {
+        "id": "m6_b1_lantern_se",
+        "kind": "pillar",
+        "style": "shrine_pillar",
+        "x": 54.6,
+        "y": 58,
+        "w": 2.4,
+        "h": 2.4
+      },
+      {
+        "id": "m6_b1_kagura_e_nw",
+        "kind": "wall",
+        "style": "shrine_wall",
+        "x": 64,
+        "y": 62,
+        "w": 5.3,
+        "h": 1
+      },
+      {
+        "id": "m6_b1_kagura_e_ne",
+        "kind": "wall",
+        "style": "shrine_wall",
+        "x": 72.7,
+        "y": 62,
+        "w": 5.3,
+        "h": 1
+      },
+      {
+        "id": "m6_b1_kagura_e_s",
+        "kind": "wall",
+        "style": "shrine_wall",
+        "x": 64,
+        "y": 74,
+        "w": 14,
+        "h": 1
+      },
+      {
+        "id": "m6_b1_kagura_e_wn",
+        "kind": "wall",
+        "style": "shrine_wall",
+        "x": 64,
+        "y": 63,
+        "w": 1,
+        "h": 3.8
+      },
+      {
+        "id": "m6_b1_kagura_e_ws",
+        "kind": "wall",
+        "style": "shrine_wall",
+        "x": 64,
+        "y": 70.2,
+        "w": 1,
+        "h": 3.8
+      },
+      {
+        "id": "m6_b1_kagura_e_e",
+        "kind": "wall",
+        "style": "shrine_wall",
+        "x": 77,
+        "y": 63,
+        "w": 1,
+        "h": 11
+      },
+      {
+        "id": "m6_b1_tree_nw",
+        "kind": "tree",
+        "style": "sakura",
+        "x": 14,
+        "y": 16,
+        "w": 3.4,
+        "h": 3.4
+      },
+      {
+        "id": "m6_b1_tree_ne",
+        "kind": "tree",
+        "style": "sakura",
+        "x": 72,
+        "y": 16,
+        "w": 3.4,
+        "h": 3.4
+      }
+    ],
+    "bushes": [
+      {
+        "id": "m6_b1_bush_w",
+        "kind": "bush",
+        "x": 12,
+        "y": 42,
+        "w": 4.8,
+        "h": 6.2
+      },
+      {
+        "id": "m6_b1_bush_e",
+        "kind": "bush",
+        "x": 73.2,
+        "y": 42,
+        "w": 4.8,
+        "h": 6.2
+      },
+      {
+        "id": "m6_b1_bush_nw",
+        "kind": "bush",
+        "x": 18,
+        "y": 28,
+        "w": 5.5,
+        "h": 4.5
+      },
+      {
+        "id": "m6_b1_bush_ne",
+        "kind": "bush",
+        "x": 66,
+        "y": 28,
+        "w": 5.5,
+        "h": 4.5
+      },
+      {
+        "id": "m6_b1_bush_s",
+        "kind": "bush",
+        "x": 42,
+        "y": 74,
+        "w": 6,
+        "h": 4.5
+      }
+    ],
+    "scenery": [
+      {
+        "id": "m6_b1_approach_ns",
+        "kind": "floor_stone",
+        "style": "shrine_path",
+        "label": "参道",
+        "x": 41,
+        "y": 8,
+        "w": 8,
+        "h": 74
+      },
+      {
+        "id": "m6_b1_plaza",
+        "kind": "plaza",
+        "style": "shrine",
+        "label": "神社前庭",
+        "x": 35,
+        "y": 35,
+        "w": 20,
+        "h": 20
+      },
+      {
+        "id": "m6_b1_torii_s",
+        "kind": "torii_gate",
+        "style": "vermilion",
+        "label": "大鸟居",
+        "x": 39,
+        "y": 57,
+        "w": 12,
+        "h": 2.4
+      },
+      {
+        "id": "m6_b1_pond_sw",
+        "kind": "water_pond",
+        "style": "koi",
+        "label": "御手洗池",
+        "x": 14,
+        "y": 62,
+        "w": 13,
+        "h": 10
+      },
+      {
+        "id": "m6_b1_shrine_main_floor",
+        "kind": "floor_shrine",
+        "style": "shrine",
+        "label": "本殿",
+        "x": 31,
+        "y": 9,
+        "w": 28,
+        "h": 15
+      },
+      {
+        "id": "m6_b1_kagura_e_floor",
+        "kind": "floor_wood",
+        "style": "shrine",
+        "label": "神乐殿",
+        "x": 64,
+        "y": 62,
+        "w": 14,
+        "h": 13
+      }
+    ]
+  },
+  "itemSpawns": [
+    {
+      "areaStage": 0,
+      "count": 3,
+      "spawnTier": "ground",
+      "item": {
+        "templateId": "con_hs_f397220a"
+      }
+    },
+    {
+      "areaStage": 1,
+      "count": 3,
+      "spawnTier": "ground",
+      "item": {
+        "templateId": "con_hs_f397220a"
+      }
+    },
+    {
+      "areaStage": 2,
+      "count": 3,
+      "spawnTier": "ground",
+      "item": {
+        "templateId": "con_hs_f397220a"
+      }
+    },
+    {
+      "areaStage": 0,
+      "count": 5,
+      "spawnTier": "ground",
+      "item": {
+        "templateId": "wep_wk_7dbb1188"
+      }
+    },
+    {
+      "areaStage": 0,
+      "count": 1,
+      "spawnTier": "ground",
+      "item": {
+        "templateId": "wep_wk_6762d3de"
+      }
+    },
+    {
+      "areaStage": 0,
+      "count": 8,
+      "spawnTier": "ground",
+      "item": {
+        "templateId": "wep_wc_0f046892"
+      }
+    },
+    {
+      "areaStage": 0,
+      "count": 10,
+      "spawnTier": "ground",
+      "item": {
+        "templateId": "trp_to_c192c204"
+      }
+    },
+    {
+      "areaStage": 1,
+      "count": 10,
+      "spawnTier": "ground",
+      "item": {
+        "templateId": "trp_to_c9c79592"
+      }
+    },
+    {
+      "areaStage": 2,
+      "count": 10,
+      "spawnTier": "ground",
+      "item": {
+        "templateId": "trp_to_56785ab5"
+      }
+    },
+    {
+      "areaStage": 0,
+      "count": 10,
+      "spawnTier": "ground",
+      "item": {
+        "templateId": "itm_x_3c1eca1f"
+      }
+    },
+    {
+      "areaStage": 0,
+      "count": 5,
+      "spawnTier": "ground",
+      "item": {
+        "templateId": "con_hb_01f4aa90"
+      }
+    }
+  ]
+}

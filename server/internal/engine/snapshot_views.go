@@ -124,11 +124,24 @@ func (w *SimWorld) toActorViewFor(viewer, a *Actor, isSelf bool) protocol.ActorV
 		)
 	}
 	interactive := a.NPC != nil && a.NPC.Interactive
+	defCounterFlags := JudgeArmorFlagsForCounterplay(a.IsBot && a.NpcType == 92, a.Equipment)
+	barrierMask := JudgeCollectBarrierMask(defCounterFlags, a.BarrierBroken)
+	var barrierHeatPct float64
+	if barrierMask != 0 && a.BarrierHeatPct > 0 {
+		barrierHeatPct = clampFloat(a.BarrierHeatPct/100.0, 0, 1)
+	}
+	allEquipFlags := collectFlagsFromSlots(a.Equipment, []string{"weapon", "body", "head", "arm", "foot", "accessory"})
+	drainAuraMask := JudgeCollectDrainAuraMask(allEquipFlags)
 
+	activeTitleID := 0
+	if a.Player != nil {
+		activeTitleID = a.Player.ActiveTitleID
+	}
 	view := protocol.ActorView{
 		ID:                a.ID,
 		Name:              npcDisplayName(a),
 		ActiveTitle:       activeTitle,
+		ActiveTitleID:     activeTitleID,
 		ActiveTitleCss:    activeTitleCss,
 		IsBot:             a.IsBot,
 		Tier:              tier,
@@ -148,6 +161,8 @@ func (w *SimWorld) toActorViewFor(viewer, a *Actor, isSelf bool) protocol.ActorV
 		WeaponKey:         wepKey,
 		WeaponClass:       prof.WeaponClass,
 		WeaponName:        wepName,
+		WeaponModeIdx:     a.WeaponModeIdx,
+		WeaponAltKey:      w.compoundAltWeaponKeyLocked(a),
 		WeaponMatched:     matched,
 		Stance:            stanceOrder[a.StanceIdx],
 		X:                 a.X,
@@ -188,6 +203,9 @@ func (w *SimWorld) toActorViewFor(viewer, a *Actor, isSelf bool) protocol.ActorV
 		Stunned:           a.StunLeft > 0,
 		Slowed:            a.SlowLeft > 0 || strings.Contains(a.Ailments, "i"),
 		ShieldFlashLeft:   a.ShieldFlashLeft,
+		BarrierMask:       barrierMask,
+		BarrierHeatPct:    barrierHeatPct,
+		DrainAuraMask:     drainAuraMask,
 		UnbrokenTalent:    a.UnbrokenTalent,
 		AimingThrow:       a.IsAimingThrow,
 		AimDistM:          a.AimDistM,
@@ -205,8 +223,8 @@ func (w *SimWorld) toActorViewFor(viewer, a *Actor, isSelf bool) protocol.ActorV
 		view.MaxHP = a.MaxHP
 		view.SP = a.SP
 		view.MaxSP = a.MaxSP
-		view.Att = w.effectiveAtt(a)
-		view.Def = w.effectiveDef(a)
+		view.Att = maxInt(1, int(math.Round(w.computeBaseAttackForCombat(a, wepEff, wepKey, view.GunButtReady))))
+		view.Def = maxInt(0, int(math.Round(w.computeBaseDefForCombat(a, false))))
 		view.BaseAtt = a.BaseAtt
 		view.BaseDef = a.BaseDef
 		view.SS = a.SS
@@ -232,8 +250,25 @@ func (w *SimWorld) toActorViewFor(viewer, a *Actor, isSelf bool) protocol.ActorV
 		view.WeaponStack = wepStack
 		view.WeaponMaxStack = resolveItemMaxStack(w.gd, selfWep)
 		view.WeaponFlags = wepFlags
+		if a.Equipment != nil {
+			if off := a.Equipment["offhand"]; off != nil && off.Name != "" && off.Kind != "WN" {
+				ensureItemCompiled(off)
+				view.OffhandKey = off.Kind
+				view.OffhandName = off.Name
+				view.OffhandClass = weaponClassForItem(off)
+				view.OffhandEffect = off.Effect
+				view.OffhandStack = off.Stack
+				view.OffhandMaxStack = resolveItemMaxStack(w.gd, off)
+				if len(off.Flags) > 0 {
+					view.OffhandFlags = append([]string(nil), off.Flags...)
+				}
+			}
+		}
 		view.Proficiencies = a.Proficiencies
 		view.SkillLevels = a.SkillLevels
+		if a.Skills != nil && len(a.Skills.GrantedList) > 0 {
+			view.GrantedSkills = append([]string(nil), a.Skills.GrantedList...)
+		}
 		view.ArmedSkillID = a.ArmedSkillID
 		if len(a.SkillCDs) > 0 {
 			view.SkillCDs = make(map[string]float64, len(a.SkillCDs))
@@ -285,7 +320,7 @@ func (w *SimWorld) toActorViewFor(viewer, a *Actor, isSelf bool) protocol.ActorV
 		if z := w.zones[a.MapID]; z != nil {
 			view.InShopMap = z.Meta.IsShop
 		}
-		for _, slot := range []string{"weapon", "body", "head", "arm", "foot", "accessory"} {
+		for _, slot := range []string{"weapon", "offhand", "body", "head", "arm", "foot", "accessory"} {
 			if eq := a.Equipment[slot]; eq != nil {
 				ensureItemCompiled(eq)
 				view.Equipment = append(view.Equipment, protocol.EquipSlotView{

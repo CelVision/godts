@@ -60,7 +60,11 @@ func (w *SimWorld) pickNpcWeapon(def *config.NpcDef) (config.ItemSpec, int) {
 }
 
 func (w *SimWorld) buildNpcEquipmentAndInventory(def *config.NpcDef) (map[string]*config.ItemSpec, []config.ItemSpec, int) {
-	wep, clubID := w.pickNpcWeapon(def)
+	wep, _ := w.pickNpcWeapon(def)
+	clubID := 0
+	if def != nil {
+		clubID = def.Club
+	}
 	eq := map[string]*config.ItemSpec{
 		"weapon": &wep,
 	}
@@ -135,119 +139,121 @@ func (w *SimWorld) spawnNpcFromDef(mapID int, def *config.NpcDef, x, y float64) 
 	defStat := 14
 	evolved := false
 
+	applyDefStats := func(fallbackHP, fallbackAtt, fallbackDef int) {
+		hp, att, defStat = fallbackHP, fallbackAtt, fallbackDef
+		if def.Stats.MaxHP > 0 {
+			hp = def.Stats.MaxHP
+		}
+		if def.Stats.Att > 0 {
+			att = def.Stats.Att
+		}
+		if def.Stats.Def > 0 {
+			defStat = def.Stats.Def
+		}
+	}
+
 	switch def.TypeID {
-	case 90, 91: // 各路党派 (0禁杂兵)
+	case 90, 91: // 各路党派 (0禁杂兵): restored original npcs.json base stats
 		tier = "minion"
 		radius = 0.48
 		speedMult = 1.0 / 3.0
-		hp = 220
-		att = 26
-		defStat = 14
-	case 92: // 种火 (0禁哨兵小怪)
-		// TODO(#22): restore legacy 17 HP / 99999 DEF + overheat nullify grind once Issue #22 lands.
+		applyDefStats(550, 120, 160)
+	case 92: // 种火 (0禁哨兵小怪): restored legacy 17 HP / 99999 DEF with B/b overheat barrier grind
 		tier = "minion"
 		radius = 0.45
 		speedMult = 1.0 / 3.0
-		hp = 130
-		att = 22
-		defStat = 24
-	case 2: // 全息幻象 (1禁)
+		applyDefStats(17, 27, 99999)
+	case 2: // 全息幻象 (1禁): restored original npcs.json base stats
 		tier = "hologram"
 		radius = 0.62
 		speedMult = 0.5
-		hp = 480
-		att = 40
-		defStat = 28
-	case 13: // 循环使者 / 妖精幻象 (1禁)
+		applyDefStats(2800, 750, 550)
+	case 13: // 循环使者 / 妖精幻象 (1禁): restored original npcs.json base stats
 		tier = "hologram"
 		radius = 0.62
 		speedMult = 0.5
-		hp = 600
-		att = 44
-		defStat = 32
-	case 11: // 真职人 (1禁)
+		applyDefStats(480000, 400, 400)
+	case 11: // 真职人 (1禁): restored original npcs.json base stats (incl. mascot 便当盒)
 		tier = "artisan"
 		radius = 0.55
 		speedMult = 0.5
-		hp = 680
-		att = 50
-		defStat = 36
 		if def.Name == "便当盒" {
-			hp = 1600
-			att = 18
-			defStat = 80
+			applyDefStats(8888888, 88, 88888)
+		} else {
+			applyDefStats(2888, 88, 88)
 		}
-	case 5: // 杏仁豆腐 (2禁)
+	case 5: // 杏仁豆腐 (2禁): restored original npcs.json base stats
 		tier = "artisan"
 		radius = 0.62
 		speedMult = 2.0 / 3.0
-		hp = 920
-		att = 62
-		defStat = 45
-	case 6: // 黑幕 Acg_Xilin (2禁)
+		applyDefStats(3333, 333, 333)
+	case 6: // 黑幕 Acg_Xilin (2禁): restored original npcs.json base stats
 		tier = "boss"
 		radius = 0.68
 		speedMult = 2.0 / 3.0
-		hp = 1350
-		att = 68
-		defStat = 50
-	case 14: // 数据碎片 三女主 (2禁, 支持二阶段进化)
+		applyDefStats(8888, 400, 777)
+	case 14: // 数据碎片 三女主 (2禁, 支持二阶段进化): restored original npcs.json base stats
 		tier = "boss"
 		radius = 0.66
 		isPhase2 := def.Name == "守卫者 静流" || def.Name == "战斗模式 梦美" || def.Name == "本气（？） 叶留佳"
 		if isPhase2 {
 			speedMult = 1.0
-			hp = 1280
-			att = 72
-			defStat = 52
+			applyDefStats(2200, 1470, 830)
 			evolved = true
 		} else {
 			speedMult = 0.50
-			hp = 760
-			att = 52
-			defStat = 38
+			applyDefStats(2800, 75, 75)
 		}
 	case 15: // 抹杀使徒 【SANMA_TK】
 		tier = "boss"
 		radius = 0.62
 		speedMult = 0.85
-		if def.Stats.MaxHP > 0 {
-			hp = def.Stats.MaxHP
+		applyDefStats(900, 900, 400)
+	case 1: // 红暮 (自动托管 / 真身 2D 动作预算缩放 E-14)
+		tier = "boss"
+		radius = 0.70
+		speedMult = 0.80
+		if def.Name == "红暮-自动托管" {
+			hp = 2600
+			att = 74
+			defStat = 58
 		} else {
-			hp = 900
+			hp = 4800
+			att = 95
+			defStat = 78
 		}
-		if def.Stats.Att > 0 {
-			att = def.Stats.Att
+	case 7: // 幻影执行官 (解锁收尾小 Boss 2D 预算缩放 E-14)
+		tier = "boss"
+		radius = 0.68
+		speedMult = 0.72
+		hp = 2200
+		att = 78
+		defStat = 62
+	case 19: // 参战者 真·红暮 / 真·蓝凝
+		tier = "boss"
+		radius = 0.70
+		speedMult = 0.82
+		if def.Name == "红暮" {
+			hp = 4200
+			att = 92
+			defStat = 72
 		} else {
-			att = 900
+			hp = maxInt(6000, def.Stats.MaxHP)
+			att = maxInt(95, def.Stats.Att)
+			defStat = maxInt(80, def.Stats.Def)
 		}
-		if def.Stats.Def > 0 {
-			defStat = def.Stats.Def
-		} else {
-			defStat = 400
-		}
-	case 99: // 迷之搬运工 (3禁+补给)
+	case 99: // 迷之搬运工 (3禁+补给): restored original npcs.json base stats
 		tier = "artisan"
 		radius = 0.54
 		speedMult = 1.0
-		hp = 360
-		att = 20
-		defStat = 18
+		applyDefStats(520, 80, 233)
 	default:
 		if def.TypeID == 1 || def.TypeID == 4 || def.TypeID == 7 || def.TypeID == 9 || def.TypeID == 12 || def.TypeID == 19 || def.TypeID == 88 {
 			tier = "boss"
 		} else if def.AIProfile.Tier != "" {
 			tier = def.AIProfile.Tier
 		}
-		if def.Stats.MaxHP > 0 {
-			hp = def.Stats.MaxHP
-		}
-		if def.Stats.Att > 0 {
-			att = def.Stats.Att
-		}
-		if def.Stats.Def > 0 {
-			defStat = def.Stats.Def
-		}
+		applyDefStats(hp, att, defStat)
 		if tier == "boss" {
 			radius = 0.70
 			speedMult = 0.85
@@ -350,6 +356,7 @@ func (w *SimWorld) spawnNpcFromDef(mapID int, def *config.NpcDef, x, y float64) 
 		BotStrafeTimer: initStrafeTimer,
 	}
 	w.initSpecialNpcRuntimeLocked(a)
+	w.AssembleNpcSkillsLocked(a, def, prof)
 	w.syncActorGunStateLocked(a)
 	w.actors[id] = a
 	w.zoneIndexDirty = true
@@ -487,12 +494,21 @@ func (w *SimWorld) spawnInitialWaveLegacy() {
 		if z == nil {
 			continue
 		}
-		mDef := w.gd.MapsByID[mid]
-		if mDef == nil || z.Meta.BranchIdx < 0 || z.Meta.BranchIdx >= len(mDef.Branches) {
-			continue
+		var npcSpawns map[int]int
+		if w.gd.MapTemplatesLoaded {
+			tmpl := w.gd.MapTemplatesByID[z.Meta.TemplateID]
+			if tmpl == nil {
+				continue
+			}
+			npcSpawns = tmpl.NPCSpawns
+		} else {
+			mDef := w.gd.MapsByID[mid]
+			if mDef == nil || z.Meta.BranchIdx < 0 || z.Meta.BranchIdx >= len(mDef.Branches) {
+				continue
+			}
+			npcSpawns = mDef.Branches[z.Meta.BranchIdx].NPCSpawns
 		}
-		br := mDef.Branches[z.Meta.BranchIdx]
-		for typeID, count := range br.NPCSpawns {
+		for typeID, count := range npcSpawns {
 			if typeID == 92 || count <= 0 {
 				continue
 			}
@@ -540,7 +556,13 @@ func (w *SimWorld) spawnInitialWaveLegacy() {
 			continue
 		}
 		avoidDeep := isHiddingNpcType(rule.TypeID)
-		for i := 0; i < rule.Num; i++ {
+		spawnNum := rule.Num
+		if rule.TypeID == 90 {
+			if scale := JudgeModeDensityScale(w.Mode, len(w.zones)); scale < 1.0 {
+				spawnNum = maxInt(1, int(math.Round(float64(spawnNum)*scale)))
+			}
+		}
+		for i := 0; i < spawnNum; i++ {
 			def := pool[i%len(pool)]
 			var targetMid int
 			switch rule.TargetMode {

@@ -1,10 +1,10 @@
 <template>
   <Teleport to="body">
     <div
-      v-if="open && pages.length > 0"
+      v-if="open && activePages.length > 0"
       data-ui-panel="true"
       class="fixed inset-0 z-[60] bg-black/82 backdrop-blur-[2px] flex items-center justify-center p-4"
-      @click.self="closeModal"
+      @click.self="allowBackdropClose && closeModal(false)"
     >
       <div
         class="w-full max-w-[760px] max-h-[88vh] flex flex-col border rounded-sm shadow-2xl overflow-hidden"
@@ -21,23 +21,39 @@
           <div class="flex items-center gap-2 min-w-0">
             <span
               class="text-xs px-1.5 py-0.5 rounded-xs font-mono font-bold border"
-              :class="isWinner
-                ? 'bg-emerald-500/20 border-emerald-400/60 text-[#98fb98]'
-                : 'bg-rose-500/20 border-rose-400/50 text-rose-300'"
+              :class="badgeToneClass"
             >
-              {{ badgeText }}
+              {{ resolvedBadgeText }}
             </span>
             <span class="font-bold text-sm truncate">
-              {{ currentPage?.title || '终局剧情演出' }}
+              {{ currentPage?.title || fallbackTitle }}
             </span>
           </div>
 
-          <div class="flex items-center gap-2 text-xs">
-            <span v-if="winnerNames && winnerNames.length > 0" class="text-amber-300 text-[11px] font-bold">
+          <div class="flex items-center gap-1.5 text-xs">
+            <template v-if="hasAltScript">
+              <button
+                type="button"
+                class="dts-btn !py-0.5 !px-2 text-[11px]"
+                :class="{ active: scriptKind === 'primary' }"
+                @click="switchScript('primary')"
+              >
+                {{ primaryScriptLabel }}
+              </button>
+              <button
+                type="button"
+                class="dts-btn !py-0.5 !px-2 text-[11px]"
+                :class="{ active: scriptKind === 'alt' }"
+                @click="switchScript('alt')"
+              >
+                {{ altScriptLabel }}
+              </button>
+            </template>
+            <span v-else-if="winnerNames && winnerNames.length > 0" class="text-amber-300 text-[11px] font-bold">
               胜者：{{ winnerNames.join('、') }}
             </span>
             <span class="font-mono text-[11px] text-slate-400">
-              {{ pageIdx + 1 }} / {{ pages.length }}
+              {{ pageIdx + 1 }} / {{ activePages.length }}
             </span>
           </div>
         </div>
@@ -51,19 +67,19 @@
           <div
             v-if="currentPage?.bannerTitle || currentPage?.bannerSubtitle"
             class="py-3 px-4 text-center border rounded-xs space-y-1"
-            :class="isWinner ? 'border-emerald-400/50 bg-emerald-950/25' : 'border-rose-500/45 bg-rose-950/25'"
+            :class="bannerToneClass"
           >
             <div
               v-if="currentPage.bannerTitle"
               class="text-xs font-mono tracking-widest"
-              :class="isWinner ? 'text-[#98fb98]' : 'text-rose-300'"
+              :class="bannerTitleClass"
             >
               {{ currentPage.bannerTitle }}
             </div>
             <div
               v-if="currentPage.bannerSubtitle"
               class="text-2xl font-black tracking-[0.24em]"
-              :class="isWinner ? 'text-emerald-300' : 'text-rose-400'"
+              :class="bannerSubtitleClass"
             >
               {{ currentPage.bannerSubtitle }}
             </div>
@@ -72,7 +88,8 @@
           <div v-if="currentPage?.image" class="flex justify-center">
             <img
               :src="currentPage.image"
-              alt="ending cg"
+              :alt="currentPage.title || '剧情插画'"
+              loading="lazy"
               class="max-h-60 w-auto max-w-full object-contain border border-[#3c4558] bg-[#070a10] rounded-xs"
             />
           </div>
@@ -114,6 +131,10 @@
           :class="isNeoUi ? 'bg-[#0d1624] border-teal-400/25' : 'bg-[#181f2c] border-[#3c4558]'"
         >
           <div class="flex items-center gap-3 text-[11px] text-slate-400">
+            <label v-if="allowDontShow && skipStorageKey" class="inline-flex items-center gap-1.5 cursor-pointer select-none">
+              <input v-model="dontShowAgain" type="checkbox" class="accent-teal-400" />
+              <span>下次直接入场</span>
+            </label>
             <button
               type="button"
               class="dts-btn !py-0.5 !px-2 text-[11px]"
@@ -122,7 +143,7 @@
             >
               {{ autoPlay ? '自动播放: 开' : '自动播放: 关' }}
             </button>
-            <span class="hidden sm:inline text-slate-500">点击弹窗外区域可跳过</span>
+            <span v-if="allowBackdropClose" class="hidden sm:inline text-slate-500">点击弹窗外区域可跳过</span>
           </div>
 
           <div class="flex items-center gap-2">
@@ -135,7 +156,7 @@
               上一页 [←]
             </button>
             <button
-              v-if="pageIdx < pages.length - 1"
+              v-if="pageIdx < activePages.length - 1"
               type="button"
               class="dts-btn active !py-1 !px-3 font-bold"
               @click="nextOrFinish"
@@ -146,15 +167,15 @@
               v-else
               type="button"
               class="dts-btn active !py-1 !px-4 font-bold !text-[#98fb98]"
-              @click="closeModal"
+              @click="closeModal(true)"
             >
-              {{ finishLabel }}
+              {{ resolvedFinishLabel }}
             </button>
             <button
-              v-if="pageIdx < pages.length - 1"
+              v-if="pageIdx < activePages.length - 1"
               type="button"
               class="dts-btn !py-1 !px-2.5 text-slate-300"
-              @click="closeModal"
+              @click="closeModal(false)"
             >
               跳过
             </button>
@@ -165,6 +186,10 @@
   </Teleport>
 </template>
 
+<script lang="ts">
+export const SKIP_OPENING_STORAGE_KEY = 'dts2d_skip_opening_story';
+</script>
+
 <script setup lang="ts">
 import { computed, onBeforeUnmount, ref, watch } from 'vue';
 import type { StoryPage } from '../game/types';
@@ -174,35 +199,107 @@ const props = withDefaults(
   defineProps<{
     open: boolean;
     pages: StoryPage[];
+    altPages?: StoryPage[];
+    primaryScriptLabel?: string;
+    altScriptLabel?: string;
+    mode?: 'opening' | 'ending' | 'death' | 'event';
     badgeText?: string;
     isWinner?: boolean;
     winnerNames?: string[];
     finishLabel?: string;
+    allowBackdropClose?: boolean;
+    allowDontShow?: boolean;
+    skipStorageKey?: string;
   }>(),
   {
-    badgeText: '终局剧情',
+    altPages: () => [],
+    primaryScriptLabel: '动漫祭经典版',
+    altScriptLabel: '虚拟幻境 8 幕',
+    mode: 'ending',
+    badgeText: '',
     isWinner: false,
     winnerNames: () => [],
-    finishLabel: '查看本局结算 [Space]',
+    finishLabel: '',
+    allowBackdropClose: true,
+    allowDontShow: false,
+    skipStorageKey: '',
   },
 );
 
 const emit = defineEmits<{
+  (e: 'finish'): void;
   (e: 'close'): void;
 }>();
+
+const scriptKind = ref<'primary' | 'alt'>('primary');
+const dontShowAgain = ref(false);
+const hasAltScript = computed(() => (props.altPages?.length ?? 0) > 0);
+const activePages = computed<StoryPage[]>(() =>
+  scriptKind.value === 'alt' && hasAltScript.value ? props.altPages : props.pages,
+);
+
+const resolvedBadgeText = computed(() => {
+  if (props.badgeText) return props.badgeText;
+  if (props.mode === 'opening') return '序幕简报';
+  if (props.mode === 'event') return '世界异变';
+  if (props.mode === 'death') return '阵亡记录';
+  return '终局剧情';
+});
+const fallbackTitle = computed(() => {
+  if (props.mode === 'opening') return '序幕剧情';
+  if (props.mode === 'event') return '世界异变演出';
+  if (props.mode === 'death') return '阵亡记录';
+  return '终局剧情演出';
+});
+const resolvedFinishLabel = computed(() => {
+  if (props.finishLabel) return props.finishLabel;
+  if (props.mode === 'opening') return '进入战场 [Space]';
+  if (props.mode === 'event') return '继续战斗 [Space]';
+  if (props.mode === 'death') return '查看阵亡结算 [Space]';
+  return '查看本局结算 [Space]';
+});
+const toneKind = computed<'winner' | 'neutral' | 'danger'>(() => {
+  if (props.mode === 'ending' && props.isWinner) return 'winner';
+  if (props.mode === 'event' || props.mode === 'opening') return 'neutral';
+  return 'danger';
+});
+const badgeToneClass = computed(() => {
+  if (toneKind.value === 'winner') return 'bg-emerald-500/20 border-emerald-400/60 text-[#98fb98]';
+  if (toneKind.value === 'neutral') return 'bg-cyan-500/20 border-cyan-400/60 text-cyan-200';
+  return 'bg-rose-500/20 border-rose-400/50 text-rose-300';
+});
+const bannerToneClass = computed(() => {
+  if (toneKind.value === 'winner') return 'border-emerald-400/50 bg-emerald-950/25';
+  if (toneKind.value === 'neutral') return 'border-cyan-400/45 bg-cyan-950/25';
+  return 'border-rose-500/45 bg-rose-950/25';
+});
+const bannerTitleClass = computed(() => {
+  if (toneKind.value === 'winner') return 'text-[#98fb98]';
+  if (toneKind.value === 'neutral') return 'text-cyan-200';
+  return 'text-rose-300';
+});
+const bannerSubtitleClass = computed(() => {
+  if (toneKind.value === 'winner') return 'text-emerald-300';
+  if (toneKind.value === 'neutral') return 'text-sky-200';
+  return 'text-rose-400';
+});
 
 const pageIdx = ref(0);
 const charCursor = ref(0);
 const autoPlay = ref(false);
 
-const currentPage = computed<StoryPage | undefined>(() => props.pages[pageIdx.value]);
+const currentPage = computed<StoryPage | undefined>(() => activePages.value[pageIdx.value]);
 const pageEffect = computed(() => currentPage.value?.effect || '');
 const bodyEffectClass = computed(() => {
   switch (pageEffect.value) {
     case 'origin_wordcloud':
-      return 'bg-[#f8fafc] text-[#1e293b]';
+      return 'bg-[#f8fafc] text-[#1e293b] story-fx-wordcloud';
+    case 'timeline_echo':
+      return 'bg-gradient-to-b from-[#0b1322] via-[#0c1629] to-[#08101c] border-y border-sky-400/25 story-fx-echo';
     case 'crimson_break':
-      return 'bg-gradient-to-b from-[#1a070c] via-[#130609] to-[#24080f] border-y border-rose-500/40';
+      return 'bg-gradient-to-b from-[#1a070c] via-[#130609] to-[#24080f] border-y border-rose-500/40 story-fx-crimson';
+    case 'glitch_hint':
+      return 'bg-[#120f08] border-y border-amber-400/35 story-fx-glitch';
     case 'epilogue':
       return 'border-y border-amber-400/20';
     default:
@@ -268,7 +365,7 @@ function scheduleAutoAdvance(): void {
     autoTimer = null;
   }
   if (!props.open || !autoPlay.value || !typingDone.value) return;
-  if (pageIdx.value < props.pages.length - 1) {
+  if (pageIdx.value < activePages.value.length - 1) {
     autoTimer = window.setTimeout(() => {
       pageIdx.value += 1;
     }, 2400);
@@ -278,6 +375,12 @@ function scheduleAutoAdvance(): void {
 function finishTyping(): void {
   charCursor.value = totalChars.value;
   scheduleAutoAdvance();
+}
+
+function switchScript(kind: 'primary' | 'alt'): void {
+  scriptKind.value = kind;
+  pageIdx.value = 0;
+  startTyping();
 }
 
 function prevPage(): void {
@@ -291,15 +394,26 @@ function nextOrFinish(): void {
     finishTyping();
     return;
   }
-  if (pageIdx.value < props.pages.length - 1) {
+  if (pageIdx.value < activePages.value.length - 1) {
     pageIdx.value += 1;
   } else {
-    closeModal();
+    closeModal(true);
   }
 }
 
-function closeModal(): void {
+function persistSkipPref(): void {
+  if (!props.allowDontShow || !props.skipStorageKey) return;
+  if (dontShowAgain.value) {
+    localStorage.setItem(props.skipStorageKey, '1');
+  } else {
+    localStorage.removeItem(props.skipStorageKey);
+  }
+}
+
+function closeModal(completed = false): void {
+  persistSkipPref();
   stopTimers();
+  if (completed) emit('finish');
   emit('close');
 }
 
@@ -371,11 +485,16 @@ function onKeyDown(e: KeyboardEvent): void {
   if (!props.open) return;
   if (e.code === 'Escape') {
     e.preventDefault();
-    closeModal();
-  } else if (e.code === 'ArrowLeft') {
+    closeModal(false);
+  } else if (e.code === 'ArrowLeft' || (props.mode === 'opening' && e.code === 'KeyI')) {
     e.preventDefault();
     prevPage();
-  } else if (e.code === 'ArrowRight' || e.code === 'Space' || e.code === 'Enter') {
+  } else if (
+    e.code === 'ArrowRight' ||
+    e.code === 'Space' ||
+    e.code === 'Enter' ||
+    (props.mode === 'opening' && e.code === 'KeyP')
+  ) {
     e.preventDefault();
     nextOrFinish();
   }
@@ -385,6 +504,10 @@ watch(
   () => props.open,
   (val) => {
     if (val) {
+      scriptKind.value = 'primary';
+      if (props.allowDontShow && props.skipStorageKey) {
+        dontShowAgain.value = localStorage.getItem(props.skipStorageKey) === '1';
+      }
       pageIdx.value = 0;
       startTyping();
       window.addEventListener('keydown', onKeyDown);
@@ -408,3 +531,38 @@ onBeforeUnmount(() => {
   window.removeEventListener('keydown', onKeyDown);
 });
 </script>
+
+<style scoped>
+@keyframes storyFadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes storyGlitchPulse {
+  0%, 92%, 100% {
+    box-shadow: inset 0 0 0 0 rgba(251, 191, 36, 0);
+  }
+  94% {
+    box-shadow: inset 0 0 24px rgba(251, 191, 36, 0.14);
+  }
+  97% {
+    box-shadow: inset 0 0 12px rgba(244, 63, 94, 0.16);
+  }
+}
+
+.story-fx-wordcloud,
+.story-fx-echo,
+.story-fx-crimson {
+  animation: storyFadeIn 0.35s ease-out;
+}
+
+.story-fx-glitch {
+  animation: storyGlitchPulse 3.6s infinite;
+}
+</style>

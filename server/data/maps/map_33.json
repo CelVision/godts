@@ -2,6 +2,12 @@
   "id": 33,
   "name": "雏菊之丘",
   "tag": "equip",
+  "templatePool": [
+    {
+      "templateId": "m33_daisy_hill",
+      "weight": 100
+    }
+  ],
   "branches": [
     {
       "branchId": 0,

@@ -260,7 +260,7 @@ func (w *SimWorld) releaseGuidedThrowWithSkill(z *MapZone, a *Actor, distM float
 	if maxR <= 0 {
 		maxR = 11.5
 	}
-	if w.isClubWeaponMatched(a) && a.ClubID == 3 {
+	if actorHasSkill(a, "c3_pitchpow", 3) && (a.IsBot || w.isClubWeaponMatched(a)) {
 		if lv := clampInt(a.SkillLevels["c3_pitchpow"], 0, 6); lv > 0 {
 			spd *= 1.0 + 0.05*float64(lv)
 			maxR *= 1.0 + 0.05*float64(lv)

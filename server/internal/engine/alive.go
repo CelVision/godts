@@ -3,6 +3,8 @@ package engine
 import (
 	"sort"
 	"strings"
+
+	"dts2d/internal/protocol"
 )
 
 // RoomAlivePlayer holds the sanitized off-field survivor view for GET /api/rooms/{id}/alive.
@@ -14,6 +16,7 @@ type RoomAlivePlayer struct {
 	DisplayName    string  `json:"displayName"`
 	Gender         string  `json:"gender"`
 	Avatar         string  `json:"avatar"`
+	ActiveTitleID  int     `json:"activeTitleId,omitempty"`
 	ActiveTitle    string  `json:"activeTitle,omitempty"`
 	ActiveTitleCss string  `json:"activeTitleCss,omitempty"`
 	Level          int     `json:"level"`
@@ -32,13 +35,15 @@ type RoomAlivePlayer struct {
 
 // RoomAliveSnapshot exposes the public read-only live survivor list for a room.
 type RoomAliveSnapshot struct {
-	Room        RoomSummary       `json:"room"`
-	QueryMode   string            `json:"queryMode"` // "last" | "all"
-	TotalAlive  int               `json:"totalAlive"`
-	TeamsHidden bool              `json:"teamsHidden"`
-	Combo       bool              `json:"combo"`
-	Duel        bool              `json:"duel"`
-	Players     []RoomAlivePlayer `json:"players"`
+	Room        RoomSummary                 `json:"room"`
+	QueryMode   string                      `json:"queryMode"` // "last" | "all"
+	TotalAlive  int                         `json:"totalAlive"`
+	TeamsHidden bool                        `json:"teamsHidden"`
+	Combo       bool                        `json:"combo"`
+	Duel        bool                        `json:"duel"`
+	SponsorOpen bool                        `json:"sponsorOpen,omitempty"`
+	Gamble      *protocol.RoomGambleSummary `json:"gamble,omitempty"`
+	Players     []RoomAlivePlayer           `json:"players"`
 }
 
 // ExportRoomAlive returns surviving human participants sorted by money DESC, kills DESC, level DESC.
@@ -68,6 +73,7 @@ func (w *SimWorld) ExportRoomAlive(summary RoomSummary, queryMode string) RoomAl
 		}
 		gender := "f"
 		var userID int64
+		var titleID int
 		var title, titleCss, motto string
 		afkState := "online"
 		survivalSec := 0
@@ -76,6 +82,7 @@ func (w *SimWorld) ExportRoomAlive(summary RoomSummary, queryMode string) RoomAl
 			if a.Player.Gender == "m" || a.Player.Gender == "f" {
 				gender = a.Player.Gender
 			}
+			titleID = a.Player.ActiveTitleID
 			title = strings.TrimSpace(a.Player.ActiveTitle)
 			titleCss = strings.TrimSpace(a.Player.ActiveTitleCss)
 			motto = strings.TrimSpace(a.Player.Motto)
@@ -116,6 +123,7 @@ func (w *SimWorld) ExportRoomAlive(summary RoomSummary, queryMode string) RoomAl
 			DisplayName:    a.Name,
 			Gender:         gender,
 			Avatar:         avatar,
+			ActiveTitleID:  titleID,
 			ActiveTitle:    title,
 			ActiveTitleCss: titleCss,
 			Level:          a.Level,

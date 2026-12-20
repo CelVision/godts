@@ -19,6 +19,7 @@ export interface DetectedArrayTarget {
 
 export const CONFIG_FILE_LABELS: Record<string, string> = {
   'achievements.json': '成就定义',
+  'ai_templates.json': 'NPC 行为蓝图与套招',
   'audio.json': '音效与 BGM 索引',
   'clubs_base6.json': '社团与基础六维',
   'combat_math.json': '战斗公式与天气参数',
@@ -29,6 +30,7 @@ export const CONFIG_FILE_LABELS: Record<string, string> = {
   'recipes.json': '常规合成配方',
   'setitems.json': '套装效果配置',
   'shops.json': '商店货架目录',
+  'skills.json': '统一技能模组总表',
   'spawn_rules.json': 'NPC 阶段刷新规则',
   'special_craft.json': '特殊合成 (同调/超量/换装)',
   'titles.json': '头衔定义与加成',

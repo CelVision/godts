@@ -2,6 +2,16 @@
   "id": 32,
   "name": "SCP研究设施",
   "tag": "growth",
+  "templatePool": [
+    {
+      "templateId": "m32_scp_facility",
+      "weight": 50
+    },
+    {
+      "templateId": "m32_level_0",
+      "weight": 50
+    }
+  ],
   "branches": [
     {
       "branchId": 0,

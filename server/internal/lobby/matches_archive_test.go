@@ -168,4 +168,49 @@ func TestPublicNewsPeekAndWinnerHistoryArchiveEndpoints(t *testing.T) {
 			t.Fatalf("team chat leaked into persisted match archive: %+v", ev)
 		}
 	}
+
+	// 5. POST /api/matches/{id}/manifesto enforces auth (401), winner-only (403), and persists summary/archive sync (200)
+	manifestoPath := fmt.Sprintf("/api/matches/%d/manifesto", latest.ID)
+	if rec401 := doJSONReq(t, h, http.MethodPost, manifestoPath, "", map[string]any{"text": "anon"}); rec401.Code != http.StatusUnauthorized {
+		t.Fatalf("expected 401 unauthenticated manifesto edit, got %d", rec401.Code)
+	}
+	rec2 := doJSONReq(t, h, http.MethodPost, "/api/auth/register", "", map[string]any{
+		"username":    "other_player",
+		"password":    "pass1234",
+		"displayName": "路人甲",
+		"avatar":      "m_0.gif",
+	})
+	if rec2.Code != http.StatusCreated {
+		t.Fatalf("register other_player failed: %d", rec2.Code)
+	}
+	var auth2 struct {
+		Token string `json:"token"`
+	}
+	_ = json.Unmarshal(rec2.Body.Bytes(), &auth2)
+	if rec403 := doJSONReq(t, h, http.MethodPost, manifestoPath, auth2.Token, map[string]any{"text": "hijack"}); rec403.Code != http.StatusForbidden {
+		t.Fatalf("expected 403 non-winner manifesto edit, got %d: %s", rec403.Code, rec403.Body.String())
+	}
+
+	prevVer := rooms.ArchiveVersion()
+	newText := "这局全靠运气与直觉，下次再见！"
+	rec200 := doJSONReq(t, h, http.MethodPost, manifestoPath, auth1.Token, map[string]any{"text": newText})
+	if rec200.Code != http.StatusOK {
+		t.Fatalf("expected 200 winner manifesto edit, got %d: %s", rec200.Code, rec200.Body.String())
+	}
+	if rooms.ArchiveVersion() <= prevVer {
+		t.Fatalf("expected ArchiveVersion incremented after manifesto update (%d -> %d)", prevVer, rooms.ArchiveVersion())
+	}
+	recDetail2 := doJSONReq(t, h, http.MethodGet, fmt.Sprintf("/api/matches/%d", latest.ID), "", nil)
+	var detailResp2 struct {
+		Match struct {
+			WinnerMotto string `json:"winnerMotto"`
+		} `json:"match"`
+		Winners []engine.WinnerActorSnapshot `json:"winners"`
+	}
+	if err := json.Unmarshal(recDetail2.Body.Bytes(), &detailResp2); err != nil {
+		t.Fatalf("unmarshal updated match detail failed: %v", err)
+	}
+	if detailResp2.Match.WinnerMotto != newText || len(detailResp2.Winners) == 0 || detailResp2.Winners[0].Manifesto != newText {
+		t.Fatalf("expected manifesto synced to summary and winner snapshot, got match=%+v winners=%+v", detailResp2.Match, detailResp2.Winners)
+	}
 }

@@ -20,6 +20,8 @@ import type {
   RankTab,
   RegisterChallengeResponse,
   RoomAliveResponse,
+  RoomGambleResponse,
+  RoomSponsorResponse,
   RoomNewsSnapshot,
   RoomSummary,
   SessionStatusResponse,
@@ -91,7 +93,7 @@ export function apiRooms(): Promise<{ rooms: RoomSummary[] }> {
 
 export function apiCreateRoom(
   token: string,
-  body: { name: string; mode?: string },
+  body: { name: string; mode?: string; titlePerksEnabled?: boolean },
 ): Promise<{ room: RoomSummary }> {
   return requestJSON('/api/rooms', { method: 'POST', body: JSON.stringify(body) }, token);
 }
@@ -232,6 +234,28 @@ export function apiRoomAlive(
   return requestJSON(`/api/rooms/${encodeURIComponent(roomId)}/alive?mode=${encodeURIComponent(mode)}`);
 }
 
+export function apiRoomGamble(
+  roomId: string,
+  targetActorId: number,
+  amount: number,
+): Promise<RoomGambleResponse> {
+  return requestJSON(`/api/rooms/${encodeURIComponent(roomId)}/alive/gamble`, {
+    method: 'POST',
+    body: JSON.stringify({ targetActorId, amount }),
+  });
+}
+
+export function apiRoomSponsor(
+  roomId: string,
+  targetActorId: number,
+  shopIndex: number,
+): Promise<RoomSponsorResponse> {
+  return requestJSON(`/api/rooms/${encodeURIComponent(roomId)}/alive/sponsor`, {
+    method: 'POST',
+    body: JSON.stringify({ targetActorId, shopIndex }),
+  });
+}
+
 export function apiLeaderboard(
   params: { tab?: RankTab; q?: string; limit?: number; offset?: number } = {},
 ): Promise<RankResponse> {
@@ -325,5 +349,16 @@ export function apiRecoverMessages(
   return requestJSON('/api/messages/recover', {
     method: 'POST',
     body: JSON.stringify({ ids }),
+  }, token);
+}
+
+export function apiUpdateMatchManifesto(
+  token: string,
+  matchId: number,
+  text: string,
+): Promise<{ matchId: number; manifesto: string }> {
+  return requestJSON(`/api/matches/${matchId}/manifesto`, {
+    method: 'POST',
+    body: JSON.stringify({ text }),
   }, token);
 }

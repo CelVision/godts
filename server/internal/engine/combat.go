@@ -138,10 +138,6 @@ func (w *SimWorld) ComputeHitRatio(a *Actor, wepKey string) float64 {
 	return ratio
 }
 
-func (w *SimWorld) applyWeatherPlsMult(mapID int, base, weatherMod int, plsMods []int) float64 {
-	return JudgeWeatherPlsMult(float64(base), mapID, weatherMod, plsMods)
-}
-
 func (w *SimWorld) computeBaseAttackForCombat(att *Actor, wepe int, wepKey string, isGunButt bool) float64 {
 	pk := profKeyForWeapon(wepKey)
 	skill := att.Proficiencies[pk]
@@ -163,10 +159,11 @@ func (w *SimWorld) computeBaseAttackForCombat(att *Actor, wepe int, wepKey strin
 		weatherMod = w.gd.CombatMath.WeatherAttackModifier[w.Match.WeatherID]
 	}
 	stance := w.gd.CombatMath.Stances[stanceOrder[att.StanceIdx]]
-	attF := w.applyWeatherPlsMult(att.MapID, raw, weatherMod, w.gd.CombatMath.PlsAttackModifier)
+	stanceMod := 0
 	if stance.AttackMult > 0 {
-		attF *= stance.AttackMult
+		stanceMod = int(math.Round((stance.AttackMult - 1.0) * 100.0))
 	}
+	attF := JudgeAdditiveStatModifier(float64(raw), att.MapID, weatherMod, stanceMod, w.gd.CombatMath.PlsAttackModifier)
 	for _, r := range att.Injuries {
 		if m, ok := w.gd.CombatMath.InfAttP[string(r)]; ok && m > 0 {
 			attF *= m
@@ -199,10 +196,11 @@ func (w *SimWorld) computeBaseDefForCombat(target *Actor, halveEquipDef bool) fl
 		weatherMod = w.gd.CombatMath.WeatherDefendModifier[w.Match.WeatherID]
 	}
 	stance := w.gd.CombatMath.Stances[stanceOrder[target.StanceIdx]]
-	defF := w.applyWeatherPlsMult(target.MapID, raw, weatherMod, w.gd.CombatMath.PlsDefendModifier)
+	stanceMod := 0
 	if stance.DefenseMult > 0 {
-		defF *= stance.DefenseMult
+		stanceMod = int(math.Round((stance.DefenseMult - 1.0) * 100.0))
 	}
+	defF := JudgeAdditiveStatModifier(float64(raw), target.MapID, weatherMod, stanceMod, w.gd.CombatMath.PlsDefendModifier)
 	if target.IsCharging {
 		defF *= 1.35
 	}
@@ -295,6 +293,9 @@ func (w *SimWorld) checkDamageRecordLocked(att, target *Actor, dmg int) {
 		w.Match.HighDamage = dmg
 		w.Match.HighPlayer = att.Name
 	}
+	if att.Player != nil && dmg > att.Player.MaxDamage {
+		att.Player.MaxDamage = dmg
+	}
 	if tierMsg := JudgeDamageRecordTier(att.Name, target.Name, dmg); tierMsg != "" {
 		w.broadcastTypedNewsLocked("damage", "combat", tierMsg, "")
 	}
@@ -309,17 +310,41 @@ func (w *SimWorld) ResolveCombatHit(att, target *Actor, opts CombatOpts) CombatO
 	}
 
 	if target.Alive {
-		evadePct := JudgeSpiritEvadePct(target.ClubID, w.isClubWeaponMatched(target), target.SkillLevels["c9_spirit"])
-		if evadePct > 0 && w.rng.Intn(100) < evadePct {
+		if isActorEvadingRoll(target) {
 			out.Nullified = true
-			target.ShieldFlashLeft = 0.45
+			out.Tags = append(out.Tags, "翻滚闪避")
 			if z := w.zones[target.MapID]; z != nil {
-				z.Floats = append(z.Floats, CombatFloat{ID: w.allocID(), X: target.X, Y: WrapCoord(target.Y-0.4, MapSize), Text: "灵力闪避", Color: "shield", TTL: 0.9})
-			}
-			if !target.IsBot {
-				w.pushLog(target.ID, "combat", "「灵力」偏移来袭攻击，成功闪避了伤害！")
+				z.Floats = append(z.Floats, CombatFloat{ID: w.allocID(), X: target.X, Y: WrapCoord(target.Y-0.4, MapSize), Text: "闪避", Color: "shield", TTL: 0.6})
 			}
 			return out
+		}
+		evadePct := 0
+		if actorHasSkill(target, "c9_spirit", 9) {
+			spiritMatched := target.IsBot || w.isClubWeaponMatched(target)
+			if spiritMatched {
+				evadePct = []int{0, 4, 8, 12}[clampInt(target.SkillLevel("c9_spirit"), 0, 3)]
+			}
+		}
+		if att != nil && actorHasSkill(target, "c10_insight", 10) {
+			_, insEvade := JudgeC10InsightBonus(target.SkillLevel("c10_insight"), target.Proficiencies[w.equippedWeaponKey(target)], att.Proficiencies[w.equippedWeaponKey(att)])
+			evadePct += int(insEvade)
+		}
+		if evadePct > 0 {
+			roll := w.rng.Intn(100)
+			if !target.IsBot && target.HasSkill("title_dice_sight") {
+				w.pushLog(target.ID, "system", FormatTitleDiceLog("闪避", roll, evadePct))
+			}
+			if roll < evadePct {
+				out.Nullified = true
+				target.ShieldFlashLeft = 0.45
+				if z := w.zones[target.MapID]; z != nil {
+					z.Floats = append(z.Floats, CombatFloat{ID: w.allocID(), X: target.X, Y: WrapCoord(target.Y-0.4, MapSize), Text: "灵力闪避", Color: "shield", TTL: 0.9})
+				}
+				if !target.IsBot {
+					w.pushLog(target.ID, "combat", "「灵力/洞察」偏移来袭攻击，成功闪避了伤害！")
+				}
+				return out
+			}
 		}
 	}
 
@@ -394,7 +419,7 @@ func (w *SimWorld) ResolveCombatHit(att, target *Actor, opts CombatOpts) CombatO
 		wepName += "(枪托)"
 	}
 
-	// Stage 1: Collect flags & apply Three Drains (+ / * / -)
+	// Stage 1: Collect flags & apply Proximity Three Drains (+ / * / -, 7m auto aura incl. nearby T13 fairies)
 	var attWepFlags, attArmorFlags []string
 	if att != nil {
 		if opts.IsGunButt {
@@ -406,11 +431,41 @@ func (w *SimWorld) ResolveCombatHit(att, target *Actor, opts CombatOpts) CombatO
 		attArmorFlags = collectFlagsFromSlots(att.Equipment, []string{"body", "head", "arm", "foot"})
 	}
 	defWepFlags := collectFlagsFromSlots(target.Equipment, []string{"weapon", "accessory"})
-	defArmorFlags := collectFlagsFromSlots(target.Equipment, []string{"body", "head", "arm", "foot", "accessory"})
+	defArmorFlags := JudgeArmorFlagsForCounterplay(target.IsBot && target.NpcType == 92, target.Equipment)
 
-	hasSkillDrain := hasFlagToken(attWepFlags, "+") || hasFlagToken(attArmorFlags, "+") || hasFlagToken(defWepFlags, "+") || hasFlagToken(defArmorFlags, "+")
-	hasSoulDrain := hasFlagToken(attWepFlags, "*") || hasFlagToken(attArmorFlags, "*") || hasFlagToken(defWepFlags, "*") || hasFlagToken(defArmorFlags, "*")
-	hasMindDrain := hasFlagToken(attWepFlags, "-") || hasFlagToken(attArmorFlags, "-") || hasFlagToken(defWepFlags, "-") || hasFlagToken(defArmorFlags, "-")
+	var auraMask uint8
+	if att != nil {
+		if JudgeDrainAuraActive(TorusDistSq(att.X, att.Y, target.X, target.Y, MapSize), DrainAuraRadiusM) {
+			auraMask |= JudgeCollectDrainAuraMask(attWepFlags)
+			auraMask |= JudgeCollectDrainAuraMask(attArmorFlags)
+			auraMask |= JudgeCollectDrainAuraMask(defWepFlags)
+			auraMask |= JudgeCollectDrainAuraMask(defArmorFlags)
+		}
+	}
+	if z := w.zones[target.MapID]; z != nil && auraMask != (DrainBitSkill|DrainBitSoul|DrainBitMind) {
+		var auraBuf [24]uint64
+		for _, nid := range z.Grid.QueryRadiusInto(target.X, target.Y, DrainAuraRadiusM, auraBuf[:0]) {
+			if nid == target.ID || (att != nil && nid == att.ID) {
+				continue
+			}
+			carrier := w.actors[nid]
+			if carrier == nil || !carrier.Alive || carrier.MapID != target.MapID {
+				continue
+			}
+			if !JudgeDrainAuraActive(TorusDistSq(carrier.X, carrier.Y, target.X, target.Y, MapSize), DrainAuraRadiusM) {
+				continue
+			}
+			cFlags := collectFlagsFromSlots(carrier.Equipment, []string{"weapon", "body", "head", "arm", "foot", "accessory"})
+			auraMask |= JudgeCollectDrainAuraMask(cFlags)
+			if auraMask == (DrainBitSkill | DrainBitSoul | DrainBitMind) {
+				break
+			}
+		}
+	}
+
+	hasSkillDrain := (auraMask & DrainBitSkill) != 0
+	hasSoulDrain := (auraMask & DrainBitSoul) != 0
+	hasMindDrain := (auraMask & DrainBitMind) != 0
 
 	if hasSkillDrain {
 		out.SkillDrained = true
@@ -535,6 +590,11 @@ func (w *SimWorld) ResolveCombatHit(att, target *Actor, opts CombatOpts) CombatO
 			finalMult *= 2.0
 			refundBurstSafe(60)
 			out.Tags = append(out.Tags, "心火×2")
+		case "c13_wingchun":
+			finalMult *= 1.15
+			opts.TrueDmg += maxInt(10, att.Proficiencies["WP"]/(4-clampInt(att.SkillLevel("c13_wingchun"), 0, 2)))
+			refundBurstSafe(40)
+			out.Tags = append(out.Tags, "乱击!")
 		}
 	}
 
@@ -545,15 +605,15 @@ func (w *SimWorld) ResolveCombatHit(att, target *Actor, opts CombatOpts) CombatO
 	cycleNorm := w.weaponCycleNorm(wepKey)
 	flucPct := w.gd.CombatMath.DmgFluc[mk]
 	flucMaxAdd := 0
-	if att != nil && att.ClubID == 2 && wepKey == "WK" {
-		_, fAdd, _, _ := calcClub2IntuitVars(att.SkillLevels["c2_intuit"])
+	if att != nil && actorHasSkill(att, "c2_intuit", 2) && wepKey == "WK" {
+		_, fAdd, _, _ := calcClub2IntuitVars(att.SkillLevel("c2_intuit"))
 		flucMaxAdd = fAdd
 	}
 	flucFactor := 1.0
 	if flucPct > 0 || flucMaxAdd > 0 {
 		minDelta := -flucPct
 		maxDelta := flucPct + flucMaxAdd
-		if att != nil && att.ClubID == 2 && wepKey == "WK" && att.Level >= 15 {
+		if att != nil && actorHasSkill(att, "c2_master", 2) && wepKey == "WK" && (att.IsBot || att.Level >= 15) {
 			minDelta = 0 // c2_master 舞钢：浮动不取负值
 		}
 		if maxDelta < minDelta {
@@ -562,8 +622,8 @@ func (w *SimWorld) ResolveCombatHit(att, target *Actor, opts CombatOpts) CombatO
 		delta := float64(minDelta+w.rng.Intn(maxDelta-minDelta+1)) / 100.0
 		flucFactor = 1.0 + delta
 	}
-	rollVariance := 0.85 + w.rng.Float64()*0.15
-	if att != nil && att.ClubID == 2 && wepKey == "WK" && att.Level >= 15 {
+	rollVariance := 0.60 + w.rng.Float64()*0.40
+	if att != nil && actorHasSkill(att, "c2_master", 2) && wepKey == "WK" && (att.IsBot || att.Level >= 15) {
 		if rollVariance < 1.0 {
 			rollVariance = 1.0
 		}
@@ -573,28 +633,32 @@ func (w *SimWorld) ResolveCombatHit(att, target *Actor, opts CombatOpts) CombatO
 
 	if att != nil {
 		// Club 1 c1_crit (猛击)
-		if att.ClubID == 1 && wepKey == "WP" && (forceClub1Crit || w.rng.Intn(100) < 25) {
-			clv := clampInt(att.SkillLevels["c1_crit"], 0, 2)
+		if actorHasSkill(att, "c1_crit", 1) && wepKey == "WP" && (forceClub1Crit || w.rng.Intn(100) < 25) {
+			clv := clampInt(att.SkillLevel("c1_crit"), 0, 2)
 			attGain := []float64{0.20, 0.50, 0.80}[clv]
 			stunT := []float64{1.0, 1.0, 2.0}[clv]
 			physF *= (1.0 + attGain)
-			target.StunLeft = math.Max(target.StunLeft, stunT)
-			out.Tags = append(out.Tags, fmt.Sprintf("猛击眩晕%.0fs!", stunT))
+			if !isActorSuperArmored(target) {
+				target.StunLeft = math.Max(target.StunLeft, stunT)
+				out.Tags = append(out.Tags, fmt.Sprintf("猛击眩晕%.0fs!", stunT))
+			} else {
+				out.Tags = append(out.Tags, "霸体免疫!")
+			}
 		}
 		// Club 2 c2_intuit crit
-		if att.ClubID == 2 && wepKey == "WK" {
-			_, _, critPct, _ := calcClub2IntuitVars(att.SkillLevels["c2_intuit"])
+		if actorHasSkill(att, "c2_intuit", 2) && wepKey == "WK" {
+			_, _, critPct, _ := calcClub2IntuitVars(att.SkillLevel("c2_intuit"))
 			if critPct > 0 && w.rng.Intn(100) < critPct {
 				physF *= 1.35
 				out.Tags = append(out.Tags, "直感会心")
 			}
 		}
 		// Club 3 c3_pitchpow + c3_numerous + c3_enchant explosion bonus
-		if att.ClubID == 3 && wepKey == "WC" {
-			if lv3 := clampInt(att.SkillLevels["c3_pitchpow"], 0, 6); lv3 > 0 {
+		if actorHasSkill(att, "c3_pitchpow", 3) && wepKey == "WC" {
+			if lv3 := clampInt(att.SkillLevel("c3_pitchpow"), 0, 6); lv3 > 0 {
 				physF *= (1.0 + 0.03*float64(lv3))
 			}
-			if w.isSkillActiveUnlocked(att, 3, "c3_numerous") && att.SkillUses["c3_enchant"] > 0 {
+			if !att.IsBot && w.isSkillActiveUnlocked(att, 3, "c3_numerous") && att.SkillUses["c3_enchant"] > 0 {
 				bonus := 0.02 * float64(att.SkillUses["c3_enchant"])
 				physF *= (1.0 + bonus)
 				out.Tags = append(out.Tags, fmt.Sprintf("百出+%.0f%%", bonus*100))
@@ -605,9 +669,16 @@ func (w *SimWorld) ResolveCombatHit(att, target *Actor, opts CombatOpts) CombatO
 			}
 		}
 		// Club 4 c4_stable stationary 1.0s steady aim bonus
-		if steadyPct := calcClub4SteadyPct(att); steadyPct > 0 {
-			physF *= (1.0 + steadyPct)
-			out.Tags = append(out.Tags, fmt.Sprintf("静息+%.0f%%", steadyPct*100))
+		if actorHasSkill(att, "c4_stable", 4) {
+			if steadyPct := calcClub4SteadyPct(att); steadyPct > 0 {
+				physF *= (1.0 + steadyPct)
+				out.Tags = append(out.Tags, fmt.Sprintf("静息+%.0f%%", steadyPct*100))
+			}
+		}
+		// Club 13 buff_duel (+25% WP/WN attack)
+		if att.HasActiveBuff("buff_duel") && (wepKey == "WP" || wepKey == "WN") {
+			physF *= 1.25
+			out.Tags = append(out.Tags, "决战+25%")
 		}
 	}
 
@@ -638,24 +709,68 @@ func (w *SimWorld) ResolveCombatHit(att, target *Actor, opts CombatOpts) CombatO
 		physF *= burstStepMult
 	}
 
-	// Stage 3: Physical Defense (B / A / single) vs Pierce ('n') / c4_sniper / c2_raiding / c5_higheg
+	// Stage 3: Physical Defense (overheat barrier B / A / single) vs Pierce ('n') / c4_sniper / c2_raiding / c5_higheg
 	defKey := w.gd.CombatMath.DefKind[mk]
-	if out.Pierced || ignoreAllDef {
-		// Already pierced via c4_sniper or c5_higheg ignores mitigation
-	} else if hasFlagToken(attWepFlags, "n") && w.rng.Intn(100) < 25 {
-		out.Pierced = true
-		out.Tags = append(out.Tags, "贯穿!")
-	} else {
-		switch {
-		case hasFlagToken(defArmorFlags, "B") && w.rng.Intn(100) < 75:
+	barrierCap := 100.0
+	if target.HasSkill("npc_bento_overheat_cap") || (target.IsBot && target.NPC != nil && w.resolveActorAIProfile(target).SpecialHook == "bento_overheat_cap_5pct") {
+		barrierCap = 5.0
+	}
+	barrierHitRecorded := false
+	barrierBrokenThisHit := false
+	wasBarrierBroken := target.BarrierBroken
+	rawHitForBarrier := math.Max(1.0, physF)
+	hasPhysBarrier := hasFlagToken(defArmorFlags, "B")
+	hasPhysPierce := hasFlagToken(attWepFlags, "n")
+	if out.Pierced {
+		// Already pierced via c4_sniper skips physical mitigation.
+	} else if hasPhysBarrier {
+		bRes := JudgeBarrierHit(BarrierInput{
+			HasBarrier:    true,
+			AlreadyBroken: wasBarrierBroken,
+			CurHeatPct:    target.BarrierHeatPct,
+			MaxCapPct:     barrierCap,
+			RawDmg:        rawHitForBarrier,
+			LastHitAgo:    target.BarrierLastHitAgo,
+			HasPierce:     hasPhysPierce,
+			HighExplosive: ignoreAllDef,
+			RollPct:       w.rng.Float64() * 100.0,
+		})
+		target.BarrierHeatPct = bRes.NextHeatPct
+		target.BarrierLastHitAgo = 0
+		barrierHitRecorded = true
+		if bRes.Broken && !wasBarrierBroken {
+			target.BarrierBroken = true
+			target.ShieldFlashLeft = 0.65
+			extraBreakPasses++
+			barrierBrokenThisHit = true
+			out.Tags = append(out.Tags, "结界击穿!")
+		}
+		if bRes.Nullified {
 			out.Nullified = true
 			physF = 0
+			target.ShieldFlashLeft = math.Max(target.ShieldFlashLeft, 0.35)
 			out.Tags = append(out.Tags, "物抹消")
-		case !ignoreHalfDef && (hasFlagToken(defArmorFlags, "A") || (defKey != "" && hasFlagToken(defArmorFlags, defKey))) && w.rng.Intn(100) < 90:
+		} else if bRes.Pierced {
+			out.Pierced = true
+			if hasPhysPierce {
+				out.Tags = append(out.Tags, "贯穿+25%")
+			} else {
+				out.Tags = append(out.Tags, "贯穿!")
+			}
+		} else if !ignoreAllDef && !ignoreHalfDef && (hasFlagToken(defArmorFlags, "A") || (defKey != "" && hasFlagToken(defArmorFlags, defKey))) && w.rng.Intn(100) < 90 {
 			out.DefHalved = true
 			physF *= 0.5
 			out.Tags = append(out.Tags, "物减半")
 		}
+	} else if ignoreAllDef {
+		// High-explosive bypasses non-barrier physical mitigation.
+	} else if hasPhysPierce && w.rng.Intn(100) < 25 {
+		out.Pierced = true
+		out.Tags = append(out.Tags, "贯穿!")
+	} else if !ignoreHalfDef && (hasFlagToken(defArmorFlags, "A") || (defKey != "" && hasFlagToken(defArmorFlags, defKey))) && w.rng.Intn(100) < 90 {
+		out.DefHalved = true
+		physF *= 0.5
+		out.Tags = append(out.Tags, "物减半")
 	}
 
 	physDmg := int(math.Round(physF))
@@ -697,16 +812,53 @@ func (w *SimWorld) ResolveCombatHit(att, target *Actor, opts CombatOpts) CombatO
 	logParts = append(logParts, fmt.Sprintf("物理 %d", physDmg))
 
 	if len(activeEx) > 0 {
-		if hasFlagToken(attWepFlags, "y") && w.rng.Intn(100) < 25 {
+		hasElemPierce := hasFlagToken(attWepFlags, "y")
+		hasElemBarrier := hasFlagToken(defArmorFlags, "b")
+		elemNullified := false
+		if hasElemBarrier {
+			bRes := JudgeBarrierHit(BarrierInput{
+				HasBarrier:    true,
+				AlreadyBroken: wasBarrierBroken,
+				CurHeatPct:    target.BarrierHeatPct,
+				MaxCapPct:     barrierCap,
+				RawDmg:        float64(maxInt(1, len(activeEx)*150)),
+				LastHitAgo:    target.BarrierLastHitAgo,
+				HasPierce:     hasElemPierce,
+				HighExplosive: ignoreAllDef,
+				RollPct:       w.rng.Float64() * 100.0,
+			})
+			if !barrierHitRecorded {
+				target.BarrierHeatPct = bRes.NextHeatPct
+				target.BarrierLastHitAgo = 0
+			} else if bRes.NextHeatPct > target.BarrierHeatPct {
+				target.BarrierHeatPct = bRes.NextHeatPct
+			}
+			if bRes.Broken && !barrierBrokenThisHit && !wasBarrierBroken {
+				target.BarrierBroken = true
+				target.ShieldFlashLeft = 0.65
+				extraBreakPasses++
+				out.Tags = append(out.Tags, "结界击穿!")
+			}
+			if bRes.Nullified {
+				elemNullified = true
+				elemSum = len(activeEx)
+				target.ShieldFlashLeft = math.Max(target.ShieldFlashLeft, 0.35)
+				out.Tags = append(out.Tags, "属抹消")
+				logParts = append(logParts, fmt.Sprintf("属性 %d(抹消)", elemSum))
+			} else if bRes.Pierced {
+				out.ExPierced = true
+				if hasElemPierce {
+					out.Tags = append(out.Tags, "属穿+25%")
+				} else {
+					out.Tags = append(out.Tags, "属穿!")
+				}
+			}
+		} else if hasElemPierce && w.rng.Intn(100) < 25 {
 			out.ExPierced = true
 			out.Tags = append(out.Tags, "属穿!")
 		}
 
-		if !out.ExPierced && !ignoreAllDef && hasFlagToken(defArmorFlags, "b") && w.rng.Intn(100) < 75 {
-			elemSum = len(activeEx)
-			out.Tags = append(out.Tags, "属抹消")
-			logParts = append(logParts, fmt.Sprintf("属性 %d(抹消)", elemSum))
-		} else {
+		if !elemNullified {
 			goodWepTarget := mk
 			for _, ex := range activeEx {
 				baseEx := float64(w.gd.CombatMath.ExBaseDmg[ex])
@@ -731,7 +883,7 @@ func (w *SimWorld) ResolveCombatHit(att, target *Actor, opts CombatOpts) CombatO
 					d := float64(w.rng.Intn(exFluc*2+1)-exFluc) / 100.0
 					val *= 1.0 + d
 				}
-				if att != nil && att.ClubID == 3 && wepKey == "WC" {
+				if att != nil && actorHasSkill(att, "c3_enchant", 3) && wepKey == "WC" {
 					if ek := weaponEnchantKeyForEx(ex); ek != "" && att.EnchantStacks[ek] > 0 {
 						val *= 1.0 + float64(att.EnchantStacks[ek])/100.0
 					}
@@ -778,10 +930,29 @@ func (w *SimWorld) ResolveCombatHit(att, target *Actor, opts CombatOpts) CombatO
 			logParts = append(logParts, fmt.Sprintf("属性 %d", elemSum))
 		}
 	}
-	if att != nil && att.ClubID == 2 && wepKey == "WK" && att.BuffTimers["c2_annihil"] > 0 {
+	if att != nil && att.HasActiveBuff("buff_annihil") && (att.IsBot || wepKey == "WK") {
 		annihilElem := maxInt(8, int(math.Round(baseAtt*0.35*burstStepMult)))
 		elemSum += annihilElem
 		logParts = append(logParts, fmt.Sprintf("歼灭斩伤 %d", annihilElem))
+	}
+	// Club 8 c8_expert (+10..50% elem dmg) & c8_infilt (extra poison hits + inflict)
+	if att != nil && elemSum > 0 && actorHasSkill(att, "c8_expert", 8) {
+		bonus := JudgeC8ExpertBonus(att.SkillLevel("c8_expert"))
+		elemSum = maxInt(1, int(math.Round(float64(elemSum)*(1.0+bonus))))
+		out.Tags = append(out.Tags, fmt.Sprintf("特攻+%.0f%%", bonus*100))
+	}
+	if att != nil && actorHasSkill(att, "c8_infilt", 8) {
+		extraHits, poisonPct := JudgeC8InfiltProc(att.SkillLevel("c8_infilt"))
+		if extraHits > 0 {
+			elemSum += extraHits * maxInt(12, int(baseAtt*0.18))
+			if w.rng.Intn(100) < poisonPct {
+				if nextAil, added := appendUniqueAilment(target.Ailments, "p"); added {
+					target.Ailments = nextAil
+					out.InflictedAilments = append(out.InflictedAilments, "p")
+					out.Tags = append(out.Tags, "渗透剧毒!")
+				}
+			}
+		}
 	}
 	out.ElemDmg = elemSum
 	if !opts.SkipMiniBlastVFX && !out.SoulDrained && elemSum > 0 && hasFlagToken(activeEx, "d") {
@@ -795,27 +966,39 @@ func (w *SimWorld) ResolveCombatHit(att, target *Actor, opts CombatOpts) CombatO
 			finalF *= 1.0 + opts.StealthBlastBonus
 			out.Tags = append(out.Tags, fmt.Sprintf("潜行奇袭+%.0f%%", opts.StealthBlastBonus*100))
 		}
-		if att.ClubID == 3 && wepKey == "WC" && att.Level >= 9 && opts.DistM >= 5.0 {
+		if actorHasSkill(att, "c3_hawkeye", 3) && wepKey == "WC" && (att.IsBot || att.Level >= 9) && opts.DistM >= 5.0 {
 			finalF *= 1.15
 			out.Tags = append(out.Tags, "枭眼+15%")
 		}
-		if att.ClubID == 4 && (wepKey == "WG" || wepKey == "WJ") {
-			if blv := clampInt(att.SkillLevels["c4_break"], 0, 3); blv > 0 && len(target.Injuries) > 0 {
+		if actorHasSkill(att, "c4_break", 4) && (wepKey == "WG" || wepKey == "WJ") {
+			if blv := clampInt(att.SkillLevel("c4_break"), 0, 3); blv > 0 && len(target.Injuries) > 0 {
 				infGain := float64(len(target.Injuries)*[]int{0, 10, 20, 30}[blv]) / 100.0
 				finalF *= 1.0 + infGain
 				out.Tags = append(out.Tags, fmt.Sprintf("破甲+%.0f%%", infGain*100))
 			}
 		}
-		if att.ClubID == 2 && wepKey == "WK" && att.BuffTimers["c2_annihil"] > 0 && w.rng.Intn(100) < 20 {
+		if att.HasActiveBuff("buff_annihil") && w.rng.Intn(100) < 20 {
 			finalF *= 2.0
 			out.Tags = append(out.Tags, "歼灭×2!")
 		}
-	}
-	if !ignoreAllDef && target.ClubID == 1 && target.Level >= 18 {
-		choice := target.SkillChoices["c1_veteran"]
-		if choice == "" {
-			choice = "WD"
+		if actorHasSkill(att, "c10_insight", 10) {
+			insMult, _ := JudgeC10InsightBonus(att.SkillLevel("c10_insight"), att.Proficiencies[wepKey], target.Proficiencies[w.equippedWeaponKey(target)])
+			if insMult > 1.0 {
+				finalF *= insMult
+				out.Tags = append(out.Tags, fmt.Sprintf("洞察+%.0f%%", (insMult-1.0)*100))
+			}
 		}
+	}
+	if !ignoreAllDef && target.HasSkill("npc_red_match_shield") {
+		matchMult := JudgeRedMatchShieldMult(w.equippedWeaponKey(target), wepKey)
+		if matchMult < 1.0 {
+			finalF *= matchMult
+			target.ShieldFlashLeft = 0.55
+			out.Tags = append(out.Tags, "护盾抗性-80%")
+		}
+	}
+	if !ignoreAllDef && actorHasSkill(target, "c1_veteran", 1) && (target.IsBot || target.Level >= 18) {
+		choice := target.SkillChoice("c1_veteran", "WD")
 		if choice == pk || choice == wepKey {
 			finalF *= 0.70
 			out.Tags = append(out.Tags, "百战-30%")
@@ -826,8 +1009,32 @@ func (w *SimWorld) ResolveCombatHit(att, target *Actor, opts CombatOpts) CombatO
 		finalDmg = 1
 	}
 
-	if !ignoreAllDef && hasFlagToken(defArmorFlags, "h") && finalDmg >= 1950 && !(out.Pierced && out.ExPierced) {
-		if w.rng.Intn(100) < 90 {
+	// Club 7 c7_shield / buff_shield energy shield absorption (depleted 2x by electric 'e')
+	if target.Skills != nil && target.Skills.ShieldHP > 0 {
+		hasElec := hasFlagToken(activeEx, "e")
+		absorbed, remShield, remDmg := JudgeShieldAbsorb(target.Skills.ShieldHP, finalDmg, hasElec)
+		target.Skills.ShieldHP = remShield
+		finalDmg = maxInt(0, remDmg)
+		target.ShieldFlashLeft = 0.5
+		if absorbed > 0 {
+			out.Tags = append(out.Tags, fmt.Sprintf("护盾-%d", absorbed))
+			logParts = append(logParts, fmt.Sprintf("护盾吸收 %d (余 %d)", absorbed, remShield))
+		}
+		if remShield == 0 {
+			if inst, ok := target.Skills.Entries["buff_shield"]; ok {
+				inst.Active = false
+			}
+			out.Tags = append(out.Tags, "护盾破裂!")
+		}
+	}
+
+	// Damage Control ('h') applies even against c5_higheg unless both physical & elemental pierce succeeded.
+	if hasFlagToken(defArmorFlags, "h") && finalDmg >= 1950 && !(out.Pierced && out.ExPierced) {
+		roll := w.rng.Intn(100)
+		if att != nil && !att.IsBot && att.HasSkill("title_dice_sight") {
+			w.pushLog(att.ID, "system", FormatTitleDiceLog("伤害制御", roll, 90))
+		}
+		if roll < 90 {
 			finalDmg = 1950 + w.rng.Intn(100)
 			out.DamageControlled = true
 			target.ShieldFlashLeft = 0.65
@@ -837,7 +1044,7 @@ func (w *SimWorld) ResolveCombatHit(att, target *Actor, opts CombatOpts) CombatO
 	}
 
 	// Club 3 c3_offset (对撞) damage block on being hit while holding WC
-	if !ignoreAllDef && target.ClubID == 3 && target.Level >= 13 && target.SkillChoices["c3_offset"] != "off" && w.equippedWeaponKey(target) == "WC" {
+	if !ignoreAllDef && actorHasSkill(target, "c3_offset", 3) && (target.IsBot || target.Level >= 13) && target.SkillChoice("c3_offset", "on") != "off" && w.equippedWeaponKey(target) == "WC" {
 		if twep := target.Equipment["weapon"]; twep != nil && twep.Effect > 0 {
 			chancePct := math.Min(70.0, float64(target.Proficiencies["WC"])*0.1)
 			if w.rng.Float64()*100.0 < chancePct {
@@ -853,7 +1060,7 @@ func (w *SimWorld) ResolveCombatHit(att, target *Actor, opts CombatOpts) CombatO
 	}
 
 	// Club 4 c4_headshot (爆头)
-	if att != nil && att.ClubID == 4 && (wepKey == "WG" || wepKey == "WJ") && w.isSkillActiveUnlocked(att, 4, "c4_headshot") {
+	if att != nil && actorHasSkill(att, "c4_headshot", 4) && (wepKey == "WG" || wepKey == "WJ") && (att.IsBot || w.isSkillActiveUnlocked(att, 4, "c4_headshot")) {
 		if finalDmg > int(float64(target.HP)*0.85) {
 			if target.Tier == "boss" {
 				extra := maxInt(1, (target.MaxHP*20)/100)
@@ -876,9 +1083,10 @@ func (w *SimWorld) ResolveCombatHit(att, target *Actor, opts CombatOpts) CombatO
 	}
 
 	// Apply HP damage, Rage gain, Club 1 SP burn, Club 9 Iceheart purify
+	prevTargetHP := target.HP
 	target.HP -= finalDmg
 	rageGain := 10 + minInt(25, finalDmg/40)
-	if target.ClubID == 1 && target.Level >= 6 {
+	if actorHasSkill(target, "c1_burnsp", 1) && (target.IsBot || target.Level >= 6) {
 		rageGain += 1 + w.rng.Intn(2) // c1_burnsp extra rage on hit
 	}
 	target.Rage = minInt(255, target.Rage+rageGain)
@@ -888,12 +1096,44 @@ func (w *SimWorld) ResolveCombatHit(att, target *Actor, opts CombatOpts) CombatO
 			attRage += 1 + w.rng.Intn(2)
 		}
 		att.Rage = minInt(255, att.Rage+attRage)
-		if att.ClubID == 1 && att.Level >= 6 && wepKey == "WP" {
+		if actorHasSkill(att, "c1_burnsp", 1) && att.Level >= 6 && wepKey == "WP" {
 			burn := maxInt(1, int(math.Round(float64(finalDmg)*0.33)))
 			target.SP = maxInt(1, target.SP-burn)
 		}
 	}
-	if target.Alive && target.HP > 0 && target.ClubID == 9 && target.Level >= 7 && target.IceheartCDLeft == 0 {
+	if att != nil && att.Alive && target.Alive && target.HP > 0 && finalDmg > 0 {
+		// Club 13 c13_quick follow-up strike (WN/WP, non-recursive)
+		if opts.Burst == nil && (wepKey == "WN" || wepKey == "WP") && actorHasSkill(att, "c13_quick", 13) {
+			qChance := JudgeC13QuickChance(att.SkillLevel("c13_quick"), opts.ArmedSkill == "c13_wingchun", att.HasActiveBuff("buff_duel"))
+			if w.rng.Intn(100) < qChance {
+				bonusHit := maxInt(1, finalDmg/2)
+				target.HP = maxInt(0, target.HP-bonusHit)
+				out.FinalDmg += bonusHit
+				out.Tags = append(out.Tags, fmt.Sprintf("快拳追击+%d!", bonusHit))
+			}
+		}
+		// NPC-exclusive npc_mina_disarm_steal: knock 1 non-cursed bag item to ground (12s CD)
+		if att.HasSkill("npc_mina_disarm_steal") && att.SkillCDLeft("npc_mina_disarm_steal") == 0 && w.rng.Intn(100) < 25 {
+			if tz := w.zones[target.MapID]; tz != nil && len(target.Inventory) > 0 {
+				for bi, bit := range target.Inventory {
+					if bit.Name != "" && !hasFlagToken(bit.Flags, "V") {
+						dropped := bit.Clone()
+						w.addGroundItemLocked(tz, &GroundItem{ID: w.allocID(), Item: dropped, X: target.X, Y: target.Y, Tier: "ground"})
+						target.Inventory = append(target.Inventory[:bi], target.Inventory[bi+1:]...)
+						if inst, ok := att.Skills.Entries["npc_mina_disarm_steal"]; ok {
+							inst.CDLeft = 12.0
+						}
+						out.Tags = append(out.Tags, fmt.Sprintf("缴械「%s」!", dropped.Name))
+						if !target.IsBot {
+							w.pushLog(target.ID, "combat", fmt.Sprintf("「%s」发动【电掣缴械】，击落了你的「%s」！", att.Name, dropped.Name))
+						}
+						break
+					}
+				}
+			}
+		}
+	}
+	if target.Alive && target.HP > 0 && actorHasSkill(target, "c9_iceheart", 9) && (target.IsBot || target.Level >= 7) && target.IceheartCDLeft == 0 {
 		if target.Injuries != "" {
 			target.Injuries = target.Injuries[1:]
 			target.IceheartCDLeft = 2.0
@@ -908,9 +1148,36 @@ func (w *SimWorld) ResolveCombatHit(att, target *Actor, opts CombatOpts) CombatO
 	}
 	if att != nil && att.Player != nil {
 		att.Player.DamageDealt += finalDmg
+		// Achievement 502: deal >= 7230 damage using 翼人的羽毛
+		if wepName == "翼人的羽毛" && finalDmg >= 7230 {
+			w.emitGameEventLocked(GameEvent{Type: GameEventAchievementHint, UserID: att.Player.UserID, ActorID: att.ID, Name: att.Name, AchievementID: 502})
+		}
+		// Achievement 503: hit same target >= 64 times consecutively wearing 【智代专用熊装】
+		if body := att.Equipment["body"]; body != nil && body.Name == "【智代专用熊装】" {
+			if att.Player.LastBearTargetID == target.ID {
+				att.Player.BearStreak++
+			} else {
+				att.Player.LastBearTargetID = target.ID
+				att.Player.BearStreak = 1
+			}
+			if att.Player.BearStreak >= 64 {
+				w.emitGameEventLocked(GameEvent{Type: GameEventAchievementHint, UserID: att.Player.UserID, ActorID: att.ID, Name: att.Name, AchievementID: 503})
+			}
+		} else {
+			att.Player.LastBearTargetID = 0
+			att.Player.BearStreak = 0
+		}
+		// Achievement 505: one-shot kill 守卫者 静流
+		if target.IsBot && target.Name == "守卫者 静流" && prevTargetHP == target.MaxHP && finalDmg >= target.MaxHP {
+			w.emitGameEventLocked(GameEvent{Type: GameEventAchievementHint, UserID: att.Player.UserID, ActorID: att.ID, Name: att.Name, AchievementID: 505})
+		}
 	}
 	if target.Player != nil {
 		target.Player.DamageTaken += finalDmg
+		// Achievement 205: take >= 1,000,000 single-hit damage
+		if finalDmg >= 1000000 {
+			w.emitGameEventLocked(GameEvent{Type: GameEventAchievementHint, UserID: target.Player.UserID, ActorID: target.ID, Name: target.Name, AchievementID: 205})
+		}
 	}
 	w.markCombatBossBGM(att, target)
 	w.provokeNpcLocked(target, att)
@@ -934,7 +1201,7 @@ func (w *SimWorld) ResolveCombatHit(att, target *Actor, opts CombatOpts) CombatO
 			att.RecoilFXKind = "recoil_light"
 			att.RecoilFXLeft = 0.45
 			out.Tags = append(out.Tags, "HP制御")
-		} else if att.ClubID == 9 && att.Level >= 7 && wepKey == "WF" {
+		} else if actorHasSkill(att, "c9_iceheart", 9) && (att.IsBot || att.Level >= 7) && wepKey == "WF" {
 			recoil = maxInt(1, (recoil*20)/100)
 			att.RecoilFXKind = "recoil_light"
 			att.RecoilFXLeft = 0.45
@@ -962,8 +1229,8 @@ func (w *SimWorld) ResolveCombatHit(att, target *Actor, opts CombatOpts) CombatO
 		infRate = 25
 	}
 	armorPasses := 1 + extraBreakPasses
-	if att != nil && att.ClubID == 4 && (wepKey == "WG" || wepKey == "WJ") {
-		if blv := clampInt(att.SkillLevels["c4_break"], 0, 3); blv > 0 {
+	if att != nil && actorHasSkill(att, "c4_break", 4) && (wepKey == "WG" || wepKey == "WJ") {
+		if blv := clampInt(att.SkillLevel("c4_break"), 0, 3); blv > 0 {
 			infRate += []int{0, 50, 100, 150}[blv]
 			armorPasses += []int{0, 1, 2, 4}[blv]
 		}
@@ -1155,7 +1422,7 @@ func (w *SimWorld) ResolveCombatHit(att, target *Actor, opts CombatOpts) CombatO
 				msg = fmt.Sprintf("【击杀播报】%s 被 %s 使用 [%s] 击杀！（造成 %d 伤害）", target.Name, att.Name, srcName, finalDmg)
 			}
 			if !att.IsBot {
-				if att.ClubID == 4 && att.Level >= 8 {
+				if actorHasSkill(att, "c4_loot", 4) && att.Level >= 8 {
 					gold := att.Level * 2
 					att.Money += gold
 					killLog = fmt.Sprintf("击败 %s！（[%s] 最终 %d 伤害，「掠夺」额外获得 +%d 金钱｜战利品与金钱已留在尸体上）", target.Name, srcName, finalDmg, gold)
@@ -1167,7 +1434,7 @@ func (w *SimWorld) ResolveCombatHit(att, target *Actor, opts CombatOpts) CombatO
 			deathCode = "death13"
 		}
 		// Only grant kill credit when target doesn't evolve; preserve Club 4 gold rollback on evolution.
-		if target.IsBot && att != nil && !att.IsBot && att.ClubID == 4 && att.Level >= 8 && target.NpcType == 14 && !target.Evolved {
+		if target.IsBot && att != nil && !att.IsBot && actorHasSkill(att, "c4_loot", 4) && att.Level >= 8 && target.NpcType == 14 && !target.Evolved {
 			att.Money = maxInt(0, att.Money-att.Level*2)
 		}
 		w.resolveActorFatalLocked(ActorFatalRequest{
@@ -1228,9 +1495,9 @@ func (w *SimWorld) spawnCorpseLocked(target *Actor) {
 	cid := w.allocID()
 	money := maxInt(0, target.Money)
 	var drops []config.ItemSpec
-	for _, slot := range []string{"weapon", "body", "head", "arm", "foot", "accessory"} {
+	for _, slot := range []string{"weapon", "offhand", "body", "head", "arm", "foot", "accessory"} {
 		if eq := target.Equipment[slot]; eq != nil {
-			if slot == "weapon" && eq.Kind == "WN" {
+			if (slot == "weapon" || slot == "offhand") && eq.Kind == "WN" {
 				continue
 			}
 			if cp := cloneValidItem(eq); cp != nil {
@@ -1246,14 +1513,15 @@ func (w *SimWorld) spawnCorpseLocked(target *Actor) {
 	const CorpseTTLSec = 180.0
 	if money > 0 || len(drops) > 0 {
 		z.Corpses[cid] = &Corpse{
-			ID:     cid,
-			Name:   target.Name,
-			Avatar: target.Avatar,
-			X:      target.X,
-			Y:      target.Y,
-			TTL:    CorpseTTLSec,
-			Money:  money,
-			Items:  drops,
+			ID:      cid,
+			Name:    target.Name,
+			Avatar:  target.Avatar,
+			NpcType: target.NpcType,
+			X:       target.X,
+			Y:       target.Y,
+			TTL:     CorpseTTLSec,
+			Money:   money,
+			Items:   drops,
 		}
 	}
 }

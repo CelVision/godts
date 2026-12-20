@@ -102,10 +102,46 @@ export interface AdminConfigRefMap {
   name: string;
 }
 
+export interface SkillAITriggerDef {
+  policy?: string;
+  cdSec?: number;
+  minRangeM?: number;
+  maxRangeM?: number;
+  hpPctMax?: number;
+  weight?: number;
+  telegraphKind?: string;
+  windupSec?: number;
+  useRage?: boolean;
+  rageCost?: number;
+  ignoreResource?: boolean;
+  warnKanji?: boolean;
+}
+
+export interface NpcSkillGrant {
+  id: string;
+  level?: number;
+  choice?: string;
+  active?: boolean;
+  params?: Record<string, unknown>;
+  aiOverride?: SkillAITriggerDef;
+}
+
+export interface AdminConfigRefSkill {
+  id: string;
+  name: string;
+  scope: string;
+  kind: string;
+  diyAllowed: boolean;
+  maxLevel?: number;
+  desc: string;
+  defaultAiTrigger?: SkillAITriggerDef;
+}
+
 export interface AdminConfigRefsResponse {
   items: Record<string, AdminConfigRefItem>;
   npcs: Record<string, AdminConfigRefNpc>;
   maps: Record<string, AdminConfigRefMap>;
+  skills?: Record<string, AdminConfigRefSkill>;
 }
 
 export interface AdminAuditLog {

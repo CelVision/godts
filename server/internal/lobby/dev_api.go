@@ -704,6 +704,9 @@ func validateAndNormalizeNpcInput(gd *config.GameData, in *config.NpcDef) error 
 			return err
 		}
 	}
+	if err := gd.ValidateNpcSkillGrants(in.Skills); err != nil {
+		return err
+	}
 	return nil
 }
 

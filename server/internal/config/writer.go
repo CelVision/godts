@@ -167,10 +167,11 @@ type writableMapBranch struct {
 }
 
 type writableMapDef struct {
-	ID       int                 `json:"id"`
-	Name     string              `json:"name"`
-	Tag      string              `json:"tag,omitempty"`
-	Branches []writableMapBranch `json:"branches"`
+	ID           int                 `json:"id"`
+	Name         string              `json:"name"`
+	Tag          string              `json:"tag,omitempty"`
+	TemplatePool []TemplatePoolEntry `json:"templatePool,omitempty"`
+	Branches     []writableMapBranch `json:"branches"`
 }
 
 // SaveMapDef persists a MapDef JSON file while preserving concise templateId references.
@@ -179,10 +180,11 @@ func SaveMapDef(dataDir string, gd *GameData, m *MapDef) error {
 		return fmt.Errorf("nil MapDef")
 	}
 	out := writableMapDef{
-		ID:       m.ID,
-		Name:     m.Name,
-		Tag:      m.Tag,
-		Branches: make([]writableMapBranch, len(m.Branches)),
+		ID:           m.ID,
+		Name:         m.Name,
+		Tag:          m.Tag,
+		TemplatePool: m.TemplatePool,
+		Branches:     make([]writableMapBranch, len(m.Branches)),
 	}
 	for bi, br := range m.Branches {
 		wb := writableMapBranch{

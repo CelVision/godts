@@ -120,21 +120,27 @@ func appendUniqueAilment(cur, add string) (string, bool) {
 	return cur + add, true
 }
 
-// JudgeWeatherPlsMult computes combined weather + map modifier factor with 0.1 floor.
-func JudgeWeatherPlsMult(base float64, mapID, weatherMod int, plsMods []int) float64 {
+// JudgeAdditiveStatModifier combines weather, map (pls), and stance percentage modifiers additively
+// matching legacy revattr.func.php (base * max(1, 100 + weather + pls + stance) / 100).
+func JudgeAdditiveStatModifier(base float64, mapID, weatherMod, stanceMod int, plsMods []int) float64 {
 	plsMod := 0
 	if mapID >= 0 && mapID < len(plsMods) {
 		plsMod = plsMods[mapID]
 	}
-	mult := 1.0 + float64(weatherMod+plsMod)/100.0
-	if mult < 0.1 {
-		mult = 0.1
+	pct := 100 + weatherMod + plsMod + stanceMod
+	if pct < 1 {
+		pct = 1
 	}
-	return base * mult
+	return base * (float64(pct) / 100.0)
+}
+
+// JudgeWeatherPlsMult computes combined weather + map modifier factor with legacy 1% floor.
+func JudgeWeatherPlsMult(base float64, mapID, weatherMod int, plsMods []int) float64 {
+	return JudgeAdditiveStatModifier(base, mapID, weatherMod, 0, plsMods)
 }
 
 func calcClub1WeaponDef(target *Actor) int {
-	if target == nil || target.ClubID != 1 {
+	if !actorHasSkill(target, "c1_def", 1) {
 		return 0
 	}
 	wep := target.Equipment["weapon"]
@@ -261,6 +267,12 @@ func gunAmmoRuleForItem(wep *config.ItemSpec) GunAmmoRule {
 	}
 	isWJ := strings.HasPrefix(wep.Kind, "WJ")
 	isWG := strings.HasPrefix(wep.Kind, "WG")
+	if !isWJ && !isWG {
+		if p, s, ok := ParseCompoundWeaponKeys(wep.Kind); ok {
+			isWJ = p == "WJ" || s == "WJ"
+			isWG = p == "WG" || s == "WG"
+		}
+	}
 	if !isWJ && !isWG {
 		return GunAmmoRule{}
 	}

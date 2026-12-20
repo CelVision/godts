@@ -101,7 +101,12 @@
           </td>
           <td class="b3 font-mono grey whitespace-nowrap">{{ item.userId }}</td>
           <td class="b3 whitespace-nowrap">
-            <span v-if="item.activeTitle" :class="titleRarityCssClass(item.activeTitleCss)">{{ item.activeTitle }}</span>
+            <TitleBadge
+              v-if="item.activeTitle || item.activeTitleId"
+              :title-id="item.activeTitleId"
+              :name="item.activeTitle"
+              :css-class="item.activeTitleCss"
+            />
             <span v-else class="grey">参展者</span>
           </td>
           <td class="b3 text-left whitespace-nowrap">
@@ -206,9 +211,9 @@
 <script setup lang="ts">
 import { computed, onMounted, ref } from 'vue';
 import { apiLeaderboard } from '../../game/api';
-import { titleRarityCssClass } from '../../game/archiveMeta';
 import type { RankResponse, RankTab } from '../../game/types';
 import { isNeoUi } from '../../game/uiTheme';
+import TitleBadge from '../TitleBadge.vue';
 import { openPlayerProfile, openWinnerCmd } from './statusHelpers';
 
 const rankTabDefs: Array<{ id: RankTab; label: string }> = [

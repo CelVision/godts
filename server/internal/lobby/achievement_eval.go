@@ -283,7 +283,20 @@ func (e *AchievementEvaluator) ProcessEvent(ctx context.Context, ev engine.GameE
 		}
 		e.advanceCumulative(ctx, ev.RoomID, ev.UserID, 34, 1)
 
+	case engine.GameEventAchievementHint:
+		if ev.UserID <= 0 || ev.AchievementID <= 0 {
+			return
+		}
+		if ev.AchievementID == 68 {
+			e.advanceCumulative(ctx, ev.RoomID, ev.UserID, 68, 1)
+		} else {
+			e.advanceChallengeOnce(ctx, ev.RoomID, ev.UserID, ev.AchievementID)
+		}
+
 	case engine.GameEventMatchEnd:
+		if e.server != nil && e.server.AliveQiegao != nil {
+			e.server.AliveQiegao.SettleMatchGamble(ctx, ev)
+		}
 		for _, p := range ev.Participants {
 			if !p.IsWinner || p.UserID <= 0 {
 				continue

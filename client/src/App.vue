@@ -16,6 +16,7 @@
     @session-ready="onSessionReady"
     @detach-lobby="onDetachToLobby"
     @exit-lobby="onExitLobby"
+    @view-winners="onViewWinners"
     @re-entry="onOpenEntry(activeRoomId)"
   />
 
@@ -84,6 +85,8 @@
     <StatusPagesView
       v-else-if="currentPath === '/winner'"
       mode="winner"
+      :token="token"
+      :user="user"
     />
     <StatusPagesView
       v-else-if="currentPath === '/rank'"
@@ -309,6 +312,11 @@ async function onDetachToLobby(payload?: {
 function onExitLobby(): void {
   clearActiveSession();
   navigateTo('/');
+}
+
+function onViewWinners(): void {
+  clearActiveSession();
+  navigateTo('/winner');
 }
 
 async function onForfeitGame(): Promise<void> {

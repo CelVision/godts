@@ -171,22 +171,30 @@ func (w *SimWorld) usePoemOfRuinLocked(a *Actor, hotbarSlot int, it *config.Item
 		a.Player.UsedPoemOfRuin = true
 	}
 
-	// Remove 红暮-自动托管 and deploy true 红暮 at Map 0
+	// Remove 红暮-自动托管 and deploy true 红暮 at Map 0 (ONLY if alert bot was not already destroyed).
+	foundAutoRed := false
 	for id, npc := range w.actors {
 		if npc != nil && npc.IsBot && npc.Name == "红暮-自动托管" {
+			foundAutoRed = true
 			delete(w.actors, id)
 			w.zoneIndexDirty = true
 		}
 	}
-	if realRed := w.findNpcDef(1, "红暮"); realRed != nil {
-		mid := 0
-		if w.zones[0] == nil {
-			mid = a.MapID
+	rFlag, _ := w.Match.Vars["rdown"].(bool)
+	autoRedAlreadyDestroyed := !foundAutoRed && (w.Match.RedDefeated || rFlag)
+	if !autoRedAlreadyDestroyed {
+		if realRed := w.findNpcDef(1, "红暮"); realRed != nil {
+			mid := 0
+			if w.zones[0] == nil {
+				mid = a.MapID
+			}
+			if tz := w.zones[mid]; tz != nil {
+				sx, sy := w.findSafeSpawn(tz)
+				w.spawnNpcFromDef(mid, realRed, sx, sy)
+			}
 		}
-		if tz := w.zones[mid]; tz != nil {
-			sx, sy := w.findSafeSpawn(tz)
-			w.spawnNpcFromDef(mid, realRed, sx, sy)
-		}
+	} else {
+		w.broadcastChatEventLocked("chat_system", "", "", "警报托管机早已损毁，红暮本体未被惊动降临……")
 	}
 	// Deploy 拟似意识 ■ (typeId=4) at Map 33 (雏菊之丘, matching legacy 'name:雏菊之丘') or an open map
 	if glitchDefs := w.npcDefsByType(4); len(glitchDefs) > 0 {
@@ -415,11 +423,67 @@ func (w *SimWorld) buildEndingViewForLocked(viewer *Actor) *protocol.MatchEnding
 
 	return &protocol.MatchEndingView{
 		EndingType:  w.Match.EndingType,
+		MatchID:     w.Match.MatchDBID,
 		Title:       EndingTitle(w.Match.EndingType),
 		WinMode:     w.Match.WinMode,
 		IsWinner:    isWin,
 		WinnerNames: winnerNames,
 		Reason:      w.Match.EndingReason,
 		Pages:       pages,
+		Report:      w.buildInvestigationReportLocked(viewer, false, w.Match.EndingType),
+	}
+}
+
+func (w *SimWorld) buildDeathViewForLocked(viewer *Actor) *protocol.DeathReportView {
+	if viewer == nil || viewer.Alive || viewer.IsBot || w.Match.IsEnded() {
+		return nil
+	}
+	rep := w.buildInvestigationReportLocked(viewer, true, "")
+	if rep == nil {
+		return nil
+	}
+	cause := rep.Headline
+	killer := rep.KillerName
+	lw := rep.LastWord
+	lwDisplay := lw
+	if lwDisplay == "" {
+		lwDisplay = "（无）"
+	}
+	var pages []config.StoryPage
+	if w.gd != nil && len(w.gd.Dialogues.EndingStories) > 0 {
+		rawPages := w.gd.Dialogues.EndingStories["dead_local"]
+		if len(rawPages) > 0 {
+			replacer := strings.NewReplacer(
+				"{playerName}", viewer.Name,
+				"{deathCause}", cause,
+				"{killerName}", killer,
+				"{lastWord}", lwDisplay,
+			)
+			pages = make([]config.StoryPage, len(rawPages))
+			for i, pg := range rawPages {
+				cp := pg
+				cp.Title = replacer.Replace(pg.Title)
+				cp.BannerTitle = replacer.Replace(pg.BannerTitle)
+				cp.BannerSubtitle = replacer.Replace(pg.BannerSubtitle)
+				if len(pg.Lines) > 0 {
+					cp.Lines = make([]config.StoryLine, len(pg.Lines))
+					for j, ln := range pg.Lines {
+						lnCp := ln
+						lnCp.Speaker = replacer.Replace(ln.Speaker)
+						lnCp.Text = replacer.Replace(ln.Text)
+						cp.Lines[j] = lnCp
+					}
+				}
+				pages[i] = cp
+			}
+		}
+	}
+	return &protocol.DeathReportView{
+		StateCode:  rep.StateCode,
+		DeathCause: cause,
+		KillerName: killer,
+		LastWord:   lw,
+		Pages:      pages,
+		Report:     rep,
 	}
 }

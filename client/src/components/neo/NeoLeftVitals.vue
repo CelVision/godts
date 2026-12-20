@@ -71,8 +71,8 @@
             <span
               v-if="snap.self.activeTitle"
               class="px-1 py-0 text-[9.5px] rounded-xs bg-[#060911] border shrink-0 font-bold"
-              :class="[snap.self.activeTitleCss || 'tgrey', titlePillBorderClass(snap.self.activeTitleCss)]"
-            >【{{ snap.self.activeTitle }}】</span>
+              :class="titlePillBorderClass(snap.self.activeTitleCss)"
+            ><TitleBadge :title-id="snap.self.activeTitleId" :name="snap.self.activeTitle" :css-class="snap.self.activeTitleCss" /></span>
             <span class="font-bold text-[12.5px] text-slate-100 truncate">{{ snap.self.name }}</span>
           </div>
           <span class="inline-flex items-center gap-0.5 text-[10.5px] font-mono neo-tabular text-rose-200/90 font-semibold shrink-0" title="击杀数">
@@ -122,6 +122,13 @@
             :class="lowHp ? 'bg-gradient-to-r from-rose-600 to-rose-400' : 'bg-gradient-to-r from-emerald-600 to-emerald-400'"
             :style="{ width: `${pct(snap.self.hp, snap.self.maxHp)}%` }"
           ></div>
+        </div>
+        <div
+          class="flex items-center justify-between text-[10px] leading-tight mt-0.5 text-slate-400"
+          :title="`基础攻 ${snap.self.baseAtt ?? 0} / 基础防 ${snap.self.baseDef ?? 0}｜含装备、姿态、天气、地形、伤病实时修正`"
+        >
+          <span>攻 <b class="text-amber-300 font-bold">{{ snap.self.att ?? snap.self.baseAtt ?? 0 }}</b></span>
+          <span>防 <b class="text-cyan-300 font-bold">{{ snap.self.def ?? snap.self.baseDef ?? 0 }}</b></span>
         </div>
       </div>
 
@@ -278,6 +285,7 @@ import { computed } from 'vue';
 import { weaponKeyIconName } from '../../game/assets';
 import { weaponKeyLabel } from '../../game/itemMeta';
 import type { WorldSnapshot } from '../../game/types';
+import TitleBadge from '../TitleBadge.vue';
 import UiIcon from './UiIcon.vue';
 
 const props = defineProps<{

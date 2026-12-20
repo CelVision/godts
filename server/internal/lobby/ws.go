@@ -218,12 +218,7 @@ func (s *Server) handleWS(w http.ResponseWriter, r *http.Request) {
 	if !resumed && (motto != "" || killMsg != "" || lastWord != "") {
 		room.Sim.SetPlayerDeclarations(sub.ActorID, motto, killMsg, lastWord)
 	}
-	if activeTitleID > 0 {
-		gdCur := s.currentGameData()
-		if tSpec := gdCur.TitlesByID[activeTitleID]; tSpec != nil && strings.TrimSpace(tSpec.Name) != "" {
-			room.Sim.SetPlayerTitle(sub.ActorID, tSpec.Name, tSpec.CSSClass)
-		}
-	}
+	room.Sim.ApplyPlayerTitle(sub.ActorID, activeTitleID, !resumed)
 	if userID > 0 && s.Store != nil {
 		if briefs, err := s.Store.GetUsersCareerSummaryByIDs(r.Context(), []int64{userID}); err == nil {
 			if b, found := briefs[userID]; found {
@@ -369,13 +364,9 @@ func (s *Server) handleWS(w http.ResponseWriter, r *http.Request) {
 		case "detonate":
 			room.Sim.DetonateMines(sub.ActorID)
 		case "use_slot":
-			var p struct {
-				Slot       int    `json:"slot"`
-				TargetSlot int    `json:"targetSlot"`
-				TextArg    string `json:"textArg"`
-			}
+			var p protocol.UseSlotPayload
 			if err := json.Unmarshal(env.Payload, &p); err == nil {
-				room.Sim.UseBagSlotWithTarget(sub.ActorID, p.Slot, p.TargetSlot, p.TextArg)
+				room.Sim.UseBagSlotBatch(sub.ActorID, p.Slot, p.TargetSlot, p.TextArg, p.Quantity)
 			}
 		case "use_deathnote":
 			var p protocol.UseDeathNotePayload
@@ -402,6 +393,14 @@ func (s *Server) handleWS(w http.ResponseWriter, r *http.Request) {
 			}
 			_ = json.Unmarshal(env.Payload, &p)
 			room.Sim.SwapWeaponMode(sub.ActorID, p.Slot)
+		case "swap_offhand":
+			room.Sim.SwapOffhandWeapon(sub.ActorID)
+		case "compound_mode_switch":
+			var p struct {
+				Delta int `json:"delta"`
+			}
+			_ = json.Unmarshal(env.Payload, &p)
+			room.Sim.ToggleCompoundWeaponMode(sub.ActorID, p.Delta)
 		case "sing":
 			room.Sim.Sing(sub.ActorID)
 		case "heal_injury":

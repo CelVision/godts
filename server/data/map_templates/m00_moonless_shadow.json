@@ -1,0 +1,356 @@
+{
+  "templateId": "m00_moonless_shadow",
+  "slotId": 0,
+  "branchId": 0,
+  "name": "无月之影",
+  "description": "充满了灵力的永久禁区，也是整个战场的入口。\n逗留在这里也许会被时空吞噬……\n买完东西就快点离开吧。",
+  "bg": "0",
+  "thumbnail": "location/0.jpg",
+  "biomeId": "moonless",
+  "isIndoor": false,
+  "weatherExposure": 1,
+  "allowEmptyLoot": true,
+  "flags": [
+    "deepzone",
+    "norandom_drop",
+    "norandom_npc",
+    "lockbranch"
+  ],
+  "spatial": {
+    "width": 90,
+    "height": 90,
+    "landmarks": [
+      {
+        "name": "无月之影中心",
+        "kind": "zone_center",
+        "x": 45,
+        "y": 45
+      }
+    ],
+    "chestPoints": [
+      {
+        "x": 22,
+        "y": 22
+      },
+      {
+        "x": 68,
+        "y": 68
+      }
+    ],
+    "obstacles": [
+      {
+        "id": "m0_bunk_nw_n",
+        "kind": "wall",
+        "style": "moonless_wall",
+        "x": 12,
+        "y": 12,
+        "w": 14,
+        "h": 1
+      },
+      {
+        "id": "m0_bunk_nw_sw",
+        "kind": "wall",
+        "style": "moonless_wall",
+        "x": 12,
+        "y": 24,
+        "w": 5.1,
+        "h": 1
+      },
+      {
+        "id": "m0_bunk_nw_se",
+        "kind": "wall",
+        "style": "moonless_wall",
+        "x": 20.9,
+        "y": 24,
+        "w": 5.1,
+        "h": 1
+      },
+      {
+        "id": "m0_bunk_nw_w",
+        "kind": "wall",
+        "style": "moonless_wall",
+        "x": 12,
+        "y": 13,
+        "w": 1,
+        "h": 11
+      },
+      {
+        "id": "m0_bunk_nw_en",
+        "kind": "wall",
+        "style": "moonless_wall",
+        "x": 25,
+        "y": 13,
+        "w": 1,
+        "h": 3.6
+      },
+      {
+        "id": "m0_bunk_nw_es",
+        "kind": "wall",
+        "style": "moonless_wall",
+        "x": 25,
+        "y": 20.4,
+        "w": 1,
+        "h": 3.6
+      },
+      {
+        "id": "m0_bunk_se_nw",
+        "kind": "wall",
+        "style": "moonless_wall",
+        "x": 64,
+        "y": 65,
+        "w": 5.1,
+        "h": 1
+      },
+      {
+        "id": "m0_bunk_se_ne",
+        "kind": "wall",
+        "style": "moonless_wall",
+        "x": 72.9,
+        "y": 65,
+        "w": 5.1,
+        "h": 1
+      },
+      {
+        "id": "m0_bunk_se_s",
+        "kind": "wall",
+        "style": "moonless_wall",
+        "x": 64,
+        "y": 77,
+        "w": 14,
+        "h": 1
+      },
+      {
+        "id": "m0_bunk_se_wn",
+        "kind": "wall",
+        "style": "moonless_wall",
+        "x": 64,
+        "y": 66,
+        "w": 1,
+        "h": 3.6
+      },
+      {
+        "id": "m0_bunk_se_ws",
+        "kind": "wall",
+        "style": "moonless_wall",
+        "x": 64,
+        "y": 73.4,
+        "w": 1,
+        "h": 3.6
+      },
+      {
+        "id": "m0_bunk_se_e",
+        "kind": "wall",
+        "style": "moonless_wall",
+        "x": 77,
+        "y": 66,
+        "w": 1,
+        "h": 11
+      },
+      {
+        "id": "m0_pil_ne1",
+        "kind": "pillar",
+        "style": "moonless_wall",
+        "x": 66,
+        "y": 18,
+        "w": 3.4,
+        "h": 3.4
+      },
+      {
+        "id": "m0_pil_ne2",
+        "kind": "cover",
+        "style": "moonless_wall",
+        "x": 73,
+        "y": 25,
+        "w": 3.2,
+        "h": 2.8
+      },
+      {
+        "id": "m0_pil_sw1",
+        "kind": "pillar",
+        "style": "moonless_wall",
+        "x": 18,
+        "y": 66,
+        "w": 3.4,
+        "h": 3.4
+      },
+      {
+        "id": "m0_pil_sw2",
+        "kind": "cover",
+        "style": "moonless_wall",
+        "x": 25,
+        "y": 73,
+        "w": 3.2,
+        "h": 2.8
+      }
+    ],
+    "bushes": [
+      {
+        "id": "m0_bush_n",
+        "kind": "bush",
+        "x": 42,
+        "y": 12,
+        "w": 6,
+        "h": 4.5
+      },
+      {
+        "id": "m0_bush_s",
+        "kind": "bush",
+        "x": 42,
+        "y": 73.5,
+        "w": 6,
+        "h": 4.5
+      },
+      {
+        "id": "m0_bush_w",
+        "kind": "bush",
+        "x": 12,
+        "y": 42.75,
+        "w": 4.5,
+        "h": 6
+      },
+      {
+        "id": "m0_bush_e",
+        "kind": "bush",
+        "x": 73.5,
+        "y": 42.75,
+        "w": 4.5,
+        "h": 6
+      },
+      {
+        "id": "m0_bush_ne",
+        "kind": "bush",
+        "x": 58,
+        "y": 16,
+        "w": 4.8,
+        "h": 4.4
+      },
+      {
+        "id": "m0_bush_sw",
+        "kind": "bush",
+        "x": 27,
+        "y": 68,
+        "w": 4.8,
+        "h": 4.4
+      }
+    ],
+    "scenery": [
+      {
+        "id": "m0_runic_arena",
+        "kind": "runic_circle",
+        "style": "moonless",
+        "label": "无月核心阵",
+        "x": 35,
+        "y": 35,
+        "w": 20,
+        "h": 20
+      },
+      {
+        "id": "m0_axis_ns",
+        "kind": "floor_stone",
+        "style": "moonless",
+        "x": 42.5,
+        "y": 8,
+        "w": 5,
+        "h": 74
+      },
+      {
+        "id": "m0_axis_ew",
+        "kind": "floor_stone",
+        "style": "moonless",
+        "x": 8,
+        "y": 42.5,
+        "w": 74,
+        "h": 5
+      },
+      {
+        "id": "m0_bunk_nw_floor",
+        "kind": "floor_stone",
+        "style": "moonless",
+        "label": "黑曜哨所",
+        "x": 12,
+        "y": 12,
+        "w": 14,
+        "h": 13
+      },
+      {
+        "id": "m0_bunk_se_floor",
+        "kind": "floor_stone",
+        "style": "moonless",
+        "label": "黑曜禁库",
+        "x": 64,
+        "y": 65,
+        "w": 14,
+        "h": 13
+      }
+    ]
+  },
+  "itemSpawns": [
+    {
+      "areaStage": 0,
+      "count": 16,
+      "spawnTier": "ground",
+      "item": {
+        "templateId": "trp_to_d270b896"
+      }
+    },
+    {
+      "areaStage": 1,
+      "count": 16,
+      "spawnTier": "ground",
+      "item": {
+        "templateId": "trp_to_05891304"
+      }
+    },
+    {
+      "areaStage": 2,
+      "count": 16,
+      "spawnTier": "ground",
+      "item": {
+        "templateId": "trp_to_089b3b18"
+      }
+    },
+    {
+      "areaStage": 3,
+      "count": 16,
+      "spawnTier": "ground",
+      "item": {
+        "templateId": "trp_to_504e343d"
+      }
+    },
+    {
+      "areaStage": 4,
+      "count": 16,
+      "spawnTier": "ground",
+      "item": {
+        "templateId": "trp_to_b933e189"
+      }
+    },
+    {
+      "areaStage": 99,
+      "count": 10,
+      "spawnTier": "ground",
+      "item": {
+        "templateId": "amm_gbi_10333063"
+      }
+    },
+    {
+      "areaStage": 1,
+      "count": 1,
+      "spawnTier": "ground",
+      "item": {
+        "templateId": "itm_ew_d8aba44d"
+      }
+    },
+    {
+      "areaStage": 0,
+      "count": 1,
+      "spawnTier": "chest",
+      "item": {
+        "templateId": "itm_za_e22f7067"
+      }
+    }
+  ],
+  "npcSpawns": {
+    "1": 1
+  }
+}

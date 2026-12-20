@@ -1,7 +1,7 @@
 # 常磐大逃杀 2D（GODTS / PHPDTS-2D）长期任务看板与路线图（Roadmap & Backlog）
 
 > **定位**：项目唯一的长期研发任务总索引，与 GitHub 仓库 [`CelVision/godts` Issues](https://github.com/CelVision/godts/issues) **双轨联动维护**。  
-> **最后核对日期**：2026-12-17
+> **最后核对日期**：2026-12-20
 
 ---
 
@@ -59,6 +59,11 @@
 | [#9](https://github.com/CelVision/godts/issues/9) | 完整战斗音效（SFX）与战场美术贴图补全 | `P2-medium`, `area:art-audio`, `area:frontend` | 待开工 | [dts2d_asset_manifest.md](./dts2d_asset_manifest.md) |
 | [#10](https://github.com/CelVision/godts/issues/10) | 新版 Neo 战术终端 UI 适配与开发者工坊体验优化 | `P2-medium`, `area:frontend` | 进行中（战斗四边 HUD 与卷宗大厅首页已上线；子页迁移见 `#16`） | [neo_dossier_ui_design_system.md](./neo_dossier_ui_design_system.md) |
 | [#11](https://github.com/CelVision/godts/issues/11) | 阵亡观战视角、30Hz 战局录像回放与空想梦境大厅（`/record` & `/vnworld`） | `P2-medium`, `area:engine`, `area:frontend` | 待开工 | [ExtraView.vue](../client/src/views/ExtraView.vue) |
+| [#27](https://github.com/CelVision/godts/issues/27) | **[Epic]** 战场渲染管线性能优化与 Prefab 化重构（方案 B · B1~B4 追踪） | `epic`, `enhancement`, `P1-high`, `area:frontend` | 已完成（已关单） | [render_pipeline_prefab_migration_plan.md](./render_pipeline_prefab_migration_plan.md) |
+| [#28](https://github.com/CelVision/godts/issues/28) | **Render B1** · 渲染底座建设：`RenderLayerSlots`、零销毁 `ObjectPool`/`PrefabRegistry`、圆形头像烘焙与性能探针 | `enhancement`, `P1-high`, `area:frontend` | 已完成（已关单） | [render_pipeline_prefab_migration_plan.md](./render_pipeline_prefab_migration_plan.md) |
+| [#29](https://github.com/CelVision/godts/issues/29) | **Render B2** · 战斗特效零 GC 拆解：`CombatFxPass`、`ProjectilePass` 与 `FloatSpeechPass`（`BitmapFont` 跳字） | `enhancement`, `P1-high`, `area:frontend` | 已完成（已关单） | [render_pipeline_prefab_migration_plan.md](./render_pipeline_prefab_migration_plan.md) |
+| [#30](https://github.com/CelVision/godts/issues/30) | **Render B3** · 角色与装置 Split-Layer 合批重构：`ActorPass`、`PropDevicePass` 与 `ReticlePass`（去 Stencil 蒙版降 Draw Call） | `enhancement`, `P1-high`, `area:frontend` | 已完成（已关单） | [render_pipeline_prefab_migration_plan.md](./render_pipeline_prefab_migration_plan.md) |
+| [#31](https://github.com/CelVision/godts/issues/31) | **Render B4** · `StaticWorldPass` 地形 Prefab 表驱动化、`ScreenFxPass` 屏幕干扰槽位与性能对比验收 | `enhancement`, `P2-medium`, `area:frontend`, `area:art-audio` | 已完成（已关单） | [render_pipeline_prefab_migration_plan.md](./render_pipeline_prefab_migration_plan.md) |
 
 ### Milestone 4：长期拓展与高并发压测（P3 远期规划）
 
@@ -78,6 +83,11 @@
 | [#24](https://github.com/CelVision/godts/issues/24) | **Phase 2C** · 幸存者刷怪割草波次（磁吸经验/声纹引战）、轻量寻路与动作化 Boss 攻坚框架 | `P1-high`, `area:engine`, `area:frontend`, `area:content`, `enhancement` | 待开工（含前置拍板项 #4） | [engine_audit_and_remediation_ledger.md](./engine_audit_and_remediation_ledger.md)（`E-13`, `E-14`） |
 | [#25](https://github.com/CelVision/godts/issues/25) | **Phase 3A** · 五维局外成长体系：2D 档案身份卡册（`C/M/B/A/S` + 蓄能冷却）与头衔/社团/黑市联动 | `P2-medium`, `area:engine`, `area:frontend`, `area:content`, `enhancement` | 待开工（含前置拍板项 #3） | [gameplay_redesign_and_2d_adaptation_spec.md](./gameplay_redesign_and_2d_adaptation_spec.md)（`§2`, `§6`） |
 | [#26](https://github.com/CelVision/godts/issues/26) | **Phase 3B** · 35 图职能分工、差异化地形布局、专属可交互地标装置与 Meshy/Blender 2.5D 资产管线 | `P2-medium`, `area:engine`, `area:content`, `area:art-audio`, `area:frontend`, `enhancement` | 待开工（含前置拍板项 #1） | [engine_audit_and_remediation_ledger.md](./engine_audit_and_remediation_ledger.md)（`E-15`） |
+| [#32](https://github.com/CelVision/godts/issues/32) | **[Epic]** 整图 Prefab 模板化与双分支独立轮换重构（Map Prefab · MP1~MP4 追踪） | `epic`, `enhancement`, `P1-high`, `area:engine`, `area:frontend`, `area:content` | 进行中（MP1/MP2 已关单） | [map_prefab_and_rotation_plan.md](./map_prefab_and_rotation_plan.md) |
+| [#33](https://github.com/CelVision/godts/issues/33) | **MapPrefab MP1** · 独立模板库 `map_templates/` Schema、42 套导出固化、轮换直载与启动硬校验 | `enhancement`, `P1-high`, `area:engine`, `area:content` | 已完成（已关单） | [map_prefab_and_rotation_plan.md](./map_prefab_and_rotation_plan.md) |
+| [#34](https://github.com/CelVision/godts/issues/34) | **MapPrefab MP2** · 协议下发（`templateId`/`biomeId`/`weatherExposure`）与前后端群系/天气硬编码解耦 | `enhancement`, `P1-high`, `area:engine`, `area:frontend` | 已完成（已关单） | [map_prefab_and_rotation_plan.md](./map_prefab_and_rotation_plan.md) |
+| [#35](https://github.com/CelVision/godts/issues/35) | **MapPrefab MP3** · `Setpiece` 子预制体、`DevMapEditor` 升级与 7 组双分支（14 套）+ 核心图样板精修 | `enhancement`, `P1-high`, `area:engine`, `area:frontend`, `area:content` | 待开工 | [map_prefab_and_rotation_plan.md](./map_prefab_and_rotation_plan.md) |
+| [#36](https://github.com/CelVision/godts/issues/36) | **MapPrefab MP4** · 剩余 25 主图去同质化、`#12` Phase B/C 对接并退役 `ID%4` 在线兜底 | `enhancement`, `P2-medium`, `area:engine`, `area:content`, `area:frontend` | 待开工 | [map_prefab_and_rotation_plan.md](./map_prefab_and_rotation_plan.md) |
 
 ---
 
@@ -104,12 +114,14 @@
 - **#9 战斗音效与美术贴图**：扩展 `audio.ts` 挥砍/命中/受击/开箱/摸尸/合成/解锁音效，补全 `chest_open.png`、`mine_wd.png`、符札/飞刀/斩弧贴图及角色俯视帧评估。
 - **#10 Neo UI 与开发者工坊优化**：`neo` 宽屏重排、`DevMapEditor.vue` 门洞与碰撞叠层预览、室内屋顶/门窗半透明过渡、工坊调优地图配置审定入库。
 - **#11 观战、录像回放与空想梦境**：阵亡自由观战、30Hz 录像录制与 `/record` 回放器；已考据 `legacy/backend/vnworld.php` 原版实为玩家原创合成提交工坊（`vnmix`），开工前需确认 `/vnworld` 采用原创合成工坊、剧情大厅或双标签共存。
+- **#27 战场渲染管线性能优化与 Prefab 化重构（#28 ~ #31）**：保留 PixiJS v8 既有 26 层夹心管线（`StaticWorldPass` / `FogPass` / `WeatherPass`），分 B1~B4 落地声明式 `PrefabRegistry`、零销毁 `ObjectPool`、圆形头像离屏烘焙去 Stencil 蒙版、Split-Layer 合批与 `ScreenFxPass`，将 `renderer.ts` 压降至 `≤ 450` 行、`staticWorldPass.ts` 压降至 `≤ 500` 行；详见 [render_pipeline_prefab_migration_plan.md](./render_pipeline_prefab_migration_plan.md)。
 
 ### M4 · 长期拓展与高并发压测
 - **#13 协议性能、反作弊与训练靶场**：Protobuf/二进制快照、速率与位移反作弊、100 CCU 自动化压测、单人训练靶场与自定义键位/HUD 缩放。
 
 ### M5 · 玩法转型与 2D 实时动作重构
 - **#19 玩法转型与 2D 实时动作重构总纲**（#20 ~ #26）：在完成 P0 引擎底盘（`E-01`~`E-08`）、近战贴图对齐、`'r'` 连击实中衰减与商店批量购买的基础上，按 Phase 1A/1B（止血修复、180 死自动连斗、死斗加速、1 图决赛圈、独立副武器槽与摸尸/耗材减负）→ Phase 2A/2B/2C（`B/b` 过热结界、`n/y` 递进贯穿、三抽力场、武器与 6 系动作技能、幸存者刷怪割草、轻量寻路与预警 Boss）→ Phase 3A/3B（五维局外身份卡册与 35 图职能装置 + Meshy/Blender 2.5D 预渲染管线）稳步推进；详见 [gameplay_redesign_and_2d_adaptation_spec.md](./gameplay_redesign_and_2d_adaptation_spec.md)。
+- **#32 整图 Prefab 模板化与双分支独立轮换重构**（#33 ~ #36）：将 35 张主图 + 7 张命名双分支全部独立为 42 套自包含 `MapPrefab`（`server/data/map_templates/*.json`），结合 `Setpiece` 子预制体、协议下发 `biomeId`/`weatherExposure` 与 `DevMapEditor` 按 `templateId` 升级，彻底清除 `Branches[0]` 静默回退与前端硬编码 `mapId` 表；详见 [map_prefab_and_rotation_plan.md](./map_prefab_and_rotation_plan.md)。
 
 ---
 
@@ -142,5 +154,8 @@
 | [engine_audit_and_remediation_ledger.md](./engine_audit_and_remediation_ledger.md) | **引擎现状审计与修复台账（`E-01`~`E-20`）** |
 | [victory_judge_and_endings_design.md](./victory_judge_and_endings_design.md) | M1 胜利判定机（`end1~7`/死斗）与通用 `StoryModal` 详设 |
 | [dts2d_asset_manifest.md](./dts2d_asset_manifest.md) | 美术贴图资源清单与热替换规范（待补项归入 `#8`/`#9`） |
+| [battlefield_rendering_architecture.md](./battlefield_rendering_architecture.md) | PixiJS v8 26 层战场渲染栈与天气系统一~三期工作记录 |
+| [render_pipeline_prefab_migration_plan.md](./render_pipeline_prefab_migration_plan.md) | **方案 B 战场渲染管线性能优化与 Prefab 化迁移施工案（`#27`~`#31`，已完成关单）** |
+| [map_prefab_and_rotation_plan.md](./map_prefab_and_rotation_plan.md) | **整图 Prefab 模板化与双分支独立轮换重构施工案（`#32`~`#36`）** |
 
 > 历史已完成阶段文档已归档至 [`docs/archive/`](./archive/)（详见 [docs/README.md](./README.md)）。

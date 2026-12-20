@@ -242,6 +242,8 @@ type Repository interface {
 	GrantUserTitle(ctx context.Context, userID int64, titleID int, source string) error
 	GrantUserTitleWithResult(ctx context.Context, userID int64, titleID int, source string) (bool, error)
 	AddUserCredits(ctx context.Context, userID int64, deltaCredits, deltaCredits2 int) (int, int, error)
+	SpendUserQiegao(ctx context.Context, userID int64, amount int, kind, note string) (newCredits2 int, err error)
+	GrantUserQiegao(ctx context.Context, userID int64, amount int, kind, note string) (newCredits2 int, err error)
 	ExchangeUserCredits(ctx context.Context, userID int64, direction string, amount int) (int, int, int, int, error)
 	AddUserRewardLog(ctx context.Context, log UserRewardLog) error
 	ListUserRewardLogs(ctx context.Context, userID int64, limit int) ([]UserRewardLog, error)
@@ -249,6 +251,7 @@ type Repository interface {
 	CreateMatch(ctx context.Context, roomID, mode string) (*Match, error)
 	FinishMatch(ctx context.Context, matchID int64, endingType string, winnerUserID *int64, summaryJSON string) error
 	FinishMatchWithArchive(ctx context.Context, matchID int64, endingType string, winnerUserID *int64, summaryJSON, winnerJSON, newsJSON string) error
+	UpdateMatchWinnerPayload(ctx context.Context, matchID int64, summaryJSON, winnerJSON string) error
 	ListRecentMatches(ctx context.Context, limit int) ([]Match, error)
 	ListMatchesArchive(ctx context.Context, limit, offset int) ([]Match, int, error)
 	GetMatchByID(ctx context.Context, matchID int64) (*Match, error)
@@ -754,6 +757,14 @@ func (s *SQLiteStore) FinishMatchWithArchive(ctx context.Context, matchID int64,
 		 SET ending_type = ?, winner_user_id = ?, ended_at = CURRENT_TIMESTAMP, summary_json = ?, winner_json = ?, news_json = ?
 		 WHERE id = ?`,
 		endingType, winnerUserID, summaryJSON, winnerJSON, newsJSON, matchID,
+	)
+	return err
+}
+
+func (s *SQLiteStore) UpdateMatchWinnerPayload(ctx context.Context, matchID int64, summaryJSON, winnerJSON string) error {
+	_, err := s.db.ExecContext(ctx,
+		`UPDATE matches SET summary_json = ?, winner_json = ? WHERE id = ?`,
+		summaryJSON, winnerJSON, matchID,
 	)
 	return err
 }

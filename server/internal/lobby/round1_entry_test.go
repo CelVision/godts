@@ -145,8 +145,8 @@ func TestNormalQuickModeIsolationAndEntryPreRollFlow(t *testing.T) {
 			_ = json.Unmarshal(env.Payload, &snapSelected)
 		}
 	}
-	if snapSelected.Self.ClubID != 3 || snapSelected.Self.ClubName != "灌篮高手" || snapSelected.Self.Proficiencies["WC"] != 70 {
-		t.Fatalf("expected select_club(3) -> club=3 (灌篮高手) with WC=70, got club=%d name=%q WC=%d",
+	if snapSelected.Self.ClubID != 3 || snapSelected.Self.ClubName != "灌篮高手" || snapSelected.Self.Proficiencies["WC"] != 50 {
+		t.Fatalf("expected select_club(3) -> club=3 (灌篮高手) with WC=50, got club=%d name=%q WC=%d",
 			snapSelected.Self.ClubID, snapSelected.Self.ClubName, snapSelected.Self.Proficiencies["WC"])
 	}
 

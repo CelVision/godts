@@ -60,6 +60,14 @@ func (m *RoomManager) ArchiveVersion() uint64 {
 	return m.archiveVersion.Load()
 }
 
+// BumpArchiveVersion marks cached overview match summaries stale after in-place winner updates.
+func (m *RoomManager) BumpArchiveVersion() {
+	if m == nil {
+		return
+	}
+	m.archiveVersion.Add(1)
+}
+
 func NewRoomManager(ctx context.Context, gd *config.GameData, repo store.Repository) *RoomManager {
 	if ctx == nil {
 		ctx = context.Background()
@@ -103,13 +111,17 @@ func (m *RoomManager) CreateRoom(name, mode, createdBy string) (*Room, error) {
 }
 
 func (m *RoomManager) CreateRoomWithOwner(name, mode, createdBy string, ownerUserID int64, isAdmin bool) (*Room, error) {
+	return m.CreateRoomWithOptions(name, mode, createdBy, ownerUserID, isAdmin, nil)
+}
+
+func (m *RoomManager) CreateRoomWithOptions(name, mode, createdBy string, ownerUserID int64, isAdmin bool, titlePerksEnabled *bool) (*Room, error) {
 	if !isAdmin {
 		mode = "quick"
 	} else if mode == "standard" {
 		// Prevent spawning duplicate 35-map permanent big rooms via generic create endpoints.
 		mode = "quick"
 	}
-	return m.createRoomInternal("", name, mode, createdBy, ownerUserID, false)
+	return m.createRoomInternalOpts("", name, mode, createdBy, ownerUserID, false, titlePerksEnabled)
 }
 
 // GameData returns the current baseline config snapshot used for newly created rooms.
@@ -170,6 +182,10 @@ func (m *RoomManager) PushUserLog(roomID string, userID int64, channel, text str
 }
 
 func (m *RoomManager) createRoomInternal(fixedID, name, mode, createdBy string, ownerUserID int64, permanent bool) (*Room, error) {
+	return m.createRoomInternalOpts(fixedID, name, mode, createdBy, ownerUserID, permanent, nil)
+}
+
+func (m *RoomManager) createRoomInternalOpts(fixedID, name, mode, createdBy string, ownerUserID int64, permanent bool, titlePerksEnabled *bool) (*Room, error) {
 	m.mu.Lock()
 	if len(m.rooms) >= MaxActiveRooms {
 		m.mu.Unlock()
@@ -212,6 +228,11 @@ func (m *RoomManager) createRoomInternal(fixedID, name, mode, createdBy string, 
 	}
 	seed := int64(20261128) + int64(m.seq)*7919
 	r := NewRoomFull(id, cleanName, mode, createdBy, ownerUserID, permanent, seed, m.gd)
+	if titlePerksEnabled != nil && r.Sim != nil {
+		r.Sim.mu.Lock()
+		r.Sim.Match.Rules.TitlePerksEnabled = *titlePerksEnabled
+		r.Sim.mu.Unlock()
+	}
 	if m.eventSink != nil && r.Sim != nil {
 		r.Sim.SetEventSink(m.eventSink)
 	}
@@ -520,6 +541,7 @@ func (m *RoomManager) settleRoom(r *Room) {
 				}
 				if (ws.ActiveTitle == "" || ws.ActiveTitle == "参展者") && u.ActiveTitleID > 0 && gdSnap != nil {
 					if ts := gdSnap.TitlesByID[u.ActiveTitleID]; ts != nil && ts.Name != "" {
+						ws.ActiveTitleID = u.ActiveTitleID
 						ws.ActiveTitle = ts.Name
 						ws.ActiveTitleCss = ts.CSSClass
 					}
@@ -565,11 +587,13 @@ func (m *RoomManager) settleRoom(r *Room) {
 		}
 
 		var winnerMotto, winnerWeapon, winnerAvatar, winnerTitle, winnerTitleCss string
+		var winnerTitleID int
 		if len(archive.Winners) > 0 {
 			pw := archive.Winners[0]
 			winnerMotto = pw.Motto
 			winnerWeapon = pw.WeaponName
 			winnerAvatar = pw.Avatar
+			winnerTitleID = pw.ActiveTitleID
 			winnerTitle = pw.ActiveTitle
 			winnerTitleCss = pw.ActiveTitleCss
 		}
@@ -588,6 +612,7 @@ func (m *RoomManager) settleRoom(r *Room) {
 			"winnerMotto":     winnerMotto,
 			"winnerWeapon":    winnerWeapon,
 			"winnerAvatar":    winnerAvatar,
+			"winnerTitleId":   winnerTitleID,
 			"winnerTitle":     winnerTitle,
 			"winnerTitleCss":  winnerTitleCss,
 			"hasWinnerInfo":   len(archive.Winners) > 0,

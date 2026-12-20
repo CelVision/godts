@@ -472,19 +472,28 @@ func (w *SimWorld) spawnStageLootAndTrapsLocked(stage int) {
 		}
 	}
 
-	// 1. Collect per-map fixed branch items (falling back to branch 0 item pool when alternate branch leaves items empty).
+	// 1. Collect per-map fixed items directly from the bound MapTemplate (no cross-branch fallback when templates are loaded).
 	for _, mid := range w.zoneOrder {
 		z := w.zones[mid]
 		if z == nil || (stage > 0 && mid != 0 && z.Meta.Restricted) {
 			continue
 		}
-		mDef := w.gd.MapsByID[mid]
-		if mDef == nil || z.Meta.BranchIdx < 0 || z.Meta.BranchIdx >= len(mDef.Branches) {
-			continue
-		}
-		spawns := mDef.Branches[z.Meta.BranchIdx].ItemSpawns
-		if len(spawns) == 0 && len(mDef.Branches) > 0 {
-			spawns = mDef.Branches[0].ItemSpawns
+		var spawns []config.MapItemSpawn
+		if w.gd.MapTemplatesLoaded {
+			tmpl := w.gd.MapTemplatesByID[z.Meta.TemplateID]
+			if tmpl == nil {
+				continue
+			}
+			spawns = tmpl.ItemSpawns
+		} else {
+			mDef := w.gd.MapsByID[mid]
+			if mDef == nil || z.Meta.BranchIdx < 0 || z.Meta.BranchIdx >= len(mDef.Branches) {
+				continue
+			}
+			spawns = mDef.Branches[z.Meta.BranchIdx].ItemSpawns
+			if len(spawns) == 0 && len(mDef.Branches) > 0 {
+				spawns = mDef.Branches[0].ItemSpawns
+			}
 		}
 		for _, sp := range spawns {
 			if sp.AreaStage != stage && sp.AreaStage != 99 {
@@ -502,7 +511,7 @@ func (w *SimWorld) spawnStageLootAndTrapsLocked(stage int) {
 	var highFallbackPool []config.ItemSpec
 	if stage == 0 {
 		if re, ok := w.gd.LootPools.TieredPools["randomequip"]; ok {
-			highFallbackPool = re.Tiers["itmhigh"]
+			highFallbackPool = re.Tiers["itemhigh"]
 		}
 	}
 	for _, mid := range w.zoneOrder {
@@ -619,6 +628,7 @@ func (w *SimWorld) spawnStageLootAndTrapsLocked(stage int) {
 					return 4
 				}
 			}
+			densityScale := JudgeModeDensityScale(w.Mode, len(w.zones))
 			trapCursor := 0
 			for _, sp := range m99.Branches[0].ItemSpawns {
 				if sp.AreaStage != stage && sp.AreaStage != 99 {
@@ -627,6 +637,13 @@ func (w *SimWorld) spawnStageLootAndTrapsLocked(stage int) {
 				cnt := sp.Count
 				if cnt <= 0 {
 					continue
+				}
+				if densityScale < 1.0 && !strings.HasPrefix(sp.Item.Kind, "TO") {
+					scaled := int(math.Round(float64(cnt) * densityScale))
+					if scaled < 1 {
+						scaled = 1
+					}
+					cnt = scaled
 				}
 				if strings.HasPrefix(sp.Item.Kind, "TO") {
 					if cnt > len(dropPool) {
@@ -816,6 +833,9 @@ func (w *SimWorld) MapsStatusSnapshot() []protocol.MapListEntry {
 		out = append(out, protocol.MapListEntry{
 			ID:             mz.Meta.ID,
 			Name:           mz.Meta.Name,
+			TemplateID:     mz.Meta.TemplateID,
+			BiomeID:        mz.Meta.BiomeID,
+			Thumbnail:      mz.Meta.Thumbnail,
 			Tag:            mz.Meta.Tag,
 			Description:    mz.Meta.Description,
 			GridCoord:      mz.Meta.GridCoord,

@@ -41,6 +41,7 @@ type Server struct {
 	AdminWebDir        string
 	AdminAddrMode      string
 	adminLimiter       *adminLoginLimiter
+	AliveQiegao        *aliveQiegaoManager
 }
 
 func (s *Server) configVersion() uint64 {
@@ -93,6 +94,7 @@ func NewServer(gd *config.GameData, repo store.Repository, rooms *engine.RoomMan
 		ImgDir:       imgDir,
 		WebDir:       webDir,
 		adminLimiter: newAdminLoginLimiter(),
+		AliveQiegao:  newAliveQiegaoManager(repo),
 	}
 	s.configVer.Store(1)
 	if repo != nil {
@@ -363,14 +365,15 @@ func (s *Server) handleRooms(w http.ResponseWriter, r *http.Request) {
 			}
 		}
 		var req struct {
-			Name string `json:"name"`
-			Mode string `json:"mode"`
+			Name              string `json:"name"`
+			Mode              string `json:"mode"`
+			TitlePerksEnabled *bool  `json:"titlePerksEnabled,omitempty"`
 		}
 		if !decodeJSONBody(w, r, &req) {
 			return
 		}
 		// Player plane always creates non-privileged quick small rooms.
-		room, err := s.Rooms.CreateRoomWithOwner(req.Name, "quick", user.DisplayName, user.ID, false)
+		room, err := s.Rooms.CreateRoomWithOptions(req.Name, "quick", user.DisplayName, user.ID, false, req.TitlePerksEnabled)
 		if errors.Is(err, engine.ErrUserRoomLimit) {
 			writeError(w, http.StatusBadRequest, "每位玩家同时最多可创建 2 个小房间")
 			return
@@ -434,6 +437,18 @@ func (s *Server) handleRoomAction(w http.ResponseWriter, r *http.Request) {
 	}
 	rest := strings.TrimPrefix(r.URL.Path, "/api/rooms/")
 	parts := strings.Split(strings.Trim(rest, "/"), "/")
+	if len(parts) == 3 && parts[1] == "alive" {
+		roomID := parts[0]
+		switch parts[2] {
+		case "gamble":
+			s.handleRoomGamble(w, r, roomID)
+		case "sponsor":
+			s.handleRoomSponsor(w, r, roomID)
+		default:
+			writeError(w, http.StatusNotFound, "未知房间接口")
+		}
+		return
+	}
 	if len(parts) != 2 {
 		writeError(w, http.StatusNotFound, "未知房间接口")
 		return

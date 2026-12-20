@@ -53,15 +53,15 @@ func (w *SimWorld) actorTrapDiscoverRadius(a *Actor) float64 {
 		return TrapBaseDiscoverRadiusM
 	}
 	bonus := 0.0
-	if a.ClubID == 5 {
-		if lv := clampInt(a.SkillLevels["c5_caution"], 0, 5); lv > 0 {
+	if actorHasSkill(a, "c5_caution", 5) {
+		if lv := clampInt(a.SkillLevel("c5_caution"), 0, 5); lv > 0 {
 			bonus += 0.2 * float64(lv) // up to 4.0m
 		}
-		if a.Level >= 3 && a.SkillChoices != nil && a.SkillChoices["c5_focus"] == "1" {
+		if a.Level >= 3 && a.SkillChoice("c5_focus", "0") == "1" {
 			bonus += 0.8
 		}
 	}
-	if a.ClubID == 5 && w.isClubWeaponMatched(a) {
+	if actorHasSkill(a, "c5_caution", 5) && w.isClubWeaponMatched(a) {
 		return TrapBoostDiscoverRadiusM + bonus
 	}
 	if actorHasEquipFlag(a, "M") || w.actorHasMinesweeperInBag(a) {
@@ -84,9 +84,9 @@ func (w *SimWorld) calcTrapEscapeRate(a *Actor, tr *Trap) float64 {
 	if actorHasEquipFlag(a, "M") || w.actorHasMinesweeperInBag(a) {
 		esc *= 1.35
 	}
-	if a.ClubID == 5 {
+	if actorHasSkill(a, "c5_caution", 5) {
 		esc *= 1.25
-		if lv := clampInt(a.SkillLevels["c5_caution"], 0, 5); lv > 0 {
+		if lv := clampInt(a.SkillLevel("c5_caution"), 0, 5); lv > 0 {
 			esc += float64(lv * 2) // c5_caution +2%~10%
 		}
 	}
@@ -273,7 +273,7 @@ func (w *SimWorld) useMinesweeperLocked(a *Actor, hotbarSlot int, sweeper *confi
 	// If none within 3.0m, fall back to clearing 1 eligible trap anywhere on the map (legacy behavior)
 	if len(sweptNames) == 0 {
 		for tid, tr := range z.Traps {
-			if tr.Effect >= sweeper.Effect || sweeper.Effect >= tr.Effect {
+			if tr.Effect <= sweeper.Effect {
 				delete(z.Traps, tid)
 				sweptNames = append(sweptNames, tr.Name)
 				break

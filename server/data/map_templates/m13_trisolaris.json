@@ -1,0 +1,471 @@
+{
+  "templateId": "m13_trisolaris",
+  "slotId": 13,
+  "branchId": 0,
+  "name": "三体星",
+  "description": "这里连时令都错乱了么？\n不仅昼夜错乱、忽冷忽热，有时甚至有两三个太阳同时升起……",
+  "tag": "growth",
+  "bg": "13",
+  "thumbnail": "location/13.jpg",
+  "biomeId": "wasteland_grave",
+  "isIndoor": false,
+  "weatherExposure": 1,
+  "spatial": {
+    "width": 90,
+    "height": 90,
+    "landmarks": [
+      {
+        "name": "三体星中心",
+        "kind": "zone_center",
+        "x": 45,
+        "y": 45
+      }
+    ],
+    "chestPoints": [
+      {
+        "x": 22,
+        "y": 22
+      },
+      {
+        "x": 68,
+        "y": 68
+      }
+    ],
+    "obstacles": [
+      {
+        "id": "m13_ruin_nw_nw",
+        "kind": "wall",
+        "style": "ruin_wall",
+        "x": 76.9,
+        "y": 12,
+        "w": 1.1,
+        "h": 5.4
+      },
+      {
+        "id": "m13_ruin_nw_ne",
+        "kind": "wall",
+        "style": "ruin_wall",
+        "x": 76.9,
+        "y": 21.6,
+        "w": 1.1,
+        "h": 5.4
+      },
+      {
+        "id": "m13_ruin_nw_sw",
+        "kind": "wall",
+        "style": "ruin_wall",
+        "x": 65,
+        "y": 12,
+        "w": 1.1,
+        "h": 5.4
+      },
+      {
+        "id": "m13_ruin_nw_se",
+        "kind": "wall",
+        "style": "ruin_wall",
+        "x": 65,
+        "y": 21.6,
+        "w": 1.1,
+        "h": 5.4
+      },
+      {
+        "id": "m13_ruin_nw_w",
+        "kind": "wall",
+        "style": "ruin_wall",
+        "x": 66.1,
+        "y": 11.999999999999996,
+        "w": 10.8,
+        "h": 1.1
+      },
+      {
+        "id": "m13_ruin_nw_en",
+        "kind": "wall",
+        "style": "ruin_wall",
+        "x": 73.6,
+        "y": 25.9,
+        "w": 3.3000000000000003,
+        "h": 1.1
+      },
+      {
+        "id": "m13_ruin_nw_es",
+        "kind": "wall",
+        "style": "ruin_wall",
+        "x": 66.1,
+        "y": 25.9,
+        "w": 3.3000000000000003,
+        "h": 1.1
+      },
+      {
+        "id": "m13_mono_nw",
+        "kind": "cover",
+        "style": "grave_monolith",
+        "x": 70.19999999999999,
+        "y": 18,
+        "w": 2.8,
+        "h": 2.8
+      },
+      {
+        "id": "m13_ruin_se_nw",
+        "kind": "wall",
+        "style": "ruin_wall",
+        "x": 24.900000000000002,
+        "y": 63,
+        "w": 1.1,
+        "h": 5.4
+      },
+      {
+        "id": "m13_ruin_se_ne",
+        "kind": "wall",
+        "style": "ruin_wall",
+        "x": 24.900000000000002,
+        "y": 72.6,
+        "w": 1.1,
+        "h": 5.4
+      },
+      {
+        "id": "m13_ruin_se_sw",
+        "kind": "wall",
+        "style": "ruin_wall",
+        "x": 12.999999999999996,
+        "y": 63,
+        "w": 1.1,
+        "h": 5.4
+      },
+      {
+        "id": "m13_ruin_se_se",
+        "kind": "wall",
+        "style": "ruin_wall",
+        "x": 12.999999999999996,
+        "y": 72.6,
+        "w": 1.1,
+        "h": 5.4
+      },
+      {
+        "id": "m13_ruin_se_wn",
+        "kind": "wall",
+        "style": "ruin_wall",
+        "x": 21.6,
+        "y": 63,
+        "w": 3.3000000000000003,
+        "h": 1.1
+      },
+      {
+        "id": "m13_ruin_se_ws",
+        "kind": "wall",
+        "style": "ruin_wall",
+        "x": 14.099999999999985,
+        "y": 63,
+        "w": 3.3000000000000003,
+        "h": 1.1
+      },
+      {
+        "id": "m13_ruin_se_e",
+        "kind": "wall",
+        "style": "ruin_wall",
+        "x": 14.1,
+        "y": 76.9,
+        "w": 10.8,
+        "h": 1.1
+      },
+      {
+        "id": "m13_mono_se",
+        "kind": "cover",
+        "style": "grave_monolith",
+        "x": 18.199999999999996,
+        "y": 69,
+        "w": 2.8,
+        "h": 2.8
+      },
+      {
+        "id": "m13_mono_ne1",
+        "kind": "pillar",
+        "style": "grave_monolith",
+        "x": 72,
+        "y": 63,
+        "w": 3,
+        "h": 3
+      },
+      {
+        "id": "m13_mono_ne2",
+        "kind": "pillar",
+        "style": "grave_monolith",
+        "x": 66,
+        "y": 73,
+        "w": 3,
+        "h": 3
+      },
+      {
+        "id": "m13_mono_ne3",
+        "kind": "cover",
+        "style": "grave_monolith",
+        "x": 60.599999999999994,
+        "y": 64,
+        "w": 2.4,
+        "h": 3.4
+      },
+      {
+        "id": "m13_mono_sw1",
+        "kind": "pillar",
+        "style": "grave_monolith",
+        "x": 22,
+        "y": 15,
+        "w": 3,
+        "h": 3
+      },
+      {
+        "id": "m13_mono_sw2",
+        "kind": "pillar",
+        "style": "grave_monolith",
+        "x": 14,
+        "y": 24,
+        "w": 3,
+        "h": 3
+      }
+    ],
+    "bushes": [
+      {
+        "id": "m13_bush_n",
+        "kind": "bush",
+        "x": 72.5,
+        "y": 42,
+        "w": 4.5,
+        "h": 6
+      },
+      {
+        "id": "m13_bush_s",
+        "kind": "bush",
+        "x": 13,
+        "y": 42,
+        "w": 4.5,
+        "h": 6
+      },
+      {
+        "id": "m13_bush_w",
+        "kind": "bush",
+        "x": 42,
+        "y": 12,
+        "w": 6,
+        "h": 4.5
+      },
+      {
+        "id": "m13_bush_e",
+        "kind": "bush",
+        "x": 42,
+        "y": 73.5,
+        "w": 6,
+        "h": 4.5
+      },
+      {
+        "id": "m13_bush_nw",
+        "kind": "bush",
+        "x": 65.5,
+        "y": 29,
+        "w": 4.5,
+        "h": 4.5
+      },
+      {
+        "id": "m13_bush_se",
+        "kind": "bush",
+        "x": 20.5,
+        "y": 56,
+        "w": 4.5,
+        "h": 4.5
+      }
+    ],
+    "scenery": [
+      {
+        "id": "m13_ruin_pad",
+        "kind": "ruin_pad",
+        "style": "grave",
+        "label": "遗迹荒坛",
+        "x": 35,
+        "y": 35,
+        "w": 20,
+        "h": 20
+      },
+      {
+        "id": "m13_causeway_ew",
+        "kind": "floor_stone",
+        "style": "cracked",
+        "x": 42,
+        "y": 8,
+        "w": 6,
+        "h": 74
+      },
+      {
+        "id": "m13_ruin_nw_floor",
+        "kind": "floor_stone",
+        "style": "cracked",
+        "label": "残破遗迹",
+        "x": 65,
+        "y": 12,
+        "w": 13,
+        "h": 15
+      },
+      {
+        "id": "m13_ruin_se_floor",
+        "kind": "floor_stone",
+        "style": "cracked",
+        "label": "墓碑回廊",
+        "x": 13,
+        "y": 63,
+        "w": 13,
+        "h": 15
+      }
+    ]
+  },
+  "itemSpawns": [
+    {
+      "areaStage": 0,
+      "count": 15,
+      "spawnTier": "ground",
+      "item": {
+        "templateId": "wep_wp_53ba9c90"
+      }
+    },
+    {
+      "areaStage": 0,
+      "count": 5,
+      "spawnTier": "ground",
+      "item": {
+        "templateId": "wep_wp_85ff87d8"
+      }
+    },
+    {
+      "areaStage": 0,
+      "count": 5,
+      "spawnTier": "ground",
+      "item": {
+        "templateId": "wep_wf_d41fcc4e"
+      }
+    },
+    {
+      "areaStage": 1,
+      "count": 5,
+      "spawnTier": "ground",
+      "item": {
+        "templateId": "wep_wf_bdb72369"
+      }
+    },
+    {
+      "areaStage": 2,
+      "count": 4,
+      "spawnTier": "ground",
+      "item": {
+        "templateId": "wep_wc_bc435ee4"
+      }
+    },
+    {
+      "areaStage": 3,
+      "count": 2,
+      "spawnTier": "ground",
+      "item": {
+        "templateId": "wep_wf_aba4a99a"
+      }
+    },
+    {
+      "areaStage": 4,
+      "count": 1,
+      "spawnTier": "ground",
+      "item": {
+        "templateId": "itm_z_9a3099f0"
+      }
+    },
+    {
+      "areaStage": 0,
+      "count": 3,
+      "spawnTier": "ground",
+      "item": {
+        "templateId": "itm_ew_0c3493f7"
+      }
+    },
+    {
+      "areaStage": 1,
+      "count": 0,
+      "spawnTier": "ground",
+      "item": {
+        "templateId": "itm_ew_0c3493f7"
+      }
+    },
+    {
+      "areaStage": 2,
+      "count": 0,
+      "spawnTier": "ground",
+      "item": {
+        "templateId": "itm_ew_0c3493f7"
+      }
+    },
+    {
+      "areaStage": 0,
+      "count": 3,
+      "spawnTier": "ground",
+      "item": {
+        "templateId": "itm_x_bb7b2b1a"
+      }
+    },
+    {
+      "areaStage": 1,
+      "count": 3,
+      "spawnTier": "ground",
+      "item": {
+        "templateId": "itm_x_bb7b2b1a"
+      }
+    },
+    {
+      "areaStage": 0,
+      "count": 3,
+      "spawnTier": "ground",
+      "item": {
+        "templateId": "itm_x_78e34f26"
+      }
+    },
+    {
+      "areaStage": 1,
+      "count": 3,
+      "spawnTier": "ground",
+      "item": {
+        "templateId": "itm_x_78e34f26"
+      }
+    },
+    {
+      "areaStage": 0,
+      "count": 3,
+      "spawnTier": "ground",
+      "item": {
+        "templateId": "itm_x_1213d9f8"
+      }
+    },
+    {
+      "areaStage": 1,
+      "count": 3,
+      "spawnTier": "ground",
+      "item": {
+        "templateId": "itm_x_1213d9f8"
+      }
+    },
+    {
+      "areaStage": 0,
+      "count": 5,
+      "spawnTier": "ground",
+      "item": {
+        "templateId": "amm_gbe_552b3a42"
+      }
+    },
+    {
+      "areaStage": 0,
+      "count": 5,
+      "spawnTier": "ground",
+      "item": {
+        "templateId": "amm_gbi_61f25f92"
+      }
+    },
+    {
+      "areaStage": 0,
+      "count": 10,
+      "spawnTier": "ground",
+      "item": {
+        "templateId": "con_hs_d17ab168"
+      }
+    }
+  ]
+}

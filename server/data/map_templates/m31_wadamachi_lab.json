@@ -1,0 +1,343 @@
+{
+  "templateId": "m31_wadamachi_lab",
+  "slotId": 31,
+  "branchId": 0,
+  "name": "和田町研究所",
+  "description": "最近突然在地平线远端出现的大型建筑，\n你注意到建筑的后院时空裂缝之外貌似还有一个小镇……",
+  "tag": "growth",
+  "bg": "31",
+  "thumbnail": "location/31.jpg",
+  "biomeId": "scifi_facility",
+  "isIndoor": true,
+  "weatherExposure": 0.22,
+  "spatial": {
+    "width": 90,
+    "height": 90,
+    "landmarks": [
+      {
+        "name": "和田町研究所中心",
+        "kind": "zone_center",
+        "x": 45,
+        "y": 45
+      }
+    ],
+    "chestPoints": [
+      {
+        "x": 22,
+        "y": 22
+      },
+      {
+        "x": 68,
+        "y": 68
+      }
+    ],
+    "obstacles": [
+      {
+        "id": "m31_bay_nw_n",
+        "kind": "wall",
+        "style": "scifi_bulkhead",
+        "x": 10.999999999999996,
+        "y": 63,
+        "w": 1.1,
+        "h": 16
+      },
+      {
+        "id": "m31_bay_nw_sw",
+        "kind": "wall",
+        "style": "scifi_bulkhead",
+        "x": 23.9,
+        "y": 72.9,
+        "w": 1.1,
+        "h": 6.1
+      },
+      {
+        "id": "m31_bay_nw_se",
+        "kind": "wall",
+        "style": "scifi_bulkhead",
+        "x": 23.9,
+        "y": 63,
+        "w": 1.1,
+        "h": 6.1
+      },
+      {
+        "id": "m31_bay_nw_w",
+        "kind": "wall",
+        "style": "scifi_bulkhead",
+        "x": 12.1,
+        "y": 77.9,
+        "w": 11.8,
+        "h": 1.1
+      },
+      {
+        "id": "m31_bay_nw_en",
+        "kind": "wall",
+        "style": "scifi_bulkhead",
+        "x": 12.100000000000001,
+        "y": 63,
+        "w": 4,
+        "h": 1.1
+      },
+      {
+        "id": "m31_bay_nw_es",
+        "kind": "wall",
+        "style": "scifi_bulkhead",
+        "x": 19.9,
+        "y": 63,
+        "w": 4,
+        "h": 1.1
+      },
+      {
+        "id": "m31_bay_nw_c1",
+        "kind": "cover",
+        "style": "scifi_unit",
+        "x": 16,
+        "y": 72,
+        "w": 2.4,
+        "h": 3
+      },
+      {
+        "id": "m31_bay_se_nw",
+        "kind": "wall",
+        "style": "scifi_bulkhead",
+        "x": 63,
+        "y": 20.900000000000002,
+        "w": 1.1,
+        "h": 6.1
+      },
+      {
+        "id": "m31_bay_se_ne",
+        "kind": "wall",
+        "style": "scifi_bulkhead",
+        "x": 63,
+        "y": 10.999999999999996,
+        "w": 1.1,
+        "h": 6.1
+      },
+      {
+        "id": "m31_bay_se_s",
+        "kind": "wall",
+        "style": "scifi_bulkhead",
+        "x": 75.9,
+        "y": 11,
+        "w": 1.1,
+        "h": 16
+      },
+      {
+        "id": "m31_bay_se_wn",
+        "kind": "wall",
+        "style": "scifi_bulkhead",
+        "x": 64.1,
+        "y": 25.900000000000002,
+        "w": 4,
+        "h": 1.1
+      },
+      {
+        "id": "m31_bay_se_ws",
+        "kind": "wall",
+        "style": "scifi_bulkhead",
+        "x": 71.9,
+        "y": 25.900000000000002,
+        "w": 4,
+        "h": 1.1
+      },
+      {
+        "id": "m31_bay_se_e",
+        "kind": "wall",
+        "style": "scifi_bulkhead",
+        "x": 64.1,
+        "y": 10.999999999999996,
+        "w": 11.8,
+        "h": 1.1
+      },
+      {
+        "id": "m31_bay_se_c1",
+        "kind": "cover",
+        "style": "scifi_unit",
+        "x": 69,
+        "y": 16,
+        "w": 2.4,
+        "h": 3
+      },
+      {
+        "id": "m31_ne_bulk_h",
+        "kind": "wall",
+        "style": "scifi_bulkhead",
+        "x": 14,
+        "y": 15,
+        "w": 1.1,
+        "h": 13
+      },
+      {
+        "id": "m31_ne_bulk_v",
+        "kind": "wall",
+        "style": "scifi_bulkhead",
+        "x": 15.100000000000001,
+        "y": 14.900000000000002,
+        "w": 10,
+        "h": 1.1
+      },
+      {
+        "id": "m31_ne_rack",
+        "kind": "cover",
+        "style": "scifi_unit",
+        "x": 20,
+        "y": 21.800000000000004,
+        "w": 2.6,
+        "h": 3.2
+      },
+      {
+        "id": "m31_sw_bulk_h",
+        "kind": "wall",
+        "style": "scifi_bulkhead",
+        "x": 74,
+        "y": 63,
+        "w": 1.1,
+        "h": 13
+      },
+      {
+        "id": "m31_sw_bulk_v",
+        "kind": "wall",
+        "style": "scifi_bulkhead",
+        "x": 63,
+        "y": 74.9,
+        "w": 11,
+        "h": 1.1
+      },
+      {
+        "id": "m31_sw_rack",
+        "kind": "cover",
+        "style": "scifi_unit",
+        "x": 66,
+        "y": 65.80000000000001,
+        "w": 2.6,
+        "h": 3.2
+      }
+    ],
+    "bushes": [
+      {
+        "id": "m31_bush_n",
+        "kind": "bush",
+        "x": 13.000000000000002,
+        "y": 42,
+        "w": 4.2,
+        "h": 6
+      },
+      {
+        "id": "m31_bush_s",
+        "kind": "bush",
+        "x": 72.8,
+        "y": 42,
+        "w": 4.2,
+        "h": 6
+      },
+      {
+        "id": "m31_bush_w",
+        "kind": "bush",
+        "x": 42.5,
+        "y": 73.80000000000001,
+        "w": 6,
+        "h": 4.2
+      },
+      {
+        "id": "m31_bush_e",
+        "kind": "bush",
+        "x": 42.5,
+        "y": 12.000000000000009,
+        "w": 6,
+        "h": 4.2
+      },
+      {
+        "id": "m31_bush_mid1",
+        "kind": "bush",
+        "x": 29,
+        "y": 56.8,
+        "w": 4.2,
+        "h": 4.2
+      },
+      {
+        "id": "m31_bush_mid2",
+        "kind": "bush",
+        "x": 57,
+        "y": 28.799999999999997,
+        "w": 4.2,
+        "h": 4.2
+      }
+    ],
+    "scenery": [
+      {
+        "id": "m31_corr_ns",
+        "kind": "floor_metal",
+        "style": "corridor",
+        "x": 6,
+        "y": 41,
+        "w": 78,
+        "h": 8
+      },
+      {
+        "id": "m31_corr_ew",
+        "kind": "floor_metal",
+        "style": "corridor",
+        "x": 41,
+        "y": 6,
+        "w": 8,
+        "h": 78
+      },
+      {
+        "id": "m31_helipad",
+        "kind": "helipad",
+        "style": "tech",
+        "label": "战术起降坪",
+        "x": 36,
+        "y": 36,
+        "w": 18,
+        "h": 18
+      },
+      {
+        "id": "m31_bay_nw_floor",
+        "kind": "floor_metal",
+        "style": "lab",
+        "label": "控制舱室",
+        "x": 11,
+        "y": 63,
+        "w": 14,
+        "h": 16
+      },
+      {
+        "id": "m31_bay_se_floor",
+        "kind": "floor_metal",
+        "style": "containment",
+        "label": "收容区段",
+        "x": 63,
+        "y": 11,
+        "w": 14,
+        "h": 16
+      }
+    ]
+  },
+  "itemSpawns": [
+    {
+      "areaStage": 0,
+      "count": 7,
+      "spawnTier": "ground",
+      "item": {
+        "templateId": "wep_wp_3de226f6"
+      }
+    },
+    {
+      "areaStage": 1,
+      "count": 7,
+      "spawnTier": "ground",
+      "item": {
+        "templateId": "wep_wp_362f1081"
+      }
+    },
+    {
+      "areaStage": 2,
+      "count": 2,
+      "spawnTier": "ground",
+      "item": {
+        "templateId": "wep_wp_7242bd82"
+      }
+    }
+  ]
+}

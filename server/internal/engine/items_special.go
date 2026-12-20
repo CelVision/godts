@@ -115,7 +115,13 @@ func (w *SimWorld) UseBagSlotWithTarget(id uint64, hotbarSlot int, targetSlot in
 		return
 	}
 
-	// Channeled supplies / medical / stat / skill books
+	// Instant stat drugs & skill books (0 CD, no batch use)
+	if isInstantStatOrBookKind(it.Kind) && w.applyStatOrBookEffectLocked(a, itemPtr) {
+		consumeOneItemStack(w, a, hotbarSlot, itemPtr)
+		return
+	}
+
+	// Channeled supplies / medical / other consumables
 	if sec, moveCancels, dmgCancels, isChan := w.channelRuleForItem(it); isChan {
 		a.Channel = ChannelState{
 			Active:        true,
@@ -199,6 +205,23 @@ func (w *SimWorld) UseBagSlotWithTarget(id uint64, hotbarSlot int, targetSlot in
 		w.useSelfDestructCoolLocked(a, hotbarSlot, itemPtr)
 
 	case config.BehaviorDeferredStory:
+		if it.Kind == "ZB" && it.Effect > 0 {
+			targetClubID := it.Effect
+			if w.gd != nil && w.gd.ClubsByID[targetClubID] != nil {
+				if a.ClubID != 0 {
+					w.pushLog(id, "system", "当前已挂载社团，无法重复使用基础称号卡转职。")
+					return
+				}
+				cardName := it.Name
+				consumeOneItemStack(w, a, hotbarSlot, itemPtr)
+				if err := w.AttachClubLocked(a, targetClubID, "zb_card:"+cardName); err != nil {
+					w.pushLog(id, "system", "使用称号卡失败："+err.Error())
+				}
+				return
+			}
+			w.pushLog(id, "system", fmt.Sprintf("「%s」对应的社团（ID=%d）尚未在当前版本开放。", it.Name, targetClubID))
+			return
+		}
 		w.pushLog(id, "system", fmt.Sprintf("「%s」当前暂未开放使用（待确认机制/尚未实装前置系统）。", it.Name))
 
 	case config.BehaviorNone:
@@ -1142,6 +1165,7 @@ func (w *SimWorld) useMobilePCLocked(a *Actor, hotbarSlot int, pc *config.ItemSp
 		}
 		w.spawnCorpseLocked(a)
 		lw, lwSuffix := w.actorLastWordLocked(a)
+		w.freezeDeathRecordLocked(a, 14, "", "禁区防火墙", lw)
 		w.broadcastTypedNewsLocked("death14", "kill", fmt.Sprintf("【战况快报】「%s」擅自使用%s入侵禁区系统，被防火墙远程反制消灭！%s", a.Name, pcName, lwSuffix), lw)
 		w.triggerKillAndLastWordSpeechLocked(nil, a)
 		w.recountPlayersLocked()

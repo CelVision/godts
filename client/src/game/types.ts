@@ -18,6 +18,7 @@ export interface ActorView {
   id: number;
   name: string;
   activeTitle?: string;
+  activeTitleId?: number;
   activeTitleCss?: string;
   isBot: boolean;
   tier: string;
@@ -35,6 +36,8 @@ export interface ActorView {
   relation?: string;
   interactive?: boolean;
   weaponKey: string;
+  weaponModeIdx?: number;
+  weaponAltKey?: string;
   weaponClass?: string;
   weaponName: string;
   weaponMatched: boolean;
@@ -44,6 +47,13 @@ export interface ActorView {
   weaponStack?: number;
   weaponMaxStack?: number;
   weaponFlags?: string[];
+  offhandKey?: string;
+  offhandName?: string;
+  offhandClass?: string;
+  offhandEffect?: number;
+  offhandStack?: number;
+  offhandMaxStack?: number;
+  offhandFlags?: string[];
   stance: 'loot' | 'combat' | 'stealth_defend' | 'heal';
   x: number;
   y: number;
@@ -80,6 +90,7 @@ export interface ActorView {
   proficiencies?: Record<string, number>;
   equipment?: EquipSlotView[];
   skillLevels?: Record<string, number>;
+  grantedSkills?: string[];
   armedSkillId?: string;
   skillCds?: Record<string, number>;
   skillUses?: Record<string, number>;
@@ -134,6 +145,9 @@ export interface ActorView {
   stunned: boolean;
   slowed: boolean;
   shieldFlashLeft?: number;
+  barrierMask?: number;
+  barrierHeatPct?: number;
+  drainAuraMask?: number;
   unbrokenTalent: boolean;
   aimingThrow?: boolean;
   aimDistM?: number;
@@ -151,6 +165,9 @@ export interface ActorView {
 export interface MapListEntry {
   id: number;
   name: string;
+  templateId?: string;
+  biomeId?: string;
+  thumbnail?: string;
   tag: string;
   description: string;
   gridCoord?: string;
@@ -412,14 +429,81 @@ export interface BagItemView {
   targetKind?: string;
 }
 
+export interface NpcTierKillsView {
+  minion: number;
+  hologram: number;
+  artisan: number;
+  boss: number;
+  special: number;
+  total: number;
+}
+
+export interface ReportTimelineEntry {
+  elapsedSec: number;
+  newsType?: string;
+  text: string;
+  isFatal?: boolean;
+}
+
+export interface ReportCommentLine {
+  who: 'e' | 'p' | string;
+  text: string;
+}
+
+export interface InvestigationReportView {
+  kind: 'death' | 'victory' | 'dissolve' | string;
+  stateCode?: number;
+  endingType?: string;
+  headline: string;
+  narrative?: string;
+  killerName?: string;
+  lastWord?: string;
+  roomId?: string;
+  matchId?: number;
+  roomMode?: string;
+  actorName: string;
+  avatar: string;
+  activeTitleId?: number;
+  activeTitle?: string;
+  activeTitleCss?: string;
+  clubName: string;
+  level: number;
+  finalMapName: string;
+  weatherName: string;
+  survivalSec: number;
+  maxDamage: number;
+  damageDealt: number;
+  damageTaken: number;
+  playerKills: number;
+  npcKills: NpcTierKillsView;
+  money: number;
+  equipment: EquipSlotView[];
+  bag: BagItemView[];
+  timeline?: ReportTimelineEntry[];
+  comments?: ReportCommentLine[];
+  manifesto?: string;
+  canEditManifesto?: boolean;
+}
+
 export interface MatchEndingView {
   endingType: string;
+  matchId?: number;
   title: string;
   winMode: number;
   isWinner: boolean;
   winnerNames?: string[];
   reason?: string;
   pages?: StoryPage[];
+  report?: InvestigationReportView;
+}
+
+export interface DeathReportView {
+  stateCode?: number;
+  deathCause?: string;
+  killerName?: string;
+  lastWord?: string;
+  pages?: StoryPage[];
+  report?: InvestigationReportView;
 }
 
 export interface EventStoryView {
@@ -433,6 +517,10 @@ export interface WorldSnapshot {
   roomMode?: 'quick' | 'demo' | string;
   mapId: number;
   mapName: string;
+  templateId?: string;
+  biomeId?: string;
+  weatherExposure?: number;
+  isIndoor?: boolean;
   self: ActorView;
   actors?: ActorView[];
   items?: GroundItemView[];
@@ -444,6 +532,8 @@ export interface WorldSnapshot {
   nearCorpseId?: number;
   staticIncluded?: boolean;
   mapsIncluded?: boolean;
+  shopStockIncluded?: boolean;
+  shopStock?: number[];
   obstacles?: ObstacleView[];
   bushes?: ObstacleView[];
   scenery?: SceneryView[];
@@ -472,6 +562,7 @@ export interface WorldSnapshot {
   winMode?: number;
   winnerNames?: string[];
   ending?: MatchEndingView;
+  death?: DeathReportView;
   consoleApi?: number;
   consoleApiMax?: number;
   eventStory?: EventStoryView;
@@ -824,6 +915,7 @@ export interface RoomSummary {
   phase: string;
   entryOpen?: boolean;
   autoEscape?: boolean;
+  titlePerksEnabled?: boolean;
   restrictStage: number;
   maxRestrictStages: number;
   restrictIntervalSec?: number;
@@ -953,6 +1045,7 @@ export interface WinnerActorSnapshot {
   avatar: string;
   gender: 'm' | 'f' | string;
   activeTitle?: string;
+  activeTitleId?: number;
   activeTitleCss?: string;
   clubId: number;
   clubName: string;
@@ -973,20 +1066,34 @@ export interface WinnerActorSnapshot {
   rage: number;
   rp: number;
   kills: number;
+  playerKills?: number;
+  npcKills?: NpcTierKillsView;
   damageDealt: number;
+  damageTaken?: number;
+  maxDamage?: number;
   survivalSec: number;
   stanceIdx: number;
   injuries?: string;
   ailments?: string;
   mapId: number;
   mapName: string;
+  weatherName?: string;
   motto?: string;
+  manifesto?: string;
   proficiencies: Record<string, number>;
   weaponName: string;
   weaponEffect: number;
   weaponStack: number;
   equipment: ArchivedItemSnapshot[];
   bag: ArchivedItemSnapshot[];
+}
+
+export interface WinnerTitleBrief {
+  actorId: number;
+  name: string;
+  titleId?: number;
+  title?: string;
+  cssClass?: string;
 }
 
 export interface MatchArchiveSummary {
@@ -1003,7 +1110,9 @@ export interface MatchArchiveSummary {
   winnerName?: string;
   winnerNames?: string[];
   winnerTitle?: string;
+  winnerTitleId?: number;
   winnerTitleCss?: string;
+  winnerTitles?: WinnerTitleBrief[];
   winnerAvatar?: string;
   winnerMotto?: string;
   winnerWeapon?: string;
@@ -1239,6 +1348,28 @@ export interface DevNpcDef {
   };
   inventory?: ItemSpec[];
   drops?: ItemSpec[];
+  clubSkills?: Record<string, unknown>;
+  skills?: Array<{
+    id: string;
+    level?: number;
+    choice?: string;
+    active?: boolean;
+    params?: Record<string, unknown>;
+    aiOverride?: {
+      policy?: string;
+      cdSec?: number;
+      minRangeM?: number;
+      maxRangeM?: number;
+      hpPctMax?: number;
+      weight?: number;
+      telegraphKind?: string;
+      windupSec?: number;
+      useRage?: boolean;
+      rageCost?: number;
+      ignoreResource?: boolean;
+      warnKanji?: boolean;
+    };
+  }>;
   evolveTo?: string;
   probability?: number;
 }
@@ -1253,6 +1384,7 @@ export interface RoomAlivePlayer {
   gender: 'm' | 'f' | string;
   avatar: string;
   activeTitle?: string;
+  activeTitleId?: number;
   activeTitleCss?: string;
   level: number;
   kills: number;
@@ -1268,6 +1400,57 @@ export interface RoomAlivePlayer {
   winRatePct: number;
 }
 
+export interface RoomGambleTargetStat {
+  actorId: number;
+  userId?: number;
+  displayName: string;
+  totalStake: number;
+  bettorCount: number;
+}
+
+export interface RoomGambleSummary {
+  allowed: boolean;
+  open: boolean;
+  reason?: string;
+  currentOdds: number;
+  totalPool: number;
+  perBetCap: number;
+  userStakeCap: number;
+  myCredits2: number;
+  myTotalStake: number;
+  myTargetActorId?: number;
+  myTargetName?: string;
+  myLockedOdds?: number;
+  targets: RoomGambleTargetStat[];
+}
+
+export interface RoomGambleRequest {
+  targetActorId: number;
+  amount: number;
+}
+
+export interface RoomGambleResponse {
+  targetActorId: number;
+  targetName: string;
+  amount: number;
+  lockedOdds: number;
+  newCredits2: number;
+  summary: RoomGambleSummary;
+}
+
+export interface RoomSponsorRequest {
+  targetActorId: number;
+  shopIndex: number;
+}
+
+export interface RoomSponsorResponse {
+  targetActorId: number;
+  targetName: string;
+  itemName: string;
+  costQiegao: number;
+  newCredits2: number;
+}
+
 export interface RoomAliveResponse {
   room: RoomSummary;
   queryMode: 'last' | 'all';
@@ -1275,6 +1458,8 @@ export interface RoomAliveResponse {
   teamsHidden: boolean;
   combo: boolean;
   duel: boolean;
+  sponsorOpen?: boolean;
+  gamble?: RoomGambleSummary;
   players: RoomAlivePlayer[];
 }
 

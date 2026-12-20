@@ -23,9 +23,11 @@ func LoadAll(dataDir string) (*GameData, error) {
 			CategoryCounts: make(map[string]int),
 		},
 		MapsByID:         make(map[int]*MapDef),
+		MapTemplatesByID: make(map[string]*MapTemplate),
 		NPCsByID:         make(map[int]*NpcDef),
 		ClubsByID:        make(map[int]*ClubSpec),
 		ClubSkillsByID:   make(map[int]map[string]*ClubTreeSkill),
+		SkillsByID:       make(map[string]*SkillModuleDef),
 		NpcChatByKey:     make(map[string]*NpcChatProfile),
 		TitlesByID:       make(map[int]*TitleSpec),
 		TitlesByName:     make(map[string]*TitleSpec),
@@ -67,6 +69,10 @@ func LoadAll(dataDir string) (*GameData, error) {
 		}
 		gd.Maps = append(gd.Maps, m)
 		gd.MapsByID[m.ID] = &gd.Maps[len(gd.Maps)-1]
+	}
+
+	if err := loadMapTemplates(dataDir, gd); err != nil {
+		return nil, fmt.Errorf("load map templates: %w", err)
 	}
 
 	if err := readJSON(filepath.Join(dataDir, "npcs.json"), &gd.NPCs); err != nil {
@@ -262,6 +268,23 @@ func LoadAll(dataDir string) (*GameData, error) {
 			gd.NpcChatByKey[k] = &cp
 		}
 	}
+	gd.DeathReportsByID = make(map[int]*DeathReportSpec)
+	if err := readJSON(filepath.Join(dataDir, "death_reports.json"), &gd.DeathReports); err != nil {
+		if !os.IsNotExist(err) {
+			return nil, fmt.Errorf("load death_reports.json: %w", err)
+		}
+	} else {
+		for _, entry := range gd.DeathReports.Entries {
+			if entry == nil {
+				continue
+			}
+			cp := *entry
+			if len(entry.Comments) > 0 {
+				cp.Comments = append([]DeathReportComment(nil), entry.Comments...)
+			}
+			gd.DeathReportsByID[cp.Code] = &cp
+		}
+	}
 	if err := readJSON(filepath.Join(dataDir, "titles.json"), &gd.Titles); err != nil {
 		if !os.IsNotExist(err) {
 			return nil, fmt.Errorf("load titles.json: %w", err)
@@ -297,6 +320,14 @@ func LoadAll(dataDir string) (*GameData, error) {
 
 	if err := loadAITemplates(dataDir, gd); err != nil {
 		return nil, err
+	}
+	if err := loadSkillsCatalog(dataDir, gd); err != nil {
+		return nil, err
+	}
+	for i := range gd.NPCs.NPCs {
+		if err := gd.ValidateNpcSkillGrants(gd.NPCs.NPCs[i].Skills); err != nil {
+			return nil, fmt.Errorf("npc %d (%s) invalid skills: %w", gd.NPCs.NPCs[i].ID, gd.NPCs.NPCs[i].Name, err)
+		}
 	}
 
 	computeCatalogHealth(gd)

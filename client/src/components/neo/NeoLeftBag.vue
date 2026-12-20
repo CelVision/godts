@@ -68,6 +68,61 @@
         </div>
       </div>
 
+      <!-- [Q/副] Offhand Secondary Weapon Row -->
+      <div
+        data-drop-zone="offhand"
+        class="neo-item-bar-row rounded-xs border h-[26px] flex items-stretch text-xs"
+        :class="offhandSlotDropClass"
+        :style="offhandRowStyle"
+        :title="offhandTooltip"
+        @pointerdown="onOffhandRowPointerDown($event)"
+      >
+        <div
+          v-if="hasOffhandWeapon"
+          class="relative z-10 w-5 flex items-center justify-center border-r border-black/35 bg-black/30 text-slate-400 hover:text-white cursor-grab active:cursor-grabbing select-none shrink-0 text-[10px]"
+          title="按住拖动到空槽卸下 / 拖到主手切换 / 拖到地图丢弃"
+          @pointerdown="onOffhandHandlePointerDown($event)"
+        >⋮⋮</div>
+        <div
+          v-else
+          class="relative z-10 w-5 flex items-center justify-center border-r border-slate-800/40 bg-[#05070c] text-slate-700 select-none shrink-0 text-[10px]"
+        >·</div>
+        <div class="relative z-10 flex-1 min-w-0 px-1.5 flex items-center justify-between gap-1">
+          <div class="flex items-center gap-1 min-w-0 flex-1">
+            <span class="px-1 py-0 text-[9.5px] font-mono bg-black/55 border border-cyan-500/50 text-cyan-300 rounded-xs font-bold shrink-0">Q/副</span>
+            <template v-if="hasOffhandWeapon">
+              <img
+                :src="itemIconUrl({ kind: snap.self.offhandKey || 'WN', weaponClass: snap.self.offhandClass, name: snap.self.offhandName || '' })"
+                alt=""
+                draggable="false"
+                class="w-[16px] h-[16px] object-contain shrink-0 pointer-events-none"
+              />
+              <span class="font-medium text-slate-200 truncate text-[11.5px]">{{ snap.self.offhandName }}</span>
+            </template>
+            <span v-else class="text-[11px] text-slate-600 font-mono">副手空槽（拖入武器）</span>
+          </div>
+          <div class="flex items-center gap-1 shrink-0 font-mono neo-tabular text-[10px]">
+            <template v-if="hasOffhandWeapon">
+              <span class="text-slate-300/90">{{ snap.self.offhandEffect ?? 0 }}/{{ formatDurability(snap.self.offhandStack ?? -1, snap.self.offhandKey) }}</span>
+              <button
+                type="button"
+                class="px-0.5 text-[10px] text-cyan-300 hover:text-cyan-100 cursor-pointer"
+                title="切换主副武器 [Q]"
+                @pointerdown.stop
+                @click.stop="$emit('cmd', $event, 'swap_offhand')"
+              >切</button>
+              <button
+                type="button"
+                class="px-0.5 text-[10px] text-slate-400 hover:text-amber-200 cursor-pointer"
+                title="卸下副武器"
+                @pointerdown.stop
+                @click.stop="$emit('cmd', $event, 'unequip_slot', { slot: 'offhand' })"
+              >卸</button>
+            </template>
+          </div>
+        </div>
+      </div>
+
       <!-- [2..7] Fixed 6 Bag Rows (Full-Row Category-Colored Durability Fill Bars) -->
       <div
         v-for="slotNum in [2, 3, 4, 5, 6, 7]"
@@ -79,6 +134,7 @@
         :style="bagRowStyle(slotNum)"
         :title="bagTooltip(slotNum)"
         @pointerdown="onRowPointerDown($event, slotNum)"
+        @contextmenu.prevent="openBagContextMenu($event, slotNum)"
       >
         <template v-if="bagItemAt(slotNum)">
           <!-- Full-row Durability / Magazine Background Bar -->
@@ -130,11 +186,22 @@
         </template>
       </div>
     </div>
+
+    <BagItemContextMenu
+      :open="ctxMenu.open"
+      :x="ctxMenu.x"
+      :y="ctxMenu.y"
+      :item="ctxMenu.slot ? bagItemAt(ctxMenu.slot) ?? null : null"
+      @close="ctxMenu.open = false"
+      @use-batch="onContextUseBatch"
+      @drop="onContextDrop"
+    />
   </section>
 </template>
 
 <script setup lang="ts">
-import { computed, type CSSProperties } from 'vue';
+import { computed, reactive, type CSSProperties } from 'vue';
+import BagItemContextMenu from '../BagItemContextMenu.vue';
 import { itemIconUrl } from '../../game/assets';
 import {
   canMergeItemsPreview,
@@ -163,6 +230,78 @@ const emit = defineEmits<{
   (e: 'cmd', ev: Event, type: string, payload?: unknown): void;
   (e: 'slot-click', ev: Event, slotNum: number): void;
 }>();
+
+const ctxMenu = reactive({ open: false, x: 0, y: 0, slot: 0 });
+
+const hasOffhandWeapon = computed(() => Boolean(props.snap.self.offhandName && props.snap.self.offhandKey && props.snap.self.offhandKey !== 'WN'));
+const offhandTheme = computed(() => itemCategoryTheme(props.snap.self.offhandKey || 'WN'));
+const equippedOffhandView = computed<DragItemPreview | null>(() => {
+  const eq = props.snap.self.equipment?.find((e) => e.slot === 'offhand');
+  if (eq && eq.name) {
+    return {
+      templateId: eq.templateId,
+      itemId: eq.itemId,
+      originName: eq.originName,
+      enhanceLv: eq.enhanceLv,
+      behaviorId: eq.behaviorId,
+      name: eq.name,
+      kind: eq.kind,
+      effect: eq.effect,
+      stack: eq.stack,
+      flags: eq.flags,
+      isEquipment: true,
+    };
+  }
+  const s = props.snap.self;
+  if (!hasOffhandWeapon.value) return null;
+  return {
+    name: s.offhandName || '',
+    kind: s.offhandKey || 'WN',
+    effect: s.offhandEffect ?? 0,
+    stack: s.offhandStack ?? -1,
+    flags: s.offhandFlags,
+    isEquipment: true,
+  };
+});
+const isOffhandDragTarget = computed(() =>
+  dragState.active && dragState.target.kind === 'offhand' && Boolean(dragState.source) && dragState.source?.sourceKind !== 'offhand',
+);
+const offhandRowStyle = computed<CSSProperties>(() => {
+  if (isOffhandDragTarget.value || !hasOffhandWeapon.value) return {};
+  return { backgroundColor: offhandTheme.value.trackBg, borderColor: offhandTheme.value.borderColor };
+});
+const offhandSlotDropClass = computed(() => {
+  if (isOffhandDragTarget.value && dragState.source) {
+    const valid = dragState.source.item.kind.startsWith('W');
+    return valid
+      ? '!border-cyan-300 !bg-[#112c38] ring-1 ring-cyan-300'
+      : '!border-rose-500 !bg-[#2a1216] ring-1 ring-rose-500';
+  }
+  return hasOffhandWeapon.value ? '' : 'border-slate-800/60 bg-[#05080d]';
+});
+const offhandTooltip = computed(() => {
+  if (!hasOffhandWeapon.value) return '[Q/副] 副手武器槽（拖入武器后按 Q 一键主副切换）';
+  const s = props.snap.self;
+  const kindStr = itemKindLabel(s.offhandKey || 'WN', 'weapon');
+  const flags = formatItemFlags(s.offhandFlags).map((f) => f.label).join(' ');
+  return `[副手·${kindStr}] ${s.offhandName} · 效${s.offhandEffect ?? 0} · 耐${formatDurability(s.offhandStack ?? -1, s.offhandKey)}${flags ? ` · ${flags}` : ''}（按 Q 切换主副）`;
+});
+
+function openBagContextMenu(ev: MouseEvent, slotNum: number): void {
+  if (!bagItemAt(slotNum)) return;
+  ctxMenu.slot = slotNum;
+  ctxMenu.x = ev.clientX;
+  ctxMenu.y = ev.clientY;
+  ctxMenu.open = true;
+}
+
+function onContextUseBatch(slot: number, quantity: number): void {
+  emit('cmd', new Event('click'), 'use_slot', { slot, quantity });
+}
+
+function onContextDrop(slot: number): void {
+  emit('cmd', new Event('click'), 'drop_slot', { slot });
+}
 
 const usedCount = computed(() => (props.snap.inventory ?? []).filter((x) => x.slot >= 2 && x.slot <= 7).length);
 
@@ -374,6 +513,20 @@ function onWeaponRowPointerDown(ev: PointerEvent): void {
   startDragWithThreshold(
     ev,
     { sourceKind: 'weapon', fromSlot: 1, item: { ...equippedWeaponView.value } },
+    props.onDragCommit,
+  );
+}
+
+function onOffhandHandlePointerDown(ev: PointerEvent): void {
+  if (!hasOffhandWeapon.value || !equippedOffhandView.value) return;
+  startDragImmediate(ev, { sourceKind: 'offhand', fromSlot: 8, item: { ...equippedOffhandView.value } }, props.onDragCommit);
+}
+
+function onOffhandRowPointerDown(ev: PointerEvent): void {
+  if (!hasOffhandWeapon.value || !equippedOffhandView.value) return;
+  startDragWithThreshold(
+    ev,
+    { sourceKind: 'offhand', fromSlot: 8, item: { ...equippedOffhandView.value } },
     props.onDragCommit,
   );
 }

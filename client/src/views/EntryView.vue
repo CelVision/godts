@@ -970,9 +970,14 @@
     </template>
   </div>
 
-  <OpeningStoryModal
+  <StoryModal
     :open="openingModalOpen"
-    :stories="preview?.entryStories"
+    mode="opening"
+    badge-text="开幕剧情"
+    :pages="openingClassicPages"
+    :alt-pages="preview?.entryStories?.openingModern ?? []"
+    allow-dont-show
+    :skip-storage-key="SKIP_OPENING_STORAGE_KEY"
     @finish="onOpeningModalDone"
     @close="onOpeningModalDone"
   />
@@ -980,7 +985,7 @@
 
 <script setup lang="ts">
 import { computed, onMounted, ref, watch } from 'vue';
-import OpeningStoryModal, { SKIP_OPENING_STORAGE_KEY } from '../components/OpeningStoryModal.vue';
+import StoryModal, { SKIP_OPENING_STORAGE_KEY } from '../components/StoryModal.vue';
 import { apiPrepareEntry } from '../game/api';
 import { ensureLobbyRooms } from '../game/lobbyRoom';
 import { formatDurability, formatItemFlags, itemKindLabel } from '../game/itemMeta';
@@ -988,6 +993,25 @@ import { formatAfkCountdown, type ActiveBattleSession } from '../game/session';
 import { isNeoUi } from '../game/uiTheme';
 import type { AuthUser, EntryRoomPreviewResponse, ItemSpec, RoomSummary } from '../game/types';
 import { navigateTo, type AppRoutePath } from '../router';
+
+const openingClassicPages = computed(() => {
+  if (preview.value?.entryStories?.openingClassic?.length) {
+    return preview.value.entryStories.openingClassic;
+  }
+  return [
+    {
+      id: 'fallback_1',
+      title: 'ACFUN 动漫祭开幕',
+      image: '/img/story_0.gif',
+      bannerTitle: '■ ACFUN LIFE GAME ■',
+      bannerSubtitle: 'ACFUN 大 逃 杀',
+      lines: [
+        { text: '会场的灯光熄灭，执行官三人组在主席台上宣告「ACFUN 大逃杀」强行启动。', color: 'yellow' },
+        { speaker: '红暮', color: 'crimson', text: '“我的名字是红暮，红杀将军 红暮。祝你们好运，参战者。”' },
+      ],
+    },
+  ];
+});
 
 const DRAFT_STORAGE_KEY = 'dts2d_entry_profile_draft_v1';
 

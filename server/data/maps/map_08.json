@@ -2,6 +2,12 @@
   "id": 8,
   "name": "白穗神社",
   "tag": "growth",
+  "templatePool": [
+    {
+      "templateId": "m08_shiraho_shrine",
+      "weight": 100
+    }
+  ],
   "branches": [
     {
       "branchId": 0,
@@ -117,35 +123,6 @@
           }
         }
       ],
-      "spatial": {
-        "width": 90,
-        "height": 90,
-        "landmarks": [
-          {
-            "name": "白穗神社中心",
-            "kind": "zone_center",
-            "x": 45,
-            "y": 45
-          }
-        ],
-        "chestPoints": [
-          {
-            "x": 22,
-            "y": 22
-          },
-          {
-            "x": 68,
-            "y": 68
-          }
-        ]
-      }
-    },
-    {
-      "branchId": 1,
-      "name": "",
-      "bg": "8",
-      "isIndoor": false,
-      "tag": "growth",
       "spatial": {
         "width": 90,
         "height": 90,

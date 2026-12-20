@@ -34,10 +34,7 @@ func (w *SimWorld) openMapIDsLocked() []int {
 
 func (w *SimWorld) advanceAreasLocked() (closedNames []string, allClosed bool) {
 	start := w.Match.RestrictedCount
-	end := start + w.Match.Rules.AreaAdd
-	if end > len(w.Match.AreaOrder) {
-		end = len(w.Match.AreaOrder)
-	}
+	end, _ := JudgeNextRestrictedEnd(start, w.Match.Rules.AreaAdd, len(w.Match.AreaOrder))
 	for i := start; i < end; i++ {
 		mid := w.Match.AreaOrder[i]
 		if cz := w.zones[mid]; cz != nil {
@@ -48,7 +45,7 @@ func (w *SimWorld) advanceAreasLocked() (closedNames []string, allClosed bool) {
 	w.Match.RestrictedCount = end
 
 	open := w.openMapIDsLocked()
-	if len(open) == 0 || (w.Mode != "standard" && w.Match.RestrictStage >= w.Match.Rules.MaxRestrictStages) {
+	if len(open) == 0 || (w.Mode != "standard" && w.Match.RestrictStage >= w.Match.Rules.MaxRestrictStages && len(open) == 0) {
 		return closedNames, true
 	}
 
@@ -99,6 +96,7 @@ func (w *SimWorld) advanceAreasLocked() (closedNames []string, allClosed bool) {
 			w.spawnCorpseLocked(a)
 			w.pushLog(a.ID, "combat", fmt.Sprintf("连斗阶段自动躲避已关闭，你停留在新禁区「%s」中未能逃离，已被禁区消灭！", az.Meta.Name))
 			lw, lwSuffix := w.actorLastWordLocked(a)
+			w.freezeDeathRecordLocked(a, 11, "", "禁区封锁系统", lw)
 			w.broadcastLastWordToChatLocked(a, lw)
 			w.broadcastTypedNewsLocked("death11", "kill", fmt.Sprintf("【禁区死亡】「%s」未能离开禁区「%s」，已死于禁区！%s", a.Name, az.Meta.Name, lwSuffix), lw)
 			continue
@@ -130,6 +128,9 @@ func (w *SimWorld) advanceRestrictionStageLocked(broadcast bool) {
 	w.Match.HackLeftSec = 0
 	w.Match.RestrictStage++
 	w.Match.RestrictSec = w.Match.Rules.RestrictIntervalSec
+	if w.Match.Phase == MatchPhaseDuel {
+		w.Match.RestrictSec = JudgeDuelRestrictInterval(w.Mode, w.Match.RestrictSec)
+	}
 	if w.Match.WeatherID <= 9 {
 		w.Match.WeatherID = w.rng.Intn(10)
 	}
@@ -168,6 +169,7 @@ func (w *SimWorld) advanceRestrictionStageLocked(broadcast bool) {
 				lw := ""
 				if a.Player != nil {
 					lw = a.Player.LastWord
+					w.freezeDeathRecordLocked(a, 11, "全图禁区合拢（全部禁死）", "禁区封锁系统", lw)
 				}
 				w.broadcastLastWordToChatLocked(a, lw)
 			}
@@ -299,11 +301,19 @@ func (w *SimWorld) advanceRestrictionStageLocked(broadcast bool) {
 }
 
 func (w *SimWorld) tryEvolveHeroine(target *Actor) bool {
-	return w.tryEvolveHeroineWithKiller(target, "")
+	return w.tryEvolveNpcWithKiller(target, "")
 }
 
 func (w *SimWorld) tryEvolveHeroineWithKiller(target *Actor, killerName string) bool {
-	if !target.IsBot || target.Evolved || target.NpcType != 14 {
+	return w.tryEvolveNpcWithKiller(target, killerName)
+}
+
+// tryEvolveNpcWithKiller runs data-driven multi-stage evolution from npcs.json EvolveMap (T14/T12/T21/T89).
+func (w *SimWorld) tryEvolveNpcWithKiller(target *Actor, killerName string) bool {
+	if target == nil || !target.IsBot {
+		return false
+	}
+	if target.NpcType == 14 && target.Evolved {
 		return false
 	}
 	evoMap, ok := w.gd.NPCs.EvolveMap[target.NpcType]
@@ -312,6 +322,29 @@ func (w *SimWorld) tryEvolveHeroineWithKiller(target *Actor, killerName string) 
 	}
 	evoName, ok := evoMap[target.Name]
 	if !ok || evoName == "" {
+		return false
+	}
+	// Guard self-looping evolutions (e.g. T89 是TSEROF啦！) with bounded lives.
+	if target.Evolved && evoName == target.Name {
+		if target.NPC == nil {
+			return false
+		}
+		if target.NPC.CustomVars == nil {
+			target.NPC.CustomVars = make(map[string]any)
+		}
+		lives, ok := target.NPC.CustomVars["evoLivesLeft"].(int)
+		if !ok {
+			if target.NpcType == 89 && target.Name == "是TSEROF啦！" {
+				lives = 3
+			} else {
+				return false
+			}
+		}
+		if lives <= 0 {
+			return false
+		}
+		target.NPC.CustomVars["evoLivesLeft"] = lives - 1
+	} else if target.Evolved && target.NpcType != 89 {
 		return false
 	}
 	evoDef := w.findNpcDef(target.NpcType, evoName)
@@ -325,26 +358,66 @@ func (w *SimWorld) tryEvolveHeroineWithKiller(target *Actor, killerName string) 
 		target.Avatar = fmt.Sprintf("n_%d.gif", evoDef.Avatar)
 	}
 	target.Evolved = true
+	var evoProf *CompiledAIProfile
 	if target.NPC != nil {
 		target.NPC.Evolved = true
-		target.NPC.BossPhase = 2
-		w.applyProfileToNpcLocked(target, w.resolveBlueprintProfile(target))
+		if target.NPC.BossPhase < 2 {
+			target.NPC.BossPhase = 2
+		}
+		evoProf = w.resolveBlueprintProfile(target)
+		w.applyProfileToNpcLocked(target, evoProf)
 	}
 	target.Alive = true
 	if evoDef.Stats.Level > 0 {
 		target.Level = evoDef.Stats.Level
 	}
-	target.MaxHP = 1280
-	target.HP = 1280
-	target.SP = 400
-	target.MaxSP = 400
-	target.BaseAtt = 72
-	target.BaseDef = 52
-	target.SpeedMult = 1.0
+	switch target.NpcType {
+	case 14:
+		if evoDef.Stats.MaxHP > 0 {
+			target.MaxHP = evoDef.Stats.MaxHP
+		}
+		target.HP = target.MaxHP
+		if evoDef.Stats.MaxSP > 0 {
+			target.MaxSP = evoDef.Stats.MaxSP
+		} else {
+			target.MaxSP = 400
+		}
+		target.SP = target.MaxSP
+		if evoDef.Stats.Att > 0 {
+			target.BaseAtt = evoDef.Stats.Att
+		}
+		if evoDef.Stats.Def > 0 {
+			target.BaseDef = evoDef.Stats.Def
+		}
+		target.SpeedMult = 1.0
+	case 12:
+		// Dark Force成体: high-budget endgame raid boss (between 天神 and SCP).
+		target.MaxHP = maxInt(target.MaxHP, 24000)
+		target.HP = target.MaxHP
+		target.BaseAtt = maxInt(140, target.BaseAtt*2)
+		target.BaseDef = maxInt(110, target.BaseDef*2)
+		target.SpeedMult = 0.72
+	default:
+		if evoDef.Stats.MaxHP > 0 {
+			target.MaxHP = evoDef.Stats.MaxHP
+		}
+		target.HP = target.MaxHP
+		if evoDef.Stats.Att > 0 {
+			target.BaseAtt = evoDef.Stats.Att
+		}
+		if evoDef.Stats.Def > 0 {
+			target.BaseDef = evoDef.Stats.Def
+		}
+		if target.NpcType == 89 && target.Name == "是TSEROF啦！" {
+			target.Level = minInt(255, target.Level+5)
+			target.Rage = minInt(255, target.Rage+25)
+		}
+	}
 	target.ClubID = clubID
 	target.Equipment = eq
 	target.Inventory = inv
 	target.Proficiencies = buildNpcProficiencies(evoDef)
+	w.AssembleNpcSkillsLocked(target, evoDef, evoProf)
 	target.ReloadLeft = 0
 	target.FireSlowLeft = 0
 	target.MagAmmo = 0
@@ -353,16 +426,22 @@ func (w *SimWorld) tryEvolveHeroineWithKiller(target *Actor, killerName string) 
 	target.Ailments = ""
 	target.StunLeft = 0
 	target.SlowLeft = 0
+	target.BarrierHeatPct = 0
+	target.BarrierBroken = false
 	target.DialogueMet = false
 	target.DialogueHalfHP = false
 	if evoDef.Stats.Money >= 0 {
 		target.Money = evoDef.Stats.Money
 	}
 
+	title := "NPC 形态进化"
+	if target.NpcType == 14 {
+		title = "数据碎片觉醒"
+	}
 	if killerName != "" {
-		w.broadcastTypedNewsLocked("evonpc", "story", fmt.Sprintf("【数据碎片觉醒】「%s」击杀了「%s」，却发现对方展现出了第二形态：「%s」（全速二阶段）！", killerName, oldName, evoDef.Name), "")
+		w.broadcastTypedNewsLocked("evonpc", "story", fmt.Sprintf("【%s】「%s」击杀了「%s」，却发现对方展现出了第二形态：「%s」（全速二阶段）！", title, killerName, oldName, evoDef.Name), "")
 	} else {
-		w.broadcastTypedNewsLocked("evonpc", "story", fmt.Sprintf("【数据碎片觉醒】「%s」突破限制，形态进化为「%s」（全速二阶段）！", oldName, evoDef.Name), "")
+		w.broadcastTypedNewsLocked("evonpc", "story", fmt.Sprintf("【%s】「%s」突破限制，形态进化为「%s」（全速二阶段）！", title, oldName, evoDef.Name), "")
 	}
 	return true
 }

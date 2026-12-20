@@ -446,8 +446,9 @@ func TestM22CorpseLootAndChannelInterrupts(t *testing.T) {
 	// Test killing an actor creates a lootable Corpse with money & items
 	wKill := engine.NewSimWorld(gd)
 	killer := wKill.AddPlayer("killer", "f_0.gif", 2)
+	wKill.CycleStance(killer) // switch from loot (-50% att) to combat (+15% att)
 	_ = wKill.AddPlayer("victim", "m_1.gif", 1)
-	for round := 0; round < 15; round++ {
+	for round := 0; round < 30; round++ {
 		wKill.SetInput(killer, protocol.InputFrame{AimYaw: 0, ActionBit: protocol.ActionAttack})
 		for t := 0; t < 12; t++ {
 			wKill.Step(uint64(round*12 + t + 1))
@@ -459,23 +460,13 @@ func TestM22CorpseLootAndChannelInterrupts(t *testing.T) {
 	}
 	cid := snap.Corpses[0].ID
 
-	// Movement must still interrupt corpse looting
-	wKill.StartLootCorpse(killer, cid, -1)
-	wKill.SetInput(killer, protocol.InputFrame{MoveX: 1})
-	wKill.Step(201)
-	kCopy, _ := wKill.GetActorCopy(killer)
-	if kCopy.Channel.Active {
-		t.Fatalf("expected movement to cancel corpse loot channel")
-	}
-
-	// Stand still to finish 0.8s corpse loot
-	wKill.SetInput(killer, protocol.InputFrame{})
+	// Phase 1B (#21): Corpse looting is now immediate with no movement-cancelling channel.
 	moneyBefore := snap.Self.Money
 	wKill.StartLootCorpse(killer, cid, -1)
-	for t := 2; t <= 27; t++ {
-		wKill.Step(uint64(200 + t))
+	kCopy, _ := wKill.GetActorCopy(killer)
+	if kCopy.Channel.Active {
+		t.Fatalf("expected instant corpse loot to create no channel")
 	}
-	kCopy, _ = wKill.GetActorCopy(killer)
 	if kCopy.Money <= moneyBefore {
 		t.Fatalf("expected looting corpse money to increase Money > %d, got %d", moneyBefore, kCopy.Money)
 	}
@@ -690,14 +681,23 @@ func TestM2NpcStageSpawningAndEvolution(t *testing.T) {
 		}
 	}
 
-	// Kill a Map 0 minion (now wearing real npcs.json armor) and ensure killed NPCs do NOT auto-respawn on a timer
+	// Kill a Map 0 T90 minion (now wearing real npcs.json stats & armor) and ensure killed NPCs do NOT auto-respawn on a timer
+	eff := 1200
+	stk := 30
+	if _, _, err := w.AdminGrantItem(p, "wep_wg_0a4d6098", &eff, &stk, nil); err != nil {
+		t.Fatalf("failed to grant test WG: %v", err)
+	}
+	w.UseBagSlot(p, 6)
 	var map0TargetID uint64
 	for _, b := range bots0 {
 		bCopy, _ := w.GetActorCopy(b.ID)
-		if bCopy.MapID == 0 {
+		if bCopy.MapID == 0 && b.NpcType == 90 {
 			map0TargetID = b.ID
 			break
 		}
+	}
+	if map0TargetID == 0 {
+		t.Fatalf("expected at least one Map 0 T90 minion")
 	}
 	tickSeq := uint64(0)
 	for step := 1; step <= 480; step++ {
@@ -725,6 +725,7 @@ func TestM2NpcStageSpawningAndEvolution(t *testing.T) {
 		w.Step(tickSeq)
 	}
 	w.SetInput(p, protocol.InputFrame{})
+	w.UseBagSlot(p, 6) // restore starter weapon so later stages test the original flow
 	afterKillCount := len(w.AllBotsSummary())
 	if afterKillCount >= len(bots0) {
 		t.Fatalf("expected killing a Map 0 minion to reduce live count (%d -> < %d)", len(bots0), afterKillCount)
@@ -806,7 +807,13 @@ func TestM2NpcStageSpawningAndEvolution(t *testing.T) {
 	}
 
 	// 4. Defeat Phase-1 数据碎片 heroine using WF spirit waves (pierces high authentic boss armor via true/elemental damage) -> verify evolution
-	w.SwitchClub(p, 9) // WF spirit waves (trueDmg + frost elemental vs real ~2000 DEF boss armor)
+	w.SwitchClub(p, 9) // WF spirit waves (trueDmg + frost elemental vs real boss HP/armor)
+	wfEff := 600
+	wfStk := -1
+	if _, _, err := w.AdminGrantItem(p, "wep_wf_01a7400f", &wfEff, &wfStk, nil); err != nil {
+		t.Fatalf("failed to grant test WF: %v", err)
+	}
+	w.UseBagSlot(p, 7)
 	for h := 0; h < 4; h++ {
 		w.HealInjury(p)
 	}
@@ -850,7 +857,7 @@ func TestM2NpcStageSpawningAndEvolution(t *testing.T) {
 	noDamageTicks := 0
 	strafeTicks := 0
 	strafeSign := 1.0
-	for step := 0; step < 2400; step++ {
+	for step := 0; step < 5400; step++ {
 		tickNum++
 		curSnap, _, _ := w.BuildSnapshotFor(tickNum, p)
 		var hCur *protocol.ActorView
@@ -992,21 +999,29 @@ func TestEngineMatchStateAndForcedEnd(t *testing.T) {
 		t.Fatalf("expected 2禁 RestrictedCount=8 Phase=combo, got stage=%d rc=%d phase=%s", ms2.RestrictStage, ms2.RestrictedCount, ms2.Phase)
 	}
 
-	// 4. Stage 3 (3禁): 8 -> 11 restricted (0 open) -> Forced Ending!
+	// 4. Stage 3 (3禁): 8 -> 10 restricted (1 final open map left)
+	w.AdvanceRestrictionStage(p)
+	ms3 := w.MatchSnapshot()
+	if ms3.RestrictStage != 3 || ms3.RestrictedCount != 10 || ms3.Phase != engine.MatchPhaseCombo {
+		t.Fatalf("expected 3禁 to leave 1 final open map (RestrictedCount=10, Phase=combo), got stage=%d rc=%d phase=%s",
+			ms3.RestrictStage, ms3.RestrictedCount, ms3.Phase)
+	}
+
+	// 5. Stage 4 (4禁): 10 -> 11 restricted (0 open) -> Forced Ending!
 	w.AdvanceRestrictionStage(p)
 	snapEnd, _, _ := w.BuildSnapshotFor(95, p)
 	if snapEnd.MatchPhase != string(engine.MatchPhaseEnded) || snapEnd.EndingType != "end1_all_restricted" {
-		t.Fatalf("expected 3禁 to force match end1_all_restricted, got phase=%q end=%q", snapEnd.MatchPhase, snapEnd.EndingType)
+		t.Fatalf("expected 4禁 to force match end1_all_restricted, got phase=%q end=%q", snapEnd.MatchPhase, snapEnd.EndingType)
 	}
-	ms3 := w.MatchSnapshot()
-	if ms3.RestrictedCount != 11 {
-		t.Fatalf("expected all 11 maps restricted at Stage 3 forced end, got %d", ms3.RestrictedCount)
+	ms4 := w.MatchSnapshot()
+	if ms4.RestrictedCount != 11 {
+		t.Fatalf("expected all 11 maps restricted at Stage 4 forced end, got %d", ms4.RestrictedCount)
 	}
 
 	// Step & further advance should be frozen while ended
 	w.AdvanceRestrictionStage(p)
-	if w.MatchSnapshot().RestrictStage != 3 {
-		t.Fatalf("expected RestrictStage frozen at 3 when ended")
+	if w.MatchSnapshot().RestrictStage != 4 {
+		t.Fatalf("expected RestrictStage frozen at 4 when ended")
 	}
 
 	// RespawnBots resets cleanly back to 0禁 with 2 initial restricted maps
@@ -1049,7 +1064,8 @@ func TestEngineMatchStateAndForcedEnd(t *testing.T) {
 		wQ.SetInput(pQ, protocol.InputFrame{MoveX: dx / dist, MoveY: dy / dist})
 		wQ.Step(uint64(tick))
 	}
-	groundBefore := len(snapBeforeQ.Items)
+	snapBeforeInteract, _, _ := wQ.BuildSnapshotFor(424, pQ)
+	groundBefore := len(snapBeforeInteract.Items)
 	wQ.Interact(pQ)
 	snapOpened, _, _ := wQ.BuildSnapshotFor(425, pQ)
 	var openedCh *protocol.ChestView

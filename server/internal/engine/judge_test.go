@@ -102,6 +102,13 @@ func TestJudgeCombatPredicates(t *testing.T) {
 	if msg := JudgeDamageRecordTier("Att", "Tgt", 12000); msg == "" {
 		t.Fatalf("expected announcement for 12000 damage")
 	}
+	pls := []int{10, 0, -20}
+	if got := JudgeAdditiveStatModifier(100, 0, 10, -50, pls); math.Abs(got-70.0) > 1e-6 {
+		t.Fatalf("expected additive 100+10+10-50=70, got %v", got)
+	}
+	if got := JudgeAdditiveStatModifier(100, 2, -60, -50, pls); math.Abs(got-1.0) > 1e-6 {
+		t.Fatalf("expected additive legacy floor 1%%, got %v", got)
+	}
 }
 
 func TestJudgeAIPredicates(t *testing.T) {

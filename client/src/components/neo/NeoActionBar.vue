@@ -82,6 +82,20 @@
       </div>
     </button>
 
+    <!-- Dual-Mode Compound Weapon Switch -->
+    <button
+      v-if="snap.self.weaponAltKey"
+      type="button"
+      class="px-2.5 py-0.5 rounded-xs border border-teal-500/70 bg-teal-950/35 hover:border-teal-300 text-center shrink-0 whitespace-nowrap cursor-pointer"
+      title="鼠标滚轮或点击切换复合武器主/副攻击模组（后台保留装填进度）"
+      @click="$emit('compound-switch', $event)"
+    >
+      <div class="text-[10px] text-teal-300 font-bold leading-tight whitespace-nowrap">[滚轮] 切模组</div>
+      <div class="text-[10px] font-mono text-amber-200 leading-tight whitespace-nowrap">
+        {{ weaponShortLabel(snap.self.weaponKey) }} ⇄ {{ weaponShortLabel(snap.self.weaponAltKey) }}
+      </div>
+    </button>
+
     <!-- Multi-mode Weapon Swap -->
     <button
       v-if="snap.self.weaponFlags?.includes('j')"
@@ -136,6 +150,7 @@ const hasAnyAction = computed(() =>
   Boolean(
     props.activeClub ||
       props.equippedSongCard ||
+      props.snap.self.weaponAltKey ||
       props.snap.self.weaponFlags?.includes('j') ||
       props.snap.self.weaponKey === 'WD' ||
       ((props.snap.self.armedMines ?? 0) + (props.snap.self.pendingMines ?? 0)) > 0,
@@ -149,6 +164,7 @@ defineEmits<{
   (e: 'open-skills', ev: Event): void;
   (e: 'sing', ev: Event): void;
   (e: 'weapon-swap', ev: Event): void;
+  (e: 'compound-switch', ev: Event): void;
   (e: 'detonate', ev: Event): void;
 }>();
 

@@ -82,6 +82,54 @@
         </div>
       </div>
 
+      <!-- Weather & Atmosphere Rendering Quality -->
+      <div
+        class="p-3 space-y-2"
+        :class="isNeoUi ? 'neo-panel-soft' : 'bg-[#0b0e15] border border-[#2c3342]'"
+      >
+        <div class="flex items-center justify-between gap-2">
+          <span class="text-xs font-bold text-[#cceafa]">天气与环境渲染</span>
+          <span
+            v-if="prefersReducedMotion"
+            class="px-1.5 py-0.5 text-[10px] bg-amber-950/70 border border-amber-500/50 text-amber-200"
+          >系统减少动态已启用</span>
+          <span v-else class="text-[11px] text-slate-400">实时切换 · 不断线</span>
+        </div>
+        <div class="grid grid-cols-3 gap-2 text-xs">
+          <button
+            type="button"
+            class="dts-btn py-1.5 font-bold"
+            :class="{ active: weatherQuality === 'off' }"
+            @click="setWeatherQuality('off')"
+          >关闭</button>
+          <button
+            type="button"
+            class="dts-btn py-1.5 font-bold"
+            :class="{ active: weatherQuality === 'simple' }"
+            @click="setWeatherQuality('simple')"
+          >简洁</button>
+          <button
+            type="button"
+            class="dts-btn py-1.5 font-bold"
+            :class="{ active: weatherQuality === 'full' }"
+            @click="setWeatherQuality('full')"
+          >完整</button>
+        </div>
+        <div class="flex items-center justify-between gap-2 text-[11px] pt-1 border-t border-[#1d2330]">
+          <span class="text-slate-400 leading-relaxed">
+            浓雾/雨雪着重渲染于视野外，不遮挡中心战斗；支持实时切换。
+          </span>
+          <button
+            type="button"
+            class="dts-btn !py-0.5 !px-2 text-[11px] shrink-0"
+            :class="{ active: audioState.weatherAmbience }"
+            @click="$emit('audio-toggle-weather-amb')"
+          >
+            雨风环境音: {{ audioState.weatherAmbience ? '开' : '关' }}
+          </button>
+        </div>
+      </div>
+
       <!-- Audio & Dynamic Event BGM Controls -->
       <div
         class="p-3 space-y-2.5"
@@ -215,6 +263,7 @@
 import { ref, watch } from 'vue';
 import type { AudioStateView } from '../game/audio';
 import { isNeoUi, setUiTheme, uiTheme } from '../game/uiTheme';
+import { prefersReducedMotion, setWeatherQuality, weatherQuality } from '../game/weatherSettings';
 
 const props = defineProps<{
   open: boolean;
@@ -239,6 +288,7 @@ const emit = defineEmits<{
   (e: 'audio-volume', pct: number): void;
   (e: 'audio-mute'): void;
   (e: 'audio-toggle-auto'): void;
+  (e: 'audio-toggle-weather-amb'): void;
 }>();
 
 const confirmLeave = ref(false);

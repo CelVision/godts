@@ -141,11 +141,24 @@ type AdminConfigRefMap struct {
 	Name string `json:"name"`
 }
 
+// AdminConfigRefSkill describes one unified skill module for DIY NPC skill assembly.
+type AdminConfigRefSkill struct {
+	ID               string                    `json:"id"`
+	Name             string                    `json:"name"`
+	Scope            string                    `json:"scope"`
+	Kind             string                    `json:"kind"`
+	DIYAllowed       bool                      `json:"diyAllowed"`
+	MaxLevel         int                       `json:"maxLevel,omitempty"`
+	Desc             string                    `json:"desc"`
+	DefaultAITrigger *config.SkillAITriggerDef `json:"defaultAiTrigger,omitempty"`
+}
+
 // AdminConfigRefsResponse serves GET /api/admin/configs/refs.
 type AdminConfigRefsResponse struct {
-	Items map[string]AdminConfigRefItem `json:"items"`
-	NPCs  map[string]AdminConfigRefNpc  `json:"npcs"`
-	Maps  map[string]AdminConfigRefMap  `json:"maps"`
+	Items  map[string]AdminConfigRefItem  `json:"items"`
+	NPCs   map[string]AdminConfigRefNpc   `json:"npcs"`
+	Maps   map[string]AdminConfigRefMap   `json:"maps"`
+	Skills map[string]AdminConfigRefSkill `json:"skills,omitempty"`
 }
 
 // AdminAuditListResponse serves GET /api/admin/audit.

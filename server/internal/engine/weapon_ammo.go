@@ -186,7 +186,7 @@ func (w *SimWorld) startReloadLocked(a *Actor, bagIdx int) bool {
 			reloadSec = 1.8
 		}
 	}
-	if a.ClubID == 4 {
+	if actorHasSkill(a, "c4_stable", 4) {
 		if lv := clampInt(a.SkillLevels["c4_stable"], 0, 6); lv > 0 {
 			reloadSec *= 1.0 - 0.25*(float64(lv)/6.0)
 		}

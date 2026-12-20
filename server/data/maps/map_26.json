@@ -2,6 +2,12 @@
   "id": 26,
   "name": "键刃墓场",
   "tag": "equip",
+  "templatePool": [
+    {
+      "templateId": "m26_keyblade_graveyard",
+      "weight": 100
+    }
+  ],
   "branches": [
     {
       "branchId": 0,
@@ -136,35 +142,6 @@
           }
         }
       ],
-      "spatial": {
-        "width": 90,
-        "height": 90,
-        "landmarks": [
-          {
-            "name": "键刃墓场中心",
-            "kind": "zone_center",
-            "x": 45,
-            "y": 45
-          }
-        ],
-        "chestPoints": [
-          {
-            "x": 22,
-            "y": 22
-          },
-          {
-            "x": 68,
-            "y": 68
-          }
-        ]
-      }
-    },
-    {
-      "branchId": 1,
-      "name": "",
-      "bg": "26",
-      "isIndoor": false,
-      "tag": "equip",
       "spatial": {
         "width": 90,
         "height": 90,

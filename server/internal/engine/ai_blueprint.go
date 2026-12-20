@@ -41,6 +41,7 @@ func compileSingleAITemplate(id string, defs map[string]config.AITemplateDef) *C
 	p.PassiveSightM = 0
 	p.AggroLeashM = 0
 	p.SpecialHook = ""
+	p.DefaultSkills = nil
 	p.Patrol.RepelSameTierRadiusM = 0
 	p.Patrol.OrbitRadiusM = 0
 	p.Patrol.BroadcastIntervalSec = 0
@@ -48,6 +49,7 @@ func compileSingleAITemplate(id string, defs map[string]config.AITemplateDef) *C
 	p.Combat.RetreatSpeedScale = 1.0
 	p.Combat.VanishDropOnHit = false
 	p.Combat.IgnoreAggroOnHit = false
+	p.Sequences = nil
 
 	for i := len(chain) - 1; i >= 0; i-- {
 		d := chain[i]
@@ -72,6 +74,18 @@ func compileSingleAITemplate(id string, defs map[string]config.AITemplateDef) *C
 		if d.SpecialHook != "" {
 			p.SpecialHook = d.SpecialHook
 		}
+		if len(d.DefaultSkills) > 0 {
+			seen := make(map[string]bool, len(p.DefaultSkills)+len(d.DefaultSkills))
+			for _, sid := range p.DefaultSkills {
+				seen[sid] = true
+			}
+			for _, sid := range d.DefaultSkills {
+				if sid != "" && !seen[sid] {
+					seen[sid] = true
+					p.DefaultSkills = append(p.DefaultSkills, sid)
+				}
+			}
+		}
 		if d.Perception != nil {
 			applyTemplatePerception(&p.Perception, d.Perception)
 		}
@@ -80,6 +94,9 @@ func compileSingleAITemplate(id string, defs map[string]config.AITemplateDef) *C
 		}
 		if d.Combat != nil {
 			applyTemplateCombat(&p.Combat, d.Combat)
+		}
+		if len(d.Sequences) > 0 {
+			p.Sequences = append([]config.AISequenceDef(nil), d.Sequences...)
 		}
 	}
 	return &p
@@ -395,7 +412,7 @@ func (w *SimWorld) handleCourierSmokeDropOnHitLocked(target, attacker *Actor) {
 				Y:    WrapCoord(target.Y+math.Sin(ang)*r, MapSize),
 				Tier: "supply",
 			}
-			z.Items[gi.ID] = gi
+			w.addGroundItemLocked(z, gi)
 		}
 		idx := 0
 		for _, it := range target.Inventory {

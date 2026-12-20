@@ -1,6 +1,12 @@
 {
   "id": 0,
   "name": "无月之影",
+  "templatePool": [
+    {
+      "templateId": "m00_moonless_shadow",
+      "weight": 100
+    }
+  ],
   "branches": [
     {
       "branchId": 0,

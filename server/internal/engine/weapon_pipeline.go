@@ -123,6 +123,12 @@ func (w *SimWorld) weaponClassForActor(a *Actor) string {
 	if wep == nil || wep.Kind == "" {
 		return "wn_unarmed"
 	}
+	if wep.WeaponClass == "w_compound" {
+		return config.DefaultWeaponClass(w.equippedWeaponKey(a))
+	}
+	if _, _, isComp := ParseCompoundWeaponKeys(wep.Kind); isComp {
+		return config.DefaultWeaponClass(w.equippedWeaponKey(a))
+	}
 	if wep.WeaponClass != "" {
 		return wep.WeaponClass
 	}
@@ -496,6 +502,11 @@ func (w *SimWorld) triggerWPChargeAttackLocked(z *MapZone, a *Actor, prof config
 	if armedSkill == "c1_stalk" {
 		dmgMult *= 1.4
 		srcLabel = "奇袭重击"
+		if a.DashLeft == 0 {
+			a.DashLeft = 0.14
+			a.DashVX = math.Cos(a.AimYaw) * 8.5
+			a.DashVY = math.Sin(a.AimYaw) * 8.5
+		}
 	} else if a.ComboStep == 1 {
 		dmgMult *= 1.25
 	}
@@ -994,7 +1005,7 @@ func (w *SimWorld) deliverWFAttackLocked(z *MapZone, a *Actor, prof config.Weapo
 	}
 	dmgMult := (0.95 + 0.15*hitRatio) * fatigueMult
 	if armedSkill == "c9_heartfire" {
-		dmgMult *= 1.5
+		// Final 2.0x multiplier is applied cleanly once in combat.go (E-10 fix: avoid 3x double stack).
 		trueDmg += 20
 	}
 

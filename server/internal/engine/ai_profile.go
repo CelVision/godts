@@ -1,6 +1,10 @@
 package engine
 
-import "math"
+import (
+	"math"
+
+	"dts2d/internal/config"
+)
 
 const (
 	NPCStateIdle   = "idle"
@@ -68,9 +72,11 @@ type CompiledAIProfile struct {
 	PassiveSightM float64 // 0 = inherit JudgeBotAggroRadii
 	AggroLeashM   float64 // 0 = inherit JudgeBotAggroRadii
 	SpecialHook   string
+	DefaultSkills []string
 	Perception    AIPerceptionSpec
 	Patrol        AIPatrolSpec
 	Combat        AICombatSpec
+	Sequences     []config.AISequenceDef
 }
 
 var (
@@ -332,9 +338,20 @@ func (w *SimWorld) provokeNpcLocked(target, attacker *Actor) {
 		return
 	}
 	prof := w.resolveActorAIProfile(target)
-	if prof.Combat.VanishDropOnHit && target.Alive {
+	if (target.HasSkill("npc_courier_smoke_drop") || prof.Combat.VanishDropOnHit) && target.Alive {
 		w.handleCourierSmokeDropOnHitLocked(target, attacker)
 		return
+	}
+	// npc_stealth_mine_trail: release a defensive smoke cloud on 10s CD when damaged.
+	if target.Alive && target.HasSkill("npc_stealth_mine_trail") && target.SkillCDLeft("npc_stealth_mine_trail_smoke") == 0 {
+		if tz := w.zones[target.MapID]; tz != nil {
+			tz.Smokes = append(tz.Smokes, SmokeCloud{
+				ID: w.allocID(), X: target.X, Y: target.Y, RadiusM: 3.4, TTL: 4.5,
+			})
+			w.GrantSkillLocked(target, ActorSkillInstance{
+				ID: "npc_stealth_mine_trail_smoke", Source: SkillSourceBuff, Active: true, CDLeft: 10.0, TimeLeft: 10.0,
+			})
+		}
 	}
 	if areCombatAllies(attacker, target) || isActorPhasedOrGhost(attacker) {
 		return

@@ -452,6 +452,10 @@
                   class="flex-1 min-w-[180px]"
                   @keyup.enter="createNewRoom"
                 />
+                <label class="inline-flex items-center gap-1 text-[11px] text-[#554e45] whitespace-nowrap cursor-pointer select-none px-1">
+                  <input v-model="newRoomTitlePerks" type="checkbox" class="accent-[#23201c]" />
+                  <span>头衔加成</span>
+                </label>
                 <button
                   type="button"
                   class="neo-dossier-btn !bg-[#23201c] !text-[#f6f1e6]"
@@ -857,7 +861,12 @@
                     <img :src="`/img/${user.avatar}`" alt="avatar" class="w-7 h-7 object-cover border border-[#555]" />
                     <span class="clan b">{{ user.displayName }}</span>
                     <span class="grey text-xs">({{ user.username }})</span>
-                    <span class="evergreen">[参展者]</span>
+                    <TitleBadge
+                      :title-id="user.activeTitleId"
+                      :name="activeUserTitle.name"
+                      :css-class="activeUserTitle.rarity"
+                      bracketed
+                    />
                   </div>
                   <div class="flex items-center gap-1.5">
                     <button type="button" class="dts-classic-btn red" @click="$emit('logout')">退出登录</button>
@@ -940,6 +949,10 @@
                     placeholder="输入小房间名称（可留空）"
                     class="flex-1 min-w-[140px]"
                   />
+                  <label class="inline-flex items-center gap-1 text-[11px] whitespace-nowrap cursor-pointer select-none">
+                    <input v-model="newRoomTitlePerks" type="checkbox" />
+                    <span>头衔加成</span>
+                  </label>
                   <button
                     type="button"
                     class="dts-classic-btn evergreen b"
@@ -1038,6 +1051,7 @@ import {
 } from '../game/lobbyRoom';
 import { formatAfkCountdown, type ActiveBattleSession } from '../game/session';
 import { isNeoUi } from '../game/uiTheme';
+import TitleBadge from './TitleBadge.vue';
 import type { AuthUser, LobbyOverview, MatchNewsEntry, RoomNewsSnapshot, RoomSummary, TitleSpec } from '../game/types';
 import { navigateTo, type AppRoutePath } from '../router';
 
@@ -1077,6 +1091,7 @@ const quickRoomNameInputRef = ref<HTMLInputElement | null>(null);
 const showExtraWaves = ref(false);
 
 const newRoomName = ref('');
+const newRoomTitlePerks = ref(true);
 const createBusy = ref(false);
 const roomError = ref('');
 
@@ -1557,7 +1572,11 @@ async function createNewRoom(): Promise<void> {
   quickDissolveNotice.value = '';
   createBusy.value = true;
   try {
-    const created = await apiCreateRoom(props.token, { name: newRoomName.value.trim(), mode: 'quick' });
+    const created = await apiCreateRoom(props.token, {
+      name: newRoomName.value.trim(),
+      mode: 'quick',
+      titlePerksEnabled: newRoomTitlePerks.value,
+    });
     newRoomName.value = '';
     if (created?.room?.id) {
       selectLobbyQuickRoom(created.room.id);

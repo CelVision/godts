@@ -604,8 +604,8 @@
       "moveSpeedMult": 1,
       "enemyVisionM": 10,
       "itemSenseM": 8.5,
-      "attackMult": 0.85,
-      "defenseMult": 0.85
+      "attackMult": 0.5,
+      "defenseMult": 1.25
     },
     "stealth_defend": {
       "id": "stealth_defend",

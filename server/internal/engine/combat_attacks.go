@@ -26,8 +26,8 @@ func (w *SimWorld) spendAttackStaminaLocked(a *Actor, wepKey string, prof config
 			wepe = 50
 		}
 		ratio := 0.25
-		if matched && a.ClubID == 9 {
-			spiritLv := clampInt(a.SkillLevels["c9_spirit"], 0, 3)
+		if matched && actorHasSkill(a, "c9_spirit", 9) {
+			spiritLv := clampInt(a.SkillLevel("c9_spirit"), 0, 3)
 			spLoss := []float64{0.40, 0.50, 0.60, 0.70}[spiritLv]
 			ratio *= (1.0 - spLoss)
 		}
@@ -102,7 +102,7 @@ func (w *SimWorld) queueMultiHitFollowupsLocked(a *Actor, wepKey string, burst *
 func (w *SimWorld) gunSkillModifiersLocked(a *Actor, armedSkill string) (spreadMult, rangeBonus, speedMult float64, pierceObs bool, pierceTargets int) {
 	spreadMult = 1.0
 	speedMult = 1.0
-	if a != nil && a.ClubID == 4 {
+	if a != nil && actorHasSkill(a, "c4_stable", 4) {
 		if slv := clampInt(a.SkillLevels["c4_stable"], 0, 6); slv > 0 {
 			spreadMult = 1.0 - 0.5*(float64(slv)/6.0)
 			rangeBonus += 0.3 * float64(slv)
@@ -128,7 +128,7 @@ func (w *SimWorld) computeGunSpreadDegLocked(a *Actor, wepKey string, prof confi
 	}
 	spreadMult, _, _, _, _ := w.gunSkillModifiersLocked(a, armedSkill)
 	baseSkillMult := 1.0
-	if a != nil && a.ClubID == 4 {
+	if a != nil && actorHasSkill(a, "c4_stable", 4) {
 		if slv := clampInt(a.SkillLevels["c4_stable"], 0, 6); slv > 0 {
 			baseSkillMult = 1.0 - 0.5*(float64(slv)/6.0)
 		}
@@ -327,7 +327,7 @@ func (w *SimWorld) triggerAttack(z *MapZone, a *Actor) {
 		a.AttackCD = (prof.WindupSec + prof.RecoverySec) / hitRatio
 		a.FireSlowLeft = 0.50
 		rangeMult := 1.0
-		if matched && a.ClubID == 2 {
+		if matched && actorHasSkill(a, "c2_intuit", 2) {
 			rBonus, _, _, _ := calcClub2IntuitVars(a.SkillLevels["c2_intuit"])
 			rangeMult += rBonus
 		}
@@ -372,7 +372,7 @@ func (w *SimWorld) triggerAttack(z *MapZone, a *Actor) {
 		fatigueMult, wfSpFactor := w.spendAttackStaminaLocked(a, wepKey, prof, matched)
 		a.AttackCD = (prof.WindupSec + prof.RecoverySec) / hitRatio
 		a.FireSlowLeft = 0.50
-		if matched && a.ClubID == 9 && a.SP < int(prof.StaminaCost) {
+		if matched && actorHasSkill(a, "c9_spirit", 9) && a.SP < int(prof.StaminaCost) {
 			fatigueMult = 0.65
 		}
 		wepWF := a.Equipment["weapon"]
@@ -386,7 +386,7 @@ func (w *SimWorld) triggerAttack(z *MapZone, a *Actor) {
 		w.queueMultiHitFollowupsLocked(a, wepKey, burstWF, extraWF, armedSkill, fatigueMult, wfSpFactor)
 	case "WC": // WC: Guided lobbed throw (release distance)
 		maxR := prof.RangeM
-		if matched && a.ClubID == 3 {
+		if matched && actorHasSkill(a, "c3_pitchpow", 3) {
 			if lv := clampInt(a.SkillLevels["c3_pitchpow"], 0, 6); lv > 0 {
 				maxR *= 1.0 + 0.05*float64(lv)
 			}
@@ -503,7 +503,7 @@ func (w *SimWorld) triggerAttack(z *MapZone, a *Actor) {
 		highEx := armedSkill == "c5_higheg"
 		doubleBlast := armedSkill == "c5_double"
 		sneakBonus := 0.0
-		if a.ClubID == 5 && (a.IsStealthing || a.RevealedTimer > 0 || actorInSmokeOrBush(z, a)) {
+		if actorHasSkill(a, "c5_sneak", 5) && (a.IsStealthing || a.RevealedTimer > 0 || actorInSmokeOrBush(z, a)) {
 			if slv := clampInt(a.SkillLevels["c5_sneak"], 0, 5); slv > 0 {
 				sneakBonus = 0.05 * float64(slv)
 			}

@@ -8,25 +8,114 @@ import (
 	"dts2d/internal/config"
 )
 
-// ActiveMapMeta represents one of the 11 maps drawn for a Quick Mode match.
+// ActiveMapMeta represents a single active map slot bound to a concrete MapTemplate for a match.
 type ActiveMapMeta struct {
-	ID           int
-	Name         string
-	Tag          string
-	Description  string
-	GridCoord    string
-	BranchIdx    int
-	IsDeepZone   bool
-	NoRandomDrop bool
-	NoRandomNPC  bool
-	NoEscTP      bool
-	Restricted   bool
-	IsShop       bool
+	ID              int
+	Name            string
+	TemplateID      string
+	BiomeID         string
+	WeatherExposure float64
+	HasExposure     bool
+	IsIndoor        bool
+	Thumbnail       string
+	Tag             string
+	Description     string
+	GridCoord       string
+	BranchIdx       int
+	IsDeepZone      bool
+	NoRandomDrop    bool
+	NoRandomNPC     bool
+	NoEscTP         bool
+	Restricted      bool
+	IsShop          bool
+}
+
+func pickMapTemplate(gd *config.GameData, m *config.MapDef, rng *rand.Rand) *config.MapTemplate {
+	if gd == nil || !gd.MapTemplatesLoaded || m == nil || len(m.TemplatePool) == 0 {
+		return nil
+	}
+	total := 0
+	for _, pe := range m.TemplatePool {
+		if pe.Weight > 0 && gd.MapTemplatesByID[pe.TemplateID] != nil {
+			total += pe.Weight
+		}
+	}
+	if total <= 0 {
+		return nil
+	}
+	roll := 0
+	if rng != nil {
+		roll = rng.Intn(total)
+	}
+	acc := 0
+	for _, pe := range m.TemplatePool {
+		tmpl := gd.MapTemplatesByID[pe.TemplateID]
+		if pe.Weight <= 0 || tmpl == nil {
+			continue
+		}
+		acc += pe.Weight
+		if roll < acc {
+			return tmpl
+		}
+	}
+	return nil
+}
+
+func parseMapFlags(flags []string) (isDeep, noRandDrop, noRandNpc, noEscTp bool) {
+	for _, f := range flags {
+		switch f {
+		case "deepzone":
+			isDeep = true
+		case "norandom_drop":
+			noRandDrop = true
+		case "norandom_npc":
+			noRandNpc = true
+		case "noesc_tp":
+			noEscTp = true
+		}
+	}
+	return
 }
 
 func buildActiveMapMeta(gd *config.GameData, mid int, rng *rand.Rand) (ActiveMapMeta, bool) {
 	m := gd.MapsByID[mid]
-	if m == nil || len(m.Branches) == 0 {
+	if m == nil {
+		return ActiveMapMeta{}, false
+	}
+	if tmpl := pickMapTemplate(gd, m, rng); tmpl != nil {
+		isDeep, noRandDrop, noRandNpc, noEscTp := parseMapFlags(tmpl.Flags)
+		tag := tmpl.Tag
+		if tag == "" {
+			tag = m.Tag
+		}
+		gridCoord := ""
+		if len(m.Branches) > 0 {
+			gridCoord = strings.TrimSpace(m.Branches[0].GridCoord)
+		}
+		return ActiveMapMeta{
+			ID:              mid,
+			Name:            tmpl.Name,
+			TemplateID:      tmpl.TemplateID,
+			BiomeID:         tmpl.BiomeID,
+			WeatherExposure: tmpl.WeatherExposure,
+			HasExposure:     true,
+			IsIndoor:        tmpl.IsIndoor,
+			Thumbnail:       tmpl.Thumbnail,
+			Tag:             tag,
+			Description:     tmpl.Description,
+			GridCoord:       gridCoord,
+			BranchIdx:       tmpl.BranchID,
+			IsDeepZone:      isDeep,
+			NoRandomDrop:    noRandDrop,
+			NoRandomNPC:     noRandNpc,
+			NoEscTP:         noEscTp,
+			Restricted:      false,
+			IsShop:          mid == 0 || tag == "shop",
+		}, true
+	}
+
+	// Legacy branch fallback strictly for synthetic tests that do not load map_templates/.
+	if len(m.Branches) == 0 {
 		return ActiveMapMeta{}, false
 	}
 	brIdx := 0
@@ -44,19 +133,7 @@ func buildActiveMapMeta(gd *config.GameData, mid int, rng *rand.Rand) (ActiveMap
 		}
 	}
 	br := m.Branches[brIdx]
-	isDeep, noRandDrop, noRandNpc, noEscTp := false, false, false, false
-	for _, f := range br.Flags {
-		switch f {
-		case "deepzone":
-			isDeep = true
-		case "norandom_drop":
-			noRandDrop = true
-		case "norandom_npc":
-			noRandNpc = true
-		case "noesc_tp":
-			noEscTp = true
-		}
-	}
+	isDeep, noRandDrop, noRandNpc, noEscTp := parseMapFlags(br.Flags)
 	tag := br.Tag
 	if tag == "" {
 		tag = m.Tag
@@ -68,6 +145,7 @@ func buildActiveMapMeta(gd *config.GameData, mid int, rng *rand.Rand) (ActiveMap
 	return ActiveMapMeta{
 		ID:           mid,
 		Name:         br.Name,
+		BiomeID:      BiomeForMapID(mid),
 		Tag:          tag,
 		Description:  br.Description,
 		GridCoord:    gridCoord,
@@ -165,28 +243,45 @@ func DrawQuickModeMaps(gd *config.GameData, rng *rand.Rand) []ActiveMapMeta {
 	return out
 }
 
+// SplitMapLootForMeta separates Stage-0/99 rare/high-value items from common ground drops
+// reading strictly from the bound MapTemplate when loaded (zero cross-branch fallback).
+func SplitMapLootForMeta(gd *config.GameData, meta ActiveMapMeta) (chestLoot []config.ItemSpec, groundLoot []config.ItemSpec) {
+	if gd != nil && gd.MapTemplatesLoaded {
+		if tmpl := gd.MapTemplatesByID[meta.TemplateID]; tmpl != nil {
+			return splitLootSpawns(gd, tmpl.ItemSpawns)
+		}
+		return splitLootSpawns(gd, nil)
+	}
+	return SplitMapLoot(gd, gd.MapsByID[meta.ID], meta.BranchIdx)
+}
+
 // SplitMapLoot separates Stage-0/99 rare/high-value items (for fixed chests) from common ground drops.
 func SplitMapLoot(gd *config.GameData, m *config.MapDef, branchIdx int) (chestLoot []config.ItemSpec, groundLoot []config.ItemSpec) {
+	var spawns []config.MapItemSpawn
 	if m != nil && branchIdx >= 0 && branchIdx < len(m.Branches) {
-		spawns := m.Branches[branchIdx].ItemSpawns
-		if len(spawns) == 0 && len(m.Branches) > 0 {
+		spawns = m.Branches[branchIdx].ItemSpawns
+		if len(spawns) == 0 && len(m.Branches) > 0 && (gd == nil || !gd.MapTemplatesLoaded) {
 			spawns = m.Branches[0].ItemSpawns
 		}
-		for _, sp := range spawns {
-			if sp.AreaStage != 0 && sp.AreaStage != 99 {
-				continue
-			}
-			if isRareChestItem(sp) {
-				chestLoot = append(chestLoot, sp.Item)
-			} else {
-				groundLoot = append(groundLoot, sp.Item)
-			}
+	}
+	return splitLootSpawns(gd, spawns)
+}
+
+func splitLootSpawns(gd *config.GameData, spawns []config.MapItemSpawn) (chestLoot []config.ItemSpec, groundLoot []config.ItemSpec) {
+	for _, sp := range spawns {
+		if sp.AreaStage != 0 && sp.AreaStage != 99 {
+			continue
+		}
+		if isRareChestItem(sp) {
+			chestLoot = append(chestLoot, sp.Item)
+		} else {
+			groundLoot = append(groundLoot, sp.Item)
 		}
 	}
-	// Supplement rare chest pool with high-tier equipment from loot_pools.json if map spawns are sparse.
+	// Supplement rare chest pool with high-tier items from randomequip.itemhigh if map spawns are sparse.
 	if len(chestLoot) < 6 {
 		if re, ok := gd.LootPools.TieredPools["randomequip"]; ok {
-			if high, ok := re.Tiers["itmhigh"]; ok {
+			if high, ok := re.Tiers["itemhigh"]; ok {
 				for _, it := range high {
 					chestLoot = append(chestLoot, it)
 					if len(chestLoot) >= 12 {

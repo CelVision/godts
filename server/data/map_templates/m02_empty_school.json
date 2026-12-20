@@ -1,0 +1,637 @@
+{
+  "templateId": "m02_empty_school",
+  "slotId": 2,
+  "branchId": 1,
+  "name": "空无一人的高校",
+  "description": "这是一所空无一人的高校。\n学生们大概都放暑假去了吧。",
+  "tag": "equip",
+  "bg": "2",
+  "thumbnail": "location/2.jpg",
+  "biomeId": "school_urban",
+  "isIndoor": false,
+  "weatherExposure": 0.72,
+  "_needsAuthoring": true,
+  "spatial": {
+    "width": 90,
+    "height": 90,
+    "landmarks": [
+      {
+        "name": "空无一人的高校中心",
+        "kind": "zone_center",
+        "x": 45,
+        "y": 45
+      }
+    ],
+    "chestPoints": [
+      {
+        "x": 22,
+        "y": 22
+      },
+      {
+        "x": 68,
+        "y": 68
+      }
+    ],
+    "obstacles": [
+      {
+        "id": "m2_b1_nw_hall_n",
+        "kind": "wall",
+        "style": "urban_wall",
+        "x": 11,
+        "y": 11,
+        "w": 16,
+        "h": 1
+      },
+      {
+        "id": "m2_b1_nw_hall_sw",
+        "kind": "wall",
+        "style": "urban_wall",
+        "x": 11,
+        "y": 23,
+        "w": 6.2,
+        "h": 1
+      },
+      {
+        "id": "m2_b1_nw_hall_se",
+        "kind": "wall",
+        "style": "urban_wall",
+        "x": 20.8,
+        "y": 23,
+        "w": 6.2,
+        "h": 1
+      },
+      {
+        "id": "m2_b1_nw_hall_w",
+        "kind": "wall",
+        "style": "urban_wall",
+        "x": 11,
+        "y": 12,
+        "w": 1,
+        "h": 11
+      },
+      {
+        "id": "m2_b1_nw_hall_en",
+        "kind": "wall",
+        "style": "urban_wall",
+        "x": 26,
+        "y": 12,
+        "w": 1,
+        "h": 3.7
+      },
+      {
+        "id": "m2_b1_nw_hall_es",
+        "kind": "wall",
+        "style": "urban_wall",
+        "x": 26,
+        "y": 19.3,
+        "w": 1,
+        "h": 3.7
+      },
+      {
+        "id": "m2_b1_nw_desk1",
+        "kind": "cover",
+        "style": "school_desk",
+        "x": 14,
+        "y": 15,
+        "w": 2.8,
+        "h": 1.8
+      },
+      {
+        "id": "m2_b1_nw_desk2",
+        "kind": "cover",
+        "style": "school_desk",
+        "x": 21,
+        "y": 15,
+        "w": 2.8,
+        "h": 1.8
+      },
+      {
+        "id": "m2_b1_se_annex_nw",
+        "kind": "wall",
+        "style": "urban_wall",
+        "x": 63,
+        "y": 64,
+        "w": 5.7,
+        "h": 1
+      },
+      {
+        "id": "m2_b1_se_annex_ne",
+        "kind": "wall",
+        "style": "urban_wall",
+        "x": 72.3,
+        "y": 64,
+        "w": 5.7,
+        "h": 1
+      },
+      {
+        "id": "m2_b1_se_annex_s",
+        "kind": "wall",
+        "style": "urban_wall",
+        "x": 63,
+        "y": 76,
+        "w": 15,
+        "h": 1
+      },
+      {
+        "id": "m2_b1_se_annex_wn",
+        "kind": "wall",
+        "style": "urban_wall",
+        "x": 63,
+        "y": 65,
+        "w": 1,
+        "h": 3.7
+      },
+      {
+        "id": "m2_b1_se_annex_ws",
+        "kind": "wall",
+        "style": "urban_wall",
+        "x": 63,
+        "y": 72.3,
+        "w": 1,
+        "h": 3.7
+      },
+      {
+        "id": "m2_b1_se_annex_e",
+        "kind": "wall",
+        "style": "urban_wall",
+        "x": 77,
+        "y": 65,
+        "w": 1,
+        "h": 11
+      },
+      {
+        "id": "m2_b1_se_desk1",
+        "kind": "cover",
+        "style": "school_desk",
+        "x": 66,
+        "y": 67.5,
+        "w": 2.8,
+        "h": 1.8
+      },
+      {
+        "id": "m2_b1_se_desk2",
+        "kind": "cover",
+        "style": "school_desk",
+        "x": 72,
+        "y": 72.5,
+        "w": 2.8,
+        "h": 1.8
+      },
+      {
+        "id": "m2_b1_ne_cover1",
+        "kind": "cover",
+        "style": "school_desk",
+        "x": 64,
+        "y": 25,
+        "w": 3.4,
+        "h": 2.4
+      },
+      {
+        "id": "m2_b1_ne_cover2",
+        "kind": "cover",
+        "style": "school_desk",
+        "x": 73,
+        "y": 14,
+        "w": 2.8,
+        "h": 2.8
+      },
+      {
+        "id": "m2_b1_sw_wall1",
+        "kind": "wall",
+        "style": "urban_wall",
+        "x": 14,
+        "y": 65,
+        "w": 10,
+        "h": 1.1
+      },
+      {
+        "id": "m2_b1_sw_wall2",
+        "kind": "wall",
+        "style": "urban_wall",
+        "x": 14,
+        "y": 66.1,
+        "w": 1.1,
+        "h": 8.5
+      },
+      {
+        "id": "m2_b1_sw_bench",
+        "kind": "cover",
+        "style": "school_desk",
+        "x": 21,
+        "y": 71,
+        "w": 3,
+        "h": 2
+      }
+    ],
+    "bushes": [
+      {
+        "id": "m2_b1_bush_n",
+        "kind": "bush",
+        "x": 42,
+        "y": 12,
+        "w": 6,
+        "h": 4.5
+      },
+      {
+        "id": "m2_b1_bush_s",
+        "kind": "bush",
+        "x": 42,
+        "y": 73.5,
+        "w": 6,
+        "h": 4.5
+      },
+      {
+        "id": "m2_b1_bush_w",
+        "kind": "bush",
+        "x": 12,
+        "y": 42.5,
+        "w": 4.5,
+        "h": 6
+      },
+      {
+        "id": "m2_b1_bush_e",
+        "kind": "bush",
+        "x": 73.5,
+        "y": 42.5,
+        "w": 4.5,
+        "h": 6
+      },
+      {
+        "id": "m2_b1_bush_ne",
+        "kind": "bush",
+        "x": 57,
+        "y": 16,
+        "w": 4.5,
+        "h": 4.5
+      },
+      {
+        "id": "m2_b1_bush_sw",
+        "kind": "bush",
+        "x": 28,
+        "y": 70,
+        "w": 5,
+        "h": 4.2
+      }
+    ],
+    "scenery": [
+      {
+        "id": "m2_b1_road_ns",
+        "kind": "road",
+        "style": "asphalt",
+        "x": 41,
+        "y": 4,
+        "w": 8,
+        "h": 82
+      },
+      {
+        "id": "m2_b1_road_ew",
+        "kind": "road",
+        "style": "asphalt",
+        "x": 4,
+        "y": 41,
+        "w": 82,
+        "h": 8
+      },
+      {
+        "id": "m2_b1_plaza",
+        "kind": "plaza",
+        "style": "urban",
+        "label": "中庭广场",
+        "x": 35,
+        "y": 35,
+        "w": 20,
+        "h": 20
+      },
+      {
+        "id": "m2_b1_nw_hall_floor",
+        "kind": "floor_tile",
+        "style": "urban",
+        "label": "教学楼",
+        "x": 11,
+        "y": 11,
+        "w": 16,
+        "h": 13
+      },
+      {
+        "id": "m2_b1_se_annex_floor",
+        "kind": "floor_wood",
+        "style": "urban",
+        "label": "社团活动室",
+        "x": 63,
+        "y": 64,
+        "w": 15,
+        "h": 13
+      },
+      {
+        "id": "m2_b1_ne_garden",
+        "kind": "flower_bed",
+        "style": "urban",
+        "x": 63,
+        "y": 13,
+        "w": 14,
+        "h": 10
+      }
+    ]
+  },
+  "itemSpawns": [
+    {
+      "areaStage": 0,
+      "count": 2,
+      "spawnTier": "ground",
+      "item": {
+        "templateId": "wep_wg_357_magnum_a9f7fab5"
+      }
+    },
+    {
+      "areaStage": 0,
+      "count": 2,
+      "spawnTier": "ground",
+      "item": {
+        "templateId": "wep_wg_50_magnum_bbc50f59"
+      }
+    },
+    {
+      "areaStage": 0,
+      "count": 2,
+      "spawnTier": "ground",
+      "item": {
+        "templateId": "wep_wg_d7e7d5d5"
+      }
+    },
+    {
+      "areaStage": 0,
+      "count": 2,
+      "spawnTier": "ground",
+      "item": {
+        "templateId": "wep_wg_92f_16bb1a61"
+      }
+    },
+    {
+      "areaStage": 0,
+      "count": 2,
+      "spawnTier": "ground",
+      "item": {
+        "templateId": "wep_wg_3bf64fac"
+      }
+    },
+    {
+      "areaStage": 1,
+      "count": 2,
+      "spawnTier": "ground",
+      "item": {
+        "templateId": "wep_wg_1b4c25e5"
+      }
+    },
+    {
+      "areaStage": 0,
+      "count": 3,
+      "spawnTier": "ground",
+      "item": {
+        "templateId": "wep_wg_rpg_7_3977dc7c"
+      }
+    },
+    {
+      "areaStage": 1,
+      "count": 0,
+      "spawnTier": "ground",
+      "item": {
+        "templateId": "wep_wg_rpg_7_bda46269"
+      }
+    },
+    {
+      "areaStage": 0,
+      "count": 1,
+      "spawnTier": "ground",
+      "item": {
+        "templateId": "wep_wg_m_134_minigun_c5efa86a"
+      }
+    },
+    {
+      "areaStage": 0,
+      "count": 7,
+      "spawnTier": "ground",
+      "item": {
+        "templateId": "wep_wc_ef0448dc"
+      }
+    },
+    {
+      "areaStage": 99,
+      "count": 3,
+      "spawnTier": "ground",
+      "item": {
+        "templateId": "wep_wc_ef0448dc"
+      }
+    },
+    {
+      "areaStage": 0,
+      "count": 5,
+      "spawnTier": "ground",
+      "item": {
+        "templateId": "wep_wc_3b8eefa4"
+      }
+    },
+    {
+      "areaStage": 1,
+      "count": 10,
+      "spawnTier": "ground",
+      "item": {
+        "templateId": "wep_wc_d13d95c3"
+      }
+    },
+    {
+      "areaStage": 2,
+      "count": 1,
+      "spawnTier": "ground",
+      "item": {
+        "templateId": "wep_wc_2296b517"
+      }
+    },
+    {
+      "areaStage": 0,
+      "count": 5,
+      "spawnTier": "ground",
+      "item": {
+        "templateId": "wep_wc_1c8eee18"
+      }
+    },
+    {
+      "areaStage": 0,
+      "count": 2,
+      "spawnTier": "ground",
+      "item": {
+        "templateId": "wep_wp_62e59e05"
+      }
+    },
+    {
+      "areaStage": 0,
+      "count": 5,
+      "spawnTier": "ground",
+      "item": {
+        "templateId": "arm_da_83e4a064"
+      }
+    },
+    {
+      "areaStage": 0,
+      "count": 3,
+      "spawnTier": "ground",
+      "item": {
+        "templateId": "wep_wd_52198abf"
+      }
+    },
+    {
+      "areaStage": 0,
+      "count": 3,
+      "spawnTier": "ground",
+      "item": {
+        "templateId": "wep_wd_ddf6012d"
+      }
+    },
+    {
+      "areaStage": 99,
+      "count": 1,
+      "spawnTier": "ground",
+      "item": {
+        "templateId": "amm_gb_827ba73e"
+      }
+    },
+    {
+      "areaStage": 99,
+      "count": 1,
+      "spawnTier": "ground",
+      "item": {
+        "templateId": "amm_gbr_36eadc73"
+      }
+    },
+    {
+      "areaStage": 2,
+      "count": 5,
+      "spawnTier": "ground",
+      "item": {
+        "templateId": "itm_x_bb7b2b1a"
+      }
+    },
+    {
+      "areaStage": 99,
+      "count": 1,
+      "spawnTier": "ground",
+      "item": {
+        "templateId": "trp_tn_a67f4ff3"
+      }
+    },
+    {
+      "areaStage": 0,
+      "count": 1,
+      "spawnTier": "ground",
+      "item": {
+        "templateId": "trp_tn_a67f4ff3"
+      }
+    },
+    {
+      "areaStage": 0,
+      "count": 12,
+      "spawnTier": "ground",
+      "item": {
+        "templateId": "trp_to_7bcceeec"
+      }
+    },
+    {
+      "areaStage": 1,
+      "count": 3,
+      "spawnTier": "ground",
+      "item": {
+        "templateId": "trp_to_f86567ff"
+      }
+    },
+    {
+      "areaStage": 99,
+      "count": 20,
+      "spawnTier": "ground",
+      "item": {
+        "templateId": "wep_wc_5e6d3bf1"
+      }
+    },
+    {
+      "areaStage": 99,
+      "count": 10,
+      "spawnTier": "ground",
+      "item": {
+        "templateId": "wep_wc02_d_2_a9b51e1f"
+      }
+    },
+    {
+      "areaStage": 99,
+      "count": 5,
+      "spawnTier": "ground",
+      "item": {
+        "templateId": "wep_wc03_3_35b277e9"
+      }
+    },
+    {
+      "areaStage": 99,
+      "count": 5,
+      "spawnTier": "ground",
+      "item": {
+        "templateId": "wep_wc03_3_c0a83125"
+      }
+    },
+    {
+      "areaStage": 99,
+      "count": 5,
+      "spawnTier": "ground",
+      "item": {
+        "templateId": "wep_wc03_3_a1f55188"
+      }
+    },
+    {
+      "areaStage": 99,
+      "count": 5,
+      "spawnTier": "ground",
+      "item": {
+        "templateId": "wep_wc03_3_941f393b"
+      }
+    },
+    {
+      "areaStage": 99,
+      "count": 5,
+      "spawnTier": "ground",
+      "item": {
+        "templateId": "wep_wc03_3_d580eaec"
+      }
+    },
+    {
+      "areaStage": 99,
+      "count": 5,
+      "spawnTier": "ground",
+      "item": {
+        "templateId": "wep_wc03_3_b79b9e0c"
+      }
+    },
+    {
+      "areaStage": 99,
+      "count": 7,
+      "spawnTier": "ground",
+      "item": {
+        "templateId": "wep_wc03_3_6d5ffb50"
+      }
+    },
+    {
+      "areaStage": 1,
+      "count": 4,
+      "spawnTier": "ground",
+      "item": {
+        "templateId": "wep_wk10_f298c4d4"
+      }
+    },
+    {
+      "areaStage": 99,
+      "count": 7,
+      "spawnTier": "ground",
+      "item": {
+        "templateId": "wep_wc01_1_b8618db6"
+      }
+    }
+  ],
+  "npcSpawns": {
+    "92": 1
+  }
+}

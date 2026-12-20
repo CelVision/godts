@@ -2,6 +2,7 @@ package engine
 
 import (
 	"math"
+	"sort"
 	"testing"
 
 	"dts2d/internal/config"
@@ -340,28 +341,33 @@ func TestNPCThrottleIdleZonesClockParityAndSteerTTL(t *testing.T) {
 			break
 		}
 	}
+	candidates := make([]*Actor, 0, 16)
 	for _, a := range wFull.actors {
-		if !a.IsBot || !a.Alive || a.NPC == nil {
-			continue
+		if a.IsBot && a.Alive && a.NPC != nil && a.NpcType == 90 {
+			candidates = append(candidates, a)
 		}
-		if idleBot == nil {
-			idleBot = a
-			a.MapID = zoneA
-		} else if activeBot == nil {
-			activeBot = a
-			a.MapID = zoneB
-			break
-		}
+	}
+	sort.Slice(candidates, func(i, j int) bool { return candidates[i].ID < candidates[j].ID })
+	if len(candidates) >= 2 {
+		idleBot = candidates[0]
+		idleBot.MapID = zoneA
+		activeBot = candidates[1]
+		activeBot.MapID = zoneB
 	}
 	if idleBot == nil || activeBot == nil {
 		wFull.mu.Unlock()
-		t.Fatalf("expected two bots for throttle parity test")
+		t.Fatalf("expected two T90 bots for throttle parity test")
 	}
 	// Clear obstacles in both test zones and place identical patrol targets so distance is deterministic.
 	wFull.zones[zoneA].Obstacles = nil
 	wFull.zones[zoneB].Obstacles = nil
 	patrolProf := placeholderProfilePatrol
 	for _, b := range []*Actor{idleBot, activeBot} {
+		b.Equipment = make(map[string]*config.ItemSpec)
+		b.StanceIdx = 0
+		b.NPC.AggroTargetID = 0
+		b.Faction = FactionNPC
+		b.NPC.CustomVars = nil
 		b.NPC.Profile = &patrolProf
 		b.NPC.ProfileID = patrolProf.ID
 		b.NPC.State = NPCStateIdle

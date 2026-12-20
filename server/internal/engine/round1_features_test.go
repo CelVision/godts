@@ -21,8 +21,8 @@ func TestQuickMode10MinIntervalLegacySpawnsNoRandomMap0(t *testing.T) {
 
 	// Verify zero Type 92 fireseed DLC NPCs spawned in quick mode
 	bots := w.AllBotsSummary()
-	if len(bots) < 100 {
-		t.Fatalf("expected quick mode initial spawn rules to seed Type 90/Map Boss NPCs (>=100), got %d", len(bots))
+	if len(bots) < 60 || len(bots) > 150 {
+		t.Fatalf("expected quick mode scaled initial spawn count (60..150), got %d", len(bots))
 	}
 	sawBossMap0 := false
 	seenStage0Heroines := 0
@@ -32,8 +32,8 @@ func TestQuickMode10MinIntervalLegacySpawnsNoRandomMap0(t *testing.T) {
 		}
 		if b.NpcType == 1 {
 			sawBossMap0 = true
-			if b.Name != "红暮-自动托管" || b.MaxHP != 7500 {
-				t.Fatalf("expected Map 0 RedMu to be 红暮-自动托管 (7500 HP), got %s (%d HP)", b.Name, b.MaxHP)
+			if b.Name != "红暮-自动托管" || b.MaxHP != 2600 {
+				t.Fatalf("expected Map 0 RedMu to be 红暮-自动托管 (2600 HP scaled), got %s (%d HP)", b.Name, b.MaxHP)
 			}
 		}
 		if b.NpcType == 14 {
@@ -222,8 +222,8 @@ func TestNoClubSpawnAndInMatchSelectClub(t *testing.T) {
 		t.Fatalf("expected SelectClub(2) to succeed when ClubID == 0")
 	}
 	snap1, _, _ := w.BuildSnapshotFor(1, pid)
-	if snap1.Self.ClubID != 2 || snap1.Self.ClubName != "见敌必斩" || snap1.Self.Proficiencies["WK"] != 70 {
-		t.Fatalf("expected ClubID=2 (见敌必斩) with WK=70, got club=%d name=%q WK=%d",
+	if snap1.Self.ClubID != 2 || snap1.Self.ClubName != "见敌必斩" || snap1.Self.Proficiencies["WK"] != 50 {
+		t.Fatalf("expected ClubID=2 (见敌必斩) with WK=50, got club=%d name=%q WK=%d",
 			snap1.Self.ClubID, snap1.Self.ClubName, snap1.Self.Proficiencies["WK"])
 	}
 	if snap1.Self.WeaponName != starterWeapon {

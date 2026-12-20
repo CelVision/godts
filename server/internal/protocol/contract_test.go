@@ -121,6 +121,12 @@ func TestProtocolGoTSContract(t *testing.T) {
 		{LeaderboardResponse{}, "RankResponse"},
 		{CombatMathConstants{}, "CombatMathConstants"},
 		{RegisterChallengeResponse{}, "RegisterChallengeResponse"},
+		{RoomGambleTargetStat{}, "RoomGambleTargetStat"},
+		{RoomGambleSummary{}, "RoomGambleSummary"},
+		{RoomGambleRequest{}, "RoomGambleRequest"},
+		{RoomGambleResponse{}, "RoomGambleResponse"},
+		{RoomSponsorRequest{}, "RoomSponsorRequest"},
+		{RoomSponsorResponse{}, "RoomSponsorResponse"},
 	}
 
 	for _, pair := range pairs {
@@ -163,6 +169,7 @@ func TestAdminProtocolGoTSContract(t *testing.T) {
 		{AdminConfigRefItem{}, "AdminConfigRefItem"},
 		{AdminConfigRefNpc{}, "AdminConfigRefNpc"},
 		{AdminConfigRefMap{}, "AdminConfigRefMap"},
+		{AdminConfigRefSkill{}, "AdminConfigRefSkill"},
 		{AdminConfigRefsResponse{}, "AdminConfigRefsResponse"},
 		{AdminAuditListResponse[any]{}, "AdminAuditListResponse"},
 		{AdminUserCreditsResponse[any]{}, "AdminUserCreditsResponse"},

@@ -135,8 +135,8 @@ func TestTrapKillHeroinePhase1EvolvesWithoutDeletionOrCorpse(t *testing.T) {
 	if !live.Evolved || live.NPC == nil || live.NPC.BossPhase != 2 {
 		t.Fatalf("expected Evolved=true and BossPhase=2, got evolved=%v npc=%+v", live.Evolved, live.NPC)
 	}
-	if live.HP != 1280 || live.MaxHP != 1280 {
-		t.Fatalf("expected Phase-2 HP=1280/1280, got %d/%d", live.HP, live.MaxHP)
+	if live.HP != 2200 || live.MaxHP != 2200 {
+		t.Fatalf("expected Phase-2 HP=2200/2200, got %d/%d", live.HP, live.MaxHP)
 	}
 	if len(z.Corpses) != corpsesBefore {
 		t.Fatalf("Phase-1 evolution must not spawn corpse: before=%d after=%d", corpsesBefore, len(z.Corpses))

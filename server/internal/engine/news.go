@@ -5,6 +5,8 @@ import (
 	"sort"
 	"strings"
 	"time"
+
+	"dts2d/internal/protocol"
 )
 
 const (
@@ -98,46 +100,53 @@ type ArchivedItemSnapshot struct {
 // WinnerActorSnapshot preserves a complete read-only character profile of a match winner at game end,
 // matching legacy MySQL `winners` rows + `profile.htm` display parity.
 type WinnerActorSnapshot struct {
-	ActorID        uint64                 `json:"actorId"`
-	UserID         int64                  `json:"userId,omitempty"`
-	Name           string                 `json:"name"`
-	Avatar         string                 `json:"avatar"`
-	Gender         string                 `json:"gender"` // "m" | "f"
-	ActiveTitle    string                 `json:"activeTitle,omitempty"`
-	ActiveTitleCss string                 `json:"activeTitleCss,omitempty"`
-	ClubID         int                    `json:"clubId"`
-	ClubName       string                 `json:"clubName"`
-	TeamID         string                 `json:"teamId,omitempty"`
-	Level          int                    `json:"level"`
-	Exp            int                    `json:"exp"`
-	HP             int                    `json:"hp"`
-	MaxHP          int                    `json:"maxHp"`
-	SP             int                    `json:"sp"`
-	MaxSP          int                    `json:"maxSp"`
-	SS             int                    `json:"ss"`
-	MaxSS          int                    `json:"maxSs"`
-	Att            int                    `json:"att"`
-	Def            int                    `json:"def"`
-	BaseAtt        int                    `json:"baseAtt"`
-	BaseDef        int                    `json:"baseDef"`
-	Money          int                    `json:"money"`
-	Rage           int                    `json:"rage"`
-	RP             int                    `json:"rp"`
-	Kills          int                    `json:"kills"`
-	DamageDealt    int                    `json:"damageDealt"`
-	SurvivalSec    int                    `json:"survivalSec"`
-	StanceIdx      int                    `json:"stanceIdx"`
-	Injuries       string                 `json:"injuries,omitempty"`
-	Ailments       string                 `json:"ailments,omitempty"`
-	MapID          int                    `json:"mapId"`
-	MapName        string                 `json:"mapName"`
-	Motto          string                 `json:"motto,omitempty"`
-	Proficiencies  map[string]int         `json:"proficiencies"`
-	WeaponName     string                 `json:"weaponName"`
-	WeaponEffect   int                    `json:"weaponEffect"`
-	WeaponStack    int                    `json:"weaponStack"`
-	Equipment      []ArchivedItemSnapshot `json:"equipment"`
-	Bag            []ArchivedItemSnapshot `json:"bag"`
+	ActorID        uint64                    `json:"actorId"`
+	UserID         int64                     `json:"userId,omitempty"`
+	Name           string                    `json:"name"`
+	Avatar         string                    `json:"avatar"`
+	Gender         string                    `json:"gender"` // "m" | "f"
+	ActiveTitleID  int                       `json:"activeTitleId,omitempty"`
+	ActiveTitle    string                    `json:"activeTitle,omitempty"`
+	ActiveTitleCss string                    `json:"activeTitleCss,omitempty"`
+	ClubID         int                       `json:"clubId"`
+	ClubName       string                    `json:"clubName"`
+	TeamID         string                    `json:"teamId,omitempty"`
+	Level          int                       `json:"level"`
+	Exp            int                       `json:"exp"`
+	HP             int                       `json:"hp"`
+	MaxHP          int                       `json:"maxHp"`
+	SP             int                       `json:"sp"`
+	MaxSP          int                       `json:"maxSp"`
+	SS             int                       `json:"ss"`
+	MaxSS          int                       `json:"maxSs"`
+	Att            int                       `json:"att"`
+	Def            int                       `json:"def"`
+	BaseAtt        int                       `json:"baseAtt"`
+	BaseDef        int                       `json:"baseDef"`
+	Money          int                       `json:"money"`
+	Rage           int                       `json:"rage"`
+	RP             int                       `json:"rp"`
+	Kills          int                       `json:"kills"`
+	PlayerKills    int                       `json:"playerKills,omitempty"`
+	NpcKills       protocol.NpcTierKillsView `json:"npcKills"`
+	DamageDealt    int                       `json:"damageDealt"`
+	DamageTaken    int                       `json:"damageTaken,omitempty"`
+	MaxDamage      int                       `json:"maxDamage,omitempty"`
+	SurvivalSec    int                       `json:"survivalSec"`
+	StanceIdx      int                       `json:"stanceIdx"`
+	Injuries       string                    `json:"injuries,omitempty"`
+	Ailments       string                    `json:"ailments,omitempty"`
+	MapID          int                       `json:"mapId"`
+	MapName        string                    `json:"mapName"`
+	WeatherName    string                    `json:"weatherName,omitempty"`
+	Motto          string                    `json:"motto,omitempty"`
+	Manifesto      string                    `json:"manifesto,omitempty"`
+	Proficiencies  map[string]int            `json:"proficiencies"`
+	WeaponName     string                    `json:"weaponName"`
+	WeaponEffect   int                       `json:"weaponEffect"`
+	WeaponStack    int                       `json:"weaponStack"`
+	Equipment      []ArchivedItemSnapshot    `json:"equipment"`
+	Bag            []ArchivedItemSnapshot    `json:"bag"`
 }
 
 // MatchArchiveSnapshot bundles end-of-match winner profiles, match honors, and full event history.
@@ -850,16 +859,24 @@ func (w *SimWorld) ExportRoomNewsFiltered(summary RoomSummary, q RoomNewsQuery) 
 
 func (w *SimWorld) buildWinnerSnapshotLocked(a *Actor) WinnerActorSnapshot {
 	var uid int64
-	var gender, motto, title, titleCss string
-	var survSec, dmgDealt int
+	var titleID int
+	var gender, motto, manifesto, title, titleCss string
+	var survSec, dmgDealt, dmgTaken, maxDmg, playerKills int
+	var npcKills protocol.NpcTierKillsView
 	if a.Player != nil {
 		uid = a.Player.UserID
 		gender = a.Player.Gender
 		motto = a.Player.Motto
+		manifesto = a.Player.Manifesto
+		titleID = a.Player.ActiveTitleID
 		title = a.Player.ActiveTitle
 		titleCss = a.Player.ActiveTitleCss
 		survSec = int(a.Player.SurvivalSec)
 		dmgDealt = a.Player.DamageDealt
+		dmgTaken = a.Player.DamageTaken
+		maxDmg = a.Player.MaxDamage
+		playerKills = a.Player.PlayerKills
+		npcKills = a.Player.NpcKills
 	}
 	if gender != "m" && gender != "f" {
 		gender = "f"
@@ -877,7 +894,7 @@ func (w *SimWorld) buildWinnerSnapshotLocked(a *Actor) WinnerActorSnapshot {
 		profs[k] = v
 	}
 
-	slots := []string{"weapon", "body", "head", "arm", "foot", "accessory"}
+	slots := []string{"weapon", "offhand", "body", "head", "arm", "foot", "accessory"}
 	eqSnap := make([]ArchivedItemSnapshot, 0, len(slots))
 	var wepName string
 	var wepEff, wepStk int
@@ -928,6 +945,7 @@ func (w *SimWorld) buildWinnerSnapshotLocked(a *Actor) WinnerActorSnapshot {
 		Name:           a.Name,
 		Avatar:         a.Avatar,
 		Gender:         gender,
+		ActiveTitleID:  titleID,
 		ActiveTitle:    title,
 		ActiveTitleCss: titleCss,
 		ClubID:         a.ClubID,
@@ -949,14 +967,20 @@ func (w *SimWorld) buildWinnerSnapshotLocked(a *Actor) WinnerActorSnapshot {
 		Rage:           a.Rage,
 		RP:             a.RP,
 		Kills:          a.Kills,
+		PlayerKills:    playerKills,
+		NpcKills:       npcKills,
 		DamageDealt:    dmgDealt,
+		DamageTaken:    dmgTaken,
+		MaxDamage:      maxDmg,
 		SurvivalSec:    survSec,
 		StanceIdx:      a.StanceIdx,
 		Injuries:       a.Injuries,
 		Ailments:       a.Ailments,
 		MapID:          a.MapID,
 		MapName:        mapName,
+		WeatherName:    WeatherName(w.Match.WeatherID),
 		Motto:          motto,
+		Manifesto:      manifesto,
 		Proficiencies:  profs,
 		WeaponName:     wepName,
 		WeaponEffect:   wepEff,

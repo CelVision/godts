@@ -85,18 +85,18 @@ export class FogPass {
       const rInner = Math.max(0, (baseR + fadeInOffset) * scale);
       const rOuter = Math.min(half - 1, (baseR + fadeOutOffset) * scale);
       const grad = ctx.createRadialGradient(bHalf, bHalf, rInner, bHalf, bHalf, Math.max(rInner + 1, rOuter));
-      grad.addColorStop(0.0, 'rgba(2, 3, 6, 0.000)');
-      grad.addColorStop(0.20, 'rgba(2, 3, 6, 0.104)');
-      grad.addColorStop(0.40, 'rgba(2, 3, 6, 0.352)');
-      grad.addColorStop(0.60, 'rgba(2, 3, 6, 0.648)');
-      grad.addColorStop(0.80, 'rgba(2, 3, 6, 0.896)');
-      grad.addColorStop(1.0, 'rgba(2, 3, 6, 1.000)');
+      grad.addColorStop(0.0, 'rgba(255, 255, 255, 0.000)');
+      grad.addColorStop(0.20, 'rgba(255, 255, 255, 0.104)');
+      grad.addColorStop(0.40, 'rgba(255, 255, 255, 0.352)');
+      grad.addColorStop(0.60, 'rgba(255, 255, 255, 0.648)');
+      grad.addColorStop(0.80, 'rgba(255, 255, 255, 0.896)');
+      grad.addColorStop(1.0, 'rgba(255, 255, 255, 1.000)');
       ctx.fillStyle = grad;
       ctx.fillRect(0, 0, baseSize, baseSize);
       return;
     }
 
-    ctx.fillStyle = 'rgba(2, 3, 6, 1.0)';
+    ctx.fillStyle = 'rgba(255, 255, 255, 1.0)';
     ctx.fillRect(0, 0, baseSize, baseSize);
     ctx.save();
     ctx.globalCompositeOperation = 'destination-out';
@@ -153,6 +153,10 @@ export class FogPass {
     cursorHasPos: boolean,
     cursorPxX: number,
     cursorPxY: number,
+    fogTint = 0x020306,
+    visionMOverride?: number,
+    sectorBonusMOverride?: number,
+    sectorHalfDegOverride?: number,
   ): void {
     this.fogGfx.clear();
     this.wallCapGfx.clear();
@@ -169,10 +173,13 @@ export class FogPass {
       this.fogWalls = obstacles.filter((o) => o.kind === 'wall' || o.kind === 'pillar');
     }
 
-    const baseR = Math.max(24, self.enemyVisionM * ppm);
-    const hasSector = self.sectorBonusM > 0.01 && self.sectorHalfDeg > 0.5;
-    const bonusR = hasSector ? (self.enemyVisionM + self.sectorBonusM) * ppm : baseR;
-    const halfRad = (self.sectorHalfDeg * Math.PI) / 180;
+    const visionM = visionMOverride ?? self.enemyVisionM;
+    const sectorBonusM = sectorBonusMOverride ?? self.sectorBonusM;
+    const sectorHalfDeg = sectorHalfDegOverride ?? self.sectorHalfDeg;
+    const baseR = Math.max(24, visionM * ppm);
+    const hasSector = sectorBonusM > 0.01 && sectorHalfDeg > 0.5;
+    const bonusR = hasSector ? (visionM + sectorBonusM) * ppm : baseR;
+    const halfRad = (sectorHalfDeg * Math.PI) / 180;
     const featherPx = Math.max(24, Math.min(78, baseR * 0.26));
     const fadeInOffset = -featherPx * 0.62;
     const fadeOutOffset = featherPx * 0.38;
@@ -200,12 +207,13 @@ export class FogPass {
       const yawDiff = Math.abs(wrapDelta(self.aimYaw - this.fogLastYaw, Math.PI * 2));
       const scopeDist = scopeR > 0 ? Math.hypot(scopeRelX - this.fogLastScopeRelX, scopeRelY - this.fogLastScopeRelY) : 0;
 
+      const radiusTol = hasSector ? 1.5 : 0.5;
       const maskDirty =
         this.maskLastSize !== size ||
         this.maskLastHasSector !== hasSector ||
         this.maskLastExtent !== extent ||
-        Math.abs(baseR - this.maskLastBaseR) > 0.5 ||
-        Math.abs(bonusR - this.maskLastBonusR) > 0.5 ||
+        Math.abs(baseR - this.maskLastBaseR) > radiusTol ||
+        Math.abs(bonusR - this.maskLastBonusR) > radiusTol ||
         (hasSector && Math.abs(halfRad - this.maskLastHalfRad) > 0.005);
 
       if (maskDirty) {
@@ -277,14 +285,14 @@ export class FogPass {
           }
 
           // Real-time 2D ray shadow volumes cast by solid walls and pillars.
-          // Paint at normalized alpha 1.0 so overlapping faces clamp at 1.0 and
-          // fogSprite.alpha blends the whole mask uniformly to fogMaxAlpha (0.90).
+          // Paint white at normalized alpha 1.0 so overlapping faces clamp at 1.0 and
+          // fogSprite.tint + alpha blend the whole mask uniformly to fogMaxAlpha (0.90).
           if (hasNearWalls) {
             const maxRangeM = extent / ppm + 4.0;
             const projDist = size * 1.6;
             ctx.save();
             ctx.globalCompositeOperation = 'source-over';
-            ctx.fillStyle = 'rgba(2, 3, 6, 1.0)';
+            ctx.fillStyle = 'rgba(255, 255, 255, 1.0)';
             for (const ob of this.fogWalls) {
               const ocx = wrapDelta(ob.x + ob.w * 0.5 - selfX, MAP_SIZE);
               const ocy = wrapDelta(ob.y + ob.h * 0.5 - selfY, MAP_SIZE);
@@ -384,6 +392,7 @@ export class FogPass {
         }
       }
 
+      this.fogSprite.tint = fogTint;
       this.fogSprite.alpha = fogMaxAlpha;
       this.fogSprite.position.set(ix - extent, iy - extent);
       this.fogSprite.width = extent * 2;
@@ -414,7 +423,7 @@ export class FogPass {
         const rightW = x3 - rightX;
         if (rightW > 0) this.fogGfx.rect(rightX, bandTop, rightW, bandBot - bandTop);
       }
-      this.fogGfx.fill({ color: 0x020306, alpha: fogMaxAlpha });
+      this.fogGfx.fill({ color: fogTint, alpha: fogMaxAlpha });
     }
   }
 }

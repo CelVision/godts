@@ -27,6 +27,7 @@ type MatchRules struct {
 	DisbandTeamsOnCombo   bool
 	DisableAreaEscOnCombo bool
 	RestrictIntervalSec   float64
+	TitlePerksEnabled     bool
 }
 
 // StandardModeRules returns the canonical 35-map Permanent Public Big Room rule set:
@@ -43,6 +44,7 @@ func StandardModeRules() MatchRules {
 		DisbandTeamsOnCombo:   true,
 		DisableAreaEscOnCombo: true,
 		RestrictIntervalSec:   1800.0,
+		TitlePerksEnabled:     true,
 	}
 }
 
@@ -53,12 +55,13 @@ func QuickModeRules() MatchRules {
 		Mode:                  "quick",
 		InitialRestricted:     2,
 		AreaAdd:               3,
-		MaxRestrictStages:     3,
+		MaxRestrictStages:     4, // 0禁:9开 -> 1禁:6开 -> 2禁:3开 -> 3禁:1开决赛圈 -> 4禁:全封闭
 		StopEntryStage:        2,
 		ComboStage:            2,
 		DisbandTeamsOnCombo:   false,
 		DisableAreaEscOnCombo: false,
 		RestrictIntervalSec:   600.0,
+		TitlePerksEnabled:     true,
 	}
 }
 
@@ -74,6 +77,7 @@ func DemoModeRules() MatchRules {
 		DisbandTeamsOnCombo:   false,
 		DisableAreaEscOnCombo: false,
 		RestrictIntervalSec:   240.0,
+		TitlePerksEnabled:     true,
 	}
 }
 
@@ -93,6 +97,7 @@ type MatchState struct {
 	AlivePlayers int
 	DeadPlayers  int
 	PeakPlayers  int
+	TotalDeaths  int
 
 	HighDamage        int
 	HighPlayer        string
@@ -104,6 +109,7 @@ type MatchState struct {
 	RedDefeatedMap    string
 
 	WinMode         int // 0=进行中, 1=全灭/全禁死, 2=最后幸存, 3=锁定解除, 4=无参战者, 5=核爆全灭, 6=GM中止, 7=幻境解离
+	MatchDBID       int64
 	EndingType      string
 	EndingReason    string
 	WinnerName      string
@@ -115,8 +121,10 @@ type MatchState struct {
 	ConsoleAPI      int
 	ConsoleAPIMax   int
 
-	Teams map[string]string // teamName -> password
-	Vars  map[string]any    // Extensible global event flags (mirroring legacy $gamevars)
+	Teams        map[string]string // teamName -> password
+	ShopStock    map[int]int       // shopIdx -> remaining stock (<0 unlimited)
+	ShopStockVer uint64
+	Vars         map[string]any // Extensible global event flags (mirroring legacy $gamevars)
 }
 
 func (m *MatchState) IsEnded() bool {
@@ -207,8 +215,19 @@ type PlayerRuntime struct {
 	Motto              string
 	KillMsg            string
 	LastWord           string
+	DeathStateCode     int
+	DeathCause         string
+	KillerName         string
+	DeathLastWord      string
+	FinalMapID         int
+	FinalMapName       string
+	FinalWeatherName   string
+	Manifesto          string
+	ActiveTitleID      int
 	ActiveTitle        string
 	ActiveTitleCss     string
+	TitleEntryApplied  bool
+	TitleCheater       bool
 	JoinSimSec         float64
 	UsedCraft          bool
 	UsedTeam           bool
@@ -217,6 +236,13 @@ type PlayerRuntime struct {
 	HasPlayerKill      bool
 	KilledMinionOrSeed bool
 	UsedPoemOfRuin     bool
+	KilledN14          bool
+	LootedN14Corpse    bool
+	AteWeiqi           bool
+	AteJelly           bool
+	LastBearTargetID   uint64
+	BearStreak         int
+	Map2WeaponKillMask uint8
 	PlayerKills        int
 	Username           string
 	CareerLoaded       bool
@@ -227,7 +253,9 @@ type PlayerRuntime struct {
 	AwayInLobby        bool
 	DisconnectLeftSec  float64
 	DamageDealt        int
+	MaxDamage          int
 	DamageTaken        int
+	NpcKills           protocol.NpcTierKillsView
 	SurvivalSec        float64
 	Eliminated         bool
 	OpenedVol1Pack     bool
@@ -238,6 +266,8 @@ type PlayerRuntime struct {
 	BgmCombatTag       string
 	BgmCombatMapID     int
 	BgmCombatLeft      float64
+	WaveKillStreak     int
+	WaveKillDecayLeft  float64
 	BgmEventBook       []string
 	BgmEventReason     string
 	BgmEventLeft       float64
@@ -382,11 +412,8 @@ func WeatherAttackFactor(gd *config.GameData, id int) float64 {
 		return 1.0
 	}
 	f := 1.0 + float64(gd.CombatMath.WeatherAttackModifier[id])/100.0
-	if f < 0.75 {
-		return 0.75
-	}
-	if f > 1.35 {
-		return 1.35
+	if f < 0.01 {
+		return 0.01
 	}
 	return f
 }
@@ -396,11 +423,8 @@ func WeatherDefendFactor(gd *config.GameData, id int) float64 {
 		return 1.0
 	}
 	f := 1.0 + float64(gd.CombatMath.WeatherDefendModifier[id])/100.0
-	if f < 0.75 {
-		return 0.75
-	}
-	if f > 1.35 {
-		return 1.35
+	if f < 0.01 {
+		return 0.01
 	}
 	return f
 }

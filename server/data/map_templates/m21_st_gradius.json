@@ -1,0 +1,702 @@
+{
+  "templateId": "m21_st_gradius",
+  "slotId": 21,
+  "branchId": 0,
+  "name": "圣Gradius学园",
+  "description": "表面上看去像是标准的贵族女校，\n有着与学校不相称的停机坪和地下仓库。",
+  "tag": "equip",
+  "bg": "21",
+  "thumbnail": "location/21.jpg",
+  "biomeId": "school_urban",
+  "isIndoor": false,
+  "weatherExposure": 0.72,
+  "events": [
+    "angel_barrage"
+  ],
+  "spatial": {
+    "width": 90,
+    "height": 90,
+    "landmarks": [
+      {
+        "name": "圣Gradius学园中心",
+        "kind": "zone_center",
+        "x": 45,
+        "y": 45
+      }
+    ],
+    "chestPoints": [
+      {
+        "x": 22,
+        "y": 22
+      },
+      {
+        "x": 68,
+        "y": 68
+      }
+    ],
+    "obstacles": [
+      {
+        "id": "m21_nw_hall_n",
+        "kind": "wall",
+        "style": "urban_wall",
+        "x": 78,
+        "y": 11,
+        "w": 1,
+        "h": 16
+      },
+      {
+        "id": "m21_nw_hall_sw",
+        "kind": "wall",
+        "style": "urban_wall",
+        "x": 66,
+        "y": 11.000000000000002,
+        "w": 1,
+        "h": 6.2
+      },
+      {
+        "id": "m21_nw_hall_se",
+        "kind": "wall",
+        "style": "urban_wall",
+        "x": 66,
+        "y": 20.8,
+        "w": 1,
+        "h": 6.2
+      },
+      {
+        "id": "m21_nw_hall_w",
+        "kind": "wall",
+        "style": "urban_wall",
+        "x": 67,
+        "y": 11,
+        "w": 11,
+        "h": 1
+      },
+      {
+        "id": "m21_nw_hall_en",
+        "kind": "wall",
+        "style": "urban_wall",
+        "x": 74.30000000000001,
+        "y": 26,
+        "w": 3.7,
+        "h": 1
+      },
+      {
+        "id": "m21_nw_hall_es",
+        "kind": "wall",
+        "style": "urban_wall",
+        "x": 67,
+        "y": 26,
+        "w": 3.7,
+        "h": 1
+      },
+      {
+        "id": "m21_nw_desk1",
+        "kind": "cover",
+        "style": "school_desk",
+        "x": 73.19999999999999,
+        "y": 13.999999999999998,
+        "w": 1.8,
+        "h": 2.8
+      },
+      {
+        "id": "m21_nw_desk2",
+        "kind": "cover",
+        "style": "school_desk",
+        "x": 73.19999999999999,
+        "y": 21,
+        "w": 1.8,
+        "h": 2.8
+      },
+      {
+        "id": "m21_se_annex_nw",
+        "kind": "wall",
+        "style": "urban_wall",
+        "x": 25,
+        "y": 62.99999999999999,
+        "w": 1,
+        "h": 5.7
+      },
+      {
+        "id": "m21_se_annex_ne",
+        "kind": "wall",
+        "style": "urban_wall",
+        "x": 25,
+        "y": 72.3,
+        "w": 1,
+        "h": 5.7
+      },
+      {
+        "id": "m21_se_annex_s",
+        "kind": "wall",
+        "style": "urban_wall",
+        "x": 13,
+        "y": 63,
+        "w": 1,
+        "h": 15
+      },
+      {
+        "id": "m21_se_annex_wn",
+        "kind": "wall",
+        "style": "urban_wall",
+        "x": 21.300000000000004,
+        "y": 63,
+        "w": 3.7,
+        "h": 1
+      },
+      {
+        "id": "m21_se_annex_ws",
+        "kind": "wall",
+        "style": "urban_wall",
+        "x": 14.000000000000009,
+        "y": 63,
+        "w": 3.7,
+        "h": 1
+      },
+      {
+        "id": "m21_se_annex_e",
+        "kind": "wall",
+        "style": "urban_wall",
+        "x": 14,
+        "y": 77,
+        "w": 11,
+        "h": 1
+      },
+      {
+        "id": "m21_se_desk1",
+        "kind": "cover",
+        "style": "school_desk",
+        "x": 20.699999999999996,
+        "y": 66,
+        "w": 1.8,
+        "h": 2.8
+      },
+      {
+        "id": "m21_se_desk2",
+        "kind": "cover",
+        "style": "school_desk",
+        "x": 15.699999999999994,
+        "y": 72,
+        "w": 1.8,
+        "h": 2.8
+      },
+      {
+        "id": "m21_ne_cover1",
+        "kind": "cover",
+        "style": "school_desk",
+        "x": 62.599999999999994,
+        "y": 64,
+        "w": 2.4,
+        "h": 3.4
+      },
+      {
+        "id": "m21_ne_cover2",
+        "kind": "cover",
+        "style": "school_desk",
+        "x": 73.19999999999999,
+        "y": 73,
+        "w": 2.8,
+        "h": 2.8
+      },
+      {
+        "id": "m21_sw_wall1",
+        "kind": "wall",
+        "style": "urban_wall",
+        "x": 23.900000000000002,
+        "y": 14,
+        "w": 1.1,
+        "h": 10
+      },
+      {
+        "id": "m21_sw_wall2",
+        "kind": "wall",
+        "style": "urban_wall",
+        "x": 15.400000000000006,
+        "y": 14,
+        "w": 8.5,
+        "h": 1.1
+      },
+      {
+        "id": "m21_sw_bench",
+        "kind": "cover",
+        "style": "school_desk",
+        "x": 17,
+        "y": 21,
+        "w": 2,
+        "h": 3
+      }
+    ],
+    "bushes": [
+      {
+        "id": "m21_bush_n",
+        "kind": "bush",
+        "x": 73.5,
+        "y": 42,
+        "w": 4.5,
+        "h": 6
+      },
+      {
+        "id": "m21_bush_s",
+        "kind": "bush",
+        "x": 12,
+        "y": 42,
+        "w": 4.5,
+        "h": 6
+      },
+      {
+        "id": "m21_bush_w",
+        "kind": "bush",
+        "x": 41.5,
+        "y": 12,
+        "w": 6,
+        "h": 4.5
+      },
+      {
+        "id": "m21_bush_e",
+        "kind": "bush",
+        "x": 41.5,
+        "y": 73.5,
+        "w": 6,
+        "h": 4.5
+      },
+      {
+        "id": "m21_bush_ne",
+        "kind": "bush",
+        "x": 69.5,
+        "y": 57,
+        "w": 4.5,
+        "h": 4.5
+      },
+      {
+        "id": "m21_bush_sw",
+        "kind": "bush",
+        "x": 15.800000000000006,
+        "y": 28,
+        "w": 4.2,
+        "h": 5
+      }
+    ],
+    "scenery": [
+      {
+        "id": "m21_road_ns",
+        "kind": "road",
+        "style": "asphalt",
+        "x": 4,
+        "y": 41,
+        "w": 82,
+        "h": 8
+      },
+      {
+        "id": "m21_road_ew",
+        "kind": "road",
+        "style": "asphalt",
+        "x": 41,
+        "y": 4,
+        "w": 8,
+        "h": 82
+      },
+      {
+        "id": "m21_plaza",
+        "kind": "plaza",
+        "style": "urban",
+        "label": "中庭广场",
+        "x": 35,
+        "y": 35,
+        "w": 20,
+        "h": 20
+      },
+      {
+        "id": "m21_nw_hall_floor",
+        "kind": "floor_tile",
+        "style": "urban",
+        "label": "教学楼",
+        "x": 66,
+        "y": 11,
+        "w": 13,
+        "h": 16
+      },
+      {
+        "id": "m21_se_annex_floor",
+        "kind": "floor_wood",
+        "style": "urban",
+        "label": "社团活动室",
+        "x": 13,
+        "y": 63,
+        "w": 13,
+        "h": 15
+      },
+      {
+        "id": "m21_ne_garden",
+        "kind": "flower_bed",
+        "style": "urban",
+        "x": 67,
+        "y": 63,
+        "w": 10,
+        "h": 14
+      }
+    ]
+  },
+  "itemSpawns": [
+    {
+      "areaStage": 0,
+      "count": 1,
+      "spawnTier": "ground",
+      "item": {
+        "templateId": "amm_gb_827ba73e",
+        "stack": 10
+      }
+    },
+    {
+      "areaStage": 1,
+      "count": 5,
+      "spawnTier": "ground",
+      "item": {
+        "templateId": "amm_gb_827ba73e",
+        "stack": 10
+      }
+    },
+    {
+      "areaStage": 0,
+      "count": 1,
+      "spawnTier": "ground",
+      "item": {
+        "templateId": "amm_gbr_36eadc73"
+      }
+    },
+    {
+      "areaStage": 1,
+      "count": 5,
+      "spawnTier": "ground",
+      "item": {
+        "templateId": "amm_gbr_36eadc73"
+      }
+    },
+    {
+      "areaStage": 0,
+      "count": 1,
+      "spawnTier": "ground",
+      "item": {
+        "templateId": "amm_gbe_552b3a42"
+      }
+    },
+    {
+      "areaStage": 1,
+      "count": 3,
+      "spawnTier": "ground",
+      "item": {
+        "templateId": "amm_gbe_552b3a42"
+      }
+    },
+    {
+      "areaStage": 0,
+      "count": 5,
+      "spawnTier": "ground",
+      "item": {
+        "templateId": "wep_wg_3f86a1a1"
+      }
+    },
+    {
+      "areaStage": 1,
+      "count": 2,
+      "spawnTier": "ground",
+      "item": {
+        "templateId": "wep_wg_f0092ff2"
+      }
+    },
+    {
+      "areaStage": 0,
+      "count": 5,
+      "spawnTier": "ground",
+      "item": {
+        "templateId": "wep_wg_60mm_466fd452"
+      }
+    },
+    {
+      "areaStage": 0,
+      "count": 4,
+      "spawnTier": "ground",
+      "item": {
+        "templateId": "wep_wg_120mm_d115534b"
+      }
+    },
+    {
+      "areaStage": 0,
+      "count": 3,
+      "spawnTier": "ground",
+      "item": {
+        "templateId": "wep_wg_5a08821e"
+      }
+    },
+    {
+      "areaStage": 0,
+      "count": 3,
+      "spawnTier": "ground",
+      "item": {
+        "templateId": "wep_wg_17e95283"
+      }
+    },
+    {
+      "areaStage": 0,
+      "count": 3,
+      "spawnTier": "ground",
+      "item": {
+        "templateId": "wep_wg_e3f91042"
+      }
+    },
+    {
+      "areaStage": 0,
+      "count": 3,
+      "spawnTier": "ground",
+      "item": {
+        "templateId": "wep_wg_857f959a"
+      }
+    },
+    {
+      "areaStage": 0,
+      "count": 3,
+      "spawnTier": "ground",
+      "item": {
+        "templateId": "wep_wg_efb469a8"
+      }
+    },
+    {
+      "areaStage": 0,
+      "count": 3,
+      "spawnTier": "ground",
+      "item": {
+        "templateId": "wep_wg_73149391"
+      }
+    },
+    {
+      "areaStage": 0,
+      "count": 3,
+      "spawnTier": "ground",
+      "item": {
+        "templateId": "wep_wg_a9df853d"
+      }
+    },
+    {
+      "areaStage": 0,
+      "count": 3,
+      "spawnTier": "ground",
+      "item": {
+        "templateId": "wep_wg_56e72a78"
+      }
+    },
+    {
+      "areaStage": 0,
+      "count": 3,
+      "spawnTier": "ground",
+      "item": {
+        "templateId": "wep_wg_e9e9d05f"
+      }
+    },
+    {
+      "areaStage": 0,
+      "count": 15,
+      "spawnTier": "ground",
+      "item": {
+        "templateId": "amm_gbh_b48c3f8f"
+      }
+    },
+    {
+      "areaStage": 0,
+      "count": 3,
+      "spawnTier": "ground",
+      "item": {
+        "templateId": "wep_wg_55d6c50d"
+      }
+    },
+    {
+      "areaStage": 0,
+      "count": 3,
+      "spawnTier": "ground",
+      "item": {
+        "templateId": "wep_wp_4e97818d"
+      }
+    },
+    {
+      "areaStage": 0,
+      "count": 5,
+      "spawnTier": "ground",
+      "item": {
+        "templateId": "wep_wk_0152be46"
+      }
+    },
+    {
+      "areaStage": 0,
+      "count": 2,
+      "spawnTier": "ground",
+      "item": {
+        "templateId": "arm_db_bc159e67"
+      }
+    },
+    {
+      "areaStage": 0,
+      "count": 2,
+      "spawnTier": "ground",
+      "item": {
+        "templateId": "arm_db_1a8afcd8"
+      }
+    },
+    {
+      "areaStage": 1,
+      "count": 4,
+      "spawnTier": "ground",
+      "item": {
+        "templateId": "wep_wg_77c038f6"
+      }
+    },
+    {
+      "areaStage": 1,
+      "count": 4,
+      "spawnTier": "ground",
+      "item": {
+        "templateId": "wep_wg_a13e6161"
+      }
+    },
+    {
+      "areaStage": 1,
+      "count": 2,
+      "spawnTier": "ground",
+      "item": {
+        "templateId": "wep_wg_3e0e2575"
+      }
+    },
+    {
+      "areaStage": 1,
+      "count": 3,
+      "spawnTier": "ground",
+      "item": {
+        "templateId": "wep_wc_46f0a4ce"
+      }
+    },
+    {
+      "areaStage": 1,
+      "count": 3,
+      "spawnTier": "ground",
+      "item": {
+        "templateId": "wep_wk_b508b3fa"
+      }
+    },
+    {
+      "areaStage": 1,
+      "count": 3,
+      "spawnTier": "ground",
+      "item": {
+        "templateId": "arm_db_9de1a4b3"
+      }
+    },
+    {
+      "areaStage": 1,
+      "count": 2,
+      "spawnTier": "ground",
+      "item": {
+        "templateId": "wep_wg_8f2040c2"
+      }
+    },
+    {
+      "areaStage": 2,
+      "count": 3,
+      "spawnTier": "ground",
+      "item": {
+        "templateId": "wep_wg_29be61e7"
+      }
+    },
+    {
+      "areaStage": 2,
+      "count": 3,
+      "spawnTier": "ground",
+      "item": {
+        "templateId": "wep_wg_0bbf0698"
+      }
+    },
+    {
+      "areaStage": 2,
+      "count": 1,
+      "spawnTier": "ground",
+      "item": {
+        "templateId": "wep_wg_1472eb3b"
+      }
+    },
+    {
+      "areaStage": 2,
+      "count": 1,
+      "spawnTier": "ground",
+      "item": {
+        "templateId": "wep_wg_7d2cadae"
+      }
+    },
+    {
+      "areaStage": 0,
+      "count": 3,
+      "spawnTier": "ground",
+      "item": {
+        "templateId": "itm_x_59eaf2a2"
+      }
+    },
+    {
+      "areaStage": 0,
+      "count": 6,
+      "spawnTier": "ground",
+      "item": {
+        "templateId": "trp_to_39bddc13"
+      }
+    },
+    {
+      "areaStage": 1,
+      "count": 4,
+      "spawnTier": "ground",
+      "item": {
+        "templateId": "trp_to_4fd593f3"
+      }
+    },
+    {
+      "areaStage": 2,
+      "count": 4,
+      "spawnTier": "ground",
+      "item": {
+        "templateId": "trp_to_f74203a9"
+      }
+    },
+    {
+      "areaStage": 0,
+      "count": 5,
+      "spawnTier": "ground",
+      "item": {
+        "templateId": "arm_db_feee55b6"
+      }
+    },
+    {
+      "areaStage": 1,
+      "count": 5,
+      "spawnTier": "ground",
+      "item": {
+        "templateId": "arm_db_g_d8ca9e9b"
+      }
+    },
+    {
+      "areaStage": 2,
+      "count": 3,
+      "spawnTier": "ground",
+      "item": {
+        "templateId": "arm_db_3624debb"
+      }
+    },
+    {
+      "areaStage": 0,
+      "count": 3,
+      "spawnTier": "ground",
+      "item": {
+        "templateId": "itm_x_bb7b2b1a"
+      }
+    },
+    {
+      "areaStage": 0,
+      "count": 3,
+      "spawnTier": "ground",
+      "item": {
+        "templateId": "itm_x_78e34f26"
+      }
+    }
+  ]
+}

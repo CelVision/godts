@@ -118,40 +118,44 @@ type Actor struct {
 	X, Y           float64
 	AimYaw         float64
 
-	HP, MaxHP        int
-	SP, MaxSP        int
-	BaseAtt          int
-	BaseDef          int
-	SS               int
-	MaxSS            int
-	SingCD           float64
-	RP               int
-	Rage             int
-	Money            int
-	SkillPoints      int
-	Exp              int
-	Proficiencies    map[string]int
-	SkillLevels      map[string]int
-	SkillPointsSpent map[string]int
-	SkillCDs         map[string]float64
-	SkillUses        map[string]int
-	SkillChoices     map[string]string
-	EnchantStacks    map[string]int
-	BuffTimers       map[string]float64
-	ArmedSkillID     string
-	PendingAtkSkill  string
-	HitExpAt         map[uint64]float64
-	WhiffExpAt       float64
-	IceheartCDLeft   float64
-	StationarySec    float64
-	ActiveSwings     []ActiveMeleeSweep
-	Equipment        map[string]*config.ItemSpec
-	Injuries         string // subset of "hbaf"
-	Ailments         string // subset of "puiew"
-	DotAccum         float64
-	LastDamagedAgo   float64
-	HealRegenAccum   float64
-	StaminaMoveAccum float64
+	HP, MaxHP         int
+	SP, MaxSP         int
+	BaseAtt           int
+	BaseDef           int
+	SS                int
+	MaxSS             int
+	SingCD            float64
+	RP                int
+	Rage              int
+	Money             int
+	SkillPoints       int
+	Exp               int
+	Proficiencies     map[string]int
+	SkillLevels       map[string]int
+	SkillPointsSpent  map[string]int
+	SkillCDs          map[string]float64
+	SkillUses         map[string]int
+	SkillChoices      map[string]string
+	EnchantStacks     map[string]int
+	BuffTimers        map[string]float64
+	Skills            *ActorSkillSet
+	ArmedSkillID      string
+	PendingAtkSkill   string
+	HitExpAt          map[uint64]float64
+	WhiffExpAt        float64
+	IceheartCDLeft    float64
+	StationarySec     float64
+	ActiveSwings      []ActiveMeleeSweep
+	Equipment         map[string]*config.ItemSpec
+	Injuries          string // subset of "hbaf"
+	Ailments          string // subset of "puiew"
+	DotAccum          float64
+	LastDamagedAgo    float64
+	BarrierHeatPct    float64
+	BarrierBroken     bool
+	BarrierLastHitAgo float64
+	HealRegenAccum    float64
+	StaminaMoveAccum  float64
 
 	MagAmmo        int
 	MagMax         int
@@ -165,6 +169,7 @@ type Actor struct {
 	AtkChargeElapsed float64
 	BrickChaseLeft   float64
 	WfComboToggle    int
+	WeaponModeIdx    int
 	BurstDelivery    string
 	BurstWepClass    string
 	BurstRangeM      float64
@@ -253,13 +258,14 @@ type Chest struct {
 }
 
 type Corpse struct {
-	ID     uint64
-	Name   string
-	Avatar string
-	X, Y   float64
-	TTL    float64
-	Money  int
-	Items  []config.ItemSpec
+	ID      uint64
+	Name    string
+	Avatar  string
+	NpcType int
+	X, Y    float64
+	TTL     float64
+	Money   int
+	Items   []config.ItemSpec
 }
 
 type ActiveMeleeSweep struct {
@@ -388,6 +394,8 @@ type MapZone struct {
 	visionWallsGeoVer   uint64
 	visionWallsSrcPtr   *config.RectObstacle
 	visionWallsSrcLen   int
+	navGrid             []uint8
+	navGeoVer           uint64
 	Obstacles           []config.RectObstacle
 	Bushes              []config.RectObstacle
 	Scenery             []config.SceneryProp
@@ -404,6 +412,7 @@ type MapZone struct {
 	Floats              []CombatFloat
 	PendingBlasts       []PendingBlastWave
 	PendingBarrageShots []PendingBarrageShot
+	Hazards             []GroundHazard
 }
 
 // RebuildStaticCaches extracts vision/blast walls from z.Obstacles and bumps GeoVersion.
@@ -431,10 +440,11 @@ func (z *MapZone) RebuildStaticCaches() {
 
 // SnapshotCursor tracks per-subscriber static geometry and map-list versions to omit unchanged payloads.
 type SnapshotCursor struct {
-	MapID       int
-	MapGeoVer   uint64
-	MapsVer     uint64
-	Initialized bool
+	MapID        int
+	MapGeoVer    uint64
+	MapsVer      uint64
+	ShopStockVer uint64
+	Initialized  bool
 }
 
 // SubscriberSnapshot bundles a viewer snapshot and pending discrete logs outside SimWorld lock.

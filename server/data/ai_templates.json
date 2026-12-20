@@ -76,6 +76,7 @@
       "archetype": "patrol",
       "faction": "neutral",
       "disposition": "passive",
+      "defaultSkills": ["npc_courier_smoke_drop"],
       "interactive": false,
       "specialHook": "courier_smoke_drop",
       "perception": {
@@ -149,7 +150,8 @@
     },
     "mascot_bento_overheat": {
       "extends": "base_mascot_wander",
-      "specialHook": "bento_overheat_cap_5pct"
+      "specialHook": "bento_overheat_cap_5pct",
+      "defaultSkills": ["npc_bento_overheat_cap"]
     },
     "mascot_singer_broadcast": {
       "extends": "base_mascot_wander",
@@ -369,7 +371,33 @@
         "separationRadiusM": 2.0,
         "idleTurnRate": 3.0,
         "combatTurnRate": 6.5
-      }
+      },
+      "sequences": [
+        {
+          "id": "fan_barrage_p1",
+          "minPhase": 1,
+          "cooldownSec": 4.2,
+          "rangeMaxM": 13.0,
+          "windupSec": 0.45,
+          "kind": "barrage_fan",
+          "radiusM": 11.5,
+          "arcDeg": 38,
+          "count": 5,
+          "dmgMult": 0.85
+        },
+        {
+          "id": "fan_barrage_p2",
+          "minPhase": 2,
+          "cooldownSec": 3.4,
+          "rangeMaxM": 14.0,
+          "windupSec": 0.40,
+          "kind": "barrage_fan",
+          "radiusM": 12.5,
+          "arcDeg": 50,
+          "count": 7,
+          "dmgMult": 0.90
+        }
+      ]
     },
     "boss_enforcer_trio": {
       "extends": "boss_barrage_gunner",
@@ -386,7 +414,31 @@
       "combat": {
         "moveStyle": "linear",
         "retreatSpeedScale": 0.35
-      }
+      },
+      "sequences": [
+        {
+          "id": "enforcer_laser",
+          "minPhase": 1,
+          "cooldownSec": 5.5,
+          "rangeMaxM": 16.0,
+          "windupSec": 0.70,
+          "kind": "telegraph_laser",
+          "radiusM": 17.0,
+          "widthM": 0.35,
+          "dmgMult": 1.1
+        },
+        {
+          "id": "enforcer_ring",
+          "minPhase": 2,
+          "cooldownSec": 6.5,
+          "rangeMaxM": 12.0,
+          "windupSec": 0.80,
+          "kind": "telegraph_circle",
+          "radiusM": 3.6,
+          "count": 1,
+          "dmgMult": 1.0
+        }
+      ]
     },
     "boss_heroine_phase1": {
       "archetype": "hunter",
@@ -432,7 +484,33 @@
       "specialHook": "heroine_phase2_pending_2b2",
       "combat": {
         "allowActive": true
-      }
+      },
+      "sequences": [
+        {
+          "id": "heroine_dash_slash",
+          "minPhase": 1,
+          "cooldownSec": 5.0,
+          "rangeMinM": 3.2,
+          "rangeMaxM": 10.0,
+          "windupSec": 0.55,
+          "kind": "dash_strike",
+          "radiusM": 6.8,
+          "dmgMult": 1.0
+        },
+        {
+          "id": "heroine_volley",
+          "minPhase": 2,
+          "cooldownSec": 6.0,
+          "rangeMaxM": 13.0,
+          "windupSec": 0.75,
+          "kind": "lobbed_volley",
+          "radiusM": 2.8,
+          "count": 3,
+          "dmgMult": 0.9,
+          "hazardKind": "fire",
+          "hazardSec": 4.0
+        }
+      ]
     },
     "boss_crimson_auto": {
       "extends": "boss_barrage_gunner",
@@ -442,7 +520,47 @@
       "patrol": {
         "mode": "roam_home",
         "homePullChance": 0.75
-      }
+      },
+      "sequences": [
+        {
+          "id": "crimson_phlogiston_volley",
+          "minPhase": 1,
+          "cooldownSec": 5.8,
+          "rangeMaxM": 14.0,
+          "windupSec": 0.75,
+          "kind": "lobbed_volley",
+          "radiusM": 2.6,
+          "count": 3,
+          "dmgMult": 0.95,
+          "hazardKind": "fire",
+          "hazardSec": 5.0
+        }
+      ]
+    },
+    "boss_metamorph_raid": {
+      "extends": "boss_barrage_gunner",
+      "passiveSightM": 13.0,
+      "aggroLeashM": 16.0,
+      "patrol": {
+        "mode": "roam_home",
+        "speedScale": 0.65,
+        "homePullChance": 0.55
+      },
+      "sequences": [
+        {
+          "id": "darkforce_pillar_aoe",
+          "minPhase": 2,
+          "cooldownSec": 18.0,
+          "rangeMaxM": 24.0,
+          "windupSec": 1.4,
+          "kind": "pillar_aoe",
+          "radiusM": 3.5,
+          "count": 4,
+          "dmgMult": 1.35,
+          "hazardKind": "pillar",
+          "hazardSec": 2.5
+        }
+      ]
     },
     "boss_sanma_tracker": {
       "archetype": "hunter",
@@ -492,7 +610,32 @@
       "patrol": {
         "mode": "roam_home",
         "repelSameTierRadiusM": 18.0
-      }
+      },
+      "sequences": [
+        {
+          "id": "valkyrie_laser_warn",
+          "minPhase": 1,
+          "cooldownSec": 6.5,
+          "rangeMaxM": 20.0,
+          "windupSec": 0.85,
+          "kind": "telegraph_laser",
+          "radiusM": 20.0,
+          "widthM": 0.35,
+          "dmgMult": 1.15,
+          "warnKanji": true
+        },
+        {
+          "id": "valkyrie_dash",
+          "minPhase": 1,
+          "cooldownSec": 5.0,
+          "rangeMinM": 4.0,
+          "rangeMaxM": 15.0,
+          "windupSec": 0.50,
+          "kind": "dash_strike",
+          "radiusM": 10.0,
+          "dmgMult": 1.0
+        }
+      ]
     },
     "boss_deity_dormant": {
       "extends": "boss_barrage_gunner",
@@ -553,6 +696,33 @@
       "extends": "boss_barrage_gunner",
       "faction": "friendly",
       "disposition": "aggressive"
+    },
+    "boss_true_red": {
+      "extends": "boss_crimson_auto",
+      "defaultSkills": ["npc_wep_swap", "npc_red_match_shield"]
+    },
+    "boss_true_blue": {
+      "extends": "boss_crimson_auto",
+      "defaultSkills": ["npc_blue_minewall"]
+    },
+    "boss_valkyrie_charge": {
+      "extends": "boss_valkyrie_base",
+      "defaultSkills": ["npc_valkyrie_charge"]
+    },
+    "boss_valkyrie_stealth_mine": {
+      "extends": "boss_valkyrie_base",
+      "defaultSkills": ["npc_stealth_mine_trail"]
+    },
+    "boss_valkyrie_direct_death": {
+      "extends": "boss_valkyrie_base",
+      "defaultSkills": ["npc_direct_death_shot"]
+    },
+    "echo_mina_disarm": {
+      "extends": "echo_puzzle_base",
+      "faction": "npc",
+      "disposition": "aggressive",
+      "interactive": false,
+      "defaultSkills": ["npc_wep_swap", "npc_mina_disarm_steal"]
     }
   },
   "bindings": {
@@ -563,6 +733,15 @@
       "14:战斗模式 梦美": "boss_heroine_phase2",
       "14:本气（？） 叶留佳": "boss_heroine_phase2",
       "1:红暮-自动托管": "boss_crimson_auto",
+      "19:红暮": "boss_true_red",
+      "19:蓝凝": "boss_true_blue",
+      "21:Renamon": "boss_valkyrie_charge",
+      "21:beijuzhu": "boss_valkyrie_charge",
+      "21:lemon": "boss_valkyrie_charge",
+      "21:北京推倒你": "boss_valkyrie_charge",
+      "21:捂脸姬": "boss_valkyrie_stealth_mine",
+      "21:虚子": "boss_valkyrie_direct_death",
+      "89:电掣部长 米娜": "echo_mina_disarm",
       "5:冴月 麟": "hunter_assassin_wk",
       "5:某四面": "hunter_sapper_wd",
       "25:肥宅": "merc_fodder_friendly",
@@ -587,7 +766,7 @@
       "6": "boss_barrage_gunner",
       "7": "boss_enforcer_trio",
       "11": "base_artisan_guard",
-      "12": "boss_barrage_gunner",
+      "12": "boss_metamorph_raid",
       "13": "base_roaming_aura_neutral",
       "14": "boss_heroine_phase1",
       "15": "boss_sanma_tracker",

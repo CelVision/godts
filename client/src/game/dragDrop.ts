@@ -1,6 +1,6 @@
 import { reactive } from 'vue';
 
-export type DragSourceKind = 'weapon' | 'bag' | 'ground' | 'corpse' | 'chest';
+export type DragSourceKind = 'weapon' | 'offhand' | 'bag' | 'ground' | 'corpse' | 'chest';
 
 export interface DragItemPreview {
   templateId?: string;
@@ -125,7 +125,7 @@ export function canMergeItemsPreview(
 
 export interface DragSource {
   sourceKind: DragSourceKind;
-  fromSlot?: number;      // 1 when sourceKind === 'weapon', 2..7 when sourceKind === 'bag'
+  fromSlot?: number;      // 1 when 'weapon', 8 when 'offhand', 2..7 when 'bag'
   itemId?: number;        // GroundItem ID when sourceKind === 'ground'
   corpseId?: number;      // Corpse ID when sourceKind === 'corpse'
   corpseItemIdx?: number; // Corpse item slot index when sourceKind === 'corpse'
@@ -135,7 +135,7 @@ export interface DragSource {
 }
 
 export interface DropTarget {
-  kind: 'bag' | 'weapon' | 'map' | 'panel' | 'none';
+  kind: 'bag' | 'weapon' | 'offhand' | 'map' | 'panel' | 'none';
   slot?: number;
 }
 
@@ -186,6 +186,9 @@ export function detectDropTarget(clientX: number, clientY: number): DropTarget {
     }
     if (zone === 'weapon') {
       return { kind: 'weapon', slot: 1 };
+    }
+    if (zone === 'offhand') {
+      return { kind: 'offhand', slot: 8 };
     }
     if (zone === 'ground') {
       return { kind: 'map' };

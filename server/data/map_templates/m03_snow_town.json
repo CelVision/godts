@@ -1,0 +1,539 @@
+{
+  "templateId": "m03_snow_town",
+  "slotId": 3,
+  "branchId": 0,
+  "name": "雪之镇",
+  "description": "飘着雪花的北国小镇，俄罗斯风格的建筑使人愈发感到寒冷。",
+  "tag": "growth",
+  "bg": "3",
+  "thumbnail": "location/3.jpg",
+  "biomeId": "snow_frost",
+  "isIndoor": false,
+  "weatherExposure": 1,
+  "events": [
+    "crash_girl"
+  ],
+  "spatial": {
+    "width": 90,
+    "height": 90,
+    "landmarks": [
+      {
+        "name": "雪之镇中心",
+        "kind": "zone_center",
+        "x": 45,
+        "y": 45
+      }
+    ],
+    "chestPoints": [
+      {
+        "x": 22,
+        "y": 22
+      },
+      {
+        "x": 68,
+        "y": 68
+      }
+    ],
+    "obstacles": [
+      {
+        "id": "m3_cottage_nw_n",
+        "kind": "wall",
+        "style": "snow_wall",
+        "x": 12,
+        "y": 63,
+        "w": 1,
+        "h": 15
+      },
+      {
+        "id": "m3_cottage_nw_sw",
+        "kind": "wall",
+        "style": "snow_wall",
+        "x": 24,
+        "y": 72.30000000000001,
+        "w": 1,
+        "h": 5.7
+      },
+      {
+        "id": "m3_cottage_nw_se",
+        "kind": "wall",
+        "style": "snow_wall",
+        "x": 24,
+        "y": 62.99999999999999,
+        "w": 1,
+        "h": 5.7
+      },
+      {
+        "id": "m3_cottage_nw_w",
+        "kind": "wall",
+        "style": "snow_wall",
+        "x": 13,
+        "y": 77,
+        "w": 11,
+        "h": 1
+      },
+      {
+        "id": "m3_cottage_nw_en",
+        "kind": "wall",
+        "style": "snow_wall",
+        "x": 13.000000000000002,
+        "y": 63,
+        "w": 3.7,
+        "h": 1
+      },
+      {
+        "id": "m3_cottage_nw_es",
+        "kind": "wall",
+        "style": "snow_wall",
+        "x": 20.3,
+        "y": 63,
+        "w": 3.7,
+        "h": 1
+      },
+      {
+        "id": "m3_bench_nw",
+        "kind": "cover",
+        "style": "snow_bench",
+        "x": 17,
+        "y": 71,
+        "w": 2,
+        "h": 3
+      },
+      {
+        "id": "m3_cottage_se_nw",
+        "kind": "wall",
+        "style": "snow_wall",
+        "x": 64,
+        "y": 21.300000000000004,
+        "w": 1,
+        "h": 5.7
+      },
+      {
+        "id": "m3_cottage_se_ne",
+        "kind": "wall",
+        "style": "snow_wall",
+        "x": 64,
+        "y": 12.000000000000009,
+        "w": 1,
+        "h": 5.7
+      },
+      {
+        "id": "m3_cottage_se_s",
+        "kind": "wall",
+        "style": "snow_wall",
+        "x": 76,
+        "y": 12,
+        "w": 1,
+        "h": 15
+      },
+      {
+        "id": "m3_cottage_se_wn",
+        "kind": "wall",
+        "style": "snow_wall",
+        "x": 65,
+        "y": 26,
+        "w": 3.7,
+        "h": 1
+      },
+      {
+        "id": "m3_cottage_se_ws",
+        "kind": "wall",
+        "style": "snow_wall",
+        "x": 72.3,
+        "y": 26,
+        "w": 3.7,
+        "h": 1
+      },
+      {
+        "id": "m3_cottage_se_e",
+        "kind": "wall",
+        "style": "snow_wall",
+        "x": 65,
+        "y": 12,
+        "w": 11,
+        "h": 1
+      },
+      {
+        "id": "m3_bench_se",
+        "kind": "cover",
+        "style": "snow_bench",
+        "x": 69,
+        "y": 16,
+        "w": 2,
+        "h": 3
+      },
+      {
+        "id": "m3_pine_ne1",
+        "kind": "tree",
+        "style": "snow_pine",
+        "x": 16,
+        "y": 21.800000000000004,
+        "w": 3.2,
+        "h": 3.2
+      },
+      {
+        "id": "m3_pine_ne2",
+        "kind": "tree",
+        "style": "snow_pine",
+        "x": 24,
+        "y": 12.800000000000006,
+        "w": 3.2,
+        "h": 3.2
+      },
+      {
+        "id": "m3_bench_ne",
+        "kind": "cover",
+        "style": "snow_bench",
+        "x": 26,
+        "y": 24.599999999999998,
+        "w": 2.2,
+        "h": 3.4
+      }
+    ],
+    "bushes": [
+      {
+        "id": "m3_bush_n",
+        "kind": "bush",
+        "x": 13,
+        "y": 42,
+        "w": 4.5,
+        "h": 6
+      },
+      {
+        "id": "m3_bush_s",
+        "kind": "bush",
+        "x": 72.5,
+        "y": 42,
+        "w": 4.5,
+        "h": 6
+      },
+      {
+        "id": "m3_bush_w",
+        "kind": "bush",
+        "x": 42,
+        "y": 73.5,
+        "w": 6,
+        "h": 4.5
+      },
+      {
+        "id": "m3_bush_e",
+        "kind": "bush",
+        "x": 42,
+        "y": 12,
+        "w": 6,
+        "h": 4.5
+      },
+      {
+        "id": "m3_bush_ne",
+        "kind": "bush",
+        "x": 16,
+        "y": 29,
+        "w": 4.5,
+        "h": 5
+      },
+      {
+        "id": "m3_bush_sw",
+        "kind": "bush",
+        "x": 70,
+        "y": 56,
+        "w": 4.5,
+        "h": 5
+      }
+    ],
+    "scenery": [
+      {
+        "id": "m3_snow_plaza",
+        "kind": "snow_plaza",
+        "style": "frost",
+        "label": "冰雪中庭",
+        "x": 35,
+        "y": 35,
+        "w": 20,
+        "h": 20
+      },
+      {
+        "id": "m3_snow_path_ns",
+        "kind": "road",
+        "style": "snow",
+        "x": 6,
+        "y": 42,
+        "w": 78,
+        "h": 6
+      },
+      {
+        "id": "m3_frozen_pond",
+        "kind": "water_pond",
+        "style": "ice",
+        "label": "结冰湖面",
+        "x": 62,
+        "y": 63,
+        "w": 11,
+        "h": 14
+      },
+      {
+        "id": "m3_cottage_nw_floor",
+        "kind": "floor_wood",
+        "style": "frost",
+        "label": "木屋宿所",
+        "x": 12,
+        "y": 63,
+        "w": 13,
+        "h": 15
+      },
+      {
+        "id": "m3_cottage_se_floor",
+        "kind": "floor_wood",
+        "style": "frost",
+        "label": "暖房哨所",
+        "x": 64,
+        "y": 12,
+        "w": 13,
+        "h": 15
+      }
+    ]
+  },
+  "itemSpawns": [
+    {
+      "areaStage": 0,
+      "count": 5,
+      "spawnTier": "ground",
+      "item": {
+        "templateId": "wep_wc_9044ce88"
+      }
+    },
+    {
+      "areaStage": 0,
+      "count": 2,
+      "spawnTier": "ground",
+      "item": {
+        "templateId": "itm_y_964bd357"
+      }
+    },
+    {
+      "areaStage": 1,
+      "count": 5,
+      "spawnTier": "ground",
+      "item": {
+        "templateId": "itm_y_04c480d4"
+      }
+    },
+    {
+      "areaStage": 2,
+      "count": 5,
+      "spawnTier": "ground",
+      "item": {
+        "templateId": "itm_y_05b71f14"
+      }
+    },
+    {
+      "areaStage": 0,
+      "count": 5,
+      "spawnTier": "ground",
+      "item": {
+        "templateId": "itm_y_7673a170"
+      }
+    },
+    {
+      "areaStage": 1,
+      "count": 5,
+      "spawnTier": "ground",
+      "item": {
+        "templateId": "itm_y_b43e31f1"
+      }
+    },
+    {
+      "areaStage": 2,
+      "count": 5,
+      "spawnTier": "ground",
+      "item": {
+        "templateId": "itm_y_037ddada"
+      }
+    },
+    {
+      "areaStage": 0,
+      "count": 5,
+      "spawnTier": "ground",
+      "item": {
+        "templateId": "trp_tn_54a85702"
+      }
+    },
+    {
+      "areaStage": 0,
+      "count": 5,
+      "spawnTier": "ground",
+      "item": {
+        "templateId": "trp_to_e390f46d"
+      }
+    },
+    {
+      "areaStage": 0,
+      "count": 5,
+      "spawnTier": "ground",
+      "item": {
+        "templateId": "wep_wd_7989bf6e"
+      }
+    },
+    {
+      "areaStage": 0,
+      "count": 5,
+      "spawnTier": "ground",
+      "item": {
+        "templateId": "wep_wd_f14fbda9"
+      }
+    },
+    {
+      "areaStage": 0,
+      "count": 5,
+      "spawnTier": "ground",
+      "item": {
+        "templateId": "arm_db_fe5a1fa3"
+      }
+    },
+    {
+      "areaStage": 0,
+      "count": 3,
+      "spawnTier": "ground",
+      "item": {
+        "templateId": "trp_tn_a67f4ff3"
+      }
+    },
+    {
+      "areaStage": 0,
+      "count": 3,
+      "spawnTier": "ground",
+      "item": {
+        "templateId": "trp_to_7bcceeec"
+      }
+    },
+    {
+      "areaStage": 0,
+      "count": 3,
+      "spawnTier": "ground",
+      "item": {
+        "templateId": "wep_wp_c0889f6e"
+      }
+    },
+    {
+      "areaStage": 0,
+      "count": 3,
+      "spawnTier": "ground",
+      "item": {
+        "templateId": "wep_wc_016e590e"
+      }
+    },
+    {
+      "areaStage": 99,
+      "count": 3,
+      "spawnTier": "ground",
+      "item": {
+        "templateId": "itm_z_3d98af84"
+      }
+    },
+    {
+      "areaStage": 0,
+      "count": 5,
+      "spawnTier": "ground",
+      "item": {
+        "templateId": "con_hs_854f32dd"
+      }
+    },
+    {
+      "areaStage": 0,
+      "count": 2,
+      "spawnTier": "ground",
+      "item": {
+        "templateId": "con_ps2_088dad65"
+      }
+    },
+    {
+      "areaStage": 0,
+      "count": 5,
+      "spawnTier": "ground",
+      "item": {
+        "templateId": "con_hh_46715ddc"
+      }
+    },
+    {
+      "areaStage": 0,
+      "count": 2,
+      "spawnTier": "ground",
+      "item": {
+        "templateId": "con_ph_fb9dd6ae"
+      }
+    },
+    {
+      "areaStage": 0,
+      "count": 5,
+      "spawnTier": "ground",
+      "item": {
+        "templateId": "con_hs_fbdb46cf"
+      }
+    },
+    {
+      "areaStage": 0,
+      "count": 2,
+      "spawnTier": "ground",
+      "item": {
+        "templateId": "con_ps_f6420d3e"
+      }
+    },
+    {
+      "areaStage": 0,
+      "count": 5,
+      "spawnTier": "ground",
+      "item": {
+        "templateId": "itm_x_f69eb2ad"
+      }
+    },
+    {
+      "areaStage": 0,
+      "count": 5,
+      "spawnTier": "ground",
+      "item": {
+        "templateId": "con_hb_c68475c8"
+      }
+    },
+    {
+      "areaStage": 1,
+      "count": 5,
+      "spawnTier": "ground",
+      "item": {
+        "templateId": "con_hb_c68475c8"
+      }
+    },
+    {
+      "areaStage": 1,
+      "count": 1,
+      "spawnTier": "ground",
+      "item": {
+        "templateId": "itm_ew_6f8398c6"
+      }
+    },
+    {
+      "areaStage": 99,
+      "count": 10,
+      "spawnTier": "ground",
+      "item": {
+        "templateId": "con_hs_fed22213"
+      }
+    },
+    {
+      "areaStage": 99,
+      "count": 7,
+      "spawnTier": "ground",
+      "item": {
+        "templateId": "con_hs_ef571e77"
+      }
+    },
+    {
+      "areaStage": 0,
+      "count": 5,
+      "spawnTier": "ground",
+      "item": {
+        "templateId": "con_hs_fed22213"
+      }
+    }
+  ],
+  "npcSpawns": {
+    "92": 1
+  }
+}

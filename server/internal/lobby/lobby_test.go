@@ -179,7 +179,7 @@ func TestAuthMultiRoomRBACAndMatchSettlement(t *testing.T) {
 	}
 
 	roomID := createdPayload.Room.ID
-	for stage := 1; stage <= 3; stage++ {
+	for stage := 1; stage <= 4; stage++ {
 		recAdv := doJSONReq(t, adminH, http.MethodPost, "/api/admin/rooms/"+roomID+"/advance", adminTok1, nil)
 		if recAdv.Code != http.StatusOK {
 			t.Fatalf("advance room stage %d failed: %d %s", stage, recAdv.Code, recAdv.Body.String())
@@ -187,7 +187,7 @@ func TestAuthMultiRoomRBACAndMatchSettlement(t *testing.T) {
 	}
 	rm, ok := rooms.GetRoom(roomID)
 	if !ok || rm.Summary().Phase != string(engine.MatchPhaseEnded) {
-		t.Fatalf("expected room %s to be ended after 3禁 advance, got %+v", roomID, rm.Summary())
+		t.Fatalf("expected room %s to be ended after 4禁 advance, got %+v", roomID, rm.Summary())
 	}
 	matches, err := repo.ListRecentMatches(ctx, 10)
 	if err != nil || len(matches) != 1 || matches[0].RoomID != roomID || matches[0].EndingType != "end1_all_restricted" {

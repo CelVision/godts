@@ -137,6 +137,13 @@ func (w *SimWorld) computeNpcIdleMoveLocked(z *MapZone, b *Actor, prof *Compiled
 	if dist < 1e-4 {
 		return 0, 0, b.AimYaw
 	}
+	if wx, wy, detour := w.computeCornerWaypointLocked(z, b, b.NPC.IdleTargetX, b.NPC.IdleTargetY, stepDt); detour {
+		dx = WrapDelta(wx-b.X, MapSize)
+		dy = WrapDelta(wy-b.Y, MapSize)
+		if d := math.Hypot(dx, dy); d > 1e-4 {
+			dist = d
+		}
+	}
 	spdScale := patrol.SpeedScale
 	if spdScale <= 0 {
 		spdScale = 0.55
@@ -585,6 +592,15 @@ func (w *SimWorld) driveBotWithDt(b *Actor, stepDt float64) {
 	}
 
 	dmx, dmy := JudgeBotDesiredStrafe(arch, mode, fx, fy, sx, sy)
+	if mode == 1 {
+		if wx, wy, detour := w.computeCornerWaypointLocked(z, b, nearest.X, nearest.Y, stepDt); detour {
+			wdx := WrapDelta(wx-b.X, MapSize)
+			wdy := WrapDelta(wy-b.Y, MapSize)
+			if wd := math.Hypot(wdx, wdy); wd > 1e-4 {
+				dmx, dmy = wdx/wd, wdy/wd
+			}
+		}
+	}
 	if prof.Combat.MoveStyle == "hold" {
 		dmx, dmy = 0, 0
 	} else if mode == -1 && prof.Combat.RetreatSpeedScale > 0 && prof.Combat.RetreatSpeedScale < 1.0 {
@@ -628,13 +644,19 @@ func (w *SimWorld) driveBotWithDt(b *Actor, stepDt float64) {
 		return (cadence * npcRandRange(b.NPC, b.ID, 1.0-j, 1.0+j)) / rate
 	}
 
+	// Modular NPC Skill Driver (shared battle/active skills + NPC-exclusive modules).
+	if w.stepNpcSkillDriverLocked(z, b, nearest, stepDt) {
+		finalizeMoveAndYaw(dmx*0.25, dmy*0.25, desiredYaw, actionBit, aimDistM, prof.Combat.CombatTurnRate)
+		return
+	}
+
+	// Data-driven Boss telegraphed sequences (replaces hardcoded fireBossDanmaku).
+	if w.stepBossSequenceLocked(z, b, nearest, prof, stepDt) {
+		finalizeMoveAndYaw(dmx*0.35, dmy*0.35, desiredYaw, actionBit, aimDistM, prof.Combat.CombatTurnRate)
+		return
+	}
+
 	if b.BotThinkTimer <= 0 && b.AttackCD == 0 && dist <= ranges.AtkRange && !shotBlocked {
-		if b.NpcType == 6 && b.Name == "Acg_Xilin" && z != nil {
-			w.fireBossDanmaku(z, b)
-			b.BotThinkTimer = (1.3 * npcRandRange(b.NPC, b.ID, 1.0-prof.Combat.CadenceJitterPct, 1.0+prof.Combat.CadenceJitterPct)) / rate
-			finalizeMoveAndYaw(dmx, dmy, desiredYaw, actionBit, aimDistM, prof.Combat.CombatTurnRate)
-			return
-		}
 		bClub := w.gd.ClubsByID[b.ClubID]
 		if prof.Combat.AllowActive && (b.Tier == "artisan" || b.Tier == "boss") && b.ActiveCD == 0 && bClub != nil && bClub.Active.ID != "" && w.isClubWeaponMatched(b) && !strings.HasPrefix(wepKey, "WD") {
 			actionBit |= protocol.ActionActive

@@ -96,7 +96,11 @@
       @room-updated="syncRoomInList"
       @refresh-room="loadOverview(true)"
     />
-    <WinnerArchiveTab v-else-if="mode === 'winner'" />
+    <WinnerArchiveTab
+      v-else-if="mode === 'winner'"
+      :token="token"
+      :user="user"
+    />
     <RankLedgerTab v-else-if="mode === 'rank'" />
   </div>
 </template>
@@ -119,12 +123,14 @@ import {
   type IntelRoomSource,
 } from '../game/lobbyRoom';
 import { activeSession } from '../game/session';
-import type { RoomSummary } from '../game/types';
+import type { AuthUser, RoomSummary } from '../game/types';
 import { isNeoUi } from '../game/uiTheme';
 import { navigateTo, routeSearch } from '../router';
 
 const props = defineProps<{
   mode: 'map' | 'news' | 'alive' | 'winner' | 'rank';
+  token?: string;
+  user?: AuthUser | null;
 }>();
 
 const rooms = ref<RoomSummary[]>([]);

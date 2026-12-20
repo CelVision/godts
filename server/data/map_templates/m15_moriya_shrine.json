@@ -1,0 +1,513 @@
+{
+  "templateId": "m15_moriya_shrine",
+  "slotId": 15,
+  "branchId": 0,
+  "name": "守矢神社",
+  "description": "高大的御柱环绕在山中湖泊周围。尽管景色美丽，却找不见本应在此的巫女。",
+  "tag": "equip",
+  "bg": "15",
+  "thumbnail": "location/15.jpg",
+  "biomeId": "shrine_eastern",
+  "isIndoor": false,
+  "weatherExposure": 1,
+  "events": [
+    "youkai"
+  ],
+  "spatial": {
+    "width": 90,
+    "height": 90,
+    "landmarks": [
+      {
+        "name": "守矢神社中心",
+        "kind": "zone_center",
+        "x": 45,
+        "y": 45
+      }
+    ],
+    "chestPoints": [
+      {
+        "x": 22,
+        "y": 22
+      },
+      {
+        "x": 68,
+        "y": 68
+      }
+    ],
+    "obstacles": [
+      {
+        "id": "m15_shrine_main_n",
+        "kind": "wall",
+        "style": "shrine_wall",
+        "x": 9,
+        "y": 31,
+        "w": 1,
+        "h": 28
+      },
+      {
+        "id": "m15_shrine_main_sw",
+        "kind": "wall",
+        "style": "shrine_wall",
+        "x": 23,
+        "y": 47.400000000000006,
+        "w": 1,
+        "h": 11.6
+      },
+      {
+        "id": "m15_shrine_main_se",
+        "kind": "wall",
+        "style": "shrine_wall",
+        "x": 23,
+        "y": 31.000000000000004,
+        "w": 1,
+        "h": 11.6
+      },
+      {
+        "id": "m15_shrine_main_wn",
+        "kind": "wall",
+        "style": "shrine_wall",
+        "x": 9.999999999999996,
+        "y": 58,
+        "w": 4.1,
+        "h": 1
+      },
+      {
+        "id": "m15_shrine_main_ws",
+        "kind": "wall",
+        "style": "shrine_wall",
+        "x": 18.9,
+        "y": 58,
+        "w": 4.1,
+        "h": 1
+      },
+      {
+        "id": "m15_shrine_main_en",
+        "kind": "wall",
+        "style": "shrine_wall",
+        "x": 9.999999999999996,
+        "y": 31,
+        "w": 4.1,
+        "h": 1
+      },
+      {
+        "id": "m15_shrine_main_es",
+        "kind": "wall",
+        "style": "shrine_wall",
+        "x": 18.9,
+        "y": 31,
+        "w": 4.1,
+        "h": 1
+      },
+      {
+        "id": "m15_shrine_altar",
+        "kind": "cover",
+        "style": "shrine_pillar",
+        "x": 13.5,
+        "y": 43,
+        "w": 2.4,
+        "h": 4
+      },
+      {
+        "id": "m15_lantern_nw",
+        "kind": "pillar",
+        "style": "shrine_pillar",
+        "x": 28,
+        "y": 54.599999999999994,
+        "w": 2.4,
+        "h": 2.4
+      },
+      {
+        "id": "m15_lantern_ne",
+        "kind": "pillar",
+        "style": "shrine_pillar",
+        "x": 28,
+        "y": 32.99999999999999,
+        "w": 2.4,
+        "h": 2.4
+      },
+      {
+        "id": "m15_lantern_sw",
+        "kind": "pillar",
+        "style": "shrine_pillar",
+        "x": 58,
+        "y": 54.599999999999994,
+        "w": 2.4,
+        "h": 2.4
+      },
+      {
+        "id": "m15_lantern_se",
+        "kind": "pillar",
+        "style": "shrine_pillar",
+        "x": 58,
+        "y": 32.99999999999999,
+        "w": 2.4,
+        "h": 2.4
+      },
+      {
+        "id": "m15_kagura_e_nw",
+        "kind": "wall",
+        "style": "shrine_wall",
+        "x": 62,
+        "y": 20.699999999999996,
+        "w": 1,
+        "h": 5.3
+      },
+      {
+        "id": "m15_kagura_e_ne",
+        "kind": "wall",
+        "style": "shrine_wall",
+        "x": 62,
+        "y": 11.999999999999991,
+        "w": 1,
+        "h": 5.3
+      },
+      {
+        "id": "m15_kagura_e_s",
+        "kind": "wall",
+        "style": "shrine_wall",
+        "x": 74,
+        "y": 12,
+        "w": 1,
+        "h": 14
+      },
+      {
+        "id": "m15_kagura_e_wn",
+        "kind": "wall",
+        "style": "shrine_wall",
+        "x": 63.00000000000001,
+        "y": 25,
+        "w": 3.8,
+        "h": 1
+      },
+      {
+        "id": "m15_kagura_e_ws",
+        "kind": "wall",
+        "style": "shrine_wall",
+        "x": 70.2,
+        "y": 25,
+        "w": 3.8,
+        "h": 1
+      },
+      {
+        "id": "m15_kagura_e_e",
+        "kind": "wall",
+        "style": "shrine_wall",
+        "x": 63,
+        "y": 12,
+        "w": 11,
+        "h": 1
+      },
+      {
+        "id": "m15_tree_nw",
+        "kind": "tree",
+        "style": "sakura",
+        "x": 16,
+        "y": 72.6,
+        "w": 3.4,
+        "h": 3.4
+      },
+      {
+        "id": "m15_tree_ne",
+        "kind": "tree",
+        "style": "sakura",
+        "x": 16,
+        "y": 14.599999999999998,
+        "w": 3.4,
+        "h": 3.4
+      }
+    ],
+    "bushes": [
+      {
+        "id": "m15_bush_w",
+        "kind": "bush",
+        "x": 42,
+        "y": 73.19999999999999,
+        "w": 6.2,
+        "h": 4.8
+      },
+      {
+        "id": "m15_bush_e",
+        "kind": "bush",
+        "x": 42,
+        "y": 11.999999999999991,
+        "w": 6.2,
+        "h": 4.8
+      },
+      {
+        "id": "m15_bush_nw",
+        "kind": "bush",
+        "x": 28,
+        "y": 66.5,
+        "w": 4.5,
+        "h": 5.5
+      },
+      {
+        "id": "m15_bush_ne",
+        "kind": "bush",
+        "x": 28,
+        "y": 18.5,
+        "w": 4.5,
+        "h": 5.5
+      },
+      {
+        "id": "m15_bush_s",
+        "kind": "bush",
+        "x": 74,
+        "y": 42,
+        "w": 4.5,
+        "h": 6
+      }
+    ],
+    "scenery": [
+      {
+        "id": "m15_approach_ns",
+        "kind": "floor_stone",
+        "style": "shrine_path",
+        "label": "参道",
+        "x": 8,
+        "y": 41,
+        "w": 74,
+        "h": 8
+      },
+      {
+        "id": "m15_plaza",
+        "kind": "plaza",
+        "style": "shrine",
+        "label": "神社前庭",
+        "x": 35,
+        "y": 35,
+        "w": 20,
+        "h": 20
+      },
+      {
+        "id": "m15_torii_s",
+        "kind": "torii_gate",
+        "style": "vermilion",
+        "label": "大鸟居",
+        "x": 57,
+        "y": 39,
+        "w": 2.4,
+        "h": 12
+      },
+      {
+        "id": "m15_pond_sw",
+        "kind": "water_pond",
+        "style": "koi",
+        "label": "御手洗池",
+        "x": 62,
+        "y": 63,
+        "w": 10,
+        "h": 13
+      },
+      {
+        "id": "m15_shrine_main_floor",
+        "kind": "floor_shrine",
+        "style": "shrine",
+        "label": "本殿",
+        "x": 9,
+        "y": 31,
+        "w": 15,
+        "h": 28
+      },
+      {
+        "id": "m15_kagura_e_floor",
+        "kind": "floor_wood",
+        "style": "shrine",
+        "label": "神乐殿",
+        "x": 62,
+        "y": 12,
+        "w": 13,
+        "h": 14
+      }
+    ]
+  },
+  "itemSpawns": [
+    {
+      "areaStage": 0,
+      "count": 3,
+      "spawnTier": "ground",
+      "item": {
+        "templateId": "arm_db_0e05ee0f"
+      }
+    },
+    {
+      "areaStage": 0,
+      "count": 5,
+      "spawnTier": "ground",
+      "item": {
+        "templateId": "arm_dh_36c7301e"
+      }
+    },
+    {
+      "areaStage": 0,
+      "count": 5,
+      "spawnTier": "ground",
+      "item": {
+        "templateId": "arm_dh_8ba66b8e"
+      }
+    },
+    {
+      "areaStage": 1,
+      "count": 3,
+      "spawnTier": "ground",
+      "item": {
+        "templateId": "wep_wp_05dfbfb1"
+      }
+    },
+    {
+      "areaStage": 0,
+      "count": 5,
+      "spawnTier": "ground",
+      "item": {
+        "templateId": "wep_wf_b4146ed1"
+      }
+    },
+    {
+      "areaStage": 1,
+      "count": 5,
+      "spawnTier": "ground",
+      "item": {
+        "templateId": "wep_wf_b4146ed1"
+      }
+    },
+    {
+      "areaStage": 0,
+      "count": 3,
+      "spawnTier": "ground",
+      "item": {
+        "templateId": "wep_wp_4865071f"
+      }
+    },
+    {
+      "areaStage": 99,
+      "count": 20,
+      "spawnTier": "ground",
+      "item": {
+        "templateId": "itm_y_9d49fa2e"
+      }
+    },
+    {
+      "areaStage": 0,
+      "count": 2,
+      "spawnTier": "ground",
+      "item": {
+        "templateId": "wep_wp_17937475"
+      }
+    },
+    {
+      "areaStage": 0,
+      "count": 30,
+      "spawnTier": "ground",
+      "item": {
+        "templateId": "itm_x_3c1eca1f"
+      }
+    },
+    {
+      "areaStage": 0,
+      "count": 7,
+      "spawnTier": "ground",
+      "item": {
+        "templateId": "itm_x_a07014fa"
+      }
+    },
+    {
+      "areaStage": 1,
+      "count": 3,
+      "spawnTier": "ground",
+      "item": {
+        "templateId": "itm_x_a07014fa"
+      }
+    },
+    {
+      "areaStage": 0,
+      "count": 5,
+      "spawnTier": "ground",
+      "item": {
+        "templateId": "wep_wf_e2a98d87"
+      }
+    },
+    {
+      "areaStage": 0,
+      "count": 5,
+      "spawnTier": "ground",
+      "item": {
+        "templateId": "wep_wf_a35843de"
+      }
+    },
+    {
+      "areaStage": 0,
+      "count": 2,
+      "spawnTier": "ground",
+      "item": {
+        "templateId": "wep_wf_5fcd93ca"
+      }
+    },
+    {
+      "areaStage": 0,
+      "count": 2,
+      "spawnTier": "ground",
+      "item": {
+        "templateId": "wep_wf_17fe2b20"
+      }
+    },
+    {
+      "areaStage": 0,
+      "count": 2,
+      "spawnTier": "ground",
+      "item": {
+        "templateId": "wep_wf_0e5d318b"
+      }
+    },
+    {
+      "areaStage": 1,
+      "count": 2,
+      "spawnTier": "ground",
+      "item": {
+        "templateId": "wep_wf_15b25c93"
+      }
+    },
+    {
+      "areaStage": 1,
+      "count": 2,
+      "spawnTier": "ground",
+      "item": {
+        "templateId": "wep_wf_29e0930e"
+      }
+    },
+    {
+      "areaStage": 1,
+      "count": 2,
+      "spawnTier": "ground",
+      "item": {
+        "templateId": "wep_wf_61bde398"
+      }
+    },
+    {
+      "areaStage": 1,
+      "count": 1,
+      "spawnTier": "ground",
+      "item": {
+        "templateId": "wep_wf_7af528b3"
+      }
+    },
+    {
+      "areaStage": 99,
+      "count": 1,
+      "spawnTier": "ground",
+      "item": {
+        "templateId": "itm_ew_bf2f7f93"
+      }
+    },
+    {
+      "areaStage": 0,
+      "count": 5,
+      "spawnTier": "ground",
+      "item": {
+        "templateId": "itm_x_7df29dac"
+      }
+    }
+  ],
+  "npcSpawns": {
+    "92": 1
+  }
+}

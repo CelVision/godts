@@ -140,6 +140,19 @@ func (w *SimWorld) lootChestItemLocked(a *Actor, z *MapZone, ch *Chest, itemIdx 
 		return
 	}
 
+	if targetSlot == OffhandHotbarSlot {
+		displaced, okEquip := w.equipOrSwapToOffhandLocked(a, item, "从宝箱拿取")
+		if !okEquip {
+			return
+		}
+		ch.Items = append(ch.Items[:itemIdx], ch.Items[itemIdx+1:]...)
+		if displaced != nil {
+			ch.Items = append(ch.Items, *displaced)
+			w.pushLog(a.ID, "loot", fmt.Sprintf("原副武器「%s」暂存回箱内。", displaced.Name))
+		}
+		return
+	}
+
 	if targetSlot >= 2 && targetSlot <= 7 {
 		ch.Items = append(ch.Items[:itemIdx], ch.Items[itemIdx+1:]...)
 		if existing, hasOld := w.bagSlotPtrLocked(a, targetSlot); hasOld {

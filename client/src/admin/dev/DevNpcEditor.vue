@@ -198,6 +198,15 @@
           </label>
         </div>
 
+        <!-- DIY Modular Skill Assembler -->
+        <NpcSkillAssembler
+          :model-value="draft.skills || []"
+          :legacy-club-skills="draft.clubSkills"
+          :skills-catalog="skillRefs"
+          @update:model-value="draft.skills = $event"
+          @clear-legacy-skills="draft.clubSkills = undefined"
+        />
+
         <!-- Equipment Slots + Catalog Picker -->
         <div class="pt-2 border-t border-slate-800 space-y-2.5">
           <div class="flex flex-wrap items-center justify-between gap-2">
@@ -330,6 +339,7 @@
 import { computed, onMounted, ref } from 'vue';
 import {
   apiAdminCatalogItems,
+  apiAdminConfigRefs,
   apiDevCreateNpc,
   apiDevDeleteNpc,
   apiDevGetMap,
@@ -338,6 +348,8 @@ import {
   apiDevSaveMapSpawns,
   apiDevUpdateNpc,
 } from '../api';
+import type { AdminConfigRefSkill } from '../types';
+import NpcSkillAssembler from './NpcSkillAssembler.vue';
 import type {
   AdminCatalogItemEntry,
   DevMapDetail,
@@ -382,6 +394,7 @@ function emptyNpc(): DevNpcDef {
     aiProfile: { tier: 'minion', pose: 0, tactic: 0, mode: 0, description: '' },
     equipment: {},
     inventory: [],
+    skills: [],
   };
 }
 
@@ -392,6 +405,7 @@ function cloneNpc(n: DevNpcDef): DevNpcDef {
 const npcs = ref<DevNpcDef[]>([]);
 const catalog = ref<AdminCatalogItemEntry[]>([]);
 const maps = ref<DevMapSummary[]>([]);
+const skillRefs = ref<Record<string, AdminConfigRefSkill>>({});
 const searchQ = ref('');
 const filterTier = ref('');
 const creatingNew = ref(false);
@@ -590,13 +604,15 @@ async function saveMapNpcSpawns() {
 }
 
 onMounted(async () => {
-  const [, cRes, mRes] = await Promise.all([
+  const [, cRes, mRes, refRes] = await Promise.all([
     loadNpcs(),
     apiAdminCatalogItems(props.token, { limit: 1500 }),
     apiDevListMaps(props.token),
+    apiAdminConfigRefs(props.token),
   ]);
   catalog.value = cRes.items;
   maps.value = mRes.maps;
+  skillRefs.value = refRes.skills || {};
   if (catalog.value.length > 0) {
     selectedInvTemplateId.value = catalog.value[0].template.templateId;
   }

@@ -44,8 +44,7 @@
             <span
               v-if="enemy.activeTitle"
               class="px-1 py-0.2 text-[10px] rounded-xs bg-[#060911]/90 border border-slate-600/75 shrink-0 font-bold"
-              :class="enemy.activeTitleCss || 'tgrey'"
-            >【{{ enemy.activeTitle }}】</span>
+            ><TitleBadge :title-id="enemy.activeTitleId" :name="enemy.activeTitle" :css-class="enemy.activeTitleCss" /></span>
             <span class="font-bold text-[#cceafa] truncate" :class="compact ? 'text-xs' : 'text-sm'">{{ enemy.name }}</span>
           </div>
           <span class="text-[#98fb98] font-mono neo-tabular shrink-0" :class="compact ? 'text-[11px]' : 'text-xs'">Lv.{{ enemy.level }}</span>
@@ -115,6 +114,7 @@ import { computed } from 'vue';
 import { itemKindLabel, weaponShortLabel } from '../game/itemMeta';
 import type { ActorView } from '../game/types';
 import { isNeoUi } from '../game/uiTheme';
+import TitleBadge from './TitleBadge.vue';
 
 const props = defineProps<{
   enemy: ActorView | null;

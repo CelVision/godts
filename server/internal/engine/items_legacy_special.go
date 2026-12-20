@@ -74,9 +74,13 @@ func setCustomVarBool(a *Actor, key string, val bool) {
 	}
 }
 
-func (w *SimWorld) killSelfBySpecialItemLocked(a *Actor, itemName, broadcastMsg string, leaveCorpse bool) {
+func (w *SimWorld) killSelfBySpecialItemLocked(a *Actor, itemName, broadcastMsg string, leaveCorpse bool, stateCodes ...int) {
 	if a == nil {
 		return
+	}
+	sc := 30
+	if len(stateCodes) > 0 && stateCodes[0] >= 10 {
+		sc = stateCodes[0]
 	}
 	a.HP = 0
 	if w.Mode == "demo" {
@@ -92,6 +96,8 @@ func (w *SimWorld) killSelfBySpecialItemLocked(a *Actor, itemName, broadcastMsg 
 	a.Alive = false
 	if a.Player != nil {
 		a.Player.Eliminated = true
+		lw, _ := w.actorLastWordLocked(a)
+		w.freezeDeathRecordLocked(a, sc, "", itemName, lw)
 	}
 	if leaveCorpse {
 		w.spawnCorpseLocked(a)
@@ -565,7 +571,7 @@ func (w *SimWorld) useH173SyringeLocked(a *Actor, hotbarSlot int, it *config.Ite
 		return
 	}
 	w.pushLog(a.ID, "combat", "剧烈的药效瞬间吞噬了你的意识……你倒在地上失去了生命反应。")
-	w.killSelfBySpecialItemLocked(a, itemName, fmt.Sprintf("【战况快报】「%s」注射了「%s」，当场暴毙身亡！", a.Name, itemName), true)
+	w.killSelfBySpecialItemLocked(a, itemName, fmt.Sprintf("【战况快报】「%s」注射了「%s」，当场暴毙身亡！", a.Name, itemName), true, 31)
 }
 
 func (w *SimWorld) useSCP294SolventLocked(a *Actor, hotbarSlot int, it *config.ItemSpec) {
@@ -661,7 +667,7 @@ func (w *SimWorld) useSCP294SolventLocked(a *Actor, hotbarSlot int, it *config.I
 		a.MaxSP = maxInt(0, a.MaxSP)
 		a.SP = minInt(a.SP, a.MaxSP)
 		w.pushLog(a.ID, "combat", "看起来你的身体无法承受 SCP-294 药剂的能量……果然这一点都不值得……")
-		w.killSelfBySpecialItemLocked(a, name, fmt.Sprintf("【战况快报】「%s」饮用「%s」导致机体过载崩溃而亡！", a.Name, name), true)
+		w.killSelfBySpecialItemLocked(a, name, fmt.Sprintf("【战况快报】「%s」饮用「%s」导致机体过载崩溃而亡！", a.Name, name), true, 34)
 		return
 	}
 	setCustomVarBool(a, "scp294_mutated", true)

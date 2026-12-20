@@ -4,17 +4,18 @@ package engine
 type GameEventType string
 
 const (
-	GameEventNPCKill      GameEventType = "npc_kill"
-	GameEventPlayerKill   GameEventType = "player_kill"
-	GameEventCraftItem    GameEventType = "craft_item"
-	GameEventConsumeFood  GameEventType = "consume_food"
-	GameEventEnhanceItem  GameEventType = "enhance_item"
-	GameEventMobilePCHack GameEventType = "mobile_pc_hack"
-	GameEventCorpseSweep  GameEventType = "corpse_sweep"
-	GameEventSing         GameEventType = "sing"
-	GameEventDuelStart    GameEventType = "duel_start"
-	GameEventSoloEscape   GameEventType = "solo_escape"
-	GameEventMatchEnd     GameEventType = "match_end"
+	GameEventNPCKill         GameEventType = "npc_kill"
+	GameEventPlayerKill      GameEventType = "player_kill"
+	GameEventCraftItem       GameEventType = "craft_item"
+	GameEventConsumeFood     GameEventType = "consume_food"
+	GameEventEnhanceItem     GameEventType = "enhance_item"
+	GameEventMobilePCHack    GameEventType = "mobile_pc_hack"
+	GameEventCorpseSweep     GameEventType = "corpse_sweep"
+	GameEventSing            GameEventType = "sing"
+	GameEventDuelStart       GameEventType = "duel_start"
+	GameEventSoloEscape      GameEventType = "solo_escape"
+	GameEventMatchEnd        GameEventType = "match_end"
+	GameEventAchievementHint GameEventType = "achievement_hint"
 )
 
 // MatchEndParticipant captures final per-player state at match settlement for achievement evaluation.
@@ -69,10 +70,11 @@ type GameEvent struct {
 	ElapsedFromStart float64
 
 	// Match end summary
-	EndingType   string
-	WinMode      int
-	EndingReason string
-	Participants []MatchEndParticipant
+	EndingType    string
+	WinMode       int
+	EndingReason  string
+	Participants  []MatchEndParticipant
+	AchievementID int
 }
 
 // SetRoomID records the owning room identifier on SimWorld for downstream event correlation.

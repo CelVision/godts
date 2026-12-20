@@ -2,6 +2,16 @@
   "id": 2,
   "name": "RF高校",
   "tag": "equip",
+  "templatePool": [
+    {
+      "templateId": "m02_rf_school",
+      "weight": 50
+    },
+    {
+      "templateId": "m02_empty_school",
+      "weight": 50
+    }
+  ],
   "branches": [
     {
       "branchId": 0,

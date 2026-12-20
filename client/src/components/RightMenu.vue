@@ -115,7 +115,7 @@
         </div>
 
         <div>
-          <div class="font-bold text-[#cceafa] mb-1.5">已穿戴装备 (6 槽位)</div>
+          <div class="font-bold text-[#cceafa] mb-1.5">已穿戴装备 (含副手武器)</div>
           <div class="overflow-x-auto">
           <table class="dts-table w-full text-xs">
             <thead>
@@ -194,6 +194,12 @@
                 </td>
                 <td class="b3 py-1 px-1 text-center whitespace-nowrap">
                   <div class="inline-flex items-center gap-1">
+                    <button
+                      v-if="eq.slot === 'offhand' && eq.name"
+                      class="dts-btn !py-0.5 !px-1.5 text-xs text-cyan-200"
+                      title="切换主副武器 [Q]"
+                      @click="$emit('cmd', 'swap_offhand')"
+                    >主副切</button>
                     <button
                       v-if="eq.slot === 'weapon' && eq.name && eq.kind !== 'WN' && eq.flags?.includes('j')"
                       class="dts-btn !py-0.5 !px-1.5 text-xs"
@@ -322,6 +328,7 @@
                 data-drop-zone="bag"
                 :data-slot="slotNum"
                 :class="bagRowHighlightClass(slotNum)"
+                @contextmenu.prevent="openBagContextMenu($event, slotNum)"
               >
                 <template v-if="bagItemAt(slotNum)">
                   <td
@@ -1023,67 +1030,13 @@
         </template>
       </template>
 
-      <!-- 5. 商店 (0.6s 读条购买) -->
+      <!-- 5. 商店 (0.6s 读条购买，分类与实时库存) -->
       <template v-else-if="activeTab === 'shop'">
-        <div class="p-2.5 border text-xs rounded-xs" :class="snap.self.inShopMap ? 'bg-[#12221a] border-[#98fb98]/50 text-[#98fb98]' : 'bg-rose-950/40 border-rose-700/60 text-rose-300'">
-          {{ snap.self.inShopMap ? `当前区域已接入常磐补给商店｜持有金钱 ￥${snap.self.money ?? 0}（每次交易耗时 0.6s 短读条）` : '当前地图无商店！请先通过「区域传送」前往无月之影或带有商店标记的区域。' }}
-        </div>
-        <div class="flex flex-wrap gap-1.5">
-          <button
-            v-for="cat in shop?.categories ?? []"
-            :key="cat.kind"
-            class="dts-btn !py-1 !px-2 text-xs"
-            :class="{ active: shopCat === cat.kind }"
-            @click="shopCat = cat.kind"
-          >{{ cat.name }}</button>
-        </div>
-        <div class="space-y-1.5">
-          <div
-            v-for="entry in filteredShopItems"
-            :key="entry.origIdx"
-            class="flex items-center justify-between p-2.5 bg-[#0e1118] border border-[#2c3342]"
-          >
-            <div class="min-w-0">
-              <div class="font-bold text-slate-100 flex items-center gap-1.5 flex-wrap">
-                <span class="text-xs px-1 py-0.2 bg-[#14231b] border border-[#3b5244] text-[#98fb98] font-normal">{{ itemKindLabel(entry.it.item.kind) }}</span>
-                <span>{{ entry.it.item.name }}</span>
-                <span class="text-slate-300 font-normal text-xs font-mono">效{{ entry.it.item.effect }}/耐{{ formatDurability(entry.it.item.stack, entry.it.item.kind) }}</span>
-                <span
-                  v-for="fl in formatItemFlags(entry.it.item.flags)"
-                  :key="'sf-' + fl.code"
-                  class="px-1 py-0.2 text-[10px] bg-[#1a2234] border border-[#475569] text-cyan-200 font-normal"
-                >{{ fl.label }}</span>
-              </div>
-              <div class="text-xs text-amber-300 font-mono">
-                单价: ￥{{ entry.it.price }}
-                <template v-if="shopQtyFor(entry.origIdx, entry.it.item) > 1">
-                  ｜合计: <b class="text-amber-200">￥{{ entry.it.price * shopQtyFor(entry.origIdx, entry.it.item) }}</b>
-                </template>
-              </div>
-            </div>
-            <div class="flex items-center gap-1.5 shrink-0">
-              <input
-                type="number"
-                min="1"
-                :max="maxShopQtyFor(entry.it.item)"
-                step="1"
-                inputmode="numeric"
-                class="w-14 bg-[#0b0e14] border border-[#3b4252] focus:border-[#98fb98] px-1.5 py-1 text-xs font-mono text-center text-slate-100 outline-none"
-                :value="shopQtyInput[entry.origIdx] ?? '1'"
-                title="购买数量（默认 1，可自定义输入）"
-                @click.stop
-                @input="onShopQtyInput(entry.origIdx, ($event.target as HTMLInputElement).value, entry.it.item)"
-                @blur="normalizeShopQty(entry.origIdx, entry.it.item)"
-                @keydown.enter.prevent="submitShopBuy(entry.origIdx, entry.it.item)"
-              />
-              <button
-                class="dts-btn shrink-0"
-                :disabled="!snap.self.inShopMap || (snap.self.money ?? 0) < entry.it.price * shopQtyFor(entry.origIdx, entry.it.item)"
-                @click="submitShopBuy(entry.origIdx, entry.it.item)"
-              >购买</button>
-            </div>
-          </div>
-        </div>
+        <ShopPanel
+          :snap="snap"
+          :shop="shop"
+          @buy="(itemIdx, quantity) => $emit('cmd', 'buy_item', { itemIdx, quantity })"
+        />
       </template>
 
       <!-- 6. 附近 (PUBG 风格：同时列出 2.6m 内所有宝箱、已开启箱内物资、地面物品与尸体) -->
@@ -1238,7 +1191,7 @@
                 class="dts-btn active !py-1 !px-2.5 text-xs shrink-0"
                 @click="$emit('cmd', 'loot_corpse', { corpseId: nc.corpse.id, itemIdx: -1, targetSlot: 0 })"
               >
-                搜刮 ￥{{ nc.corpse.money }} (0.8s)
+                搜刮 ￥{{ nc.corpse.money }}
               </button>
             </div>
 
@@ -1250,7 +1203,7 @@
               >
                 <div
                   class="w-7 flex items-center justify-center border-r border-[#2c3342] bg-[#161b27] text-amber-300 cursor-grab active:cursor-grabbing select-none shrink-0 hover:bg-[#232b3d]"
-                  title="按住拖至 [2~7] 指定槽位（0.8s 摸取并替换）"
+                  title="按住拖至 [2~7] 指定槽位（立即摸取并替换）"
                   @pointerdown="onDragCorpseItem($event, nc.corpse.id, ci)"
                 >⋮⋮</div>
                 <div class="flex-1 flex items-center justify-between gap-2 px-2.5 py-1.5 min-w-0">
@@ -1268,7 +1221,7 @@
                     class="dts-btn !py-0.5 !px-2 text-xs shrink-0"
                     @click="$emit('cmd', 'loot_corpse', { corpseId: nc.corpse.id, itemIdx: ci.slot, targetSlot: 0 })"
                   >
-                    摸取 (0.8s)
+                    摸取
                   </button>
                 </div>
               </div>
@@ -1354,6 +1307,16 @@
         </template>
       </template>
     </div>
+
+    <BagItemContextMenu
+      :open="ctxMenu.open"
+      :x="ctxMenu.x"
+      :y="ctxMenu.y"
+      :item="ctxMenu.slot ? bagItemAt(ctxMenu.slot) ?? null : null"
+      @close="ctxMenu.open = false"
+      @use-batch="(slot, quantity) => $emit('cmd', 'use_slot', { slot, quantity })"
+      @drop="(slot) => $emit('cmd', 'drop_slot', { slot })"
+    />
   </aside>
 </template>
 
@@ -1378,7 +1341,9 @@ import { itemIconUrl } from '../game/assets';
 import { formatDurability, formatItemFlags, itemKindLabel, weaponKeyLabel, weaponShortLabel } from '../game/itemMeta';
 import { isNeoUi } from '../game/uiTheme';
 import ChessboardMap from './ChessboardMap.vue';
+import BagItemContextMenu from './BagItemContextMenu.vue';
 import ConsoleSubPanel from './ConsoleSubPanel.vue';
+import ShopPanel from './ShopPanel.vue';
 import TacticalBodySilhouette from './neo/TacticalBodySilhouette.vue';
 import UiIcon from './neo/UiIcon.vue';
 import type { BagItemView, ChestView, ClubInfoSummary, CorpseView, EquipSlotView, GroundItemView, MapListEntry, RecipeDef, ShopCatalog, SpecialCraftCatalog, WorldSnapshot } from '../game/types';
@@ -1463,7 +1428,14 @@ const selectedMixSlots = ref<number[]>([]);
 const shop = ref<ShopCatalog | null>(null);
 const universalSkills = ref<Array<{ id: string; name: string; description: string; maxLevel: number }>>([]);
 const craftQuery = ref('');
-const shopCat = ref(1);
+const ctxMenu = reactive({ open: false, x: 0, y: 0, slot: 0 });
+function openBagContextMenu(ev: MouseEvent, slotNum: number): void {
+  if (!bagItemAt(slotNum)) return;
+  ctxMenu.slot = slotNum;
+  ctxMenu.x = ev.clientX;
+  ctxMenu.y = ev.clientY;
+  ctxMenu.open = true;
+}
 const teamCreateName = ref('');
 const teamCreatePass = ref('');
 const teamJoinName = ref('');
@@ -1494,9 +1466,6 @@ onMounted(async () => {
     }
     if (sJson) {
       shop.value = sJson;
-      if (shop.value?.categories?.length) {
-        shopCat.value = shop.value.categories[0].kind;
-      }
     }
     universalSkills.value = cJson?.universalSkills ?? [];
   } catch {
@@ -1901,61 +1870,6 @@ function switchChoiceLabel(skillId: string, choice: string): string {
   }
   const mapNames: Record<string, string> = { WP: '殴系（钝器）', WK: '斩系（锐器）', WC: '投系（投掷）', WG: '射系（远程）', WD: '爆系（爆炸）', WF: '灵系（灵力）' };
   return mapNames[choice] || choice;
-}
-
-const filteredShopItems = computed(() => {
-  const list = shop.value?.items ?? [];
-  const out: Array<{ origIdx: number; it: ShopCatalog['items'][number] }> = [];
-  for (let i = 0; i < list.length; i++) {
-    if (list[i].kind === shopCat.value) {
-      out.push({ origIdx: i, it: list[i] });
-    }
-  }
-  return out;
-});
-
-const shopQtyInput = reactive<Record<number, string>>({});
-
-function isShopItemStackable(it: ShopCatalog['items'][number]['item']): boolean {
-  if (!it || (it.stack ?? 0) <= 0) return false;
-  const k = it.kind || '';
-  if (/^(HH|HS|HB|HR|HM|HT|PH|PS|PB|PR|PM)/.test(k) || k === 'P') return true;
-  if (/^(WC|WD|WF|GA|GB|TN)/.test(k)) return true;
-  return ['C', 'M', 'V', 'B', 'Y'].includes(k.charAt(0));
-}
-
-function maxShopQtyFor(it: ShopCatalog['items'][number]['item']): number {
-  return isShopItemStackable(it) ? 99 : 20;
-}
-
-function shopQtyFor(idx: number, it: ShopCatalog['items'][number]['item']): number {
-  const maxQty = maxShopQtyFor(it);
-  const raw = shopQtyInput[idx];
-  if (raw === undefined || raw === '') return 1;
-  const parsed = Number.parseInt(raw, 10);
-  if (!Number.isFinite(parsed) || parsed < 1) return 1;
-  return Math.min(maxQty, parsed);
-}
-
-function onShopQtyInput(idx: number, raw: string, it: ShopCatalog['items'][number]['item']): void {
-  const digits = raw.replace(/\D+/g, '');
-  if (!digits) {
-    shopQtyInput[idx] = '';
-    return;
-  }
-  const parsed = Number.parseInt(digits, 10);
-  const maxQty = maxShopQtyFor(it);
-  shopQtyInput[idx] = String(Math.min(maxQty, Math.max(1, parsed)));
-}
-
-function normalizeShopQty(idx: number, it: ShopCatalog['items'][number]['item']): void {
-  shopQtyInput[idx] = String(shopQtyFor(idx, it));
-}
-
-function submitShopBuy(idx: number, it: ShopCatalog['items'][number]['item']): void {
-  const qty = shopQtyFor(idx, it);
-  shopQtyInput[idx] = String(qty);
-  emit('cmd', 'buy_item', { itemIdx: idx, quantity: qty });
 }
 
 function bagItemAt(slotNum: number): BagItemView | undefined {

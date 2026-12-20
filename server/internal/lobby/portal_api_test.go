@@ -402,7 +402,7 @@ func TestAPIOptimizationLoginUnreadConfigETagAndOverviewCache(t *testing.T) {
 	if endRoomID == "" {
 		t.Fatalf("expected 立即终局房 present")
 	}
-	for stage := 0; stage < 3; stage++ {
+	for stage := 0; stage < 4; stage++ {
 		if err := rooms.AdvanceRoom(endRoomID); err != nil {
 			t.Fatalf("AdvanceRoom failed: %v", err)
 		}

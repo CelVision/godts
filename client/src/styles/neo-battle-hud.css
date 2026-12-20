@@ -4,8 +4,10 @@
 :root[data-ui-theme="neo"] .neo-arena-shell {
   --neo-left-w: 244px;
   --neo-right-w: 184px;
+  --neo-right-drawer-w: 408px;
   --neo-bottom-h: 44px;
 
+  position: relative;
   display: grid;
   width: 100vw;
   height: 100vh;
@@ -20,18 +22,12 @@
     "bottom bottom right";
 }
 
-:root[data-ui-theme="neo"] .neo-arena-shell.neo-right-expanded {
-  --neo-right-w: 408px;
-}
-
 @media (max-width: 1599px) {
   :root[data-ui-theme="neo"] .neo-arena-shell {
     --neo-left-w: 228px;
     --neo-right-w: 174px;
+    --neo-right-drawer-w: 376px;
     --neo-bottom-h: 42px;
-  }
-  :root[data-ui-theme="neo"] .neo-arena-shell.neo-right-expanded {
-    --neo-right-w: 376px;
   }
 }
 
@@ -39,10 +35,8 @@
   :root[data-ui-theme="neo"] .neo-arena-shell {
     --neo-left-w: 216px;
     --neo-right-w: 164px;
+    --neo-right-drawer-w: 356px;
     --neo-bottom-h: 40px;
-  }
-  :root[data-ui-theme="neo"] .neo-arena-shell.neo-right-expanded {
-    --neo-right-w: 356px;
   }
 }
 
@@ -50,10 +44,8 @@
   :root[data-ui-theme="neo"] .neo-arena-shell {
     --neo-left-w: 204px;
     --neo-right-w: 152px;
+    --neo-right-drawer-w: 332px;
     --neo-bottom-h: 40px;
-  }
-  :root[data-ui-theme="neo"] .neo-arena-shell.neo-right-expanded {
-    --neo-right-w: 332px;
   }
 }
 
@@ -73,6 +65,19 @@
   grid-area: right;
   min-width: 0;
   min-height: 0;
+}
+
+/* Expanded right panel floats as an overlay drawer so it never squeezes the battlefield canvas */
+:root[data-ui-theme="neo"] .neo-arena-shell.neo-right-expanded .neo-area-right {
+  position: absolute;
+  grid-area: auto;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  width: min(var(--neo-right-drawer-w), calc(100vw - var(--neo-left-w) - 24px));
+  z-index: 38;
+  border-left-color: rgba(148, 163, 184, 0.28);
+  box-shadow: -14px 0 36px rgba(0, 0, 0, 0.62);
 }
 
 :root[data-ui-theme="neo"] .neo-area-bottom {

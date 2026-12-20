@@ -25,6 +25,7 @@
 | **战场渲染** | [battlefield_rendering_architecture.md](./battlefield_rendering_architecture.md) | PixiJS v8 26 层战场渲染栈、地图装置/NPC/弹幕/迷雾管线与天气系统一~三期工作记录 |
 | **渲染重构** | [render_pipeline_prefab_migration_plan.md](./render_pipeline_prefab_migration_plan.md) | 方案 B 战场渲染管线性能优化与迁移施工案：声明式 Prefab 注册表、Split-Layer 合批、零 GC 对象池与 B1~B4 拆解路线 |
 | **地图预制体** | [map_prefab_and_rotation_plan.md](./map_prefab_and_rotation_plan.md) | 整图 Prefab 模板化（35 主图 + 7 命名双分支独立建档）、轮换直载与前后端群系/天气解耦方案（MP1~MP4） |
+| **容器与掉落** | [container_prefab_and_loot_pool_plan.md](./container_prefab_and_loot_pool_plan.md) | 容器模板 Prefab、有限库存多池、禁区广播休眠解锁/补货与 4 种交互脚本重构规范（`#35` 前置底座，L1~L4） |
 | **美术资产** | [dts2d_asset_manifest.md](./dts2d_asset_manifest.md) | 道具/武器/地形/UI 贴图清单、复用路径与 `assets.ts` 对应关系 |
 
 ---

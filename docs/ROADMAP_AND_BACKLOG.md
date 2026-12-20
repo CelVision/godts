@@ -86,8 +86,13 @@
 | [#32](https://github.com/CelVision/godts/issues/32) | **[Epic]** 整图 Prefab 模板化与双分支独立轮换重构（Map Prefab · MP1~MP4 追踪） | `epic`, `enhancement`, `P1-high`, `area:engine`, `area:frontend`, `area:content` | 进行中（MP1/MP2 已关单） | [map_prefab_and_rotation_plan.md](./map_prefab_and_rotation_plan.md) |
 | [#33](https://github.com/CelVision/godts/issues/33) | **MapPrefab MP1** · 独立模板库 `map_templates/` Schema、42 套导出固化、轮换直载与启动硬校验 | `enhancement`, `P1-high`, `area:engine`, `area:content` | 已完成（已关单） | [map_prefab_and_rotation_plan.md](./map_prefab_and_rotation_plan.md) |
 | [#34](https://github.com/CelVision/godts/issues/34) | **MapPrefab MP2** · 协议下发（`templateId`/`biomeId`/`weatherExposure`）与前后端群系/天气硬编码解耦 | `enhancement`, `P1-high`, `area:engine`, `area:frontend` | 已完成（已关单） | [map_prefab_and_rotation_plan.md](./map_prefab_and_rotation_plan.md) |
-| [#35](https://github.com/CelVision/godts/issues/35) | **MapPrefab MP3** · `Setpiece` 子预制体、`DevMapEditor` 升级与 7 组双分支（14 套）+ 核心图样板精修 | `enhancement`, `P1-high`, `area:engine`, `area:frontend`, `area:content` | 待开工 | [map_prefab_and_rotation_plan.md](./map_prefab_and_rotation_plan.md) |
+| [#35](https://github.com/CelVision/godts/issues/35) | **MapPrefab MP3** · `Setpiece` 子预制体、`DevMapEditor` 升级与 7 组双分支（14 套）+ 核心图样板精修 | `enhancement`, `P1-high`, `area:engine`, `area:frontend`, `area:content` | 待开工（前置依赖 `#37`~`#40`） | [map_prefab_and_rotation_plan.md](./map_prefab_and_rotation_plan.md) |
 | [#36](https://github.com/CelVision/godts/issues/36) | **MapPrefab MP4** · 剩余 25 主图去同质化、`#12` Phase B/C 对接并退役 `ID%4` 在线兜底 | `enhancement`, `P2-medium`, `area:engine`, `area:content`, `area:frontend` | 待开工 | [map_prefab_and_rotation_plan.md](./map_prefab_and_rotation_plan.md) |
+| [#37](https://github.com/CelVision/godts/issues/37) | **[Epic]** 容器 Prefab 化与有限库存多池掉落重构（Loot Prefab · L1~L4 追踪） | `epic`, `enhancement`, `P1-high`, `area:engine`, `area:frontend`, `area:content` | 待排期审阅 | [container_prefab_and_loot_pool_plan.md](./container_prefab_and_loot_pool_plan.md) |
+| [#38](https://github.com/CelVision/godts/issues/38) | **LootPrefab L1** · `ContainerPrefab` 字典、有限库存多池 Schema、纯函数 `judge_loot.go` 与启动硬校验 | `enhancement`, `P1-high`, `area:engine`, `area:content` | 待排期审阅 | [container_prefab_and_loot_pool_plan.md](./container_prefab_and_loot_pool_plan.md) |
+| [#39](https://github.com/CelVision/godts/issues/39) | **LootPrefab L2** · 4 种 `interactScript`、可选碰撞体与禁区广播休眠解锁/补货 | `enhancement`, `P1-high`, `area:engine` | 待排期审阅 | [container_prefab_and_loot_pool_plan.md](./container_prefab_and_loot_pool_plan.md) |
+| [#40](https://github.com/CelVision/godts/issues/40) | **LootPrefab L3** · 协议 `ChestView` 泛化、`PropDevicePass` 贴图/进度环与动态交互文案 + 占位资产 | `enhancement`, `P1-high`, `area:engine`, `area:frontend`, `area:art-audio` | 待排期审阅 | [container_prefab_and_loot_pool_plan.md](./container_prefab_and_loot_pool_plan.md) |
+| [#41](https://github.com/CelVision/godts/issues/41) | **LootPrefab L4** · 42 套模板无损迁移、核心样板池拆分与衔接 `#35` | `enhancement`, `P1-high`, `area:engine`, `area:content` | 待排期审阅 | [container_prefab_and_loot_pool_plan.md](./container_prefab_and_loot_pool_plan.md) |
 
 ---
 
@@ -122,6 +127,7 @@
 ### M5 · 玩法转型与 2D 实时动作重构
 - **#19 玩法转型与 2D 实时动作重构总纲**（#20 ~ #26）：在完成 P0 引擎底盘（`E-01`~`E-08`）、近战贴图对齐、`'r'` 连击实中衰减与商店批量购买的基础上，按 Phase 1A/1B（止血修复、180 死自动连斗、死斗加速、1 图决赛圈、独立副武器槽与摸尸/耗材减负）→ Phase 2A/2B/2C（`B/b` 过热结界、`n/y` 递进贯穿、三抽力场、武器与 6 系动作技能、幸存者刷怪割草、轻量寻路与预警 Boss）→ Phase 3A/3B（五维局外身份卡册与 35 图职能装置 + Meshy/Blender 2.5D 预渲染管线）稳步推进；详见 [gameplay_redesign_and_2d_adaptation_spec.md](./gameplay_redesign_and_2d_adaptation_spec.md)。
 - **#32 整图 Prefab 模板化与双分支独立轮换重构**（#33 ~ #36）：将 35 张主图 + 7 张命名双分支全部独立为 42 套自包含 `MapPrefab`（`server/data/map_templates/*.json`），结合 `Setpiece` 子预制体、协议下发 `biomeId`/`weatherExposure` 与 `DevMapEditor` 按 `templateId` 升级，彻底清除 `Branches[0]` 静默回退与前端硬编码 `mapId` 表；详见 [map_prefab_and_rotation_plan.md](./map_prefab_and_rotation_plan.md)。
+- **#37 容器 Prefab 化与有限库存多池掉落重构**（#38 ~ #41，**`#35` 前置底座**）：设立统一 `ContainerPrefab` 字典（含可选碰撞体与 4 种 `interactScript`）、有限库存多池（无放回抽走扣减 + 容量比例分配 + 分布溢出）、普通容器与地面溢出分流及禁区广播双轨刷新（补货 + 休眠容器解锁）；详见 [container_prefab_and_loot_pool_plan.md](./container_prefab_and_loot_pool_plan.md)。
 
 ---
 
@@ -157,5 +163,6 @@
 | [battlefield_rendering_architecture.md](./battlefield_rendering_architecture.md) | PixiJS v8 26 层战场渲染栈与天气系统一~三期工作记录 |
 | [render_pipeline_prefab_migration_plan.md](./render_pipeline_prefab_migration_plan.md) | **方案 B 战场渲染管线性能优化与 Prefab 化迁移施工案（`#27`~`#31`，已完成关单）** |
 | [map_prefab_and_rotation_plan.md](./map_prefab_and_rotation_plan.md) | **整图 Prefab 模板化与双分支独立轮换重构施工案（`#32`~`#36`）** |
+| [container_prefab_and_loot_pool_plan.md](./container_prefab_and_loot_pool_plan.md) | **容器 Prefab 化与有限库存多池掉落重构规范（`#37`~`#41`，`#35` 前置底座）** |
 
 > 历史已完成阶段文档已归档至 [`docs/archive/`](./archive/)（详见 [docs/README.md](./README.md)）。

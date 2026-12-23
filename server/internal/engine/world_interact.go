@@ -3,8 +3,6 @@ package engine
 import (
 	"fmt"
 	"math"
-
-	"dts2d/internal/config"
 )
 
 func (w *SimWorld) Interact(id uint64) {
@@ -19,36 +17,13 @@ func (w *SimWorld) Interact(id uint64) {
 		return
 	}
 
-	// 1. Open nearest unopened chest within ChestOpenRadius WITHOUT dumping loot on the floor.
-	var bestUnopened *Chest
-	bestChestD2 := ChestOpenRadius * ChestOpenRadius
-	for _, ch := range z.Chests {
-		if ch.Opened || segmentBlockedByVisionWall(z, a.X, a.Y, ch.X, ch.Y) {
-			continue
-		}
-		d2 := TorusDistSq(a.X, a.Y, ch.X, ch.Y, MapSize)
-		if d2 <= bestChestD2 {
-			bestChestD2 = d2
-			bestUnopened = ch
-		}
+	// 0. Interact with nearest switchable door (blast/iron/glass) or landmark device (e.g. m32 red breach button).
+	if w.tryInteractDoorOrDeviceLocked(a, z) {
+		return
 	}
-	if bestUnopened != nil {
-		spCost := 0
-		label := "小型补给箱"
-		if bestUnopened.Tier == "large" {
-			spCost = 10
-			label = "稀有补给宝箱"
-		}
-		if spCost > 0 && a.SP < spCost {
-			w.pushLog(id, "system", fmt.Sprintf("体力不足 %d，无法撬开「%s」！", spCost, label))
-			return
-		}
-		a.SP -= spCost
-		bestUnopened.Opened = true
-		if len(bestUnopened.Items) == 0 {
-			bestUnopened.Items = []config.ItemSpec{w.gd.NewItemBySpec(config.ItemSpec{Name: "超级治疗针", Kind: "HH", Effect: 640, Stack: 1})}
-		}
-		w.pushLog(id, "loot", fmt.Sprintf("开启「%s」（内含 %d 格物资），请在附近栏直接拿取。", label, len(bestUnopened.Items)))
+
+	// 1. Interact with nearest unopened active container within ChestOpenRadius via its interactScript.
+	if handled, _ := w.tryInteractContainerLocked(a, z); handled {
 		return
 	}
 
@@ -79,8 +54,15 @@ func (w *SimWorld) Interact(id uint64) {
 
 	// 3. Fallback: if standing beside an already-opened non-empty chest, grab its first item.
 	for _, ch := range z.Chests {
-		if ch.Opened && len(ch.Items) > 0 && TorusDistSq(a.X, a.Y, ch.X, ch.Y, MapSize) <= ChestOpenRadius*ChestOpenRadius && !segmentBlockedByVisionWall(z, a.X, a.Y, ch.X, ch.Y) {
+		if !ch.Dormant && ch.Opened && len(ch.Items) > 0 && TorusDistSq(a.X, a.Y, ch.X, ch.Y, MapSize) <= ChestOpenRadius*ChestOpenRadius && !chestBlockedByVisionWall(z, a.X, a.Y, ch) {
 			w.lootChestItemLocked(a, z, ch, 0, 0)
+			return
+		}
+	}
+	// 4. If standing beside a dormant container awaiting restriction broadcast, inform the player clearly.
+	for _, ch := range z.Chests {
+		if ch.Dormant && TorusDistSq(a.X, a.Y, ch.X, ch.Y, MapSize) <= ChestOpenRadius*ChestOpenRadius && !chestBlockedByVisionWall(z, a.X, a.Y, ch) {
+			w.pushLog(id, "system", fmt.Sprintf("「%s」目前处于封锁休眠态，需等待禁区第 %d 阶段广播解锁。", chestDisplayLabel(ch), ch.UnlockStage))
 			return
 		}
 	}
@@ -109,11 +91,15 @@ func (w *SimWorld) LootChestItem(id uint64, chestID uint64, itemIdx int, targetS
 	if target == nil {
 		return
 	}
-	if !target.Opened {
-		w.pushLog(id, "loot", "宝箱尚未开启，请先按 [F] 打开宝箱。")
+	if target.Dormant {
+		w.pushLog(id, "system", fmt.Sprintf("「%s」目前处于封锁休眠态，需等待禁区第 %d 阶段广播解锁。", chestDisplayLabel(target), target.UnlockStage))
 		return
 	}
-	if TorusDistSq(a.X, a.Y, target.X, target.Y, MapSize) > ChestOpenRadius*ChestOpenRadius || segmentBlockedByVisionWall(z, a.X, a.Y, target.X, target.Y) {
+	if !target.Opened {
+		w.pushLog(id, "loot", fmt.Sprintf("「%s」尚未开启，请先按 [F] %s。", chestDisplayLabel(target), chestDisplayVerb(target)))
+		return
+	}
+	if TorusDistSq(a.X, a.Y, target.X, target.Y, MapSize) > ChestOpenRadius*ChestOpenRadius || chestBlockedByVisionWall(z, a.X, a.Y, target) {
 		w.pushLog(id, "loot", "距离宝箱过远或视线受墙体阻挡，请走近无遮挡位置后再拿取。")
 		return
 	}

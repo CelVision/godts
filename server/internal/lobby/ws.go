@@ -531,6 +531,20 @@ func (s *Server) handleWS(w http.ResponseWriter, r *http.Request) {
 			if err := json.Unmarshal(env.Payload, &p); err == nil {
 				room.Sim.LootChestItem(sub.ActorID, p.ChestID, p.ItemIdx, p.TargetSlot)
 			}
+		case "toggle_door":
+			var p struct {
+				DoorID string `json:"doorId"`
+			}
+			if err := json.Unmarshal(env.Payload, &p); err == nil {
+				room.Sim.ToggleDoor(sub.ActorID, p.DoorID)
+			}
+		case "use_device":
+			var p struct {
+				DeviceID string `json:"deviceId"`
+			}
+			if err := json.Unmarshal(env.Payload, &p); err == nil {
+				room.Sim.UseDevice(sub.ActorID, p.DeviceID)
+			}
 		case "pickup_item":
 			var p struct {
 				ItemID     uint64 `json:"itemId"`

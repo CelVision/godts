@@ -51,8 +51,8 @@ function makeCachedLoader<T>(fetcher: () => Promise<T>): {
   };
 }
 
-async function fetchConfigJSON<T>(url: string): Promise<T> {
-  const resp = await fetch(url);
+async function fetchConfigJSON<T>(url: string, init?: RequestInit): Promise<T> {
+  const resp = await fetch(url, init);
   if (!resp.ok) {
     throw new Error(`HTTP ${resp.status}`);
   }
@@ -116,6 +116,32 @@ export function invalidateAchievementsCatalogCache(): void {
 
 export function getRecipesCatalog(): Promise<{ recipes?: RecipeDef[] }> {
   return recipesLoader.get();
+}
+
+const sceneLayoutCache = new Map<string, unknown>();
+const sceneLayoutInflight = new Map<string, Promise<unknown>>();
+
+export function loadSceneLayout<T>(templateId: string): Promise<T | null> {
+  if (!templateId) return Promise.resolve(null);
+  if (sceneLayoutCache.has(templateId)) {
+    return Promise.resolve(sceneLayoutCache.get(templateId) as T | null);
+  }
+  const existing = sceneLayoutInflight.get(templateId);
+  if (existing) return existing as Promise<T | null>;
+  const p = fetchConfigJSON<T>(`/assets/scene_layouts/${encodeURIComponent(templateId)}.json`, { cache: 'no-cache' })
+    .then((data) => {
+      sceneLayoutCache.set(templateId, data);
+      return data;
+    })
+    .catch(() => {
+      sceneLayoutCache.set(templateId, null);
+      return null;
+    })
+    .finally(() => {
+      sceneLayoutInflight.delete(templateId);
+    });
+  sceneLayoutInflight.set(templateId, p);
+  return p;
 }
 
 export function getSpecialCraftCatalog(): Promise<SpecialCraftCatalog | null> {

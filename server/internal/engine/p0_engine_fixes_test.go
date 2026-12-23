@@ -12,6 +12,8 @@ func TestP0E01SweptProjectileCollisionAndDeflect(t *testing.T) {
 	gd := loadLOSTestData(t)
 	w := NewSimWorld(gd)
 	z := w.zones[0]
+	z.Chests = nil
+	z.Doors = nil
 	z.Obstacles = []config.RectObstacle{
 		{ID: "thin_wall", Kind: "wall", Style: "urban_wall", X: 44.6, Y: 40, W: 0.8, H: 10},
 	}
@@ -171,6 +173,8 @@ func TestP0E04WallSlideClampingAndTrapCatchup(t *testing.T) {
 	gd := loadLOSTestData(t)
 	w := NewSimWorld(gd)
 	z := w.zones[0]
+	z.Chests = nil
+	z.Doors = nil
 	z.Obstacles = []config.RectObstacle{
 		{ID: "slide_wall", Kind: "wall", Style: "urban_wall", X: 44.0, Y: 40.0, W: 2.0, H: 10.0},
 	}
@@ -221,6 +225,8 @@ func TestP0E05SmokeRayLOSAndFxAOI(t *testing.T) {
 	gd := loadLOSTestData(t)
 	w := NewSimWorld(gd)
 	z := w.zones[0]
+	z.Chests = nil
+	z.Doors = nil
 	z.Obstacles = []config.RectObstacle{
 		{ID: "aoi_wall", Kind: "wall", Style: "urban_wall", X: 47.0, Y: 38.0, W: 1.2, H: 14.0},
 	}
@@ -268,6 +274,8 @@ func TestP0E08HotPathVisionWallsAndDeadNPCAndEndedFast(t *testing.T) {
 	gd := loadLOSTestData(t)
 	w := NewSimWorld(gd)
 	z := w.zones[0]
+	z.Chests = nil
+	z.Doors = nil
 	z.Obstacles = []config.RectObstacle{
 		{ID: "cache_wall", Kind: "wall", Style: "urban_wall", X: 35, Y: 35, W: 2, H: 4},
 	}

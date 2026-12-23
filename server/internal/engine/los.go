@@ -2,16 +2,17 @@ package engine
 
 import (
 	"math"
+	"strconv"
 
 	"dts2d/internal/config"
 )
 
 func obstacleBlocksVision(ob config.RectObstacle) bool {
-	return ob.Kind == "wall" || ob.Kind == "pillar"
+	return JudgeObstacleBlocksVision(ob)
 }
 
 func obstacleBlocksBlast(ob config.RectObstacle) bool {
-	return ob.Kind == "wall" || ob.Kind == "pillar"
+	return JudgeObstacleBlocksBlast(ob)
 }
 
 // segmentHitRectDistTorus tests the directed torus segment (x1,y1) -> (x1+dx, y1+dy)
@@ -86,18 +87,48 @@ func segmentHitsRectTorus(x1, y1, dx, dy float64, ob config.RectObstacle, tMin, 
 	return ok
 }
 
-func (z *MapZone) visionWalls() []config.RectObstacle {
-	if z == nil || len(z.Obstacles) == 0 {
-		return nil
+func (z *MapZone) ensureStaticCaches() {
+	if z == nil {
+		return
 	}
-	head := &z.Obstacles[0]
+	var head *config.RectObstacle
+	if len(z.Obstacles) > 0 {
+		head = &z.Obstacles[0]
+	}
 	if !z.visionWallsReady || z.visionWallsGeoVer != z.GeoVersion || z.visionWallsSrcLen != len(z.Obstacles) || z.visionWallsSrcPtr != head {
 		z.RebuildStaticCaches()
 	}
+}
+
+func (z *MapZone) visionWalls() []config.RectObstacle {
+	if z == nil {
+		return nil
+	}
+	z.ensureStaticCaches()
 	return z.VisionWalls
 }
 
+func (z *MapZone) bulletWalls() []config.RectObstacle {
+	if z == nil {
+		return nil
+	}
+	z.ensureStaticCaches()
+	return z.BulletWalls
+}
+
+func (z *MapZone) blastWalls() []config.RectObstacle {
+	if z == nil {
+		return nil
+	}
+	z.ensureStaticCaches()
+	return z.BlastWalls
+}
+
 func segmentBlockedByVisionWall(z *MapZone, x1, y1, x2, y2 float64) bool {
+	return segmentBlockedByVisionWallExcept(z, x1, y1, x2, y2, "")
+}
+
+func segmentBlockedByVisionWallExcept(z *MapZone, x1, y1, x2, y2 float64, ignoreID string) bool {
 	walls := z.visionWalls()
 	if len(walls) == 0 {
 		return false
@@ -108,6 +139,9 @@ func segmentBlockedByVisionWall(z *MapZone, x1, y1, x2, y2 float64) bool {
 		return false
 	}
 	for _, ob := range walls {
+		if ignoreID != "" && ob.ID == ignoreID {
+			continue
+		}
 		if segmentHitsRectTorus(x1, y1, dx, dy, ob, 0.01, 0.99) {
 			return true
 		}
@@ -115,8 +149,16 @@ func segmentBlockedByVisionWall(z *MapZone, x1, y1, x2, y2 float64) bool {
 	return false
 }
 
+// chestBlockedByVisionWall checks LOS to a chest while ignoring the chest's own tall collider.
+func chestBlockedByVisionWall(z *MapZone, x1, y1 float64, ch *Chest) bool {
+	if ch == nil {
+		return true
+	}
+	return segmentBlockedByVisionWallExcept(z, x1, y1, ch.X, ch.Y, "ctr_"+strconv.FormatUint(ch.ID, 10))
+}
+
 func segmentBlockedByBlastWall(z *MapZone, x1, y1, x2, y2 float64) bool {
-	walls := z.visionWalls()
+	walls := z.blastWalls()
 	if len(walls) == 0 {
 		return false
 	}

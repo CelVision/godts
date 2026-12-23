@@ -276,9 +276,10 @@ func TestNPCRequireClearShotSuppressesAttackThroughCover(t *testing.T) {
 	z := w.zones[0]
 	origObs := z.Obstacles
 	defer func() { z.Obstacles = origObs }()
-	// Place a low cover crate between bot and target.
+	// Place a transparent bulletproof glass barrier between bot and target so LOS stays clear
+	// while RequireClearShot must still suppress gun shots through it.
 	z.Obstacles = []config.RectObstacle{
-		{ID: "test_cover", Kind: "cover", X: 44.0, Y: 39.0, W: 1.5, H: 2.0},
+		{ID: "test_cover", Kind: "door_glass_closed", X: 44.0, Y: 39.0, W: 1.5, H: 2.0},
 	}
 
 	p := w.actors[pID]

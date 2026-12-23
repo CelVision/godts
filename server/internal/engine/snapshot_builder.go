@@ -268,6 +268,19 @@ func (w *SimWorld) buildSnapshotLocked(tickNum, viewerID uint64, nextMapIDs []in
 			continue
 		}
 		if TorusDistSq(viewer.X, viewer.Y, gi.X, gi.Y, MapSize) <= senseR2 && !segmentBlockedByVisionWall(z, viewer.X, viewer.Y, gi.X, gi.Y) {
+			if JudgeGroundItemIsHidden(gi.Tier) {
+				// Rule #11: never leak hidden item identity over WS before pickup.
+				snap.Items = append(snap.Items, protocol.GroundItemView{
+					ID:    gi.ID,
+					Name:  JudgeHiddenItemDisplayName(gi.Tier, gi.Item.Name),
+					Kind:  "X",
+					Stack: 1,
+					X:     gi.X,
+					Y:     gi.Y,
+					Tier:  gi.Tier,
+				})
+				continue
+			}
 			snap.Items = append(snap.Items, protocol.GroundItemView{
 				ID:          gi.ID,
 				TemplateID:  gi.Item.TemplateID,
@@ -310,34 +323,137 @@ func (w *SimWorld) buildSnapshotLocked(tickNum, viewerID uint64, nextMapIDs []in
 	sort.Slice(snap.Traps, func(i, j int) bool { return snap.Traps[i].ID < snap.Traps[j].ID })
 
 	nearChestD2 := ChestOpenRadius * ChestOpenRadius
+	var dormantNearID uint64
+	dormantNearD2 := ChestOpenRadius * ChestOpenRadius
 	for _, ch := range z.Chests {
-		if segmentBlockedByVisionWall(z, viewer.X, viewer.Y, ch.X, ch.Y) {
+		if chestBlockedByVisionWall(z, viewer.X, viewer.Y, ch) {
 			continue
 		}
 		tier := ch.Tier
 		if tier == "" {
 			tier = "large"
 		}
+		var progress float64
+		if viewer.ChannelChestID == ch.ID && viewer.ChannelTotalSec > 0 && viewer.ChannelLeftSec > 0 {
+			progress = 1.0 - viewer.ChannelLeftSec/viewer.ChannelTotalSec
+			if progress < 0 {
+				progress = 0
+			} else if progress > 1 {
+				progress = 1
+			}
+		}
 		cv := protocol.ChestView{
-			ID:        ch.ID,
-			Tier:      tier,
-			X:         ch.X,
-			Y:         ch.Y,
-			Opened:    ch.Opened,
-			ItemCount: len(ch.Items),
+			ID:             ch.ID,
+			Tier:           tier,
+			ContainerID:    ch.ContainerID,
+			PrefabID:       ch.PrefabID,
+			Label:          chestDisplayLabel(ch),
+			Verb:           chestDisplayVerb(ch),
+			InteractScript: ch.InteractScript,
+			SPCost:         ch.SPCost,
+			Capacity:       ch.Capacity,
+			Locked:         ch.Locked,
+			Dormant:        ch.Dormant,
+			UnlockStage:    ch.UnlockStage,
+			UnlockKey:      ch.UnlockKey,
+			SearchSec:      ch.SearchSec,
+			SearchProgress: progress,
+			X:              ch.X,
+			Y:              ch.Y,
+			Opened:         ch.Opened,
+			ItemCount:      len(ch.Items),
+		}
+		if ch.Collider != nil && ch.Collider.Solid && ch.Collider.W > 0 && ch.Collider.H > 0 {
+			cv.Solid = true
+			cv.ColliderW = ch.Collider.W
+			cv.ColliderH = ch.Collider.H
 		}
 		d2 := TorusDistSq(viewer.X, viewer.Y, ch.X, ch.Y, MapSize)
-		if ch.Opened && d2 <= ChestOpenRadius*ChestOpenRadius && len(ch.Items) > 0 {
+		if !ch.Dormant && ch.Opened && d2 <= ChestOpenRadius*ChestOpenRadius && len(ch.Items) > 0 {
 			for ii, it := range ch.Items {
 				cv.Items = append(cv.Items, w.buildBagItemView(ii, it))
 			}
 		}
-		if d2 <= nearChestD2 && (!ch.Opened || len(ch.Items) > 0) {
+		if ch.Dormant {
+			if d2 <= dormantNearD2 {
+				dormantNearD2 = d2
+				dormantNearID = ch.ID
+			}
+		} else if d2 <= nearChestD2 && (!ch.Opened || len(ch.Items) > 0) {
 			nearChestD2 = d2
 			snap.NearChestID = ch.ID
 		}
 		snap.Chests = append(snap.Chests, cv)
 	}
+	if snap.NearChestID == 0 && dormantNearID != 0 {
+		snap.NearChestID = dormantNearID
+	}
+
+	nearDoorD2 := math.MaxFloat64
+	for _, dr := range z.Doors {
+		if dr == nil {
+			continue
+		}
+		cx, cy := doorCenter(dr)
+		if doorBlockedByVisionWall(z, viewer.X, viewer.Y, dr) {
+			continue
+		}
+		snap.Doors = append(snap.Doors, protocol.DoorView{
+			ID:         dr.ID,
+			DeviceID:   dr.DeviceID,
+			PrefabID:   dr.PrefabID,
+			DeviceKind: dr.DeviceKind,
+			Label:      doorDisplayLabel(dr),
+			GroupTag:   dr.GroupTag,
+			X:          dr.X,
+			Y:          dr.Y,
+			W:          dr.W,
+			H:          dr.H,
+			Open:       dr.Open,
+			Locked:     dr.Locked,
+			UnlockKey:  dr.UnlockKey,
+		})
+		d2 := TorusDistSq(viewer.X, viewer.Y, cx, cy, MapSize)
+		if d2 <= doorInteractRadiusSq(dr) && d2 < nearDoorD2 {
+			nearDoorD2 = d2
+			snap.NearDoorID = dr.ID
+		}
+	}
+	sort.Slice(snap.Doors, func(i, j int) bool { return snap.Doors[i].ID < snap.Doors[j].ID })
+
+	nearDevD2 := math.MaxFloat64
+	for _, dev := range z.Devices {
+		if dev == nil {
+			continue
+		}
+		cx, cy := deviceCenter(dev)
+		if segmentBlockedByVisionWall(z, viewer.X, viewer.Y, cx, cy) {
+			continue
+		}
+		snap.Devices = append(snap.Devices, protocol.DeviceView{
+			ID:              dev.ID,
+			DeviceID:        dev.DeviceID,
+			PrefabID:        dev.PrefabID,
+			DeviceKind:      dev.DeviceKind,
+			Label:           dev.Label,
+			Verb:            dev.Verb,
+			GroupTag:        dev.GroupTag,
+			State:           dev.State,
+			X:               dev.X,
+			Y:               dev.Y,
+			W:               dev.W,
+			H:               dev.H,
+			InteractRadiusM: dev.InteractRadiusM,
+		})
+		if dev.DeviceKind != "trap_hazard" && dev.DeviceKind != "defense_node" {
+			d2 := TorusDistSq(viewer.X, viewer.Y, cx, cy, MapSize)
+			if d2 <= deviceInteractRadiusSq(dev) && d2 < nearDevD2 {
+				nearDevD2 = d2
+				snap.NearDeviceID = dev.ID
+			}
+		}
+	}
+	sort.Slice(snap.Devices, func(i, j int) bool { return snap.Devices[i].ID < snap.Devices[j].ID })
 	nearCorpseD2 := CorpseInteractRadius * CorpseInteractRadius
 	corpseVisR := math.Max(stance.EnemyVisionM, stance.ItemSenseM)
 	for _, cp := range z.Corpses {
@@ -380,13 +496,19 @@ func (w *SimWorld) buildSnapshotLocked(tickNum, viewerID uint64, nextMapIDs []in
 		for _, sc := range z.Scenery {
 			snap.Scenery = append(snap.Scenery, protocol.SceneryView{ID: sc.ID, Kind: sc.Kind, Style: sc.Style, Label: sc.Label, X: sc.X, Y: sc.Y, W: sc.W, H: sc.H})
 		}
+		if len(z.TerrainZones) > 0 {
+			snap.TerrainZones = make([]protocol.ObstacleView, 0, len(z.TerrainZones))
+			for _, tz := range z.TerrainZones {
+				snap.TerrainZones = append(snap.TerrainZones, protocol.ObstacleView{ID: tz.ID, Kind: tz.Kind, Style: tz.Style, X: tz.X, Y: tz.Y, W: tz.W, H: tz.H})
+			}
+		}
 		if cursor != nil {
 			cursor.MapID = z.Meta.ID
 			cursor.MapGeoVer = z.GeoVersion
 		}
 	}
 
-	maxVisR := stance.EnemyVisionM*WeatherVisionMult(w.Match.WeatherID) + w.actorVisionBonusM(viewer)
+	maxVisR := stance.EnemyVisionM*WeatherVisionMult(w.Match.WeatherID)*actorTerrainVisionMult(z, viewer) + w.actorVisionBonusM(viewer)
 	if viewer.ClubID == 4 && w.isClubWeaponMatched(viewer) {
 		maxVisR += 7.5
 	}

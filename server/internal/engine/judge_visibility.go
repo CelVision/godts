@@ -153,7 +153,7 @@ func (w *SimWorld) canSeeActor(viewer, target *Actor) bool {
 		return false
 	}
 	stance := w.gd.CombatMath.Stances[stanceOrder[viewer.StanceIdx]]
-	r := JudgeVisionRangeM(stance.EnemyVisionM, WeatherVisionMult(w.Match.WeatherID), w.actorVisionBonusM(viewer))
+	r := JudgeVisionRangeM(stance.EnemyVisionM, WeatherVisionMult(w.Match.WeatherID)*actorTerrainVisionMult(w.zones[viewer.MapID], viewer), w.actorVisionBonusM(viewer))
 	if d2 <= r*r {
 		return true
 	}

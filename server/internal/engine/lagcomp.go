@@ -132,16 +132,21 @@ func segmentCircleHitTorus(sx, sy, dirX, dirY, segLen, cx, cy, r float64) (float
 }
 
 // segmentObstacleHitDist returns the earliest distance in [0, dist] where a directed torus
-// ray from (sx, sy) along unit vector (dirX, dirY) hits any obstacle in z.Obstacles.
+// bullet/projectile ray from (sx, sy) along unit vector (dirX, dirY) hits any bullet-blocking obstacle.
+// Low covers ("cover"), deep barrier water ("water_deep"), and open doors do NOT block bullets.
 func segmentObstacleHitDist(z *MapZone, sx, sy, dirX, dirY, dist float64) (float64, bool) {
-	if z == nil || dist <= 0 || len(z.Obstacles) == 0 {
+	if z == nil || dist <= 0 {
+		return 0, false
+	}
+	walls := z.bulletWalls()
+	if len(walls) == 0 {
 		return 0, false
 	}
 	dx := dirX * dist
 	dy := dirY * dist
 	bestT := 2.0
 	hit := false
-	for _, ob := range z.Obstacles {
+	for _, ob := range walls {
 		if t, ok := segmentHitRectDistTorus(sx, sy, dx, dy, ob, 0.0, 1.0); ok && t < bestT {
 			bestT = t
 			hit = true
@@ -153,15 +158,51 @@ func segmentObstacleHitDist(z *MapZone, sx, sy, dirX, dirY, dist float64) (float
 	return bestT * dist, true
 }
 
-// segmentBlockedByObstacle tests a directed torus ray analytically against zone obstacles via Slab intersection.
+// segmentBlockedByObstacle tests a directed torus bullet/projectile ray analytically against bullet-blocking obstacles.
+// Low covers ("cover"), deep barrier water ("water_deep"), and open doors let shots pass through.
 func segmentBlockedByObstacle(z *MapZone, sx, sy, dirX, dirY, dist float64) bool {
-	if z == nil || dist <= 0 || len(z.Obstacles) == 0 {
+	if z == nil || dist <= 0 {
+		return false
+	}
+	walls := z.bulletWalls()
+	if len(walls) == 0 {
+		return false
+	}
+	dx := dirX * dist
+	dy := dirY * dist
+	for _, ob := range walls {
+		if segmentHitsRectTorus(sx, sy, dx, dy, ob, 0.001, 0.999) {
+			return true
+		}
+	}
+	return false
+}
+
+// segmentBlockedByMoveObstacle tests whether a directed movement ray hits any move-blocking obstacle
+// (including low covers, deep pools, high containers, and closed doors; skipping open doors).
+func segmentBlockedByMoveObstacle(z *MapZone, sx, sy, dirX, dirY, dist float64) bool {
+	if z == nil || dist <= 0 || (len(z.Obstacles) == 0 && len(z.ContainerColliders) == 0 && len(z.DoorColliders) == 0 && len(z.TerrainZones) == 0) {
 		return false
 	}
 	dx := dirX * dist
 	dy := dirY * dist
 	for _, ob := range z.Obstacles {
-		if segmentHitsRectTorus(sx, sy, dx, dy, ob, 0.001, 0.999) {
+		if JudgeObstacleBlocksMove(ob) && segmentHitsRectTorus(sx, sy, dx, dy, ob, 0.001, 0.999) {
+			return true
+		}
+	}
+	for _, ob := range z.ContainerColliders {
+		if JudgeObstacleBlocksMove(ob) && segmentHitsRectTorus(sx, sy, dx, dy, ob, 0.001, 0.999) {
+			return true
+		}
+	}
+	for _, ob := range z.DoorColliders {
+		if JudgeObstacleBlocksMove(ob) && segmentHitsRectTorus(sx, sy, dx, dy, ob, 0.001, 0.999) {
+			return true
+		}
+	}
+	for _, ob := range z.TerrainZones {
+		if ob.Kind == "water_deep" && segmentHitsRectTorus(sx, sy, dx, dy, ob, 0.001, 0.999) {
 			return true
 		}
 	}

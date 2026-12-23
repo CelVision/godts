@@ -1,8 +1,9 @@
-import type { ActorView, ObstacleView, WorldSnapshot } from './types';
+import type { ActorView, ChestView, ObstacleView, WorldSnapshot } from './types';
 
 const MAP_SIZE = 90.0;
 const ACTOR_RADIUS = 0.45;
 const BASE_MOVE_SPEED = 3.0;
+const WATER_WADE_SPEED_MULT = 0.60;
 const FIXED_DT = 1 / 30;
 const MAX_PENDING_INPUTS = 90;
 
@@ -44,7 +45,20 @@ function wrapDelta(delta: number): number {
   return delta;
 }
 
-function circleHitsObstacle(cx: number, cy: number, r: number, obstacles: ObstacleView[]): boolean {
+function terrainSpeedMultAt(x: number, y: number, terrainZones?: ObstacleView[]): number {
+  if (!terrainZones || terrainZones.length === 0) return 1.0;
+  for (let i = 0; i < terrainZones.length; i++) {
+    const tz = terrainZones[i];
+    if (tz.w <= 0 || tz.h <= 0) continue;
+    if (x >= tz.x && x <= tz.x + tz.w && y >= tz.y && y <= tz.y + tz.h) {
+      return tz.kind === 'water_wadeable' ? WATER_WADE_SPEED_MULT : 1.0;
+    }
+  }
+  return 1.0;
+}
+
+function circleHitsObstacle(cx: number, cy: number, r: number, obstacles: ObstacleView[], chests?: ChestView[], terrainZones?: ObstacleView[]): boolean {
+  const r2 = r * r;
   for (const ob of obstacles) {
     const ox = ob.x + ob.w * 0.5;
     const oy = ob.y + ob.h * 0.5;
@@ -54,8 +68,42 @@ function circleHitsObstacle(cx: number, cy: number, r: number, obstacles: Obstac
     const nearY = Math.max(ob.y, Math.min(ry, ob.y + ob.h));
     const dx = rx - nearX;
     const dy = ry - nearY;
-    if (dx * dx + dy * dy < r * r) {
+    if (dx * dx + dy * dy < r2) {
       return true;
+    }
+  }
+  if (terrainZones) {
+    for (let i = 0; i < terrainZones.length; i++) {
+      const tz = terrainZones[i];
+      if (tz.kind !== 'water_deep' || tz.w <= 0 || tz.h <= 0) continue;
+      const ox = tz.x + tz.w * 0.5;
+      const oy = tz.y + tz.h * 0.5;
+      const rx = ox + wrapDelta(cx - ox);
+      const ry = oy + wrapDelta(cy - oy);
+      const nearX = Math.max(tz.x, Math.min(rx, tz.x + tz.w));
+      const nearY = Math.max(tz.y, Math.min(ry, tz.y + tz.h));
+      const dx = rx - nearX;
+      const dy = ry - nearY;
+      if (dx * dx + dy * dy < r2) {
+        return true;
+      }
+    }
+  }
+  if (chests) {
+    for (let i = 0; i < chests.length; i++) {
+      const ch = chests[i];
+      if (!ch.solid || !ch.colliderW || !ch.colliderH) continue;
+      const hw = ch.colliderW * 0.5;
+      const hh = ch.colliderH * 0.5;
+      const rx = ch.x + wrapDelta(cx - ch.x);
+      const ry = ch.y + wrapDelta(cy - ch.y);
+      const nearX = Math.max(ch.x - hw, Math.min(rx, ch.x + hw));
+      const nearY = Math.max(ch.y - hh, Math.min(ry, ch.y + hh));
+      const dx = rx - nearX;
+      const dy = ry - nearY;
+      if (dx * dx + dy * dy < r2) {
+        return true;
+      }
     }
   }
   return false;
@@ -68,6 +116,8 @@ function stepPhysics(
   moveY: number,
   speedMps: number,
   obstacles: ObstacleView[],
+  chests?: ChestView[],
+  terrainZones?: ObstacleView[],
 ): { x: number; y: number } {
   const mag = Math.hypot(moveX, moveY);
   if (mag < 1e-6 || speedMps <= 0) {
@@ -80,14 +130,14 @@ function stepPhysics(
 
   if (dx !== 0) {
     const tryX = wrapCoord(nextX + dx);
-    if (!circleHitsObstacle(tryX, nextY, ACTOR_RADIUS, obstacles)) {
+    if (!circleHitsObstacle(tryX, nextY, ACTOR_RADIUS, obstacles, chests, terrainZones)) {
       nextX = tryX;
-    } else if (!circleHitsObstacle(nextX, nextY, ACTOR_RADIUS, obstacles)) {
+    } else if (!circleHitsObstacle(nextX, nextY, ACTOR_RADIUS, obstacles, chests, terrainZones)) {
       let lo = 0;
       let hi = 1;
       for (let i = 0; i < 5; i++) {
         const mid = (lo + hi) * 0.5;
-        if (!circleHitsObstacle(wrapCoord(nextX + dx * mid), nextY, ACTOR_RADIUS, obstacles)) {
+        if (!circleHitsObstacle(wrapCoord(nextX + dx * mid), nextY, ACTOR_RADIUS, obstacles, chests, terrainZones)) {
           lo = mid;
         } else {
           hi = mid;
@@ -98,14 +148,14 @@ function stepPhysics(
   }
   if (dy !== 0) {
     const tryY = wrapCoord(nextY + dy);
-    if (!circleHitsObstacle(nextX, tryY, ACTOR_RADIUS, obstacles)) {
+    if (!circleHitsObstacle(nextX, tryY, ACTOR_RADIUS, obstacles, chests, terrainZones)) {
       nextY = tryY;
-    } else if (!circleHitsObstacle(nextX, nextY, ACTOR_RADIUS, obstacles)) {
+    } else if (!circleHitsObstacle(nextX, nextY, ACTOR_RADIUS, obstacles, chests, terrainZones)) {
       let lo = 0;
       let hi = 1;
       for (let i = 0; i < 5; i++) {
         const mid = (lo + hi) * 0.5;
-        if (!circleHitsObstacle(nextX, wrapCoord(nextY + dy * mid), ACTOR_RADIUS, obstacles)) {
+        if (!circleHitsObstacle(nextX, wrapCoord(nextY + dy * mid), ACTOR_RADIUS, obstacles, chests, terrainZones)) {
           lo = mid;
         } else {
           hi = mid;
@@ -257,8 +307,8 @@ export class ClientPredictor {
       entry.phaseLeft,
       entry.phaseWindupPct,
       entry.speedMps,
-    );
-    const next = stepPhysics(this.predX, this.predY, moveX, moveY, spd, snap.obstacles ?? []);
+    ) * terrainSpeedMultAt(this.predX, this.predY, snap.terrainZones);
+    const next = stepPhysics(this.predX, this.predY, moveX, moveY, spd, snap.obstacles ?? [], snap.chests, snap.terrainZones);
     this.predX = next.x;
     this.predY = next.y;
   }
@@ -314,6 +364,8 @@ export class ClientPredictor {
     const authPhaseWindupPct = authSelf.phaseWindupPct ?? 0;
     const authSpeedMps = authSelf.speedMps ?? 0;
     const obstacles = snap.obstacles ?? [];
+    const chests = snap.chests;
+    const terrainZones = snap.terrainZones;
     for (const p of this.pending) {
       if (!p.canPredictMove) continue;
       const spd = computePredictSpeedFromFlags(
@@ -329,8 +381,8 @@ export class ClientPredictor {
         authPhaseLeft,
         authPhaseWindupPct,
         authSpeedMps,
-      );
-      const next = stepPhysics(rx, ry, p.moveX, p.moveY, spd, obstacles);
+      ) * terrainSpeedMultAt(rx, ry, terrainZones);
+      const next = stepPhysics(rx, ry, p.moveX, p.moveY, spd, obstacles, chests, terrainZones);
       rx = next.x;
       ry = next.y;
       if (remFireSlow > 0) remFireSlow = Math.max(0, remFireSlow - FIXED_DT);

@@ -448,12 +448,8 @@ export async function loadArenaTextures(): Promise<SpriteRegistry> {
   };
 
   const [
-    ground,
-    crate,
     chest,
     corpse,
-    bushH,
-    bushV,
     vfxExpFire,
     vfxExpRing,
     vfxSplash,
@@ -467,36 +463,6 @@ export async function loadArenaTextures(): Promise<SpriteRegistry> {
     retMelee,
     retWd,
     retWf,
-    gDaisy,
-    gSchool,
-    gShrine,
-    gScifi,
-    gSnow,
-    gGrave,
-    cDaisy,
-    cSchool,
-    cShrine,
-    cScifi,
-    cSnow,
-    cGrave,
-    wUrban,
-    wShrine,
-    wScifi,
-    wRuin,
-    pilMoonless,
-    pilShrine,
-    pilGrave,
-    pilStone,
-    fWood,
-    fTile,
-    fMetal,
-    fWater,
-    pTorii,
-    pFountain,
-    pTreeForest,
-    pTreeSakura,
-    pTreeSnow,
-    pRunic,
     wMistPuff,
     wCloudEdge,
     wSunbeam,
@@ -506,12 +472,8 @@ export async function loadArenaTextures(): Promise<SpriteRegistry> {
     wOrbGlow,
     ...iconTexList
   ] = await Promise.all([
-    tryLoad('/assets/ground_moonless.png'),
-    tryLoad('/assets/prop_cover_crate.png'),
     tryLoad('/assets/prop_chest_supply.png'),
     tryLoad('/assets/props/prop_corpse.png', true),
-    tryLoad('/assets/props/grass_bush_patch.png'),
-    tryLoad('/assets/props/grass_bush_patch_v.png'),
     tryLoad('/assets/vfx/vfx_explosion_fire.png'),
     tryLoad('/assets/vfx/vfx_explosion_ring.png'),
     tryLoad('/assets/vfx/vfx_splash_burst.png'),
@@ -525,36 +487,6 @@ export async function loadArenaTextures(): Promise<SpriteRegistry> {
     tryLoad('/assets/ui/cursors/reticle_melee.png'),
     tryLoad('/assets/ui/cursors/reticle_wd.png'),
     tryLoad('/assets/ui/cursors/reticle_wf.png'),
-    tryLoad('/assets/tiles/ground_daisy_forest.png'),
-    tryLoad('/assets/tiles/ground_school_urban.png'),
-    tryLoad('/assets/tiles/ground_shrine_eastern.png'),
-    tryLoad('/assets/tiles/ground_scifi_facility.png'),
-    tryLoad('/assets/tiles/ground_snow_frost.png'),
-    tryLoad('/assets/tiles/ground_wasteland_grave.png'),
-    tryLoad('/assets/props/cover_forest_stone.png'),
-    tryLoad('/assets/props/cover_school_desk.png'),
-    tryLoad('/assets/props/cover_shrine_pillar.png'),
-    tryLoad('/assets/props/cover_scifi_unit.png'),
-    tryLoad('/assets/props/cover_snow_bench.png'),
-    tryLoad('/assets/props/cover_grave_monolith.png'),
-    tryLoad('/assets/props/wall_urban.png'),
-    tryLoad('/assets/props/wall_shrine.png'),
-    tryLoad('/assets/props/wall_scifi.png'),
-    tryLoad('/assets/props/wall_ruin.png'),
-    tryLoad('/assets/props/pillar_moonless.png'),
-    tryLoad('/assets/props/pillar_shrine.png'),
-    tryLoad('/assets/props/pillar_grave.png'),
-    tryLoad('/assets/props/pillar_stone.png'),
-    tryLoad('/assets/tiles/floor_wood_interior.png'),
-    tryLoad('/assets/tiles/floor_tile_interior.png'),
-    tryLoad('/assets/tiles/floor_metal_interior.png'),
-    tryLoad('/assets/tiles/water_pond_tile.png'),
-    tryLoad('/assets/props/prop_torii_gate.png'),
-    tryLoad('/assets/props/prop_fountain_plaza.png'),
-    tryLoad('/assets/props/prop_tree_canopy.png'),
-    tryLoad('/assets/props/prop_tree_sakura.png'),
-    tryLoad('/assets/props/prop_tree_snow_pine.png'),
-    tryLoad('/assets/props/prop_runic_circle.png'),
     tryLoad('/assets/vfx/weather_mist_puff.png'),
     tryLoad('/assets/vfx/weather_cloud_edge.png'),
     tryLoad('/assets/vfx/weather_sunbeam.png'),
@@ -565,12 +497,8 @@ export async function loadArenaTextures(): Promise<SpriteRegistry> {
     ...ITEM_ICON_KEYS.map((k) => tryLoad(`/assets/items/${k}.png`, false)),
   ]);
 
-  reg.groundMoonless = ground;
-  reg.coverCrate = crate;
   reg.chestSupply = chest;
   reg.propCorpse = corpse;
-  reg.grassBushPatch = bushH;
-  reg.grassBushPatchV = bushV;
   reg.vfxExplosionFire = vfxExpFire;
   reg.vfxExplosionRing = vfxExpRing;
   reg.vfxSplashBurst = vfxSplash;
@@ -595,44 +523,6 @@ export async function loadArenaTextures(): Promise<SpriteRegistry> {
     const tex = iconTexList[idx];
     if (tex) reg.itemIcons[k] = tex;
   });
-
-  if (ground) reg.biomeGrounds.moonless = ground;
-  if (gDaisy) reg.biomeGrounds.daisy_forest = gDaisy;
-  if (gSchool) reg.biomeGrounds.school_urban = gSchool;
-  if (gShrine) reg.biomeGrounds.shrine_eastern = gShrine;
-  if (gScifi) reg.biomeGrounds.scifi_facility = gScifi;
-  if (gSnow) reg.biomeGrounds.snow_frost = gSnow;
-  if (gGrave) reg.biomeGrounds.wasteland_grave = gGrave;
-
-  if (crate) reg.biomeCovers.moonless = crate;
-  if (cDaisy) reg.biomeCovers.daisy_forest = cDaisy;
-  if (cSchool) reg.biomeCovers.school_urban = cSchool;
-  if (cShrine) reg.biomeCovers.shrine_eastern = cShrine;
-  if (cScifi) reg.biomeCovers.scifi_facility = cScifi;
-  if (cSnow) reg.biomeCovers.snow_frost = cSnow;
-  if (cGrave) reg.biomeCovers.wasteland_grave = cGrave;
-
-  if (wUrban) reg.archWalls.urban = wUrban;
-  if (wShrine) reg.archWalls.shrine = wShrine;
-  if (wScifi) reg.archWalls.scifi = wScifi;
-  if (wRuin) reg.archWalls.ruin = wRuin;
-
-  if (pilMoonless) reg.archPillars.moonless = pilMoonless;
-  if (pilShrine) reg.archPillars.shrine = pilShrine;
-  if (pilGrave) reg.archPillars.grave = pilGrave;
-  if (pilStone) reg.archPillars.stone = pilStone;
-
-  if (fWood) reg.archFloors.wood = fWood;
-  if (fTile) reg.archFloors.tile = fTile;
-  if (fMetal) reg.archFloors.metal = fMetal;
-  if (fWater) reg.archFloors.water = fWater;
-
-  if (pTorii) reg.archProps.torii = pTorii;
-  if (pFountain) reg.archProps.fountain = pFountain;
-  if (pTreeForest) reg.archProps.tree_forest = pTreeForest;
-  if (pTreeSakura) reg.archProps.tree_sakura = pTreeSakura;
-  if (pTreeSnow) reg.archProps.tree_snow = pTreeSnow;
-  if (pRunic) reg.archProps.runic_circle = pRunic;
 
   return reg;
 }

@@ -128,3 +128,157 @@ type DevItemDeleteConflictResponse struct {
 	Error     string                `json:"error"`
 	WhereUsed []config.ItemUsageRef `json:"whereUsed"`
 }
+
+// DevInspectMapSummary summarizes one MapTemplate for GET /api/dev/inspect/maps.
+type DevInspectMapSummary struct {
+	TemplateID      string  `json:"templateId"`
+	SlotID          int     `json:"slotId"`
+	BranchID        int     `json:"branchId"`
+	Name            string  `json:"name"`
+	BiomeID         string  `json:"biomeId"`
+	IsIndoor        bool    `json:"isIndoor"`
+	WeatherExposure float64 `json:"weatherExposure"`
+	LiveInRoom      bool    `json:"liveInRoom"`
+	Obstacles       int     `json:"obstacles"`
+	BakedWalls      int     `json:"bakedWalls"`
+	TerrainZones    int     `json:"terrainZones"`
+	Containers      int     `json:"containers"`
+	Doors           int     `json:"doors"`
+	Devices         int     `json:"devices"`
+	IssueCount      int     `json:"issueCount"`
+}
+
+// DevInspectMapsResponse serves GET /api/dev/inspect/maps.
+type DevInspectMapsResponse struct {
+	RoomID string                 `json:"roomId"`
+	Maps   []DevInspectMapSummary `json:"maps"`
+}
+
+// DevInspectAuditIssue reports one concrete structural anomaly on a map zone.
+type DevInspectAuditIssue struct {
+	Severity string  `json:"severity"`
+	Code     string  `json:"code"`
+	EntityID string  `json:"entityId,omitempty"`
+	Message  string  `json:"message"`
+	X        float64 `json:"x"`
+	Y        float64 `json:"y"`
+}
+
+// DevInspectAuditSummary aggregates entity counts and audit issues for an inspected map.
+type DevInspectAuditSummary struct {
+	Walls        int                    `json:"walls"`
+	BakedWalls   int                    `json:"bakedWalls"`
+	Covers       int                    `json:"covers"`
+	Pillars      int                    `json:"pillars"`
+	Trees        int                    `json:"trees"`
+	Bushes       int                    `json:"bushes"`
+	Canopies     int                    `json:"canopies"`
+	TerrainZones int                    `json:"terrainZones"`
+	Containers   int                    `json:"containers"`
+	Doors        int                    `json:"doors"`
+	Devices      int                    `json:"devices"`
+	GroundItems  int                    `json:"groundItems"`
+	HiddenItems  int                    `json:"hiddenItems"`
+	NPCs         int                    `json:"npcs"`
+	Issues       []DevInspectAuditIssue `json:"issues"`
+}
+
+// DevInspectMapResponse serves GET /api/dev/inspect/map/{templateId}.
+type DevInspectMapResponse struct {
+	RoomID          string                 `json:"roomId"`
+	Template        *config.MapTemplate    `json:"template"`
+	Snapshot        WorldSnapshot          `json:"snapshot"`
+	Audit           DevInspectAuditSummary `json:"audit"`
+	HasSavedClean   bool                   `json:"hasSavedClean"`
+	HasSavedOverlay bool                   `json:"hasSavedOverlay"`
+}
+
+// DevInspectScreenshotRequest carries a rendered PNG data URL for POST /api/dev/inspect/map/{templateId}/screenshot.
+type DevInspectScreenshotRequest struct {
+	Variant string `json:"variant"`
+	DataURL string `json:"dataUrl"`
+}
+
+// DevInspectScreenshotResponse confirms persistence of an inspection PNG screenshot.
+type DevInspectScreenshotResponse struct {
+	OK         bool   `json:"ok"`
+	TemplateID string `json:"templateId"`
+	Variant    string `json:"variant"`
+	Path       string `json:"path"`
+	Bytes      int    `json:"bytes"`
+}
+
+// DevRoomShellsListResponse serves GET /api/dev/room-shells.
+type DevRoomShellsListResponse struct {
+	Shells []config.RoomShellDef `json:"shells"`
+}
+
+// DevRoomShellSaveResponse serves PUT /api/dev/room-shells/{shellId}.
+type DevRoomShellSaveResponse struct {
+	OK      bool                 `json:"ok"`
+	ShellID string               `json:"shellId"`
+	Shell   *config.RoomShellDef `json:"shell"`
+}
+
+// DevRoomShellDeleteResponse serves DELETE /api/dev/room-shells/{shellId}.
+type DevRoomShellDeleteResponse struct {
+	Deleted string `json:"deleted"`
+}
+
+// DevRoomShellDeleteConflictResponse serves 409 responses on DELETE /api/dev/room-shells/{shellId}.
+type DevRoomShellDeleteConflictResponse struct {
+	Error        string   `json:"error"`
+	ReferencedBy []string `json:"referencedBy"`
+}
+
+// DevAssetEntry describes one selectable runtime PNG asset under webDir/assets/<category>/.
+type DevAssetEntry struct {
+	Path      string `json:"path"`
+	Category  string `json:"category"`
+	Name      string `json:"name"`
+	SizeBytes int64  `json:"sizeBytes"`
+}
+
+// DevPrefabAtomSummary summarizes one L1 prefab atom for GET /api/dev/prefabs.
+type DevPrefabAtomSummary struct {
+	AtomID   string  `json:"atomId"`
+	Name     string  `json:"name"`
+	Category string  `json:"category"`
+	WorldW   float64 `json:"worldW"`
+	WorldH   float64 `json:"worldH"`
+	Layer    string  `json:"layer,omitempty"`
+	Asset    string  `json:"asset,omitempty"`
+}
+
+// DevPrefabRoomSummary summarizes one L2 prefab room for GET /api/dev/prefabs.
+type DevPrefabRoomSummary struct {
+	RoomID string  `json:"roomId"`
+	Name   string  `json:"name"`
+	GridW  float64 `json:"gridW"`
+	GridH  float64 `json:"gridH"`
+	Parts  int     `json:"parts"`
+}
+
+// DevPrefabBuildingSummary summarizes one L3 prefab building for GET /api/dev/prefabs.
+type DevPrefabBuildingSummary struct {
+	BuildingID  string  `json:"buildingId"`
+	Name        string  `json:"name"`
+	WorldW      float64 `json:"worldW"`
+	WorldH      float64 `json:"worldH"`
+	Rooms       int     `json:"rooms"`
+	SkinEnabled bool    `json:"skinEnabled,omitempty"`
+	SkinAsset   string  `json:"skinAsset,omitempty"`
+	IoUScore    float64 `json:"iouScore,omitempty"`
+}
+
+// DevPrefabsResponse serves GET /api/dev/prefabs.
+type DevPrefabsResponse struct {
+	Atoms     []DevPrefabAtomSummary     `json:"atoms"`
+	Rooms     []DevPrefabRoomSummary     `json:"rooms"`
+	Buildings []DevPrefabBuildingSummary `json:"buildings"`
+}
+
+// DevAssetsListResponse serves GET /api/dev/assets/list.
+type DevAssetsListResponse struct {
+	Assets []DevAssetEntry `json:"assets"`
+}

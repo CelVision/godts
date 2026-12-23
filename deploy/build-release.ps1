@@ -68,6 +68,13 @@ foreach ($f in @('install-vm.sh', 'dts2d.service', 'dts2d.env.example', 'Caddyfi
     [System.IO.File]::WriteAllText($dst, $content, (New-Object System.Text.UTF8Encoding($false)))
 }
 
+# Explicit guard: guarantee legacy/ archive is never bundled into the production release package.
+$legacyHits = @(Get-ChildItem $StagingDir -Recurse -Force | Where-Object { $_.FullName -match '([\\/])legacy([\\/]|$)' })
+if ($legacyHits.Count -gt 0) {
+    throw ("Legacy path leaked into release staging dir: " + $legacyHits[0].FullName)
+}
+Write-Host 'Verified release staging dir excludes legacy/ (0 legacy entries).' -ForegroundColor Green
+
 Write-Host '[4/4] Packing dts2d-linux-amd64.tar.gz...' -ForegroundColor Cyan
 if (Test-Path $TarballPath) {
     Remove-Item -Force $TarballPath

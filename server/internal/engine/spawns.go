@@ -189,7 +189,7 @@ func (w *SimWorld) findSafeLootSpawn(z *MapZone) (float64, float64) {
 	})
 
 	isValidSpot := func(x, y float64) (bool, float64) {
-		if circleHitsAnyObstacle(z, x, y, 0.75) {
+		if circleHitsAnyObstacle(z, x, y, 0.75) || pointNearNoSpawnTerrain(z, x, y, 1.2) || JudgeSpawnBlockedByZone(z.ZoneRegions, x, y, false) {
 			return false, 0
 		}
 		for _, tr := range z.Traps {
@@ -243,14 +243,14 @@ func (w *SimWorld) findSafeLootSpawn(z *MapZone) (float64, float64) {
 	if bestDistSq >= 0 {
 		return bestX, bestY
 	}
-	for attempt := 0; attempt < 24; attempt++ {
+	for attempt := 0; attempt < 64; attempt++ {
 		x := 6.0 + w.rng.Float64()*(MapSize-12.0)
 		y := 6.0 + w.rng.Float64()*(MapSize-12.0)
-		if !circleHitsAnyObstacle(z, x, y, 0.75) {
+		if !circleHitsAnyObstacle(z, x, y, 0.75) && !pointNearNoSpawnTerrain(z, x, y, 1.0) && !JudgeSpawnBlockedByZone(z.ZoneRegions, x, y, false) {
 			return x, y
 		}
 	}
-	return 12 + w.rng.Float64()*(MapSize-24), 12 + w.rng.Float64()*(MapSize-24)
+	return MapCenter, MapCenter
 }
 
 func (w *SimWorld) findSafeSmallChestPos(z *MapZone) (float64, float64) {
@@ -304,7 +304,7 @@ func (w *SimWorld) findSafeSmallChestPos(z *MapZone) (float64, float64) {
 		for attempt := 0; attempt < 12; attempt++ {
 			x := x0 + w.rng.Float64()*cellSize
 			y := y0 + w.rng.Float64()*cellSize
-			if circleHitsAnyObstacle(z, x, y, 1.4) || TorusDistSq(x, y, MapCenter, MapCenter, MapSize) < 5.5*5.5 {
+			if circleHitsAnyObstacle(z, x, y, 1.4) || pointNearNoSpawnTerrain(z, x, y, 1.4) || JudgeSmallChestBlockedByZone(z.ZoneRegions, x, y) || TorusDistSq(x, y, MapCenter, MapCenter, MapSize) < 5.5*5.5 {
 				continue
 			}
 			minSq := 1e12
@@ -326,17 +326,17 @@ func (w *SimWorld) findSafeSmallChestPos(z *MapZone) (float64, float64) {
 		return bestX, bestY
 	}
 	// Fallback relaxed clearance (5.5m)
-	for attempt := 0; attempt < 24; attempt++ {
+	for attempt := 0; attempt < 48; attempt++ {
 		x := 6.0 + w.rng.Float64()*(MapSize-12.0)
 		y := 6.0 + w.rng.Float64()*(MapSize-12.0)
-		if !circleHitsAnyObstacle(z, x, y, 1.2) && TorusDistSq(x, y, MapCenter, MapCenter, MapSize) >= 5.0*5.0 {
+		if !circleHitsAnyObstacle(z, x, y, 1.2) && !pointNearNoSpawnTerrain(z, x, y, 1.2) && !JudgeSmallChestBlockedByZone(z.ZoneRegions, x, y) && TorusDistSq(x, y, MapCenter, MapCenter, MapSize) >= 5.0*5.0 {
 			return x, y
 		}
 	}
 	if bestMinSq >= 0 {
 		return bestX, bestY
 	}
-	return 15 + w.rng.Float64()*(MapSize-30), 15 + w.rng.Float64()*(MapSize-30)
+	return MapCenter, MapCenter
 }
 
 // findSafeTrapSpawn places natural map traps exclusively in areas free of supplies, chests, and obstacles.
@@ -348,7 +348,7 @@ func (w *SimWorld) findSafeTrapSpawn(z *MapZone) (float64, float64) {
 	for attempt := 0; attempt < 64; attempt++ {
 		x := 3.5 + w.rng.Float64()*(MapSize-7.0)
 		y := 3.5 + w.rng.Float64()*(MapSize-7.0)
-		if circleHitsAnyObstacle(z, x, y, 0.8) {
+		if circleHitsAnyObstacle(z, x, y, 0.8) || pointNearNoSpawnTerrain(z, x, y, 0.9) || JudgeSpawnBlockedByZone(z.ZoneRegions, x, y, true) {
 			continue
 		}
 		blocked := false
@@ -379,7 +379,7 @@ func (w *SimWorld) findSafeTrapSpawn(z *MapZone) (float64, float64) {
 	for attempt := 0; attempt < 24; attempt++ {
 		x := 4.0 + w.rng.Float64()*(MapSize-8.0)
 		y := 4.0 + w.rng.Float64()*(MapSize-8.0)
-		if !circleHitsAnyObstacle(z, x, y, 0.7) {
+		if !circleHitsAnyObstacle(z, x, y, 0.7) && !pointNearNoSpawnTerrain(z, x, y, 0.8) && !JudgeSpawnBlockedByZone(z.ZoneRegions, x, y, true) {
 			return x, y
 		}
 	}
@@ -438,6 +438,7 @@ func (w *SimWorld) spawnStageLootAndTrapsLocked(stage int) {
 	mapRareByMap := make(map[int][]config.ItemSpec, len(w.zoneOrder))
 	mapRegularByMap := make(map[int][]config.ItemSpec, len(w.zoneOrder))
 	groundAnchorByMap := make(map[int][]config.ItemSpec)
+	hiddenAnchorByMap := make(map[int][]config.ItemSpec)
 
 	enqueueMapFixedItem := func(mid int, sp config.MapItemSpawn) {
 		cnt := sp.Count
@@ -462,6 +463,8 @@ func (w *SimWorld) spawnStageLootAndTrapsLocked(stage int) {
 				continue
 			}
 			switch classifyMapSpawnTier(sp) {
+			case "ground_hidden":
+				hiddenAnchorByMap[mid] = append(hiddenAnchorByMap[mid], itCopy)
 			case "ground_forced":
 				groundAnchorByMap[mid] = append(groundAnchorByMap[mid], itCopy)
 			case "large_chest":
@@ -472,8 +475,14 @@ func (w *SimWorld) spawnStageLootAndTrapsLocked(stage int) {
 		}
 	}
 
-	// 1. Collect per-map fixed items directly from the bound MapTemplate (no cross-branch fallback when templates are loaded).
+	// 0. Broadcast-driven dormant awakening & authored multi-pool allocation (L1/L2).
+	handledAuthored := w.awakenDormantContainersAndRunPoolsLocked(stage)
+
+	// 1. Collect per-map fixed items directly from the bound MapTemplate (smooth migration onto chest_rare / chest_supply).
 	for _, mid := range w.zoneOrder {
+		if handledAuthored[mid] {
+			continue
+		}
 		z := w.zones[mid]
 		if z == nil || (stage > 0 && mid != 0 && z.Meta.Restricted) {
 			continue
@@ -515,6 +524,9 @@ func (w *SimWorld) spawnStageLootAndTrapsLocked(stage int) {
 		}
 	}
 	for _, mid := range w.zoneOrder {
+		if handledAuthored[mid] {
+			continue
+		}
 		z := w.zones[mid]
 		if z == nil || (stage > 0 && mid != 0 && z.Meta.Restricted) {
 			continue
@@ -524,29 +536,37 @@ func (w *SimWorld) spawnStageLootAndTrapsLocked(stage int) {
 			lx, ly := w.findSafeLootSpawn(z)
 			w.addGroundItemLocked(z, &GroundItem{ID: w.allocID(), Item: it, X: lx, Y: ly, Tier: "ground"})
 		}
+		for _, it := range hiddenAnchorByMap[mid] {
+			lx, ly := w.findHiddenLootSpawnLocked(z, it)
+			w.addGroundItemLocked(z, &GroundItem{ID: w.allocID(), Item: it, X: lx, Y: ly, Tier: "ground_hidden"})
+		}
 
 		var largeChests []*Chest
 		for _, ch := range z.Chests {
-			if ch.Tier == "large" && !ch.Opened && len(ch.Items) < maxLargeChestSlots {
+			if ch.Tier == "large" && !ch.Opened && !ch.Dormant && len(ch.Items) < maxLargeChestSlots {
 				largeChests = append(largeChests, ch)
 			}
 		}
 		rareList := mapRareByMap[mid]
 		if stage > 0 && len(largeChests) == 0 && len(rareList) >= 3 {
 			lx, ly := w.findSafeSmallChestPos(z)
-			lc := &Chest{ID: w.allocID(), Tier: "large", X: lx, Y: ly}
+			lc := w.newChestFromPrefabLocked("chest_rare", "large", lx, ly, nil)
 			z.Chests = append(z.Chests, lc)
 			largeChests = append(largeChests, lc)
 		}
-		for i, it := range rareList {
-			if len(largeChests) > 0 {
-				target := largeChests[i%len(largeChests)]
-				if len(target.Items) < maxLargeChestSlots {
-					addStackedChestItem(target, it)
-					continue
-				}
+
+		largeCaps := make([]int, len(largeChests))
+		for i, lc := range largeChests {
+			largeCaps[i] = remainingChestCapacity(lc)
+		}
+		priRare, _, overflowRare := AllocateDeckToContainers(rareList, largeCaps, nil)
+		for i, items := range priRare {
+			for _, it := range items {
+				addStackedChestItem(largeChests[i], it)
 			}
-			mapRegularByMap[mid] = append(mapRegularByMap[mid], it)
+		}
+		if len(overflowRare) > 0 {
+			mapRegularByMap[mid] = append(mapRegularByMap[mid], overflowRare...)
 		}
 		if stage == 0 && len(highFallbackPool) > 0 {
 			for ci, lc := range largeChests {
@@ -561,40 +581,76 @@ func (w *SimWorld) spawnStageLootAndTrapsLocked(stage int) {
 		if len(regList) == 0 {
 			continue
 		}
-		wantChests := len(regList) / 8
-		if stage == 0 {
-			if wantChests < 2 {
-				wantChests = 2
-			}
-			if wantChests > 12 {
-				wantChests = 12
-			}
-		} else {
-			if wantChests < 1 {
-				wantChests = 1
-			}
-			if wantChests > 4 {
-				wantChests = 4
+		var smallChests []*Chest
+		var smallCaps []int
+		// First reuse existing authored small/regular containers on the template so opening them yields real loot.
+		for _, ch := range z.Chests {
+			if ch != nil && ch.Tier != "large" && !ch.Opened && !ch.Dormant {
+				if rem := remainingChestCapacity(ch); rem > 0 {
+					smallChests = append(smallChests, ch)
+					smallCaps = append(smallCaps, rem)
+				}
 			}
 		}
-		if wantChests > len(regList) {
-			wantChests = len(regList)
+		if len(smallChests) == 0 {
+			wantChests := len(regList) / 8
+			if stage == 0 {
+				if wantChests < 2 {
+					wantChests = 2
+				}
+				if wantChests > 12 {
+					wantChests = 12
+				}
+			} else {
+				if wantChests < 1 {
+					wantChests = 1
+				}
+				if wantChests > 4 {
+					wantChests = 4
+				}
+			}
+			if wantChests > len(regList) {
+				wantChests = len(regList)
+			}
+			smallChests = make([]*Chest, 0, wantChests)
+			smallCaps = make([]int, 0, wantChests)
+			perSmallCap := 8
+			if needed := (len(regList) + wantChests - 1) / wantChests; needed > perSmallCap {
+				perSmallCap = needed
+			}
+			for ci := 0; ci < wantChests; ci++ {
+				sx, sy := w.findSafeSmallChestPos(z)
+				sc := w.newChestFromPrefabLocked("chest_supply", "small", sx, sy, nil)
+				if sc.Capacity < perSmallCap {
+					sc.Capacity = perSmallCap
+				}
+				z.Chests = append(z.Chests, sc)
+				smallChests = append(smallChests, sc)
+				smallCaps = append(smallCaps, sc.Capacity)
+			}
 		}
-
-		smallChests := make([]*Chest, 0, wantChests)
-		for ci := 0; ci < wantChests; ci++ {
+		smallAlloc, _, groundSmallOv := AllocateDeckToContainers(regList, smallCaps, nil)
+		for i, items := range smallAlloc {
+			for _, it := range items {
+				addStackedChestItem(smallChests[i], it)
+			}
+		}
+		// Overflow beyond authored container capacities spills into extra chest_supply containers so map-fixed loot stays in chests.
+		for len(groundSmallOv) > 0 {
 			sx, sy := w.findSafeSmallChestPos(z)
-			sc := &Chest{
-				ID:   w.allocID(),
-				Tier: "small",
-				X:    sx,
-				Y:    sy,
+			sc := w.newChestFromPrefabLocked("chest_supply", "small", sx, sy, nil)
+			take := sc.Capacity
+			if take <= 0 {
+				take = 8
 			}
+			if take > len(groundSmallOv) {
+				take = len(groundSmallOv)
+			}
+			for _, it := range groundSmallOv[:take] {
+				addStackedChestItem(sc, it)
+			}
+			groundSmallOv = groundSmallOv[take:]
 			z.Chests = append(z.Chests, sc)
-			smallChests = append(smallChests, sc)
-		}
-		for i, it := range regList {
-			addStackedChestItem(smallChests[i%len(smallChests)], it)
 		}
 	}
 
@@ -682,6 +738,7 @@ func (w *SimWorld) spawnStageLootAndTrapsLocked(stage int) {
 					break
 				}
 			}
+			allGlobal = w.packGlobalRandomContainersLocked(dropPool, allGlobal)
 			for i, itCopy := range allGlobal {
 				rz := dropPool[i%len(dropPool)]
 				lx, ly := w.findSafeLootSpawn(rz)
@@ -761,7 +818,7 @@ func (w *SimWorld) FindOpenActorSpawn(z *MapZone) (float64, float64) {
 	for attempt := 0; attempt < 48; attempt++ {
 		x := 6.0 + w.rng.Float64()*(MapSize-12.0)
 		y := 6.0 + w.rng.Float64()*(MapSize-12.0)
-		if circleHitsAnyObstacle(z, x, y, ActorRadius+0.3) {
+		if circleHitsAnyObstacle(z, x, y, ActorRadius+0.3) || pointNearNoSpawnTerrain(z, x, y, 0.6) || JudgeNpcForbidden(z.ZoneRegions, x, y) {
 			continue
 		}
 		trapNear := false

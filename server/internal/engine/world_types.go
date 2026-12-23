@@ -2,6 +2,7 @@ package engine
 
 import (
 	"math/rand"
+	"strconv"
 	"sync"
 	"sync/atomic"
 
@@ -162,6 +163,12 @@ type Actor struct {
 	ReloadLeft     float64
 	ReloadAmmoSlot int
 
+	ChannelChestID  uint64
+	ChannelLeftSec  float64
+	ChannelTotalSec float64
+	ChannelStartX   float64
+	ChannelStartY   float64
+
 	WasHoldingAttack bool
 	IsAimingThrow    bool
 	AimDistM         float64
@@ -250,11 +257,30 @@ type GroundItem struct {
 }
 
 type Chest struct {
-	ID     uint64
-	Tier   string // "large" | "small"
-	X, Y   float64
-	Opened bool
-	Items  []config.ItemSpec
+	ID             uint64
+	InstanceID     string
+	ContainerID    string
+	Tier           string // "large" | "small" (legacy fallback)
+	Label          string
+	Verb           string
+	PrefabID       string
+	InteractScript string // "instant_free" | "instant_sp" | "channel_noisy" | "locked_key"
+	SPCost         int
+	Capacity       int
+	SearchSec      float64
+	NoiseRadiusM   float64
+	Locked         bool
+	UnlockKey      string
+	Dormant        bool
+	UnlockStage    int
+	Restockable    bool
+	PoolRef        string
+	PoolTags       []string
+	Scope          string // "exclusive" | "global_random"
+	Collider       *config.ContainerCollider
+	X, Y           float64
+	Opened         bool
+	Items          []config.ItemSpec
 }
 
 type Corpse struct {
@@ -380,6 +406,38 @@ type SoundPing struct {
 	TTL  float64
 }
 
+// DoorRuntime tracks a live switchable blast, iron, or glass door inside a MapZone.
+type DoorRuntime struct {
+	ID              string
+	DeviceID        string
+	PrefabID        string
+	DeviceKind      string // "door_blast" | "door_iron" | "door_glass"
+	Label           string
+	GroupTag        string
+	X, Y, W, H      float64
+	InteractRadiusM float64
+	Open            bool
+	Locked          bool
+	UnlockKey       string
+}
+
+// DeviceRuntime tracks an interactive landmark device, button, terminal, trap, or defense node inside a MapZone.
+type DeviceRuntime struct {
+	ID              string
+	DeviceID        string
+	PrefabID        string
+	DeviceKind      string
+	Label           string
+	Verb            string
+	GroupTag        string
+	State           string // "idle" | "active" | "triggered" | "armed"
+	X, Y, W, H      float64
+	InteractRadiusM float64
+	CooldownS       float64
+	NextReadySec    float64
+	UnlockKey       string
+}
+
 // MapZone isolates physics, chests, ground loot, traps, projectiles, mines, and grid per map ID.
 type MapZone struct {
 	Meta                ActiveMapMeta
@@ -390,6 +448,8 @@ type MapZone struct {
 	gridPopulated       bool
 	GeoVersion          uint64
 	VisionWalls         []config.RectObstacle
+	BulletWalls         []config.RectObstacle
+	BlastWalls          []config.RectObstacle
 	visionWallsReady    bool
 	visionWallsGeoVer   uint64
 	visionWallsSrcPtr   *config.RectObstacle
@@ -397,6 +457,13 @@ type MapZone struct {
 	navGrid             []uint8
 	navGeoVer           uint64
 	Obstacles           []config.RectObstacle
+	TerrainZones        []config.RectObstacle
+	ZoneRegions         []config.ZoneRegion
+	LastEventSec        float64
+	ContainerColliders  []config.RectObstacle
+	DoorColliders       []config.RectObstacle
+	Doors               []*DoorRuntime
+	Devices             []*DeviceRuntime
 	Bushes              []config.RectObstacle
 	Scenery             []config.SceneryProp
 	ChestAnchors        []config.Vec2
@@ -415,18 +482,69 @@ type MapZone struct {
 	Hazards             []GroundHazard
 }
 
-// RebuildStaticCaches extracts vision/blast walls from z.Obstacles and bumps GeoVersion.
+// RebuildStaticCaches extracts vision/bullet/blast blockers, container colliders, and door colliders, and bumps GeoVersion.
 func (z *MapZone) RebuildStaticCaches() {
 	if z == nil {
 		return
 	}
-	walls := z.VisionWalls[:0]
-	for _, ob := range z.Obstacles {
-		if obstacleBlocksVision(ob) {
-			walls = append(walls, ob)
+	vWalls := z.VisionWalls[:0]
+	bWalls := z.BulletWalls[:0]
+	blWalls := z.BlastWalls[:0]
+	appendIfBlock := func(ob config.RectObstacle) {
+		if JudgeObstacleBlocksVision(ob) {
+			vWalls = append(vWalls, ob)
+		}
+		if JudgeObstacleBlocksBullets(ob) {
+			bWalls = append(bWalls, ob)
+		}
+		if JudgeObstacleBlocksBlast(ob) {
+			blWalls = append(blWalls, ob)
 		}
 	}
-	z.VisionWalls = walls
+	for _, ob := range z.Obstacles {
+		appendIfBlock(ob)
+	}
+	colls := z.ContainerColliders[:0]
+	for _, ch := range z.Chests {
+		if ch == nil {
+			continue
+		}
+		kind := JudgeContainerColliderKind(ch.Collider)
+		if kind == "" {
+			continue
+		}
+		ob := config.RectObstacle{
+			ID:   "ctr_" + strconv.FormatUint(ch.ID, 10),
+			Kind: kind,
+			X:    ch.X + ch.Collider.OffsetX - ch.Collider.W*0.5,
+			Y:    ch.Y + ch.Collider.OffsetY - ch.Collider.H*0.5,
+			W:    ch.Collider.W,
+			H:    ch.Collider.H,
+		}
+		colls = append(colls, ob)
+		appendIfBlock(ob)
+	}
+	doorColls := z.DoorColliders[:0]
+	for _, dr := range z.Doors {
+		if dr == nil || dr.W <= 0 || dr.H <= 0 {
+			continue
+		}
+		ob := config.RectObstacle{
+			ID:   "door_" + dr.ID,
+			Kind: JudgeDoorObstacleKind(dr.DeviceKind, dr.Open),
+			X:    dr.X,
+			Y:    dr.Y,
+			W:    dr.W,
+			H:    dr.H,
+		}
+		doorColls = append(doorColls, ob)
+		appendIfBlock(ob)
+	}
+	z.ContainerColliders = colls
+	z.DoorColliders = doorColls
+	z.VisionWalls = vWalls
+	z.BulletWalls = bWalls
+	z.BlastWalls = blWalls
 	z.visionWallsSrcLen = len(z.Obstacles)
 	if len(z.Obstacles) > 0 {
 		z.visionWallsSrcPtr = &z.Obstacles[0]

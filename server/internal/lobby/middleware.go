@@ -34,6 +34,9 @@ func cacheControlForWebPath(cleanPath string) string {
 	if slashed == "" || slashed == "." || slashed == "index.html" {
 		return "no-cache"
 	}
+	if strings.HasPrefix(slashed, "assets/scene_layouts/") || strings.HasPrefix(slashed, "assets/room_shells/") {
+		return "no-cache"
+	}
 	if strings.HasPrefix(slashed, "assets/") {
 		base := path.Base(slashed)
 		if viteHashedAssetPattern.MatchString(base) {

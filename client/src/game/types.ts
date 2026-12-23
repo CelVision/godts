@@ -133,6 +133,7 @@ export interface ActorView {
   camoStealth?: boolean;
   bushRevealed?: boolean;
   attackWindup?: boolean;
+  inWater?: boolean;
   sprinting: boolean;
   dashing?: boolean;
   rolling?: boolean;
@@ -252,6 +253,22 @@ export interface RadarReportView {
 export interface ChestView {
   id: number;
   tier?: 'large' | 'small' | string;
+  containerId?: string;
+  prefabId?: string;
+  label?: string;
+  verb?: string;
+  interactScript?: 'instant_free' | 'instant_sp' | 'channel_noisy' | 'locked_key' | string;
+  spCost?: number;
+  capacity?: number;
+  locked?: boolean;
+  dormant?: boolean;
+  unlockStage?: number;
+  unlockKey?: string;
+  searchSec?: number;
+  searchProgress?: number;
+  solid?: boolean;
+  colliderW?: number;
+  colliderH?: number;
   x: number;
   y: number;
   opened: boolean;
@@ -268,6 +285,38 @@ export interface CorpseView {
   ttl: number;
   money: number;
   items?: BagItemView[];
+}
+
+export interface DoorView {
+  id: string;
+  deviceId?: string;
+  prefabId?: string;
+  deviceKind: 'door_blast' | 'door_iron' | 'door_glass' | string;
+  label?: string;
+  groupTag?: string;
+  x: number;
+  y: number;
+  w: number;
+  h: number;
+  open: boolean;
+  locked?: boolean;
+  unlockKey?: string;
+}
+
+export interface DeviceView {
+  id: string;
+  deviceId?: string;
+  prefabId?: string;
+  deviceKind: string;
+  label?: string;
+  verb?: string;
+  groupTag?: string;
+  state?: string;
+  x: number;
+  y: number;
+  w: number;
+  h: number;
+  interactRadiusM?: number;
 }
 
 export interface ObstacleView {
@@ -512,6 +561,21 @@ export interface EventStoryView {
   pages: StoryPage[];
 }
 
+export interface ZoneRegionView {
+  id: string;
+  label?: string;
+  shape: 'rect' | 'circle' | 'polygon' | string;
+  x?: number;
+  y?: number;
+  w?: number;
+  h?: number;
+  cx?: number;
+  cy?: number;
+  r?: number;
+  points?: Array<{ x: number; y: number }>;
+  tags?: string[];
+}
+
 export interface WorldSnapshot {
   tick: number;
   roomMode?: 'quick' | 'demo' | string;
@@ -528,6 +592,10 @@ export interface WorldSnapshot {
   radarMarkers?: RadarMarkerView[];
   chests?: ChestView[];
   nearChestId?: number;
+  doors?: DoorView[];
+  nearDoorId?: string;
+  devices?: DeviceView[];
+  nearDeviceId?: string;
   corpses?: CorpseView[];
   nearCorpseId?: number;
   staticIncluded?: boolean;
@@ -536,6 +604,8 @@ export interface WorldSnapshot {
   shopStock?: number[];
   obstacles?: ObstacleView[];
   bushes?: ObstacleView[];
+  terrainZones?: ObstacleView[];
+  zoneRegions?: ZoneRegionView[];
   scenery?: SceneryView[];
   projectiles?: ProjectileView[];
   mines?: MineView[];
@@ -1217,6 +1287,8 @@ export interface DevMapSpatial {
   chestPoints?: Array<{ x: number; y: number }>;
   obstacles?: ObstacleView[];
   bushes?: ObstacleView[];
+  terrainZones?: ObstacleView[];
+  zoneRegions?: ZoneRegionView[];
   scenery?: SceneryView[];
 }
 

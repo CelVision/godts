@@ -50,8 +50,8 @@ func TestMapTemplatesIntegrity(t *testing.T) {
 	}
 
 	m07 := gd.MapTemplatesByID["m07_clear_pool"]
-	if m07 == nil || len(m07.Spatial.Obstacles) != 22 || len(m07.Spatial.Scenery) != 6 || len(m07.Spatial.Bushes) != 6 {
-		t.Fatalf("m07_clear_pool custom spatial was not preserved verbatim: %+v", m07)
+	if m07 == nil || m07.SchemaVersion != 2 || len(m07.Buildings) != 3 || len(m07.OutdoorEntities) == 0 || len(m07.Spatial.TerrainZones) != 4 || len(m07.Containers) != 4 {
+		t.Fatalf("m07_clear_pool v2 4-quadrant pool layout mismatch: %+v", m07)
 	}
 	m32b1 := gd.MapTemplatesByID["m32_level_0"]
 	if m32b1 == nil || len(m32b1.ItemSpawns) != 1 || m32b1.ItemSpawns[0].Item.TemplateID != "con_hs_439e9c11" {

@@ -51,15 +51,16 @@ type SetpiecePlacement struct {
 
 // SetpieceDef defines a reusable building/landscape sub-prefab stored under server/data/setpieces/.
 type SetpieceDef struct {
-	SetpieceID  string         `json:"setpieceId"`
-	Name        string         `json:"name"`
-	Width       float64        `json:"width"`
-	Height      float64        `json:"height"`
-	Obstacles   []RectObstacle `json:"obstacles,omitempty"`
-	Bushes      []RectObstacle `json:"bushes,omitempty"`
-	Scenery     []SceneryProp  `json:"scenery,omitempty"`
-	ChestPoints []Vec2         `json:"chestPoints,omitempty"`
-	Devices     []DeviceAnchor `json:"devices,omitempty"`
+	SetpieceID  string              `json:"setpieceId"`
+	Name        string              `json:"name"`
+	Width       float64             `json:"width"`
+	Height      float64             `json:"height"`
+	Obstacles   []RectObstacle      `json:"obstacles,omitempty"`
+	Bushes      []RectObstacle      `json:"bushes,omitempty"`
+	Scenery     []SceneryProp       `json:"scenery,omitempty"`
+	ChestPoints []Vec2              `json:"chestPoints,omitempty"`
+	Devices     []DeviceAnchor      `json:"devices,omitempty"`
+	Containers  []ContainerInstance `json:"containers,omitempty"`
 }
 
 // TemplatePoolEntry binds a MapSlot (map_XX.json) to a weighted candidate MapTemplate.
@@ -71,26 +72,36 @@ type TemplatePoolEntry struct {
 // MapTemplate is a completely self-contained independent MapPrefab stored at
 // server/data/map_templates/<templateId>.json. Runtime loading never falls back to another template.
 type MapTemplate struct {
-	TemplateID      string              `json:"templateId"`
-	SlotID          int                 `json:"slotId"`
-	BranchID        int                 `json:"branchId"`
-	Name            string              `json:"name"`
-	Description     string              `json:"description,omitempty"`
-	Tag             string              `json:"tag,omitempty"`
-	BG              string              `json:"bg,omitempty"`
-	Thumbnail       string              `json:"thumbnail,omitempty"`
-	BiomeID         string              `json:"biomeId"`
-	IsIndoor        bool                `json:"isIndoor"`
-	WeatherExposure float64             `json:"weatherExposure"`
-	AllowEmptyLoot  bool                `json:"allowEmptyLoot,omitempty"`
-	NeedsAuthoring  bool                `json:"_needsAuthoring,omitempty"`
-	Flags           []string            `json:"flags,omitempty"`
-	Events          []string            `json:"events,omitempty"`
-	Setpieces       []SetpiecePlacement `json:"setpieces,omitempty"`
-	Spatial         MapSpatial          `json:"spatial"`
-	Devices         []DeviceAnchor      `json:"devices,omitempty"`
-	ItemSpawns      []MapItemSpawn      `json:"itemSpawns,omitempty"`
-	NPCSpawns       map[int]int         `json:"npcSpawns,omitempty"`
+	SchemaVersion    int                      `json:"schemaVersion,omitempty"`
+	TemplateID       string                   `json:"templateId"`
+	SlotID           int                      `json:"slotId"`
+	BranchID         int                      `json:"branchId"`
+	Name             string                   `json:"name"`
+	Description      string                   `json:"description,omitempty"`
+	Tag              string                   `json:"tag,omitempty"`
+	BG               string                   `json:"bg,omitempty"`
+	Thumbnail        string                   `json:"thumbnail,omitempty"`
+	BiomeID          string                   `json:"biomeId"`
+	IsIndoor         bool                     `json:"isIndoor"`
+	WeatherExposure  float64                  `json:"weatherExposure"`
+	AllowEmptyLoot   bool                     `json:"allowEmptyLoot,omitempty"`
+	NeedsAuthoring   bool                     `json:"_needsAuthoring,omitempty"`
+	Flags            []string                 `json:"flags,omitempty"`
+	Events           []string                 `json:"events,omitempty"`
+	BaseFloor        *BaseFloorSpec           `json:"baseFloor,omitempty"`
+	RoomFrames       []RoomFramePlacement     `json:"roomFrames,omitempty"`
+	Buildings        []BuildingPlacement      `json:"buildings,omitempty"`
+	OutdoorEntities  []OutdoorEntityPlacement `json:"outdoorEntities,omitempty"`
+	LootRoleBindings map[string]string        `json:"lootRoleBindings,omitempty"`
+	Entities         []SceneEntity            `json:"entities,omitempty"`
+	ZoneRegions      []ZoneRegion             `json:"zoneRegions,omitempty"`
+	Setpieces        []SetpiecePlacement      `json:"setpieces,omitempty"`
+	Spatial          MapSpatial               `json:"spatial"`
+	Devices          []DeviceAnchor           `json:"devices,omitempty"`
+	Containers       []ContainerInstance      `json:"containers,omitempty"`
+	LootPools        []LootPoolDef            `json:"lootPools,omitempty"`
+	ItemSpawns       []MapItemSpawn           `json:"itemSpawns,omitempty"`
+	NPCSpawns        map[int]int              `json:"npcSpawns,omitempty"`
 }
 
 // HasFlag reports whether flag is present in the template's Flags slice.
@@ -167,8 +178,28 @@ func ValidateMapTemplate(t *MapTemplate) error {
 			return err
 		}
 	}
-	if len(t.ItemSpawns) == 0 && !t.AllowEmptyLoot && !t.HasFlag("norandom_drop") {
-		return fmt.Errorf("map template %q has empty itemSpawns without allowEmptyLoot or norandom_drop flag", tid)
+	for i := range t.ZoneRegions {
+		if err := ValidateZoneRegion("map template "+tid, &t.ZoneRegions[i]); err != nil {
+			return err
+		}
+	}
+	for i, rf := range t.RoomFrames {
+		if strings.TrimSpace(rf.ID) == "" || strings.TrimSpace(rf.ShellID) == "" {
+			return fmt.Errorf("map template %q roomFrame[%d] missing id or shellId", tid, i)
+		}
+	}
+	for i, ent := range t.Entities {
+		if strings.TrimSpace(ent.ID) == "" || strings.TrimSpace(ent.PrefabID) == "" {
+			return fmt.Errorf("map template %q entity[%d] missing id or prefabId", tid, i)
+		}
+		for _, tg := range ent.Tags {
+			if !ValidZoneTag(tg) {
+				return fmt.Errorf("map template %q entity %q unknown tag %q", tid, ent.ID, tg)
+			}
+		}
+	}
+	if len(t.ItemSpawns) == 0 && len(t.LootPools) == 0 && !t.AllowEmptyLoot && !t.HasFlag("norandom_drop") {
+		return fmt.Errorf("map template %q has empty itemSpawns and lootPools without allowEmptyLoot or norandom_drop flag", tid)
 	}
 	return nil
 }
@@ -219,6 +250,28 @@ func loadMapTemplates(dataDir string, gd *GameData) error {
 				return fmt.Errorf("resolve map template %q item %d: %w", tmpl.TemplateID, ii, err)
 			}
 		}
+		localPools := make(map[string]*LootPoolDef, len(tmpl.LootPools))
+		for pi := range tmpl.LootPools {
+			lp := &tmpl.LootPools[pi]
+			if err := ValidateLootPoolDef(gd, "map_template:"+tmpl.TemplateID, lp); err != nil {
+				return err
+			}
+			if _, dup := localPools[lp.PoolID]; dup {
+				return fmt.Errorf("map template %q duplicates loot pool %q", tmpl.TemplateID, lp.PoolID)
+			}
+			localPools[lp.PoolID] = lp
+		}
+		seenInst := make(map[string]bool, len(tmpl.Containers))
+		for ci := range tmpl.Containers {
+			inst := &tmpl.Containers[ci]
+			if err := ValidateContainerInstance(gd, "map_template:"+tmpl.TemplateID, inst, localPools); err != nil {
+				return err
+			}
+			if seenInst[inst.InstanceID] {
+				return fmt.Errorf("map template %q duplicates container instanceId %q", tmpl.TemplateID, inst.InstanceID)
+			}
+			seenInst[inst.InstanceID] = true
+		}
 		ptr := &tmpl
 		gd.MapTemplates = append(gd.MapTemplates, ptr)
 		gd.MapTemplatesByID[tmpl.TemplateID] = ptr
@@ -227,6 +280,34 @@ func loadMapTemplates(dataDir string, gd *GameData) error {
 
 	// Validate every playable MapSlot's templatePool when templates are loaded.
 	if gd.MapTemplatesLoaded {
+		// Validate RoomFrame and L4 Building/OutdoorEntity references across all templates.
+		for _, tmpl := range gd.MapTemplates {
+			for _, rf := range tmpl.RoomFrames {
+				if gd.RoomShellsByID[rf.ShellID] == nil {
+					return fmt.Errorf("map template %q roomFrame %q references missing room shell %q", tmpl.TemplateID, rf.ID, rf.ShellID)
+				}
+			}
+			if gd.Prefabs != nil {
+				for _, bp := range tmpl.Buildings {
+					if !isRightAngle(bp.RotDeg) {
+						return fmt.Errorf("map template %q building %q rotDeg %d must be multiple of 90", tmpl.TemplateID, bp.ID, bp.RotDeg)
+					}
+					if gd.Prefabs.Buildings[bp.BuildingID] == nil {
+						return fmt.Errorf("map template %q building %q references missing buildingId %q", tmpl.TemplateID, bp.ID, bp.BuildingID)
+					}
+				}
+				for _, oe := range tmpl.OutdoorEntities {
+					if gd.Prefabs.Atoms[oe.AtomID] == nil {
+						return fmt.Errorf("map template %q outdoorEntity %q references missing atomId %q", tmpl.TemplateID, oe.ID, oe.AtomID)
+					}
+					for _, tg := range oe.Tags {
+						if !ValidZoneTag(tg) {
+							return fmt.Errorf("map template %q outdoorEntity %q unknown tag %q", tmpl.TemplateID, oe.ID, tg)
+						}
+					}
+				}
+			}
+		}
 		for i := range gd.Maps {
 			m := &gd.Maps[i]
 			if m.ID == 99 {
@@ -263,26 +344,36 @@ func loadMapTemplates(dataDir string, gd *GameData) error {
 }
 
 type writableMapTemplate struct {
-	TemplateID      string                 `json:"templateId"`
-	SlotID          int                    `json:"slotId"`
-	BranchID        int                    `json:"branchId"`
-	Name            string                 `json:"name"`
-	Description     string                 `json:"description,omitempty"`
-	Tag             string                 `json:"tag,omitempty"`
-	BG              string                 `json:"bg,omitempty"`
-	Thumbnail       string                 `json:"thumbnail,omitempty"`
-	BiomeID         string                 `json:"biomeId"`
-	IsIndoor        bool                   `json:"isIndoor"`
-	WeatherExposure float64                `json:"weatherExposure"`
-	AllowEmptyLoot  bool                   `json:"allowEmptyLoot,omitempty"`
-	NeedsAuthoring  bool                   `json:"_needsAuthoring,omitempty"`
-	Flags           []string               `json:"flags,omitempty"`
-	Events          []string               `json:"events,omitempty"`
-	Setpieces       []SetpiecePlacement    `json:"setpieces,omitempty"`
-	Spatial         MapSpatial             `json:"spatial"`
-	Devices         []DeviceAnchor         `json:"devices,omitempty"`
-	ItemSpawns      []writableMapItemSpawn `json:"itemSpawns,omitempty"`
-	NPCSpawns       map[int]int            `json:"npcSpawns,omitempty"`
+	SchemaVersion    int                      `json:"schemaVersion,omitempty"`
+	TemplateID       string                   `json:"templateId"`
+	SlotID           int                      `json:"slotId"`
+	BranchID         int                      `json:"branchId"`
+	Name             string                   `json:"name"`
+	Description      string                   `json:"description,omitempty"`
+	Tag              string                   `json:"tag,omitempty"`
+	BG               string                   `json:"bg,omitempty"`
+	Thumbnail        string                   `json:"thumbnail,omitempty"`
+	BiomeID          string                   `json:"biomeId"`
+	IsIndoor         bool                     `json:"isIndoor"`
+	WeatherExposure  float64                  `json:"weatherExposure"`
+	AllowEmptyLoot   bool                     `json:"allowEmptyLoot,omitempty"`
+	NeedsAuthoring   bool                     `json:"_needsAuthoring,omitempty"`
+	Flags            []string                 `json:"flags,omitempty"`
+	Events           []string                 `json:"events,omitempty"`
+	BaseFloor        *BaseFloorSpec           `json:"baseFloor,omitempty"`
+	RoomFrames       []RoomFramePlacement     `json:"roomFrames,omitempty"`
+	Buildings        []BuildingPlacement      `json:"buildings,omitempty"`
+	OutdoorEntities  []OutdoorEntityPlacement `json:"outdoorEntities,omitempty"`
+	LootRoleBindings map[string]string        `json:"lootRoleBindings,omitempty"`
+	Entities         []SceneEntity            `json:"entities,omitempty"`
+	ZoneRegions      []ZoneRegion             `json:"zoneRegions,omitempty"`
+	Setpieces        []SetpiecePlacement      `json:"setpieces,omitempty"`
+	Spatial          MapSpatial               `json:"spatial"`
+	Devices          []DeviceAnchor           `json:"devices,omitempty"`
+	Containers       []ContainerInstance      `json:"containers,omitempty"`
+	LootPools        []LootPoolDef            `json:"lootPools,omitempty"`
+	ItemSpawns       []writableMapItemSpawn   `json:"itemSpawns,omitempty"`
+	NPCSpawns        map[int]int              `json:"npcSpawns,omitempty"`
 }
 
 // SaveMapTemplate persists an independent MapTemplate JSON file while keeping item catalog references compact.
@@ -291,25 +382,35 @@ func SaveMapTemplate(dataDir string, gd *GameData, t *MapTemplate) error {
 		return err
 	}
 	out := writableMapTemplate{
-		TemplateID:      t.TemplateID,
-		SlotID:          t.SlotID,
-		BranchID:        t.BranchID,
-		Name:            t.Name,
-		Description:     t.Description,
-		Tag:             t.Tag,
-		BG:              t.BG,
-		Thumbnail:       t.Thumbnail,
-		BiomeID:         t.BiomeID,
-		IsIndoor:        t.IsIndoor,
-		WeatherExposure: t.WeatherExposure,
-		AllowEmptyLoot:  t.AllowEmptyLoot,
-		NeedsAuthoring:  t.NeedsAuthoring,
-		Flags:           t.Flags,
-		Events:          t.Events,
-		Setpieces:       t.Setpieces,
-		Spatial:         t.Spatial,
-		Devices:         t.Devices,
-		NPCSpawns:       t.NPCSpawns,
+		SchemaVersion:    t.SchemaVersion,
+		TemplateID:       t.TemplateID,
+		SlotID:           t.SlotID,
+		BranchID:         t.BranchID,
+		Name:             t.Name,
+		Description:      t.Description,
+		Tag:              t.Tag,
+		BG:               t.BG,
+		Thumbnail:        t.Thumbnail,
+		BiomeID:          t.BiomeID,
+		IsIndoor:         t.IsIndoor,
+		WeatherExposure:  t.WeatherExposure,
+		AllowEmptyLoot:   t.AllowEmptyLoot,
+		NeedsAuthoring:   t.NeedsAuthoring,
+		Flags:            t.Flags,
+		Events:           t.Events,
+		BaseFloor:        t.BaseFloor,
+		RoomFrames:       t.RoomFrames,
+		Buildings:        t.Buildings,
+		OutdoorEntities:  t.OutdoorEntities,
+		LootRoleBindings: t.LootRoleBindings,
+		Entities:         t.Entities,
+		ZoneRegions:      t.ZoneRegions,
+		Setpieces:        t.Setpieces,
+		Spatial:          t.Spatial,
+		Devices:          t.Devices,
+		Containers:       t.Containers,
+		LootPools:        t.LootPools,
+		NPCSpawns:        t.NPCSpawns,
 	}
 	if len(t.ItemSpawns) > 0 {
 		out.ItemSpawns = make([]writableMapItemSpawn, len(t.ItemSpawns))

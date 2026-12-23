@@ -71,6 +71,7 @@ func (w *SimWorld) tickCooldowns(a *Actor) {
 			}
 		}
 	}
+	w.tickContainerChannelLocked(a)
 	a.LastDamagedAgo += Dt
 	a.BarrierLastHitAgo += Dt
 	a.BarrierHeatPct, a.BarrierBroken = JudgeBarrierDecay(a.BarrierHeatPct, a.BarrierBroken, a.LastDamagedAgo, Dt)
@@ -164,6 +165,7 @@ func (w *SimWorld) stepCatchupMoveLocked(a *Actor, in protocol.InputFrame) {
 	if a.FireSlowLeft > 0 {
 		baseSpeed *= 1.0 - 0.30*clampFloat(a.FireSlowLeft/0.50, 0, 1)
 	}
+	baseSpeed *= actorTerrainSpeedMult(z, a)
 
 	var spd float64
 	switch {
@@ -318,6 +320,7 @@ func (w *SimWorld) stepActorWithDt(a *Actor, dt float64) {
 	if a.ReloadLeft > 0 {
 		baseSpeed *= 0.70
 	}
+	baseSpeed *= actorTerrainSpeedMult(z, a)
 	a.IsSprinting = false
 	a.CurrentSpeed = 0
 

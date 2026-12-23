@@ -157,6 +157,7 @@ export class FogPass {
     visionMOverride?: number,
     sectorBonusMOverride?: number,
     sectorHalfDegOverride?: number,
+    skipWallCaps = false,
   ): void {
     this.fogGfx.clear();
     this.wallCapGfx.clear();
@@ -369,26 +370,31 @@ export class FogPass {
         this.fogLastObstacleCount = obstacles.length;
       }
 
-      // Draw crisp structural roof caps for visible walls above the fog layer so building silhouettes read clearly.
-      const capRangeM = extent / ppm + 2.0;
-      for (const ob of this.fogWalls) {
-        const ocx = wrapDelta(ob.x + ob.w * 0.5 - selfX, MAP_SIZE);
-        const ocy = wrapDelta(ob.y + ob.h * 0.5 - selfY, MAP_SIZE);
-        if (Math.hypot(ocx, ocy) > capRangeM + Math.max(ob.w, ob.h)) continue;
-        const ow = ob.w * ppm;
-        const oh = ob.h * ppm;
-        const sx = toScreenX(ob.x + ob.w * 0.5) - ow * 0.5;
-        const sy = toScreenY(ob.y + ob.h * 0.5) - oh * 0.5;
-        if (ob.kind === 'pillar') {
-          const rad = Math.min(ow, oh) * 0.48;
-          this.wallCapGfx
-            .circle(sx + ow * 0.5, sy + oh * 0.5, rad)
-            .stroke({ color: 0xe2e8f0, width: 1.0, alpha: 0.16 });
-        } else {
-          const rimCol = ob.style === 'scifi_bulkhead' ? 0x22d3ee : ob.style === 'shrine_wall' ? 0xf87171 : 0x94a3b8;
-          this.wallCapGfx
-            .rect(sx, sy, ow, oh)
-            .stroke({ color: rimCol, width: 1.5, alpha: 0.46 });
+      // Draw structural wireframe roof caps only on legacy fallback maps without exact artwork.
+      if (!skipWallCaps) {
+        const capRangeM = extent / ppm + 2.0;
+        for (const ob of this.fogWalls) {
+          const ocx = wrapDelta(ob.x + ob.w * 0.5 - selfX, MAP_SIZE);
+          const ocy = wrapDelta(ob.y + ob.h * 0.5 - selfY, MAP_SIZE);
+          if (Math.hypot(ocx, ocy) > capRangeM + Math.max(ob.w, ob.h)) continue;
+          const ow = ob.w * ppm;
+          const oh = ob.h * ppm;
+          const sx = toScreenX(ob.x + ob.w * 0.5) - ow * 0.5;
+          const sy = toScreenY(ob.y + ob.h * 0.5) - oh * 0.5;
+          if (ob.style === 'baked_wall') {
+            continue;
+          }
+          if (ob.kind === 'pillar') {
+            const rad = Math.min(ow, oh) * 0.48;
+            this.wallCapGfx
+              .circle(sx + ow * 0.5, sy + oh * 0.5, rad)
+              .stroke({ color: 0xe2e8f0, width: 1.0, alpha: 0.16 });
+          } else {
+            const rimCol = ob.style === 'scifi_bulkhead' ? 0x22d3ee : ob.style === 'shrine_wall' ? 0xf87171 : 0x94a3b8;
+            this.wallCapGfx
+              .rect(sx, sy, ow, oh)
+              .stroke({ color: rimCol, width: 1.5, alpha: 0.46 });
+          }
         }
       }
 

@@ -26,7 +26,7 @@
         @click="$emit('cmd', $event, 'interact')"
       >
         <span class="font-bold truncate">
-          [F] {{ (nc.chest.tier || 'large') === 'large' ? '稀有宝箱' : '小型补给箱' }}
+          [F] {{ nc.chest.label || ((nc.chest.tier || 'large') === 'large' ? '稀有宝箱' : '小型补给箱') }}
         </span>
         <span class="text-[10px] font-mono neo-tabular text-amber-200 shrink-0">
           {{ (nc.chest.tier || 'large') === 'large' ? '-10体' : `${nc.chest.itemCount ?? 0}格` }} · {{ nc.dist.toFixed(1) }}m

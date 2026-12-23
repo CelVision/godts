@@ -14,11 +14,18 @@ import (
 // flag bitmasks, builds lookup indexes, and validates core invariants.
 func LoadAll(dataDir string) (*GameData, error) {
 	gd := &GameData{
-		DataDir:         dataDir,
-		TemplatesByID:   make(map[string]*ItemTemplate),
-		TemplatesByName: make(map[string][]*ItemTemplate),
-		TemplatesByKey:  make(map[string]*ItemTemplate),
-		WhereUsed:       make(map[string][]ItemUsageRef),
+		DataDir:             dataDir,
+		TemplatesByID:       make(map[string]*ItemTemplate),
+		TemplatesByName:     make(map[string][]*ItemTemplate),
+		TemplatesByKey:      make(map[string]*ItemTemplate),
+		TemplatesByTag:      make(map[string][]*ItemTemplate),
+		WhereUsed:           make(map[string][]ItemUsageRef),
+		ContainersByID:      make(map[string]*ContainerPrefab),
+		RoomShellsByID:      make(map[string]*RoomShellDef),
+		MapPropsByID:        make(map[string]*MapPropDef),
+		DevicesByID:         make(map[string]*DeviceDef),
+		GlobalLootPoolsByID: make(map[string]*LootPoolDef),
+		PoolSourcesByItem:   make(map[string][]ItemPoolSourceRef),
 		Health: CatalogHealthReport{
 			CategoryCounts: make(map[string]int),
 		},
@@ -36,6 +43,31 @@ func LoadAll(dataDir string) (*GameData, error) {
 
 	if err := loadItemCatalog(dataDir, gd); err != nil {
 		return nil, fmt.Errorf("load item catalog: %w", err)
+	}
+	for _, tmpl := range gd.Templates {
+		for _, tg := range tmpl.Tags {
+			if clean := strings.TrimSpace(tg); clean != "" {
+				gd.TemplatesByTag[clean] = append(gd.TemplatesByTag[clean], tmpl)
+			}
+		}
+	}
+	if err := loadContainersCatalog(dataDir, gd); err != nil {
+		return nil, fmt.Errorf("load containers catalog: %w", err)
+	}
+	if err := loadRoomShells(dataDir, gd); err != nil {
+		return nil, fmt.Errorf("load room shells: %w", err)
+	}
+	if err := loadPrefabs(dataDir, gd); err != nil {
+		return nil, fmt.Errorf("load prefabs: %w", err)
+	}
+	if err := loadMapPropsCatalog(dataDir, gd); err != nil {
+		return nil, fmt.Errorf("load map props catalog: %w", err)
+	}
+	if err := loadDevicesCatalog(dataDir, gd); err != nil {
+		return nil, fmt.Errorf("load devices catalog: %w", err)
+	}
+	if err := loadGlobalLootPools(dataDir, gd); err != nil {
+		return nil, fmt.Errorf("load global loot pools: %w", err)
 	}
 
 	if err := readJSON(filepath.Join(dataDir, "maps", "index.json"), &gd.MapIndex); err != nil {

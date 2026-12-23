@@ -322,6 +322,8 @@ func classifyMapSpawnTier(sp config.MapItemSpawn) string {
 		return "small_chest"
 	case "ground_forced":
 		return "ground_forced"
+	case "ground_hidden":
+		return "ground_hidden"
 	default:
 		if isRareChestItem(sp) {
 			return "large_chest"

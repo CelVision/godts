@@ -40,6 +40,7 @@ type Server struct {
 	WebDir             string
 	AdminWebDir        string
 	AdminAddrMode      string
+	InspectShotsDir    string
 	adminLimiter       *adminLoginLimiter
 	AliveQiegao        *aliveQiegaoManager
 }
@@ -219,6 +220,14 @@ func (s *Server) AdminRoutes() http.Handler {
 
 	mux.HandleFunc("/api/dev/maps", s.handleDevMaps)
 	mux.HandleFunc("/api/dev/maps/", s.handleDevMapDispatch)
+	mux.HandleFunc("/api/dev/templates", s.handleDevTemplates)
+	mux.HandleFunc("/api/dev/templates/", s.handleDevTemplateDispatch)
+	mux.HandleFunc("/api/dev/prefabs", s.handleDevPrefabs)
+	mux.HandleFunc("/api/dev/room-shells", s.handleDevRoomShells)
+	mux.HandleFunc("/api/dev/room-shells/", s.handleDevRoomShellDispatch)
+	mux.HandleFunc("/api/dev/assets/list", s.handleDevAssetsList)
+	mux.HandleFunc("/api/dev/inspect/maps", s.handleDevInspectMaps)
+	mux.HandleFunc("/api/dev/inspect/map/", s.handleDevInspectMapDispatch)
 	mux.HandleFunc("/api/dev/npcs", s.handleDevNpcs)
 	mux.HandleFunc("/api/dev/npcs/", s.handleDevNpcDispatch)
 	mux.HandleFunc("/api/dev/items", s.handleDevItems)
@@ -279,6 +288,25 @@ func (s *Server) handleSPA(w http.ResponseWriter, r *http.Request) {
 }
 
 func (s *Server) handleAdminSPA(w http.ResponseWriter, r *http.Request) {
+	if !strings.HasPrefix(r.URL.Path, "/api/") && !strings.HasPrefix(r.URL.Path, "/img/") && r.URL.Path != "/ws" {
+		cleanPath := filepath.Clean(strings.TrimPrefix(r.URL.Path, "/"))
+		slashed := filepath.ToSlash(cleanPath)
+		if strings.HasPrefix(slashed, "assets/") && s.WebDir != "" && !strings.Contains(slashed, "..") {
+			// Check AdminWebDir first so admin-*.js/css are never shadowed; fall back to player WebDir
+			// so the full-lit map inspector can load /assets/tiles/*, /assets/props/*, and /assets/scene_layouts/*.
+			adminFull := filepath.Join(s.AdminWebDir, cleanPath)
+			if _, err := os.Stat(adminFull); err != nil {
+				webFull := filepath.Join(s.WebDir, cleanPath)
+				if info, err2 := os.Stat(webFull); err2 == nil && !info.IsDir() {
+					if r.Method == http.MethodGet || r.Method == http.MethodHead {
+						w.Header().Set("Cache-Control", cacheControlForWebPath(cleanPath))
+					}
+					http.ServeFile(w, r, webFull)
+					return
+				}
+			}
+		}
+	}
 	s.serveSPABundle(w, r, s.AdminWebDir, "admin.html", "index.html")
 }
 

@@ -173,6 +173,23 @@ func TestAdminProtocolGoTSContract(t *testing.T) {
 		{AdminConfigRefsResponse{}, "AdminConfigRefsResponse"},
 		{AdminAuditListResponse[any]{}, "AdminAuditListResponse"},
 		{AdminUserCreditsResponse[any]{}, "AdminUserCreditsResponse"},
+		{DevInspectMapSummary{}, "DevInspectMapSummary"},
+		{DevInspectMapsResponse{}, "DevInspectMapsResponse"},
+		{DevInspectAuditIssue{}, "DevInspectAuditIssue"},
+		{DevInspectAuditSummary{}, "DevInspectAuditSummary"},
+		{DevInspectMapResponse{}, "DevInspectMapResponse"},
+		{DevInspectScreenshotRequest{}, "DevInspectScreenshotRequest"},
+		{DevInspectScreenshotResponse{}, "DevInspectScreenshotResponse"},
+		{DevRoomShellsListResponse{}, "DevRoomShellsListResponse"},
+		{DevRoomShellSaveResponse{}, "DevRoomShellSaveResponse"},
+		{DevRoomShellDeleteResponse{}, "DevRoomShellDeleteResponse"},
+		{DevRoomShellDeleteConflictResponse{}, "DevRoomShellDeleteConflictResponse"},
+		{DevAssetEntry{}, "DevAssetEntry"},
+		{DevAssetsListResponse{}, "DevAssetsListResponse"},
+		{DevPrefabAtomSummary{}, "DevPrefabAtomSummary"},
+		{DevPrefabRoomSummary{}, "DevPrefabRoomSummary"},
+		{DevPrefabBuildingSummary{}, "DevPrefabBuildingSummary"},
+		{DevPrefabsResponse{}, "DevPrefabsResponse"},
 	}
 
 	for _, pair := range pairs {

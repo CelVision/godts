@@ -311,6 +311,11 @@ func TestPhase1HeroineWeakenedStatsAndAggroRadius(t *testing.T) {
 	}
 
 	// Verify Phase-1 heroine is defensive (does not bite passersby unprovoked) and engages once provoked within leash.
+	if z := w.zones[p.MapID]; z != nil {
+		z.Obstacles = nil
+		z.Bushes = nil
+	}
+	p.X, p.Y = 45.0, 45.0
 	p.StanceIdx = 1
 	p.IsStealthing = false
 	h.X = WrapCoord(p.X+3.2, MapSize)

@@ -68,7 +68,7 @@ func (w *SimWorld) computeCornerWaypointLocked(z *MapZone, b *Actor, goalX, goal
 	if dist < 1.2 {
 		return goalX, goalY, false
 	}
-	if !segmentBlockedByObstacle(z, b.X, b.Y, dx/dist, dy/dist, dist-0.25) {
+	if !segmentBlockedByMoveObstacle(z, b.X, b.Y, dx/dist, dy/dist, dist-0.25) {
 		delete(b.NPC.CustomVars, "pathTTL")
 		return goalX, goalY, false
 	}

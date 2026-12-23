@@ -794,7 +794,8 @@ func TestM2NpcStageSpawningAndEvolution(t *testing.T) {
 			}
 		case 14:
 			seenType14++
-			if heroineID == 0 {
+			// Choose deterministically by lowest actor ID (Go map iteration over w.actors is randomized).
+			if heroineID == 0 || b.ID < heroineID {
 				heroineID = b.ID
 				heroineMap = bCopy.MapID
 				heroineX = b.X
@@ -1067,7 +1068,15 @@ func TestEngineMatchStateAndForcedEnd(t *testing.T) {
 	snapBeforeInteract, _, _ := wQ.BuildSnapshotFor(424, pQ)
 	groundBefore := len(snapBeforeInteract.Items)
 	wQ.Interact(pQ)
-	snapOpened, _, _ := wQ.BuildSnapshotFor(425, pQ)
+	// Authored containers may use channel_noisy (e.g. m03_weather_kiosk 1.1s); stand still until channel completes.
+	if nearestChest.InteractScript == "channel_noisy" {
+		waitTicks := int(nearestChest.SearchSec*30) + 15
+		for wt := 1; wt <= waitTicks; wt++ {
+			wQ.SetInput(pQ, protocol.InputFrame{})
+			wQ.Step(uint64(424 + wt))
+		}
+	}
+	snapOpened, _, _ := wQ.BuildSnapshotFor(480, pQ)
 	var openedCh *protocol.ChestView
 	for i := range snapOpened.Chests {
 		if snapOpened.Chests[i].ID == nearestChest.ID {

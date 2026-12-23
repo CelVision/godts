@@ -323,13 +323,14 @@ type Landmark struct {
 }
 
 type MapSpatial struct {
-	Width       float64        `json:"width"`
-	Height      float64        `json:"height"`
-	Landmarks   []Landmark     `json:"landmarks,omitempty"`
-	ChestPoints []Vec2         `json:"chestPoints,omitempty"`
-	Obstacles   []RectObstacle `json:"obstacles,omitempty"`
-	Bushes      []RectObstacle `json:"bushes,omitempty"`
-	Scenery     []SceneryProp  `json:"scenery,omitempty"`
+	Width        float64        `json:"width"`
+	Height       float64        `json:"height"`
+	Landmarks    []Landmark     `json:"landmarks,omitempty"`
+	ChestPoints  []Vec2         `json:"chestPoints,omitempty"`
+	Obstacles    []RectObstacle `json:"obstacles,omitempty"`
+	Bushes       []RectObstacle `json:"bushes,omitempty"`
+	Scenery      []SceneryProp  `json:"scenery,omitempty"`
+	TerrainZones []RectObstacle `json:"terrainZones,omitempty"`
 }
 
 // --- NPCs ---
@@ -904,8 +905,22 @@ type GameData struct {
 	TemplatesByID   map[string]*ItemTemplate
 	TemplatesByName map[string][]*ItemTemplate
 	TemplatesByKey  map[string]*ItemTemplate
+	TemplatesByTag  map[string][]*ItemTemplate
 	WhereUsed       map[string][]ItemUsageRef
 	Health          CatalogHealthReport
+
+	Containers          ContainersCatalog
+	ContainersByID      map[string]*ContainerPrefab
+	RoomShells          []*RoomShellDef
+	RoomShellsByID      map[string]*RoomShellDef
+	Prefabs             *PrefabCatalog
+	MapProps            MapPropsCatalog
+	MapPropsByID        map[string]*MapPropDef
+	Devices             DevicesCatalog
+	DevicesByID         map[string]*DeviceDef
+	GlobalLootPools     []LootPoolDef
+	GlobalLootPoolsByID map[string]*LootPoolDef
+	PoolSourcesByItem   map[string][]ItemPoolSourceRef
 
 	MapIndex           MapIndex
 	Maps               []MapDef

@@ -201,7 +201,7 @@ func TestPositionHistoryRingReuseAndActiveZones(t *testing.T) {
 func TestAnalyticSegmentBlockedByObstacle(t *testing.T) {
 	z := &MapZone{
 		Obstacles: []config.RectObstacle{
-			{ID: "thin_wall", Kind: "cover", X: 45.0, Y: 40.0, W: 0.1, H: 10.0},
+			{ID: "thin_wall", Kind: "wall", X: 45.0, Y: 40.0, W: 0.1, H: 10.0},
 			{ID: "seam_wall", Kind: "wall", X: 0.5, Y: 40.0, W: 1.0, H: 10.0},
 		},
 	}

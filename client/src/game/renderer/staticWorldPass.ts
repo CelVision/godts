@@ -1,7 +1,9 @@
-import { Container, Graphics, Sprite, Texture, TilingSprite } from 'pixi.js';
+import { Assets, Container, Graphics, Sprite, Texture, TilingSprite } from 'pixi.js';
 import type { BiomeId, SpriteRegistry } from '../assets';
 import type { WorldSnapshot } from '../types';
+import { TEMPLATE_BUSH_TEXTURE, TEMPLATE_CURTAIN_TEXTURE } from './bushAssetMap';
 import { ObjectPool, SpritePool, type PoolStats } from './objectPool';
+import { TEMPLATE_WALL_TEXTURE } from './wallAssetMap';
 import {
   COVER_STYLE_TEXTURE_KEYS,
   FLOWER_BED_COLORS,
@@ -72,6 +74,26 @@ export class StaticWorldPass {
   private readonly activeWalls = new Set<string>();
   private readonly activeObsDecor = new Set<string>();
   private readonly activeBushes = new Set<string>();
+  private readonly wallTexCache = new Map<string, Texture | 'loading' | null>();
+
+  private getTemplateWallTexture(templateId?: string): Texture | null {
+    if (!templateId) return null;
+    const path = TEMPLATE_WALL_TEXTURE[templateId];
+    if (!path) return null;
+    const cached = this.wallTexCache.get(path);
+    if (cached && cached !== 'loading') return cached;
+    if (cached === undefined) {
+      this.wallTexCache.set(path, 'loading');
+      void Assets.load<Texture>(path)
+        .then((tex) => {
+          this.wallTexCache.set(path, tex ?? null);
+        })
+        .catch(() => {
+          this.wallTexCache.set(path, null);
+        });
+    }
+    return null;
+  }
 
   getPoolStats(): Record<string, PoolStats> {
     return {
@@ -204,10 +226,17 @@ export class StaticWorldPass {
     nowSec: number,
     viewW: number,
     viewH: number,
+    skipFlatFills = false,
+    skipAllExact = false,
   ): void {
     this.sceneryGfx.clear();
     this.activeTiles.clear();
     this.activeDecor.clear();
+    if (skipAllExact) {
+      this.pruneTiling(this.sceneryTiles, this.sceneryTilePool, this.activeTiles);
+      this.pruneSprites(this.sceneryDecors, this.sceneryDecorPool, this.activeDecor);
+      return;
+    }
     const cullMargin = Math.max(96, ppm * 2.5);
     const floorTileScale = ppm / 44;
 
@@ -228,7 +257,11 @@ export class StaticWorldPass {
       const cx = sx + sw * 0.5;
       const cy = sy + sh * 0.5;
 
+      if (sc.kind === 'canopy') {
+        continue; // Rendered cleanly by CanopyPass above actorLayer (Rule #17).
+      }
       if (sc.kind === 'road') {
+        if (skipFlatFills) continue;
         const rd = ROAD_PREFAB_STYLES[sc.style ?? ''] ?? ROAD_PREFAB_STYLES.asphalt;
         this.sceneryGfx.rect(sx, sy, sw, sh).fill({ color: rd.base, alpha: 0.72 }).stroke({ color: rd.border, width: 1.5, alpha: 0.48 });
         if (rd.dashed) {
@@ -240,6 +273,7 @@ export class StaticWorldPass {
           this.sceneryGfx.stroke({ color: 0x94a3b8, width: 1.4, alpha: 0.3 });
         }
       } else if (sc.kind in PLAZA_PREFAB_STYLES) {
+        if (skipFlatFills) continue;
         const pz = PLAZA_PREFAB_STYLES[sc.kind];
         this.sceneryGfx.rect(sx, sy, sw, sh).fill({ color: pz.fill, alpha: 0.65 }).stroke({ color: pz.rim, width: 2, alpha: 0.52 });
         const step = Math.max(24, ppm * 4);
@@ -247,6 +281,7 @@ export class StaticWorldPass {
         for (let gy = sy + step; gy < sy + sh - 4; gy += step) this.sceneryGfx.moveTo(sx, gy).lineTo(sx + sw, gy);
         this.sceneryGfx.stroke({ color: pz.rim, width: 1, alpha: 0.2 });
       } else if (sc.kind.startsWith('floor')) {
+        if (skipFlatFills) continue;
         const fl = resolveFloorPrefab(sc.kind, sc.style);
         const tex = resolvePrefabTexture(reg, fl.textureKey);
         if (tex) {
@@ -262,6 +297,7 @@ export class StaticWorldPass {
           this.sceneryGfx.stroke({ color: fl.lineCol, width: 1, alpha: fl.gridAlpha });
         }
       } else if (sc.kind === 'water_pond') {
+        if (skipFlatFills) continue;
         const isIce = sc.style === 'ice';
         const waterTex = reg.archFloors.water;
         if (waterTex) {
@@ -276,6 +312,7 @@ export class StaticWorldPass {
           this.sceneryGfx.roundRect(sx + inset, sy + inset, sw - inset * 2, sh - inset * 2, 3).stroke({ color: isIce ? 0xe0f2fe : 0x7dd3fc, width: 1.1, alpha: 0.28 });
         }
       } else if (sc.kind === 'flower_bed') {
+        if (skipFlatFills) continue;
         this.sceneryGfx.roundRect(sx, sy, sw, sh, 6).fill({ color: 0x14532d, alpha: 0.65 }).stroke({ color: 0x4ade80, width: 1.2, alpha: 0.4 });
         const nx = Math.max(2, Math.floor(sc.w * 0.7));
         const ny = Math.max(2, Math.floor(sc.h * 0.7));
@@ -301,6 +338,7 @@ export class StaticWorldPass {
         this.sceneryGfx.circle(cx, cy, r).stroke({ color: 0xfacc15, width: 2.2, alpha: 0.72 });
         this.sceneryGfx.moveTo(cx - hs * 0.6, cy - hs).lineTo(cx - hs * 0.6, cy + hs).moveTo(cx + hs * 0.6, cy - hs).lineTo(cx + hs * 0.6, cy + hs).moveTo(cx - hs * 0.6, cy).lineTo(cx + hs * 0.6, cy).stroke({ color: 0xfacc15, width: 2.5, alpha: 0.78 });
       } else if (sc.kind === 'runic_circle') {
+        if (skipFlatFills) continue;
         if (reg.archProps.runic_circle) {
           const d = Math.min(sw, sh) * 0.94;
           this.syncSprite(this.sceneryDecors, this.sceneryDecorPool, this.activeDecor, sc.id, reg.archProps.runic_circle, cx, cy, d, d, true, 0.82, nowSec * 0.14);
@@ -323,11 +361,17 @@ export class StaticWorldPass {
     this.pruneSprites(this.sceneryDecors, this.sceneryDecorPool, this.activeDecor);
   }
 
-  syncObstacles(snap: WorldSnapshot, reg: SpriteRegistry, currentBiomeId: BiomeId, toScreenX: (x: number) => number, toScreenY: (y: number) => number, ppm: number, viewW: number, viewH: number): void {
+  syncObstacles(snap: WorldSnapshot, reg: SpriteRegistry, currentBiomeId: BiomeId, toScreenX: (x: number) => number, toScreenY: (y: number) => number, ppm: number, viewW: number, viewH: number, skipAllExact = false): void {
     this.obstacleGfx.clear();
     this.activeCrates.clear();
     this.activeWalls.clear();
     this.activeObsDecor.clear();
+    if (skipAllExact) {
+      this.pruneSprites(this.crates, this.cratePool, this.activeCrates);
+      this.pruneTiling(this.wallTiles, this.wallTilePool, this.activeWalls);
+      this.pruneSprites(this.propDecors, this.propDecorPool, this.activeObsDecor);
+      return;
+    }
     const cullMargin = Math.max(96, ppm * 2.5);
     const coverTex = reg.biomeCovers[currentBiomeId] ?? reg.coverCrate;
     const list = snap.obstacles ?? [];
@@ -350,13 +394,20 @@ export class StaticWorldPass {
 
       const kind = ob.kind || 'cover';
       if (kind === 'wall') {
+        // Walls already painted directly into m00..m21 ground_base canvases keep pure physics/LOS/shadow hulls
+        // without drawing ugly mismatched double-wall boxes over the artwork.
+        if (ob.style === 'baked_wall') {
+          continue;
+        }
         const wf = WALL_PREFAB_STYLES[ob.style ?? ''] ?? WALL_PREFAB_STYLES.urban_wall;
-        const wallTex = resolvePrefabTexture(reg, wf.textureKey) ?? resolvePrefabTexture(reg, wf.fallbackTextureKey);
+        const bespokeWall = this.getTemplateWallTexture(snap.templateId);
+        const wallTex = bespokeWall ?? resolvePrefabTexture(reg, wf.textureKey) ?? resolvePrefabTexture(reg, wf.fallbackTextureKey);
         this.obstacleGfx.rect(sx + 4, sy + 5, ow, oh).fill({ color: 0x020617, alpha: 0.45 });
         if (wallTex) {
-          this.syncTiling(this.wallTiles, this.wallTilePool, this.activeWalls, ob.id, wallTex, sx, sy, ow, oh, ppm / 56, wf.tint, 1);
+          const tileScale = bespokeWall ? Math.max(0.18, (ppm * 3.0) / Math.max(1, wallTex.width)) : ppm / 56;
+          this.syncTiling(this.wallTiles, this.wallTilePool, this.activeWalls, ob.id, wallTex, sx, sy, ow, oh, tileScale, bespokeWall ? 0xffffff : wf.tint, 1);
           this.obstacleGfx.rect(sx, sy, ow, oh).stroke({ color: 0x020617, width: 2, alpha: 0.92 });
-          if (ow > 6 && oh > 6) this.obstacleGfx.rect(sx + 1, sy + 1, ow - 2, oh - 2).stroke({ color: wf.edge, width: 1, alpha: 0.36 });
+          if (!bespokeWall && ow > 6 && oh > 6) this.obstacleGfx.rect(sx + 1, sy + 1, ow - 2, oh - 2).stroke({ color: wf.edge, width: 1, alpha: 0.36 });
         } else {
           this.obstacleGfx.rect(sx, sy, ow, oh).fill({ color: wf.body, alpha: 0.96 }).stroke({ color: 0x020617, width: 2, alpha: 0.9 });
           if (ow > 6 && oh > 6) {
@@ -414,8 +465,12 @@ export class StaticWorldPass {
     this.pruneSprites(this.propDecors, this.propDecorPool, this.activeObsDecor);
   }
 
-  syncBushes(snap: WorldSnapshot, reg: SpriteRegistry, selfX: number, selfY: number, toScreenX: (x: number) => number, toScreenY: (y: number) => number, ppm: number, viewW: number, viewH: number): void {
+  syncBushes(snap: WorldSnapshot, reg: SpriteRegistry, selfX: number, selfY: number, toScreenX: (x: number) => number, toScreenY: (y: number) => number, ppm: number, viewW: number, viewH: number, skipAllExact = false): void {
     this.activeBushes.clear();
+    if (skipAllExact) {
+      this.pruneSprites(this.bushes, this.bushPool, this.activeBushes);
+      return;
+    }
     const cullMargin = Math.max(96, ppm * 2.5);
     const list = snap.bushes ?? [];
     for (let i = 0; i < list.length; i++) {
@@ -429,9 +484,27 @@ export class StaticWorldPass {
         if (spOld) { spOld.visible = false; this.activeBushes.add(b.id); }
         continue;
       }
-      const tex = (b.h > b.w ? (reg.grassBushPatchV ?? reg.grassBushPatch) : (reg.grassBushPatch ?? reg.grassBushPatchV)) ?? Texture.EMPTY;
+      const isCurtain = Boolean(b.style && (b.style.includes('curtain') || b.style.includes('veil')));
+      const customPath = (isCurtain ? TEMPLATE_CURTAIN_TEXTURE[snap.templateId ?? ''] : undefined) ?? TEMPLATE_BUSH_TEXTURE[snap.templateId ?? ''];
+      let bespokeTex: Texture | null = null;
+      if (customPath) {
+        const cached = this.wallTexCache.get(customPath);
+        if (cached && cached !== 'loading') {
+          bespokeTex = cached;
+        } else if (cached === undefined) {
+          this.wallTexCache.set(customPath, 'loading');
+          void Assets.load<Texture>(customPath)
+            .then((t) => {
+              this.wallTexCache.set(customPath, t ?? null);
+            })
+            .catch(() => {
+              this.wallTexCache.set(customPath, null);
+            });
+        }
+      }
+      const tex = bespokeTex ?? (b.h > b.w ? (reg.grassBushPatchV ?? reg.grassBushPatch) : (reg.grassBushPatch ?? reg.grassBushPatchV)) ?? Texture.EMPTY;
       const selfInside = selfX >= b.x && selfX <= b.x + b.w && selfY >= b.y && selfY <= b.y + b.h;
-      this.syncSprite(this.bushes, this.bushPool, this.activeBushes, b.id, tex, sx, sy, bw, bh, true, selfInside ? 0.44 : 0.9);
+      this.syncSprite(this.bushes, this.bushPool, this.activeBushes, b.id, tex, sx, sy, bw, bh, true, selfInside ? 0.42 : 0.94);
     }
     this.pruneSprites(this.bushes, this.bushPool, this.activeBushes);
   }

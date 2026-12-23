@@ -31,6 +31,18 @@ import type {
   AdminDbTablesResponse,
   AdminRoomActorSummary,
   AdminUserCreditsResponse,
+  DevInspectMapResponse,
+  DevInspectMapsResponse,
+  DevInspectScreenshotResponse,
+  DevAssetsListResponse,
+  DevPrefabsResponse,
+  DevRoomShellDeleteResponse,
+  DevRoomShellSaveResponse,
+  DevRoomShellsListResponse,
+  DevTemplateSaveResponse,
+  DevTemplatesListResponse,
+  MapTemplateV2,
+  RoomShellDef,
 } from './types';
 
 let unauthorizedHandler: (() => void) | null = null;
@@ -478,4 +490,93 @@ export function apiDevDeleteItem(
     { method: 'DELETE' },
     token,
   );
+}
+
+export function apiDevInspectMaps(token: string, roomId?: string): Promise<DevInspectMapsResponse> {
+  const qs = roomId ? `?room=${encodeURIComponent(roomId)}` : '';
+  return adminRequestJSON(`/api/dev/inspect/maps${qs}`, {}, token);
+}
+
+export function apiDevInspectMap(token: string, templateId: string, roomId?: string): Promise<DevInspectMapResponse> {
+  const qs = roomId ? `?room=${encodeURIComponent(roomId)}` : '';
+  return adminRequestJSON(`/api/dev/inspect/map/${encodeURIComponent(templateId)}${qs}`, {}, token);
+}
+
+export function apiDevSaveInspectScreenshot(
+  token: string,
+  templateId: string,
+  variant: 'clean' | 'overlay',
+  dataUrl: string,
+): Promise<DevInspectScreenshotResponse> {
+  return adminRequestJSON(
+    `/api/dev/inspect/map/${encodeURIComponent(templateId)}/screenshot`,
+    {
+      method: 'POST',
+      body: JSON.stringify({ variant, dataUrl }),
+    },
+    token,
+  );
+}
+
+export function apiDevTemplates(token: string): Promise<DevTemplatesListResponse> {
+  return adminRequestJSON('/api/dev/templates', {}, token);
+}
+
+export function apiDevGetTemplate(token: string, templateId: string): Promise<MapTemplateV2> {
+  return adminRequestJSON(`/api/dev/templates/${encodeURIComponent(templateId)}`, {}, token);
+}
+
+export function apiDevSaveTemplate(
+  token: string,
+  templateId: string,
+  tmpl: MapTemplateV2,
+): Promise<DevTemplateSaveResponse> {
+  return adminRequestJSON(
+    `/api/dev/templates/${encodeURIComponent(templateId)}`,
+    {
+      method: 'PUT',
+      body: JSON.stringify(tmpl),
+    },
+    token,
+  );
+}
+
+export function apiDevRoomShells(token: string): Promise<DevRoomShellsListResponse> {
+  return adminRequestJSON('/api/dev/room-shells', {}, token);
+}
+
+export function apiDevGetRoomShell(token: string, shellId: string): Promise<RoomShellDef> {
+  return adminRequestJSON(`/api/dev/room-shells/${encodeURIComponent(shellId)}`, {}, token);
+}
+
+export function apiDevSaveRoomShell(
+  token: string,
+  shellId: string,
+  shell: RoomShellDef,
+): Promise<DevRoomShellSaveResponse> {
+  return adminRequestJSON(
+    `/api/dev/room-shells/${encodeURIComponent(shellId)}`,
+    {
+      method: 'PUT',
+      body: JSON.stringify(shell),
+    },
+    token,
+  );
+}
+
+export function apiDevDeleteRoomShell(token: string, shellId: string): Promise<DevRoomShellDeleteResponse> {
+  return adminRequestJSON(
+    `/api/dev/room-shells/${encodeURIComponent(shellId)}`,
+    { method: 'DELETE' },
+    token,
+  );
+}
+
+export function apiDevAssetsList(token: string, category?: string): Promise<DevAssetsListResponse> {
+  const qs = category ? `?category=${encodeURIComponent(category)}` : '';
+  return adminRequestJSON(`/api/dev/assets/list${qs}`, {}, token);
+}
+
+export function apiDevPrefabs(token: string): Promise<DevPrefabsResponse> {
+  return adminRequestJSON('/api/dev/prefabs', {}, token);
 }

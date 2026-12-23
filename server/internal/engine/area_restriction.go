@@ -109,7 +109,11 @@ func (w *SimWorld) advanceAreasLocked() (closedNames []string, allClosed bool) {
 		}
 		if dz := w.zones[destID]; dz != nil {
 			a.MapID = destID
-			a.X, a.Y = w.FindOpenActorSpawn(dz)
+			if a.IsBot {
+				a.X, a.Y = w.FindOpenActorSpawn(dz)
+			} else {
+				a.X, a.Y = w.findSafeTeleportSpawn(dz)
+			}
 			if !a.IsBot {
 				w.pushLog(a.ID, "system", fmt.Sprintf("「%s」已是禁区，紧急撤离至「%s」！", az.Meta.Name, dz.Meta.Name))
 			}

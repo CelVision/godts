@@ -1045,31 +1045,37 @@
           已列出周围 <b>2.6m</b> 内的全部补给箱、地面物品与尸体。打开宝箱后物资保留在箱内不落地，点击即可收入空槽，或按住每行最左侧 <b>⋮⋮</b> 拖至左侧 [2~7] 背包槽替换（武器可拖入 [1]）。
         </div>
 
-        <!-- Nearby Unopened Chests -->
+        <!-- Nearby Unopened Containers -->
         <div v-if="nearbyUnopenedChests.length" class="space-y-1.5">
-          <div class="font-bold text-amber-300 text-xs">附近未开启宝箱 ({{ nearbyUnopenedChests.length }})</div>
+          <div class="font-bold text-amber-300 text-xs">附近未开启容器 ({{ nearbyUnopenedChests.length }})</div>
           <div
             v-for="nc in nearbyUnopenedChests"
             :key="'nch-' + nc.chest.id"
             class="flex items-center justify-between p-2.5 border"
-            :class="(nc.chest.tier || 'large') === 'large' ? 'bg-[#1b170c] border-amber-400/75' : 'bg-[#0e1b1f] border-cyan-400/65'"
+            :class="nc.chest.dormant ? 'bg-slate-900/70 border-slate-500/65' : (nc.chest.tier || 'large') === 'large' ? 'bg-[#1b170c] border-amber-400/75' : 'bg-[#0e1b1f] border-cyan-400/65'"
           >
             <div>
-              <div class="font-bold" :class="(nc.chest.tier || 'large') === 'large' ? 'text-amber-200' : 'text-cyan-200'">
-                {{ (nc.chest.tier || 'large') === 'large' ? '稀有补给宝箱' : '小型补给箱' }} #{{ nc.chest.id }}
-                <span class="text-xs font-mono ml-1 text-slate-300">({{ nc.chest.itemCount ?? 0 }}件)</span>
+              <div class="font-bold" :class="nc.chest.dormant ? 'text-slate-300' : (nc.chest.tier || 'large') === 'large' ? 'text-amber-200' : 'text-cyan-200'">
+                {{ containerLabel(nc.chest) }} #{{ nc.chest.id }}
+                <span v-if="!nc.chest.dormant" class="text-xs font-mono ml-1 text-slate-300">({{ nc.chest.itemCount ?? 0 }}件)</span>
+                <span v-else class="text-xs font-mono ml-1 text-slate-400">(禁区{{ nc.chest.unlockStage ?? 1 }}阶段解锁)</span>
               </div>
               <div class="text-[11px] text-slate-400 font-mono">距离 {{ nc.dist.toFixed(1) }}m</div>
             </div>
-            <button class="dts-btn active" @click="$emit('cmd', 'interact')">
-              {{ (nc.chest.tier || 'large') === 'large' ? '开启宝箱 (-10体力)' : '开启补给箱 (免费)' }}
+            <button
+              class="dts-btn"
+              :class="{ active: !nc.chest.dormant }"
+              :disabled="Boolean(nc.chest.dormant)"
+              @click="$emit('cmd', 'interact')"
+            >
+              {{ containerActionLabel(nc.chest) }}
             </button>
           </div>
         </div>
 
-        <!-- Nearby Opened Non-Empty Chests (Direct Container Loot) -->
+        <!-- Nearby Opened Non-Empty Containers (Direct Container Loot) -->
         <div v-if="nearbyOpenedChests.length" class="space-y-2">
-          <div class="font-bold text-[#98fb98] text-xs">正在搜索的宝箱 ({{ nearbyOpenedChests.length }})</div>
+          <div class="font-bold text-[#98fb98] text-xs">正在搜索的容器 ({{ nearbyOpenedChests.length }})</div>
           <div
             v-for="oc in nearbyOpenedChests"
             :key="'och-' + oc.chest.id"
@@ -1077,7 +1083,7 @@
           >
             <div class="flex items-center justify-between text-xs border-b border-[#25353a] pb-1.5">
               <span class="font-bold" :class="(oc.chest.tier || 'large') === 'large' ? 'text-amber-200' : 'text-cyan-200'">
-                {{ (oc.chest.tier || 'large') === 'large' ? '稀有补给宝箱' : '小型补给箱' }} #{{ oc.chest.id }} · 剩余 {{ oc.chest.items?.length ?? oc.chest.itemCount ?? 0 }} 格
+                {{ containerLabel(oc.chest) }} #{{ oc.chest.id }} · 剩余 {{ oc.chest.items?.length ?? oc.chest.itemCount ?? 0 }} 格
               </span>
               <span class="text-[11px] text-slate-400 font-mono">距离 {{ oc.dist.toFixed(1) }}m</span>
             </div>
@@ -1472,6 +1478,23 @@ onMounted(async () => {
     // Graceful silent fallback if offline
   }
 });
+
+function containerLabel(c: ChestView): string {
+  return c.label || ((c.tier || 'large') === 'large' ? '稀有补给宝箱' : '小型补给箱');
+}
+
+function containerActionLabel(c: ChestView): string {
+  const verb = c.verb || '开启';
+  if (c.dormant) return `封锁中 (${c.unlockStage ?? 1}禁解锁)`;
+  if ((c.searchProgress ?? 0) > 0) return `${verb}中 ${Math.round((c.searchProgress ?? 0) * 100)}%`;
+  if (c.locked) return `需「${c.unlockKey || '钥匙'}」${verb}`;
+  if (c.interactScript === 'channel_noisy' && (c.searchSec ?? 0) > 0) {
+    return `${verb} (${(c.searchSec ?? 0).toFixed(1)}s·发声)`;
+  }
+  const sp = c.spCost ?? ((c.tier || 'large') === 'large' ? 10 : 0);
+  if (sp > 0) return `${verb} (-${sp}体力)`;
+  return `${verb} (免费)`;
+}
 
 const nearbyUnopenedChests = computed<Array<{ chest: ChestView; dist: number }>>(() => {
   const sx = props.snap.self.x;

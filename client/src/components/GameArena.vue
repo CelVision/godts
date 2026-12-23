@@ -670,12 +670,17 @@
 
         <button
           v-if="nearbyUnopenedChest"
-          class="w-full py-1 px-2 text-left text-[12px] border border-[#98fb98]/75 bg-[#11241a] hover:border-[#98fb98] text-[#98fb98] font-bold flex items-center justify-between cursor-pointer"
+          class="w-full py-1 px-2 text-left text-[12px] border font-bold flex items-center justify-between cursor-pointer"
+          :class="nearbyUnopenedChest.dormant
+            ? 'border-slate-500/70 bg-slate-900/70 text-slate-300'
+            : nearbyUnopenedChest.locked
+              ? 'border-rose-400/75 bg-[#241117] text-rose-200'
+              : 'border-[#98fb98]/75 bg-[#11241a] hover:border-[#98fb98] text-[#98fb98]'"
           @click="onQuickOpenChest($event)"
         >
-          <span>[F] 开启{{ (nearbyUnopenedChest.tier || 'large') === 'large' ? '稀有宝箱' : '小型补给箱' }}</span>
+          <span>{{ containerPromptTitle(nearbyUnopenedChest) }}</span>
           <span class="text-[11px] font-mono text-amber-200">
-            {{ (nearbyUnopenedChest.tier || 'large') === 'large' ? '-10体力' : `${nearbyUnopenedChest.itemCount ?? 0}格` }}
+            {{ containerPromptTag(nearbyUnopenedChest) }}
           </span>
         </button>
 
@@ -1504,20 +1509,51 @@ const ailmentBorderClass = computed(() => {
   return '';
 });
 
+function containerDisplayName(c: ChestView): string {
+  return c.label || ((c.tier || 'large') === 'large' ? '稀有补给宝箱' : '小型补给箱');
+}
+
+function containerPromptTitle(c: ChestView): string {
+  const name = containerDisplayName(c);
+  const verb = c.verb || '开启';
+  if (c.dormant) return `[封锁] ${name}`;
+  if ((c.searchProgress ?? 0) > 0) return `${verb}${name} ${Math.round((c.searchProgress ?? 0) * 100)}%`;
+  if (c.locked) return `[F] 需钥匙${verb}${name}`;
+  return `[F] ${verb}${name}`;
+}
+
+function containerPromptTag(c: ChestView): string {
+  if (c.dormant) return `${c.unlockStage ?? 1}禁解锁`;
+  if (c.locked) return c.unlockKey || '需钥匙';
+  if (c.interactScript === 'channel_noisy' && (c.searchSec ?? 0) > 0) {
+    return `${(c.searchSec ?? 0).toFixed(1)}s·发声`;
+  }
+  const sp = c.spCost ?? ((c.tier || 'large') === 'large' ? 10 : 0);
+  if (sp > 0) return `-${sp}体力`;
+  return `${c.itemCount ?? 0}格`;
+}
+
 const nearbyUnopenedChest = computed<ChestView | null>(() => {
   const s = snap.value;
   if (!s) return null;
-  let best: ChestView | null = null;
-  let bestD = 2.65;
+  let bestActive: ChestView | null = null;
+  let bestActiveD = 2.65;
+  let bestDormant: ChestView | null = null;
+  let bestDormantD = 2.65;
   for (const c of s.chests ?? []) {
     if (c.opened) continue;
     const d = torusDist(s.self.x, s.self.y, c.x, c.y);
-    if (d <= bestD) {
-      bestD = d;
-      best = c;
+    if (c.dormant) {
+      if (d <= bestDormantD) {
+        bestDormantD = d;
+        bestDormant = c;
+      }
+    } else if (d <= bestActiveD) {
+      bestActiveD = d;
+      bestActive = c;
     }
   }
-  return best;
+  return bestActive ?? bestDormant;
 });
 
 const nearbyUnopenedChestsCount = computed(() => {
@@ -1525,7 +1561,7 @@ const nearbyUnopenedChestsCount = computed(() => {
   if (!s) return 0;
   let cnt = 0;
   for (const c of s.chests ?? []) {
-    if (!c.opened && torusDist(s.self.x, s.self.y, c.x, c.y) <= 2.65) cnt++;
+    if (!c.opened && !c.dormant && torusDist(s.self.x, s.self.y, c.x, c.y) <= 2.65) cnt++;
   }
   return cnt;
 });

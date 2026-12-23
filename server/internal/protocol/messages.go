@@ -126,6 +126,23 @@ type EventStoryView struct {
 	Pages       []config.StoryPage `json:"pages"`
 }
 
+// ZoneRegionView exposes compiled semantic regions (map-level + inherited L2/L3 + mirrored water)
+// in full-zone inspection snapshots without inflating 30Hz gameplay snapshots.
+type ZoneRegionView struct {
+	ID     string        `json:"id"`
+	Label  string        `json:"label,omitempty"`
+	Shape  string        `json:"shape"`
+	X      float64       `json:"x,omitempty"`
+	Y      float64       `json:"y,omitempty"`
+	W      float64       `json:"w,omitempty"`
+	H      float64       `json:"h,omitempty"`
+	CX     float64       `json:"cx,omitempty"`
+	CY     float64       `json:"cy,omitempty"`
+	R      float64       `json:"r,omitempty"`
+	Points []config.Vec2 `json:"points,omitempty"`
+	Tags   []string      `json:"tags,omitempty"`
+}
+
 type WorldSnapshot struct {
 	Tick               uint64            `json:"tick"`
 	RoomMode           string            `json:"roomMode"`
@@ -142,6 +159,10 @@ type WorldSnapshot struct {
 	RadarMarkers       []RadarMarkerView `json:"radarMarkers,omitempty"`
 	Chests             []ChestView       `json:"chests"`
 	NearChestID        uint64            `json:"nearChestId,omitempty"`
+	Doors              []DoorView        `json:"doors,omitempty"`
+	NearDoorID         string            `json:"nearDoorId,omitempty"`
+	Devices            []DeviceView      `json:"devices,omitempty"`
+	NearDeviceID       string            `json:"nearDeviceId,omitempty"`
 	Corpses            []CorpseView      `json:"corpses"`
 	NearCorpseID       uint64            `json:"nearCorpseId,omitempty"`
 	StaticIncluded     bool              `json:"staticIncluded,omitempty"`
@@ -150,6 +171,8 @@ type WorldSnapshot struct {
 	ShopStock          []int             `json:"shopStock,omitempty"`
 	Obstacles          []ObstacleView    `json:"obstacles,omitempty"`
 	Bushes             []ObstacleView    `json:"bushes,omitempty"`
+	TerrainZones       []ObstacleView    `json:"terrainZones,omitempty"`
+	ZoneRegions        []ZoneRegionView  `json:"zoneRegions,omitempty"`
 	Scenery            []SceneryView     `json:"scenery,omitempty"`
 	Projectiles        []ProjectileView  `json:"projectiles"`
 	Mines              []MineView        `json:"mines"`
@@ -349,6 +372,7 @@ type ActorView struct {
 	CamoStealth       bool    `json:"camoStealth,omitempty"`
 	BushRevealed      bool    `json:"bushRevealed,omitempty"`
 	AttackWindup      bool    `json:"attackWindup,omitempty"`
+	InWater           bool    `json:"inWater,omitempty"`
 	Sprinting         bool    `json:"sprinting"`
 	Dashing           bool    `json:"dashing,omitempty"`
 	Rolling           bool    `json:"rolling,omitempty"`
@@ -450,13 +474,61 @@ type RadarReportView struct {
 }
 
 type ChestView struct {
-	ID        uint64        `json:"id"`
-	Tier      string        `json:"tier"` // "large" | "small"
-	X         float64       `json:"x"`
-	Y         float64       `json:"y"`
-	Opened    bool          `json:"opened"`
-	ItemCount int           `json:"itemCount"`
-	Items     []BagItemView `json:"items,omitempty"`
+	ID             uint64        `json:"id"`
+	Tier           string        `json:"tier"` // "large" | "small" (legacy fallback)
+	ContainerID    string        `json:"containerId,omitempty"`
+	PrefabID       string        `json:"prefabId,omitempty"`
+	Label          string        `json:"label,omitempty"`
+	Verb           string        `json:"verb,omitempty"`
+	InteractScript string        `json:"interactScript,omitempty"`
+	SPCost         int           `json:"spCost,omitempty"`
+	Capacity       int           `json:"capacity,omitempty"`
+	Locked         bool          `json:"locked,omitempty"`
+	Dormant        bool          `json:"dormant,omitempty"`
+	UnlockStage    int           `json:"unlockStage,omitempty"`
+	UnlockKey      string        `json:"unlockKey,omitempty"`
+	SearchSec      float64       `json:"searchSec,omitempty"`
+	SearchProgress float64       `json:"searchProgress,omitempty"`
+	Solid          bool          `json:"solid,omitempty"`
+	ColliderW      float64       `json:"colliderW,omitempty"`
+	ColliderH      float64       `json:"colliderH,omitempty"`
+	X              float64       `json:"x"`
+	Y              float64       `json:"y"`
+	Opened         bool          `json:"opened"`
+	ItemCount      int           `json:"itemCount"`
+	Items          []BagItemView `json:"items,omitempty"`
+}
+
+type DoorView struct {
+	ID         string  `json:"id"`
+	DeviceID   string  `json:"deviceId,omitempty"`
+	PrefabID   string  `json:"prefabId,omitempty"`
+	DeviceKind string  `json:"deviceKind"` // "door_blast" | "door_iron" | "door_glass"
+	Label      string  `json:"label,omitempty"`
+	GroupTag   string  `json:"groupTag,omitempty"`
+	X          float64 `json:"x"`
+	Y          float64 `json:"y"`
+	W          float64 `json:"w"`
+	H          float64 `json:"h"`
+	Open       bool    `json:"open"`
+	Locked     bool    `json:"locked,omitempty"`
+	UnlockKey  string  `json:"unlockKey,omitempty"`
+}
+
+type DeviceView struct {
+	ID              string  `json:"id"`
+	DeviceID        string  `json:"deviceId,omitempty"`
+	PrefabID        string  `json:"prefabId,omitempty"`
+	DeviceKind      string  `json:"deviceKind"`
+	Label           string  `json:"label,omitempty"`
+	Verb            string  `json:"verb,omitempty"`
+	GroupTag        string  `json:"groupTag,omitempty"`
+	State           string  `json:"state,omitempty"`
+	X               float64 `json:"x"`
+	Y               float64 `json:"y"`
+	W               float64 `json:"w"`
+	H               float64 `json:"h"`
+	InteractRadiusM float64 `json:"interactRadiusM,omitempty"`
 }
 
 type ObstacleView struct {

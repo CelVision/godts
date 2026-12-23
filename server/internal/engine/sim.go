@@ -91,7 +91,11 @@ func (w *SimWorld) seedUniverse() {
 	}
 	for _, meta := range metas {
 		var sp config.MapSpatial
-		if tmpl := w.gd.MapTemplatesByID[meta.TemplateID]; tmpl != nil {
+		if w.gd.MapTemplatesLoaded {
+			tmpl := w.gd.MapTemplatesByID[meta.TemplateID]
+			if tmpl == nil {
+				panic(fmt.Sprintf("seedUniverse: missing required map template %q for slot %d (silent ID%%4 fallback retired)", meta.TemplateID, meta.ID))
+			}
 			sp = tmpl.Spatial
 		} else {
 			sp = BuildDefaultMapSpatial(meta)
@@ -112,23 +116,43 @@ func (w *SimWorld) seedUniverse() {
 			Projectiles:  make(map[uint64]*Projectile),
 			Mines:        make(map[uint64]*Mine),
 			Obstacles:    append([]config.RectObstacle(nil), sp.Obstacles...),
+			TerrainZones: append([]config.RectObstacle(nil), sp.TerrainZones...),
 			Bushes:       append([]config.RectObstacle(nil), sp.Bushes...),
 			Scenery:      append([]config.SceneryProp(nil), sp.Scenery...),
 			ChestAnchors: append([]config.Vec2(nil), sp.ChestPoints...),
 		}
+		if tmpl := w.gd.MapTemplatesByID[meta.TemplateID]; tmpl != nil {
+			compileTemplateV2IntoZone(w.gd, z, tmpl)
+		}
 		z.RebuildStaticCaches()
 		w.stockZoneChestsLocked(z)
+		if tmpl := w.gd.MapTemplatesByID[meta.TemplateID]; tmpl != nil {
+			w.spawnTemplateDevicesLocked(z, tmpl)
+		}
 		w.zones[meta.ID] = z
 		w.zoneOrder = append(w.zoneOrder, meta.ID)
 	}
 	w.initMatchScheduleLocked()
 	w.seedMapPoolsLocked(0)
 	w.spawnInitialWave()
+	w.anchorHiddenSCPCloudLocked()
 }
 
 func (w *SimWorld) stockZoneChestsLocked(z *MapZone) {
 	if z == nil {
 		return
+	}
+	if w.gd != nil && w.gd.MapTemplatesLoaded {
+		if tmpl := w.gd.MapTemplatesByID[z.Meta.TemplateID]; tmpl != nil {
+			if len(tmpl.Containers) > 0 {
+				w.spawnTemplateContainersLocked(z, tmpl)
+				return
+			}
+			if tmpl.AllowEmptyLoot && len(tmpl.Spatial.ChestPoints) == 0 {
+				z.Chests = z.Chests[:0]
+				return
+			}
+		}
 	}
 	var largePts [][2]float64
 	for _, cp := range z.ChestAnchors {
@@ -155,13 +179,7 @@ func (w *SimWorld) stockZoneChestsLocked(z *MapZone) {
 	if w.Mode == "quick" || w.Mode == "standard" {
 		// In live match modes, spawnStageLootAndTrapsLocked(0) packs authentic Stage-0/99 exclusives & high-tier loot cleanly.
 		for _, pt := range largePts {
-			z.Chests = append(z.Chests, &Chest{
-				ID:    w.allocID(),
-				Tier:  "large",
-				X:     pt[0],
-				Y:     pt[1],
-				Items: nil,
-			})
+			z.Chests = append(z.Chests, w.newChestFromPrefabLocked("chest_rare", "large", pt[0], pt[1], nil))
 		}
 		return
 	}
@@ -183,13 +201,9 @@ func (w *SimWorld) stockZoneChestsLocked(z *MapZone) {
 				w.gd.NewItemBySpec(config.ItemSpec{Name: "精良长刀", Kind: "WK", Effect: 180, Stack: 35}),
 			}
 		}
-		z.Chests = append(z.Chests, &Chest{
-			ID:    w.allocID(),
-			Tier:  "large",
-			X:     pt[0],
-			Y:     pt[1],
-			Items: boxLoot,
-		})
+		lc := w.newChestFromPrefabLocked("chest_rare", "large", pt[0], pt[1], nil)
+		lc.Items = boxLoot
+		z.Chests = append(z.Chests, lc)
 	}
 	smallPts := [][2]float64{{33, 33}, {57, 33}, {33, 57}, {57, 57}}
 	for ci, pt := range smallPts {
@@ -203,13 +217,9 @@ func (w *SimWorld) stockZoneChestsLocked(z *MapZone) {
 			_ = it.Compile()
 			cacheItems = append(cacheItems, it)
 		}
-		z.Chests = append(z.Chests, &Chest{
-			ID:    w.allocID(),
-			Tier:  "small",
-			X:     sx,
-			Y:     sy,
-			Items: cacheItems,
-		})
+		sc := w.newChestFromPrefabLocked("chest_supply", "small", sx, sy, nil)
+		sc.Items = cacheItems
+		z.Chests = append(z.Chests, sc)
 	}
 }
 
@@ -250,7 +260,7 @@ func (w *SimWorld) seedMapPoolsLocked(stage int) {
 					it = w.gd.NewItemBySpec(config.ItemSpec{Name: "矿泉水", Kind: "HS", Effect: 120, Stack: 2})
 				}
 				lx, ly := pt[0], pt[1]
-				if circleHitsAnyObstacle(z, lx, ly, 0.7) {
+				if circleHitsAnyObstacle(z, lx, ly, 0.7) || pointNearNoSpawnTerrain(z, lx, ly, 1.0) || JudgeSpawnBlockedByZone(z.ZoneRegions, lx, ly, false) {
 					lx, ly = w.findSafeLootSpawn(z)
 				}
 				iid := w.allocID()
@@ -265,7 +275,7 @@ func (w *SimWorld) seedMapPoolsLocked(stage int) {
 					it = w.gd.NewItemBySpec(config.ItemSpec{Name: "矿泉水", Kind: "HS", Effect: 120, Stack: 2})
 				}
 				lx, ly := pt[0], pt[1]
-				if circleHitsAnyObstacle(z, lx, ly, 0.7) {
+				if circleHitsAnyObstacle(z, lx, ly, 0.7) || pointNearNoSpawnTerrain(z, lx, ly, 1.0) || JudgeSpawnBlockedByZone(z.ZoneRegions, lx, ly, false) {
 					lx, ly = w.findSafeLootSpawn(z)
 				}
 				iid := w.allocID()
@@ -583,6 +593,7 @@ func (w *SimWorld) Step(tickNum uint64) {
 		w.stepPendingBlastsLocked(z)
 		w.stepPendingBarragesLocked(z)
 		w.stepGroundHazardsLocked(z)
+		w.stepZoneDevicesAndEventsLocked(z)
 		if w.isZoneActiveLocked(z.Meta.ID) {
 			w.stepMagneticOrbsLocked(z)
 		}

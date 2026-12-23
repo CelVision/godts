@@ -23,6 +23,9 @@ func newCombatTestDuelWorld(t *testing.T, clubA, clubB int) (*SimWorld, *Actor, 
 	t.Helper()
 	gd := loadCombatTestData(t)
 	w := NewSimWorldWithSeed(gd, 424242)
+	if z := w.zones[0]; z != nil {
+		z.Obstacles = nil
+	}
 	idA := w.AddPlayer("attacker", "f_0.gif", clubA)
 	idB := w.AddPlayer("defender", "m_0.gif", clubB)
 	a := w.actors[idA]
@@ -965,14 +968,19 @@ func TestNpcAIProfilesAttackRatesAndBushStealth(t *testing.T) {
 	}
 
 	// 2. Bush stealth hides target from external viewer/NPC, breaks NPC aggro, yet visible in same bush
-	// m0_bush_n is {X: 42, Y: 12, W: 6, H: 4.5}
+	z0 := w.zones[0]
+	if z0 == nil || len(z0.Bushes) == 0 {
+		t.Fatalf("expected map 0 to contain at least 1 bush")
+	}
+	b := z0.Bushes[0]
+	z0.Obstacles = nil
 	eID := w.AddPlayer("bush_watcher", "f_1.gif", 4)
 	watcher := w.actors[eID]
 	watcher.MapID = 0
 
-	// Put bush_tester inside m0_bush_n; watcher outside m0_bush_n (3.5m away)
-	p.X, p.Y = 44.0, 14.0
-	watcher.X, watcher.Y = 44.0, 17.5
+	// Put bush_tester inside bush center; watcher safely outside (2.0m south)
+	p.X, p.Y = WrapCoord(b.X+b.W*0.5, MapSize), WrapCoord(b.Y+b.H*0.5, MapSize)
+	watcher.X, watcher.Y = WrapCoord(b.X+b.W*0.5, MapSize), WrapCoord(b.Y+b.H+2.0, MapSize)
 	snapSelf, _, _ := w.BuildSnapshotFor(10, pID)
 	if !snapSelf.Self.Stealth {
 		t.Fatalf("expected actor inside bush to have Self.Stealth=true")
@@ -985,7 +993,7 @@ func TestNpcAIProfilesAttackRatesAndBushStealth(t *testing.T) {
 	}
 
 	// Move NPC aggro check while player is inside bush and NPC is outside
-	sampleMinion.X, sampleMinion.Y = 44.0, 18.0
+	sampleMinion.X, sampleMinion.Y = WrapCoord(b.X+b.W*0.5, MapSize), WrapCoord(b.Y+b.H+2.5, MapSize)
 	sampleMinion.NPC.AggroTargetID = pID
 	sampleMinion.NPC.AggroTimer = 5.0
 	w.driveBot(sampleMinion)
@@ -994,7 +1002,7 @@ func TestNpcAIProfilesAttackRatesAndBushStealth(t *testing.T) {
 	}
 
 	// Move watcher inside SAME bush -> target becomes visible
-	watcher.X, watcher.Y = 45.0, 14.5
+	watcher.X, watcher.Y = WrapCoord(b.X+b.W*0.5+0.2, MapSize), WrapCoord(b.Y+b.H*0.5+0.2, MapSize)
 	snapIn, _, _ := w.BuildSnapshotFor(11, eID)
 	seenInside := false
 	for _, av := range snapIn.Actors {

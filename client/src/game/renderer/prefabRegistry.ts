@@ -189,6 +189,67 @@ const DEFAULT_PREFABS: readonly PrefabDef[] = [
       { layer: 'prop', textureKey: 'prop.chest', tint: 0xa5f3fc, scale: 1.2, alpha: 1 },
     ],
   },
+  // Scene container prefabs (LootPrefab L3: distinct placeholders until bespoke container art lands in #35/L4)
+  {
+    id: 'container.med_cabinet',
+    category: 'prop',
+    parts: [{ layer: 'prop', textureKey: 'prop.chest', tint: 0x86efac, scale: 1.55, alpha: 1 }],
+  },
+  {
+    id: 'container.street_stall',
+    category: 'prop',
+    parts: [{ layer: 'prop', textureKey: 'prop.chest', tint: 0xfdba74, scale: 1.85, alpha: 1 }],
+  },
+  {
+    id: 'container.shelf',
+    category: 'prop',
+    parts: [{ layer: 'prop', textureKey: 'prop.chest', tint: 0xfde68a, scale: 1.65, alpha: 1 }],
+  },
+  {
+    id: 'container.weapon_rack',
+    category: 'prop',
+    parts: [{ layer: 'prop', textureKey: 'prop.chest', tint: 0xfca5a5, scale: 1.7, alpha: 1 }],
+  },
+  {
+    id: 'container.gun_rack',
+    category: 'prop',
+    parts: [{ layer: 'prop', textureKey: 'prop.chest', tint: 0x93c5fd, scale: 1.7, alpha: 1 }],
+  },
+  {
+    id: 'container.armor_rack',
+    category: 'prop',
+    parts: [{ layer: 'prop', textureKey: 'prop.chest', tint: 0xc4b5fd, scale: 1.6, alpha: 1 }],
+  },
+  {
+    id: 'container.ammo_crate',
+    category: 'prop',
+    parts: [{ layer: 'prop', textureKey: 'prop.chest', tint: 0xfbbf24, scale: 1.35, alpha: 1 }],
+  },
+  {
+    id: 'container.locker',
+    category: 'prop',
+    parts: [{ layer: 'prop', textureKey: 'prop.chest', tint: 0xcbd5e1, scale: 1.5, alpha: 1 }],
+  },
+  {
+    id: 'container.safe',
+    category: 'prop',
+    parts: [{ layer: 'prop', textureKey: 'prop.chest', tint: 0xf59e0b, scale: 1.55, alpha: 1 }],
+  },
+  {
+    id: 'container.cardboard_box',
+    category: 'prop',
+    parts: [{ layer: 'prop', textureKey: 'prop.chest', tint: 0xd6b08c, scale: 1.12, alpha: 1 }],
+  },
+  {
+    id: 'container.trash_can',
+    category: 'prop',
+    parts: [{ layer: 'prop', textureKey: 'prop.chest', tint: 0x94a3b8, scale: 1.0, alpha: 1 }],
+  },
+  {
+    id: 'container.storage_crate',
+    category: 'prop',
+    parts: [{ layer: 'prop', textureKey: 'prop.chest', tint: 0x67e8f9, scale: 1.3, alpha: 1 }],
+  },
   {
     id: 'prop.corpse',
     category: 'prop',

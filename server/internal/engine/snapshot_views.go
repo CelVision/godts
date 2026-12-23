@@ -191,6 +191,7 @@ func (w *SimWorld) toActorViewFor(viewer, a *Actor, isSelf bool) protocol.ActorV
 		CamoStealth:       a.IsStealthing,
 		BushRevealed:      inBushNow && a.BushRevealLeft > 0,
 		AttackWindup:      a.AttackWindup > 0,
+		InWater:           actorInWater(w.zones[a.MapID], a),
 		Sprinting:         a.IsSprinting,
 		Dashing:           a.DashLeft > 0,
 		Rolling:           a.RollLeft > 0,

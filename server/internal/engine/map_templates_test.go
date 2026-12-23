@@ -59,7 +59,7 @@ func TestDualBranchMapTemplateDirectLoading(t *testing.T) {
 		"m14_sumisora":      {"school_urban", false, 0.72},
 		"m19_pokecenter":    {"scifi_facility", false, 1.0},
 		"m19_snow_town":     {"snow_frost", true, 0.22},
-		"m32_scp_facility":  {"scifi_facility", true, 0.22},
+		"m32_scp_facility":  {"scifi_facility", true, 0.0},
 		"m32_level_0":       {"moonless", true, 0.22},
 	}
 	for id, want := range expect {

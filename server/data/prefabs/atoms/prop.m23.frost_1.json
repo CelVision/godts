@@ -1,0 +1,19 @@
+{
+  "atomId": "prop.m23.frost_1",
+  "name": "枯霜灌木1",
+  "category": "tree",
+  "worldW": 5.2,
+  "worldH": 4.8,
+  "visual": {
+    "asset": "/assets/props/prop_m23_frost_drift_bush.png",
+    "layer": "L3",
+    "pxPerM": 64
+  },
+  "physics": {
+    "shape": "none"
+  },
+  "lighting": {
+    "blocksVision": false,
+    "castsShadow": false
+  }
+}

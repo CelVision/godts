@@ -1,0 +1,25 @@
+{
+  "atomId": "prop.m22.boulder_2",
+  "name": "青苔石簇2",
+  "category": "cover",
+  "worldW": 3.6,
+  "worldH": 3.2,
+  "visual": {
+    "asset": "/assets/props/prop_m22_meadow_boulder_v2.png",
+    "layer": "L2",
+    "pxPerM": 64
+  },
+  "physics": {
+    "shape": "rect",
+    "heightClass": "low",
+    "blocksMove": true,
+    "blocksBullets": false,
+    "blocksBlast": false,
+    "w": 2.8,
+    "h": 2.4
+  },
+  "lighting": {
+    "blocksVision": false,
+    "castsShadow": false
+  }
+}

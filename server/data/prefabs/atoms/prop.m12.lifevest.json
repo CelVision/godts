@@ -1,0 +1,19 @@
+{
+  "atomId": "prop.m12.lifevest",
+  "name": "救生衣挂架",
+  "category": "furniture",
+  "worldW": 5.6,
+  "worldH": 2.6,
+  "visual": {
+    "asset": "/assets/props/prop_m12_lifevest_rack.png",
+    "layer": "L2",
+    "pxPerM": 64
+  },
+  "physics": {
+    "shape": "none"
+  },
+  "lighting": {
+    "blocksVision": false,
+    "castsShadow": false
+  }
+}

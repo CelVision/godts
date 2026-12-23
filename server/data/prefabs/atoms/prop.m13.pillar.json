@@ -1,0 +1,25 @@
+{
+  "atomId": "prop.m13.pillar",
+  "name": "黑色方尖柱",
+  "category": "cover",
+  "worldW": 3.6,
+  "worldH": 3.6,
+  "visual": {
+    "asset": "/assets/props/prop_m13_plaza_monolith_pillar.png",
+    "layer": "L2",
+    "pxPerM": 64
+  },
+  "physics": {
+    "shape": "rect",
+    "heightClass": "high",
+    "blocksMove": true,
+    "blocksBullets": true,
+    "blocksBlast": true,
+    "w": 2.4,
+    "h": 2.4
+  },
+  "lighting": {
+    "blocksVision": true,
+    "castsShadow": true
+  }
+}

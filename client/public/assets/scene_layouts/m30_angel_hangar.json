@@ -1,0 +1,654 @@
+{
+  "templateId": "m30_angel_hangar",
+  "slotId": 30,
+  "items": [
+    {
+      "url": "/assets/tiles/m30_outer_hull_plate.png",
+      "layer": "floor",
+      "cx": 7.0,
+      "cy": 7.0,
+      "w": 14.0,
+      "h": 14.0,
+      "rotDeg": 0.0
+    },
+    {
+      "url": "/assets/tiles/m30_outer_hull_plate.png",
+      "layer": "floor",
+      "cx": 83.0,
+      "cy": 7.0,
+      "w": 14.0,
+      "h": 14.0,
+      "rotDeg": 0.0
+    },
+    {
+      "url": "/assets/tiles/m30_outer_hull_plate.png",
+      "layer": "floor",
+      "cx": 7.0,
+      "cy": 83.0,
+      "w": 14.0,
+      "h": 14.0,
+      "rotDeg": 0.0
+    },
+    {
+      "url": "/assets/tiles/m30_outer_hull_plate.png",
+      "layer": "floor",
+      "cx": 83.0,
+      "cy": 83.0,
+      "w": 14.0,
+      "h": 14.0,
+      "rotDeg": 0.0
+    },
+    {
+      "url": "/assets/tiles/m30_bay_amber_melee.png",
+      "layer": "floor",
+      "cx": 21.0,
+      "cy": 19.25,
+      "w": 17.4,
+      "h": 15.0,
+      "rotDeg": 0.0
+    },
+    {
+      "url": "/assets/tiles/m30_bay_cyan_ranged.png",
+      "layer": "floor",
+      "cx": 69.0,
+      "cy": 19.25,
+      "w": 17.4,
+      "h": 15.0,
+      "rotDeg": 0.0
+    },
+    {
+      "url": "/assets/tiles/m30_bay_blue_armor.png",
+      "layer": "floor",
+      "cx": 21.0,
+      "cy": 70.75,
+      "w": 17.4,
+      "h": 15.0,
+      "rotDeg": 0.0
+    },
+    {
+      "url": "/assets/tiles/m30_bay_violet_special.png",
+      "layer": "floor",
+      "cx": 69.0,
+      "cy": 70.75,
+      "w": 17.4,
+      "h": 15.0,
+      "rotDeg": 0.0
+    },
+    {
+      "url": "/assets/tiles/prop_m30_hazard_octagon_deck.png",
+      "layer": "floor",
+      "cx": 45.0,
+      "cy": 46.5,
+      "w": 31.0,
+      "h": 31.0,
+      "rotDeg": 0.0
+    },
+    {
+      "url": "/assets/walls/scenery_m30_exhaust_fan_bastion.png",
+      "layer": "prop",
+      "cx": 11.75,
+      "cy": 11.25,
+      "w": 1.5,
+      "h": 1.5,
+      "rotDeg": 0.0
+    },
+    {
+      "url": "/assets/walls/scenery_m30_exhaust_fan_bastion.png",
+      "layer": "prop",
+      "cx": 30.25,
+      "cy": 11.25,
+      "w": 1.5,
+      "h": 1.5,
+      "rotDeg": 90.0
+    },
+    {
+      "url": "/assets/walls/scenery_m30_exhaust_fan_bastion.png",
+      "layer": "prop",
+      "cx": 30.25,
+      "cy": 27.25,
+      "w": 1.5,
+      "h": 1.5,
+      "rotDeg": 180.0
+    },
+    {
+      "url": "/assets/walls/scenery_m30_exhaust_fan_bastion.png",
+      "layer": "prop",
+      "cx": 11.75,
+      "cy": 27.25,
+      "w": 1.5,
+      "h": 1.5,
+      "rotDeg": 270.0
+    },
+    {
+      "url": "/assets/walls/wall_m30_hangar_fan_bulkhead.png",
+      "layer": "prop",
+      "cx": 21.0,
+      "cy": 11.25,
+      "w": 17.0,
+      "h": 1.5,
+      "rotDeg": 0.0
+    },
+    {
+      "url": "/assets/walls/wall_m30_hangar_fan_bulkhead.png",
+      "layer": "prop",
+      "cx": 15.6,
+      "cy": 27.25,
+      "w": 6.2,
+      "h": 1.5,
+      "rotDeg": 0.0
+    },
+    {
+      "url": "/assets/devices/prop_m05_blast_door_closed.png",
+      "layer": "door",
+      "cx": 21.0,
+      "cy": 27.25,
+      "w": 4.6,
+      "h": 1.6,
+      "rotDeg": 0.0
+    },
+    {
+      "url": "/assets/walls/wall_m30_hangar_fan_bulkhead.png",
+      "layer": "prop",
+      "cx": 26.4,
+      "cy": 27.25,
+      "w": 6.2,
+      "h": 1.5,
+      "rotDeg": 0.0
+    },
+    {
+      "url": "/assets/walls/wall_m30_hangar_fan_bulkhead.png",
+      "layer": "prop",
+      "cx": 11.75,
+      "cy": 19.25,
+      "w": 14.5,
+      "h": 1.5,
+      "rotDeg": 90.0
+    },
+    {
+      "url": "/assets/walls/wall_m30_hangar_fan_bulkhead.png",
+      "layer": "prop",
+      "cx": 30.25,
+      "cy": 19.25,
+      "w": 14.5,
+      "h": 1.5,
+      "rotDeg": 90.0
+    },
+    {
+      "url": "/assets/walls/scenery_m30_exhaust_fan_bastion.png",
+      "layer": "prop",
+      "cx": 59.75,
+      "cy": 11.25,
+      "w": 1.5,
+      "h": 1.5,
+      "rotDeg": 0.0
+    },
+    {
+      "url": "/assets/walls/scenery_m30_exhaust_fan_bastion.png",
+      "layer": "prop",
+      "cx": 78.25,
+      "cy": 11.25,
+      "w": 1.5,
+      "h": 1.5,
+      "rotDeg": 90.0
+    },
+    {
+      "url": "/assets/walls/scenery_m30_exhaust_fan_bastion.png",
+      "layer": "prop",
+      "cx": 78.25,
+      "cy": 27.25,
+      "w": 1.5,
+      "h": 1.5,
+      "rotDeg": 180.0
+    },
+    {
+      "url": "/assets/walls/scenery_m30_exhaust_fan_bastion.png",
+      "layer": "prop",
+      "cx": 59.75,
+      "cy": 27.25,
+      "w": 1.5,
+      "h": 1.5,
+      "rotDeg": 270.0
+    },
+    {
+      "url": "/assets/walls/wall_m30_hangar_fan_bulkhead.png",
+      "layer": "prop",
+      "cx": 69.0,
+      "cy": 11.25,
+      "w": 17.0,
+      "h": 1.5,
+      "rotDeg": 0.0
+    },
+    {
+      "url": "/assets/walls/wall_m30_hangar_fan_bulkhead.png",
+      "layer": "prop",
+      "cx": 63.6,
+      "cy": 27.25,
+      "w": 6.2,
+      "h": 1.5,
+      "rotDeg": 0.0
+    },
+    {
+      "url": "/assets/devices/prop_m05_blast_door_closed.png",
+      "layer": "door",
+      "cx": 69.0,
+      "cy": 27.25,
+      "w": 4.6,
+      "h": 1.6,
+      "rotDeg": 0.0
+    },
+    {
+      "url": "/assets/walls/wall_m30_hangar_fan_bulkhead.png",
+      "layer": "prop",
+      "cx": 74.4,
+      "cy": 27.25,
+      "w": 6.2,
+      "h": 1.5,
+      "rotDeg": 0.0
+    },
+    {
+      "url": "/assets/walls/wall_m30_hangar_fan_bulkhead.png",
+      "layer": "prop",
+      "cx": 59.75,
+      "cy": 19.25,
+      "w": 14.5,
+      "h": 1.5,
+      "rotDeg": 90.0
+    },
+    {
+      "url": "/assets/walls/wall_m30_hangar_fan_bulkhead.png",
+      "layer": "prop",
+      "cx": 78.25,
+      "cy": 19.25,
+      "w": 14.5,
+      "h": 1.5,
+      "rotDeg": 90.0
+    },
+    {
+      "url": "/assets/walls/scenery_m30_exhaust_fan_bastion.png",
+      "layer": "prop",
+      "cx": 11.75,
+      "cy": 62.75,
+      "w": 1.5,
+      "h": 1.5,
+      "rotDeg": 0.0
+    },
+    {
+      "url": "/assets/walls/scenery_m30_exhaust_fan_bastion.png",
+      "layer": "prop",
+      "cx": 30.25,
+      "cy": 62.75,
+      "w": 1.5,
+      "h": 1.5,
+      "rotDeg": 90.0
+    },
+    {
+      "url": "/assets/walls/scenery_m30_exhaust_fan_bastion.png",
+      "layer": "prop",
+      "cx": 30.25,
+      "cy": 78.75,
+      "w": 1.5,
+      "h": 1.5,
+      "rotDeg": 180.0
+    },
+    {
+      "url": "/assets/walls/scenery_m30_exhaust_fan_bastion.png",
+      "layer": "prop",
+      "cx": 11.75,
+      "cy": 78.75,
+      "w": 1.5,
+      "h": 1.5,
+      "rotDeg": 270.0
+    },
+    {
+      "url": "/assets/walls/wall_m30_hangar_fan_bulkhead.png",
+      "layer": "prop",
+      "cx": 15.6,
+      "cy": 62.75,
+      "w": 6.2,
+      "h": 1.5,
+      "rotDeg": 0.0
+    },
+    {
+      "url": "/assets/devices/prop_m05_blast_door_closed.png",
+      "layer": "door",
+      "cx": 21.0,
+      "cy": 62.75,
+      "w": 4.6,
+      "h": 1.6,
+      "rotDeg": 0.0
+    },
+    {
+      "url": "/assets/walls/wall_m30_hangar_fan_bulkhead.png",
+      "layer": "prop",
+      "cx": 26.4,
+      "cy": 62.75,
+      "w": 6.2,
+      "h": 1.5,
+      "rotDeg": 0.0
+    },
+    {
+      "url": "/assets/walls/wall_m30_hangar_fan_bulkhead.png",
+      "layer": "prop",
+      "cx": 21.0,
+      "cy": 78.75,
+      "w": 17.0,
+      "h": 1.5,
+      "rotDeg": 0.0
+    },
+    {
+      "url": "/assets/walls/wall_m30_hangar_fan_bulkhead.png",
+      "layer": "prop",
+      "cx": 11.75,
+      "cy": 70.75,
+      "w": 14.5,
+      "h": 1.5,
+      "rotDeg": 90.0
+    },
+    {
+      "url": "/assets/walls/wall_m30_hangar_fan_bulkhead.png",
+      "layer": "prop",
+      "cx": 30.25,
+      "cy": 70.75,
+      "w": 14.5,
+      "h": 1.5,
+      "rotDeg": 90.0
+    },
+    {
+      "url": "/assets/walls/scenery_m30_exhaust_fan_bastion.png",
+      "layer": "prop",
+      "cx": 59.75,
+      "cy": 62.75,
+      "w": 1.5,
+      "h": 1.5,
+      "rotDeg": 0.0
+    },
+    {
+      "url": "/assets/walls/scenery_m30_exhaust_fan_bastion.png",
+      "layer": "prop",
+      "cx": 78.25,
+      "cy": 62.75,
+      "w": 1.5,
+      "h": 1.5,
+      "rotDeg": 90.0
+    },
+    {
+      "url": "/assets/walls/scenery_m30_exhaust_fan_bastion.png",
+      "layer": "prop",
+      "cx": 78.25,
+      "cy": 78.75,
+      "w": 1.5,
+      "h": 1.5,
+      "rotDeg": 180.0
+    },
+    {
+      "url": "/assets/walls/scenery_m30_exhaust_fan_bastion.png",
+      "layer": "prop",
+      "cx": 59.75,
+      "cy": 78.75,
+      "w": 1.5,
+      "h": 1.5,
+      "rotDeg": 270.0
+    },
+    {
+      "url": "/assets/walls/wall_m30_hangar_fan_bulkhead.png",
+      "layer": "prop",
+      "cx": 63.6,
+      "cy": 62.75,
+      "w": 6.2,
+      "h": 1.5,
+      "rotDeg": 0.0
+    },
+    {
+      "url": "/assets/devices/prop_m05_blast_door_closed.png",
+      "layer": "door",
+      "cx": 69.0,
+      "cy": 62.75,
+      "w": 4.6,
+      "h": 1.6,
+      "rotDeg": 0.0
+    },
+    {
+      "url": "/assets/walls/wall_m30_hangar_fan_bulkhead.png",
+      "layer": "prop",
+      "cx": 74.4,
+      "cy": 62.75,
+      "w": 6.2,
+      "h": 1.5,
+      "rotDeg": 0.0
+    },
+    {
+      "url": "/assets/walls/wall_m30_hangar_fan_bulkhead.png",
+      "layer": "prop",
+      "cx": 69.0,
+      "cy": 78.75,
+      "w": 17.0,
+      "h": 1.5,
+      "rotDeg": 0.0
+    },
+    {
+      "url": "/assets/walls/wall_m30_hangar_fan_bulkhead.png",
+      "layer": "prop",
+      "cx": 59.75,
+      "cy": 70.75,
+      "w": 14.5,
+      "h": 1.5,
+      "rotDeg": 90.0
+    },
+    {
+      "url": "/assets/walls/wall_m30_hangar_fan_bulkhead.png",
+      "layer": "prop",
+      "cx": 78.25,
+      "cy": 70.75,
+      "w": 14.5,
+      "h": 1.5,
+      "rotDeg": 90.0
+    },
+    {
+      "url": "/assets/walls/scenery_m30_exhaust_fan_bastion.png",
+      "layer": "prop",
+      "cx": 7.2,
+      "cy": 7.2,
+      "w": 10.2,
+      "h": 10.2,
+      "rotDeg": 0.0
+    },
+    {
+      "url": "/assets/walls/scenery_m30_exhaust_fan_bastion.png",
+      "layer": "prop",
+      "cx": 82.8,
+      "cy": 7.2,
+      "w": 10.2,
+      "h": 10.2,
+      "rotDeg": 0.0
+    },
+    {
+      "url": "/assets/walls/scenery_m30_exhaust_fan_bastion.png",
+      "layer": "prop",
+      "cx": 7.2,
+      "cy": 82.8,
+      "w": 10.2,
+      "h": 10.2,
+      "rotDeg": 0.0
+    },
+    {
+      "url": "/assets/walls/scenery_m30_exhaust_fan_bastion.png",
+      "layer": "prop",
+      "cx": 82.8,
+      "cy": 82.8,
+      "w": 10.2,
+      "h": 10.2,
+      "rotDeg": 0.0
+    },
+    {
+      "url": "/assets/devices/landmark_m30_angel_mainframe_core.png",
+      "layer": "prop",
+      "cx": 45.0,
+      "cy": 15.5,
+      "w": 22.0,
+      "h": 8.6,
+      "rotDeg": 0.0
+    },
+    {
+      "url": "/assets/props/prop_m30_cryo_pod_row.png",
+      "layer": "prop",
+      "cx": 21.0,
+      "cy": 74.2,
+      "w": 11.4,
+      "h": 5.6,
+      "rotDeg": 0.0
+    },
+    {
+      "url": "/assets/props/prop_m30_cryo_pod_row.png",
+      "layer": "prop",
+      "cx": 69.0,
+      "cy": 74.2,
+      "w": 11.4,
+      "h": 5.6,
+      "rotDeg": 0.0
+    },
+    {
+      "url": "/assets/props/prop_m30_cryo_pod_row.png",
+      "layer": "prop",
+      "cx": 69.0,
+      "cy": 15.8,
+      "w": 11.4,
+      "h": 5.6,
+      "rotDeg": 0.0
+    },
+    {
+      "url": "/assets/walls/prop_m30_blast_shield_wall.png",
+      "layer": "prop",
+      "cx": 23.0,
+      "cy": 39.0,
+      "w": 7.8,
+      "h": 2.2,
+      "rotDeg": 0.0
+    },
+    {
+      "url": "/assets/walls/prop_m30_blast_shield_wall.png",
+      "layer": "prop",
+      "cx": 23.0,
+      "cy": 54.0,
+      "w": 7.8,
+      "h": 2.2,
+      "rotDeg": 0.0
+    },
+    {
+      "url": "/assets/walls/prop_m30_blast_shield_wall.png",
+      "layer": "prop",
+      "cx": 67.0,
+      "cy": 39.0,
+      "w": 7.8,
+      "h": 2.2,
+      "rotDeg": 0.0
+    },
+    {
+      "url": "/assets/walls/prop_m30_blast_shield_wall.png",
+      "layer": "prop",
+      "cx": 67.0,
+      "cy": 54.0,
+      "w": 7.8,
+      "h": 2.2,
+      "rotDeg": 0.0
+    },
+    {
+      "url": "/assets/walls/prop_m30_deck_beacon_barrier.png",
+      "layer": "prop",
+      "cx": 45.0,
+      "cy": 26.8,
+      "w": 7.6,
+      "h": 1.8,
+      "rotDeg": 0.0
+    },
+    {
+      "url": "/assets/walls/prop_m30_deck_beacon_barrier.png",
+      "layer": "prop",
+      "cx": 45.0,
+      "cy": 66.5,
+      "w": 7.6,
+      "h": 1.8,
+      "rotDeg": 0.0
+    },
+    {
+      "url": "/assets/props/prop_m30_ammo_pallet_cover.png",
+      "layer": "prop",
+      "cx": 16.5,
+      "cy": 16.5,
+      "w": 5.6,
+      "h": 4.4,
+      "rotDeg": 0.0
+    },
+    {
+      "url": "/assets/props/prop_m30_ammo_pallet_cover.png",
+      "layer": "prop",
+      "cx": 11.5,
+      "cy": 46.5,
+      "w": 5.6,
+      "h": 4.4,
+      "rotDeg": 0.0
+    },
+    {
+      "url": "/assets/props/prop_m30_ammo_pallet_cover.png",
+      "layer": "prop",
+      "cx": 78.5,
+      "cy": 46.5,
+      "w": 5.6,
+      "h": 4.4,
+      "rotDeg": 0.0
+    },
+    {
+      "url": "/assets/props/prop_m30_tactical_tech_crate.png",
+      "layer": "prop",
+      "cx": 36.5,
+      "cy": 24.5,
+      "w": 5.4,
+      "h": 4.0,
+      "rotDeg": 0.0
+    },
+    {
+      "url": "/assets/props/prop_m30_tactical_tech_crate.png",
+      "layer": "prop",
+      "cx": 53.5,
+      "cy": 24.5,
+      "w": 5.4,
+      "h": 4.0,
+      "rotDeg": 0.0
+    },
+    {
+      "url": "/assets/props/prop_m30_tactical_tech_crate.png",
+      "layer": "prop",
+      "cx": 35.5,
+      "cy": 69.0,
+      "w": 5.4,
+      "h": 4.0,
+      "rotDeg": 0.0
+    },
+    {
+      "url": "/assets/props/prop_m30_tactical_tech_crate.png",
+      "layer": "prop",
+      "cx": 54.5,
+      "cy": 69.0,
+      "w": 5.4,
+      "h": 4.0,
+      "rotDeg": 0.0
+    },
+    {
+      "url": "/assets/props/prop_m30_hangar_strip_curtain.png",
+      "layer": "bush",
+      "cx": 21.0,
+      "cy": 31.2,
+      "w": 7.2,
+      "h": 2.2,
+      "rotDeg": 0.0
+    },
+    {
+      "url": "/assets/props/prop_m30_hangar_strip_curtain.png",
+      "layer": "bush",
+      "cx": 69.0,
+      "cy": 31.2,
+      "w": 7.2,
+      "h": 2.2,
+      "rotDeg": 0.0
+    }
+  ]
+}

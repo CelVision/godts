@@ -1,4 +1,5 @@
 {
+  "schemaVersion": 2,
   "templateId": "m00_moonless_shadow",
   "slotId": 0,
   "branchId": 0,
@@ -16,6 +17,222 @@
     "norandom_npc",
     "lockbranch"
   ],
+  "baseFloor": {
+    "asset": "/assets/terrains/m00_ground_base.png",
+    "tileMeters": 90,
+    "isFullMap": true
+  },
+  "buildings": [
+    {
+      "id": "bld_north_sanctum",
+      "buildingId": "bld.m00.north_sanctum",
+      "x": 29.0,
+      "y": 0.8,
+      "rotDeg": 0
+    },
+    {
+      "id": "bld_west_alcove",
+      "buildingId": "bld.m00.tactical_alcove",
+      "x": 19.0,
+      "y": 34.6,
+      "rotDeg": 0
+    },
+    {
+      "id": "bld_east_alcove",
+      "buildingId": "bld.m00.tactical_alcove",
+      "x": 65.0,
+      "y": 34.6,
+      "rotDeg": 180
+    }
+  ],
+  "outdoorEntities": [
+    {
+      "id": "sanctum_floor_patch",
+      "atomId": "tile.m00.nexus_grid",
+      "x": 45.0,
+      "y": 11.2,
+      "rotDeg": 0
+    },
+    {
+      "id": "portal_pad_center",
+      "atomId": "tile.m00.rift_portal_pad",
+      "x": 45.0,
+      "y": 45.0,
+      "rotDeg": 0
+    },
+    {
+      "id": "diag_nw",
+      "atomId": "wall.m00.diag_monolith_barrier",
+      "x": 19.5,
+      "y": 22.0,
+      "rotDeg": -45
+    },
+    {
+      "id": "diag_ne",
+      "atomId": "wall.m00.diag_monolith_barrier",
+      "x": 70.5,
+      "y": 22.0,
+      "rotDeg": 45
+    },
+    {
+      "id": "diag_sw",
+      "atomId": "wall.m00.diag_monolith_barrier",
+      "x": 19.5,
+      "y": 68.0,
+      "rotDeg": 45
+    },
+    {
+      "id": "diag_se",
+      "atomId": "wall.m00.diag_monolith_barrier",
+      "x": 70.5,
+      "y": 68.0,
+      "rotDeg": -45
+    },
+    {
+      "id": "obelisk_nw",
+      "atomId": "wall.m00.rift_obelisk",
+      "x": 30.2,
+      "y": 26.8,
+      "rotDeg": 0
+    },
+    {
+      "id": "obelisk_ne",
+      "atomId": "wall.m00.rift_obelisk",
+      "x": 59.8,
+      "y": 26.8,
+      "rotDeg": 0
+    },
+    {
+      "id": "rubble_sw",
+      "atomId": "prop.m00.void_rubble_v1",
+      "x": 36.5,
+      "y": 67.5,
+      "rotDeg": 0
+    },
+    {
+      "id": "rubble_se",
+      "atomId": "prop.m00.void_rubble_v2",
+      "x": 53.5,
+      "y": 67.5,
+      "rotDeg": 0
+    },
+    {
+      "id": "bush_nw",
+      "atomId": "prop.m00.shadow_bush_v1",
+      "x": 27.2,
+      "y": 22.8,
+      "rotDeg": 0
+    },
+    {
+      "id": "bush_ne",
+      "atomId": "prop.m00.shadow_bush_v2",
+      "x": 62.8,
+      "y": 22.8,
+      "rotDeg": 0
+    },
+    {
+      "id": "bush_w_s",
+      "atomId": "prop.m00.shadow_bush_v3",
+      "x": 23.6,
+      "y": 59.0,
+      "rotDeg": 15
+    },
+    {
+      "id": "bush_e_s",
+      "atomId": "prop.m00.shadow_bush_v1",
+      "x": 66.4,
+      "y": 59.0,
+      "rotDeg": -10
+    },
+    {
+      "id": "bush_sw",
+      "atomId": "prop.m00.shadow_bush_v2",
+      "x": 28.0,
+      "y": 76.2,
+      "rotDeg": 5
+    },
+    {
+      "id": "bush_se",
+      "atomId": "prop.m00.shadow_bush_v3",
+      "x": 62.0,
+      "y": 76.2,
+      "rotDeg": -5
+    },
+    {
+      "id": "gas_nw",
+      "atomId": "prop.m00.gas_canister",
+      "x": 9.8,
+      "y": 31.0,
+      "rotDeg": 0
+    },
+    {
+      "id": "gas_sw",
+      "atomId": "prop.m00.gas_canister",
+      "x": 9.8,
+      "y": 59.0,
+      "rotDeg": 0
+    },
+    {
+      "id": "gas_ne",
+      "atomId": "prop.m00.gas_canister",
+      "x": 80.2,
+      "y": 31.0,
+      "rotDeg": 0
+    },
+    {
+      "id": "gas_se",
+      "atomId": "prop.m00.gas_canister",
+      "x": 80.2,
+      "y": 59.0,
+      "rotDeg": 0
+    },
+    {
+      "id": "term_w_visual",
+      "atomId": "device.m00.supply_terminal",
+      "x": 10.5,
+      "y": 45.0,
+      "rotDeg": 0
+    },
+    {
+      "id": "turret_pad_nw",
+      "atomId": "device.m00.turret_pad",
+      "x": 32.7,
+      "y": 32.7,
+      "rotDeg": 0
+    },
+    {
+      "id": "turret_pad_se",
+      "atomId": "device.m00.turret_pad",
+      "x": 57.3,
+      "y": 57.3,
+      "rotDeg": 0
+    }
+  ],
+  "zoneRegions": [
+    {
+      "id": "tp_center_safe",
+      "label": "传送阵安全区",
+      "shape": "circle",
+      "cx": 45.0,
+      "cy": 45.0,
+      "r": 10.5,
+      "tags": [
+        "player_tp_safe",
+        "no_trap_spawn"
+      ]
+    },
+    {
+      "id": "terminal_safe",
+      "label": "终端操作区",
+      "shape": "circle",
+      "cx": 10.5,
+      "cy": 45.0,
+      "r": 4.2,
+      "tags": [
+        "no_trap_spawn"
+      ]
+    }
+  ],
   "spatial": {
     "width": 90,
     "height": 90,
@@ -29,260 +246,25 @@
     ],
     "chestPoints": [
       {
-        "x": 22,
-        "y": 22
+        "x": 51.0,
+        "y": 11.2
       },
       {
-        "x": 68,
-        "y": 68
+        "x": 77.5,
+        "y": 40.2
+      },
+      {
+        "x": 77.5,
+        "y": 49.8
+      },
+      {
+        "x": 13.0,
+        "y": 76.0
       }
     ],
-    "obstacles": [
-      {
-        "id": "m0_bunk_nw_n",
-        "kind": "wall",
-        "style": "moonless_wall",
-        "x": 12,
-        "y": 12,
-        "w": 14,
-        "h": 1
-      },
-      {
-        "id": "m0_bunk_nw_sw",
-        "kind": "wall",
-        "style": "moonless_wall",
-        "x": 12,
-        "y": 24,
-        "w": 5.1,
-        "h": 1
-      },
-      {
-        "id": "m0_bunk_nw_se",
-        "kind": "wall",
-        "style": "moonless_wall",
-        "x": 20.9,
-        "y": 24,
-        "w": 5.1,
-        "h": 1
-      },
-      {
-        "id": "m0_bunk_nw_w",
-        "kind": "wall",
-        "style": "moonless_wall",
-        "x": 12,
-        "y": 13,
-        "w": 1,
-        "h": 11
-      },
-      {
-        "id": "m0_bunk_nw_en",
-        "kind": "wall",
-        "style": "moonless_wall",
-        "x": 25,
-        "y": 13,
-        "w": 1,
-        "h": 3.6
-      },
-      {
-        "id": "m0_bunk_nw_es",
-        "kind": "wall",
-        "style": "moonless_wall",
-        "x": 25,
-        "y": 20.4,
-        "w": 1,
-        "h": 3.6
-      },
-      {
-        "id": "m0_bunk_se_nw",
-        "kind": "wall",
-        "style": "moonless_wall",
-        "x": 64,
-        "y": 65,
-        "w": 5.1,
-        "h": 1
-      },
-      {
-        "id": "m0_bunk_se_ne",
-        "kind": "wall",
-        "style": "moonless_wall",
-        "x": 72.9,
-        "y": 65,
-        "w": 5.1,
-        "h": 1
-      },
-      {
-        "id": "m0_bunk_se_s",
-        "kind": "wall",
-        "style": "moonless_wall",
-        "x": 64,
-        "y": 77,
-        "w": 14,
-        "h": 1
-      },
-      {
-        "id": "m0_bunk_se_wn",
-        "kind": "wall",
-        "style": "moonless_wall",
-        "x": 64,
-        "y": 66,
-        "w": 1,
-        "h": 3.6
-      },
-      {
-        "id": "m0_bunk_se_ws",
-        "kind": "wall",
-        "style": "moonless_wall",
-        "x": 64,
-        "y": 73.4,
-        "w": 1,
-        "h": 3.6
-      },
-      {
-        "id": "m0_bunk_se_e",
-        "kind": "wall",
-        "style": "moonless_wall",
-        "x": 77,
-        "y": 66,
-        "w": 1,
-        "h": 11
-      },
-      {
-        "id": "m0_pil_ne1",
-        "kind": "pillar",
-        "style": "moonless_wall",
-        "x": 66,
-        "y": 18,
-        "w": 3.4,
-        "h": 3.4
-      },
-      {
-        "id": "m0_pil_ne2",
-        "kind": "cover",
-        "style": "moonless_wall",
-        "x": 73,
-        "y": 25,
-        "w": 3.2,
-        "h": 2.8
-      },
-      {
-        "id": "m0_pil_sw1",
-        "kind": "pillar",
-        "style": "moonless_wall",
-        "x": 18,
-        "y": 66,
-        "w": 3.4,
-        "h": 3.4
-      },
-      {
-        "id": "m0_pil_sw2",
-        "kind": "cover",
-        "style": "moonless_wall",
-        "x": 25,
-        "y": 73,
-        "w": 3.2,
-        "h": 2.8
-      }
-    ],
-    "bushes": [
-      {
-        "id": "m0_bush_n",
-        "kind": "bush",
-        "x": 42,
-        "y": 12,
-        "w": 6,
-        "h": 4.5
-      },
-      {
-        "id": "m0_bush_s",
-        "kind": "bush",
-        "x": 42,
-        "y": 73.5,
-        "w": 6,
-        "h": 4.5
-      },
-      {
-        "id": "m0_bush_w",
-        "kind": "bush",
-        "x": 12,
-        "y": 42.75,
-        "w": 4.5,
-        "h": 6
-      },
-      {
-        "id": "m0_bush_e",
-        "kind": "bush",
-        "x": 73.5,
-        "y": 42.75,
-        "w": 4.5,
-        "h": 6
-      },
-      {
-        "id": "m0_bush_ne",
-        "kind": "bush",
-        "x": 58,
-        "y": 16,
-        "w": 4.8,
-        "h": 4.4
-      },
-      {
-        "id": "m0_bush_sw",
-        "kind": "bush",
-        "x": 27,
-        "y": 68,
-        "w": 4.8,
-        "h": 4.4
-      }
-    ],
-    "scenery": [
-      {
-        "id": "m0_runic_arena",
-        "kind": "runic_circle",
-        "style": "moonless",
-        "label": "无月核心阵",
-        "x": 35,
-        "y": 35,
-        "w": 20,
-        "h": 20
-      },
-      {
-        "id": "m0_axis_ns",
-        "kind": "floor_stone",
-        "style": "moonless",
-        "x": 42.5,
-        "y": 8,
-        "w": 5,
-        "h": 74
-      },
-      {
-        "id": "m0_axis_ew",
-        "kind": "floor_stone",
-        "style": "moonless",
-        "x": 8,
-        "y": 42.5,
-        "w": 74,
-        "h": 5
-      },
-      {
-        "id": "m0_bunk_nw_floor",
-        "kind": "floor_stone",
-        "style": "moonless",
-        "label": "黑曜哨所",
-        "x": 12,
-        "y": 12,
-        "w": 14,
-        "h": 13
-      },
-      {
-        "id": "m0_bunk_se_floor",
-        "kind": "floor_stone",
-        "style": "moonless",
-        "label": "黑曜禁库",
-        "x": 64,
-        "y": 65,
-        "w": 14,
-        "h": 13
-      }
-    ]
+    "obstacles": [],
+    "bushes": [],
+    "scenery": []
   },
   "itemSpawns": [
     {
@@ -328,7 +310,7 @@
     {
       "areaStage": 99,
       "count": 10,
-      "spawnTier": "ground",
+      "spawnTier": "ground_forced",
       "item": {
         "templateId": "amm_gbi_10333063"
       }
@@ -352,5 +334,67 @@
   ],
   "npcSpawns": {
     "1": 1
-  }
+  },
+  "devices": [
+    {
+      "id": "m00_terminal",
+      "deviceKind": "landmark_m00_supply_terminal",
+      "prefabId": "landmark.m00.supply_terminal",
+      "x": 8.8,
+      "y": 43.1,
+      "w": 3.4,
+      "h": 3.8,
+      "interactRadiusM": 4.2
+    },
+    {
+      "id": "m00_turret_nw",
+      "deviceKind": "prop_m00_turret_pad",
+      "prefabId": "prop.m00.turret_pad",
+      "x": 31.1,
+      "y": 31.1,
+      "w": 3.2,
+      "h": 3.2,
+      "interactRadiusM": 2.0
+    },
+    {
+      "id": "m00_turret_se",
+      "deviceKind": "prop_m00_turret_pad",
+      "prefabId": "prop.m00.turret_pad",
+      "x": 55.7,
+      "y": 55.7,
+      "w": 3.2,
+      "h": 3.2,
+      "interactRadiusM": 2.0
+    }
+  ],
+  "containers": [
+    {
+      "instanceId": "m00_ctr_1",
+      "containerId": "m00_nexus_vault",
+      "x": 51.0,
+      "y": 11.2,
+      "capacityOverride": 4
+    },
+    {
+      "instanceId": "m00_ctr_2",
+      "containerId": "m00_armory_locker",
+      "x": 77.5,
+      "y": 40.2,
+      "capacityOverride": 6
+    },
+    {
+      "instanceId": "m00_ctr_3",
+      "containerId": "m00_armory_locker",
+      "x": 77.5,
+      "y": 49.8,
+      "capacityOverride": 6
+    },
+    {
+      "instanceId": "m00_ctr_4",
+      "containerId": "m00_nexus_vault",
+      "x": 13.0,
+      "y": 76.0,
+      "capacityOverride": 4
+    }
+  ]
 }

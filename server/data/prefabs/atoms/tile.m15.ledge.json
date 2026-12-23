@@ -1,0 +1,19 @@
+{
+  "atomId": "tile.m15.ledge",
+  "name": "石砌高台边缘",
+  "category": "tile",
+  "worldW": 19.0,
+  "worldH": 2.2,
+  "visual": {
+    "asset": "/assets/tiles/prop_m15_shrine_terrace_ledge.png",
+    "layer": "L0",
+    "pxPerM": 32
+  },
+  "physics": {
+    "shape": "none"
+  },
+  "lighting": {
+    "blocksVision": false,
+    "castsShadow": false
+  }
+}

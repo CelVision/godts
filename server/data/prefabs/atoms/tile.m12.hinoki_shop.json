@@ -1,0 +1,19 @@
+{
+  "atomId": "tile.m12.hinoki_shop",
+  "name": "杂货铺木地板",
+  "category": "tile",
+  "worldW": 10.6,
+  "worldH": 11.6,
+  "visual": {
+    "asset": "/assets/tiles/floor_m08_shrine_hinoki.png",
+    "layer": "L0",
+    "pxPerM": 32
+  },
+  "physics": {
+    "shape": "none"
+  },
+  "lighting": {
+    "blocksVision": false,
+    "castsShadow": false
+  }
+}

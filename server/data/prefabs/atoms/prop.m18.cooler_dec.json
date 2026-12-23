@@ -1,0 +1,25 @@
+{
+  "atomId": "prop.m18.cooler_dec",
+  "name": "牛奶冷柜",
+  "category": "furniture",
+  "worldW": 5.8,
+  "worldH": 3.4,
+  "visual": {
+    "asset": "/assets/containers/container_m18_milk_diner_cooler.png",
+    "layer": "L2",
+    "pxPerM": 64
+  },
+  "physics": {
+    "shape": "rect",
+    "heightClass": "low",
+    "blocksMove": true,
+    "blocksBullets": false,
+    "blocksBlast": false,
+    "w": 4.8,
+    "h": 2.6
+  },
+  "lighting": {
+    "blocksVision": false,
+    "castsShadow": false
+  }
+}

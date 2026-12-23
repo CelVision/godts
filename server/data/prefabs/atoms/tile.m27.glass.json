@@ -1,0 +1,19 @@
+{
+  "atomId": "tile.m27.glass",
+  "name": "碎玻璃废墟",
+  "category": "tile",
+  "worldW": 8.2,
+  "worldH": 8.2,
+  "visual": {
+    "asset": "/assets/tiles/scenery_m27_broken_glass_debris.png",
+    "layer": "L0",
+    "pxPerM": 32
+  },
+  "physics": {
+    "shape": "none"
+  },
+  "lighting": {
+    "blocksVision": false,
+    "castsShadow": false
+  }
+}

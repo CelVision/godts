@@ -1,0 +1,25 @@
+{
+  "atomId": "prop.m16.maze_fence",
+  "name": "木制迷宫栅栏",
+  "category": "cover",
+  "worldW": 7.8,
+  "worldH": 1.25,
+  "visual": {
+    "asset": "/assets/walls/prop_m16_wooden_maze_fence.png",
+    "layer": "L2",
+    "pxPerM": 64
+  },
+  "physics": {
+    "shape": "rect",
+    "heightClass": "low",
+    "blocksMove": true,
+    "blocksBullets": false,
+    "blocksBlast": false,
+    "w": 7.2,
+    "h": 1.0
+  },
+  "lighting": {
+    "blocksVision": false,
+    "castsShadow": false
+  }
+}

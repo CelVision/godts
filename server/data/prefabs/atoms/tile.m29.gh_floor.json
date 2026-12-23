@@ -1,0 +1,19 @@
+{
+  "atomId": "tile.m29.gh_floor",
+  "name": "温室木地板",
+  "category": "tile",
+  "worldW": 16.0,
+  "worldH": 12.6,
+  "visual": {
+    "asset": "/assets/tiles/m29_greenhouse_timber.png",
+    "layer": "L0",
+    "pxPerM": 32
+  },
+  "physics": {
+    "shape": "none"
+  },
+  "lighting": {
+    "blocksVision": false,
+    "castsShadow": false
+  }
+}

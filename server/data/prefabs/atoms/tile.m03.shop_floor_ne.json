@@ -1,0 +1,19 @@
+{
+  "atomId": "tile.m03.shop_floor_ne",
+  "name": "雪镇东北店地板",
+  "category": "tile",
+  "worldW": 17.2,
+  "worldH": 14.8,
+  "visual": {
+    "asset": "/assets/tiles/floor_patch_m03_timber_shop_edged.png",
+    "layer": "L0",
+    "pxPerM": 32
+  },
+  "physics": {
+    "shape": "none"
+  },
+  "lighting": {
+    "blocksVision": false,
+    "castsShadow": false
+  }
+}

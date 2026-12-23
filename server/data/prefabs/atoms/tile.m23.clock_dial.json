@@ -1,0 +1,19 @@
+{
+  "atomId": "tile.m23.clock_dial",
+  "name": "碎裂时钟巨盘",
+  "category": "tile",
+  "worldW": 25.0,
+  "worldH": 25.0,
+  "visual": {
+    "asset": "/assets/tiles/landmark_m23_shattered_clock_dial.png",
+    "layer": "L0",
+    "pxPerM": 32
+  },
+  "physics": {
+    "shape": "none"
+  },
+  "lighting": {
+    "blocksVision": false,
+    "castsShadow": false
+  }
+}

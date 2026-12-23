@@ -1,0 +1,16 @@
+{
+  "buildingId": "bld.m05.central_octagon",
+  "name": "八角中控主环",
+  "worldW": 42.0,
+  "worldH": 42.0,
+  "rooms": [
+    {
+      "id": "main",
+      "roomId": "room.m05.central_octagon_main",
+      "x": 0.0,
+      "y": 0.0,
+      "rotDeg": 0
+    }
+  ],
+  "notes": "A1 skin未过门禁(iou=0.697, leak=3.8%, db=28.5%)，自动使用L1模块化墙体"
+}

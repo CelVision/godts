@@ -1,0 +1,98 @@
+{
+  "roomId": "room.m02.sw_clubroom_main",
+  "name": "西南斜角社团室主室",
+  "gridW": 18.0,
+  "gridH": 16.0,
+  "parts": [
+    {
+      "id": "w_00",
+      "atomId": "wall.m02.seg_1180",
+      "x": 6.5,
+      "y": 0.6,
+      "rotDeg": 0.0
+    },
+    {
+      "id": "w_01",
+      "atomId": "wall.m02.seg_204",
+      "x": 13.12,
+      "y": 1.32,
+      "rotDeg": 45.0
+    },
+    {
+      "id": "w_02",
+      "atomId": "wall.m02.seg_204",
+      "x": 16.68,
+      "y": 4.88,
+      "rotDeg": 45.0
+    },
+    {
+      "id": "w_03",
+      "atomId": "wall.m02.seg_980",
+      "x": 17.4,
+      "y": 10.5,
+      "rotDeg": 90.0
+    },
+    {
+      "id": "w_04",
+      "atomId": "wall.m02.seg_1180",
+      "x": 11.5,
+      "y": 15.4,
+      "rotDeg": 180.0
+    },
+    {
+      "id": "w_05",
+      "atomId": "wall.m02.seg_707",
+      "x": 3.1,
+      "y": 12.9,
+      "rotDeg": -135.0
+    },
+    {
+      "id": "w_06",
+      "atomId": "wall.m02.seg_980",
+      "x": 0.6,
+      "y": 5.5,
+      "rotDeg": -90.0
+    },
+    {
+      "id": "door_ne_diag",
+      "atomId": "device.m02.school_door",
+      "x": 14.9,
+      "y": 3.1,
+      "rotDeg": 45.0
+    }
+  ],
+  "interiorZone": {
+    "id": "inside",
+    "shape": "polygon",
+    "points": [
+      {
+        "x": 0.6,
+        "y": 0.6
+      },
+      {
+        "x": 12.4,
+        "y": 0.6
+      },
+      {
+        "x": 17.4,
+        "y": 5.6
+      },
+      {
+        "x": 17.4,
+        "y": 15.4
+      },
+      {
+        "x": 5.6,
+        "y": 15.4
+      },
+      {
+        "x": 0.6,
+        "y": 10.4
+      }
+    ],
+    "tags": [
+      "indoor_shelter",
+      "full_lit_interior"
+    ]
+  }
+}

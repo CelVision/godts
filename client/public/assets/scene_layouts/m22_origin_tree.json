@@ -1,0 +1,366 @@
+{
+  "templateId": "m22_origin_tree",
+  "slotId": 22,
+  "items": [
+    {
+      "url": "/assets/containers/container_m22_season_doll_monument_v4.png",
+      "layer": "floor",
+      "cx": 45.0,
+      "cy": 14.5,
+      "w": 18.0,
+      "h": 18.0,
+      "rotDeg": 0.0
+    },
+    {
+      "url": "/assets/containers/container_m22_season_doll_monument.png",
+      "layer": "floor",
+      "cx": 75.5,
+      "cy": 45.0,
+      "w": 18.0,
+      "h": 18.0,
+      "rotDeg": 90.0
+    },
+    {
+      "url": "/assets/containers/container_m22_season_doll_monument_v2.png",
+      "layer": "floor",
+      "cx": 45.0,
+      "cy": 75.5,
+      "w": 18.0,
+      "h": 18.0,
+      "rotDeg": 180.0
+    },
+    {
+      "url": "/assets/containers/container_m22_season_doll_monument_v3.png",
+      "layer": "floor",
+      "cx": 14.5,
+      "cy": 45.0,
+      "w": 18.0,
+      "h": 18.0,
+      "rotDeg": 270.0
+    },
+    {
+      "url": "/assets/tiles/prop_m22_picnic_blanket.png",
+      "layer": "floor",
+      "cx": 51.0,
+      "cy": 18.8,
+      "w": 5.2,
+      "h": 5.2,
+      "rotDeg": 18.0
+    },
+    {
+      "url": "/assets/tiles/prop_m22_picnic_blanket.png",
+      "layer": "floor",
+      "cx": 72.2,
+      "cy": 51.5,
+      "w": 5.2,
+      "h": 5.2,
+      "rotDeg": 338.0
+    },
+    {
+      "url": "/assets/tiles/prop_m22_picnic_blanket.png",
+      "layer": "floor",
+      "cx": 38.8,
+      "cy": 71.2,
+      "w": 5.2,
+      "h": 5.2,
+      "rotDeg": 28.0
+    },
+    {
+      "url": "/assets/tiles/prop_m22_picnic_blanket.png",
+      "layer": "floor",
+      "cx": 17.8,
+      "cy": 38.5,
+      "w": 5.2,
+      "h": 5.2,
+      "rotDeg": 344.0
+    },
+    {
+      "url": "/assets/props/prop_m22_stone_bench.png",
+      "layer": "prop",
+      "cx": 49.5,
+      "cy": 9.5,
+      "w": 4.8,
+      "h": 2.2,
+      "rotDeg": 28.0
+    },
+    {
+      "url": "/assets/props/prop_m22_stone_bench.png",
+      "layer": "prop",
+      "cx": 80.5,
+      "cy": 49.5,
+      "w": 4.8,
+      "h": 2.2,
+      "rotDeg": 118.0
+    },
+    {
+      "url": "/assets/props/prop_m22_stone_bench.png",
+      "layer": "prop",
+      "cx": 50.5,
+      "cy": 77.5,
+      "w": 4.8,
+      "h": 2.2,
+      "rotDeg": 90.0
+    },
+    {
+      "url": "/assets/props/prop_m22_stone_bench.png",
+      "layer": "prop",
+      "cx": 9.8,
+      "cy": 40.5,
+      "w": 4.8,
+      "h": 2.2,
+      "rotDeg": 298.0
+    },
+    {
+      "url": "/assets/props/prop_m22_origin_trunk_roots.png",
+      "layer": "prop",
+      "cx": 45.0,
+      "cy": 45.0,
+      "w": 36.0,
+      "h": 36.0,
+      "rotDeg": 0.0
+    },
+    {
+      "url": "/assets/props/prop_m22_meadow_boulder_v1.png",
+      "layer": "prop",
+      "cx": 18.5,
+      "cy": 19.5,
+      "w": 4.6,
+      "h": 4.0,
+      "rotDeg": 0.0
+    },
+    {
+      "url": "/assets/props/prop_m22_meadow_boulder_v2.png",
+      "layer": "prop",
+      "cx": 26.5,
+      "cy": 28.0,
+      "w": 3.6,
+      "h": 3.2,
+      "rotDeg": 0.0
+    },
+    {
+      "url": "/assets/props/prop_m22_meadow_boulder_v1.png",
+      "layer": "prop",
+      "cx": 70.5,
+      "cy": 16.5,
+      "w": 4.6,
+      "h": 4.0,
+      "rotDeg": 35.0
+    },
+    {
+      "url": "/assets/props/prop_m22_meadow_boulder_v2.png",
+      "layer": "prop",
+      "cx": 63.0,
+      "cy": 24.5,
+      "w": 3.6,
+      "h": 3.2,
+      "rotDeg": 0.0
+    },
+    {
+      "url": "/assets/props/prop_m22_meadow_boulder_v1.png",
+      "layer": "prop",
+      "cx": 15.5,
+      "cy": 72.0,
+      "w": 4.6,
+      "h": 4.0,
+      "rotDeg": 332.0
+    },
+    {
+      "url": "/assets/props/prop_m22_meadow_boulder_v2.png",
+      "layer": "prop",
+      "cx": 28.0,
+      "cy": 65.5,
+      "w": 3.6,
+      "h": 3.2,
+      "rotDeg": 0.0
+    },
+    {
+      "url": "/assets/props/prop_m22_meadow_boulder_v1.png",
+      "layer": "prop",
+      "cx": 76.0,
+      "cy": 71.5,
+      "w": 4.6,
+      "h": 4.0,
+      "rotDeg": 18.0
+    },
+    {
+      "url": "/assets/props/prop_m22_meadow_boulder_v2.png",
+      "layer": "prop",
+      "cx": 62.5,
+      "cy": 66.0,
+      "w": 3.6,
+      "h": 3.2,
+      "rotDeg": 0.0
+    },
+    {
+      "url": "/assets/props/prop_m22_ancient_root_cover.png",
+      "layer": "prop",
+      "cx": 29.0,
+      "cy": 39.0,
+      "w": 5.8,
+      "h": 4.4,
+      "rotDeg": 25.0
+    },
+    {
+      "url": "/assets/props/prop_m22_ancient_root_cover.png",
+      "layer": "prop",
+      "cx": 61.5,
+      "cy": 51.0,
+      "w": 5.8,
+      "h": 4.4,
+      "rotDeg": 335.0
+    },
+    {
+      "url": "/assets/props/prop_m22_clover_meadow_bush.png",
+      "layer": "bush",
+      "cx": 10.5,
+      "cy": 10.5,
+      "w": 5.4,
+      "h": 5.0,
+      "rotDeg": 0.0
+    },
+    {
+      "url": "/assets/props/prop_m22_clover_meadow_bush_v2.png",
+      "layer": "bush",
+      "cx": 24.5,
+      "cy": 11.0,
+      "w": 4.8,
+      "h": 3.8,
+      "rotDeg": 43.0
+    },
+    {
+      "url": "/assets/props/prop_m22_clover_meadow_bush.png",
+      "layer": "bush",
+      "cx": 10.5,
+      "cy": 25.5,
+      "w": 5.4,
+      "h": 5.0,
+      "rotDeg": 86.0
+    },
+    {
+      "url": "/assets/props/prop_m22_clover_meadow_bush_v2.png",
+      "layer": "bush",
+      "cx": 65.0,
+      "cy": 9.5,
+      "w": 4.8,
+      "h": 3.8,
+      "rotDeg": 129.0
+    },
+    {
+      "url": "/assets/props/prop_m22_clover_meadow_bush.png",
+      "layer": "bush",
+      "cx": 79.5,
+      "cy": 11.5,
+      "w": 5.4,
+      "h": 5.0,
+      "rotDeg": 172.0
+    },
+    {
+      "url": "/assets/props/prop_m22_clover_meadow_bush_v2.png",
+      "layer": "bush",
+      "cx": 80.0,
+      "cy": 26.0,
+      "w": 4.8,
+      "h": 3.8,
+      "rotDeg": 215.0
+    },
+    {
+      "url": "/assets/props/prop_m22_clover_meadow_bush.png",
+      "layer": "bush",
+      "cx": 9.5,
+      "cy": 62.5,
+      "w": 5.4,
+      "h": 5.0,
+      "rotDeg": 258.0
+    },
+    {
+      "url": "/assets/props/prop_m22_clover_meadow_bush_v2.png",
+      "layer": "bush",
+      "cx": 10.0,
+      "cy": 79.5,
+      "w": 4.8,
+      "h": 3.8,
+      "rotDeg": 301.0
+    },
+    {
+      "url": "/assets/props/prop_m22_clover_meadow_bush.png",
+      "layer": "bush",
+      "cx": 24.5,
+      "cy": 80.0,
+      "w": 5.4,
+      "h": 5.0,
+      "rotDeg": 344.0
+    },
+    {
+      "url": "/assets/props/prop_m22_clover_meadow_bush_v2.png",
+      "layer": "bush",
+      "cx": 65.5,
+      "cy": 80.5,
+      "w": 4.8,
+      "h": 3.8,
+      "rotDeg": 27.0
+    },
+    {
+      "url": "/assets/props/prop_m22_clover_meadow_bush.png",
+      "layer": "bush",
+      "cx": 80.0,
+      "cy": 79.5,
+      "w": 5.4,
+      "h": 5.0,
+      "rotDeg": 70.0
+    },
+    {
+      "url": "/assets/props/prop_m22_clover_meadow_bush_v2.png",
+      "layer": "bush",
+      "cx": 80.5,
+      "cy": 63.0,
+      "w": 4.8,
+      "h": 3.8,
+      "rotDeg": 113.0
+    },
+    {
+      "url": "/assets/props/prop_m22_clover_meadow_bush.png",
+      "layer": "bush",
+      "cx": 31.5,
+      "cy": 18.0,
+      "w": 5.4,
+      "h": 5.0,
+      "rotDeg": 156.0
+    },
+    {
+      "url": "/assets/props/prop_m22_clover_meadow_bush_v2.png",
+      "layer": "bush",
+      "cx": 59.0,
+      "cy": 17.5,
+      "w": 4.8,
+      "h": 3.8,
+      "rotDeg": 199.0
+    },
+    {
+      "url": "/assets/props/prop_m22_clover_meadow_bush.png",
+      "layer": "bush",
+      "cx": 31.5,
+      "cy": 72.5,
+      "w": 5.4,
+      "h": 5.0,
+      "rotDeg": 242.0
+    },
+    {
+      "url": "/assets/props/prop_m22_clover_meadow_bush_v2.png",
+      "layer": "bush",
+      "cx": 58.5,
+      "cy": 73.0,
+      "w": 4.8,
+      "h": 3.8,
+      "rotDeg": 285.0
+    },
+    {
+      "url": "/assets/props/landmark_m22_origin_world_tree.png",
+      "layer": "canopy",
+      "cx": 45.0,
+      "cy": 45.0,
+      "w": 31.0,
+      "h": 31.0,
+      "rotDeg": 0.0
+    }
+  ]
+}

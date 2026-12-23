@@ -1,0 +1,87 @@
+{
+  "roomId": "room.m19.ne_wing_main",
+  "name": "调剂药房主室",
+  "gridW": 36.5,
+  "gridH": 24.5,
+  "parts": [
+    {
+      "id": "w_00",
+      "atomId": "wall.m19.seg_3510",
+      "x": 18.25,
+      "y": 0.7,
+      "rotDeg": 0.0
+    },
+    {
+      "id": "w_01",
+      "atomId": "wall.m19.seg_2310",
+      "x": 35.8,
+      "y": 12.25,
+      "rotDeg": 90.0
+    },
+    {
+      "id": "w_02",
+      "atomId": "wall.m19.seg_1130",
+      "x": 30.15,
+      "y": 23.8,
+      "rotDeg": 180.0
+    },
+    {
+      "id": "w_03",
+      "atomId": "wall.m19.seg_1130",
+      "x": 14.65,
+      "y": 23.8,
+      "rotDeg": 180.0
+    },
+    {
+      "id": "w_04",
+      "atomId": "wall.m19.seg_1174",
+      "x": 4.85,
+      "y": 19.65,
+      "rotDeg": -135.0
+    },
+    {
+      "id": "w_05",
+      "atomId": "wall.m19.seg_1480",
+      "x": 0.7,
+      "y": 8.1,
+      "rotDeg": -90.0
+    },
+    {
+      "id": "door_s",
+      "atomId": "device.m19.auto_glass_door",
+      "x": 22.4,
+      "y": 23.8,
+      "rotDeg": 180.0
+    }
+  ],
+  "interiorZone": {
+    "id": "inside",
+    "shape": "polygon",
+    "points": [
+      {
+        "x": 0.7,
+        "y": 0.7
+      },
+      {
+        "x": 35.8,
+        "y": 0.7
+      },
+      {
+        "x": 35.8,
+        "y": 23.8
+      },
+      {
+        "x": 9.0,
+        "y": 23.8
+      },
+      {
+        "x": 0.7,
+        "y": 15.5
+      }
+    ],
+    "tags": [
+      "indoor_shelter",
+      "full_lit_interior"
+    ]
+  }
+}

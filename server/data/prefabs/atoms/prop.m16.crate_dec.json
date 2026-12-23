@@ -1,0 +1,25 @@
+{
+  "atomId": "prop.m16.crate_dec",
+  "name": "补给木箱",
+  "category": "furniture",
+  "worldW": 3.8,
+  "worldH": 3.6,
+  "visual": {
+    "asset": "/assets/containers/container_m16_bug_catcher_crate.png",
+    "layer": "L2",
+    "pxPerM": 64
+  },
+  "physics": {
+    "shape": "rect",
+    "heightClass": "low",
+    "blocksMove": true,
+    "blocksBullets": false,
+    "blocksBlast": false,
+    "w": 3.0,
+    "h": 2.8
+  },
+  "lighting": {
+    "blocksVision": false,
+    "castsShadow": false
+  }
+}

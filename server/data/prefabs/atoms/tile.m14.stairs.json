@@ -1,0 +1,19 @@
+{
+  "atomId": "tile.m14.stairs",
+  "name": "樱坂石阶",
+  "category": "tile",
+  "worldW": 5.8,
+  "worldH": 5.4,
+  "visual": {
+    "asset": "/assets/tiles/prop_m14_sakura_stairs.png",
+    "layer": "L0",
+    "pxPerM": 32
+  },
+  "physics": {
+    "shape": "none"
+  },
+  "lighting": {
+    "blocksVision": false,
+    "castsShadow": false
+  }
+}

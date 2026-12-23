@@ -1,0 +1,19 @@
+{
+  "atomId": "prop.m17.tree_v1",
+  "name": "学园梧桐冠1",
+  "category": "tree",
+  "worldW": 6.4,
+  "worldH": 6.4,
+  "visual": {
+    "asset": "/assets/props/prop_m17_academy_tree_canopy.png",
+    "layer": "L4",
+    "pxPerM": 64
+  },
+  "physics": {
+    "shape": "none"
+  },
+  "lighting": {
+    "blocksVision": false,
+    "castsShadow": false
+  }
+}

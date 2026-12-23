@@ -1,0 +1,25 @@
+{
+  "atomId": "prop.m19.cooler_dec",
+  "name": "冷冻储藏柜",
+  "category": "furniture",
+  "worldW": 7.6,
+  "worldH": 7.0,
+  "visual": {
+    "asset": "/assets/containers/container_m19_biohazard_cooler.png",
+    "layer": "L2",
+    "pxPerM": 64
+  },
+  "physics": {
+    "shape": "rect",
+    "heightClass": "high",
+    "blocksMove": true,
+    "blocksBullets": true,
+    "blocksBlast": true,
+    "w": 6.4,
+    "h": 5.8
+  },
+  "lighting": {
+    "blocksVision": true,
+    "castsShadow": true
+  }
+}

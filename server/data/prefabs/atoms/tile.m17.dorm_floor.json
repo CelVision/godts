@@ -1,0 +1,19 @@
+{
+  "atomId": "tile.m17.dorm_floor",
+  "name": "宿舍木地板",
+  "category": "tile",
+  "worldW": 24.5,
+  "worldH": 19.0,
+  "visual": {
+    "asset": "/assets/tiles/floor_m17_dorm_cream_parquet.png",
+    "layer": "L0",
+    "pxPerM": 32
+  },
+  "physics": {
+    "shape": "none"
+  },
+  "lighting": {
+    "blocksVision": false,
+    "castsShadow": false
+  }
+}

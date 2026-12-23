@@ -26,6 +26,9 @@
 | **渲染重构** | [render_pipeline_prefab_migration_plan.md](./render_pipeline_prefab_migration_plan.md) | 方案 B 战场渲染管线性能优化与迁移施工案：声明式 Prefab 注册表、Split-Layer 合批、零 GC 对象池与 B1~B4 拆解路线 |
 | **地图预制体** | [map_prefab_and_rotation_plan.md](./map_prefab_and_rotation_plan.md) | 整图 Prefab 模板化（35 主图 + 7 命名双分支独立建档）、轮换直载与前后端群系/天气解耦方案（MP1~MP4） |
 | **容器与掉落** | [container_prefab_and_loot_pool_plan.md](./container_prefab_and_loot_pool_plan.md) | 容器模板 Prefab、有限库存多池、禁区广播休眠解锁/补货与 4 种交互脚本重构规范（`#35` 前置底座，L1~L4） |
+| **42图设计台账** | [map_42_design_and_art_manifest.md](./map_42_design_and_art_manifest.md) | 全量 42 套独立地图（`00 → 34`）逐图空间布局、容器/多池设计稿与去重美术素材生产总清单 |
+| **实体与资产治理** | [map_entity_and_asset_governance.md](./map_entity_and_asset_governance.md) | 四级嵌套 Prefab（L1 原子件 → L2 房屋单元 → L3 建筑整体 → L4 地图）、先组装后生 L3 外观贴图 IoU 验收、9 项语义区域属性与三级工坊长期规范 |
+| **重构工作日志** | [map_logic_refactor_worklog.md](./map_logic_refactor_worklog.md) | 地图逻辑重构阶段进度、改动锚点、验证命令结果与实机抽检记录（省去跨轮重复验证） |
 | **美术资产** | [dts2d_asset_manifest.md](./dts2d_asset_manifest.md) | 道具/武器/地形/UI 贴图清单、复用路径与 `assets.ts` 对应关系 |
 
 ---

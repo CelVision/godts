@@ -1,0 +1,30 @@
+{
+  "atomId": "wall.m27.corner_140",
+  "name": "m27角柱",
+  "category": "wall",
+  "worldW": 1.4,
+  "worldH": 1.4,
+  "visual": {
+    "asset": "/assets/walls/wall_m27_ruined_mall_corner.png",
+    "layer": "L2",
+    "pxPerM": 64
+  },
+  "physics": {
+    "shape": "rect",
+    "heightClass": "high",
+    "blocksMove": true,
+    "blocksBullets": true,
+    "blocksBlast": true,
+    "w": 1.4,
+    "h": 1.4
+  },
+  "lighting": {
+    "blocksVision": true,
+    "castsShadow": true,
+    "opacity": 1.0
+  },
+  "zones": [
+    "no_loot_spawn",
+    "no_trap_spawn"
+  ]
+}

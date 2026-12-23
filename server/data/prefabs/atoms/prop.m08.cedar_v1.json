@@ -1,0 +1,19 @@
+{
+  "atomId": "prop.m08.cedar_v1",
+  "name": "神社雪松灌木1",
+  "category": "tree",
+  "worldW": 5.8,
+  "worldH": 5.2,
+  "visual": {
+    "asset": "/assets/props/prop_m08_shrine_cedar_bush_v1.png",
+    "layer": "L3",
+    "pxPerM": 64
+  },
+  "physics": {
+    "shape": "none"
+  },
+  "lighting": {
+    "blocksVision": false,
+    "castsShadow": false
+  }
+}

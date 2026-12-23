@@ -1,0 +1,25 @@
+{
+  "atomId": "prop.m21.barrier",
+  "name": "防爆斜角掩体",
+  "category": "cover",
+  "worldW": 6.8,
+  "worldH": 1.8,
+  "visual": {
+    "asset": "/assets/walls/prop_m21_angled_blast_barrier.png",
+    "layer": "L2",
+    "pxPerM": 64
+  },
+  "physics": {
+    "shape": "rect",
+    "heightClass": "low",
+    "blocksMove": true,
+    "blocksBullets": false,
+    "blocksBlast": false,
+    "w": 6.0,
+    "h": 1.3
+  },
+  "lighting": {
+    "blocksVision": false,
+    "castsShadow": false
+  }
+}

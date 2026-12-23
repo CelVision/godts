@@ -1,0 +1,19 @@
+{
+  "atomId": "tile.m22.altar_sun",
+  "name": "烈日石祭坛",
+  "category": "tile",
+  "worldW": 18.0,
+  "worldH": 18.0,
+  "visual": {
+    "asset": "/assets/containers/container_m22_season_doll_monument_v2.png",
+    "layer": "L0",
+    "pxPerM": 32
+  },
+  "physics": {
+    "shape": "none"
+  },
+  "lighting": {
+    "blocksVision": false,
+    "castsShadow": false
+  }
+}

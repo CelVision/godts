@@ -1,0 +1,30 @@
+{
+  "atomId": "wall.m06.seg_778",
+  "name": "m06墙段(7.78m)",
+  "category": "wall",
+  "worldW": 7.778,
+  "worldH": 1.4,
+  "visual": {
+    "asset": "/assets/walls/wall_m06_manor_victorian.png",
+    "layer": "L2",
+    "pxPerM": 64
+  },
+  "physics": {
+    "shape": "rect",
+    "heightClass": "high",
+    "blocksMove": true,
+    "blocksBullets": true,
+    "blocksBlast": true,
+    "w": 7.778,
+    "h": 1.4
+  },
+  "lighting": {
+    "blocksVision": true,
+    "castsShadow": true,
+    "opacity": 1.0
+  },
+  "zones": [
+    "no_loot_spawn",
+    "no_trap_spawn"
+  ]
+}

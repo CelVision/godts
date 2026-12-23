@@ -1,0 +1,151 @@
+{
+  "roomId": "room.m21.ops_armory_88x88",
+  "name": "圣Gradius作战军械间",
+  "gridW": 8.8,
+  "gridH": 8.8,
+  "floorTileId": "tile.m21.hangar_steel_deck",
+  "parts": [
+    {
+      "id": "c_nw",
+      "atomId": "wall.m21.brick_steel_corner",
+      "x": 0.4,
+      "y": 0.4,
+      "rotDeg": 0
+    },
+    {
+      "id": "c_ne",
+      "atomId": "wall.m21.brick_steel_corner",
+      "x": 8.4,
+      "y": 0.4,
+      "rotDeg": 90
+    },
+    {
+      "id": "c_se",
+      "atomId": "wall.m21.brick_steel_corner",
+      "x": 8.4,
+      "y": 8.4,
+      "rotDeg": 180
+    },
+    {
+      "id": "c_sw",
+      "atomId": "wall.m21.brick_steel_corner",
+      "x": 0.4,
+      "y": 8.4,
+      "rotDeg": 270
+    },
+    {
+      "id": "w_n1",
+      "atomId": "wall.m21.brick_steel_240",
+      "x": 2.0,
+      "y": 0.4,
+      "rotDeg": 0
+    },
+    {
+      "id": "w_n2",
+      "atomId": "wall.m21.brick_steel_240",
+      "x": 4.4,
+      "y": 0.4,
+      "rotDeg": 0
+    },
+    {
+      "id": "w_n3",
+      "atomId": "wall.m21.brick_steel_240",
+      "x": 6.8,
+      "y": 0.4,
+      "rotDeg": 0
+    },
+    {
+      "id": "w_s1",
+      "atomId": "wall.m21.brick_steel_240",
+      "x": 2.0,
+      "y": 8.4,
+      "rotDeg": 0
+    },
+    {
+      "id": "door_s",
+      "atomId": "device.m21.blast_door",
+      "x": 4.4,
+      "y": 8.4,
+      "rotDeg": 0
+    },
+    {
+      "id": "w_s3",
+      "atomId": "wall.m21.brick_steel_240",
+      "x": 6.8,
+      "y": 8.4,
+      "rotDeg": 0
+    },
+    {
+      "id": "w_w1",
+      "atomId": "wall.m21.brick_steel_240",
+      "x": 0.4,
+      "y": 2.0,
+      "rotDeg": 90
+    },
+    {
+      "id": "w_w2",
+      "atomId": "wall.m21.brick_steel_240",
+      "x": 0.4,
+      "y": 4.4,
+      "rotDeg": 90
+    },
+    {
+      "id": "w_w3",
+      "atomId": "wall.m21.brick_steel_240",
+      "x": 0.4,
+      "y": 6.8,
+      "rotDeg": 90
+    },
+    {
+      "id": "w_e1",
+      "atomId": "wall.m21.brick_steel_240",
+      "x": 8.4,
+      "y": 2.0,
+      "rotDeg": 90
+    },
+    {
+      "id": "door_link_e",
+      "atomId": "device.m21.blast_door",
+      "x": 8.4,
+      "y": 4.4,
+      "rotDeg": 90
+    },
+    {
+      "id": "w_e3",
+      "atomId": "wall.m21.brick_steel_240",
+      "x": 8.4,
+      "y": 6.8,
+      "rotDeg": 90
+    }
+  ],
+  "containerSlots": [
+    {
+      "id": "slot_locker",
+      "x": 2.2,
+      "y": 2.2,
+      "rotDeg": 0,
+      "lootRole": "military_ops_locker",
+      "defaultAtomId": "container.m21.academy_ops_locker"
+    },
+    {
+      "id": "slot_ammo",
+      "x": 2.2,
+      "y": 5.2,
+      "rotDeg": 0,
+      "lootRole": "military_ammo_pallet",
+      "defaultAtomId": "container.m21.ammo_pallet"
+    }
+  ],
+  "interiorZone": {
+    "id": "inside",
+    "shape": "rect",
+    "x": 0.8,
+    "y": 0.8,
+    "w": 7.2,
+    "h": 7.2,
+    "tags": [
+      "indoor_shelter",
+      "full_lit_interior"
+    ]
+  }
+}

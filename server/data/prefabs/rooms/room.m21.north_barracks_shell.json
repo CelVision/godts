@@ -1,0 +1,149 @@
+{
+  "roomId": "room.m21.north_barracks_shell",
+  "name": "圣Gradius整墙骨架-north_barracks",
+  "gridW": 16.8,
+  "gridH": 10.4,
+  "floorTileId": "tile.m21.hangar_steel_deck",
+  "parts": [
+    {
+      "id": "w_00",
+      "atomId": "wall.m21.brick_steel_1128",
+      "x": 6.04,
+      "y": 0.4,
+      "rotDeg": 0.0
+    },
+    {
+      "id": "w_01",
+      "atomId": "wall.m21.brick_steel_232",
+      "x": 15.24,
+      "y": 0.4,
+      "rotDeg": 0.0
+    },
+    {
+      "id": "w_02",
+      "atomId": "wall.m21.brick_steel_600",
+      "x": 16.4,
+      "y": 3.4,
+      "rotDeg": 90.0
+    },
+    {
+      "id": "w_03",
+      "atomId": "wall.m21.brick_steel_509",
+      "x": 14.6,
+      "y": 8.2,
+      "rotDeg": 135.0
+    },
+    {
+      "id": "w_04",
+      "atomId": "wall.m21.brick_steel_723",
+      "x": 9.184,
+      "y": 10.0,
+      "rotDeg": 180.0
+    },
+    {
+      "id": "w_05",
+      "atomId": "wall.m21.brick_steel_277",
+      "x": 1.784,
+      "y": 10.0,
+      "rotDeg": 180.0
+    },
+    {
+      "id": "w_06",
+      "atomId": "wall.m21.brick_steel_960",
+      "x": 0.4,
+      "y": 5.2,
+      "rotDeg": -90.0
+    },
+    {
+      "id": "w_07",
+      "atomId": "wall.m21.brick_steel_360",
+      "x": 8.8,
+      "y": 2.2,
+      "rotDeg": 90.0
+    },
+    {
+      "id": "w_08",
+      "atomId": "wall.m21.brick_steel_360",
+      "x": 8.8,
+      "y": 8.2,
+      "rotDeg": 90.0
+    },
+    {
+      "id": "door_ne",
+      "atomId": "device.m21.blast_door",
+      "x": 12.88,
+      "y": 0.4,
+      "rotDeg": 0.0
+    },
+    {
+      "id": "door_s",
+      "atomId": "device.m21.blast_door",
+      "x": 4.368,
+      "y": 10.0,
+      "rotDeg": 180.0
+    },
+    {
+      "id": "door_mid",
+      "atomId": "device.m21.blast_door",
+      "x": 8.8,
+      "y": 5.2,
+      "rotDeg": 90.0
+    }
+  ],
+  "containerSlots": [
+    {
+      "id": "slot_00",
+      "x": 2.4,
+      "y": 2.5,
+      "rotDeg": 0,
+      "lootRole": "military_ops_locker",
+      "defaultAtomId": "container.m21.academy_ops_locker"
+    },
+    {
+      "id": "slot_01",
+      "x": 6.2,
+      "y": 2.5,
+      "rotDeg": 0,
+      "lootRole": "pilot_wardrobe",
+      "defaultAtomId": "container.m21.pilot_wardrobe"
+    },
+    {
+      "id": "slot_02",
+      "x": 11.4,
+      "y": 6.2,
+      "rotDeg": 0,
+      "lootRole": "military_ammo_pallet",
+      "defaultAtomId": "container.m21.ammo_pallet"
+    }
+  ],
+  "interiorZone": {
+    "id": "inside",
+    "shape": "polygon",
+    "points": [
+      {
+        "x": 0.4,
+        "y": 0.4
+      },
+      {
+        "x": 16.4,
+        "y": 0.4
+      },
+      {
+        "x": 16.4,
+        "y": 6.4
+      },
+      {
+        "x": 12.8,
+        "y": 10.0
+      },
+      {
+        "x": 0.4,
+        "y": 10.0
+      }
+    ],
+    "tags": [
+      "indoor_shelter",
+      "full_lit_interior"
+    ]
+  }
+}

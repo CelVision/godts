@@ -1,0 +1,25 @@
+{
+  "atomId": "prop.m18.low_wall",
+  "name": "庭院矮石墙",
+  "category": "cover",
+  "worldW": 9.2,
+  "worldH": 1.35,
+  "visual": {
+    "asset": "/assets/props/prop_m18_low_stone_wall.png",
+    "layer": "L2",
+    "pxPerM": 64
+  },
+  "physics": {
+    "shape": "rect",
+    "heightClass": "low",
+    "blocksMove": true,
+    "blocksBullets": false,
+    "blocksBlast": false,
+    "w": 8.6,
+    "h": 1.1
+  },
+  "lighting": {
+    "blocksVision": false,
+    "castsShadow": false
+  }
+}

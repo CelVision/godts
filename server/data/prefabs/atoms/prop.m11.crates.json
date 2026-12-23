@@ -1,0 +1,25 @@
+{
+  "atomId": "prop.m11.crates",
+  "name": "军用补给木箱",
+  "category": "cover",
+  "worldW": 4.2,
+  "worldH": 3.2,
+  "visual": {
+    "asset": "/assets/props/prop_m11_wooden_crates_stack.png",
+    "layer": "L2",
+    "pxPerM": 64
+  },
+  "physics": {
+    "shape": "rect",
+    "heightClass": "low",
+    "blocksMove": true,
+    "blocksBullets": false,
+    "blocksBlast": false,
+    "w": 3.6,
+    "h": 2.6
+  },
+  "lighting": {
+    "blocksVision": false,
+    "castsShadow": false
+  }
+}

@@ -1,0 +1,139 @@
+{
+  "roomId": "room.m21.ne_hangar_shell",
+  "name": "圣Gradius整墙骨架-ne_hangar",
+  "gridW": 13.6,
+  "gridH": 13.6,
+  "floorTileId": "tile.m21.hangar_steel_deck",
+  "parts": [
+    {
+      "id": "w_00",
+      "atomId": "wall.m21.brick_steel_720",
+      "x": 7.2,
+      "y": 0.4,
+      "rotDeg": 0.0
+    },
+    {
+      "id": "w_01",
+      "atomId": "wall.m21.brick_steel_339",
+      "x": 12.0,
+      "y": 1.6,
+      "rotDeg": 45.0
+    },
+    {
+      "id": "w_02",
+      "atomId": "wall.m21.brick_steel_800",
+      "x": 13.2,
+      "y": 6.8,
+      "rotDeg": 90.0
+    },
+    {
+      "id": "w_03",
+      "atomId": "wall.m21.brick_steel_339",
+      "x": 12.0,
+      "y": 12.0,
+      "rotDeg": 135.0
+    },
+    {
+      "id": "w_04",
+      "atomId": "wall.m21.brick_steel_240",
+      "x": 9.6,
+      "y": 13.2,
+      "rotDeg": 180.0
+    },
+    {
+      "id": "w_05",
+      "atomId": "wall.m21.brick_steel_446",
+      "x": 6.824,
+      "y": 11.624,
+      "rotDeg": -135.0
+    },
+    {
+      "id": "w_06",
+      "atomId": "wall.m21.brick_steel_446",
+      "x": 1.976,
+      "y": 6.776,
+      "rotDeg": -135.0
+    },
+    {
+      "id": "w_07",
+      "atomId": "wall.m21.brick_steel_160",
+      "x": 0.4,
+      "y": 4.4,
+      "rotDeg": -90.0
+    },
+    {
+      "id": "w_08",
+      "atomId": "wall.m21.brick_steel_453",
+      "x": 2.0,
+      "y": 2.0,
+      "rotDeg": -45.0
+    },
+    {
+      "id": "door_sw_diag",
+      "atomId": "device.m21.blast_door",
+      "x": 4.4,
+      "y": 9.2,
+      "rotDeg": -135.0
+    }
+  ],
+  "containerSlots": [
+    {
+      "id": "slot_00",
+      "x": 8.8,
+      "y": 4.4,
+      "rotDeg": 0,
+      "lootRole": "military_ammo_pallet",
+      "defaultAtomId": "container.m21.ammo_pallet"
+    },
+    {
+      "id": "slot_01",
+      "x": 9.6,
+      "y": 9.2,
+      "rotDeg": 0,
+      "lootRole": "military_ops_locker",
+      "defaultAtomId": "container.m21.academy_ops_locker"
+    }
+  ],
+  "interiorZone": {
+    "id": "inside",
+    "shape": "polygon",
+    "points": [
+      {
+        "x": 3.6,
+        "y": 0.4
+      },
+      {
+        "x": 10.8,
+        "y": 0.4
+      },
+      {
+        "x": 13.2,
+        "y": 2.8
+      },
+      {
+        "x": 13.2,
+        "y": 10.8
+      },
+      {
+        "x": 10.8,
+        "y": 13.2
+      },
+      {
+        "x": 8.4,
+        "y": 13.2
+      },
+      {
+        "x": 0.4,
+        "y": 5.2
+      },
+      {
+        "x": 0.4,
+        "y": 3.6
+      }
+    ],
+    "tags": [
+      "indoor_shelter",
+      "full_lit_interior"
+    ]
+  }
+}

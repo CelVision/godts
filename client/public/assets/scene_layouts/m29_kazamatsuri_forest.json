@@ -1,0 +1,456 @@
+{
+  "templateId": "m29_kazamatsuri_forest",
+  "slotId": 29,
+  "items": [
+    {
+      "url": "/assets/terrains/m29_forest_brook_water.png",
+      "layer": "floor",
+      "cx": 24.9,
+      "cy": 7.5,
+      "w": 9.2,
+      "h": 15.0,
+      "rotDeg": 0.0
+    },
+    {
+      "url": "/assets/terrains/m29_forest_brook_water.png",
+      "layer": "floor",
+      "cx": 24.9,
+      "cy": 22.5,
+      "w": 9.2,
+      "h": 15.0,
+      "rotDeg": 0.0
+    },
+    {
+      "url": "/assets/terrains/m29_forest_brook_water.png",
+      "layer": "floor",
+      "cx": 24.9,
+      "cy": 37.5,
+      "w": 9.2,
+      "h": 15.0,
+      "rotDeg": 0.0
+    },
+    {
+      "url": "/assets/terrains/m29_forest_brook_water.png",
+      "layer": "floor",
+      "cx": 24.9,
+      "cy": 52.5,
+      "w": 9.2,
+      "h": 15.0,
+      "rotDeg": 0.0
+    },
+    {
+      "url": "/assets/terrains/m29_forest_brook_water.png",
+      "layer": "floor",
+      "cx": 24.9,
+      "cy": 67.5,
+      "w": 9.2,
+      "h": 15.0,
+      "rotDeg": 0.0
+    },
+    {
+      "url": "/assets/terrains/m29_forest_brook_water.png",
+      "layer": "floor",
+      "cx": 24.9,
+      "cy": 82.5,
+      "w": 9.2,
+      "h": 15.0,
+      "rotDeg": 0.0
+    },
+    {
+      "url": "/assets/tiles/prop_m29_brook_stone_bridge.png",
+      "layer": "floor",
+      "cx": 24.9,
+      "cy": 27.0,
+      "w": 11.4,
+      "h": 5.6,
+      "rotDeg": 0.0
+    },
+    {
+      "url": "/assets/tiles/prop_m29_brook_stone_bridge.png",
+      "layer": "floor",
+      "cx": 24.9,
+      "cy": 65.5,
+      "w": 11.4,
+      "h": 5.6,
+      "rotDeg": 0.0
+    },
+    {
+      "url": "/assets/tiles/m29_greenhouse_timber.png",
+      "layer": "floor",
+      "cx": 70.5,
+      "cy": 15.25,
+      "w": 16.0,
+      "h": 12.6,
+      "rotDeg": 0.0
+    },
+    {
+      "url": "/assets/tiles/landmark_m29_kazamatsuri_stone_ring.png",
+      "layer": "floor",
+      "cx": 51.0,
+      "cy": 47.0,
+      "w": 30.0,
+      "h": 30.0,
+      "rotDeg": 0.0
+    },
+    {
+      "url": "/assets/tiles/scenery_m29_forest_understory_patch.png",
+      "layer": "floor",
+      "cx": 45.0,
+      "cy": 18.0,
+      "w": 9.2,
+      "h": 9.2,
+      "rotDeg": 0.0
+    },
+    {
+      "url": "/assets/tiles/scenery_m29_forest_understory_patch.png",
+      "layer": "floor",
+      "cx": 74.0,
+      "cy": 48.0,
+      "w": 9.2,
+      "h": 9.2,
+      "rotDeg": 35.0
+    },
+    {
+      "url": "/assets/tiles/scenery_m29_forest_understory_patch.png",
+      "layer": "floor",
+      "cx": 46.0,
+      "cy": 75.0,
+      "w": 9.2,
+      "h": 9.2,
+      "rotDeg": 340.0
+    },
+    {
+      "url": "/assets/walls/wall_m29_greenhouse_frame_corner.png",
+      "layer": "prop",
+      "cx": 62.075,
+      "cy": 8.575,
+      "w": 1.15,
+      "h": 1.15,
+      "rotDeg": 0.0
+    },
+    {
+      "url": "/assets/walls/wall_m29_greenhouse_frame_corner.png",
+      "layer": "prop",
+      "cx": 78.925,
+      "cy": 8.575,
+      "w": 1.15,
+      "h": 1.15,
+      "rotDeg": 90.0
+    },
+    {
+      "url": "/assets/walls/wall_m29_greenhouse_frame_corner.png",
+      "layer": "prop",
+      "cx": 78.925,
+      "cy": 21.925,
+      "w": 1.15,
+      "h": 1.15,
+      "rotDeg": 180.0
+    },
+    {
+      "url": "/assets/walls/wall_m29_greenhouse_frame_corner.png",
+      "layer": "prop",
+      "cx": 62.075,
+      "cy": 21.925,
+      "w": 1.15,
+      "h": 1.15,
+      "rotDeg": 270.0
+    },
+    {
+      "url": "/assets/walls/wall_m29_greenhouse_frame_wall.png",
+      "layer": "prop",
+      "cx": 70.5,
+      "cy": 8.575,
+      "w": 15.7,
+      "h": 1.15,
+      "rotDeg": 0.0
+    },
+    {
+      "url": "/assets/walls/wall_m29_greenhouse_frame_wall.png",
+      "layer": "prop",
+      "cx": 65.475,
+      "cy": 21.925,
+      "w": 5.65,
+      "h": 1.15,
+      "rotDeg": 0.0
+    },
+    {
+      "url": "/assets/walls/wall_m29_greenhouse_frame_wall.png",
+      "layer": "prop",
+      "cx": 75.525,
+      "cy": 21.925,
+      "w": 5.65,
+      "h": 1.15,
+      "rotDeg": 0.0
+    },
+    {
+      "url": "/assets/walls/wall_m29_greenhouse_frame_wall.png",
+      "layer": "prop",
+      "cx": 62.075,
+      "cy": 15.25,
+      "w": 12.2,
+      "h": 1.15,
+      "rotDeg": 90.0
+    },
+    {
+      "url": "/assets/walls/wall_m29_greenhouse_frame_wall.png",
+      "layer": "prop",
+      "cx": 78.925,
+      "cy": 15.25,
+      "w": 12.2,
+      "h": 1.15,
+      "rotDeg": 90.0
+    },
+    {
+      "url": "/assets/props/prop_m29_ruined_stone_arch.png",
+      "layer": "prop",
+      "cx": 11.8,
+      "cy": 66.0,
+      "w": 13.5,
+      "h": 11.2,
+      "rotDeg": 0.0
+    },
+    {
+      "url": "/assets/props/prop_m29_bamboo_spring_spout.png",
+      "layer": "prop",
+      "cx": 16.5,
+      "cy": 16.5,
+      "w": 4.2,
+      "h": 4.2,
+      "rotDeg": 0.0
+    },
+    {
+      "url": "/assets/props/prop_m29_bamboo_spring_spout.png",
+      "layer": "prop",
+      "cx": 16.5,
+      "cy": 24.5,
+      "w": 4.2,
+      "h": 4.2,
+      "rotDeg": 0.0
+    },
+    {
+      "url": "/assets/props/prop_m29_bamboo_spring_spout.png",
+      "layer": "prop",
+      "cx": 16.5,
+      "cy": 34.0,
+      "w": 4.2,
+      "h": 4.2,
+      "rotDeg": 0.0
+    },
+    {
+      "url": "/assets/props/prop_m29_bamboo_spring_spout.png",
+      "layer": "prop",
+      "cx": 16.5,
+      "cy": 42.5,
+      "w": 4.2,
+      "h": 4.2,
+      "rotDeg": 0.0
+    },
+    {
+      "url": "/assets/props/prop_m29_bamboo_spring_spout.png",
+      "layer": "prop",
+      "cx": 16.5,
+      "cy": 51.0,
+      "w": 4.2,
+      "h": 4.2,
+      "rotDeg": 0.0
+    },
+    {
+      "url": "/assets/props/scenery_m29_greenhouse_planter_bed.png",
+      "layer": "prop",
+      "cx": 66.5,
+      "cy": 11.8,
+      "w": 6.2,
+      "h": 3.0,
+      "rotDeg": 0.0
+    },
+    {
+      "url": "/assets/props/scenery_m29_greenhouse_planter_bed.png",
+      "layer": "prop",
+      "cx": 74.5,
+      "cy": 11.8,
+      "w": 6.2,
+      "h": 3.0,
+      "rotDeg": 0.0
+    },
+    {
+      "url": "/assets/props/prop_m29_gaia_moss_monolith.png",
+      "layer": "prop",
+      "cx": 48.5,
+      "cy": 62.5,
+      "w": 3.4,
+      "h": 3.4,
+      "rotDeg": 0.0
+    },
+    {
+      "url": "/assets/props/prop_m29_gaia_moss_monolith.png",
+      "layer": "prop",
+      "cx": 72.5,
+      "cy": 44.5,
+      "w": 3.4,
+      "h": 3.4,
+      "rotDeg": 0.0
+    },
+    {
+      "url": "/assets/props/prop_m29_ancient_canopy_fern.png",
+      "layer": "bush",
+      "cx": 11.5,
+      "cy": 29.0,
+      "w": 5.2,
+      "h": 5.2,
+      "rotDeg": 0.0
+    },
+    {
+      "url": "/assets/props/prop_m29_berry_shrub_variant.png",
+      "layer": "bush",
+      "cx": 10.5,
+      "cy": 42.0,
+      "w": 5.0,
+      "h": 5.0,
+      "rotDeg": 0.0
+    },
+    {
+      "url": "/assets/props/prop_m29_ancient_canopy_fern_v2.png",
+      "layer": "bush",
+      "cx": 38.0,
+      "cy": 11.5,
+      "w": 4.8,
+      "h": 4.2,
+      "rotDeg": 0.0
+    },
+    {
+      "url": "/assets/props/prop_m29_berry_shrub_variant.png",
+      "layer": "bush",
+      "cx": 55.5,
+      "cy": 27.5,
+      "w": 5.0,
+      "h": 5.0,
+      "rotDeg": 0.0
+    },
+    {
+      "url": "/assets/props/prop_m29_ancient_canopy_fern_v3.png",
+      "layer": "bush",
+      "cx": 79.5,
+      "cy": 33.0,
+      "w": 4.6,
+      "h": 4.4,
+      "rotDeg": 0.0
+    },
+    {
+      "url": "/assets/props/prop_m29_berry_shrub_variant.png",
+      "layer": "bush",
+      "cx": 78.5,
+      "cy": 58.0,
+      "w": 5.0,
+      "h": 5.0,
+      "rotDeg": 0.0
+    },
+    {
+      "url": "/assets/props/prop_m29_ancient_canopy_fern.png",
+      "layer": "bush",
+      "cx": 58.0,
+      "cy": 78.0,
+      "w": 5.2,
+      "h": 5.2,
+      "rotDeg": 0.0
+    },
+    {
+      "url": "/assets/props/prop_m29_ancient_canopy_fern_v2.png",
+      "layer": "bush",
+      "cx": 37.5,
+      "cy": 76.5,
+      "w": 4.8,
+      "h": 4.2,
+      "rotDeg": 0.0
+    },
+    {
+      "url": "/assets/props/prop_m29_berry_shrub_variant.png",
+      "layer": "bush",
+      "cx": 42.5,
+      "cy": 25.0,
+      "w": 5.0,
+      "h": 5.0,
+      "rotDeg": 0.0
+    },
+    {
+      "url": "/assets/props/prop_m29_ancient_canopy_fern_v3.png",
+      "layer": "bush",
+      "cx": 63.0,
+      "cy": 64.5,
+      "w": 4.6,
+      "h": 4.4,
+      "rotDeg": 0.0
+    },
+    {
+      "url": "/assets/props/scenery_m29_forest_canopy_v1.png",
+      "layer": "canopy",
+      "cx": 8.5,
+      "cy": 10.5,
+      "w": 8.6,
+      "h": 8.6,
+      "rotDeg": 0.0
+    },
+    {
+      "url": "/assets/props/scenery_m29_forest_canopy_v2.png",
+      "layer": "canopy",
+      "cx": 8.8,
+      "cy": 51.0,
+      "w": 7.6,
+      "h": 7.6,
+      "rotDeg": 0.0
+    },
+    {
+      "url": "/assets/props/scenery_m29_forest_canopy_v3.png",
+      "layer": "canopy",
+      "cx": 9.5,
+      "cy": 81.0,
+      "w": 9.2,
+      "h": 9.2,
+      "rotDeg": 0.0
+    },
+    {
+      "url": "/assets/props/scenery_m29_forest_canopy_v4.png",
+      "layer": "canopy",
+      "cx": 46.5,
+      "cy": 8.5,
+      "w": 8.0,
+      "h": 8.0,
+      "rotDeg": 0.0
+    },
+    {
+      "url": "/assets/props/scenery_m29_forest_canopy_v1.png",
+      "layer": "canopy",
+      "cx": 82.5,
+      "cy": 11.5,
+      "w": 8.6,
+      "h": 8.6,
+      "rotDeg": 0.0
+    },
+    {
+      "url": "/assets/props/scenery_m29_forest_canopy_v2.png",
+      "layer": "canopy",
+      "cx": 82.0,
+      "cy": 44.5,
+      "w": 7.6,
+      "h": 7.6,
+      "rotDeg": 0.0
+    },
+    {
+      "url": "/assets/props/scenery_m29_forest_canopy_v3.png",
+      "layer": "canopy",
+      "cx": 81.5,
+      "cy": 76.5,
+      "w": 9.2,
+      "h": 9.2,
+      "rotDeg": 0.0
+    },
+    {
+      "url": "/assets/props/scenery_m29_forest_canopy_v4.png",
+      "layer": "canopy",
+      "cx": 42.5,
+      "cy": 82.0,
+      "w": 8.0,
+      "h": 8.0,
+      "rotDeg": 0.0
+    }
+  ]
+}

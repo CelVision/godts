@@ -1,0 +1,30 @@
+{
+  "atomId": "wall.m01.seg_1080",
+  "name": "m01墙段(10.80m)",
+  "category": "wall",
+  "worldW": 10.8,
+  "worldH": 1.4,
+  "visual": {
+    "asset": "/assets/walls/wall_m01_ruin_stone_outpost.png",
+    "layer": "L2",
+    "pxPerM": 64
+  },
+  "physics": {
+    "shape": "rect",
+    "heightClass": "high",
+    "blocksMove": true,
+    "blocksBullets": true,
+    "blocksBlast": true,
+    "w": 10.8,
+    "h": 1.4
+  },
+  "lighting": {
+    "blocksVision": true,
+    "castsShadow": true,
+    "opacity": 1.0
+  },
+  "zones": [
+    "no_loot_spawn",
+    "no_trap_spawn"
+  ]
+}

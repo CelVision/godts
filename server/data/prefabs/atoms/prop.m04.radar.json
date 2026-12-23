@@ -1,0 +1,25 @@
+{
+  "atomId": "prop.m04.radar",
+  "name": "深空雷达盘",
+  "category": "cover",
+  "worldW": 6.8,
+  "worldH": 6.8,
+  "visual": {
+    "asset": "/assets/devices/prop_m04_radar_dish_decor.png",
+    "layer": "L2",
+    "pxPerM": 64
+  },
+  "physics": {
+    "shape": "rect",
+    "heightClass": "high",
+    "blocksMove": true,
+    "blocksBullets": true,
+    "blocksBlast": true,
+    "w": 5.0,
+    "h": 5.0
+  },
+  "lighting": {
+    "blocksVision": true,
+    "castsShadow": true
+  }
+}

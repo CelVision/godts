@@ -1,0 +1,25 @@
+{
+  "atomId": "prop.m10.boulder",
+  "name": "锯齿玄武岩簇",
+  "category": "cover",
+  "worldW": 5.4,
+  "worldH": 4.4,
+  "visual": {
+    "asset": "/assets/props/prop_m10_jagged_boulder_cluster.png",
+    "layer": "L2",
+    "pxPerM": 64
+  },
+  "physics": {
+    "shape": "rect",
+    "heightClass": "low",
+    "blocksMove": true,
+    "blocksBullets": false,
+    "blocksBlast": false,
+    "w": 4.4,
+    "h": 3.4
+  },
+  "lighting": {
+    "blocksVision": false,
+    "castsShadow": false
+  }
+}

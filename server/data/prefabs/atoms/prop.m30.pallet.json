@@ -1,0 +1,25 @@
+{
+  "atomId": "prop.m30.pallet",
+  "name": "弹药托盘掩体",
+  "category": "cover",
+  "worldW": 5.6,
+  "worldH": 4.4,
+  "visual": {
+    "asset": "/assets/props/prop_m30_ammo_pallet_cover.png",
+    "layer": "L2",
+    "pxPerM": 64
+  },
+  "physics": {
+    "shape": "rect",
+    "heightClass": "low",
+    "blocksMove": true,
+    "blocksBullets": false,
+    "blocksBlast": false,
+    "w": 4.8,
+    "h": 3.6
+  },
+  "lighting": {
+    "blocksVision": false,
+    "castsShadow": false
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "atomId": "tile.m16.moss_decal",
+  "name": "林地苔藓落叶",
+  "category": "tile",
+  "worldW": 8.5,
+  "worldH": 8.5,
+  "visual": {
+    "asset": "/assets/tiles/scenery_m16_moss_leaf_decal.png",
+    "layer": "L0",
+    "pxPerM": 32
+  },
+  "physics": {
+    "shape": "none"
+  },
+  "lighting": {
+    "blocksVision": false,
+    "castsShadow": false
+  }
+}

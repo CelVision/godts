@@ -1,0 +1,25 @@
+{
+  "atomId": "prop.m23.orb_shrine",
+  "name": "光玉雪环祭坛",
+  "category": "cover",
+  "worldW": 6.8,
+  "worldH": 6.8,
+  "visual": {
+    "asset": "/assets/props/prop_m23_light_orb_shrine.png",
+    "layer": "L2",
+    "pxPerM": 64
+  },
+  "physics": {
+    "shape": "rect",
+    "heightClass": "low",
+    "blocksMove": true,
+    "blocksBullets": false,
+    "blocksBlast": false,
+    "w": 3.2,
+    "h": 3.2
+  },
+  "lighting": {
+    "blocksVision": false,
+    "castsShadow": false
+  }
+}

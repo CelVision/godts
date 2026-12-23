@@ -1,0 +1,19 @@
+{
+  "atomId": "prop.m13.ash_bush_v1",
+  "name": "灰烬灌木1",
+  "category": "tree",
+  "worldW": 5.0,
+  "worldH": 4.6,
+  "visual": {
+    "asset": "/assets/props/prop_m13_ash_ridge_bush.png",
+    "layer": "L3",
+    "pxPerM": 64
+  },
+  "physics": {
+    "shape": "none"
+  },
+  "lighting": {
+    "blocksVision": false,
+    "castsShadow": false
+  }
+}

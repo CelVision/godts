@@ -1,0 +1,87 @@
+{
+  "roomId": "room.m01.corner_lab_main",
+  "name": "基地斜角实验舱主室",
+  "gridW": 20.0,
+  "gridH": 18.0,
+  "parts": [
+    {
+      "id": "w_00",
+      "atomId": "wall.m01.seg_1880",
+      "x": 10.0,
+      "y": 0.6,
+      "rotDeg": 0.0
+    },
+    {
+      "id": "w_01",
+      "atomId": "wall.m01.seg_1080",
+      "x": 19.4,
+      "y": 6.0,
+      "rotDeg": 90.0
+    },
+    {
+      "id": "w_02",
+      "atomId": "wall.m01.seg_264",
+      "x": 18.466,
+      "y": 12.334,
+      "rotDeg": 135.0
+    },
+    {
+      "id": "w_03",
+      "atomId": "wall.m01.seg_264",
+      "x": 14.334,
+      "y": 16.466,
+      "rotDeg": 135.0
+    },
+    {
+      "id": "w_04",
+      "atomId": "wall.m01.seg_1280",
+      "x": 7.0,
+      "y": 17.4,
+      "rotDeg": 180.0
+    },
+    {
+      "id": "w_05",
+      "atomId": "wall.m01.seg_1680",
+      "x": 0.6,
+      "y": 9.0,
+      "rotDeg": -90.0
+    },
+    {
+      "id": "door_diag",
+      "atomId": "device.m01.airlock_door",
+      "x": 16.4,
+      "y": 14.4,
+      "rotDeg": 135.0
+    }
+  ],
+  "interiorZone": {
+    "id": "inside",
+    "shape": "polygon",
+    "points": [
+      {
+        "x": 0.6,
+        "y": 0.6
+      },
+      {
+        "x": 19.4,
+        "y": 0.6
+      },
+      {
+        "x": 19.4,
+        "y": 11.4
+      },
+      {
+        "x": 13.4,
+        "y": 17.4
+      },
+      {
+        "x": 0.6,
+        "y": 17.4
+      }
+    ],
+    "tags": [
+      "indoor_shelter",
+      "full_lit_interior"
+    ]
+  }
+}

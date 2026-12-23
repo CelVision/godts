@@ -1,0 +1,25 @@
+{
+  "atomId": "prop.m12.seawall_sm",
+  "name": "混凝土海堤(短)",
+  "category": "wall",
+  "worldW": 6.4,
+  "worldH": 1.6,
+  "visual": {
+    "asset": "/assets/walls/prop_m12_seawall_embankment.png",
+    "layer": "L2",
+    "pxPerM": 64
+  },
+  "physics": {
+    "shape": "rect",
+    "heightClass": "low",
+    "blocksMove": true,
+    "blocksBullets": false,
+    "blocksBlast": false,
+    "w": 5.12,
+    "h": 1.28
+  },
+  "lighting": {
+    "blocksVision": false,
+    "castsShadow": false
+  }
+}

@@ -1,0 +1,30 @@
+{
+  "atomId": "wall.m21.brick_steel_509",
+  "name": "圣Gradius砖钢墙(5.09m)",
+  "category": "wall",
+  "worldW": 5.091,
+  "worldH": 0.8,
+  "visual": {
+    "asset": "/assets/walls/wall_m21_brick_steel_240cm.png",
+    "layer": "L2",
+    "pxPerM": 64
+  },
+  "physics": {
+    "shape": "rect",
+    "heightClass": "high",
+    "blocksMove": true,
+    "blocksBullets": true,
+    "blocksBlast": true,
+    "w": 5.091,
+    "h": 0.8
+  },
+  "lighting": {
+    "blocksVision": true,
+    "castsShadow": true,
+    "opacity": 1.0
+  },
+  "zones": [
+    "no_loot_spawn",
+    "no_trap_spawn"
+  ]
+}

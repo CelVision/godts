@@ -1,0 +1,19 @@
+{
+  "atomId": "tile.m00.nexus_grid",
+  "name": "无月圣殿发光网格地板",
+  "category": "tile",
+  "worldW": 28.0,
+  "worldH": 16.8,
+  "visual": {
+    "asset": "/assets/tiles/floor_patch_m00_nexus_grid_edged.png",
+    "layer": "L0",
+    "pxPerM": 32
+  },
+  "physics": {
+    "shape": "none"
+  },
+  "lighting": {
+    "blocksVision": false,
+    "castsShadow": false
+  }
+}

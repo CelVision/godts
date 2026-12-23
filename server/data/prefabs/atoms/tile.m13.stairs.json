@@ -1,0 +1,19 @@
+{
+  "atomId": "tile.m13.stairs",
+  "name": "玄武岩阶梯",
+  "category": "tile",
+  "worldW": 5.8,
+  "worldH": 5.2,
+  "visual": {
+    "asset": "/assets/tiles/prop_m13_obsidian_stairs.png",
+    "layer": "L0",
+    "pxPerM": 32
+  },
+  "physics": {
+    "shape": "none"
+  },
+  "lighting": {
+    "blocksVision": false,
+    "castsShadow": false
+  }
+}

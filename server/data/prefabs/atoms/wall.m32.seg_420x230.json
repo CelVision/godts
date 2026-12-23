@@ -1,0 +1,30 @@
+{
+  "atomId": "wall.m32.seg_420x230",
+  "name": "m32墙段(4.20x2.30m)",
+  "category": "wall",
+  "worldW": 4.2,
+  "worldH": 2.3,
+  "visual": {
+    "asset": "/assets/walls/wall_m32_scp_containment_wall.png",
+    "layer": "L2",
+    "pxPerM": 64
+  },
+  "physics": {
+    "shape": "rect",
+    "heightClass": "high",
+    "blocksMove": true,
+    "blocksBullets": true,
+    "blocksBlast": true,
+    "w": 4.2,
+    "h": 2.3
+  },
+  "lighting": {
+    "blocksVision": true,
+    "castsShadow": true,
+    "opacity": 1.0
+  },
+  "zones": [
+    "no_loot_spawn",
+    "no_trap_spawn"
+  ]
+}

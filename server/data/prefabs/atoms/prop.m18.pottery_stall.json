@@ -1,0 +1,25 @@
+{
+  "atomId": "prop.m18.pottery_stall",
+  "name": "蓝纹雨棚瓷器摊",
+  "category": "furniture",
+  "worldW": 7.8,
+  "worldH": 4.0,
+  "visual": {
+    "asset": "/assets/props/prop_m18_pottery_display_stall.png",
+    "layer": "L2",
+    "pxPerM": 64
+  },
+  "physics": {
+    "shape": "rect",
+    "heightClass": "low",
+    "blocksMove": true,
+    "blocksBullets": false,
+    "blocksBlast": false,
+    "w": 6.8,
+    "h": 3.0
+  },
+  "lighting": {
+    "blocksVision": false,
+    "castsShadow": false
+  }
+}

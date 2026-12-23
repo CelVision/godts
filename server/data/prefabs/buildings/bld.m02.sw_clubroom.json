@@ -1,0 +1,20 @@
+{
+  "buildingId": "bld.m02.sw_clubroom",
+  "name": "西南斜角社团室",
+  "worldW": 18.0,
+  "worldH": 16.0,
+  "rooms": [
+    {
+      "id": "main",
+      "roomId": "room.m02.sw_clubroom_main",
+      "x": 0.0,
+      "y": 0.0,
+      "rotDeg": 0
+    }
+  ],
+  "buildingSkin": {
+    "enabled": true,
+    "asset": "/assets/building_skins/bld_m02_sw_clubroom.png",
+    "iouScore": 0.9559
+  }
+}

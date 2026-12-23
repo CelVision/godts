@@ -1,0 +1,100 @@
+{
+  "roomId": "room.m12.kamio_house_main",
+  "name": "神尾家",
+  "gridW": 15.1,
+  "gridH": 15.8,
+  "parts": [
+    {
+      "id": "c_nw",
+      "atomId": "wall.m12.rect_corner",
+      "x": 0.6,
+      "y": 0.6,
+      "rotDeg": 0
+    },
+    {
+      "id": "c_ne",
+      "atomId": "wall.m12.rect_corner",
+      "x": 14.5,
+      "y": 0.6,
+      "rotDeg": 90
+    },
+    {
+      "id": "c_se",
+      "atomId": "wall.m12.rect_corner",
+      "x": 14.5,
+      "y": 15.2,
+      "rotDeg": 180
+    },
+    {
+      "id": "c_sw",
+      "atomId": "wall.m12.rect_corner",
+      "x": 0.6,
+      "y": 15.2,
+      "rotDeg": 270
+    },
+    {
+      "id": "w_n_0",
+      "atomId": "wall.m12.seg_1270",
+      "x": 7.55,
+      "y": 0.6,
+      "rotDeg": 0
+    },
+    {
+      "id": "w_s_0",
+      "atomId": "wall.m12.seg_415",
+      "x": 3.275,
+      "y": 15.2,
+      "rotDeg": 0
+    },
+    {
+      "id": "d_s_1",
+      "atomId": "device.m12.sliding_shoji_door",
+      "x": 7.55,
+      "y": 15.2,
+      "rotDeg": 0
+    },
+    {
+      "id": "w_s_2",
+      "atomId": "wall.m12.seg_415",
+      "x": 11.825,
+      "y": 15.2,
+      "rotDeg": 0
+    },
+    {
+      "id": "w_w_0",
+      "atomId": "wall.m12.seg_1340",
+      "x": 0.6,
+      "y": 7.9,
+      "rotDeg": 90
+    },
+    {
+      "id": "w_e_0",
+      "atomId": "wall.m12.seg_1340",
+      "x": 14.5,
+      "y": 7.9,
+      "rotDeg": 90
+    }
+  ],
+  "doorSlots": [
+    {
+      "id": "ds_s_1",
+      "x": 7.55,
+      "y": 15.2,
+      "w": 4.4,
+      "h": 1.2,
+      "defaultDevice": "device.m12.sliding_shoji_door"
+    }
+  ],
+  "interiorZone": {
+    "id": "inside",
+    "shape": "rect",
+    "x": 1.2,
+    "y": 1.2,
+    "w": 12.7,
+    "h": 13.4,
+    "tags": [
+      "indoor_shelter",
+      "full_lit_interior"
+    ]
+  }
+}

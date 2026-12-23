@@ -1,0 +1,20 @@
+{
+  "buildingId": "bld.m17.ne_lab",
+  "name": "超能力实验室",
+  "worldW": 29.0,
+  "worldH": 27.0,
+  "rooms": [
+    {
+      "id": "main",
+      "roomId": "room.m17.ne_lab_main",
+      "x": 0.0,
+      "y": 0.0,
+      "rotDeg": 0
+    }
+  ],
+  "buildingSkin": {
+    "enabled": true,
+    "asset": "/assets/building_skins/bld_m17_ne_lab_skin.png",
+    "iouScore": 0.9175
+  }
+}

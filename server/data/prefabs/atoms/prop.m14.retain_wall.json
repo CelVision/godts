@@ -1,0 +1,25 @@
+{
+  "atomId": "prop.m14.retain_wall",
+  "name": "樱坂护坡石墙",
+  "category": "wall",
+  "worldW": 12.0,
+  "worldH": 1.8,
+  "visual": {
+    "asset": "/assets/walls/prop_m14_sakura_retaining_wall.png",
+    "layer": "L2",
+    "pxPerM": 64
+  },
+  "physics": {
+    "shape": "rect",
+    "heightClass": "low",
+    "blocksMove": true,
+    "blocksBullets": false,
+    "blocksBlast": false,
+    "w": 9.6,
+    "h": 1.44
+  },
+  "lighting": {
+    "blocksVision": false,
+    "castsShadow": false
+  }
+}

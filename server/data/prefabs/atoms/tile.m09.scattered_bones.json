@@ -1,0 +1,19 @@
+{
+  "atomId": "tile.m09.scattered_bones",
+  "name": "散落白骨贴花",
+  "category": "tile",
+  "worldW": 5.2,
+  "worldH": 4.0,
+  "visual": {
+    "asset": "/assets/tiles/prop_m09_scattered_bones_decal.png",
+    "layer": "L0",
+    "pxPerM": 32
+  },
+  "physics": {
+    "shape": "none"
+  },
+  "lighting": {
+    "blocksVision": false,
+    "castsShadow": false
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "atomId": "prop.m02.tree_v1",
+  "name": "秋色校树1",
+  "category": "tree",
+  "worldW": 8.2,
+  "worldH": 8.2,
+  "visual": {
+    "asset": "/assets/props/prop_m02_campus_tree_v1.png",
+    "layer": "L3",
+    "pxPerM": 64
+  },
+  "physics": {
+    "shape": "none"
+  },
+  "lighting": {
+    "blocksVision": false,
+    "castsShadow": false
+  }
+}

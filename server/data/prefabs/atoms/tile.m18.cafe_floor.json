@@ -1,0 +1,19 @@
+{
+  "atomId": "tile.m18.cafe_floor",
+  "name": "咖啡馆格纹砖",
+  "category": "tile",
+  "worldW": 11.8,
+  "worldH": 19.8,
+  "visual": {
+    "asset": "/assets/tiles/floor_m18_retro_cafe_tile.png",
+    "layer": "L0",
+    "pxPerM": 32
+  },
+  "physics": {
+    "shape": "none"
+  },
+  "lighting": {
+    "blocksVision": false,
+    "castsShadow": false
+  }
+}

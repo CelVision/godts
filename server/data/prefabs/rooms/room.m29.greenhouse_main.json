@@ -1,0 +1,83 @@
+{
+  "roomId": "room.m29.greenhouse_main",
+  "name": "废弃玻璃温室",
+  "gridW": 18.0,
+  "gridH": 14.5,
+  "parts": [
+    {
+      "id": "c_nw",
+      "atomId": "wall.m29.corner_115",
+      "x": 0.575,
+      "y": 0.575,
+      "rotDeg": 0
+    },
+    {
+      "id": "c_ne",
+      "atomId": "wall.m29.corner_115",
+      "x": 17.425,
+      "y": 0.575,
+      "rotDeg": 90
+    },
+    {
+      "id": "c_se",
+      "atomId": "wall.m29.corner_115",
+      "x": 17.425,
+      "y": 13.925,
+      "rotDeg": 180
+    },
+    {
+      "id": "c_sw",
+      "atomId": "wall.m29.corner_115",
+      "x": 0.575,
+      "y": 13.925,
+      "rotDeg": 270
+    },
+    {
+      "id": "w_n_0",
+      "atomId": "wall.m29.seg_1570",
+      "x": 9.0,
+      "y": 0.575,
+      "rotDeg": 0
+    },
+    {
+      "id": "w_s_0",
+      "atomId": "wall.m29.seg_565",
+      "x": 3.975,
+      "y": 13.925,
+      "rotDeg": 0
+    },
+    {
+      "id": "w_s_1",
+      "atomId": "wall.m29.seg_565",
+      "x": 14.025,
+      "y": 13.925,
+      "rotDeg": 0
+    },
+    {
+      "id": "w_w_0",
+      "atomId": "wall.m29.seg_1220",
+      "x": 0.575,
+      "y": 7.25,
+      "rotDeg": 90
+    },
+    {
+      "id": "w_e_0",
+      "atomId": "wall.m29.seg_1220",
+      "x": 17.425,
+      "y": 7.25,
+      "rotDeg": 90
+    }
+  ],
+  "interiorZone": {
+    "id": "inside",
+    "shape": "rect",
+    "x": 1.15,
+    "y": 1.15,
+    "w": 15.7,
+    "h": 12.2,
+    "tags": [
+      "indoor_shelter",
+      "full_lit_interior"
+    ]
+  }
+}

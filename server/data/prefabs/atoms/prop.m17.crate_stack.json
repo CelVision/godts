@@ -1,0 +1,25 @@
+{
+  "atomId": "prop.m17.crate_stack",
+  "name": "风机维护货箱",
+  "category": "cover",
+  "worldW": 4.4,
+  "worldH": 5.6,
+  "visual": {
+    "asset": "/assets/props/prop_m17_crate_stack.png",
+    "layer": "L2",
+    "pxPerM": 64
+  },
+  "physics": {
+    "shape": "rect",
+    "heightClass": "low",
+    "blocksMove": true,
+    "blocksBullets": false,
+    "blocksBlast": false,
+    "w": 3.6,
+    "h": 4.8
+  },
+  "lighting": {
+    "blocksVision": false,
+    "castsShadow": false
+  }
+}

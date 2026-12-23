@@ -1,0 +1,25 @@
+{
+  "atomId": "prop.m14.bed",
+  "name": "医务室病床",
+  "category": "furniture",
+  "worldW": 2.4,
+  "worldH": 4.6,
+  "visual": {
+    "asset": "/assets/props/prop_m14_infirmary_bed_cover.png",
+    "layer": "L2",
+    "pxPerM": 64
+  },
+  "physics": {
+    "shape": "rect",
+    "heightClass": "low",
+    "blocksMove": true,
+    "blocksBullets": false,
+    "blocksBlast": false,
+    "w": 2.0,
+    "h": 4.0
+  },
+  "lighting": {
+    "blocksVision": false,
+    "castsShadow": false
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "atomId": "tile.m21.fl_eops",
+  "name": "东作战室地板",
+  "category": "tile",
+  "worldW": 10.4,
+  "worldH": 10.0,
+  "visual": {
+    "asset": "/assets/tiles/floor_m21_hangar_steel_deck.png",
+    "layer": "L0",
+    "pxPerM": 32
+  },
+  "physics": {
+    "shape": "none"
+  },
+  "lighting": {
+    "blocksVision": false,
+    "castsShadow": false
+  }
+}

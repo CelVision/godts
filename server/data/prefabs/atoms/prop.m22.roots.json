@@ -1,0 +1,25 @@
+{
+  "atomId": "prop.m22.roots",
+  "name": "起源巨树盘根",
+  "category": "cover",
+  "worldW": 36.0,
+  "worldH": 36.0,
+  "visual": {
+    "asset": "/assets/props/prop_m22_origin_trunk_roots.png",
+    "layer": "L2",
+    "pxPerM": 64
+  },
+  "physics": {
+    "shape": "rect",
+    "heightClass": "high",
+    "blocksMove": true,
+    "blocksBullets": true,
+    "blocksBlast": true,
+    "w": 9.5,
+    "h": 9.5
+  },
+  "lighting": {
+    "blocksVision": true,
+    "castsShadow": true
+  }
+}

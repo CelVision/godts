@@ -1,10 +1,10 @@
 {
+  "schemaVersion": 2,
   "templateId": "m02_rf_school",
   "slotId": 2,
   "branchId": 0,
   "name": "RF高校",
   "description": "这是一所位于郊区的高校。\n之前毕业旅行的学生似乎遇到了惨烈的交通事故，幸存的学生们大概接受心理疏导去了吧。",
-  "tag": "equip",
   "bg": "2",
   "thumbnail": "location/2.jpg",
   "biomeId": "school_urban",
@@ -13,12 +13,181 @@
   "events": [
     "mask_stranger"
   ],
+  "baseFloor": {
+    "asset": "/assets/terrains/m02_ground_base.png",
+    "tileMeters": 90,
+    "isFullMap": true
+  },
+  "buildings": [
+    {
+      "id": "bld_nw_class",
+      "buildingId": "bld.m02.nw_classroom",
+      "x": 5.0,
+      "y": 5.0,
+      "rotDeg": 0
+    },
+    {
+      "id": "bld_ne_shed",
+      "buildingId": "bld.m02.ne_shed",
+      "x": 68.0,
+      "y": 10.0,
+      "rotDeg": 0
+    },
+    {
+      "id": "bld_sw_club",
+      "buildingId": "bld.m02.sw_clubroom",
+      "x": 5.0,
+      "y": 68.0,
+      "rotDeg": 0
+    }
+  ],
+  "outdoorEntities": [
+    {
+      "id": "fl_nw_top",
+      "atomId": "tile.m02.class_wood_top",
+      "x": 18.0,
+      "y": 10.6
+    },
+    {
+      "id": "fl_nw_west",
+      "atomId": "tile.m02.class_wood_west",
+      "x": 11.6,
+      "y": 20.6
+    },
+    {
+      "id": "fl_sw_club",
+      "atomId": "tile.m02.club_wood",
+      "x": 14.0,
+      "y": 76.0
+    },
+    {
+      "id": "fl_ne_shed",
+      "atomId": "tile.m02.shed_floor",
+      "x": 75.2,
+      "y": 15.6
+    },
+    {
+      "id": "vend_vis",
+      "atomId": "device.m02.vending",
+      "x": 34.0,
+      "y": 10.2
+    },
+    {
+      "id": "bus_se",
+      "atomId": "prop.m02.wrecked_bus",
+      "x": 67.5,
+      "y": 70.5,
+      "rotDeg": -45
+    },
+    {
+      "id": "bleach_1",
+      "atomId": "prop.m02.bleacher",
+      "x": 62.0,
+      "y": 14.0,
+      "rotDeg": 45
+    },
+    {
+      "id": "bleach_2",
+      "atomId": "prop.m02.bleacher",
+      "x": 76.5,
+      "y": 28.5,
+      "rotDeg": 45
+    },
+    {
+      "id": "fence_s",
+      "atomId": "prop.m02.fence",
+      "x": 45.0,
+      "y": 73.5
+    },
+    {
+      "id": "fence_sw",
+      "atomId": "prop.m02.fence",
+      "x": 27.5,
+      "y": 62.0,
+      "rotDeg": 45
+    },
+    {
+      "id": "fence_se",
+      "atomId": "prop.m02.fence",
+      "x": 62.5,
+      "y": 62.0,
+      "rotDeg": -45
+    },
+    {
+      "id": "hedge_ne",
+      "atomId": "prop.m02.hedge",
+      "x": 61.5,
+      "y": 8.0
+    },
+    {
+      "id": "hedge_se",
+      "atomId": "prop.m02.hedge",
+      "x": 81.5,
+      "y": 36.0,
+      "rotDeg": 90
+    },
+    {
+      "id": "tree_1",
+      "atomId": "prop.m02.tree_v1",
+      "x": 84.0,
+      "y": 6.0
+    },
+    {
+      "id": "tree_2",
+      "atomId": "prop.m02.tree_v2",
+      "x": 84.5,
+      "y": 54.0
+    },
+    {
+      "id": "tree_3",
+      "atomId": "prop.m02.tree_v3",
+      "x": 84.0,
+      "y": 82.0
+    },
+    {
+      "id": "tree_4",
+      "atomId": "prop.m02.tree_v1",
+      "x": 6.0,
+      "y": 34.0
+    },
+    {
+      "id": "tree_5",
+      "atomId": "prop.m02.tree_v2",
+      "x": 5.5,
+      "y": 56.0
+    },
+    {
+      "id": "tree_6",
+      "atomId": "prop.m02.tree_v3",
+      "x": 38.0,
+      "y": 4.5
+    },
+    {
+      "id": "tree_7",
+      "atomId": "prop.m02.tree_v2",
+      "x": 54.0,
+      "y": 4.5
+    }
+  ],
+  "zoneRegions": [
+    {
+      "id": "tp_diamond_safe",
+      "shape": "circle",
+      "cx": 45.0,
+      "cy": 45.0,
+      "r": 12.0,
+      "tags": [
+        "player_tp_safe",
+        "no_trap_spawn"
+      ]
+    }
+  ],
   "spatial": {
     "width": 90,
     "height": 90,
     "landmarks": [
       {
-        "name": "RF高校中心",
+        "name": "RF高校棒球场",
         "kind": "zone_center",
         "x": 45,
         "y": 45
@@ -26,315 +195,68 @@
     ],
     "chestPoints": [
       {
-        "x": 22,
-        "y": 22
+        "x": 75.2,
+        "y": 15.5
       },
       {
-        "x": 68,
-        "y": 68
+        "x": 13.0,
+        "y": 10.5
+      },
+      {
+        "x": 12.5,
+        "y": 76.0
+      },
+      {
+        "x": 20.5,
+        "y": 10.5
       }
     ],
-    "obstacles": [
-      {
-        "id": "m2_nw_hall_n",
-        "kind": "wall",
-        "style": "urban_wall",
-        "x": 63,
-        "y": 78,
-        "w": 16,
-        "h": 1
-      },
-      {
-        "id": "m2_nw_hall_sw",
-        "kind": "wall",
-        "style": "urban_wall",
-        "x": 72.8,
-        "y": 66,
-        "w": 6.2,
-        "h": 1
-      },
-      {
-        "id": "m2_nw_hall_se",
-        "kind": "wall",
-        "style": "urban_wall",
-        "x": 63,
-        "y": 66,
-        "w": 6.2,
-        "h": 1
-      },
-      {
-        "id": "m2_nw_hall_w",
-        "kind": "wall",
-        "style": "urban_wall",
-        "x": 78,
-        "y": 67,
-        "w": 1,
-        "h": 11
-      },
-      {
-        "id": "m2_nw_hall_en",
-        "kind": "wall",
-        "style": "urban_wall",
-        "x": 63,
-        "y": 74.3,
-        "w": 1,
-        "h": 3.7
-      },
-      {
-        "id": "m2_nw_hall_es",
-        "kind": "wall",
-        "style": "urban_wall",
-        "x": 63,
-        "y": 67,
-        "w": 1,
-        "h": 3.7
-      },
-      {
-        "id": "m2_nw_desk1",
-        "kind": "cover",
-        "style": "school_desk",
-        "x": 73.2,
-        "y": 73.2,
-        "w": 2.8,
-        "h": 1.8
-      },
-      {
-        "id": "m2_nw_desk2",
-        "kind": "cover",
-        "style": "school_desk",
-        "x": 66.2,
-        "y": 73.2,
-        "w": 2.8,
-        "h": 1.8
-      },
-      {
-        "id": "m2_se_annex_nw",
-        "kind": "wall",
-        "style": "urban_wall",
-        "x": 21.299999999999997,
-        "y": 25,
-        "w": 5.7,
-        "h": 1
-      },
-      {
-        "id": "m2_se_annex_ne",
-        "kind": "wall",
-        "style": "urban_wall",
-        "x": 12,
-        "y": 25,
-        "w": 5.7,
-        "h": 1
-      },
-      {
-        "id": "m2_se_annex_s",
-        "kind": "wall",
-        "style": "urban_wall",
-        "x": 12,
-        "y": 13,
-        "w": 15,
-        "h": 1
-      },
-      {
-        "id": "m2_se_annex_wn",
-        "kind": "wall",
-        "style": "urban_wall",
-        "x": 26,
-        "y": 21.299999999999997,
-        "w": 1,
-        "h": 3.7
-      },
-      {
-        "id": "m2_se_annex_ws",
-        "kind": "wall",
-        "style": "urban_wall",
-        "x": 26,
-        "y": 14,
-        "w": 1,
-        "h": 3.7
-      },
-      {
-        "id": "m2_se_annex_e",
-        "kind": "wall",
-        "style": "urban_wall",
-        "x": 12,
-        "y": 14,
-        "w": 1,
-        "h": 11
-      },
-      {
-        "id": "m2_se_desk1",
-        "kind": "cover",
-        "style": "school_desk",
-        "x": 21.200000000000003,
-        "y": 20.700000000000003,
-        "w": 2.8,
-        "h": 1.8
-      },
-      {
-        "id": "m2_se_desk2",
-        "kind": "cover",
-        "style": "school_desk",
-        "x": 15.200000000000003,
-        "y": 15.700000000000003,
-        "w": 2.8,
-        "h": 1.8
-      },
-      {
-        "id": "m2_ne_cover1",
-        "kind": "cover",
-        "style": "school_desk",
-        "x": 22.599999999999994,
-        "y": 62.6,
-        "w": 3.4,
-        "h": 2.4
-      },
-      {
-        "id": "m2_ne_cover2",
-        "kind": "cover",
-        "style": "school_desk",
-        "x": 14.200000000000003,
-        "y": 73.2,
-        "w": 2.8,
-        "h": 2.8
-      },
-      {
-        "id": "m2_sw_wall1",
-        "kind": "wall",
-        "style": "urban_wall",
-        "x": 66,
-        "y": 23.900000000000006,
-        "w": 10,
-        "h": 1.1
-      },
-      {
-        "id": "m2_sw_wall2",
-        "kind": "wall",
-        "style": "urban_wall",
-        "x": 74.9,
-        "y": 15.400000000000006,
-        "w": 1.1,
-        "h": 8.5
-      },
-      {
-        "id": "m2_sw_bench",
-        "kind": "cover",
-        "style": "school_desk",
-        "x": 66,
-        "y": 17,
-        "w": 3,
-        "h": 2
-      }
-    ],
-    "bushes": [
-      {
-        "id": "m2_bush_n",
-        "kind": "bush",
-        "x": 42,
-        "y": 73.5,
-        "w": 6,
-        "h": 4.5
-      },
-      {
-        "id": "m2_bush_s",
-        "kind": "bush",
-        "x": 42,
-        "y": 12,
-        "w": 6,
-        "h": 4.5
-      },
-      {
-        "id": "m2_bush_w",
-        "kind": "bush",
-        "x": 73.5,
-        "y": 41.5,
-        "w": 4.5,
-        "h": 6
-      },
-      {
-        "id": "m2_bush_e",
-        "kind": "bush",
-        "x": 12,
-        "y": 41.5,
-        "w": 4.5,
-        "h": 6
-      },
-      {
-        "id": "m2_bush_ne",
-        "kind": "bush",
-        "x": 28.5,
-        "y": 69.5,
-        "w": 4.5,
-        "h": 4.5
-      },
-      {
-        "id": "m2_bush_sw",
-        "kind": "bush",
-        "x": 57,
-        "y": 15.799999999999997,
-        "w": 5,
-        "h": 4.2
-      }
-    ],
-    "scenery": [
-      {
-        "id": "m2_road_ns",
-        "kind": "road",
-        "style": "asphalt",
-        "x": 41,
-        "y": 4,
-        "w": 8,
-        "h": 82
-      },
-      {
-        "id": "m2_road_ew",
-        "kind": "road",
-        "style": "asphalt",
-        "x": 4,
-        "y": 41,
-        "w": 82,
-        "h": 8
-      },
-      {
-        "id": "m2_plaza",
-        "kind": "plaza",
-        "style": "urban",
-        "label": "中庭广场",
-        "x": 35,
-        "y": 35,
-        "w": 20,
-        "h": 20
-      },
-      {
-        "id": "m2_nw_hall_floor",
-        "kind": "floor_tile",
-        "style": "urban",
-        "label": "教学楼",
-        "x": 63,
-        "y": 66,
-        "w": 16,
-        "h": 13
-      },
-      {
-        "id": "m2_se_annex_floor",
-        "kind": "floor_wood",
-        "style": "urban",
-        "label": "社团活动室",
-        "x": 12,
-        "y": 13,
-        "w": 15,
-        "h": 13
-      },
-      {
-        "id": "m2_ne_garden",
-        "kind": "flower_bed",
-        "style": "urban",
-        "x": 13,
-        "y": 67,
-        "w": 14,
-        "h": 10
-      }
-    ]
+    "obstacles": [],
+    "bushes": [],
+    "scenery": []
   },
+  "devices": [
+    {
+      "id": "m02_vending",
+      "deviceKind": "landmark_m02_vending_machine",
+      "prefabId": "landmark.m02.vending_machine",
+      "x": 32.4,
+      "y": 9.0,
+      "w": 3.2,
+      "h": 2.4,
+      "interactRadiusM": 3.2
+    }
+  ],
+  "containers": [
+    {
+      "instanceId": "m02_ctr_1",
+      "containerId": "m02_baseball_crate",
+      "x": 75.2,
+      "y": 15.5,
+      "capacityOverride": 5
+    },
+    {
+      "instanceId": "m02_ctr_2",
+      "containerId": "m02_card_desk",
+      "x": 13.0,
+      "y": 10.5,
+      "capacityOverride": 5
+    },
+    {
+      "instanceId": "m02_ctr_3",
+      "containerId": "m02_school_locker",
+      "x": 12.5,
+      "y": 76.0,
+      "capacityOverride": 5
+    },
+    {
+      "instanceId": "m02_ctr_4",
+      "containerId": "m02_trophy_vault",
+      "x": 20.5,
+      "y": 10.5,
+      "capacityOverride": 4
+    }
+  ],
   "itemSpawns": [
     {
       "areaStage": 0,

@@ -1,0 +1,25 @@
+{
+  "atomId": "prop.m26.mesa_2",
+  "name": "峡谷岩壁2",
+  "category": "cover",
+  "worldW": 9.6,
+  "worldH": 5.4,
+  "visual": {
+    "asset": "/assets/walls/prop_m26_canyon_mesa_ledge_v2.png",
+    "layer": "L2",
+    "pxPerM": 64
+  },
+  "physics": {
+    "shape": "rect",
+    "heightClass": "high",
+    "blocksMove": true,
+    "blocksBullets": true,
+    "blocksBlast": true,
+    "w": 8.2,
+    "h": 4.0
+  },
+  "lighting": {
+    "blocksVision": true,
+    "castsShadow": true
+  }
+}

@@ -1,0 +1,25 @@
+{
+  "atomId": "prop.m34.brazier",
+  "name": "苍蓝圣火盆",
+  "category": "cover",
+  "worldW": 3.4,
+  "worldH": 3.4,
+  "visual": {
+    "asset": "/assets/props/prop_m34_blue_flame_brazier.png",
+    "layer": "L2",
+    "pxPerM": 64
+  },
+  "physics": {
+    "shape": "rect",
+    "heightClass": "low",
+    "blocksMove": true,
+    "blocksBullets": false,
+    "blocksBlast": false,
+    "w": 2.6,
+    "h": 2.6
+  },
+  "lighting": {
+    "blocksVision": false,
+    "castsShadow": false
+  }
+}

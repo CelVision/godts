@@ -1,0 +1,19 @@
+{
+  "atomId": "tile.m32.grate_h",
+  "name": "走廊排水格栅(横)",
+  "category": "tile",
+  "worldW": 9.6,
+  "worldH": 2.2,
+  "visual": {
+    "asset": "/assets/props/prop_m32_drain_grate_strip.png",
+    "layer": "L0",
+    "pxPerM": 32
+  },
+  "physics": {
+    "shape": "none"
+  },
+  "lighting": {
+    "blocksVision": false,
+    "castsShadow": false
+  }
+}

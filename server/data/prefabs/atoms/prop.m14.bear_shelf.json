@@ -1,0 +1,25 @@
+{
+  "atomId": "prop.m14.bear_shelf",
+  "name": "书架与大熊玩偶",
+  "category": "furniture",
+  "worldW": 5.4,
+  "worldH": 3.8,
+  "visual": {
+    "asset": "/assets/props/prop_m14_plush_bear_bookshelf.png",
+    "layer": "L2",
+    "pxPerM": 64
+  },
+  "physics": {
+    "shape": "rect",
+    "heightClass": "low",
+    "blocksMove": true,
+    "blocksBullets": false,
+    "blocksBlast": false,
+    "w": 4.6,
+    "h": 2.8
+  },
+  "lighting": {
+    "blocksVision": false,
+    "castsShadow": false
+  }
+}

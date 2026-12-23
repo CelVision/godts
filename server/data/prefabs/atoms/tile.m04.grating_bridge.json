@@ -1,0 +1,19 @@
+{
+  "atomId": "tile.m04.grating_bridge",
+  "name": "索拉里斯栈桥",
+  "category": "tile",
+  "worldW": 22.0,
+  "worldH": 3.8,
+  "visual": {
+    "asset": "/assets/tiles/scenery_m04_grating_bridge.png",
+    "layer": "L0",
+    "pxPerM": 32
+  },
+  "physics": {
+    "shape": "none"
+  },
+  "lighting": {
+    "blocksVision": false,
+    "castsShadow": false
+  }
+}

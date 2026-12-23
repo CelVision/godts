@@ -1,0 +1,15 @@
+{
+  "buildingId": "bld.m21.nw_bunker",
+  "name": "西北地下入口堡",
+  "worldW": 13.5,
+  "worldH": 13.5,
+  "rooms": [
+    {
+      "id": "main",
+      "roomId": "room.m21.nw_bunker_main",
+      "x": 0.0,
+      "y": 0.0,
+      "rotDeg": 0
+    }
+  ]
+}

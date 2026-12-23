@@ -1,0 +1,19 @@
+{
+  "atomId": "prop.m14.desk",
+  "name": "学生课桌椅",
+  "category": "furniture",
+  "worldW": 2.4,
+  "worldH": 2.4,
+  "visual": {
+    "asset": "/assets/props/prop_m14_student_desk_cover.png",
+    "layer": "L2",
+    "pxPerM": 64
+  },
+  "physics": {
+    "shape": "none"
+  },
+  "lighting": {
+    "blocksVision": false,
+    "castsShadow": false
+  }
+}

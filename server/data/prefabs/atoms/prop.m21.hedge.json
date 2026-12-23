@@ -1,0 +1,19 @@
+{
+  "atomId": "prop.m21.hedge",
+  "name": "战术绿化带",
+  "category": "tree",
+  "worldW": 6.6,
+  "worldH": 2.2,
+  "visual": {
+    "asset": "/assets/props/prop_m21_academy_tactical_hedge.png",
+    "layer": "L3",
+    "pxPerM": 64
+  },
+  "physics": {
+    "shape": "none"
+  },
+  "lighting": {
+    "blocksVision": false,
+    "castsShadow": false
+  }
+}

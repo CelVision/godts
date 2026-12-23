@@ -1,0 +1,19 @@
+{
+  "atomId": "prop.m15.shimenawa",
+  "name": "蓝白注连绳门帘",
+  "category": "furniture",
+  "worldW": 16.0,
+  "worldH": 3.6,
+  "visual": {
+    "asset": "/assets/props/prop_m15_shimenawa_banner.png",
+    "layer": "L2",
+    "pxPerM": 64
+  },
+  "physics": {
+    "shape": "none"
+  },
+  "lighting": {
+    "blocksVision": false,
+    "castsShadow": false
+  }
+}

@@ -1,0 +1,3171 @@
+{
+  "version": "dts2d-global-loot-pools-v1",
+  "pools": [
+    {
+      "poolId": "global_stage_0",
+      "scope": "global_random",
+      "tags": [
+        "global"
+      ],
+      "stage": 0,
+      "refreshMode": "initial",
+      "entries": [
+        {
+          "item": {
+            "templateId": "con_hh_eb822e86"
+          },
+          "count": 10
+        },
+        {
+          "item": {
+            "templateId": "con_hh_8317589a"
+          },
+          "count": 10
+        },
+        {
+          "item": {
+            "templateId": "con_hh_c7309198"
+          },
+          "count": 10
+        },
+        {
+          "item": {
+            "templateId": "con_hh_52dbe438"
+          },
+          "count": 30
+        },
+        {
+          "item": {
+            "templateId": "con_hh_b9945fbc"
+          },
+          "count": 10
+        },
+        {
+          "item": {
+            "templateId": "con_hs_c393b92f"
+          },
+          "count": 10
+        },
+        {
+          "item": {
+            "templateId": "con_hh_8d9e99ff"
+          },
+          "count": 3
+        },
+        {
+          "item": {
+            "templateId": "con_hs_aed1763f"
+          },
+          "count": 3
+        },
+        {
+          "item": {
+            "templateId": "con_hh_e8547a1a"
+          },
+          "count": 3
+        },
+        {
+          "item": {
+            "templateId": "con_hs_a83dd5c0"
+          },
+          "count": 3
+        },
+        {
+          "item": {
+            "templateId": "con_hh_a32a5c67"
+          },
+          "count": 5
+        },
+        {
+          "item": {
+            "templateId": "con_hh_9253bbbd"
+          },
+          "count": 5
+        },
+        {
+          "item": {
+            "templateId": "con_hs_6c7a21f3"
+          },
+          "count": 3
+        },
+        {
+          "item": {
+            "templateId": "con_hh_437061d7"
+          },
+          "count": 3
+        },
+        {
+          "item": {
+            "templateId": "con_ph_b76825e8"
+          },
+          "count": 3
+        },
+        {
+          "item": {
+            "templateId": "con_hs_27b6cd78"
+          },
+          "count": 3
+        },
+        {
+          "item": {
+            "templateId": "con_ps_fd980532"
+          },
+          "count": 3
+        },
+        {
+          "item": {
+            "templateId": "con_hh_38d82f8c"
+          },
+          "count": 3
+        },
+        {
+          "item": {
+            "templateId": "con_ph_adaeed69"
+          },
+          "count": 1
+        },
+        {
+          "item": {
+            "templateId": "con_hh_c3eeb37d"
+          },
+          "count": 1
+        },
+        {
+          "item": {
+            "templateId": "con_ph2_45000c22"
+          },
+          "count": 9
+        },
+        {
+          "item": {
+            "templateId": "con_hh_01f98e92"
+          },
+          "count": 3
+        },
+        {
+          "item": {
+            "templateId": "con_hh_07f69fc7"
+          },
+          "count": 3
+        },
+        {
+          "item": {
+            "templateId": "con_hh_9a268cc6"
+          },
+          "count": 3
+        },
+        {
+          "item": {
+            "templateId": "con_pb2_23f288cb"
+          },
+          "count": 3
+        },
+        {
+          "item": {
+            "templateId": "con_hs_3bddc4e1"
+          },
+          "count": 10
+        },
+        {
+          "item": {
+            "templateId": "con_hh_42771142"
+          },
+          "count": 3
+        },
+        {
+          "item": {
+            "templateId": "con_hs_7e74d3a1"
+          },
+          "count": 3
+        },
+        {
+          "item": {
+            "templateId": "con_hh_bb9c8b26"
+          },
+          "count": 3
+        },
+        {
+          "item": {
+            "templateId": "con_hs_5a793c2d"
+          },
+          "count": 3
+        },
+        {
+          "item": {
+            "templateId": "con_ph_dc368a20"
+          },
+          "count": 2
+        },
+        {
+          "item": {
+            "templateId": "con_ps_8ec201c5"
+          },
+          "count": 2
+        },
+        {
+          "item": {
+            "templateId": "con_hb_d4ffc509"
+          },
+          "count": 5
+        },
+        {
+          "item": {
+            "templateId": "con_pb_6cb1f761"
+          },
+          "count": 5
+        },
+        {
+          "item": {
+            "templateId": "con_pb2_55cd9911"
+          },
+          "count": 5
+        },
+        {
+          "item": {
+            "templateId": "con_ps2_7e3fa7e9"
+          },
+          "count": 7
+        },
+        {
+          "item": {
+            "templateId": "con_ph2_ca8b6ffc"
+          },
+          "count": 7
+        },
+        {
+          "item": {
+            "templateId": "con_ps2_c8287fb8"
+          },
+          "count": 5
+        },
+        {
+          "item": {
+            "templateId": "amm_gb_827ba73e"
+          },
+          "count": 10
+        },
+        {
+          "item": {
+            "templateId": "itm_be_129d8df9"
+          },
+          "count": 20
+        },
+        {
+          "item": {
+            "templateId": "itm_y_51e906f6"
+          },
+          "count": 10
+        },
+        {
+          "item": {
+            "templateId": "itm_y_277d6f34"
+          },
+          "count": 10
+        },
+        {
+          "item": {
+            "templateId": "itm_y_29d8eb18"
+          },
+          "count": 10
+        },
+        {
+          "item": {
+            "templateId": "itm_y_5180f759"
+          },
+          "count": 8
+        },
+        {
+          "item": {
+            "templateId": "itm_y_98b71ae7"
+          },
+          "count": 10
+        },
+        {
+          "item": {
+            "templateId": "itm_y_9a72200a"
+          },
+          "count": 10
+        },
+        {
+          "item": {
+            "templateId": "itm_er_f091d091"
+          },
+          "count": 1
+        },
+        {
+          "item": {
+            "templateId": "con_cp_c9e72855"
+          },
+          "count": 50
+        },
+        {
+          "item": {
+            "templateId": "itm_y_d9649d4f"
+          },
+          "count": 50
+        },
+        {
+          "item": {
+            "templateId": "trp_tn_a67f4ff3"
+          },
+          "count": 30
+        },
+        {
+          "item": {
+            "templateId": "trp_to_7bcceeec"
+          },
+          "count": 6
+        },
+        {
+          "item": {
+            "templateId": "trp_tn_5b8d5a24"
+          },
+          "count": 12
+        },
+        {
+          "item": {
+            "templateId": "trp_to_09bcf6c9"
+          },
+          "count": 3
+        },
+        {
+          "item": {
+            "templateId": "trp_tn_3ee3841a"
+          },
+          "count": 8
+        },
+        {
+          "item": {
+            "templateId": "trp_to_928a2962"
+          },
+          "count": 2
+        },
+        {
+          "item": {
+            "templateId": "trp_tn_1c9c1ca9"
+          },
+          "count": 5
+        },
+        {
+          "item": {
+            "templateId": "trp_to_529bafb9"
+          },
+          "count": 1
+        },
+        {
+          "item": {
+            "templateId": "acc_a_6b67cb12"
+          },
+          "count": 5
+        },
+        {
+          "item": {
+            "templateId": "acc_al_5807a3ee"
+          },
+          "count": 2
+        },
+        {
+          "item": {
+            "templateId": "acc_ag_024aee1e"
+          },
+          "count": 2
+        },
+        {
+          "item": {
+            "templateId": "itm_y_41a7f64e"
+          },
+          "count": 12
+        },
+        {
+          "item": {
+            "templateId": "wep_wg_m92f_2019e6c7"
+          },
+          "count": 1
+        },
+        {
+          "item": {
+            "templateId": "wep_wg_p230_9mm_adb4fbb3"
+          },
+          "count": 1
+        },
+        {
+          "item": {
+            "templateId": "wep_wg_701aa251"
+          },
+          "count": 1
+        },
+        {
+          "item": {
+            "templateId": "wep_wg_p_90_02312304"
+          },
+          "count": 1
+        },
+        {
+          "item": {
+            "templateId": "wep_wg_ppk9mm_3e9f708e"
+          },
+          "count": 1
+        },
+        {
+          "item": {
+            "templateId": "wep_wg_38_6759f563"
+          },
+          "count": 1
+        },
+        {
+          "item": {
+            "templateId": "wep_wg_9mm_5f3495fc"
+          },
+          "count": 1
+        },
+        {
+          "item": {
+            "templateId": "wep_wg_p230_9mm_a2c2c427"
+          },
+          "count": 1
+        },
+        {
+          "item": {
+            "templateId": "wep_wg_45_922ff1d5"
+          },
+          "count": 1
+        },
+        {
+          "item": {
+            "templateId": "wep_wg_m10_c3f0c03a"
+          },
+          "count": 1
+        },
+        {
+          "item": {
+            "templateId": "wep_wg_65247123"
+          },
+          "count": 1
+        },
+        {
+          "item": {
+            "templateId": "wep_wp_37fe6faf"
+          },
+          "count": 2
+        },
+        {
+          "item": {
+            "templateId": "wep_wp_27e724e7"
+          },
+          "count": 2
+        },
+        {
+          "item": {
+            "templateId": "wep_wp_3d17cc9c"
+          },
+          "count": 2
+        },
+        {
+          "item": {
+            "templateId": "wep_wp_c4646c16"
+          },
+          "count": 2
+        },
+        {
+          "item": {
+            "templateId": "wep_wp_397e3478"
+          },
+          "count": 2
+        },
+        {
+          "item": {
+            "templateId": "wep_wp_9cc7bd34"
+          },
+          "count": 2
+        },
+        {
+          "item": {
+            "templateId": "wep_wp_551f3a22"
+          },
+          "count": 5
+        },
+        {
+          "item": {
+            "templateId": "wep_wp_4f740be8"
+          },
+          "count": 2
+        },
+        {
+          "item": {
+            "templateId": "wep_wp_bf1cc20d"
+          },
+          "count": 1
+        },
+        {
+          "item": {
+            "templateId": "wep_wp_621acac6"
+          },
+          "count": 1
+        },
+        {
+          "item": {
+            "templateId": "wep_wp_70252e9b"
+          },
+          "count": 2
+        },
+        {
+          "item": {
+            "templateId": "wep_wp_e2001a15"
+          },
+          "count": 1
+        },
+        {
+          "item": {
+            "templateId": "wep_wp_2a2b4b88"
+          },
+          "count": 2
+        },
+        {
+          "item": {
+            "templateId": "wep_wp_e9db9a2e"
+          },
+          "count": 1
+        },
+        {
+          "item": {
+            "templateId": "wep_wp_9195f9d1"
+          },
+          "count": 1
+        },
+        {
+          "item": {
+            "templateId": "wep_wp_c0884d73"
+          },
+          "count": 1
+        },
+        {
+          "item": {
+            "templateId": "wep_wp_d22b3c7a"
+          },
+          "count": 1
+        },
+        {
+          "item": {
+            "templateId": "wep_wp_aa5e236a"
+          },
+          "count": 1
+        },
+        {
+          "item": {
+            "templateId": "wep_wp_eb5d5b37"
+          },
+          "count": 1
+        },
+        {
+          "item": {
+            "templateId": "wep_wp_f211d05e"
+          },
+          "count": 1
+        },
+        {
+          "item": {
+            "templateId": "wep_wp_4279d2fa"
+          },
+          "count": 1
+        },
+        {
+          "item": {
+            "templateId": "wep_wk_hb_08de74fe"
+          },
+          "count": 1
+        },
+        {
+          "item": {
+            "templateId": "wep_wk_2h_35fd3846"
+          },
+          "count": 1
+        },
+        {
+          "item": {
+            "templateId": "wep_wk_71242c1d"
+          },
+          "count": 1
+        },
+        {
+          "item": {
+            "templateId": "wep_wk_22bd98c3"
+          },
+          "count": 1
+        },
+        {
+          "item": {
+            "templateId": "wep_wk_6c09c33c",
+            "stack": 12
+          },
+          "count": 1
+        },
+        {
+          "item": {
+            "templateId": "wep_wk_29f09063"
+          },
+          "count": 1
+        },
+        {
+          "item": {
+            "templateId": "wep_wk_67771f24"
+          },
+          "count": 1
+        },
+        {
+          "item": {
+            "templateId": "wep_wk_bf51090e"
+          },
+          "count": 1
+        },
+        {
+          "item": {
+            "templateId": "wep_wk_75c06395"
+          },
+          "count": 1
+        },
+        {
+          "item": {
+            "templateId": "wep_wk_8b01d01c"
+          },
+          "count": 1
+        },
+        {
+          "item": {
+            "templateId": "wep_wk_ea26b10e"
+          },
+          "count": 1
+        },
+        {
+          "item": {
+            "templateId": "wep_wk_705801c1"
+          },
+          "count": 1
+        },
+        {
+          "item": {
+            "templateId": "wep_wk_d9426340"
+          },
+          "count": 1
+        },
+        {
+          "item": {
+            "templateId": "wep_wk_f261159b"
+          },
+          "count": 1
+        },
+        {
+          "item": {
+            "templateId": "wep_wk_b989c47f"
+          },
+          "count": 1
+        },
+        {
+          "item": {
+            "templateId": "wep_wk_8b4d55c7"
+          },
+          "count": 1
+        },
+        {
+          "item": {
+            "templateId": "wep_wk_9ed29ee4"
+          },
+          "count": 1
+        },
+        {
+          "item": {
+            "templateId": "wep_wk_2f97ea80"
+          },
+          "count": 1
+        },
+        {
+          "item": {
+            "templateId": "wep_wk_219a0f35"
+          },
+          "count": 1
+        },
+        {
+          "item": {
+            "templateId": "wep_wk_26c3b6a3"
+          },
+          "count": 1
+        },
+        {
+          "item": {
+            "templateId": "wep_wk_d28fb8dd"
+          },
+          "count": 1
+        },
+        {
+          "item": {
+            "templateId": "wep_wk_72c3be02"
+          },
+          "count": 1
+        },
+        {
+          "item": {
+            "templateId": "wep_wk_aaf3dc73"
+          },
+          "count": 1
+        },
+        {
+          "item": {
+            "templateId": "wep_wk_2d9bcb53"
+          },
+          "count": 1
+        },
+        {
+          "item": {
+            "templateId": "wep_wk_1d8e789f"
+          },
+          "count": 1
+        },
+        {
+          "item": {
+            "templateId": "wep_wk_790fa54e"
+          },
+          "count": 1
+        },
+        {
+          "item": {
+            "templateId": "wep_wk_53826919"
+          },
+          "count": 1
+        },
+        {
+          "item": {
+            "templateId": "wep_wk_cb3b277f"
+          },
+          "count": 1
+        },
+        {
+          "item": {
+            "templateId": "wep_wk_e4483ed0"
+          },
+          "count": 1
+        },
+        {
+          "item": {
+            "templateId": "wep_wk_5a71552a"
+          },
+          "count": 1
+        },
+        {
+          "item": {
+            "templateId": "wep_wk_7f93d349"
+          },
+          "count": 1
+        },
+        {
+          "item": {
+            "templateId": "wep_wk_16d43c82"
+          },
+          "count": 1
+        },
+        {
+          "item": {
+            "templateId": "wep_wk_fbad01f3"
+          },
+          "count": 1
+        },
+        {
+          "item": {
+            "templateId": "wep_wk_e4b4180e"
+          },
+          "count": 1
+        },
+        {
+          "item": {
+            "templateId": "wep_wk_bf003b29"
+          },
+          "count": 1
+        },
+        {
+          "item": {
+            "templateId": "wep_wk_e527b23b"
+          },
+          "count": 1
+        },
+        {
+          "item": {
+            "templateId": "wep_wk_891e3d9d"
+          },
+          "count": 1
+        },
+        {
+          "item": {
+            "templateId": "wep_wk_a5c874f8"
+          },
+          "count": 1
+        },
+        {
+          "item": {
+            "templateId": "wep_wk_ab8e31bc"
+          },
+          "count": 1
+        },
+        {
+          "item": {
+            "templateId": "wep_wk_2fcc681a"
+          },
+          "count": 1
+        },
+        {
+          "item": {
+            "templateId": "wep_wk_7b4ef25e"
+          },
+          "count": 1
+        },
+        {
+          "item": {
+            "templateId": "wep_wk_bdfe12d7"
+          },
+          "count": 1
+        },
+        {
+          "item": {
+            "templateId": "wep_wk_a398715b"
+          },
+          "count": 1
+        },
+        {
+          "item": {
+            "templateId": "wep_wk_11df072d"
+          },
+          "count": 1
+        },
+        {
+          "item": {
+            "templateId": "wep_wk_7f790d4a"
+          },
+          "count": 1
+        },
+        {
+          "item": {
+            "templateId": "wep_wk_33e9c5ca"
+          },
+          "count": 1
+        },
+        {
+          "item": {
+            "templateId": "wep_wk_6082b8e3"
+          },
+          "count": 1
+        },
+        {
+          "item": {
+            "templateId": "wep_wk_1dd827e1"
+          },
+          "count": 1
+        },
+        {
+          "item": {
+            "templateId": "wep_wk_a246e43d"
+          },
+          "count": 1
+        },
+        {
+          "item": {
+            "templateId": "wep_wc_545a9c50"
+          },
+          "count": 3
+        },
+        {
+          "item": {
+            "templateId": "wep_wc_cbcc7b6f"
+          },
+          "count": 5
+        },
+        {
+          "item": {
+            "templateId": "wep_wc_95450b39"
+          },
+          "count": 5
+        },
+        {
+          "item": {
+            "templateId": "wep_wc_545a9c50"
+          },
+          "count": 5
+        },
+        {
+          "item": {
+            "templateId": "wep_wc_2ff5ffcf"
+          },
+          "count": 5
+        },
+        {
+          "item": {
+            "templateId": "wep_wc_aed6b004"
+          },
+          "count": 5
+        },
+        {
+          "item": {
+            "templateId": "wep_wc_7cfdd358"
+          },
+          "count": 5
+        },
+        {
+          "item": {
+            "templateId": "wep_wc_0aaaaab8"
+          },
+          "count": 5
+        },
+        {
+          "item": {
+            "templateId": "wep_wc_172ef4d4"
+          },
+          "count": 3
+        },
+        {
+          "item": {
+            "templateId": "wep_wc_06fa8cc4"
+          },
+          "count": 3
+        },
+        {
+          "item": {
+            "templateId": "wep_wc_155499b6"
+          },
+          "count": 4
+        },
+        {
+          "item": {
+            "templateId": "wep_wc_49227258"
+          },
+          "count": 2
+        },
+        {
+          "item": {
+            "templateId": "wep_wc_56_d18258e6"
+          },
+          "count": 2
+        },
+        {
+          "item": {
+            "templateId": "wep_wc_13_170af014"
+          },
+          "count": 7
+        },
+        {
+          "item": {
+            "templateId": "wep_wc_99_051c0394"
+          },
+          "count": 6
+        },
+        {
+          "item": {
+            "templateId": "wep_wc_2f2dd812"
+          },
+          "count": 8
+        },
+        {
+          "item": {
+            "templateId": "wep_wc_56383b87"
+          },
+          "count": 9
+        },
+        {
+          "item": {
+            "templateId": "wep_wd_7989bf6e",
+            "stack": 32
+          },
+          "count": 7
+        },
+        {
+          "item": {
+            "templateId": "wep_wd_5a2d264a"
+          },
+          "count": 7
+        },
+        {
+          "item": {
+            "templateId": "wep_wd_f14fbda9",
+            "stack": 40
+          },
+          "count": 7
+        },
+        {
+          "item": {
+            "templateId": "wep_wd_a7512b6e"
+          },
+          "count": 9
+        },
+        {
+          "item": {
+            "templateId": "wep_wd_25ef6e94"
+          },
+          "count": 9
+        },
+        {
+          "item": {
+            "templateId": "wep_wd_bb0fbd11"
+          },
+          "count": 9
+        },
+        {
+          "item": {
+            "templateId": "wep_wd_9e364d38"
+          },
+          "count": 6
+        },
+        {
+          "item": {
+            "templateId": "wep_wd_c4_98cf1bbc"
+          },
+          "count": 6
+        },
+        {
+          "item": {
+            "templateId": "wep_wd_9c8b0d72"
+          },
+          "count": 6
+        },
+        {
+          "item": {
+            "templateId": "wep_wf_3d91bd93"
+          },
+          "count": 2
+        },
+        {
+          "item": {
+            "templateId": "arm_db_5c5674ef"
+          },
+          "count": 1
+        },
+        {
+          "item": {
+            "templateId": "arm_db_459fa7db"
+          },
+          "count": 1
+        },
+        {
+          "item": {
+            "templateId": "arm_db_f6d54166"
+          },
+          "count": 1
+        },
+        {
+          "item": {
+            "templateId": "arm_db_6a71d340"
+          },
+          "count": 1
+        },
+        {
+          "item": {
+            "templateId": "arm_db_ac912c00"
+          },
+          "count": 1
+        },
+        {
+          "item": {
+            "templateId": "arm_db_b80dc714"
+          },
+          "count": 8
+        },
+        {
+          "item": {
+            "templateId": "arm_db_8f9b089a"
+          },
+          "count": 8
+        },
+        {
+          "item": {
+            "templateId": "arm_db_8dc26cd8"
+          },
+          "count": 8
+        },
+        {
+          "item": {
+            "templateId": "arm_db_40ea3f48"
+          },
+          "count": 8
+        },
+        {
+          "item": {
+            "templateId": "arm_db_sm_2311a5c7"
+          },
+          "count": 8
+        },
+        {
+          "item": {
+            "templateId": "arm_db_0c1a8018"
+          },
+          "count": 5
+        },
+        {
+          "item": {
+            "templateId": "arm_db_b767a2ad"
+          },
+          "count": 2
+        },
+        {
+          "item": {
+            "templateId": "arm_db_a2287fbf"
+          },
+          "count": 2
+        },
+        {
+          "item": {
+            "templateId": "arm_db_6105318a"
+          },
+          "count": 2
+        },
+        {
+          "item": {
+            "templateId": "arm_db_691e78d0"
+          },
+          "count": 2
+        },
+        {
+          "item": {
+            "templateId": "arm_db_at_4af2cf4b"
+          },
+          "count": 2
+        },
+        {
+          "item": {
+            "templateId": "arm_dh_05998d65"
+          },
+          "count": 5
+        },
+        {
+          "item": {
+            "templateId": "arm_dh_9a08ba34"
+          },
+          "count": 5
+        },
+        {
+          "item": {
+            "templateId": "arm_dh_a418eb67"
+          },
+          "count": 5
+        },
+        {
+          "item": {
+            "templateId": "arm_dh_687e481c"
+          },
+          "count": 5
+        },
+        {
+          "item": {
+            "templateId": "arm_dh_dc_0e25d997"
+          },
+          "count": 5
+        },
+        {
+          "item": {
+            "templateId": "arm_dh_45780d58"
+          },
+          "count": 5
+        },
+        {
+          "item": {
+            "templateId": "arm_dh_39db441d"
+          },
+          "count": 5
+        },
+        {
+          "item": {
+            "templateId": "arm_da_15c73b8d"
+          },
+          "count": 10
+        },
+        {
+          "item": {
+            "templateId": "arm_da_ce8bb3a8"
+          },
+          "count": 10
+        },
+        {
+          "item": {
+            "templateId": "arm_da_ab61fc43"
+          },
+          "count": 5
+        },
+        {
+          "item": {
+            "templateId": "arm_da_e1c83dbb"
+          },
+          "count": 5
+        },
+        {
+          "item": {
+            "templateId": "arm_da_9831cc0b"
+          },
+          "count": 5
+        },
+        {
+          "item": {
+            "templateId": "arm_da_ab16ae93"
+          },
+          "count": 3
+        },
+        {
+          "item": {
+            "templateId": "arm_da_5edbf557"
+          },
+          "count": 3
+        },
+        {
+          "item": {
+            "templateId": "arm_df_195c06e3"
+          },
+          "count": 12
+        },
+        {
+          "item": {
+            "templateId": "arm_df_bbcbb444"
+          },
+          "count": 5
+        },
+        {
+          "item": {
+            "templateId": "arm_df_da6ea6d4"
+          },
+          "count": 5
+        },
+        {
+          "item": {
+            "templateId": "arm_df_84926fd9"
+          },
+          "count": 5
+        },
+        {
+          "item": {
+            "templateId": "arm_df_f2ac5a80"
+          },
+          "count": 5
+        },
+        {
+          "item": {
+            "templateId": "arm_df_fef5b5f9"
+          },
+          "count": 3
+        },
+        {
+          "item": {
+            "templateId": "arm_df_12208ea6"
+          },
+          "count": 3
+        },
+        {
+          "item": {
+            "templateId": "arm_db_e86293b6"
+          },
+          "count": 2
+        },
+        {
+          "item": {
+            "templateId": "arm_db_miku_95771ec4"
+          },
+          "count": 5
+        },
+        {
+          "item": {
+            "templateId": "con_hb_d8981b43"
+          },
+          "count": 20
+        },
+        {
+          "item": {
+            "templateId": "con_pb_072348a0"
+          },
+          "count": 20
+        },
+        {
+          "item": {
+            "templateId": "con_hb_5b8e681a"
+          },
+          "count": 7
+        },
+        {
+          "item": {
+            "templateId": "con_pb_1ed0cd61"
+          },
+          "count": 7
+        },
+        {
+          "item": {
+            "templateId": "con_hb_b3b7333f"
+          },
+          "count": 10
+        },
+        {
+          "item": {
+            "templateId": "con_pb2_f79c5f12"
+          },
+          "count": 30
+        },
+        {
+          "item": {
+            "templateId": "con_hb_044dc71e"
+          },
+          "count": 20
+        },
+        {
+          "item": {
+            "templateId": "con_pb2_d308b3c9"
+          },
+          "count": 40
+        },
+        {
+          "item": {
+            "templateId": "arm_da_07b7f49b"
+          },
+          "count": 50
+        },
+        {
+          "item": {
+            "templateId": "acc_a_8cee1002"
+          },
+          "count": 1
+        },
+        {
+          "item": {
+            "templateId": "wep_wg_e005b0c6"
+          },
+          "count": 1
+        },
+        {
+          "item": {
+            "templateId": "con_pb_3e319c07"
+          },
+          "count": 23
+        },
+        {
+          "item": {
+            "templateId": "con_hb_feb9cf3b"
+          },
+          "count": 2
+        },
+        {
+          "item": {
+            "templateId": "wep_wd_8da2d55d"
+          },
+          "count": 1
+        },
+        {
+          "item": {
+            "templateId": "wep_wc_sgl_cd_a6b4177c"
+          },
+          "count": 3
+        },
+        {
+          "item": {
+            "templateId": "wep_wp_boy_d56cae02"
+          },
+          "count": 3
+        },
+        {
+          "item": {
+            "templateId": "wep_wp_fb34833b"
+          },
+          "count": 3
+        },
+        {
+          "item": {
+            "templateId": "wep_wk_b0e71745"
+          },
+          "count": 3
+        },
+        {
+          "item": {
+            "templateId": "arm_dh_4a663ddc"
+          },
+          "count": 2
+        },
+        {
+          "item": {
+            "templateId": "arm_dh_8e3d6407"
+          },
+          "count": 2
+        },
+        {
+          "item": {
+            "templateId": "arm_df_e5d0f0fb"
+          },
+          "count": 2
+        },
+        {
+          "item": {
+            "templateId": "arm_db_miku_b86e3a20"
+          },
+          "count": 2
+        },
+        {
+          "item": {
+            "templateId": "wep_wg_98dcfec0"
+          },
+          "count": 2
+        },
+        {
+          "item": {
+            "templateId": "wep_wp_miku_62b08f72"
+          },
+          "count": 5
+        },
+        {
+          "item": {
+            "templateId": "arm_dh_a6fb378b"
+          },
+          "count": 1
+        },
+        {
+          "item": {
+            "templateId": "arm_db_9d13608c"
+          },
+          "count": 1
+        },
+        {
+          "item": {
+            "templateId": "arm_da_b4858127"
+          },
+          "count": 1
+        },
+        {
+          "item": {
+            "templateId": "arm_df_bbcdb069"
+          },
+          "count": 1
+        },
+        {
+          "item": {
+            "templateId": "wep_wc_4035a270"
+          },
+          "count": 1
+        },
+        {
+          "item": {
+            "templateId": "wep_wd_65797d65"
+          },
+          "count": 1
+        },
+        {
+          "item": {
+            "templateId": "wep_wp_5ab08385"
+          },
+          "count": 1
+        },
+        {
+          "item": {
+            "templateId": "wep_wk_5d2c0d82"
+          },
+          "count": 1
+        },
+        {
+          "item": {
+            "templateId": "wep_wg_9542ac12"
+          },
+          "count": 1
+        },
+        {
+          "item": {
+            "templateId": "wep_wf_0426ba6c"
+          },
+          "count": 1
+        },
+        {
+          "item": {
+            "templateId": "acc_a_98f8a26d"
+          },
+          "count": 1
+        },
+        {
+          "item": {
+            "templateId": "itm_ee_pc_176bc1a8"
+          },
+          "count": 3
+        },
+        {
+          "item": {
+            "templateId": "itm_x_ae7f2d9a"
+          },
+          "count": 25
+        },
+        {
+          "item": {
+            "templateId": "itm_x_47a34f53"
+          },
+          "count": 25
+        },
+        {
+          "item": {
+            "templateId": "itm_x_45ffd2a9"
+          },
+          "count": 25
+        },
+        {
+          "item": {
+            "templateId": "itm_x_0c52c115"
+          },
+          "count": 25
+        },
+        {
+          "item": {
+            "templateId": "itm_x_04264280"
+          },
+          "count": 25
+        },
+        {
+          "item": {
+            "templateId": "itm_x_7bbece74"
+          },
+          "count": 25
+        },
+        {
+          "item": {
+            "templateId": "itm_x_02246efb"
+          },
+          "count": 25
+        },
+        {
+          "item": {
+            "templateId": "itm_x_55c79c47"
+          },
+          "count": 20
+        },
+        {
+          "item": {
+            "templateId": "itm_x_36b80c46"
+          },
+          "count": 20
+        },
+        {
+          "item": {
+            "templateId": "wep_wp_87747154"
+          },
+          "count": 1
+        },
+        {
+          "item": {
+            "templateId": "con_hb_8c17d730"
+          },
+          "count": 5
+        },
+        {
+          "item": {
+            "templateId": "con_pb_f5fe7d1c"
+          },
+          "count": 15
+        },
+        {
+          "item": {
+            "templateId": "wep_wc_cd_6c82e280"
+          },
+          "count": 5
+        },
+        {
+          "item": {
+            "templateId": "wep_wc_cd_92e78cce"
+          },
+          "count": 5
+        },
+        {
+          "item": {
+            "templateId": "con_hb_0c21f424"
+          },
+          "count": 42
+        },
+        {
+          "item": {
+            "templateId": "con_hb_cc7d5197"
+          },
+          "count": 42
+        },
+        {
+          "item": {
+            "templateId": "con_hb_a8156a48"
+          },
+          "count": 42
+        },
+        {
+          "item": {
+            "templateId": "con_hb_e9573268"
+          },
+          "count": 42
+        },
+        {
+          "item": {
+            "templateId": "con_hb_6a1fbe39"
+          },
+          "count": 42
+        },
+        {
+          "item": {
+            "templateId": "con_hb_0e44a9c0"
+          },
+          "count": 42
+        },
+        {
+          "item": {
+            "templateId": "con_hb_e92c0cf6"
+          },
+          "count": 42
+        },
+        {
+          "item": {
+            "templateId": "con_hb_6a9d19e1"
+          },
+          "count": 42
+        },
+        {
+          "item": {
+            "templateId": "con_pb2_c94979be"
+          },
+          "count": 6
+        },
+        {
+          "item": {
+            "templateId": "con_pb_c5a74beb"
+          },
+          "count": 6
+        },
+        {
+          "item": {
+            "templateId": "con_pb2_485dece7"
+          },
+          "count": 6
+        },
+        {
+          "item": {
+            "templateId": "con_pb_751c5691"
+          },
+          "count": 6
+        },
+        {
+          "item": {
+            "templateId": "con_pb2_cf83d9fd"
+          },
+          "count": 6
+        },
+        {
+          "item": {
+            "templateId": "con_pb2_72c2a73c"
+          },
+          "count": 6
+        },
+        {
+          "item": {
+            "templateId": "con_pb_19f129fa"
+          },
+          "count": 6
+        },
+        {
+          "item": {
+            "templateId": "con_pb_ad9bf0cb"
+          },
+          "count": 6
+        },
+        {
+          "item": {
+            "templateId": "wep_wc_eef8893d"
+          },
+          "count": 40
+        },
+        {
+          "item": {
+            "templateId": "con_hb_ad3d42bd"
+          },
+          "count": 40
+        },
+        {
+          "item": {
+            "templateId": "wep_wc_483625fe"
+          },
+          "count": 3
+        },
+        {
+          "item": {
+            "templateId": "wep_wk_c5e81010"
+          },
+          "count": 3
+        },
+        {
+          "item": {
+            "templateId": "wep_wp_836a3508"
+          },
+          "count": 3
+        },
+        {
+          "item": {
+            "templateId": "wep_wd_fcf98aa0"
+          },
+          "count": 3
+        },
+        {
+          "item": {
+            "templateId": "wep_wg_a46c3360"
+          },
+          "count": 3
+        },
+        {
+          "item": {
+            "templateId": "wep_wf_4a873be2"
+          },
+          "count": 3
+        },
+        {
+          "item": {
+            "templateId": "arm_db_e1090a82"
+          },
+          "count": 5
+        },
+        {
+          "item": {
+            "templateId": "arm_dh_62d5cd1b"
+          },
+          "count": 5
+        },
+        {
+          "item": {
+            "templateId": "arm_da_8b9a7963"
+          },
+          "count": 5
+        },
+        {
+          "item": {
+            "templateId": "arm_df_ba74d116"
+          },
+          "count": 5
+        },
+        {
+          "item": {
+            "templateId": "acc_a_59b9f93c"
+          },
+          "count": 5
+        },
+        {
+          "item": {
+            "templateId": "con_hb_33f48522"
+          },
+          "count": 5
+        },
+        {
+          "item": {
+            "templateId": "con_pb_3c3a2f52"
+          },
+          "count": 5
+        },
+        {
+          "item": {
+            "templateId": "itm_vv_br_8cd7fae4"
+          },
+          "count": 5
+        },
+        {
+          "item": {
+            "templateId": "itm_vp_fabd4260"
+          },
+          "count": 5
+        },
+        {
+          "item": {
+            "templateId": "itm_vk_5b2c8f9e"
+          },
+          "count": 5
+        },
+        {
+          "item": {
+            "templateId": "itm_vg_9402f28d"
+          },
+          "count": 5
+        },
+        {
+          "item": {
+            "templateId": "itm_vc_9d633927"
+          },
+          "count": 5
+        },
+        {
+          "item": {
+            "templateId": "itm_vd_25170639"
+          },
+          "count": 5
+        },
+        {
+          "item": {
+            "templateId": "itm_vf_7b24471e"
+          },
+          "count": 5
+        },
+        {
+          "item": {
+            "templateId": "itm_vv_acfun_54f8ecab"
+          },
+          "count": 5
+        },
+        {
+          "item": {
+            "templateId": "itm_vp_0ea7d9fb"
+          },
+          "count": 5
+        },
+        {
+          "item": {
+            "templateId": "itm_vk_d64ae797"
+          },
+          "count": 5
+        },
+        {
+          "item": {
+            "templateId": "itm_vg_7d22fad9"
+          },
+          "count": 5
+        },
+        {
+          "item": {
+            "templateId": "itm_vc_e807d1b1"
+          },
+          "count": 5
+        },
+        {
+          "item": {
+            "templateId": "itm_vd_w_b6511876"
+          },
+          "count": 5
+        },
+        {
+          "item": {
+            "templateId": "con_ma_6a2eaf0a"
+          },
+          "count": 5
+        },
+        {
+          "item": {
+            "templateId": "con_md_e4cdb935"
+          },
+          "count": 5
+        },
+        {
+          "item": {
+            "templateId": "con_me_7e84d1e7"
+          },
+          "count": 5
+        },
+        {
+          "item": {
+            "templateId": "con_mv_d20a73ce"
+          },
+          "count": 5
+        },
+        {
+          "item": {
+            "templateId": "con_mh_5d3463ad"
+          },
+          "count": 5
+        },
+        {
+          "item": {
+            "templateId": "con_ms_dda8ea87"
+          },
+          "count": 5
+        },
+        {
+          "item": {
+            "templateId": "con_md_6904cad8"
+          },
+          "count": 5
+        },
+        {
+          "item": {
+            "templateId": "con_me_caa1b0a6"
+          },
+          "count": 5
+        },
+        {
+          "item": {
+            "templateId": "con_mv_16c4a3f9"
+          },
+          "count": 5
+        },
+        {
+          "item": {
+            "templateId": "con_mh_24f1ee4e"
+          },
+          "count": 5
+        },
+        {
+          "item": {
+            "templateId": "con_ms_s2_e0a27fb6"
+          },
+          "count": 5
+        },
+        {
+          "item": {
+            "templateId": "itm_y_a_83358ab1"
+          },
+          "count": 3
+        },
+        {
+          "item": {
+            "templateId": "itm_y_b_c74df2db"
+          },
+          "count": 3
+        },
+        {
+          "item": {
+            "templateId": "itm_y_c_1d30b50d"
+          },
+          "count": 3
+        },
+        {
+          "item": {
+            "templateId": "itm_y_d_1bdaf1eb"
+          },
+          "count": 3
+        },
+        {
+          "item": {
+            "templateId": "itm_y_e_2c7c71c2"
+          },
+          "count": 10
+        },
+        {
+          "item": {
+            "templateId": "itm_y_f_e2e4d463"
+          },
+          "count": 3
+        },
+        {
+          "item": {
+            "templateId": "itm_y_g_422e1c47"
+          },
+          "count": 3
+        },
+        {
+          "item": {
+            "templateId": "itm_y_h_2846ce60"
+          },
+          "count": 3
+        },
+        {
+          "item": {
+            "templateId": "itm_y_i_82be086f"
+          },
+          "count": 3
+        },
+        {
+          "item": {
+            "templateId": "itm_y_j_ab99bc5f"
+          },
+          "count": 3
+        },
+        {
+          "item": {
+            "templateId": "itm_y_k_9b6b2b4a"
+          },
+          "count": 10
+        },
+        {
+          "item": {
+            "templateId": "itm_y_l_91acc292"
+          },
+          "count": 3
+        },
+        {
+          "item": {
+            "templateId": "itm_y_m_2eb7a770"
+          },
+          "count": 3
+        },
+        {
+          "item": {
+            "templateId": "itm_y_n_bc247432"
+          },
+          "count": 3
+        },
+        {
+          "item": {
+            "templateId": "itm_y_o_e3b054a0"
+          },
+          "count": 3
+        },
+        {
+          "item": {
+            "templateId": "itm_y_p_8529cb7c"
+          },
+          "count": 3
+        },
+        {
+          "item": {
+            "templateId": "itm_y_q_158a30e2"
+          },
+          "count": 3
+        },
+        {
+          "item": {
+            "templateId": "itm_y_r_a4c3975c"
+          },
+          "count": 3
+        },
+        {
+          "item": {
+            "templateId": "itm_y_s_764ad4b9"
+          },
+          "count": 20
+        },
+        {
+          "item": {
+            "templateId": "itm_y_t_22ceccbd"
+          },
+          "count": 20
+        },
+        {
+          "item": {
+            "templateId": "itm_y_u_f3e1968c"
+          },
+          "count": 3
+        },
+        {
+          "item": {
+            "templateId": "itm_vp_bc73cd93"
+          },
+          "count": 10
+        },
+        {
+          "item": {
+            "templateId": "itm_vk_408ed290"
+          },
+          "count": 10
+        },
+        {
+          "item": {
+            "templateId": "itm_vg_a27a1d98"
+          },
+          "count": 10
+        },
+        {
+          "item": {
+            "templateId": "itm_vc_71eeab98"
+          },
+          "count": 10
+        },
+        {
+          "item": {
+            "templateId": "itm_vd_5061f292"
+          },
+          "count": 10
+        },
+        {
+          "item": {
+            "templateId": "itm_vf_086da4e0"
+          },
+          "count": 10
+        },
+        {
+          "item": {
+            "templateId": "arm_da_29a8825e"
+          },
+          "count": 2
+        },
+        {
+          "item": {
+            "templateId": "wep_wp_ca8b1767"
+          },
+          "count": 1
+        },
+        {
+          "item": {
+            "templateId": "wep_wk_5a18ffb4"
+          },
+          "count": 1
+        },
+        {
+          "item": {
+            "templateId": "wep_wg_c2ca3875"
+          },
+          "count": 1
+        },
+        {
+          "item": {
+            "templateId": "wep_wc_d2277892"
+          },
+          "count": 1
+        },
+        {
+          "item": {
+            "templateId": "wep_wd_d05a49c5"
+          },
+          "count": 1
+        },
+        {
+          "item": {
+            "templateId": "wep_wf_dfea5008"
+          },
+          "count": 1
+        },
+        {
+          "item": {
+            "templateId": "wep_wg_f734da96"
+          },
+          "count": 3
+        },
+        {
+          "item": {
+            "templateId": "wep_wc_3063c0ce"
+          },
+          "count": 15
+        },
+        {
+          "item": {
+            "templateId": "wep_wd_4730a06c"
+          },
+          "count": 10
+        },
+        {
+          "item": {
+            "templateId": "amm_gbr_36eadc73"
+          },
+          "count": 5
+        },
+        {
+          "item": {
+            "templateId": "amm_gbi_61f25f92"
+          },
+          "count": 5
+        },
+        {
+          "item": {
+            "templateId": "amm_gbe_552b3a42"
+          },
+          "count": 5
+        },
+        {
+          "item": {
+            "templateId": "arm_dh_0a442bca"
+          },
+          "count": 10
+        },
+        {
+          "item": {
+            "templateId": "arm_db_e62597df"
+          },
+          "count": 4
+        },
+        {
+          "item": {
+            "templateId": "arm_db_bed2f345"
+          },
+          "count": 2
+        },
+        {
+          "item": {
+            "templateId": "arm_dh_2b9aef62"
+          },
+          "count": 5
+        },
+        {
+          "item": {
+            "templateId": "acc_a_02d9479f"
+          },
+          "count": 2
+        },
+        {
+          "item": {
+            "templateId": "acc_a_4e2c1833"
+          },
+          "count": 2
+        },
+        {
+          "item": {
+            "templateId": "acc_a_ed626e70"
+          },
+          "count": 1
+        },
+        {
+          "item": {
+            "templateId": "acc_a_dee736c7"
+          },
+          "count": 2
+        },
+        {
+          "item": {
+            "templateId": "acc_a_ac14cf66"
+          },
+          "count": 2
+        },
+        {
+          "item": {
+            "templateId": "acc_a_bba3e97f"
+          },
+          "count": 1
+        },
+        {
+          "item": {
+            "templateId": "wep_wf_0880a6eb"
+          },
+          "count": 5
+        },
+        {
+          "item": {
+            "templateId": "wep_wf_09c2bd88"
+          },
+          "count": 3
+        },
+        {
+          "item": {
+            "templateId": "wep_wf_2f3fdaaa"
+          },
+          "count": 3
+        },
+        {
+          "item": {
+            "templateId": "con_cw_c2d594e7"
+          },
+          "count": 50
+        },
+        {
+          "item": {
+            "templateId": "arm_db_2e8d3d19"
+          },
+          "count": 3
+        },
+        {
+          "item": {
+            "templateId": "itm_x_3c1eca1f"
+          },
+          "count": 20
+        },
+        {
+          "item": {
+            "templateId": "arm_dh_e9920bba"
+          },
+          "count": 1
+        },
+        {
+          "item": {
+            "templateId": "arm_df_334221a8"
+          },
+          "count": 1
+        },
+        {
+          "item": {
+            "templateId": "wep_wd_abd731fb"
+          },
+          "count": 3
+        },
+        {
+          "item": {
+            "templateId": "itm_vp_1f2a8d42"
+          },
+          "count": 1
+        },
+        {
+          "item": {
+            "templateId": "wep_wc_c48a80ae"
+          },
+          "count": 4
+        },
+        {
+          "item": {
+            "templateId": "wep_wd_e021bdbe"
+          },
+          "count": 4
+        },
+        {
+          "item": {
+            "templateId": "wep_wp_e164442e"
+          },
+          "count": 4
+        },
+        {
+          "item": {
+            "templateId": "wep_wf_120b6abe"
+          },
+          "count": 1
+        },
+        {
+          "item": {
+            "templateId": "wep_wc_af28680a"
+          },
+          "count": 1
+        },
+        {
+          "item": {
+            "templateId": "con_hb_7f6b3f5c"
+          },
+          "count": 1
+        },
+        {
+          "item": {
+            "templateId": "itm_z_3d98af84"
+          },
+          "count": 2
+        },
+        {
+          "item": {
+            "templateId": "con_pb2_1404f49e"
+          },
+          "count": 5
+        },
+        {
+          "item": {
+            "templateId": "wep_wp_5e4354a6"
+          },
+          "count": 2
+        },
+        {
+          "item": {
+            "templateId": "itm_p_9903525a"
+          },
+          "count": 5
+        },
+        {
+          "item": {
+            "templateId": "con_hb_c0a93787"
+          },
+          "count": 15
+        },
+        {
+          "item": {
+            "templateId": "wep_wp_4a4b0ce2"
+          },
+          "count": 20
+        },
+        {
+          "item": {
+            "templateId": "con_hs_fed22213"
+          },
+          "count": 50
+        },
+        {
+          "item": {
+            "templateId": "con_hb_a41f88a7"
+          },
+          "count": 15
+        },
+        {
+          "item": {
+            "templateId": "wep_wk_1f2264b9"
+          },
+          "count": 5
+        },
+        {
+          "item": {
+            "templateId": "wep_wp_22454fad"
+          },
+          "count": 5
+        },
+        {
+          "item": {
+            "templateId": "acc_a_f2a25934"
+          },
+          "count": 5
+        },
+        {
+          "item": {
+            "templateId": "con_hm_aaae14ca"
+          },
+          "count": 10
+        },
+        {
+          "item": {
+            "templateId": "con_ht_9e6fe014"
+          },
+          "count": 10
+        },
+        {
+          "item": {
+            "templateId": "con_hm_a719b097"
+          },
+          "count": 20
+        },
+        {
+          "item": {
+            "templateId": "con_ht_v_56cd1ef1"
+          },
+          "count": 10
+        },
+        {
+          "item": {
+            "templateId": "con_hm_13bbe6dd"
+          },
+          "count": 5
+        },
+        {
+          "item": {
+            "templateId": "con_ht_9bf647f9"
+          },
+          "count": 5
+        },
+        {
+          "item": {
+            "templateId": "con_hm_53757e44"
+          },
+          "count": 5
+        },
+        {
+          "item": {
+            "templateId": "con_ht_f36cdfeb"
+          },
+          "count": 5
+        },
+        {
+          "item": {
+            "templateId": "acc_ss_alicemagic_798ed0eb"
+          },
+          "count": 7
+        },
+        {
+          "item": {
+            "templateId": "acc_ss_crow_song_1a629511"
+          },
+          "count": 7
+        }
+      ]
+    },
+    {
+      "poolId": "global_stage_1",
+      "scope": "global_random",
+      "tags": [
+        "global"
+      ],
+      "stage": 1,
+      "refreshMode": "restock",
+      "entries": [
+        {
+          "item": {
+            "templateId": "wep_wc_86f90aed"
+          },
+          "count": 1
+        },
+        {
+          "item": {
+            "templateId": "wep_wc_fba530af"
+          },
+          "count": 1
+        },
+        {
+          "item": {
+            "templateId": "wep_wc_8aea73de"
+          },
+          "count": 1
+        },
+        {
+          "item": {
+            "templateId": "itm_er_f091d091"
+          },
+          "count": 1
+        },
+        {
+          "item": {
+            "templateId": "wep_wp_00f6042e"
+          },
+          "count": 1
+        },
+        {
+          "item": {
+            "templateId": "wep_wp_c78c48a7"
+          },
+          "count": 1
+        },
+        {
+          "item": {
+            "templateId": "wep_wp_0e541835"
+          },
+          "count": 1
+        },
+        {
+          "item": {
+            "templateId": "wep_wp_a69cad4b"
+          },
+          "count": 1
+        },
+        {
+          "item": {
+            "templateId": "wep_wk_fb2b5af6"
+          },
+          "count": 1
+        },
+        {
+          "item": {
+            "templateId": "wep_wk_b9167e0b"
+          },
+          "count": 1
+        },
+        {
+          "item": {
+            "templateId": "wep_wc_71760a63"
+          },
+          "count": 2
+        },
+        {
+          "item": {
+            "templateId": "wep_wd_14468f77"
+          },
+          "count": 3
+        },
+        {
+          "item": {
+            "templateId": "wep_wf_56255dd7"
+          },
+          "count": 2
+        },
+        {
+          "item": {
+            "templateId": "wep_wd_astrolite_g_a794d2b7"
+          },
+          "count": 1
+        },
+        {
+          "item": {
+            "templateId": "wep_wd_e_m_p_9648f179"
+          },
+          "count": 1
+        },
+        {
+          "item": {
+            "templateId": "arm_db_0245393b"
+          },
+          "count": 2
+        },
+        {
+          "item": {
+            "templateId": "arm_db_d6ccd89e"
+          },
+          "count": 2
+        },
+        {
+          "item": {
+            "templateId": "arm_dh_32326be1"
+          },
+          "count": 3
+        },
+        {
+          "item": {
+            "templateId": "arm_dh_9d78fc51"
+          },
+          "count": 3
+        },
+        {
+          "item": {
+            "templateId": "arm_da_a51bf5d4"
+          },
+          "count": 1
+        },
+        {
+          "item": {
+            "templateId": "wep_wf_335b14c4"
+          },
+          "count": 1
+        },
+        {
+          "item": {
+            "templateId": "itm_y_deathnote_1c0a8c7f"
+          },
+          "count": 1
+        },
+        {
+          "item": {
+            "templateId": "itm_x_ae7f2d9a"
+          },
+          "count": 15
+        },
+        {
+          "item": {
+            "templateId": "itm_x_47a34f53"
+          },
+          "count": 15
+        },
+        {
+          "item": {
+            "templateId": "itm_x_45ffd2a9"
+          },
+          "count": 15
+        },
+        {
+          "item": {
+            "templateId": "itm_x_0c52c115"
+          },
+          "count": 15
+        },
+        {
+          "item": {
+            "templateId": "itm_x_04264280"
+          },
+          "count": 15
+        },
+        {
+          "item": {
+            "templateId": "itm_x_7bbece74"
+          },
+          "count": 15
+        },
+        {
+          "item": {
+            "templateId": "itm_x_02246efb"
+          },
+          "count": 15
+        },
+        {
+          "item": {
+            "templateId": "itm_x_55c79c47"
+          },
+          "count": 9
+        },
+        {
+          "item": {
+            "templateId": "itm_x_36b80c46"
+          },
+          "count": 9
+        },
+        {
+          "item": {
+            "templateId": "wep_wp_psp_2a1fec42"
+          },
+          "count": 5
+        },
+        {
+          "item": {
+            "templateId": "wep_wk_0da2270e"
+          },
+          "count": 1
+        },
+        {
+          "item": {
+            "templateId": "wep_wk_c3e39675"
+          },
+          "count": 1
+        },
+        {
+          "item": {
+            "templateId": "wep_wk_8cc5cfdf"
+          },
+          "count": 1
+        },
+        {
+          "item": {
+            "templateId": "wep_wg_0a78429b"
+          },
+          "count": 1
+        },
+        {
+          "item": {
+            "templateId": "acc_al_769636ac"
+          },
+          "count": 3
+        },
+        {
+          "item": {
+            "templateId": "acc_ag_11_gv_5c878884"
+          },
+          "count": 3
+        },
+        {
+          "item": {
+            "templateId": "wep_wd_22f4447e"
+          },
+          "count": 1
+        },
+        {
+          "item": {
+            "templateId": "wep_wk_unlimited_blade_wo_1c97248c"
+          },
+          "count": 1
+        },
+        {
+          "item": {
+            "templateId": "wep_wc_unlimited_code_wor_e870a9bf"
+          },
+          "count": 1
+        },
+        {
+          "item": {
+            "templateId": "itm_vf_5ad54adc"
+          },
+          "count": 5
+        },
+        {
+          "item": {
+            "templateId": "con_ma_d6ff222a"
+          },
+          "count": 5
+        },
+        {
+          "item": {
+            "templateId": "itm_vp_bc73cd93"
+          },
+          "count": 17
+        },
+        {
+          "item": {
+            "templateId": "itm_vk_408ed290"
+          },
+          "count": 17
+        },
+        {
+          "item": {
+            "templateId": "itm_vg_a27a1d98"
+          },
+          "count": 17
+        },
+        {
+          "item": {
+            "templateId": "itm_vc_71eeab98"
+          },
+          "count": 17
+        },
+        {
+          "item": {
+            "templateId": "itm_vd_5061f292"
+          },
+          "count": 17
+        },
+        {
+          "item": {
+            "templateId": "itm_vf_086da4e0"
+          },
+          "count": 17
+        },
+        {
+          "item": {
+            "templateId": "arm_db_aa398432"
+          },
+          "count": 1
+        },
+        {
+          "item": {
+            "templateId": "arm_db_e288e815"
+          },
+          "count": 1
+        },
+        {
+          "item": {
+            "templateId": "arm_db_c4b9ec30"
+          },
+          "count": 1
+        },
+        {
+          "item": {
+            "templateId": "arm_dh_6084ae14"
+          },
+          "count": 2
+        },
+        {
+          "item": {
+            "templateId": "wep_wp_e2b971f0",
+            "stack": 60
+          },
+          "count": 1
+        },
+        {
+          "item": {
+            "templateId": "wep_wk_fcae2a15",
+            "stack": 60
+          },
+          "count": 1
+        },
+        {
+          "item": {
+            "templateId": "wep_wg_7218fb52",
+            "stack": 60
+          },
+          "count": 1
+        },
+        {
+          "item": {
+            "templateId": "wep_wc_a1769d34",
+            "stack": 60
+          },
+          "count": 1
+        },
+        {
+          "item": {
+            "templateId": "wep_wd_a29b52f8",
+            "stack": 60
+          },
+          "count": 1
+        },
+        {
+          "item": {
+            "templateId": "wep_wf_1db5e301",
+            "stack": 60
+          },
+          "count": 1
+        },
+        {
+          "item": {
+            "templateId": "arm_db_efcec064"
+          },
+          "count": 1
+        },
+        {
+          "item": {
+            "templateId": "arm_dh_f77e905b"
+          },
+          "count": 1
+        },
+        {
+          "item": {
+            "templateId": "arm_dh_d96bb084"
+          },
+          "count": 1
+        },
+        {
+          "item": {
+            "templateId": "itm_x_1213d9f8"
+          },
+          "count": 3
+        },
+        {
+          "item": {
+            "templateId": "itm_er_b46e76b7"
+          },
+          "count": 3
+        },
+        {
+          "item": {
+            "templateId": "wep_wp_e738ed80"
+          },
+          "count": 1
+        },
+        {
+          "item": {
+            "templateId": "acc_a_e112e5f0"
+          },
+          "count": 1
+        },
+        {
+          "item": {
+            "templateId": "itm_vf_4d28f8a9"
+          },
+          "count": 1
+        },
+        {
+          "item": {
+            "templateId": "arm_db_i_a1c7ccbb"
+          },
+          "count": 1
+        }
+      ]
+    },
+    {
+      "poolId": "global_stage_2",
+      "scope": "global_random",
+      "tags": [
+        "global"
+      ],
+      "stage": 2,
+      "refreshMode": "restock",
+      "entries": [
+        {
+          "item": {
+            "templateId": "con_hs_c393b92f"
+          },
+          "count": 15
+        },
+        {
+          "item": {
+            "templateId": "itm_y_deathnote_1c0a8c7f"
+          },
+          "count": 1
+        },
+        {
+          "item": {
+            "templateId": "itm_z_9a3099f0"
+          },
+          "count": 1
+        },
+        {
+          "item": {
+            "templateId": "arm_db_at_75785908"
+          },
+          "count": 1
+        },
+        {
+          "item": {
+            "templateId": "itm_ew_034abfec"
+          },
+          "count": 1
+        },
+        {
+          "item": {
+            "templateId": "itm_ew_3eebdc3a"
+          },
+          "count": 1
+        },
+        {
+          "item": {
+            "templateId": "itm_ew_d3e893be"
+          },
+          "count": 1
+        },
+        {
+          "item": {
+            "templateId": "itm_ew_e7c176e9"
+          },
+          "count": 1
+        },
+        {
+          "item": {
+            "templateId": "con_pb_55098f1e"
+          },
+          "count": 1
+        }
+      ]
+    },
+    {
+      "poolId": "global_stage_3",
+      "scope": "global_random",
+      "tags": [
+        "global"
+      ],
+      "stage": 3,
+      "refreshMode": "restock",
+      "entries": [
+        {
+          "item": {
+            "templateId": "itm_y_deathnote_1c0a8c7f"
+          },
+          "count": 1
+        },
+        {
+          "item": {
+            "templateId": "itm_z_9a3099f0"
+          },
+          "count": 1
+        }
+      ]
+    },
+    {
+      "poolId": "global_stage_5",
+      "scope": "global_random",
+      "tags": [
+        "global"
+      ],
+      "stage": 5,
+      "refreshMode": "restock",
+      "entries": [
+        {
+          "item": {
+            "templateId": "wep_wd_9884ac82"
+          },
+          "count": 1
+        }
+      ]
+    },
+    {
+      "poolId": "global_stage_99",
+      "scope": "global_random",
+      "tags": [
+        "global"
+      ],
+      "stage": 99,
+      "refreshMode": "initial",
+      "entries": [
+        {
+          "item": {
+            "templateId": "wep_wc02_2_c7151e7e"
+          },
+          "count": 10
+        },
+        {
+          "item": {
+            "templateId": "con_hs_eebf0002"
+          },
+          "count": 20
+        },
+        {
+          "item": {
+            "templateId": "con_hs_eebf0002",
+            "stack": 12
+          },
+          "count": 20
+        },
+        {
+          "item": {
+            "templateId": "con_hs_17706e92"
+          },
+          "count": 5
+        },
+        {
+          "item": {
+            "templateId": "itm_y_51e906f6"
+          },
+          "count": 2
+        },
+        {
+          "item": {
+            "templateId": "itm_y_fc581130"
+          },
+          "count": 2
+        },
+        {
+          "item": {
+            "templateId": "itm_y_277d6f34"
+          },
+          "count": 2
+        },
+        {
+          "item": {
+            "templateId": "itm_y_29d8eb18"
+          },
+          "count": 2
+        },
+        {
+          "item": {
+            "templateId": "itm_y_5180f759"
+          },
+          "count": 2
+        },
+        {
+          "item": {
+            "templateId": "con_cu_eb43c4e7"
+          },
+          "count": 10
+        },
+        {
+          "item": {
+            "templateId": "con_ci_668ff0c6"
+          },
+          "count": 10
+        },
+        {
+          "item": {
+            "templateId": "con_ce_68b43316"
+          },
+          "count": 10
+        },
+        {
+          "item": {
+            "templateId": "con_cw_c2d594e7"
+          },
+          "count": 10
+        },
+        {
+          "item": {
+            "templateId": "itm_ew_af754459"
+          },
+          "count": 1
+        },
+        {
+          "item": {
+            "templateId": "itm_ew_0c3493f7"
+          },
+          "count": 3
+        },
+        {
+          "item": {
+            "templateId": "con_hb_a053fcfa"
+          },
+          "count": 5
+        },
+        {
+          "item": {
+            "templateId": "con_hb_5828e967"
+          },
+          "count": 5
+        },
+        {
+          "item": {
+            "templateId": "con_hb_ea6f96cd"
+          },
+          "count": 5
+        },
+        {
+          "item": {
+            "templateId": "con_pb_8870d191"
+          },
+          "count": 1
+        },
+        {
+          "item": {
+            "templateId": "con_pb_4bf9809f"
+          },
+          "count": 1
+        },
+        {
+          "item": {
+            "templateId": "con_pb_19771c2e"
+          },
+          "count": 1
+        },
+        {
+          "item": {
+            "templateId": "con_pb2_dc81b20a"
+          },
+          "count": 5
+        },
+        {
+          "item": {
+            "templateId": "itm_p_9903525a"
+          },
+          "count": 3
+        },
+        {
+          "item": {
+            "templateId": "con_ma_595b03a0"
+          },
+          "count": 6
+        },
+        {
+          "item": {
+            "templateId": "con_md_17909801"
+          },
+          "count": 6
+        },
+        {
+          "item": {
+            "templateId": "con_me_9170c690"
+          },
+          "count": 6
+        },
+        {
+          "item": {
+            "templateId": "con_mh_c367576d"
+          },
+          "count": 6
+        },
+        {
+          "item": {
+            "templateId": "con_ms_d6ff7f76"
+          },
+          "count": 6
+        },
+        {
+          "item": {
+            "templateId": "con_mv_a6694afe"
+          },
+          "count": 6
+        },
+        {
+          "item": {
+            "templateId": "wep_wc_06896906"
+          },
+          "count": 6
+        },
+        {
+          "item": {
+            "templateId": "amm_gbh_b48c3f8f"
+          },
+          "count": 20
+        },
+        {
+          "item": {
+            "templateId": "con_hb_80ccc1ce"
+          },
+          "count": 2
+        },
+        {
+          "item": {
+            "templateId": "con_hh_7e53c0ad"
+          },
+          "count": 5
+        },
+        {
+          "item": {
+            "templateId": "con_ph_f17db061"
+          },
+          "count": 5
+        },
+        {
+          "item": {
+            "templateId": "wep_wk_1f2264b9"
+          },
+          "count": 5
+        }
+      ]
+    }
+  ]
+}

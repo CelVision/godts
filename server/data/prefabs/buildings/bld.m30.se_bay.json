@@ -1,0 +1,15 @@
+{
+  "buildingId": "bld.m30.se_bay",
+  "name": "特殊武装舱",
+  "worldW": 20.0,
+  "worldH": 17.5,
+  "rooms": [
+    {
+      "id": "main",
+      "roomId": "room.m30.se_bay_main",
+      "x": 0.0,
+      "y": 0.0,
+      "rotDeg": 0
+    }
+  ]
+}

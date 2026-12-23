@@ -1,0 +1,90 @@
+{
+  "roomId": "room.m03.ne_shop_main",
+  "name": "雪镇东北商铺",
+  "gridW": 20.0,
+  "gridH": 17.6,
+  "parts": [
+    {
+      "id": "c_nw",
+      "atomId": "wall.m03.rect_corner",
+      "x": 0.7,
+      "y": 0.7,
+      "rotDeg": 0
+    },
+    {
+      "id": "c_ne",
+      "atomId": "wall.m03.rect_corner",
+      "x": 19.3,
+      "y": 0.7,
+      "rotDeg": 90
+    },
+    {
+      "id": "c_se",
+      "atomId": "wall.m03.rect_corner",
+      "x": 19.3,
+      "y": 16.900000000000002,
+      "rotDeg": 180
+    },
+    {
+      "id": "c_sw",
+      "atomId": "wall.m03.rect_corner",
+      "x": 0.7,
+      "y": 16.900000000000002,
+      "rotDeg": 270
+    },
+    {
+      "id": "w_n",
+      "atomId": "wall.m03.seg_1720",
+      "x": 10.0,
+      "y": 0.7,
+      "rotDeg": 0
+    },
+    {
+      "id": "w_s_0",
+      "atomId": "wall.m03.seg_700",
+      "x": 4.9,
+      "y": 16.9,
+      "rotDeg": 0
+    },
+    {
+      "id": "w_s_1",
+      "atomId": "wall.m03.seg_700",
+      "x": 15.1,
+      "y": 16.9,
+      "rotDeg": 0
+    },
+    {
+      "id": "door_w_s",
+      "atomId": "device.m03.timber_door",
+      "x": 10.0,
+      "y": 16.9,
+      "rotDeg": 0
+    },
+    {
+      "id": "w_w",
+      "atomId": "wall.m03.seg_1480",
+      "x": 0.7,
+      "y": 8.8,
+      "rotDeg": 90
+    },
+    {
+      "id": "w_e",
+      "atomId": "wall.m03.seg_1480",
+      "x": 19.3,
+      "y": 8.8,
+      "rotDeg": 90
+    }
+  ],
+  "interiorZone": {
+    "id": "inside",
+    "shape": "rect",
+    "x": 1.4,
+    "y": 1.4,
+    "w": 17.2,
+    "h": 14.8,
+    "tags": [
+      "indoor_shelter",
+      "full_lit_interior"
+    ]
+  }
+}

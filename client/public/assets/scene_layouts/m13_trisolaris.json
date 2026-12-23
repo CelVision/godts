@@ -1,0 +1,474 @@
+{
+  "templateId": "m13_trisolaris",
+  "slotId": 13,
+  "items": [
+    {
+      "url": "/assets/tiles/prop_m13_obsidian_stairs.png",
+      "layer": "floor",
+      "cx": 18.0,
+      "cy": 28.5,
+      "w": 5.8,
+      "h": 5.2,
+      "rotDeg": 0.0
+    },
+    {
+      "url": "/assets/tiles/prop_m13_obsidian_stairs.png",
+      "layer": "floor",
+      "cx": 30.0,
+      "cy": 28.5,
+      "w": 5.8,
+      "h": 5.2,
+      "rotDeg": 0.0
+    },
+    {
+      "url": "/assets/tiles/prop_m13_impact_crater_decal.png",
+      "layer": "floor",
+      "cx": 29.8,
+      "cy": 76.2,
+      "w": 12.5,
+      "h": 12.5,
+      "rotDeg": 0.0
+    },
+    {
+      "url": "/assets/tiles/scenery_m13_dust_crack_decal.png",
+      "layer": "floor",
+      "cx": 22.0,
+      "cy": 54.0,
+      "w": 9.0,
+      "h": 7.0,
+      "rotDeg": 18.0
+    },
+    {
+      "url": "/assets/tiles/scenery_m13_dust_crack_decal.png",
+      "layer": "floor",
+      "cx": 66.0,
+      "cy": 46.0,
+      "w": 9.0,
+      "h": 7.0,
+      "rotDeg": 338.0
+    },
+    {
+      "url": "/assets/tiles/scenery_m13_ash_pebble_patch.png",
+      "layer": "floor",
+      "cx": 74.0,
+      "cy": 35.0,
+      "w": 8.0,
+      "h": 8.0,
+      "rotDeg": 0.0
+    },
+    {
+      "url": "/assets/tiles/scenery_m13_ash_pebble_patch.png",
+      "layer": "floor",
+      "cx": 16.0,
+      "cy": 64.0,
+      "w": 8.0,
+      "h": 8.0,
+      "rotDeg": 30.0
+    },
+    {
+      "url": "/assets/walls/wall_corner_m13_trisolaran_monolith.png",
+      "layer": "prop",
+      "cx": 11.2,
+      "cy": 10.2,
+      "w": 1.4,
+      "h": 1.4,
+      "rotDeg": 0.0
+    },
+    {
+      "url": "/assets/walls/wall_corner_m13_trisolaran_monolith.png",
+      "layer": "prop",
+      "cx": 36.8,
+      "cy": 10.2,
+      "w": 1.4,
+      "h": 1.4,
+      "rotDeg": 90.0
+    },
+    {
+      "url": "/assets/walls/wall_corner_m13_trisolaran_monolith.png",
+      "layer": "prop",
+      "cx": 36.8,
+      "cy": 26.3,
+      "w": 1.4,
+      "h": 1.4,
+      "rotDeg": 180.0
+    },
+    {
+      "url": "/assets/walls/wall_corner_m13_trisolaran_monolith.png",
+      "layer": "prop",
+      "cx": 11.2,
+      "cy": 26.3,
+      "w": 1.4,
+      "h": 1.4,
+      "rotDeg": 270.0
+    },
+    {
+      "url": "/assets/walls/wall_m13_trisolaran_monolith.png",
+      "layer": "prop",
+      "cx": 24.0,
+      "cy": 10.2,
+      "w": 24.2,
+      "h": 1.4,
+      "rotDeg": 0.0
+    },
+    {
+      "url": "/assets/walls/wall_m13_trisolaran_monolith.png",
+      "layer": "prop",
+      "cx": 14.45,
+      "cy": 26.3,
+      "w": 5.1,
+      "h": 1.4,
+      "rotDeg": 0.0
+    },
+    {
+      "url": "/assets/walls/wall_m13_trisolaran_monolith.png",
+      "layer": "prop",
+      "cx": 33.55,
+      "cy": 26.3,
+      "w": 5.1,
+      "h": 1.4,
+      "rotDeg": 0.0
+    },
+    {
+      "url": "/assets/walls/wall_m13_trisolaran_monolith.png",
+      "layer": "prop",
+      "cx": 11.2,
+      "cy": 18.25,
+      "w": 14.7,
+      "h": 1.4,
+      "rotDeg": 90.0
+    },
+    {
+      "url": "/assets/walls/wall_m13_trisolaran_monolith.png",
+      "layer": "prop",
+      "cx": 36.8,
+      "cy": 18.25,
+      "w": 14.7,
+      "h": 1.4,
+      "rotDeg": 90.0
+    },
+    {
+      "url": "/assets/devices/landmark_m13_giant_pendulum_arc.png",
+      "layer": "prop",
+      "cx": 45.0,
+      "cy": 46.5,
+      "w": 24.0,
+      "h": 9.5,
+      "rotDeg": 0.0
+    },
+    {
+      "url": "/assets/props/prop_m13_plaza_monolith_pillar.png",
+      "layer": "prop",
+      "cx": 37.5,
+      "cy": 31.5,
+      "w": 3.6,
+      "h": 3.6,
+      "rotDeg": 0.0
+    },
+    {
+      "url": "/assets/props/prop_m13_plaza_monolith_pillar.png",
+      "layer": "prop",
+      "cx": 52.5,
+      "cy": 31.5,
+      "w": 3.6,
+      "h": 3.6,
+      "rotDeg": 0.0
+    },
+    {
+      "url": "/assets/props/prop_m13_deterrence_pedestal.png",
+      "layer": "prop",
+      "cx": 29.5,
+      "cy": 17.5,
+      "w": 4.4,
+      "h": 4.4,
+      "rotDeg": 0.0
+    },
+    {
+      "url": "/assets/devices/landmark_m13_ruined_radar_dish.png",
+      "layer": "prop",
+      "cx": 73.5,
+      "cy": 62.5,
+      "w": 12.5,
+      "h": 12.5,
+      "rotDeg": 0.0
+    },
+    {
+      "url": "/assets/props/prop_m13_droplet_pod_decor.png",
+      "layer": "prop",
+      "cx": 79.8,
+      "cy": 20.5,
+      "w": 3.6,
+      "h": 5.0,
+      "rotDeg": 0.0
+    },
+    {
+      "url": "/assets/props/prop_m13_droplet_pod_decor.png",
+      "layer": "prop",
+      "cx": 29.8,
+      "cy": 76.2,
+      "w": 3.6,
+      "h": 5.0,
+      "rotDeg": 340.0
+    },
+    {
+      "url": "/assets/props/prop_m13_dehydrated_scrolls.png",
+      "layer": "prop",
+      "cx": 55.2,
+      "cy": 14.5,
+      "w": 5.8,
+      "h": 3.8,
+      "rotDeg": 12.0
+    },
+    {
+      "url": "/assets/props/prop_m13_dehydrated_scrolls.png",
+      "layer": "prop",
+      "cx": 54.8,
+      "cy": 22.8,
+      "w": 5.8,
+      "h": 3.8,
+      "rotDeg": 344.0
+    },
+    {
+      "url": "/assets/props/prop_m13_metal_crate_decor.png",
+      "layer": "prop",
+      "cx": 12.5,
+      "cy": 54.0,
+      "w": 3.2,
+      "h": 3.2,
+      "rotDeg": 0.0
+    },
+    {
+      "url": "/assets/props/prop_m13_metal_crate_decor.png",
+      "layer": "prop",
+      "cx": 32.5,
+      "cy": 61.5,
+      "w": 3.2,
+      "h": 3.2,
+      "rotDeg": 18.0
+    },
+    {
+      "url": "/assets/props/prop_m13_metal_crate_decor.png",
+      "layer": "prop",
+      "cx": 58.0,
+      "cy": 64.0,
+      "w": 3.2,
+      "h": 3.2,
+      "rotDeg": 346.0
+    },
+    {
+      "url": "/assets/props/prop_m13_metal_crate_decor.png",
+      "layer": "prop",
+      "cx": 80.5,
+      "cy": 78.5,
+      "w": 3.2,
+      "h": 3.2,
+      "rotDeg": 24.0
+    },
+    {
+      "url": "/assets/props/prop_m13_metal_crate_decor.png",
+      "layer": "prop",
+      "cx": 56.0,
+      "cy": 10.5,
+      "w": 3.2,
+      "h": 3.2,
+      "rotDeg": 0.0
+    },
+    {
+      "url": "/assets/props/prop_m13_obsidian_boulder_cluster_v1.png",
+      "layer": "prop",
+      "cx": 11.5,
+      "cy": 35.5,
+      "w": 5.6,
+      "h": 4.8,
+      "rotDeg": 0.0
+    },
+    {
+      "url": "/assets/props/prop_m13_obsidian_boulder_cluster_v2.png",
+      "layer": "prop",
+      "cx": 24.5,
+      "cy": 36.0,
+      "w": 5.6,
+      "h": 4.8,
+      "rotDeg": 25.0
+    },
+    {
+      "url": "/assets/props/prop_m13_obsidian_boulder_cluster_v3.png",
+      "layer": "prop",
+      "cx": 79.0,
+      "cy": 33.0,
+      "w": 5.6,
+      "h": 4.8,
+      "rotDeg": 342.0
+    },
+    {
+      "url": "/assets/props/prop_m13_obsidian_boulder_cluster_v1.png",
+      "layer": "prop",
+      "cx": 63.0,
+      "cy": 34.5,
+      "w": 5.6,
+      "h": 4.8,
+      "rotDeg": 32.0
+    },
+    {
+      "url": "/assets/props/prop_m13_obsidian_boulder_cluster_v2.png",
+      "layer": "prop",
+      "cx": 11.5,
+      "cy": 62.5,
+      "w": 5.6,
+      "h": 4.8,
+      "rotDeg": 340.0
+    },
+    {
+      "url": "/assets/props/prop_m13_obsidian_boulder_cluster_v3.png",
+      "layer": "prop",
+      "cx": 11.5,
+      "cy": 78.0,
+      "w": 5.6,
+      "h": 4.8,
+      "rotDeg": 15.0
+    },
+    {
+      "url": "/assets/props/prop_m13_obsidian_boulder_cluster_v1.png",
+      "layer": "prop",
+      "cx": 61.5,
+      "cy": 76.5,
+      "w": 5.6,
+      "h": 4.8,
+      "rotDeg": 336.0
+    },
+    {
+      "url": "/assets/props/prop_m13_obsidian_boulder_cluster_v2.png",
+      "layer": "prop",
+      "cx": 78.5,
+      "cy": 51.5,
+      "w": 5.6,
+      "h": 4.8,
+      "rotDeg": 12.0
+    },
+    {
+      "url": "/assets/props/prop_m13_obsidian_boulder_cluster_v3.png",
+      "layer": "prop",
+      "cx": 82.0,
+      "cy": 10.5,
+      "w": 5.6,
+      "h": 4.8,
+      "rotDeg": 22.0
+    },
+    {
+      "url": "/assets/props/prop_m13_obsidian_boulder_cluster_v1.png",
+      "layer": "prop",
+      "cx": 23.0,
+      "cy": 64.0,
+      "w": 5.6,
+      "h": 4.8,
+      "rotDeg": 350.0
+    },
+    {
+      "url": "/assets/props/prop_m13_ash_ridge_bush.png",
+      "layer": "bush",
+      "cx": 16.5,
+      "cy": 36.0,
+      "w": 5.0,
+      "h": 4.6,
+      "rotDeg": 0.0
+    },
+    {
+      "url": "/assets/props/prop_m13_ash_ridge_bush_v2.png",
+      "layer": "bush",
+      "cx": 29.5,
+      "cy": 54.5,
+      "w": 5.0,
+      "h": 4.6,
+      "rotDeg": 20.0
+    },
+    {
+      "url": "/assets/props/prop_m13_ash_ridge_bush_v3.png",
+      "layer": "bush",
+      "cx": 16.5,
+      "cy": 56.5,
+      "w": 5.0,
+      "h": 4.6,
+      "rotDeg": 342.0
+    },
+    {
+      "url": "/assets/props/prop_m13_ash_ridge_bush.png",
+      "layer": "bush",
+      "cx": 58.0,
+      "cy": 56.5,
+      "w": 5.0,
+      "h": 4.6,
+      "rotDeg": 28.0
+    },
+    {
+      "url": "/assets/props/prop_m13_ash_ridge_bush_v2.png",
+      "layer": "bush",
+      "cx": 70.5,
+      "cy": 33.5,
+      "w": 5.0,
+      "h": 4.6,
+      "rotDeg": 345.0
+    },
+    {
+      "url": "/assets/props/prop_m13_ash_ridge_bush_v3.png",
+      "layer": "bush",
+      "cx": 81.5,
+      "cy": 39.5,
+      "w": 5.0,
+      "h": 4.6,
+      "rotDeg": 35.0
+    },
+    {
+      "url": "/assets/props/prop_m13_ash_ridge_bush.png",
+      "layer": "bush",
+      "cx": 81.0,
+      "cy": 72.5,
+      "w": 5.0,
+      "h": 4.6,
+      "rotDeg": 338.0
+    },
+    {
+      "url": "/assets/props/prop_m13_ash_ridge_bush_v2.png",
+      "layer": "bush",
+      "cx": 65.0,
+      "cy": 81.5,
+      "w": 5.0,
+      "h": 4.6,
+      "rotDeg": 14.0
+    },
+    {
+      "url": "/assets/props/prop_m13_ash_ridge_bush_v3.png",
+      "layer": "bush",
+      "cx": 18.0,
+      "cy": 81.5,
+      "w": 5.0,
+      "h": 4.6,
+      "rotDeg": 348.0
+    },
+    {
+      "url": "/assets/props/prop_m13_ash_ridge_bush.png",
+      "layer": "bush",
+      "cx": 38.0,
+      "cy": 78.5,
+      "w": 5.0,
+      "h": 4.6,
+      "rotDeg": 24.0
+    },
+    {
+      "url": "/assets/props/prop_m13_ash_ridge_bush_v2.png",
+      "layer": "bush",
+      "cx": 54.0,
+      "cy": 79.0,
+      "w": 5.0,
+      "h": 4.6,
+      "rotDeg": 332.0
+    },
+    {
+      "url": "/assets/props/prop_m13_ash_ridge_bush_v3.png",
+      "layer": "bush",
+      "cx": 7.5,
+      "cy": 24.5,
+      "w": 5.0,
+      "h": 4.6,
+      "rotDeg": 18.0
+    }
+  ]
+}

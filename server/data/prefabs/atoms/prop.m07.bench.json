@@ -1,0 +1,25 @@
+{
+  "atomId": "prop.m07.bench",
+  "name": "大理石长椅",
+  "category": "cover",
+  "worldW": 5.2,
+  "worldH": 2.2,
+  "visual": {
+    "asset": "/assets/props/prop_m07_park_bench_marble.png",
+    "layer": "L2",
+    "pxPerM": 64
+  },
+  "physics": {
+    "shape": "rect",
+    "heightClass": "low",
+    "blocksMove": true,
+    "blocksBullets": false,
+    "blocksBlast": false,
+    "w": 4.4,
+    "h": 1.8
+  },
+  "lighting": {
+    "blocksVision": false,
+    "castsShadow": false
+  }
+}

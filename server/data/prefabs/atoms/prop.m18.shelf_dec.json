@@ -1,0 +1,25 @@
+{
+  "atomId": "prop.m18.shelf_dec",
+  "name": "陶碗货架",
+  "category": "furniture",
+  "worldW": 6.2,
+  "worldH": 4.4,
+  "visual": {
+    "asset": "/assets/containers/container_m18_tableware_shelf.png",
+    "layer": "L2",
+    "pxPerM": 64
+  },
+  "physics": {
+    "shape": "rect",
+    "heightClass": "low",
+    "blocksMove": true,
+    "blocksBullets": false,
+    "blocksBlast": false,
+    "w": 5.2,
+    "h": 3.6
+  },
+  "lighting": {
+    "blocksVision": false,
+    "castsShadow": false
+  }
+}

@@ -1,0 +1,25 @@
+{
+  "atomId": "prop.m18.stool_counter",
+  "name": "昭和吧台高脚凳",
+  "category": "furniture",
+  "worldW": 9.6,
+  "worldH": 3.8,
+  "visual": {
+    "asset": "/assets/props/prop_m18_diner_stool_counter.png",
+    "layer": "L2",
+    "pxPerM": 64
+  },
+  "physics": {
+    "shape": "rect",
+    "heightClass": "low",
+    "blocksMove": true,
+    "blocksBullets": false,
+    "blocksBlast": false,
+    "w": 8.4,
+    "h": 2.8
+  },
+  "lighting": {
+    "blocksVision": false,
+    "castsShadow": false
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "atomId": "tile.m25.plinth",
+  "name": "秘药石台基座",
+  "category": "tile",
+  "worldW": 11.2,
+  "worldH": 9.0,
+  "visual": {
+    "asset": "/assets/tiles/prop_m25_elixir_stone_plinth.png",
+    "layer": "L0",
+    "pxPerM": 32
+  },
+  "physics": {
+    "shape": "none"
+  },
+  "lighting": {
+    "blocksVision": false,
+    "castsShadow": false
+  }
+}

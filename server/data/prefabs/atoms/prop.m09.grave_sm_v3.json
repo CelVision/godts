@@ -1,0 +1,19 @@
+{
+  "atomId": "prop.m09.grave_sm_v3",
+  "name": "墓碑集群3",
+  "category": "furniture",
+  "worldW": 2.4,
+  "worldH": 2.0,
+  "visual": {
+    "asset": "/assets/props/prop_m09_gravestone_cover_v3.png",
+    "layer": "L2",
+    "pxPerM": 64
+  },
+  "physics": {
+    "shape": "none"
+  },
+  "lighting": {
+    "blocksVision": false,
+    "castsShadow": false
+  }
+}

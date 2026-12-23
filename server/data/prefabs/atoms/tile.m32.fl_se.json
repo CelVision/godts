@@ -1,0 +1,19 @@
+{
+  "atomId": "tile.m32.fl_se",
+  "name": "958收容舱无菌白瓷",
+  "category": "tile",
+  "worldW": 34.3,
+  "worldH": 34.3,
+  "visual": {
+    "asset": "/assets/tiles/floor_m32_cell_se_chamfer.png",
+    "layer": "L0",
+    "pxPerM": 32
+  },
+  "physics": {
+    "shape": "none"
+  },
+  "lighting": {
+    "blocksVision": false,
+    "castsShadow": false
+  }
+}

@@ -1,0 +1,137 @@
+{
+  "roomId": "room.m12.coastal_house_84x60",
+  "name": "海滨民居小屋",
+  "gridW": 8.4,
+  "gridH": 6.0,
+  "floorTileId": "tile.m12.tatami_wood",
+  "parts": [
+    {
+      "id": "c_nw",
+      "atomId": "wall.m12.coastal_house_corner",
+      "x": 0.3,
+      "y": 0.3,
+      "rotDeg": 0
+    },
+    {
+      "id": "c_ne",
+      "atomId": "wall.m12.coastal_house_corner",
+      "x": 8.1,
+      "y": 0.3,
+      "rotDeg": 90
+    },
+    {
+      "id": "c_se",
+      "atomId": "wall.m12.coastal_house_corner",
+      "x": 8.1,
+      "y": 5.7,
+      "rotDeg": 180
+    },
+    {
+      "id": "c_sw",
+      "atomId": "wall.m12.coastal_house_corner",
+      "x": 0.3,
+      "y": 5.7,
+      "rotDeg": 270
+    },
+    {
+      "id": "w_n1",
+      "atomId": "wall.m12.coastal_house_240",
+      "x": 1.8,
+      "y": 0.3,
+      "rotDeg": 0
+    },
+    {
+      "id": "w_n2",
+      "atomId": "wall.m12.coastal_house_240",
+      "x": 4.2,
+      "y": 0.3,
+      "rotDeg": 0
+    },
+    {
+      "id": "w_n3",
+      "atomId": "wall.m12.coastal_house_240",
+      "x": 6.6,
+      "y": 0.3,
+      "rotDeg": 0
+    },
+    {
+      "id": "win_s1",
+      "atomId": "wall.m12.coastal_house_window_240",
+      "x": 1.8,
+      "y": 5.7,
+      "rotDeg": 0
+    },
+    {
+      "id": "door_s",
+      "atomId": "device.m12.sliding_shoji_door",
+      "x": 4.2,
+      "y": 5.7,
+      "rotDeg": 0
+    },
+    {
+      "id": "win_s3",
+      "atomId": "wall.m12.coastal_house_window_240",
+      "x": 6.6,
+      "y": 5.7,
+      "rotDeg": 0
+    },
+    {
+      "id": "win_w1",
+      "atomId": "wall.m12.coastal_house_window_240",
+      "x": 0.3,
+      "y": 1.8,
+      "rotDeg": 90
+    },
+    {
+      "id": "w_w2",
+      "atomId": "wall.m12.coastal_house_240",
+      "x": 0.3,
+      "y": 4.2,
+      "rotDeg": 90
+    },
+    {
+      "id": "win_e1",
+      "atomId": "wall.m12.coastal_house_window_240",
+      "x": 8.1,
+      "y": 1.8,
+      "rotDeg": 90
+    },
+    {
+      "id": "w_e2",
+      "atomId": "wall.m12.coastal_house_240",
+      "x": 8.1,
+      "y": 4.2,
+      "rotDeg": 90
+    }
+  ],
+  "containerSlots": [
+    {
+      "id": "slot_cupboard",
+      "x": 2.0,
+      "y": 1.8,
+      "rotDeg": 0,
+      "lootRole": "coastal_cupboard",
+      "defaultAtomId": "container.m12.home_cupboard"
+    },
+    {
+      "id": "slot_kitchen",
+      "x": 6.4,
+      "y": 1.8,
+      "rotDeg": 0,
+      "lootRole": "coastal_kitchen",
+      "defaultAtomId": "container.m12.kitchen_shelf"
+    }
+  ],
+  "interiorZone": {
+    "id": "inside",
+    "shape": "rect",
+    "x": 0.6,
+    "y": 0.6,
+    "w": 7.2,
+    "h": 4.8,
+    "tags": [
+      "indoor_shelter",
+      "full_lit_interior"
+    ]
+  }
+}

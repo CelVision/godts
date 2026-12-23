@@ -1,0 +1,30 @@
+{
+  "atomId": "wall.m00.nexus_monolith_corner",
+  "name": "黑曜石转角堡柱(2.0x2.0m)",
+  "category": "wall",
+  "worldW": 2.0,
+  "worldH": 2.0,
+  "visual": {
+    "asset": "/assets/walls/wall_m00_nexus_monolith_corner.png",
+    "layer": "L2",
+    "pxPerM": 64
+  },
+  "physics": {
+    "shape": "rect",
+    "heightClass": "high",
+    "blocksMove": true,
+    "blocksBullets": true,
+    "blocksBlast": true,
+    "w": 2.0,
+    "h": 2.0
+  },
+  "lighting": {
+    "blocksVision": true,
+    "castsShadow": true,
+    "opacity": 1.0
+  },
+  "zones": [
+    "no_loot_spawn",
+    "no_trap_spawn"
+  ]
+}

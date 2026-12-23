@@ -1,0 +1,19 @@
+{
+  "atomId": "tile.m10.debris_trail",
+  "name": "坠毁残骸拖痕",
+  "category": "tile",
+  "worldW": 13.5,
+  "worldH": 6.2,
+  "visual": {
+    "asset": "/assets/tiles/prop_m10_probe_debris_trail.png",
+    "layer": "L0",
+    "pxPerM": 32
+  },
+  "physics": {
+    "shape": "none"
+  },
+  "lighting": {
+    "blocksVision": false,
+    "castsShadow": false
+  }
+}

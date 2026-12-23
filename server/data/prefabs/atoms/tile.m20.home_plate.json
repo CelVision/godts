@@ -1,0 +1,19 @@
+{
+  "atomId": "tile.m20.home_plate",
+  "name": "棒球本垒板沙坑",
+  "category": "tile",
+  "worldW": 12.0,
+  "worldH": 12.0,
+  "visual": {
+    "asset": "/assets/tiles/prop_m20_home_plate_decal.png",
+    "layer": "L0",
+    "pxPerM": 32
+  },
+  "physics": {
+    "shape": "none"
+  },
+  "lighting": {
+    "blocksVision": false,
+    "castsShadow": false
+  }
+}

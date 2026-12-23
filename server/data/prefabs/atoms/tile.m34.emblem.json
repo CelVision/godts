@@ -1,0 +1,19 @@
+{
+  "atomId": "tile.m34.emblem",
+  "name": "英灵纹章",
+  "category": "tile",
+  "worldW": 8.2,
+  "worldH": 8.2,
+  "visual": {
+    "asset": "/assets/props/prop_m34_fallen_hero_emblem.png",
+    "layer": "L0",
+    "pxPerM": 32
+  },
+  "physics": {
+    "shape": "none"
+  },
+  "lighting": {
+    "blocksVision": false,
+    "castsShadow": false
+  }
+}

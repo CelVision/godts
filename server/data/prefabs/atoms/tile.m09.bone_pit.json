@@ -1,0 +1,19 @@
+{
+  "atomId": "tile.m09.bone_pit",
+  "name": "白骨坑贴花",
+  "category": "tile",
+  "worldW": 14.5,
+  "worldH": 9.5,
+  "visual": {
+    "asset": "/assets/tiles/prop_m09_bone_pit_decal.png",
+    "layer": "L0",
+    "pxPerM": 32
+  },
+  "physics": {
+    "shape": "none"
+  },
+  "lighting": {
+    "blocksVision": false,
+    "castsShadow": false
+  }
+}

@@ -1,0 +1,30 @@
+{
+  "atomId": "device.m00.central_console",
+  "name": "无月主控台",
+  "category": "device",
+  "worldW": 6.8,
+  "worldH": 3.6,
+  "visual": {
+    "asset": "/assets/devices/landmark_m00_central_console.png",
+    "layer": "L2",
+    "pxPerM": 64
+  },
+  "physics": {
+    "shape": "rect",
+    "heightClass": "low",
+    "blocksMove": true,
+    "blocksBullets": false,
+    "blocksBlast": false,
+    "w": 6.0,
+    "h": 3.0
+  },
+  "lighting": {
+    "blocksVision": false,
+    "castsShadow": false,
+    "lightRadiusM": 4.5,
+    "lightColor": "#38e8ff"
+  },
+  "zones": [
+    "no_trap_spawn"
+  ]
+}

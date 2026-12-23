@@ -1,0 +1,25 @@
+{
+  "atomId": "prop.m30.fan",
+  "name": "巨型排风堡垒",
+  "category": "cover",
+  "worldW": 10.2,
+  "worldH": 10.2,
+  "visual": {
+    "asset": "/assets/walls/scenery_m30_exhaust_fan_bastion.png",
+    "layer": "L2",
+    "pxPerM": 64
+  },
+  "physics": {
+    "shape": "rect",
+    "heightClass": "high",
+    "blocksMove": true,
+    "blocksBullets": true,
+    "blocksBlast": true,
+    "w": 9.0,
+    "h": 9.0
+  },
+  "lighting": {
+    "blocksVision": true,
+    "castsShadow": true
+  }
+}

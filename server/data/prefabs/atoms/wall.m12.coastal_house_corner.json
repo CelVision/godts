@@ -1,0 +1,30 @@
+{
+  "atomId": "wall.m12.coastal_house_corner",
+  "name": "海滨木屋转角",
+  "category": "wall",
+  "worldW": 0.6,
+  "worldH": 0.6,
+  "visual": {
+    "asset": "/assets/walls/wall_m12_coastal_house_corner.png",
+    "layer": "L2",
+    "pxPerM": 64
+  },
+  "physics": {
+    "shape": "rect",
+    "heightClass": "high",
+    "blocksMove": true,
+    "blocksBullets": true,
+    "blocksBlast": true,
+    "w": 0.6,
+    "h": 0.6
+  },
+  "lighting": {
+    "blocksVision": true,
+    "castsShadow": true,
+    "opacity": 1.0
+  },
+  "zones": [
+    "no_loot_spawn",
+    "no_trap_spawn"
+  ]
+}

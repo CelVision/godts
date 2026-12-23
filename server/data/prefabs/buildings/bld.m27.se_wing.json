@@ -1,0 +1,20 @@
+{
+  "buildingId": "bld.m27.se_wing",
+  "name": "商厦东南废墟翼",
+  "worldW": 25.0,
+  "worldH": 24.0,
+  "rooms": [
+    {
+      "id": "main",
+      "roomId": "room.m27.se_wing_main",
+      "x": 0.0,
+      "y": 0.0,
+      "rotDeg": 0
+    }
+  ],
+  "buildingSkin": {
+    "enabled": true,
+    "asset": "/assets/building_skins/bld_m27_se_wing_skin.png",
+    "iouScore": 0.9361
+  }
+}

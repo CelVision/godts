@@ -1,0 +1,30 @@
+{
+  "atomId": "wall.m19p.seg_3880",
+  "name": "m19p墙段(38.80m)",
+  "category": "wall",
+  "worldW": 38.8,
+  "worldH": 1.4,
+  "visual": {
+    "asset": "/assets/walls/wall_m19_pokecenter_coral_wall.png",
+    "layer": "L2",
+    "pxPerM": 64
+  },
+  "physics": {
+    "shape": "rect",
+    "heightClass": "high",
+    "blocksMove": true,
+    "blocksBullets": true,
+    "blocksBlast": true,
+    "w": 38.8,
+    "h": 1.4
+  },
+  "lighting": {
+    "blocksVision": true,
+    "castsShadow": true,
+    "opacity": 1.0
+  },
+  "zones": [
+    "no_loot_spawn",
+    "no_trap_spawn"
+  ]
+}

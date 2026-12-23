@@ -1,0 +1,25 @@
+{
+  "atomId": "prop.m29.monolith",
+  "name": "盖亚苔石碑",
+  "category": "cover",
+  "worldW": 3.4,
+  "worldH": 3.4,
+  "visual": {
+    "asset": "/assets/props/prop_m29_gaia_moss_monolith.png",
+    "layer": "L2",
+    "pxPerM": 64
+  },
+  "physics": {
+    "shape": "rect",
+    "heightClass": "low",
+    "blocksMove": true,
+    "blocksBullets": false,
+    "blocksBlast": false,
+    "w": 2.2,
+    "h": 2.2
+  },
+  "lighting": {
+    "blocksVision": false,
+    "castsShadow": false
+  }
+}

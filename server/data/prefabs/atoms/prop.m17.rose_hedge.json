@@ -1,0 +1,25 @@
+{
+  "atomId": "prop.m17.rose_hedge",
+  "name": "修剪玫瑰花坛",
+  "category": "cover",
+  "worldW": 7.2,
+  "worldH": 2.6,
+  "visual": {
+    "asset": "/assets/props/prop_m17_rose_hedge_strip.png",
+    "layer": "L2",
+    "pxPerM": 64
+  },
+  "physics": {
+    "shape": "rect",
+    "heightClass": "low",
+    "blocksMove": true,
+    "blocksBullets": false,
+    "blocksBlast": false,
+    "w": 6.6,
+    "h": 2.0
+  },
+  "lighting": {
+    "blocksVision": false,
+    "castsShadow": false
+  }
+}

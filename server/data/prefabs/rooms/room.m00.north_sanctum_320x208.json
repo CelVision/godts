@@ -1,0 +1,317 @@
+{
+  "roomId": "room.m00.north_sanctum_320x208",
+  "name": "无月北侧圣殿大厅",
+  "gridW": 32.0,
+  "gridH": 20.8,
+  "parts": [
+    {
+      "id": "c_nw",
+      "atomId": "wall.m00.nexus_monolith_corner",
+      "x": 1.0,
+      "y": 1.0,
+      "rotDeg": 0
+    },
+    {
+      "id": "c_ne",
+      "atomId": "wall.m00.nexus_monolith_corner",
+      "x": 31.0,
+      "y": 1.0,
+      "rotDeg": 90
+    },
+    {
+      "id": "c_se",
+      "atomId": "wall.m00.nexus_monolith_corner",
+      "x": 31.0,
+      "y": 19.8,
+      "rotDeg": 180
+    },
+    {
+      "id": "c_sw",
+      "atomId": "wall.m00.nexus_monolith_corner",
+      "x": 1.0,
+      "y": 19.8,
+      "rotDeg": 270
+    },
+    {
+      "id": "w_n_l0",
+      "atomId": "wall.m00.nexus_monolith_240",
+      "x": 3.2,
+      "y": 1.0,
+      "rotDeg": 0
+    },
+    {
+      "id": "w_s_l0",
+      "atomId": "wall.m00.nexus_monolith_240",
+      "x": 3.2,
+      "y": 19.8,
+      "rotDeg": 0
+    },
+    {
+      "id": "w_n_r0",
+      "atomId": "wall.m00.nexus_monolith_240",
+      "x": 19.2,
+      "y": 1.0,
+      "rotDeg": 0
+    },
+    {
+      "id": "w_s_r0",
+      "atomId": "wall.m00.nexus_monolith_240",
+      "x": 19.2,
+      "y": 19.8,
+      "rotDeg": 0
+    },
+    {
+      "id": "w_n_l1",
+      "atomId": "wall.m00.nexus_monolith_240",
+      "x": 5.6,
+      "y": 1.0,
+      "rotDeg": 0
+    },
+    {
+      "id": "w_s_l1",
+      "atomId": "wall.m00.nexus_monolith_240",
+      "x": 5.6,
+      "y": 19.8,
+      "rotDeg": 0
+    },
+    {
+      "id": "w_n_r1",
+      "atomId": "wall.m00.nexus_monolith_240",
+      "x": 21.6,
+      "y": 1.0,
+      "rotDeg": 0
+    },
+    {
+      "id": "w_s_r1",
+      "atomId": "wall.m00.nexus_monolith_240",
+      "x": 21.6,
+      "y": 19.8,
+      "rotDeg": 0
+    },
+    {
+      "id": "w_n_l2",
+      "atomId": "wall.m00.nexus_monolith_240",
+      "x": 8.0,
+      "y": 1.0,
+      "rotDeg": 0
+    },
+    {
+      "id": "w_s_l2",
+      "atomId": "wall.m00.nexus_monolith_240",
+      "x": 8.0,
+      "y": 19.8,
+      "rotDeg": 0
+    },
+    {
+      "id": "w_n_r2",
+      "atomId": "wall.m00.nexus_monolith_240",
+      "x": 24.0,
+      "y": 1.0,
+      "rotDeg": 0
+    },
+    {
+      "id": "w_s_r2",
+      "atomId": "wall.m00.nexus_monolith_240",
+      "x": 24.0,
+      "y": 19.8,
+      "rotDeg": 0
+    },
+    {
+      "id": "w_n_l3",
+      "atomId": "wall.m00.nexus_monolith_240",
+      "x": 10.4,
+      "y": 1.0,
+      "rotDeg": 0
+    },
+    {
+      "id": "w_s_l3",
+      "atomId": "wall.m00.nexus_monolith_240",
+      "x": 10.4,
+      "y": 19.8,
+      "rotDeg": 0
+    },
+    {
+      "id": "w_n_r3",
+      "atomId": "wall.m00.nexus_monolith_240",
+      "x": 26.4,
+      "y": 1.0,
+      "rotDeg": 0
+    },
+    {
+      "id": "w_s_r3",
+      "atomId": "wall.m00.nexus_monolith_240",
+      "x": 26.4,
+      "y": 19.8,
+      "rotDeg": 0
+    },
+    {
+      "id": "w_n_l4",
+      "atomId": "wall.m00.nexus_monolith_240",
+      "x": 12.8,
+      "y": 1.0,
+      "rotDeg": 0
+    },
+    {
+      "id": "w_s_l4",
+      "atomId": "wall.m00.nexus_monolith_240",
+      "x": 12.8,
+      "y": 19.8,
+      "rotDeg": 0
+    },
+    {
+      "id": "w_n_r4",
+      "atomId": "wall.m00.nexus_monolith_240",
+      "x": 28.8,
+      "y": 1.0,
+      "rotDeg": 0
+    },
+    {
+      "id": "w_s_r4",
+      "atomId": "wall.m00.nexus_monolith_240",
+      "x": 28.8,
+      "y": 19.8,
+      "rotDeg": 0
+    },
+    {
+      "id": "w_n_mid",
+      "atomId": "wall.m00.nexus_monolith_400",
+      "x": 16.0,
+      "y": 1.0,
+      "rotDeg": 0
+    },
+    {
+      "id": "door_s",
+      "atomId": "device.m00.void_gate",
+      "x": 16.0,
+      "y": 19.8,
+      "rotDeg": 0
+    },
+    {
+      "id": "w_w0",
+      "atomId": "wall.m00.nexus_monolith_240",
+      "x": 1.0,
+      "y": 3.2,
+      "rotDeg": 90
+    },
+    {
+      "id": "w_e0",
+      "atomId": "wall.m00.nexus_monolith_240",
+      "x": 31.0,
+      "y": 3.2,
+      "rotDeg": 90
+    },
+    {
+      "id": "w_w1",
+      "atomId": "wall.m00.nexus_monolith_240",
+      "x": 1.0,
+      "y": 5.6,
+      "rotDeg": 90
+    },
+    {
+      "id": "w_e1",
+      "atomId": "wall.m00.nexus_monolith_240",
+      "x": 31.0,
+      "y": 5.6,
+      "rotDeg": 90
+    },
+    {
+      "id": "w_w2",
+      "atomId": "wall.m00.nexus_monolith_240",
+      "x": 1.0,
+      "y": 8.0,
+      "rotDeg": 90
+    },
+    {
+      "id": "w_e2",
+      "atomId": "wall.m00.nexus_monolith_240",
+      "x": 31.0,
+      "y": 8.0,
+      "rotDeg": 90
+    },
+    {
+      "id": "w_w3",
+      "atomId": "wall.m00.nexus_monolith_240",
+      "x": 1.0,
+      "y": 10.4,
+      "rotDeg": 90
+    },
+    {
+      "id": "w_e3",
+      "atomId": "wall.m00.nexus_monolith_240",
+      "x": 31.0,
+      "y": 10.4,
+      "rotDeg": 90
+    },
+    {
+      "id": "w_w4",
+      "atomId": "wall.m00.nexus_monolith_240",
+      "x": 1.0,
+      "y": 12.8,
+      "rotDeg": 90
+    },
+    {
+      "id": "w_e4",
+      "atomId": "wall.m00.nexus_monolith_240",
+      "x": 31.0,
+      "y": 12.8,
+      "rotDeg": 90
+    },
+    {
+      "id": "w_w5",
+      "atomId": "wall.m00.nexus_monolith_240",
+      "x": 1.0,
+      "y": 15.2,
+      "rotDeg": 90
+    },
+    {
+      "id": "w_e5",
+      "atomId": "wall.m00.nexus_monolith_240",
+      "x": 31.0,
+      "y": 15.2,
+      "rotDeg": 90
+    },
+    {
+      "id": "w_w6",
+      "atomId": "wall.m00.nexus_monolith_240",
+      "x": 1.0,
+      "y": 17.6,
+      "rotDeg": 90
+    },
+    {
+      "id": "w_e6",
+      "atomId": "wall.m00.nexus_monolith_240",
+      "x": 31.0,
+      "y": 17.6,
+      "rotDeg": 90
+    },
+    {
+      "id": "console_main",
+      "atomId": "device.m00.central_console",
+      "x": 11.0,
+      "y": 10.4,
+      "rotDeg": 0
+    }
+  ],
+  "containerSlots": [
+    {
+      "id": "slot_vault_ne",
+      "x": 22.0,
+      "y": 10.4,
+      "rotDeg": 0,
+      "lootRole": "m00_nexus_vault",
+      "defaultAtomId": "container.m00.nexus_vault"
+    }
+  ],
+  "interiorZone": {
+    "id": "inside",
+    "shape": "rect",
+    "x": 2.0,
+    "y": 2.0,
+    "w": 28.0,
+    "h": 16.8,
+    "tags": [
+      "indoor_shelter",
+      "full_lit_interior"
+    ]
+  }
+}

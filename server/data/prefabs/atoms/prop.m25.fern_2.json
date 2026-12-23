@@ -1,0 +1,19 @@
+{
+  "atomId": "prop.m25.fern_2",
+  "name": "妖精蕨丛2",
+  "category": "tree",
+  "worldW": 4.2,
+  "worldH": 4.2,
+  "visual": {
+    "asset": "/assets/props/prop_m25_fairy_fern_bush_v2.png",
+    "layer": "L3",
+    "pxPerM": 64
+  },
+  "physics": {
+    "shape": "none"
+  },
+  "lighting": {
+    "blocksVision": false,
+    "castsShadow": false
+  }
+}

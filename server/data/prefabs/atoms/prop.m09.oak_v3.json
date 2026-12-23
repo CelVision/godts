@@ -1,0 +1,19 @@
+{
+  "atomId": "prop.m09.oak_v3",
+  "name": "枯橡树3",
+  "category": "tree",
+  "worldW": 11.4,
+  "worldH": 11.4,
+  "visual": {
+    "asset": "/assets/props/prop_m09_dead_oak_tree_v3.png",
+    "layer": "L4",
+    "pxPerM": 64
+  },
+  "physics": {
+    "shape": "none"
+  },
+  "lighting": {
+    "blocksVision": false,
+    "castsShadow": false
+  }
+}

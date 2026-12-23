@@ -1,0 +1,87 @@
+{
+  "roomId": "room.m03.chamfer_shop_main",
+  "name": "雪镇斜角商铺主室",
+  "gridW": 20.0,
+  "gridH": 20.0,
+  "parts": [
+    {
+      "id": "w_00",
+      "atomId": "wall.m03.seg_1860",
+      "x": 10.0,
+      "y": 0.7,
+      "rotDeg": 0.0
+    },
+    {
+      "id": "w_01",
+      "atomId": "wall.m03.seg_1200",
+      "x": 19.3,
+      "y": 6.7,
+      "rotDeg": 90.0
+    },
+    {
+      "id": "w_02",
+      "atomId": "wall.m03.seg_307",
+      "x": 18.216,
+      "y": 13.784,
+      "rotDeg": 135.0
+    },
+    {
+      "id": "w_03",
+      "atomId": "wall.m03.seg_307",
+      "x": 13.784,
+      "y": 18.216,
+      "rotDeg": 135.0
+    },
+    {
+      "id": "w_04",
+      "atomId": "wall.m03.seg_1200",
+      "x": 6.7,
+      "y": 19.3,
+      "rotDeg": 180.0
+    },
+    {
+      "id": "w_05",
+      "atomId": "wall.m03.seg_1860",
+      "x": 0.7,
+      "y": 10.0,
+      "rotDeg": -90.0
+    },
+    {
+      "id": "door_plaza",
+      "atomId": "device.m03.timber_door",
+      "x": 16.0,
+      "y": 16.0,
+      "rotDeg": 135.0
+    }
+  ],
+  "interiorZone": {
+    "id": "inside",
+    "shape": "polygon",
+    "points": [
+      {
+        "x": 0.7,
+        "y": 0.7
+      },
+      {
+        "x": 19.3,
+        "y": 0.7
+      },
+      {
+        "x": 19.3,
+        "y": 12.7
+      },
+      {
+        "x": 12.7,
+        "y": 19.3
+      },
+      {
+        "x": 0.7,
+        "y": 19.3
+      }
+    ],
+    "tags": [
+      "indoor_shelter",
+      "full_lit_interior"
+    ]
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "atomId": "tile.m04.platform_deck",
+  "name": "索拉里斯研究平台",
+  "category": "tile",
+  "worldW": 14.5,
+  "worldH": 14.5,
+  "visual": {
+    "asset": "/assets/tiles/prop_m04_platform_deck.png",
+    "layer": "L0",
+    "pxPerM": 32
+  },
+  "physics": {
+    "shape": "none"
+  },
+  "lighting": {
+    "blocksVision": false,
+    "castsShadow": false
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "atomId": "prop.m14.ice_awning",
+  "name": "刨冰摊木屋顶",
+  "category": "furniture",
+  "worldW": 8.4,
+  "worldH": 4.2,
+  "visual": {
+    "asset": "/assets/props/prop_m14_shaved_ice_awning.png",
+    "layer": "L2",
+    "pxPerM": 64
+  },
+  "physics": {
+    "shape": "none"
+  },
+  "lighting": {
+    "blocksVision": false,
+    "castsShadow": false
+  }
+}

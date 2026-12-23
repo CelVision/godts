@@ -1,0 +1,30 @@
+{
+  "atomId": "wall.m17.seg_1190",
+  "name": "m17墙段(11.90m)",
+  "category": "wall",
+  "worldW": 11.9,
+  "worldH": 1.3,
+  "visual": {
+    "asset": "/assets/walls/wall_m17_tokiwadai_modern_wall.png",
+    "layer": "L2",
+    "pxPerM": 64
+  },
+  "physics": {
+    "shape": "rect",
+    "heightClass": "high",
+    "blocksMove": true,
+    "blocksBullets": true,
+    "blocksBlast": true,
+    "w": 11.9,
+    "h": 1.3
+  },
+  "lighting": {
+    "blocksVision": true,
+    "castsShadow": true,
+    "opacity": 1.0
+  },
+  "zones": [
+    "no_loot_spawn",
+    "no_trap_spawn"
+  ]
+}

@@ -1,0 +1,25 @@
+{
+  "atomId": "prop.m17.locker_dec",
+  "name": "维护储物柜",
+  "category": "furniture",
+  "worldW": 5.4,
+  "worldH": 3.6,
+  "visual": {
+    "asset": "/assets/containers/container_m17_maintenance_locker.png",
+    "layer": "L2",
+    "pxPerM": 64
+  },
+  "physics": {
+    "shape": "rect",
+    "heightClass": "low",
+    "blocksMove": true,
+    "blocksBullets": false,
+    "blocksBlast": false,
+    "w": 4.4,
+    "h": 2.6
+  },
+  "lighting": {
+    "blocksVision": false,
+    "castsShadow": false
+  }
+}

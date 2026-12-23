@@ -1,0 +1,19 @@
+{
+  "atomId": "tile.m16.cabin_floor",
+  "name": "木屋地板",
+  "category": "tile",
+  "worldW": 17.0,
+  "worldH": 12.0,
+  "visual": {
+    "asset": "/assets/tiles/floor_m16_ranger_cabin_wood.png",
+    "layer": "L0",
+    "pxPerM": 32
+  },
+  "physics": {
+    "shape": "none"
+  },
+  "lighting": {
+    "blocksVision": false,
+    "castsShadow": false
+  }
+}

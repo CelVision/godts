@@ -1,0 +1,25 @@
+{
+  "atomId": "prop.m10.sled_frame",
+  "name": "远征雪橇货架",
+  "category": "furniture",
+  "worldW": 6.2,
+  "worldH": 3.0,
+  "visual": {
+    "asset": "/assets/props/prop_m10_sled_frame_decor.png",
+    "layer": "L2",
+    "pxPerM": 64
+  },
+  "physics": {
+    "shape": "rect",
+    "heightClass": "low",
+    "blocksMove": true,
+    "blocksBullets": false,
+    "blocksBlast": false,
+    "w": 5.2,
+    "h": 2.2
+  },
+  "lighting": {
+    "blocksVision": false,
+    "castsShadow": false
+  }
+}

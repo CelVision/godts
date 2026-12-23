@@ -1,0 +1,108 @@
+{
+  "roomId": "room.m21.pilot_dorm_80x88",
+  "name": "圣Gradius飞行员宿舍",
+  "gridW": 8.0,
+  "gridH": 8.8,
+  "floorTileId": "tile.m21.pilot_dorm_wood",
+  "parts": [
+    {
+      "id": "c_ne",
+      "atomId": "wall.m21.brick_steel_corner",
+      "x": 7.6,
+      "y": 0.4,
+      "rotDeg": 90
+    },
+    {
+      "id": "c_se",
+      "atomId": "wall.m21.brick_steel_corner",
+      "x": 7.6,
+      "y": 8.4,
+      "rotDeg": 180
+    },
+    {
+      "id": "w_n1",
+      "atomId": "wall.m21.brick_steel_240",
+      "x": 1.2,
+      "y": 0.4,
+      "rotDeg": 0
+    },
+    {
+      "id": "w_n2",
+      "atomId": "wall.m21.brick_steel_240",
+      "x": 3.6,
+      "y": 0.4,
+      "rotDeg": 0
+    },
+    {
+      "id": "w_n3",
+      "atomId": "wall.m21.brick_steel_240",
+      "x": 6.0,
+      "y": 0.4,
+      "rotDeg": 0
+    },
+    {
+      "id": "w_s1",
+      "atomId": "wall.m21.brick_steel_240",
+      "x": 1.2,
+      "y": 8.4,
+      "rotDeg": 0
+    },
+    {
+      "id": "door_s",
+      "atomId": "device.m21.blast_door",
+      "x": 3.6,
+      "y": 8.4,
+      "rotDeg": 0
+    },
+    {
+      "id": "w_s3",
+      "atomId": "wall.m21.brick_steel_240",
+      "x": 6.0,
+      "y": 8.4,
+      "rotDeg": 0
+    },
+    {
+      "id": "w_e1",
+      "atomId": "wall.m21.brick_steel_240",
+      "x": 7.6,
+      "y": 2.0,
+      "rotDeg": 90
+    },
+    {
+      "id": "w_e2",
+      "atomId": "wall.m21.brick_steel_240",
+      "x": 7.6,
+      "y": 4.4,
+      "rotDeg": 90
+    },
+    {
+      "id": "w_e3",
+      "atomId": "wall.m21.brick_steel_240",
+      "x": 7.6,
+      "y": 6.8,
+      "rotDeg": 90
+    }
+  ],
+  "containerSlots": [
+    {
+      "id": "slot_wardrobe",
+      "x": 5.6,
+      "y": 2.2,
+      "rotDeg": 0,
+      "lootRole": "pilot_wardrobe",
+      "defaultAtomId": "container.m21.pilot_wardrobe"
+    }
+  ],
+  "interiorZone": {
+    "id": "inside",
+    "shape": "rect",
+    "x": 0.0,
+    "y": 0.8,
+    "w": 7.2,
+    "h": 7.2,
+    "tags": [
+      "indoor_shelter",
+      "full_lit_interior"
+    ]
+  }
+}

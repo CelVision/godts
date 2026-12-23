@@ -1,0 +1,25 @@
+{
+  "atomId": "prop.m25.candy_tbl",
+  "name": "糖果木桌组",
+  "category": "furniture",
+  "worldW": 6.4,
+  "worldH": 3.6,
+  "visual": {
+    "asset": "/assets/props/prop_m25_cottage_candy_table.png",
+    "layer": "L2",
+    "pxPerM": 64
+  },
+  "physics": {
+    "shape": "rect",
+    "heightClass": "low",
+    "blocksMove": true,
+    "blocksBullets": false,
+    "blocksBlast": false,
+    "w": 5.4,
+    "h": 2.8
+  },
+  "lighting": {
+    "blocksVision": false,
+    "castsShadow": false
+  }
+}

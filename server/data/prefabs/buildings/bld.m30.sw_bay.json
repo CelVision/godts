@@ -1,0 +1,15 @@
+{
+  "buildingId": "bld.m30.sw_bay",
+  "name": "装甲与燃料舱",
+  "worldW": 20.0,
+  "worldH": 17.5,
+  "rooms": [
+    {
+      "id": "main",
+      "roomId": "room.m30.sw_bay_main",
+      "x": 0.0,
+      "y": 0.0,
+      "rotDeg": 0
+    }
+  ]
+}

@@ -1,0 +1,25 @@
+{
+  "atomId": "prop.m20.bat_dugout",
+  "name": "球棒桶与长凳",
+  "category": "furniture",
+  "worldW": 3.6,
+  "worldH": 7.2,
+  "visual": {
+    "asset": "/assets/props/prop_m20_bat_barrel_dugout.png",
+    "layer": "L2",
+    "pxPerM": 64
+  },
+  "physics": {
+    "shape": "rect",
+    "heightClass": "low",
+    "blocksMove": true,
+    "blocksBullets": false,
+    "blocksBlast": false,
+    "w": 2.6,
+    "h": 6.0
+  },
+  "lighting": {
+    "blocksVision": false,
+    "castsShadow": false
+  }
+}

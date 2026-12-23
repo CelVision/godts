@@ -1,0 +1,25 @@
+{
+  "atomId": "prop.m20.bench",
+  "name": "褪色公园长椅",
+  "category": "furniture",
+  "worldW": 5.6,
+  "worldH": 2.5,
+  "visual": {
+    "asset": "/assets/props/prop_m20_weathered_park_bench.png",
+    "layer": "L2",
+    "pxPerM": 64
+  },
+  "physics": {
+    "shape": "rect",
+    "heightClass": "low",
+    "blocksMove": true,
+    "blocksBullets": false,
+    "blocksBlast": false,
+    "w": 4.8,
+    "h": 1.8
+  },
+  "lighting": {
+    "blocksVision": false,
+    "castsShadow": false
+  }
+}

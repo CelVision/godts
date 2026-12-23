@@ -1,0 +1,113 @@
+{
+  "roomId": "room.m07.sw_gazebo_main",
+  "name": "八角饮水亭主室",
+  "gridW": 16.0,
+  "gridH": 16.0,
+  "parts": [
+    {
+      "id": "w_00",
+      "atomId": "wall.m07.seg_640",
+      "x": 8.0,
+      "y": 0.6,
+      "rotDeg": 0.0
+    },
+    {
+      "id": "w_01",
+      "atomId": "wall.m07.seg_117",
+      "x": 11.614,
+      "y": 1.014,
+      "rotDeg": 45.0
+    },
+    {
+      "id": "w_02",
+      "atomId": "wall.m07.seg_117",
+      "x": 14.986,
+      "y": 4.386,
+      "rotDeg": 45.0
+    },
+    {
+      "id": "w_03",
+      "atomId": "wall.m07.seg_640",
+      "x": 15.4,
+      "y": 8.0,
+      "rotDeg": 90.0
+    },
+    {
+      "id": "w_04",
+      "atomId": "wall.m07.seg_594",
+      "x": 13.3,
+      "y": 13.3,
+      "rotDeg": 135.0
+    },
+    {
+      "id": "w_05",
+      "atomId": "wall.m07.seg_640",
+      "x": 8.0,
+      "y": 15.4,
+      "rotDeg": 180.0
+    },
+    {
+      "id": "w_06",
+      "atomId": "wall.m07.seg_594",
+      "x": 2.7,
+      "y": 13.3,
+      "rotDeg": -135.0
+    },
+    {
+      "id": "w_07",
+      "atomId": "wall.m07.seg_640",
+      "x": 0.6,
+      "y": 8.0,
+      "rotDeg": -90.0
+    },
+    {
+      "id": "w_08",
+      "atomId": "wall.m07.seg_594",
+      "x": 2.7,
+      "y": 2.7,
+      "rotDeg": -45.0
+    }
+  ],
+  "interiorZone": {
+    "id": "inside",
+    "shape": "polygon",
+    "points": [
+      {
+        "x": 4.8,
+        "y": 0.6
+      },
+      {
+        "x": 11.2,
+        "y": 0.6
+      },
+      {
+        "x": 15.4,
+        "y": 4.8
+      },
+      {
+        "x": 15.4,
+        "y": 11.2
+      },
+      {
+        "x": 11.2,
+        "y": 15.4
+      },
+      {
+        "x": 4.8,
+        "y": 15.4
+      },
+      {
+        "x": 0.6,
+        "y": 11.2
+      },
+      {
+        "x": 0.6,
+        "y": 4.8
+      }
+    ],
+    "tags": [
+      "indoor_shelter",
+      "full_lit_interior"
+    ]
+  }
+}

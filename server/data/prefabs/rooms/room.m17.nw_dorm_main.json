@@ -1,0 +1,104 @@
+{
+  "roomId": "room.m17.nw_dorm_main",
+  "name": "女子宿舍楼",
+  "gridW": 26.5,
+  "gridH": 21.0,
+  "parts": [
+    {
+      "id": "c_nw",
+      "atomId": "wall.m17.corner_130",
+      "x": 0.65,
+      "y": 0.65,
+      "rotDeg": 0
+    },
+    {
+      "id": "c_ne",
+      "atomId": "wall.m17.corner_130",
+      "x": 25.85,
+      "y": 0.65,
+      "rotDeg": 90
+    },
+    {
+      "id": "c_se",
+      "atomId": "wall.m17.corner_130",
+      "x": 25.85,
+      "y": 20.35,
+      "rotDeg": 180
+    },
+    {
+      "id": "c_sw",
+      "atomId": "wall.m17.corner_130",
+      "x": 0.65,
+      "y": 20.35,
+      "rotDeg": 270
+    },
+    {
+      "id": "w_n_0",
+      "atomId": "wall.m17.seg_2390",
+      "x": 13.25,
+      "y": 0.65,
+      "rotDeg": 0
+    },
+    {
+      "id": "w_s_0",
+      "atomId": "wall.m17.seg_510",
+      "x": 3.85,
+      "y": 20.35,
+      "rotDeg": 0
+    },
+    {
+      "id": "door_s_1",
+      "atomId": "device.m17.academy_door",
+      "x": 8.0,
+      "y": 20.35,
+      "rotDeg": 0
+    },
+    {
+      "id": "w_s_2",
+      "atomId": "wall.m17.seg_1560",
+      "x": 17.4,
+      "y": 20.35,
+      "rotDeg": 0
+    },
+    {
+      "id": "w_w_0",
+      "atomId": "wall.m17.seg_1840",
+      "x": 0.65,
+      "y": 10.5,
+      "rotDeg": 90
+    },
+    {
+      "id": "w_e_0",
+      "atomId": "wall.m17.seg_860",
+      "x": 25.85,
+      "y": 5.6,
+      "rotDeg": 90
+    },
+    {
+      "id": "door_e_1",
+      "atomId": "device.m17.academy_door",
+      "x": 25.85,
+      "y": 11.5,
+      "rotDeg": 90
+    },
+    {
+      "id": "w_e_2",
+      "atomId": "wall.m17.seg_660",
+      "x": 25.85,
+      "y": 16.4,
+      "rotDeg": 90
+    }
+  ],
+  "interiorZone": {
+    "id": "inside",
+    "shape": "rect",
+    "x": 1.3,
+    "y": 1.3,
+    "w": 23.9,
+    "h": 18.4,
+    "tags": [
+      "indoor_shelter",
+      "full_lit_interior"
+    ]
+  }
+}

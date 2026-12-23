@@ -1,0 +1,30 @@
+{
+  "atomId": "wall.m29.corner_115",
+  "name": "m29角柱",
+  "category": "wall",
+  "worldW": 1.15,
+  "worldH": 1.15,
+  "visual": {
+    "asset": "/assets/walls/wall_m29_greenhouse_frame_corner.png",
+    "layer": "L2",
+    "pxPerM": 64
+  },
+  "physics": {
+    "shape": "rect",
+    "heightClass": "high",
+    "blocksMove": true,
+    "blocksBullets": true,
+    "blocksBlast": true,
+    "w": 1.15,
+    "h": 1.15
+  },
+  "lighting": {
+    "blocksVision": true,
+    "castsShadow": true,
+    "opacity": 1.0
+  },
+  "zones": [
+    "no_loot_spawn",
+    "no_trap_spawn"
+  ]
+}

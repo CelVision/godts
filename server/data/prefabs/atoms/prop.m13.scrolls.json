@@ -1,0 +1,19 @@
+{
+  "atomId": "prop.m13.scrolls",
+  "name": "脱水卷轴堆",
+  "category": "furniture",
+  "worldW": 5.8,
+  "worldH": 3.8,
+  "visual": {
+    "asset": "/assets/props/prop_m13_dehydrated_scrolls.png",
+    "layer": "L2",
+    "pxPerM": 64
+  },
+  "physics": {
+    "shape": "none"
+  },
+  "lighting": {
+    "blocksVision": false,
+    "castsShadow": false
+  }
+}

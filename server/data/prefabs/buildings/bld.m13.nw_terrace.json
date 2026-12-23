@@ -1,0 +1,15 @@
+{
+  "buildingId": "bld.m13.nw_terrace",
+  "name": "西北威慑平台",
+  "worldW": 27.0,
+  "worldH": 17.5,
+  "rooms": [
+    {
+      "id": "main",
+      "roomId": "room.m13.nw_terrace_main",
+      "x": 0.0,
+      "y": 0.0,
+      "rotDeg": 0
+    }
+  ]
+}

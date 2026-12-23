@@ -1,4 +1,5 @@
 {
+  "schemaVersion": 2,
   "templateId": "m17_tokiwadai",
   "slotId": 17,
   "branchId": 0,
@@ -10,6 +11,390 @@
   "biomeId": "school_urban",
   "isIndoor": false,
   "weatherExposure": 0.72,
+  "baseFloor": {
+    "asset": "/assets/terrains/m17_ground_base.png",
+    "tileMeters": 90,
+    "isFullMap": true
+  },
+  "buildings": [
+    {
+      "id": "bld_nw_dorm",
+      "buildingId": "bld.m17.nw_dorm",
+      "x": 8.0,
+      "y": 7.0,
+      "rotDeg": 0
+    },
+    {
+      "id": "bld_ne_lab",
+      "buildingId": "bld.m17.ne_lab",
+      "x": 54.0,
+      "y": 6.0,
+      "rotDeg": 0
+    },
+    {
+      "id": "bld_sw_office",
+      "buildingId": "bld.m17.sw_office",
+      "x": 8.0,
+      "y": 64.5,
+      "rotDeg": 0
+    },
+    {
+      "id": "bld_se_turbine",
+      "buildingId": "bld.m17.se_turbine",
+      "x": 54.0,
+      "y": 51.5,
+      "rotDeg": 0
+    }
+  ],
+  "outdoorEntities": [
+    {
+      "id": "fl_dorm",
+      "atomId": "tile.m17.dorm_floor",
+      "x": 21.25,
+      "y": 17.5
+    },
+    {
+      "id": "fl_ne",
+      "atomId": "tile.m17.ne_lab_floor",
+      "x": 68.5,
+      "y": 19.5
+    },
+    {
+      "id": "fl_sw",
+      "atomId": "tile.m17.office_floor",
+      "x": 20.5,
+      "y": 71.75
+    },
+    {
+      "id": "em_plaza",
+      "atomId": "tile.m17.em_ring",
+      "x": 45.0,
+      "y": 44.2
+    },
+    {
+      "id": "bed_1",
+      "atomId": "prop.m17.dorm_bed",
+      "x": 12.2,
+      "y": 12.0
+    },
+    {
+      "id": "bed_2",
+      "atomId": "prop.m17.dorm_bed",
+      "x": 17.5,
+      "y": 12.0
+    },
+    {
+      "id": "bed_3",
+      "atomId": "prop.m17.dorm_bed",
+      "x": 12.2,
+      "y": 21.8
+    },
+    {
+      "id": "bed_4",
+      "atomId": "prop.m17.dorm_bed",
+      "x": 30.2,
+      "y": 12.0
+    },
+    {
+      "id": "dtbl_1",
+      "atomId": "prop.m17.dorm_table",
+      "x": 25.0,
+      "y": 20.5
+    },
+    {
+      "id": "lab_dk1",
+      "atomId": "prop.m17.lab_desk",
+      "x": 65.5,
+      "y": 21.0
+    },
+    {
+      "id": "lab_c1",
+      "atomId": "prop.m17.coil_dec",
+      "x": 60.5,
+      "y": 11.8
+    },
+    {
+      "id": "lab_v1",
+      "atomId": "prop.m17.vault_dec",
+      "x": 76.2,
+      "y": 26.8
+    },
+    {
+      "id": "lab_lk1",
+      "atomId": "prop.m17.locker_dec",
+      "x": 58.2,
+      "y": 18.0,
+      "rotDeg": 90
+    },
+    {
+      "id": "sw_sofa",
+      "atomId": "prop.m17.sec_sofa",
+      "x": 19.5,
+      "y": 68.6
+    },
+    {
+      "id": "sw_desk",
+      "atomId": "prop.m17.lab_desk",
+      "x": 19.5,
+      "y": 73.5
+    },
+    {
+      "id": "rh_1",
+      "atomId": "prop.m17.rose_hedge",
+      "x": 12.2,
+      "y": 53.0
+    },
+    {
+      "id": "rh_2",
+      "atomId": "prop.m17.rose_hedge",
+      "x": 22.8,
+      "y": 53.0
+    },
+    {
+      "id": "rh_3",
+      "atomId": "prop.m17.rose_hedge",
+      "x": 15.6,
+      "y": 58.0
+    },
+    {
+      "id": "rh_4",
+      "atomId": "prop.m17.rose_hedge",
+      "x": 26.5,
+      "y": 58.2
+    },
+    {
+      "id": "rh_6",
+      "atomId": "prop.m17.rose_hedge",
+      "x": 11.5,
+      "y": 61.5
+    },
+    {
+      "id": "rh_7",
+      "atomId": "prop.m17.rose_hedge",
+      "x": 31.8,
+      "y": 53.0
+    },
+    {
+      "id": "rh_5",
+      "atomId": "prop.m17.rose_hedge",
+      "x": 31.2,
+      "y": 30.2
+    },
+    {
+      "id": "turb_base",
+      "atomId": "prop.m17.turbine_base",
+      "x": 66.09,
+      "y": 64.86
+    },
+    {
+      "id": "turb_crates",
+      "atomId": "prop.m17.crate_stack",
+      "x": 79.0,
+      "y": 66.5
+    },
+    {
+      "id": "turb_coil",
+      "atomId": "prop.m17.coil_dec",
+      "x": 78.0,
+      "y": 57.5
+    },
+    {
+      "id": "bn_nw",
+      "atomId": "prop.m17.bench",
+      "x": 28.0,
+      "y": 36.2
+    },
+    {
+      "id": "bn_ne",
+      "atomId": "prop.m17.bench",
+      "x": 61.5,
+      "y": 36.2
+    },
+    {
+      "id": "bn_sw",
+      "atomId": "prop.m17.bench",
+      "x": 28.0,
+      "y": 51.2
+    },
+    {
+      "id": "bn_se",
+      "atomId": "prop.m17.bench",
+      "x": 61.5,
+      "y": 50.8
+    },
+    {
+      "id": "hg_n1",
+      "atomId": "prop.m17.hedge_v1",
+      "x": 37.9,
+      "y": 13.0,
+      "rotDeg": 90
+    },
+    {
+      "id": "hg_n2",
+      "atomId": "prop.m17.hedge_v1",
+      "x": 51.8,
+      "y": 13.0,
+      "rotDeg": 90
+    },
+    {
+      "id": "hg_s1",
+      "atomId": "prop.m17.hedge_v1",
+      "x": 37.9,
+      "y": 73.0,
+      "rotDeg": 90
+    },
+    {
+      "id": "hg_s2",
+      "atomId": "prop.m17.hedge_v1",
+      "x": 51.8,
+      "y": 73.0,
+      "rotDeg": 90
+    },
+    {
+      "id": "hg_w1",
+      "atomId": "prop.m17.hedge_v1",
+      "x": 21.8,
+      "y": 37.3
+    },
+    {
+      "id": "hg_e1",
+      "atomId": "prop.m17.hedge_v1",
+      "x": 68.0,
+      "y": 37.3
+    },
+    {
+      "id": "hg_w2",
+      "atomId": "prop.m17.hedge_v1",
+      "x": 21.8,
+      "y": 50.2
+    },
+    {
+      "id": "hg_e2",
+      "atomId": "prop.m17.hedge_v1",
+      "x": 68.0,
+      "y": 50.2
+    },
+    {
+      "id": "hs_01",
+      "atomId": "prop.m17.hedge_v2",
+      "x": 29.0,
+      "y": 4.2
+    },
+    {
+      "id": "hs_02",
+      "atomId": "prop.m17.hedge_v2",
+      "x": 61.0,
+      "y": 4.0
+    },
+    {
+      "id": "hs_03",
+      "atomId": "prop.m17.hedge_v2",
+      "x": 26.0,
+      "y": 84.5
+    },
+    {
+      "id": "hs_04",
+      "atomId": "prop.m17.hedge_v2",
+      "x": 62.0,
+      "y": 84.5
+    },
+    {
+      "id": "tr_01",
+      "atomId": "prop.m17.tree_v1",
+      "x": 5.2,
+      "y": 14.5
+    },
+    {
+      "id": "tr_02",
+      "atomId": "prop.m17.tree_v2",
+      "x": 4.6,
+      "y": 29.0,
+      "rotDeg": 30
+    },
+    {
+      "id": "tr_03",
+      "atomId": "prop.m17.tree_v3",
+      "x": 84.8,
+      "y": 13.0,
+      "rotDeg": -20
+    },
+    {
+      "id": "tr_04",
+      "atomId": "prop.m17.tree_v1",
+      "x": 85.2,
+      "y": 29.5,
+      "rotDeg": 45
+    },
+    {
+      "id": "tr_05",
+      "atomId": "prop.m17.tree_v2",
+      "x": 4.8,
+      "y": 58.0,
+      "rotDeg": 15
+    },
+    {
+      "id": "tr_06",
+      "atomId": "prop.m17.tree_v3",
+      "x": 5.2,
+      "y": 76.0,
+      "rotDeg": -30
+    },
+    {
+      "id": "tr_07",
+      "atomId": "prop.m17.tree_v1",
+      "x": 84.8,
+      "y": 60.0,
+      "rotDeg": 22
+    },
+    {
+      "id": "tr_08",
+      "atomId": "prop.m17.tree_v2",
+      "x": 85.2,
+      "y": 76.5,
+      "rotDeg": -15
+    },
+    {
+      "id": "tr_09",
+      "atomId": "prop.m17.tree_v3",
+      "x": 15.0,
+      "y": 4.4,
+      "rotDeg": 12
+    },
+    {
+      "id": "tr_10",
+      "atomId": "prop.m17.tree_v1",
+      "x": 74.5,
+      "y": 4.2,
+      "rotDeg": -25
+    },
+    {
+      "id": "tr_11",
+      "atomId": "prop.m17.tree_v2",
+      "x": 16.5,
+      "y": 85.0,
+      "rotDeg": 18
+    },
+    {
+      "id": "tr_12",
+      "atomId": "prop.m17.tree_v3",
+      "x": 72.5,
+      "y": 85.2,
+      "rotDeg": -12
+    }
+  ],
+  "zoneRegions": [
+    {
+      "id": "tp_octagon_safe",
+      "shape": "circle",
+      "cx": 45.0,
+      "cy": 44.2,
+      "r": 11.0,
+      "tags": [
+        "player_tp_safe",
+        "no_trap_spawn"
+      ]
+    }
+  ],
   "spatial": {
     "width": 90,
     "height": 90,
@@ -23,315 +408,100 @@
     ],
     "chestPoints": [
       {
-        "x": 22,
-        "y": 22
+        "x": 76.0,
+        "y": 19.5
       },
       {
-        "x": 68,
-        "y": 68
-      }
-    ],
-    "obstacles": [
-      {
-        "id": "m17_nw_hall_n",
-        "kind": "wall",
-        "style": "urban_wall",
-        "x": 78,
-        "y": 11,
-        "w": 1,
-        "h": 16
+        "x": 57.5,
+        "y": 68.5
       },
       {
-        "id": "m17_nw_hall_sw",
-        "kind": "wall",
-        "style": "urban_wall",
-        "x": 66,
-        "y": 11.000000000000002,
-        "w": 1,
-        "h": 6.2
+        "x": 23.0,
+        "y": 13.0
       },
       {
-        "id": "m17_nw_hall_se",
-        "kind": "wall",
-        "style": "urban_wall",
-        "x": 66,
-        "y": 20.8,
-        "w": 1,
-        "h": 6.2
+        "x": 13.5,
+        "y": 72.5
       },
       {
-        "id": "m17_nw_hall_w",
-        "kind": "wall",
-        "style": "urban_wall",
-        "x": 67,
-        "y": 11,
-        "w": 11,
-        "h": 1
-      },
-      {
-        "id": "m17_nw_hall_en",
-        "kind": "wall",
-        "style": "urban_wall",
-        "x": 74.30000000000001,
-        "y": 26,
-        "w": 3.7,
-        "h": 1
-      },
-      {
-        "id": "m17_nw_hall_es",
-        "kind": "wall",
-        "style": "urban_wall",
-        "x": 67,
-        "y": 26,
-        "w": 3.7,
-        "h": 1
-      },
-      {
-        "id": "m17_nw_desk1",
-        "kind": "cover",
-        "style": "school_desk",
-        "x": 73.19999999999999,
-        "y": 13.999999999999998,
-        "w": 1.8,
-        "h": 2.8
-      },
-      {
-        "id": "m17_nw_desk2",
-        "kind": "cover",
-        "style": "school_desk",
-        "x": 73.19999999999999,
-        "y": 21,
-        "w": 1.8,
-        "h": 2.8
-      },
-      {
-        "id": "m17_se_annex_nw",
-        "kind": "wall",
-        "style": "urban_wall",
-        "x": 25,
-        "y": 62.99999999999999,
-        "w": 1,
-        "h": 5.7
-      },
-      {
-        "id": "m17_se_annex_ne",
-        "kind": "wall",
-        "style": "urban_wall",
-        "x": 25,
-        "y": 72.3,
-        "w": 1,
-        "h": 5.7
-      },
-      {
-        "id": "m17_se_annex_s",
-        "kind": "wall",
-        "style": "urban_wall",
-        "x": 13,
-        "y": 63,
-        "w": 1,
-        "h": 15
-      },
-      {
-        "id": "m17_se_annex_wn",
-        "kind": "wall",
-        "style": "urban_wall",
-        "x": 21.300000000000004,
-        "y": 63,
-        "w": 3.7,
-        "h": 1
-      },
-      {
-        "id": "m17_se_annex_ws",
-        "kind": "wall",
-        "style": "urban_wall",
-        "x": 14.000000000000009,
-        "y": 63,
-        "w": 3.7,
-        "h": 1
-      },
-      {
-        "id": "m17_se_annex_e",
-        "kind": "wall",
-        "style": "urban_wall",
-        "x": 14,
-        "y": 77,
-        "w": 11,
-        "h": 1
-      },
-      {
-        "id": "m17_se_desk1",
-        "kind": "cover",
-        "style": "school_desk",
-        "x": 20.699999999999996,
-        "y": 66,
-        "w": 1.8,
-        "h": 2.8
-      },
-      {
-        "id": "m17_se_desk2",
-        "kind": "cover",
-        "style": "school_desk",
-        "x": 15.699999999999994,
-        "y": 72,
-        "w": 1.8,
-        "h": 2.8
-      },
-      {
-        "id": "m17_ne_cover1",
-        "kind": "cover",
-        "style": "school_desk",
-        "x": 62.599999999999994,
-        "y": 64,
-        "w": 2.4,
-        "h": 3.4
-      },
-      {
-        "id": "m17_ne_cover2",
-        "kind": "cover",
-        "style": "school_desk",
-        "x": 73.19999999999999,
-        "y": 73,
-        "w": 2.8,
-        "h": 2.8
-      },
-      {
-        "id": "m17_sw_wall1",
-        "kind": "wall",
-        "style": "urban_wall",
-        "x": 23.900000000000002,
-        "y": 14,
-        "w": 1.1,
-        "h": 10
-      },
-      {
-        "id": "m17_sw_wall2",
-        "kind": "wall",
-        "style": "urban_wall",
-        "x": 15.400000000000006,
-        "y": 14,
-        "w": 8.5,
-        "h": 1.1
-      },
-      {
-        "id": "m17_sw_bench",
-        "kind": "cover",
-        "style": "school_desk",
-        "x": 17,
-        "y": 21,
-        "w": 2,
-        "h": 3
-      }
-    ],
-    "bushes": [
-      {
-        "id": "m17_bush_n",
-        "kind": "bush",
-        "x": 73.5,
-        "y": 42,
-        "w": 4.5,
-        "h": 6
-      },
-      {
-        "id": "m17_bush_s",
-        "kind": "bush",
-        "x": 12,
-        "y": 42,
-        "w": 4.5,
-        "h": 6
-      },
-      {
-        "id": "m17_bush_w",
-        "kind": "bush",
-        "x": 41.5,
-        "y": 12,
-        "w": 6,
-        "h": 4.5
-      },
-      {
-        "id": "m17_bush_e",
-        "kind": "bush",
-        "x": 41.5,
-        "y": 73.5,
-        "w": 6,
-        "h": 4.5
-      },
-      {
-        "id": "m17_bush_ne",
-        "kind": "bush",
         "x": 69.5,
-        "y": 57,
-        "w": 4.5,
-        "h": 4.5
+        "y": 11.5
       },
       {
-        "id": "m17_bush_sw",
-        "kind": "bush",
-        "x": 15.800000000000006,
-        "y": 28,
-        "w": 4.2,
-        "h": 5
+        "x": 77.5,
+        "y": 11.5
       }
     ],
-    "scenery": [
-      {
-        "id": "m17_road_ns",
-        "kind": "road",
-        "style": "asphalt",
-        "x": 4,
-        "y": 41,
-        "w": 82,
-        "h": 8
-      },
-      {
-        "id": "m17_road_ew",
-        "kind": "road",
-        "style": "asphalt",
-        "x": 41,
-        "y": 4,
-        "w": 8,
-        "h": 82
-      },
-      {
-        "id": "m17_plaza",
-        "kind": "plaza",
-        "style": "urban",
-        "label": "中庭广场",
-        "x": 35,
-        "y": 35,
-        "w": 20,
-        "h": 20
-      },
-      {
-        "id": "m17_nw_hall_floor",
-        "kind": "floor_tile",
-        "style": "urban",
-        "label": "教学楼",
-        "x": 66,
-        "y": 11,
-        "w": 13,
-        "h": 16
-      },
-      {
-        "id": "m17_se_annex_floor",
-        "kind": "floor_wood",
-        "style": "urban",
-        "label": "社团活动室",
-        "x": 13,
-        "y": 63,
-        "w": 13,
-        "h": 15
-      },
-      {
-        "id": "m17_ne_garden",
-        "kind": "flower_bed",
-        "style": "urban",
-        "x": 67,
-        "y": 63,
-        "w": 10,
-        "h": 14
-      }
-    ]
+    "obstacles": [],
+    "bushes": [],
+    "scenery": []
   },
+  "devices": [
+    {
+      "id": "m17_def_nw",
+      "deviceKind": "prop_m17_academy_defense_node",
+      "prefabId": "prop.m17.academy_defense_node",
+      "x": 29.8,
+      "y": 29.8,
+      "w": 2.2,
+      "h": 2.2,
+      "interactRadiusM": 2.0
+    },
+    {
+      "id": "m17_def_se",
+      "deviceKind": "prop_m17_academy_defense_node",
+      "prefabId": "prop.m17.academy_defense_node",
+      "x": 50.8,
+      "y": 54.5,
+      "w": 2.2,
+      "h": 2.2,
+      "interactRadiusM": 2.0
+    }
+  ],
+  "containers": [
+    {
+      "instanceId": "m17_ctr_1",
+      "containerId": "m17_academy_tech_vault",
+      "x": 76.0,
+      "y": 19.5,
+      "capacityOverride": 6
+    },
+    {
+      "instanceId": "m17_ctr_2",
+      "containerId": "m17_academy_vending",
+      "x": 57.5,
+      "y": 68.5,
+      "capacityOverride": 6
+    },
+    {
+      "instanceId": "m17_ctr_3",
+      "containerId": "m17_dorm_wardrobe",
+      "x": 23.0,
+      "y": 13.0,
+      "capacityOverride": 6
+    },
+    {
+      "instanceId": "m17_ctr_4",
+      "containerId": "m17_esper_audio_terminal",
+      "x": 13.5,
+      "y": 72.5,
+      "capacityOverride": 4
+    },
+    {
+      "instanceId": "m17_ctr_5",
+      "containerId": "m17_hv_coil_rack",
+      "x": 69.5,
+      "y": 11.5,
+      "capacityOverride": 4
+    },
+    {
+      "instanceId": "m17_ctr_6",
+      "containerId": "m17_maintenance_locker",
+      "x": 77.5,
+      "y": 11.5,
+      "capacityOverride": 6
+    }
+  ],
   "itemSpawns": [
     {
       "areaStage": 0,
@@ -501,5 +671,6 @@
         "templateId": "wep_wp_a856dca8"
       }
     }
-  ]
+  ],
+  "npcSpawns": {}
 }

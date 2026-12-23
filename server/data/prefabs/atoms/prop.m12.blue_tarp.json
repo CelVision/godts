@@ -1,0 +1,19 @@
+{
+  "atomId": "prop.m12.blue_tarp",
+  "name": "蓝色防水篷布",
+  "category": "furniture",
+  "worldW": 6.0,
+  "worldH": 6.0,
+  "visual": {
+    "asset": "/assets/props/prop_m12_blue_tarp_canopy.png",
+    "layer": "L2",
+    "pxPerM": 64
+  },
+  "physics": {
+    "shape": "none"
+  },
+  "lighting": {
+    "blocksVision": false,
+    "castsShadow": false
+  }
+}

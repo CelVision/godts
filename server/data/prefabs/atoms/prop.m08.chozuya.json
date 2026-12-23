@@ -1,0 +1,25 @@
+{
+  "atomId": "prop.m08.chozuya",
+  "name": "手水舍水钵",
+  "category": "cover",
+  "worldW": 5.2,
+  "worldH": 4.0,
+  "visual": {
+    "asset": "/assets/devices/landmark_m08_chozuya_basin.png",
+    "layer": "L2",
+    "pxPerM": 64
+  },
+  "physics": {
+    "shape": "rect",
+    "heightClass": "low",
+    "blocksMove": true,
+    "blocksBullets": false,
+    "blocksBlast": false,
+    "w": 4.16,
+    "h": 3.2
+  },
+  "lighting": {
+    "blocksVision": false,
+    "castsShadow": false
+  }
+}

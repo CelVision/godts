@@ -1,0 +1,19 @@
+{
+  "atomId": "tile.m31.time_rift",
+  "name": "西南后院时空裂隙",
+  "category": "tile",
+  "worldW": 12.6,
+  "worldH": 12.6,
+  "visual": {
+    "asset": "/assets/props/landmark_m31_backyard_time_rift.png",
+    "layer": "L0",
+    "pxPerM": 32
+  },
+  "physics": {
+    "shape": "none"
+  },
+  "lighting": {
+    "blocksVision": false,
+    "castsShadow": false
+  }
+}

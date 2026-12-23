@@ -1,0 +1,87 @@
+{
+  "roomId": "room.m18.se_showroom_main",
+  "name": "复古家具展厅主室",
+  "gridW": 31.0,
+  "gridH": 20.0,
+  "parts": [
+    {
+      "id": "w_00",
+      "atomId": "wall.m18.seg_2030",
+      "x": 20.15,
+      "y": 0.7,
+      "rotDeg": 0.0
+    },
+    {
+      "id": "w_01",
+      "atomId": "wall.m18.seg_1860",
+      "x": 30.3,
+      "y": 10.0,
+      "rotDeg": 90.0
+    },
+    {
+      "id": "w_02",
+      "atomId": "wall.m18.seg_1073",
+      "x": 24.934,
+      "y": 19.3,
+      "rotDeg": 180.0
+    },
+    {
+      "id": "w_03",
+      "atomId": "wall.m18.seg_1547",
+      "x": 8.434,
+      "y": 19.3,
+      "rotDeg": 180.0
+    },
+    {
+      "id": "w_04",
+      "atomId": "wall.m18.seg_930",
+      "x": 0.7,
+      "y": 14.65,
+      "rotDeg": -90.0
+    },
+    {
+      "id": "w_05",
+      "atomId": "wall.m18.seg_1315",
+      "x": 5.35,
+      "y": 5.35,
+      "rotDeg": -45.0
+    },
+    {
+      "id": "door_s",
+      "atomId": "device.m18.showa_door",
+      "x": 17.868,
+      "y": 19.3,
+      "rotDeg": 180.0
+    }
+  ],
+  "interiorZone": {
+    "id": "inside",
+    "shape": "polygon",
+    "points": [
+      {
+        "x": 10.0,
+        "y": 0.7
+      },
+      {
+        "x": 30.3,
+        "y": 0.7
+      },
+      {
+        "x": 30.3,
+        "y": 19.3
+      },
+      {
+        "x": 0.7,
+        "y": 19.3
+      },
+      {
+        "x": 0.7,
+        "y": 10.0
+      }
+    ],
+    "tags": [
+      "indoor_shelter",
+      "full_lit_interior"
+    ]
+  }
+}

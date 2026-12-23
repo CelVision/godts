@@ -1,0 +1,19 @@
+{
+  "atomId": "tile.m06.mosaic_plaza",
+  "name": "梦幻向日葵马赛克广场",
+  "category": "tile",
+  "worldW": 24.0,
+  "worldH": 24.0,
+  "visual": {
+    "asset": "/assets/tiles/landmark_m06_dream_mosaic_plaza.png",
+    "layer": "L0",
+    "pxPerM": 32
+  },
+  "physics": {
+    "shape": "none"
+  },
+  "lighting": {
+    "blocksVision": false,
+    "castsShadow": false
+  }
+}

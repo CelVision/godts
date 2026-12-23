@@ -1,0 +1,19 @@
+{
+  "atomId": "prop.m19.curtain",
+  "name": "浅青隐私隔帘",
+  "category": "furniture",
+  "worldW": 7.8,
+  "worldH": 2.0,
+  "visual": {
+    "asset": "/assets/props/prop_m19_ward_privacy_curtain.png",
+    "layer": "L2",
+    "pxPerM": 64
+  },
+  "physics": {
+    "shape": "none"
+  },
+  "lighting": {
+    "blocksVision": false,
+    "castsShadow": false
+  }
+}

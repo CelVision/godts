@@ -1,0 +1,19 @@
+{
+  "atomId": "prop.m16.apple_tree",
+  "name": "苹果树冠",
+  "category": "tree",
+  "worldW": 8.8,
+  "worldH": 8.8,
+  "visual": {
+    "asset": "/assets/props/prop_m16_apple_tree_canopy.png",
+    "layer": "L4",
+    "pxPerM": 64
+  },
+  "physics": {
+    "shape": "none"
+  },
+  "lighting": {
+    "blocksVision": false,
+    "castsShadow": false
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "atomId": "tile.m01.alloy_plaza_pad",
+  "name": "端点合金广场地台",
+  "category": "tile",
+  "worldW": 26.0,
+  "worldH": 26.0,
+  "visual": {
+    "asset": "/assets/tiles/scenery_m01_alloy_plaza_pad.png",
+    "layer": "L0",
+    "pxPerM": 32
+  },
+  "physics": {
+    "shape": "none"
+  },
+  "lighting": {
+    "blocksVision": false,
+    "castsShadow": false
+  }
+}

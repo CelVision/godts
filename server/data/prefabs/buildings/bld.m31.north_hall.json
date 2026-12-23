@@ -1,0 +1,20 @@
+{
+  "buildingId": "bld.m31.north_hall",
+  "name": "北馆测音大厅",
+  "worldW": 63.2,
+  "worldH": 18.3,
+  "rooms": [
+    {
+      "id": "main",
+      "roomId": "room.m31.north_hall_main",
+      "x": 0.0,
+      "y": 0.0,
+      "rotDeg": 0
+    }
+  ],
+  "buildingSkin": {
+    "enabled": true,
+    "asset": "/assets/building_skins/bld_m31_north_hall_skin.png",
+    "iouScore": 0.845
+  }
+}

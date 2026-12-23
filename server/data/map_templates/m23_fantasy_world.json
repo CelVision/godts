@@ -1,4 +1,5 @@
 {
+  "schemaVersion": 2,
   "templateId": "m23_fantasy_world",
   "slotId": 23,
   "branchId": 0,
@@ -10,6 +11,252 @@
   "biomeId": "snow_frost",
   "isIndoor": false,
   "weatherExposure": 1,
+  "baseFloor": {
+    "asset": "/assets/terrains/m23_desolate_snowfield.png",
+    "tileMeters": 15,
+    "isFullMap": false
+  },
+  "buildings": [],
+  "outdoorEntities": [
+    {
+      "id": "sr_1",
+      "atomId": "tile.m23.snow_ridge",
+      "x": 46.5,
+      "y": 24.5,
+      "rotDeg": -22
+    },
+    {
+      "id": "sr_2",
+      "atomId": "tile.m23.snow_ridge",
+      "x": 22.0,
+      "y": 64.0,
+      "rotDeg": 32
+    },
+    {
+      "id": "sr_3",
+      "atomId": "tile.m23.snow_drift",
+      "x": 66.5,
+      "y": 66.5,
+      "rotDeg": -18
+    },
+    {
+      "id": "sr_4",
+      "atomId": "tile.m23.snow_drift",
+      "x": 24.0,
+      "y": 26.5,
+      "rotDeg": 15
+    },
+    {
+      "id": "sr_5",
+      "atomId": "tile.m23.snow_ridge",
+      "x": 74.0,
+      "y": 44.0,
+      "rotDeg": 40
+    },
+    {
+      "id": "sr_6",
+      "atomId": "tile.m23.snow_drift",
+      "x": 45.0,
+      "y": 54.0,
+      "rotDeg": -8
+    },
+    {
+      "id": "clock_nw",
+      "atomId": "tile.m23.clock_dial",
+      "x": 22.5,
+      "y": 21.5
+    },
+    {
+      "id": "gear_1",
+      "atomId": "prop.m23.gears",
+      "x": 38.0,
+      "y": 14.5,
+      "rotDeg": 24
+    },
+    {
+      "id": "gear_2",
+      "atomId": "prop.m23.gears",
+      "x": 75.5,
+      "y": 38.5,
+      "rotDeg": -15
+    },
+    {
+      "id": "airship_se",
+      "atomId": "prop.m23.airship",
+      "x": 66.0,
+      "y": 61.5
+    },
+    {
+      "id": "hull_sw",
+      "atomId": "prop.m23.hull",
+      "x": 22.5,
+      "y": 54.0,
+      "rotDeg": -12
+    },
+    {
+      "id": "hull_s",
+      "atomId": "prop.m23.hull",
+      "x": 42.0,
+      "y": 75.5,
+      "rotDeg": 18
+    },
+    {
+      "id": "sc_1",
+      "atomId": "prop.m23.scrap_1",
+      "x": 14.5,
+      "y": 76.5
+    },
+    {
+      "id": "sc_2",
+      "atomId": "prop.m23.scrap_2",
+      "x": 44.5,
+      "y": 10.5,
+      "rotDeg": 25
+    },
+    {
+      "id": "orb_ne",
+      "atomId": "prop.m23.orb_shrine",
+      "x": 71.5,
+      "y": 18.5
+    },
+    {
+      "id": "orb_w",
+      "atomId": "prop.m23.orb_shrine",
+      "x": 12.5,
+      "y": 44.5
+    },
+    {
+      "id": "orb_se",
+      "atomId": "prop.m23.orb_shrine",
+      "x": 73.5,
+      "y": 79.0
+    },
+    {
+      "id": "fr_00",
+      "atomId": "prop.m23.frost_1",
+      "x": 9.5,
+      "y": 12.0,
+      "rotDeg": 0
+    },
+    {
+      "id": "fr_01",
+      "atomId": "prop.m23.frost_2",
+      "x": 54.0,
+      "y": 12.0,
+      "rotDeg": 39
+    },
+    {
+      "id": "fr_02",
+      "atomId": "prop.m23.frost_1",
+      "x": 63.0,
+      "y": 26.5,
+      "rotDeg": 78
+    },
+    {
+      "id": "fr_03",
+      "atomId": "prop.m23.frost_2",
+      "x": 81.0,
+      "y": 14.5,
+      "rotDeg": 117
+    },
+    {
+      "id": "fr_04",
+      "atomId": "prop.m23.frost_1",
+      "x": 80.5,
+      "y": 29.0,
+      "rotDeg": 156
+    },
+    {
+      "id": "fr_05",
+      "atomId": "prop.m23.frost_2",
+      "x": 78.5,
+      "y": 49.0,
+      "rotDeg": 195
+    },
+    {
+      "id": "fr_06",
+      "atomId": "prop.m23.frost_1",
+      "x": 9.5,
+      "y": 31.5,
+      "rotDeg": 234
+    },
+    {
+      "id": "fr_07",
+      "atomId": "prop.m23.frost_2",
+      "x": 10.5,
+      "y": 58.0,
+      "rotDeg": 273
+    },
+    {
+      "id": "fr_08",
+      "atomId": "prop.m23.frost_1",
+      "x": 31.5,
+      "y": 43.0,
+      "rotDeg": 312
+    },
+    {
+      "id": "fr_09",
+      "atomId": "prop.m23.frost_2",
+      "x": 53.5,
+      "y": 41.0,
+      "rotDeg": 351
+    },
+    {
+      "id": "fr_10",
+      "atomId": "prop.m23.frost_1",
+      "x": 31.5,
+      "y": 67.0,
+      "rotDeg": 30
+    },
+    {
+      "id": "fr_11",
+      "atomId": "prop.m23.frost_2",
+      "x": 55.5,
+      "y": 78.5,
+      "rotDeg": 69
+    },
+    {
+      "id": "fr_12",
+      "atomId": "prop.m23.frost_1",
+      "x": 27.5,
+      "y": 79.5,
+      "rotDeg": 108
+    },
+    {
+      "id": "fr_13",
+      "atomId": "prop.m23.frost_2",
+      "x": 12.0,
+      "y": 68.0,
+      "rotDeg": 147
+    },
+    {
+      "id": "fr_14",
+      "atomId": "prop.m23.frost_1",
+      "x": 49.5,
+      "y": 62.5,
+      "rotDeg": 186
+    },
+    {
+      "id": "fr_15",
+      "atomId": "prop.m23.frost_2",
+      "x": 65.0,
+      "y": 41.5,
+      "rotDeg": 225
+    }
+  ],
+  "zoneRegions": [
+    {
+      "id": "tp_snow_safe",
+      "shape": "circle",
+      "cx": 45.0,
+      "cy": 45.0,
+      "r": 8.0,
+      "tags": [
+        "player_tp_safe",
+        "no_trap_spawn"
+      ]
+    }
+  ],
   "spatial": {
     "width": 90,
     "height": 90,
@@ -23,271 +270,46 @@
     ],
     "chestPoints": [
       {
-        "x": 22,
-        "y": 22
+        "x": 12.5,
+        "y": 24.5
       },
       {
-        "x": 68,
-        "y": 68
+        "x": 70.5,
+        "y": 71.0
+      },
+      {
+        "x": 28.5,
+        "y": 73.5
       }
     ],
-    "obstacles": [
-      {
-        "id": "m23_cottage_nw_n",
-        "kind": "wall",
-        "style": "snow_wall",
-        "x": 12,
-        "y": 63,
-        "w": 1,
-        "h": 15
-      },
-      {
-        "id": "m23_cottage_nw_sw",
-        "kind": "wall",
-        "style": "snow_wall",
-        "x": 24,
-        "y": 72.30000000000001,
-        "w": 1,
-        "h": 5.7
-      },
-      {
-        "id": "m23_cottage_nw_se",
-        "kind": "wall",
-        "style": "snow_wall",
-        "x": 24,
-        "y": 62.99999999999999,
-        "w": 1,
-        "h": 5.7
-      },
-      {
-        "id": "m23_cottage_nw_w",
-        "kind": "wall",
-        "style": "snow_wall",
-        "x": 13,
-        "y": 77,
-        "w": 11,
-        "h": 1
-      },
-      {
-        "id": "m23_cottage_nw_en",
-        "kind": "wall",
-        "style": "snow_wall",
-        "x": 13.000000000000002,
-        "y": 63,
-        "w": 3.7,
-        "h": 1
-      },
-      {
-        "id": "m23_cottage_nw_es",
-        "kind": "wall",
-        "style": "snow_wall",
-        "x": 20.3,
-        "y": 63,
-        "w": 3.7,
-        "h": 1
-      },
-      {
-        "id": "m23_bench_nw",
-        "kind": "cover",
-        "style": "snow_bench",
-        "x": 17,
-        "y": 71,
-        "w": 2,
-        "h": 3
-      },
-      {
-        "id": "m23_cottage_se_nw",
-        "kind": "wall",
-        "style": "snow_wall",
-        "x": 64,
-        "y": 21.300000000000004,
-        "w": 1,
-        "h": 5.7
-      },
-      {
-        "id": "m23_cottage_se_ne",
-        "kind": "wall",
-        "style": "snow_wall",
-        "x": 64,
-        "y": 12.000000000000009,
-        "w": 1,
-        "h": 5.7
-      },
-      {
-        "id": "m23_cottage_se_s",
-        "kind": "wall",
-        "style": "snow_wall",
-        "x": 76,
-        "y": 12,
-        "w": 1,
-        "h": 15
-      },
-      {
-        "id": "m23_cottage_se_wn",
-        "kind": "wall",
-        "style": "snow_wall",
-        "x": 65,
-        "y": 26,
-        "w": 3.7,
-        "h": 1
-      },
-      {
-        "id": "m23_cottage_se_ws",
-        "kind": "wall",
-        "style": "snow_wall",
-        "x": 72.3,
-        "y": 26,
-        "w": 3.7,
-        "h": 1
-      },
-      {
-        "id": "m23_cottage_se_e",
-        "kind": "wall",
-        "style": "snow_wall",
-        "x": 65,
-        "y": 12,
-        "w": 11,
-        "h": 1
-      },
-      {
-        "id": "m23_bench_se",
-        "kind": "cover",
-        "style": "snow_bench",
-        "x": 69,
-        "y": 16,
-        "w": 2,
-        "h": 3
-      },
-      {
-        "id": "m23_pine_ne1",
-        "kind": "tree",
-        "style": "snow_pine",
-        "x": 16,
-        "y": 21.800000000000004,
-        "w": 3.2,
-        "h": 3.2
-      },
-      {
-        "id": "m23_pine_ne2",
-        "kind": "tree",
-        "style": "snow_pine",
-        "x": 24,
-        "y": 12.800000000000006,
-        "w": 3.2,
-        "h": 3.2
-      },
-      {
-        "id": "m23_bench_ne",
-        "kind": "cover",
-        "style": "snow_bench",
-        "x": 26,
-        "y": 24.599999999999998,
-        "w": 2.2,
-        "h": 3.4
-      }
-    ],
-    "bushes": [
-      {
-        "id": "m23_bush_n",
-        "kind": "bush",
-        "x": 13,
-        "y": 42,
-        "w": 4.5,
-        "h": 6
-      },
-      {
-        "id": "m23_bush_s",
-        "kind": "bush",
-        "x": 72.5,
-        "y": 42,
-        "w": 4.5,
-        "h": 6
-      },
-      {
-        "id": "m23_bush_w",
-        "kind": "bush",
-        "x": 42,
-        "y": 73.5,
-        "w": 6,
-        "h": 4.5
-      },
-      {
-        "id": "m23_bush_e",
-        "kind": "bush",
-        "x": 42,
-        "y": 12,
-        "w": 6,
-        "h": 4.5
-      },
-      {
-        "id": "m23_bush_ne",
-        "kind": "bush",
-        "x": 16,
-        "y": 29,
-        "w": 4.5,
-        "h": 5
-      },
-      {
-        "id": "m23_bush_sw",
-        "kind": "bush",
-        "x": 70,
-        "y": 56,
-        "w": 4.5,
-        "h": 5
-      }
-    ],
-    "scenery": [
-      {
-        "id": "m23_snow_plaza",
-        "kind": "snow_plaza",
-        "style": "frost",
-        "label": "冰雪中庭",
-        "x": 35,
-        "y": 35,
-        "w": 20,
-        "h": 20
-      },
-      {
-        "id": "m23_snow_path_ns",
-        "kind": "road",
-        "style": "snow",
-        "x": 6,
-        "y": 42,
-        "w": 78,
-        "h": 6
-      },
-      {
-        "id": "m23_frozen_pond",
-        "kind": "water_pond",
-        "style": "ice",
-        "label": "结冰湖面",
-        "x": 62,
-        "y": 63,
-        "w": 11,
-        "h": 14
-      },
-      {
-        "id": "m23_cottage_nw_floor",
-        "kind": "floor_wood",
-        "style": "frost",
-        "label": "木屋宿所",
-        "x": 12,
-        "y": 63,
-        "w": 13,
-        "h": 15
-      },
-      {
-        "id": "m23_cottage_se_floor",
-        "kind": "floor_wood",
-        "style": "frost",
-        "label": "暖房哨所",
-        "x": 64,
-        "y": 12,
-        "w": 13,
-        "h": 15
-      }
-    ]
+    "obstacles": [],
+    "bushes": [],
+    "scenery": []
   },
+  "devices": [],
+  "containers": [
+    {
+      "instanceId": "m23_ctr_1",
+      "containerId": "m23_chrono_snow_coffer",
+      "x": 12.5,
+      "y": 24.5,
+      "capacityOverride": 4
+    },
+    {
+      "instanceId": "m23_ctr_2",
+      "containerId": "m23_light_orb_cradle",
+      "x": 70.5,
+      "y": 71.0,
+      "capacityOverride": 4
+    },
+    {
+      "instanceId": "m23_ctr_3",
+      "containerId": "m23_scrap_relic_pile",
+      "x": 28.5,
+      "y": 73.5,
+      "capacityOverride": 4
+    }
+  ],
   "itemSpawns": [
     {
       "areaStage": 0,

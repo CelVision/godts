@@ -1,0 +1,20 @@
+{
+  "buildingId": "bld.m07.sw_gazebo",
+  "name": "八角饮水亭",
+  "worldW": 16.0,
+  "worldH": 16.0,
+  "rooms": [
+    {
+      "id": "main",
+      "roomId": "room.m07.sw_gazebo_main",
+      "x": 0.0,
+      "y": 0.0,
+      "rotDeg": 0
+    }
+  ],
+  "buildingSkin": {
+    "enabled": true,
+    "asset": "/assets/building_skins/bld_m07_sw_gazebo.png",
+    "iouScore": 0.9228
+  }
+}

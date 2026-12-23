@@ -1,0 +1,19 @@
+{
+  "atomId": "tile.m20.shed_floor",
+  "name": "侧屋木地板",
+  "category": "tile",
+  "worldW": 11.0,
+  "worldH": 19.0,
+  "visual": {
+    "asset": "/assets/tiles/floor_m20_bakery_timber.png",
+    "layer": "L0",
+    "pxPerM": 32
+  },
+  "physics": {
+    "shape": "none"
+  },
+  "lighting": {
+    "blocksVision": false,
+    "castsShadow": false
+  }
+}

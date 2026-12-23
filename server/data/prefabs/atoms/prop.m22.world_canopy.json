@@ -1,0 +1,19 @@
+{
+  "atomId": "prop.m22.world_canopy",
+  "name": "起源之树巨冠",
+  "category": "tree",
+  "worldW": 31.0,
+  "worldH": 31.0,
+  "visual": {
+    "asset": "/assets/props/landmark_m22_origin_world_tree.png",
+    "layer": "L4",
+    "pxPerM": 64
+  },
+  "physics": {
+    "shape": "none"
+  },
+  "lighting": {
+    "blocksVision": false,
+    "castsShadow": false
+  }
+}

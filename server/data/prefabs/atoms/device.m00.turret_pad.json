@@ -1,0 +1,22 @@
+{
+  "atomId": "device.m00.turret_pad",
+  "name": "防御炮台基座",
+  "category": "device",
+  "worldW": 3.2,
+  "worldH": 3.2,
+  "visual": {
+    "asset": "/assets/devices/prop_m00_turret_pad.png",
+    "layer": "L2",
+    "pxPerM": 64
+  },
+  "physics": {
+    "shape": "none"
+  },
+  "lighting": {
+    "blocksVision": false,
+    "castsShadow": false
+  },
+  "zones": [
+    "no_trap_spawn"
+  ]
+}

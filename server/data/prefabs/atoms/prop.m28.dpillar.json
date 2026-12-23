@@ -1,0 +1,25 @@
+{
+  "atomId": "prop.m28.dpillar",
+  "name": "裂痕数据柱",
+  "category": "cover",
+  "worldW": 4.0,
+  "worldH": 4.0,
+  "visual": {
+    "asset": "/assets/props/prop_m28_cracked_data_pillar.png",
+    "layer": "L2",
+    "pxPerM": 64
+  },
+  "physics": {
+    "shape": "rect",
+    "heightClass": "high",
+    "blocksMove": true,
+    "blocksBullets": true,
+    "blocksBlast": true,
+    "w": 2.8,
+    "h": 2.8
+  },
+  "lighting": {
+    "blocksVision": true,
+    "castsShadow": true
+  }
+}

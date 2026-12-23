@@ -1,0 +1,29 @@
+{
+  "atomId": "container.m03.jam_shelf",
+  "name": "果酱货架",
+  "category": "container",
+  "worldW": 1.4,
+  "worldH": 1.0,
+  "visual": {
+    "asset": "/assets/containers/container_m03_jam_shelf.png",
+    "layer": "L2",
+    "pxPerM": 64
+  },
+  "physics": {
+    "shape": "rect",
+    "heightClass": "high",
+    "blocksMove": true,
+    "blocksBullets": true,
+    "blocksBlast": true,
+    "w": 1.4,
+    "h": 1.0
+  },
+  "lighting": {
+    "blocksVision": true,
+    "castsShadow": true,
+    "opacity": 1.0
+  },
+  "zones": [
+    "no_trap_spawn"
+  ]
+}

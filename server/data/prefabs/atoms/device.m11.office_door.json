@@ -1,0 +1,31 @@
+{
+  "atomId": "device.m11.office_door",
+  "name": "作战本部双开滑门",
+  "category": "door",
+  "worldW": 4.6,
+  "worldH": 1.3,
+  "visual": {
+    "asset": "/assets/devices/door_m11_office_door_closed.png",
+    "openAsset": "/assets/devices/door_m11_office_door_open.png",
+    "layer": "L2",
+    "pxPerM": 64
+  },
+  "physics": {
+    "shape": "rect",
+    "heightClass": "high",
+    "blocksMove": true,
+    "blocksBullets": true,
+    "blocksBlast": false,
+    "w": 4.6,
+    "h": 1.3
+  },
+  "lighting": {
+    "blocksVision": true,
+    "castsShadow": true,
+    "opacity": 1.0
+  },
+  "zones": [
+    "no_loot_spawn",
+    "no_trap_spawn"
+  ]
+}

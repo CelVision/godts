@@ -1,0 +1,25 @@
+{
+  "atomId": "prop.m19.cart_dec",
+  "name": "手术器械推车",
+  "category": "furniture",
+  "worldW": 5.6,
+  "worldH": 3.8,
+  "visual": {
+    "asset": "/assets/containers/container_m19_surgical_cart.png",
+    "layer": "L2",
+    "pxPerM": 64
+  },
+  "physics": {
+    "shape": "rect",
+    "heightClass": "low",
+    "blocksMove": true,
+    "blocksBullets": false,
+    "blocksBlast": false,
+    "w": 4.6,
+    "h": 3.0
+  },
+  "lighting": {
+    "blocksVision": false,
+    "castsShadow": false
+  }
+}

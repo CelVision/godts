@@ -1,0 +1,19 @@
+{
+  "atomId": "prop.m31.hedge_h",
+  "name": "修剪石边绿篱(横)",
+  "category": "cover",
+  "worldW": 6.4,
+  "worldH": 2.8,
+  "visual": {
+    "asset": "/assets/props/prop_m31_courtyard_stone_hedge.png",
+    "layer": "L3",
+    "pxPerM": 64
+  },
+  "physics": {
+    "shape": "none"
+  },
+  "lighting": {
+    "blocksVision": false,
+    "castsShadow": false
+  }
+}

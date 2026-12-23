@@ -1,0 +1,25 @@
+{
+  "atomId": "prop.m16.cabin_table",
+  "name": "木屋长餐桌",
+  "category": "furniture",
+  "worldW": 6.2,
+  "worldH": 3.8,
+  "visual": {
+    "asset": "/assets/props/prop_m16_cabin_wood_table.png",
+    "layer": "L2",
+    "pxPerM": 64
+  },
+  "physics": {
+    "shape": "rect",
+    "heightClass": "low",
+    "blocksMove": true,
+    "blocksBullets": false,
+    "blocksBlast": false,
+    "w": 5.2,
+    "h": 2.8
+  },
+  "lighting": {
+    "blocksVision": false,
+    "castsShadow": false
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "atomId": "prop.m06.sunflower_v1",
+  "name": "向日葵花丛1",
+  "category": "tree",
+  "worldW": 5.2,
+  "worldH": 4.7,
+  "visual": {
+    "asset": "/assets/props/prop_m06_sunflower_bush_v1.png",
+    "layer": "L3",
+    "pxPerM": 64
+  },
+  "physics": {
+    "shape": "none"
+  },
+  "lighting": {
+    "blocksVision": false,
+    "castsShadow": false
+  }
+}

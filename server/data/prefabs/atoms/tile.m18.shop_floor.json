@@ -1,0 +1,19 @@
+{
+  "atomId": "tile.m18.shop_floor",
+  "name": "昭和商铺地板",
+  "category": "tile",
+  "worldW": 11.4,
+  "worldH": 19.4,
+  "visual": {
+    "asset": "/assets/tiles/floor_m18_shophouse_wood.png",
+    "layer": "L0",
+    "pxPerM": 32
+  },
+  "physics": {
+    "shape": "none"
+  },
+  "lighting": {
+    "blocksVision": false,
+    "castsShadow": false
+  }
+}

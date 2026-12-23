@@ -1,0 +1,15 @@
+{
+  "buildingId": "bld.m12.general_shop",
+  "name": "海边杂货铺",
+  "worldW": 12.6,
+  "worldH": 13.6,
+  "rooms": [
+    {
+      "id": "main",
+      "roomId": "room.m12.general_shop_main",
+      "x": 0.0,
+      "y": 0.0,
+      "rotDeg": 0
+    }
+  ]
+}

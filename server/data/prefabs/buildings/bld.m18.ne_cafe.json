@@ -1,0 +1,15 @@
+{
+  "buildingId": "bld.m18.ne_cafe",
+  "name": "秋日咖啡馆",
+  "worldW": 14.0,
+  "worldH": 22.0,
+  "rooms": [
+    {
+      "id": "main",
+      "roomId": "room.m18.ne_cafe_main",
+      "x": 0.0,
+      "y": 0.0,
+      "rotDeg": 0
+    }
+  ]
+}

@@ -1,0 +1,19 @@
+{
+  "atomId": "tile.m14.lab_floor",
+  "name": "实验室陶瓷砖",
+  "category": "tile",
+  "worldW": 29.6,
+  "worldH": 19.6,
+  "visual": {
+    "asset": "/assets/tiles/floor_m14_lab_ceramic_tile.png",
+    "layer": "L0",
+    "pxPerM": 32
+  },
+  "physics": {
+    "shape": "none"
+  },
+  "lighting": {
+    "blocksVision": false,
+    "castsShadow": false
+  }
+}

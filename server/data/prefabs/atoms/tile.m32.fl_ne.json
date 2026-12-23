@@ -1,0 +1,19 @@
+{
+  "atomId": "tile.m32.fl_ne",
+  "name": "173收容舱混凝土",
+  "category": "tile",
+  "worldW": 34.3,
+  "worldH": 34.3,
+  "visual": {
+    "asset": "/assets/tiles/floor_m32_cell_ne_chamfer.png",
+    "layer": "L0",
+    "pxPerM": 32
+  },
+  "physics": {
+    "shape": "none"
+  },
+  "lighting": {
+    "blocksVision": false,
+    "castsShadow": false
+  }
+}

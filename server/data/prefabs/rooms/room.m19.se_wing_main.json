@@ -1,0 +1,122 @@
+{
+  "roomId": "room.m19.se_wing_main",
+  "name": "住院病房与储物双室主室",
+  "gridW": 36.5,
+  "gridH": 35.5,
+  "parts": [
+    {
+      "id": "w_00",
+      "atomId": "wall.m19.seg_745",
+      "x": 12.724,
+      "y": 0.7,
+      "rotDeg": 0.0
+    },
+    {
+      "id": "w_01",
+      "atomId": "wall.m19.seg_1495",
+      "x": 28.324,
+      "y": 0.7,
+      "rotDeg": 0.0
+    },
+    {
+      "id": "w_02",
+      "atomId": "wall.m19.seg_3410",
+      "x": 35.8,
+      "y": 17.75,
+      "rotDeg": 90.0
+    },
+    {
+      "id": "w_03",
+      "atomId": "wall.m19.seg_3510",
+      "x": 18.25,
+      "y": 34.8,
+      "rotDeg": 180.0
+    },
+    {
+      "id": "w_04",
+      "atomId": "wall.m19.seg_2580",
+      "x": 0.7,
+      "y": 21.9,
+      "rotDeg": -90.0
+    },
+    {
+      "id": "w_05",
+      "atomId": "wall.m19.seg_1174",
+      "x": 4.85,
+      "y": 4.85,
+      "rotDeg": -45.0
+    },
+    {
+      "id": "w_06",
+      "atomId": "wall.m19.seg_745",
+      "x": 24.0,
+      "y": 4.425,
+      "rotDeg": 90.0
+    },
+    {
+      "id": "w_07",
+      "atomId": "wall.m19.seg_745",
+      "x": 24.0,
+      "y": 15.275,
+      "rotDeg": 90.0
+    },
+    {
+      "id": "w_08",
+      "atomId": "wall.m19.seg_620",
+      "x": 24.0,
+      "y": 22.1,
+      "rotDeg": 90.0
+    },
+    {
+      "id": "w_09",
+      "atomId": "wall.m19.seg_620",
+      "x": 24.0,
+      "y": 31.7,
+      "rotDeg": 90.0
+    },
+    {
+      "id": "w_10",
+      "atomId": "wall.m19.seg_1180",
+      "x": 29.9,
+      "y": 19.0,
+      "rotDeg": 0.0
+    },
+    {
+      "id": "door_n",
+      "atomId": "device.m19.auto_glass_door",
+      "x": 18.648,
+      "y": 0.7,
+      "rotDeg": 0.0
+    }
+  ],
+  "interiorZone": {
+    "id": "inside",
+    "shape": "polygon",
+    "points": [
+      {
+        "x": 9.0,
+        "y": 0.7
+      },
+      {
+        "x": 35.8,
+        "y": 0.7
+      },
+      {
+        "x": 35.8,
+        "y": 34.8
+      },
+      {
+        "x": 0.7,
+        "y": 34.8
+      },
+      {
+        "x": 0.7,
+        "y": 9.0
+      }
+    ],
+    "tags": [
+      "indoor_shelter",
+      "full_lit_interior"
+    ]
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "atomId": "prop.m02.hedge",
+  "name": "校园灌木篱笆",
+  "category": "tree",
+  "worldW": 7.6,
+  "worldH": 2.6,
+  "visual": {
+    "asset": "/assets/props/prop_m02_campus_hedge_bush.png",
+    "layer": "L3",
+    "pxPerM": 64
+  },
+  "physics": {
+    "shape": "none"
+  },
+  "lighting": {
+    "blocksVision": false,
+    "castsShadow": false
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "buildingId": "bld.m18.se_showroom",
+  "name": "复古家具展厅",
+  "worldW": 31.0,
+  "worldH": 20.0,
+  "rooms": [
+    {
+      "id": "main",
+      "roomId": "room.m18.se_showroom_main",
+      "x": 0.0,
+      "y": 0.0,
+      "rotDeg": 0
+    }
+  ],
+  "buildingSkin": {
+    "enabled": true,
+    "asset": "/assets/building_skins/bld_m18_se_showroom_skin.png",
+    "iouScore": 0.8962
+  }
+}

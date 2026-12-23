@@ -1,0 +1,19 @@
+{
+  "atomId": "prop.m03.pine_bush",
+  "name": "积雪矮松灌木",
+  "category": "tree",
+  "worldW": 4.6,
+  "worldH": 4.0,
+  "visual": {
+    "asset": "/assets/props/prop_m03_snowy_pine_bush.png",
+    "layer": "L3",
+    "pxPerM": 64
+  },
+  "physics": {
+    "shape": "none"
+  },
+  "lighting": {
+    "blocksVision": false,
+    "castsShadow": false
+  }
+}

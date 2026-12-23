@@ -1,0 +1,19 @@
+{
+  "atomId": "prop.m26.dead_tree_3",
+  "name": "枯死巨木3",
+  "category": "tree",
+  "worldW": 12.0,
+  "worldH": 12.0,
+  "visual": {
+    "asset": "/assets/props/prop_m26_withered_dead_tree_v3.png",
+    "layer": "L4",
+    "pxPerM": 64
+  },
+  "physics": {
+    "shape": "none"
+  },
+  "lighting": {
+    "blocksVision": false,
+    "castsShadow": false
+  }
+}

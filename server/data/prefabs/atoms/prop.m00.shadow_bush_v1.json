@@ -1,0 +1,19 @@
+{
+  "atomId": "prop.m00.shadow_bush_v1",
+  "name": "暗影灌木A",
+  "category": "tree",
+  "worldW": 5.8,
+  "worldH": 4.8,
+  "visual": {
+    "asset": "/assets/props/prop_m00_shadow_bush_v1.png",
+    "layer": "L3",
+    "pxPerM": 64
+  },
+  "physics": {
+    "shape": "none"
+  },
+  "lighting": {
+    "blocksVision": false,
+    "castsShadow": false
+  }
+}

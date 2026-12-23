@@ -1,0 +1,15 @@
+{
+  "buildingId": "bld.m15.omikuji_hall",
+  "name": "神签授与所",
+  "worldW": 17.5,
+  "worldH": 9.0,
+  "rooms": [
+    {
+      "id": "main",
+      "roomId": "room.m15.omikuji_hall_main",
+      "x": 0.0,
+      "y": 0.0,
+      "rotDeg": 0
+    }
+  ]
+}

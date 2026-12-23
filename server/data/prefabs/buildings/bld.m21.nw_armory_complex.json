@@ -1,0 +1,23 @@
+{
+  "buildingId": "bld.m21.nw_armory_complex",
+  "name": "圣Gradius双间联体军械宿舍楼",
+  "worldW": 16.8,
+  "worldH": 8.8,
+  "rooms": [
+    {
+      "id": "ops_armory",
+      "roomId": "room.m21.ops_armory_88x88",
+      "x": 0.0,
+      "y": 0.0,
+      "rotDeg": 0
+    },
+    {
+      "id": "pilot_dorm",
+      "roomId": "room.m21.pilot_dorm_80x88",
+      "x": 8.8,
+      "y": 0.0,
+      "rotDeg": 0
+    }
+  ],
+  "notes": "双L2单元共墙拼接，中部2.4m防爆门互通"
+}

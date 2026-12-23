@@ -1,0 +1,25 @@
+{
+  "atomId": "prop.m24.doorframe",
+  "name": "悬浮门框",
+  "category": "cover",
+  "worldW": 6.2,
+  "worldH": 7.8,
+  "visual": {
+    "asset": "/assets/props/prop_m24_floating_doorframe_cover.png",
+    "layer": "L2",
+    "pxPerM": 64
+  },
+  "physics": {
+    "shape": "rect",
+    "heightClass": "low",
+    "blocksMove": true,
+    "blocksBullets": false,
+    "blocksBlast": false,
+    "w": 3.8,
+    "h": 2.8
+  },
+  "lighting": {
+    "blocksVision": false,
+    "castsShadow": false
+  }
+}

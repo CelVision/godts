@@ -1,0 +1,19 @@
+{
+  "atomId": "tile.m22.blanket",
+  "name": "野餐格纹毯",
+  "category": "tile",
+  "worldW": 5.2,
+  "worldH": 5.2,
+  "visual": {
+    "asset": "/assets/tiles/prop_m22_picnic_blanket.png",
+    "layer": "L0",
+    "pxPerM": 32
+  },
+  "physics": {
+    "shape": "none"
+  },
+  "lighting": {
+    "blocksVision": false,
+    "castsShadow": false
+  }
+}

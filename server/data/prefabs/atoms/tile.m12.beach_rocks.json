@@ -1,0 +1,19 @@
+{
+  "atomId": "tile.m12.beach_rocks",
+  "name": "海滩贝石贴花",
+  "category": "tile",
+  "worldW": 5.2,
+  "worldH": 5.2,
+  "visual": {
+    "asset": "/assets/tiles/prop_m12_beach_rocks_decal.png",
+    "layer": "L0",
+    "pxPerM": 32
+  },
+  "physics": {
+    "shape": "none"
+  },
+  "lighting": {
+    "blocksVision": false,
+    "castsShadow": false
+  }
+}

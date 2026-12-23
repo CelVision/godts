@@ -1,0 +1,19 @@
+{
+  "atomId": "prop.m18.streetlamp",
+  "name": "复古街灯",
+  "category": "lamp",
+  "worldW": 2.2,
+  "worldH": 2.2,
+  "visual": {
+    "asset": "/assets/props/prop_m18_retro_streetlamp.png",
+    "layer": "L2",
+    "pxPerM": 64
+  },
+  "physics": {
+    "shape": "none"
+  },
+  "lighting": {
+    "blocksVision": false,
+    "castsShadow": false
+  }
+}

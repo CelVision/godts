@@ -1,0 +1,150 @@
+{
+  "templateId": "m04_solaris",
+  "slotId": 4,
+  "items": [
+    {
+      "url": "/assets/tiles/scenery_m04_grating_bridge.png",
+      "layer": "floor",
+      "cx": 45.0,
+      "cy": 29.0,
+      "w": 22.0,
+      "h": 3.8,
+      "rotDeg": 90.0
+    },
+    {
+      "url": "/assets/tiles/scenery_m04_grating_bridge.png",
+      "layer": "floor",
+      "cx": 45.0,
+      "cy": 61.0,
+      "w": 22.0,
+      "h": 3.8,
+      "rotDeg": 90.0
+    },
+    {
+      "url": "/assets/tiles/scenery_m04_grating_bridge.png",
+      "layer": "floor",
+      "cx": 29.0,
+      "cy": 45.0,
+      "w": 22.0,
+      "h": 3.8,
+      "rotDeg": 0.0
+    },
+    {
+      "url": "/assets/tiles/scenery_m04_grating_bridge.png",
+      "layer": "floor",
+      "cx": 61.0,
+      "cy": 45.0,
+      "w": 22.0,
+      "h": 3.8,
+      "rotDeg": 0.0
+    },
+    {
+      "url": "/assets/tiles/scenery_m04_helipad_hub.png",
+      "layer": "floor",
+      "cx": 45.0,
+      "cy": 45.0,
+      "w": 20.0,
+      "h": 20.0,
+      "rotDeg": 0.0
+    },
+    {
+      "url": "/assets/tiles/prop_m04_platform_deck.png",
+      "layer": "floor",
+      "cx": 45.0,
+      "cy": 17.5,
+      "w": 14.5,
+      "h": 14.5,
+      "rotDeg": 0.0
+    },
+    {
+      "url": "/assets/tiles/prop_m04_platform_deck.png",
+      "layer": "floor",
+      "cx": 45.0,
+      "cy": 72.5,
+      "w": 14.5,
+      "h": 14.5,
+      "rotDeg": 0.0
+    },
+    {
+      "url": "/assets/tiles/prop_m04_platform_deck.png",
+      "layer": "floor",
+      "cx": 17.5,
+      "cy": 45.0,
+      "w": 14.5,
+      "h": 14.5,
+      "rotDeg": 0.0
+    },
+    {
+      "url": "/assets/tiles/prop_m04_platform_deck.png",
+      "layer": "floor",
+      "cx": 72.5,
+      "cy": 45.0,
+      "w": 14.5,
+      "h": 14.5,
+      "rotDeg": 0.0
+    },
+    {
+      "url": "/assets/devices/prop_m04_symmetriad_spire.png",
+      "layer": "prop",
+      "cx": 45.0,
+      "cy": 14.5,
+      "w": 5.8,
+      "h": 5.8,
+      "rotDeg": 0.0
+    },
+    {
+      "url": "/assets/devices/landmark_m04_space_rover.png",
+      "layer": "prop",
+      "cx": 45.0,
+      "cy": 73.5,
+      "w": 8.0,
+      "h": 4.6,
+      "rotDeg": 0.0
+    },
+    {
+      "url": "/assets/devices/prop_m04_radar_dish_decor.png",
+      "layer": "prop",
+      "cx": 74.0,
+      "cy": 43.0,
+      "w": 6.8,
+      "h": 6.8,
+      "rotDeg": 0.0
+    },
+    {
+      "url": "/assets/props/prop_m04_alien_kelp_bush_v1.png",
+      "layer": "bush",
+      "cx": 24.0,
+      "cy": 24.0,
+      "w": 5.2,
+      "h": 4.4,
+      "rotDeg": 0.0
+    },
+    {
+      "url": "/assets/props/prop_m04_alien_kelp_bush_v2.png",
+      "layer": "bush",
+      "cx": 66.0,
+      "cy": 24.0,
+      "w": 5.2,
+      "h": 4.4,
+      "rotDeg": 0.0
+    },
+    {
+      "url": "/assets/props/prop_m04_alien_kelp_bush_v3.png",
+      "layer": "bush",
+      "cx": 24.0,
+      "cy": 66.0,
+      "w": 5.2,
+      "h": 4.4,
+      "rotDeg": 0.0
+    },
+    {
+      "url": "/assets/props/prop_m04_alien_kelp_bush_v1.png",
+      "layer": "bush",
+      "cx": 66.0,
+      "cy": 66.0,
+      "w": 5.2,
+      "h": 4.4,
+      "rotDeg": 0.0
+    }
+  ]
+}

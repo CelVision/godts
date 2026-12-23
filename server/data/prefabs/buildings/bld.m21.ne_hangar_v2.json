@@ -1,0 +1,20 @@
+{
+  "buildingId": "bld.m21.ne_hangar_v2",
+  "name": "斜角机库",
+  "worldW": 19.72,
+  "worldH": 19.72,
+  "rooms": [
+    {
+      "id": "main",
+      "roomId": "room.m21.ne_hangar_v2_main",
+      "x": 0.0,
+      "y": 0.0,
+      "rotDeg": 0
+    }
+  ],
+  "buildingSkin": {
+    "enabled": true,
+    "asset": "/assets/building_skins/bld_m21_ne_diagonal_hangar.png",
+    "iouScore": 0.9228
+  }
+}

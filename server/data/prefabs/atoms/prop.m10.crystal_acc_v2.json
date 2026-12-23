@@ -1,0 +1,19 @@
+{
+  "atomId": "prop.m10.crystal_acc_v2",
+  "name": "沿岸甲烷晶簇2",
+  "category": "furniture",
+  "worldW": 2.4,
+  "worldH": 2.4,
+  "visual": {
+    "asset": "/assets/props/prop_m10_methane_crystal_v2.png",
+    "layer": "L2",
+    "pxPerM": 64
+  },
+  "physics": {
+    "shape": "none"
+  },
+  "lighting": {
+    "blocksVision": false,
+    "castsShadow": false
+  }
+}

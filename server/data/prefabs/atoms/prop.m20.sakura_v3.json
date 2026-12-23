@@ -1,0 +1,19 @@
+{
+  "atomId": "prop.m20.sakura_v3",
+  "name": "春樱树冠3",
+  "category": "tree",
+  "worldW": 7.6,
+  "worldH": 7.6,
+  "visual": {
+    "asset": "/assets/props/prop_m20_spring_tree_canopy_v3.png",
+    "layer": "L4",
+    "pxPerM": 64
+  },
+  "physics": {
+    "shape": "none"
+  },
+  "lighting": {
+    "blocksVision": false,
+    "castsShadow": false
+  }
+}

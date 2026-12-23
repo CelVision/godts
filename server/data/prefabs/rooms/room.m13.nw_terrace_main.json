@@ -1,0 +1,83 @@
+{
+  "roomId": "room.m13.nw_terrace_main",
+  "name": "西北威慑平台",
+  "gridW": 27.0,
+  "gridH": 17.5,
+  "parts": [
+    {
+      "id": "c_nw",
+      "atomId": "wall.m13.rect_corner",
+      "x": 0.7,
+      "y": 0.7,
+      "rotDeg": 0
+    },
+    {
+      "id": "c_ne",
+      "atomId": "wall.m13.rect_corner",
+      "x": 26.3,
+      "y": 0.7,
+      "rotDeg": 90
+    },
+    {
+      "id": "c_se",
+      "atomId": "wall.m13.rect_corner",
+      "x": 26.3,
+      "y": 16.8,
+      "rotDeg": 180
+    },
+    {
+      "id": "c_sw",
+      "atomId": "wall.m13.rect_corner",
+      "x": 0.7,
+      "y": 16.8,
+      "rotDeg": 270
+    },
+    {
+      "id": "w_n_0",
+      "atomId": "wall.m13.seg_2420",
+      "x": 13.5,
+      "y": 0.7,
+      "rotDeg": 0
+    },
+    {
+      "id": "w_s_0",
+      "atomId": "wall.m13.seg_510",
+      "x": 3.95,
+      "y": 16.8,
+      "rotDeg": 0
+    },
+    {
+      "id": "w_s_1",
+      "atomId": "wall.m13.seg_510",
+      "x": 23.05,
+      "y": 16.8,
+      "rotDeg": 0
+    },
+    {
+      "id": "w_w_0",
+      "atomId": "wall.m13.seg_1470",
+      "x": 0.7,
+      "y": 8.75,
+      "rotDeg": 90
+    },
+    {
+      "id": "w_e_0",
+      "atomId": "wall.m13.seg_1470",
+      "x": 26.3,
+      "y": 8.75,
+      "rotDeg": 90
+    }
+  ],
+  "doorSlots": [],
+  "interiorZone": {
+    "id": "inside",
+    "shape": "rect",
+    "x": 1.4,
+    "y": 1.4,
+    "w": 24.2,
+    "h": 14.7,
+    "tags": [
+      "indoor_shelter"
+    ]
+  }
+}

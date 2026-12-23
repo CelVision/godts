@@ -1,0 +1,19 @@
+{
+  "atomId": "prop.m26.ash_bush",
+  "name": "血灰漩涡",
+  "category": "tree",
+  "worldW": 6.8,
+  "worldH": 6.2,
+  "visual": {
+    "asset": "/assets/props/prop_m26_blood_ash_whirl_bush.png",
+    "layer": "L3",
+    "pxPerM": 64
+  },
+  "physics": {
+    "shape": "none"
+  },
+  "lighting": {
+    "blocksVision": false,
+    "castsShadow": false
+  }
+}

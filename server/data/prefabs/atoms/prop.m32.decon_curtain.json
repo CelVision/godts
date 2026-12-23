@@ -1,0 +1,19 @@
+{
+  "atomId": "prop.m32.decon_curtain",
+  "name": "生化消毒帘",
+  "category": "cover",
+  "worldW": 1.8,
+  "worldH": 7.5,
+  "visual": {
+    "asset": "/assets/props/prop_m32_bio_decon_curtain.png",
+    "layer": "L3",
+    "pxPerM": 64
+  },
+  "physics": {
+    "shape": "none"
+  },
+  "lighting": {
+    "blocksVision": false,
+    "castsShadow": false
+  }
+}

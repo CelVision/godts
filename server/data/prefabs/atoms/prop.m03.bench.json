@@ -1,0 +1,25 @@
+{
+  "atomId": "prop.m03.bench",
+  "name": "雪镇长凳",
+  "category": "cover",
+  "worldW": 5.2,
+  "worldH": 2.2,
+  "visual": {
+    "asset": "/assets/props/prop_m03_snow_bench_clean.png",
+    "layer": "L2",
+    "pxPerM": 64
+  },
+  "physics": {
+    "shape": "rect",
+    "heightClass": "low",
+    "blocksMove": true,
+    "blocksBullets": false,
+    "blocksBlast": false,
+    "w": 4.42,
+    "h": 1.87
+  },
+  "lighting": {
+    "blocksVision": false,
+    "castsShadow": false
+  }
+}

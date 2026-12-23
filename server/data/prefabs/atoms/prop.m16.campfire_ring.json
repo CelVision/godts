@@ -1,0 +1,25 @@
+{
+  "atomId": "prop.m16.campfire_ring",
+  "name": "石砌篝火圈",
+  "category": "cover",
+  "worldW": 4.6,
+  "worldH": 4.6,
+  "visual": {
+    "asset": "/assets/props/prop_m16_campfire_ring.png",
+    "layer": "L2",
+    "pxPerM": 64
+  },
+  "physics": {
+    "shape": "rect",
+    "heightClass": "low",
+    "blocksMove": true,
+    "blocksBullets": false,
+    "blocksBlast": false,
+    "w": 3.0,
+    "h": 3.0
+  },
+  "lighting": {
+    "blocksVision": false,
+    "castsShadow": false
+  }
+}

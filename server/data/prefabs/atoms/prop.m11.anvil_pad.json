@@ -1,0 +1,25 @@
+{
+  "atomId": "prop.m11.anvil_pad",
+  "name": "铁砧锻造台",
+  "category": "furniture",
+  "worldW": 4.2,
+  "worldH": 4.2,
+  "visual": {
+    "asset": "/assets/props/prop_m11_guild_anvil_pad.png",
+    "layer": "L2",
+    "pxPerM": 64
+  },
+  "physics": {
+    "shape": "rect",
+    "heightClass": "low",
+    "blocksMove": true,
+    "blocksBullets": false,
+    "blocksBlast": false,
+    "w": 2.8,
+    "h": 2.8
+  },
+  "lighting": {
+    "blocksVision": false,
+    "castsShadow": false
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "buildingId": "bld.m01.ne_substation",
+  "name": "东北变电站",
+  "worldW": 16.8,
+  "worldH": 14.4,
+  "rooms": [
+    {
+      "id": "main",
+      "roomId": "room.m01.ne_substation_main",
+      "x": 0.0,
+      "y": 0.0,
+      "rotDeg": 0
+    }
+  ]
+}

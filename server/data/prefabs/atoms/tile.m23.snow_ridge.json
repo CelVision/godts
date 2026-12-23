@@ -1,0 +1,19 @@
+{
+  "atomId": "tile.m23.snow_ridge",
+  "name": "风蚀曲线雪脊",
+  "category": "tile",
+  "worldW": 24.0,
+  "worldH": 10.2,
+  "visual": {
+    "asset": "/assets/tiles/prop_m23_snow_ridge_curve.png",
+    "layer": "L0",
+    "pxPerM": 32
+  },
+  "physics": {
+    "shape": "none"
+  },
+  "lighting": {
+    "blocksVision": false,
+    "castsShadow": false
+  }
+}

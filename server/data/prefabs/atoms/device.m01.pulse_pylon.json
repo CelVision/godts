@@ -1,0 +1,19 @@
+{
+  "atomId": "device.m01.pulse_pylon",
+  "name": "脉冲能量塔",
+  "category": "device",
+  "worldW": 2.8,
+  "worldH": 2.8,
+  "visual": {
+    "asset": "/assets/devices/prop_m01_pulse_pylon.png",
+    "layer": "L2",
+    "pxPerM": 64
+  },
+  "physics": {
+    "shape": "none"
+  },
+  "lighting": {
+    "blocksVision": false,
+    "castsShadow": false
+  }
+}

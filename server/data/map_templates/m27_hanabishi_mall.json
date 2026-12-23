@@ -1,4 +1,5 @@
 {
+  "schemaVersion": 2,
   "templateId": "m27_hanabishi_mall",
   "slotId": 27,
   "branchId": 0,
@@ -10,6 +11,236 @@
   "biomeId": "school_urban",
   "isIndoor": true,
   "weatherExposure": 0.22,
+  "baseFloor": {
+    "asset": "/assets/terrains/m27_ruined_mall_terrazzo.png",
+    "tileMeters": 15,
+    "isFullMap": false
+  },
+  "buildings": [
+    {
+      "id": "bld_nw_plan",
+      "buildingId": "bld.m27.nw_planetarium",
+      "x": 6.5,
+      "y": 5.5,
+      "rotDeg": 0
+    },
+    {
+      "id": "bld_ne_vend",
+      "buildingId": "bld.m27.ne_vending",
+      "x": 58.0,
+      "y": 7.0,
+      "rotDeg": 0
+    },
+    {
+      "id": "bld_sw_book",
+      "buildingId": "bld.m27.sw_book",
+      "x": 7.0,
+      "y": 65.5,
+      "rotDeg": 0
+    },
+    {
+      "id": "bld_se_wing",
+      "buildingId": "bld.m27.se_wing",
+      "x": 58.5,
+      "y": 59.0,
+      "rotDeg": 0
+    }
+  ],
+  "outdoorEntities": [
+    {
+      "id": "fl_plan",
+      "atomId": "tile.m27.plan_fl",
+      "x": 19.5,
+      "y": 18.5
+    },
+    {
+      "id": "moonbeam",
+      "atomId": "tile.m27.moonbeam",
+      "x": 45.0,
+      "y": 45.0
+    },
+    {
+      "id": "pd_1",
+      "atomId": "tile.m27.puddle",
+      "x": 38.0,
+      "y": 32.0
+    },
+    {
+      "id": "pd_2",
+      "atomId": "tile.m27.puddle",
+      "x": 56.0,
+      "y": 46.0,
+      "rotDeg": 45
+    },
+    {
+      "id": "gl_1",
+      "atomId": "tile.m27.glass",
+      "x": 42.0,
+      "y": 62.0
+    },
+    {
+      "id": "sg_1",
+      "atomId": "tile.m27.sign",
+      "x": 50.0,
+      "y": 24.5,
+      "rotDeg": 20
+    },
+    {
+      "id": "jena",
+      "atomId": "prop.m27.projector",
+      "x": 19.5,
+      "y": 20.0
+    },
+    {
+      "id": "seats_n",
+      "atomId": "prop.m27.seats",
+      "x": 19.5,
+      "y": 12.2
+    },
+    {
+      "id": "vend_b",
+      "atomId": "prop.m27.vend_bank",
+      "x": 69.0,
+      "y": 11.4
+    },
+    {
+      "id": "esc_sw",
+      "atomId": "prop.m27.escalator",
+      "x": 20.0,
+      "y": 50.5,
+      "rotDeg": 42
+    },
+    {
+      "id": "bk_1",
+      "atomId": "prop.m27.bookshelf",
+      "x": 13.0,
+      "y": 71.0,
+      "rotDeg": 90
+    },
+    {
+      "id": "bk_2",
+      "atomId": "prop.m27.bookshelf",
+      "x": 23.0,
+      "y": 76.5
+    },
+    {
+      "id": "se_ct",
+      "atomId": "prop.m27.counter",
+      "x": 72.5,
+      "y": 67.0
+    },
+    {
+      "id": "se_cr",
+      "atomId": "prop.m27.crate_cov",
+      "x": 76.5,
+      "y": 76.5
+    },
+    {
+      "id": "pil_nw",
+      "atomId": "prop.m27.pillar",
+      "x": 34.5,
+      "y": 33.5
+    },
+    {
+      "id": "pil_ne",
+      "atomId": "prop.m27.pillar",
+      "x": 55.5,
+      "y": 33.5
+    },
+    {
+      "id": "pil_sw",
+      "atomId": "prop.m27.pillar",
+      "x": 34.5,
+      "y": 56.5
+    },
+    {
+      "id": "pil_se",
+      "atomId": "prop.m27.pillar",
+      "x": 55.5,
+      "y": 56.5
+    },
+    {
+      "id": "ct_m1",
+      "atomId": "prop.m27.counter",
+      "x": 45.0,
+      "y": 29.5
+    },
+    {
+      "id": "ct_m2",
+      "atomId": "prop.m27.counter",
+      "x": 45.0,
+      "y": 60.5
+    },
+    {
+      "id": "ct_m3",
+      "atomId": "prop.m27.counter",
+      "x": 63.0,
+      "y": 50.0,
+      "rotDeg": -32
+    },
+    {
+      "id": "cr_m1",
+      "atomId": "prop.m27.crate_cov",
+      "x": 74.5,
+      "y": 38.0
+    },
+    {
+      "id": "cr_m2",
+      "atomId": "prop.m27.crate_cov",
+      "x": 38.5,
+      "y": 74.0
+    },
+    {
+      "id": "pl_m1",
+      "atomId": "prop.m27.planter",
+      "x": 45.0,
+      "y": 14.5
+    },
+    {
+      "id": "pl_m2",
+      "atomId": "prop.m27.planter",
+      "x": 11.5,
+      "y": 36.5
+    },
+    {
+      "id": "pl_m3",
+      "atomId": "prop.m27.planter",
+      "x": 78.5,
+      "y": 28.0
+    },
+    {
+      "id": "dr_1",
+      "atomId": "prop.m27.drape",
+      "x": 19.5,
+      "y": 33.5
+    },
+    {
+      "id": "dr_2",
+      "atomId": "prop.m27.drape",
+      "x": 69.0,
+      "y": 28.0
+    },
+    {
+      "id": "dr_3",
+      "atomId": "prop.m27.drape",
+      "x": 54.0,
+      "y": 74.0,
+      "rotDeg": 90
+    }
+  ],
+  "zoneRegions": [
+    {
+      "id": "tp_atrium_safe",
+      "shape": "circle",
+      "cx": 45.0,
+      "cy": 45.0,
+      "r": 9.0,
+      "tags": [
+        "player_tp_safe",
+        "no_trap_spawn"
+      ]
+    }
+  ],
   "spatial": {
     "width": 90,
     "height": 90,
@@ -23,315 +254,46 @@
     ],
     "chestPoints": [
       {
-        "x": 22,
-        "y": 22
+        "x": 19.5,
+        "y": 27.5
       },
       {
-        "x": 68,
-        "y": 68
+        "x": 69.0,
+        "y": 20.5
+      },
+      {
+        "x": 18.5,
+        "y": 73.5
       }
     ],
-    "obstacles": [
-      {
-        "id": "m27_nw_hall_n",
-        "kind": "wall",
-        "style": "urban_wall",
-        "x": 11,
-        "y": 63,
-        "w": 1,
-        "h": 16
-      },
-      {
-        "id": "m27_nw_hall_sw",
-        "kind": "wall",
-        "style": "urban_wall",
-        "x": 23,
-        "y": 72.80000000000001,
-        "w": 1,
-        "h": 6.2
-      },
-      {
-        "id": "m27_nw_hall_se",
-        "kind": "wall",
-        "style": "urban_wall",
-        "x": 23,
-        "y": 62.99999999999999,
-        "w": 1,
-        "h": 6.2
-      },
-      {
-        "id": "m27_nw_hall_w",
-        "kind": "wall",
-        "style": "urban_wall",
-        "x": 12,
-        "y": 78,
-        "w": 11,
-        "h": 1
-      },
-      {
-        "id": "m27_nw_hall_en",
-        "kind": "wall",
-        "style": "urban_wall",
-        "x": 12.000000000000002,
-        "y": 63,
-        "w": 3.7,
-        "h": 1
-      },
-      {
-        "id": "m27_nw_hall_es",
-        "kind": "wall",
-        "style": "urban_wall",
-        "x": 19.3,
-        "y": 63,
-        "w": 3.7,
-        "h": 1
-      },
-      {
-        "id": "m27_nw_desk1",
-        "kind": "cover",
-        "style": "school_desk",
-        "x": 14.999999999999998,
-        "y": 73.19999999999999,
-        "w": 1.8,
-        "h": 2.8
-      },
-      {
-        "id": "m27_nw_desk2",
-        "kind": "cover",
-        "style": "school_desk",
-        "x": 14.999999999999998,
-        "y": 66.19999999999999,
-        "w": 1.8,
-        "h": 2.8
-      },
-      {
-        "id": "m27_se_annex_nw",
-        "kind": "wall",
-        "style": "urban_wall",
-        "x": 64,
-        "y": 21.300000000000004,
-        "w": 1,
-        "h": 5.7
-      },
-      {
-        "id": "m27_se_annex_ne",
-        "kind": "wall",
-        "style": "urban_wall",
-        "x": 64,
-        "y": 12.000000000000009,
-        "w": 1,
-        "h": 5.7
-      },
-      {
-        "id": "m27_se_annex_s",
-        "kind": "wall",
-        "style": "urban_wall",
-        "x": 76,
-        "y": 12,
-        "w": 1,
-        "h": 15
-      },
-      {
-        "id": "m27_se_annex_wn",
-        "kind": "wall",
-        "style": "urban_wall",
-        "x": 65,
-        "y": 26,
-        "w": 3.7,
-        "h": 1
-      },
-      {
-        "id": "m27_se_annex_ws",
-        "kind": "wall",
-        "style": "urban_wall",
-        "x": 72.3,
-        "y": 26,
-        "w": 3.7,
-        "h": 1
-      },
-      {
-        "id": "m27_se_annex_e",
-        "kind": "wall",
-        "style": "urban_wall",
-        "x": 65,
-        "y": 12,
-        "w": 11,
-        "h": 1
-      },
-      {
-        "id": "m27_se_desk1",
-        "kind": "cover",
-        "style": "school_desk",
-        "x": 67.5,
-        "y": 21.199999999999996,
-        "w": 1.8,
-        "h": 2.8
-      },
-      {
-        "id": "m27_se_desk2",
-        "kind": "cover",
-        "style": "school_desk",
-        "x": 72.5,
-        "y": 15.199999999999994,
-        "w": 1.8,
-        "h": 2.8
-      },
-      {
-        "id": "m27_ne_cover1",
-        "kind": "cover",
-        "style": "school_desk",
-        "x": 25,
-        "y": 22.599999999999998,
-        "w": 2.4,
-        "h": 3.4
-      },
-      {
-        "id": "m27_ne_cover2",
-        "kind": "cover",
-        "style": "school_desk",
-        "x": 13.999999999999998,
-        "y": 14.199999999999994,
-        "w": 2.8,
-        "h": 2.8
-      },
-      {
-        "id": "m27_sw_wall1",
-        "kind": "wall",
-        "style": "urban_wall",
-        "x": 65,
-        "y": 66,
-        "w": 1.1,
-        "h": 10
-      },
-      {
-        "id": "m27_sw_wall2",
-        "kind": "wall",
-        "style": "urban_wall",
-        "x": 66.1,
-        "y": 74.9,
-        "w": 8.5,
-        "h": 1.1
-      },
-      {
-        "id": "m27_sw_bench",
-        "kind": "cover",
-        "style": "school_desk",
-        "x": 71,
-        "y": 66,
-        "w": 2,
-        "h": 3
-      }
-    ],
-    "bushes": [
-      {
-        "id": "m27_bush_n",
-        "kind": "bush",
-        "x": 12,
-        "y": 42,
-        "w": 4.5,
-        "h": 6
-      },
-      {
-        "id": "m27_bush_s",
-        "kind": "bush",
-        "x": 73.5,
-        "y": 42,
-        "w": 4.5,
-        "h": 6
-      },
-      {
-        "id": "m27_bush_w",
-        "kind": "bush",
-        "x": 42.5,
-        "y": 73.5,
-        "w": 6,
-        "h": 4.5
-      },
-      {
-        "id": "m27_bush_e",
-        "kind": "bush",
-        "x": 42.5,
-        "y": 12,
-        "w": 6,
-        "h": 4.5
-      },
-      {
-        "id": "m27_bush_ne",
-        "kind": "bush",
-        "x": 16,
-        "y": 28.5,
-        "w": 4.5,
-        "h": 4.5
-      },
-      {
-        "id": "m27_bush_sw",
-        "kind": "bush",
-        "x": 70,
-        "y": 57,
-        "w": 4.2,
-        "h": 5
-      }
-    ],
-    "scenery": [
-      {
-        "id": "m27_road_ns",
-        "kind": "road",
-        "style": "asphalt",
-        "x": 4,
-        "y": 41,
-        "w": 82,
-        "h": 8
-      },
-      {
-        "id": "m27_road_ew",
-        "kind": "road",
-        "style": "asphalt",
-        "x": 41,
-        "y": 4,
-        "w": 8,
-        "h": 82
-      },
-      {
-        "id": "m27_plaza",
-        "kind": "plaza",
-        "style": "urban",
-        "label": "中庭广场",
-        "x": 35,
-        "y": 35,
-        "w": 20,
-        "h": 20
-      },
-      {
-        "id": "m27_nw_hall_floor",
-        "kind": "floor_tile",
-        "style": "urban",
-        "label": "教学楼",
-        "x": 11,
-        "y": 63,
-        "w": 13,
-        "h": 16
-      },
-      {
-        "id": "m27_se_annex_floor",
-        "kind": "floor_wood",
-        "style": "urban",
-        "label": "社团活动室",
-        "x": 64,
-        "y": 12,
-        "w": 13,
-        "h": 15
-      },
-      {
-        "id": "m27_ne_garden",
-        "kind": "flower_bed",
-        "style": "urban",
-        "x": 13,
-        "y": 13,
-        "w": 10,
-        "h": 14
-      }
-    ]
+    "obstacles": [],
+    "bushes": [],
+    "scenery": []
   },
+  "devices": [],
+  "containers": [
+    {
+      "instanceId": "m27_ctr_1",
+      "containerId": "m27_bouquet_display_stand",
+      "x": 19.5,
+      "y": 27.5,
+      "capacityOverride": 4
+    },
+    {
+      "instanceId": "m27_ctr_2",
+      "containerId": "m27_mall_salvage_shelf",
+      "x": 69.0,
+      "y": 20.5,
+      "capacityOverride": 6
+    },
+    {
+      "instanceId": "m27_ctr_3",
+      "containerId": "m27_war_salvage_locker",
+      "x": 18.5,
+      "y": 73.5,
+      "capacityOverride": 6
+    }
+  ],
   "itemSpawns": [
     {
       "areaStage": 99,
@@ -373,5 +335,6 @@
         "templateId": "trp_to_7bcceeec"
       }
     }
-  ]
+  ],
+  "npcSpawns": {}
 }

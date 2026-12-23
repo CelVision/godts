@@ -1,0 +1,25 @@
+{
+  "atomId": "prop.m27.counter",
+  "name": "碎裂玻璃展柜",
+  "category": "cover",
+  "worldW": 9.2,
+  "worldH": 3.4,
+  "visual": {
+    "asset": "/assets/props/prop_m27_shattered_display_counter.png",
+    "layer": "L2",
+    "pxPerM": 64
+  },
+  "physics": {
+    "shape": "rect",
+    "heightClass": "low",
+    "blocksMove": true,
+    "blocksBullets": false,
+    "blocksBlast": false,
+    "w": 8.2,
+    "h": 2.6
+  },
+  "lighting": {
+    "blocksVision": false,
+    "castsShadow": false
+  }
+}

@@ -1,0 +1,672 @@
+{
+  "templateId": "m08_shiraho_shrine",
+  "slotId": 8,
+  "items": [
+    {
+      "url": "/assets/tiles/floor_m08_shrine_hinoki.png",
+      "layer": "floor",
+      "cx": 45.0,
+      "cy": 15.6,
+      "w": 25.0,
+      "h": 17.6,
+      "rotDeg": 0.0
+    },
+    {
+      "url": "/assets/tiles/floor_m08_shrine_hinoki.png",
+      "layer": "floor",
+      "cx": 14.9,
+      "cy": 16.4,
+      "w": 14.4,
+      "h": 12.4,
+      "rotDeg": 0.0
+    },
+    {
+      "url": "/assets/tiles/floor_m08_shrine_hinoki.png",
+      "layer": "floor",
+      "cx": 74.9,
+      "cy": 65.4,
+      "w": 14.4,
+      "h": 12.4,
+      "rotDeg": 0.0
+    },
+    {
+      "url": "/assets/tiles/prop_m08_koi_fish_decal.png",
+      "layer": "floor",
+      "cx": 14.2,
+      "cy": 67.6,
+      "w": 12.0,
+      "h": 12.0,
+      "rotDeg": 8.0
+    },
+    {
+      "url": "/assets/tiles/prop_m08_feather_petal_decal.png",
+      "layer": "floor",
+      "cx": 45.0,
+      "cy": 42.0,
+      "w": 7.2,
+      "h": 7.2,
+      "rotDeg": 0.0
+    },
+    {
+      "url": "/assets/tiles/prop_m08_feather_petal_decal.png",
+      "layer": "floor",
+      "cx": 66.0,
+      "cy": 24.5,
+      "w": 7.2,
+      "h": 7.2,
+      "rotDeg": 40.0
+    },
+    {
+      "url": "/assets/tiles/prop_m08_feather_petal_decal.png",
+      "layer": "floor",
+      "cx": 39.5,
+      "cy": 53.5,
+      "w": 7.2,
+      "h": 7.2,
+      "rotDeg": 335.0
+    },
+    {
+      "url": "/assets/walls/wall_corner_m08_shrine_timber.png",
+      "layer": "prop",
+      "cx": 31.7,
+      "cy": 6.2,
+      "w": 1.2,
+      "h": 1.2,
+      "rotDeg": 0.0
+    },
+    {
+      "url": "/assets/walls/wall_corner_m08_shrine_timber.png",
+      "layer": "prop",
+      "cx": 58.3,
+      "cy": 6.2,
+      "w": 1.2,
+      "h": 1.2,
+      "rotDeg": 90.0
+    },
+    {
+      "url": "/assets/walls/wall_corner_m08_shrine_timber.png",
+      "layer": "prop",
+      "cx": 58.3,
+      "cy": 24.8,
+      "w": 1.2,
+      "h": 1.2,
+      "rotDeg": 180.0
+    },
+    {
+      "url": "/assets/walls/wall_corner_m08_shrine_timber.png",
+      "layer": "prop",
+      "cx": 31.7,
+      "cy": 24.8,
+      "w": 1.2,
+      "h": 1.2,
+      "rotDeg": 270.0
+    },
+    {
+      "url": "/assets/walls/wall_m08_shrine_timber.png",
+      "layer": "prop",
+      "cx": 45.0,
+      "cy": 6.2,
+      "w": 25.2,
+      "h": 1.4,
+      "rotDeg": 0.0
+    },
+    {
+      "url": "/assets/walls/wall_m08_shrine_timber.png",
+      "layer": "prop",
+      "cx": 31.7,
+      "cy": 15.5,
+      "w": 17.2,
+      "h": 1.4,
+      "rotDeg": 90.0
+    },
+    {
+      "url": "/assets/walls/wall_m08_shrine_timber.png",
+      "layer": "prop",
+      "cx": 58.3,
+      "cy": 15.5,
+      "w": 17.2,
+      "h": 1.4,
+      "rotDeg": 90.0
+    },
+    {
+      "url": "/assets/walls/wall_corner_m08_shrine_timber.png",
+      "layer": "prop",
+      "cx": 7.1,
+      "cy": 9.6,
+      "w": 1.2,
+      "h": 1.2,
+      "rotDeg": 0.0
+    },
+    {
+      "url": "/assets/walls/wall_corner_m08_shrine_timber.png",
+      "layer": "prop",
+      "cx": 22.7,
+      "cy": 9.6,
+      "w": 1.2,
+      "h": 1.2,
+      "rotDeg": 90.0
+    },
+    {
+      "url": "/assets/walls/wall_corner_m08_shrine_timber.png",
+      "layer": "prop",
+      "cx": 22.7,
+      "cy": 23.2,
+      "w": 1.2,
+      "h": 1.2,
+      "rotDeg": 180.0
+    },
+    {
+      "url": "/assets/walls/wall_corner_m08_shrine_timber.png",
+      "layer": "prop",
+      "cx": 7.1,
+      "cy": 23.2,
+      "w": 1.2,
+      "h": 1.2,
+      "rotDeg": 270.0
+    },
+    {
+      "url": "/assets/walls/wall_m08_shrine_timber.png",
+      "layer": "prop",
+      "cx": 14.9,
+      "cy": 9.6,
+      "w": 14.4,
+      "h": 1.2,
+      "rotDeg": 0.0
+    },
+    {
+      "url": "/assets/walls/wall_m08_shrine_timber.png",
+      "layer": "prop",
+      "cx": 7.1,
+      "cy": 16.4,
+      "w": 12.4,
+      "h": 1.2,
+      "rotDeg": 90.0
+    },
+    {
+      "url": "/assets/walls/wall_m08_shrine_timber.png",
+      "layer": "prop",
+      "cx": 22.7,
+      "cy": 16.4,
+      "w": 12.4,
+      "h": 1.2,
+      "rotDeg": 90.0
+    },
+    {
+      "url": "/assets/walls/wall_corner_m08_shrine_timber.png",
+      "layer": "prop",
+      "cx": 67.1,
+      "cy": 58.6,
+      "w": 1.2,
+      "h": 1.2,
+      "rotDeg": 0.0
+    },
+    {
+      "url": "/assets/walls/wall_corner_m08_shrine_timber.png",
+      "layer": "prop",
+      "cx": 82.7,
+      "cy": 58.6,
+      "w": 1.2,
+      "h": 1.2,
+      "rotDeg": 90.0
+    },
+    {
+      "url": "/assets/walls/wall_corner_m08_shrine_timber.png",
+      "layer": "prop",
+      "cx": 82.7,
+      "cy": 72.2,
+      "w": 1.2,
+      "h": 1.2,
+      "rotDeg": 180.0
+    },
+    {
+      "url": "/assets/walls/wall_corner_m08_shrine_timber.png",
+      "layer": "prop",
+      "cx": 67.1,
+      "cy": 72.2,
+      "w": 1.2,
+      "h": 1.2,
+      "rotDeg": 270.0
+    },
+    {
+      "url": "/assets/walls/wall_m08_shrine_timber.png",
+      "layer": "prop",
+      "cx": 74.9,
+      "cy": 58.6,
+      "w": 14.4,
+      "h": 1.2,
+      "rotDeg": 0.0
+    },
+    {
+      "url": "/assets/walls/wall_m08_shrine_timber.png",
+      "layer": "prop",
+      "cx": 67.1,
+      "cy": 65.4,
+      "w": 12.4,
+      "h": 1.2,
+      "rotDeg": 90.0
+    },
+    {
+      "url": "/assets/walls/wall_m08_shrine_timber.png",
+      "layer": "prop",
+      "cx": 82.7,
+      "cy": 65.4,
+      "w": 12.4,
+      "h": 1.2,
+      "rotDeg": 90.0
+    },
+    {
+      "url": "/assets/devices/landmark_m08_torii_gate.png",
+      "layer": "prop",
+      "cx": 45.0,
+      "cy": 61.5,
+      "w": 16.0,
+      "h": 5.2,
+      "rotDeg": 0.0
+    },
+    {
+      "url": "/assets/devices/landmark_m08_saisen_box.png",
+      "layer": "prop",
+      "cx": 45.0,
+      "cy": 24.5,
+      "w": 4.6,
+      "h": 3.0,
+      "rotDeg": 0.0
+    },
+    {
+      "url": "/assets/props/prop_m08_shrine_altar_decor.png",
+      "layer": "prop",
+      "cx": 45.0,
+      "cy": 9.2,
+      "w": 6.2,
+      "h": 3.0,
+      "rotDeg": 0.0
+    },
+    {
+      "url": "/assets/props/prop_m08_ema_rack_decor.png",
+      "layer": "prop",
+      "cx": 14.9,
+      "cy": 12.2,
+      "w": 4.6,
+      "h": 2.2,
+      "rotDeg": 0.0
+    },
+    {
+      "url": "/assets/props/prop_m08_ema_rack_decor.png",
+      "layer": "prop",
+      "cx": 71.5,
+      "cy": 28.5,
+      "w": 4.6,
+      "h": 2.2,
+      "rotDeg": 350.0
+    },
+    {
+      "url": "/assets/devices/landmark_m08_chozuya_basin.png",
+      "layer": "prop",
+      "cx": 16.0,
+      "cy": 53.5,
+      "w": 5.2,
+      "h": 4.0,
+      "rotDeg": 0.0
+    },
+    {
+      "url": "/assets/props/prop_m08_stone_lantern.png",
+      "layer": "prop",
+      "cx": 33.0,
+      "cy": 33.0,
+      "w": 3.0,
+      "h": 3.0,
+      "rotDeg": 0.0
+    },
+    {
+      "url": "/assets/props/prop_m08_stone_lantern.png",
+      "layer": "prop",
+      "cx": 57.0,
+      "cy": 33.0,
+      "w": 3.0,
+      "h": 3.0,
+      "rotDeg": 0.0
+    },
+    {
+      "url": "/assets/props/prop_m08_stone_lantern.png",
+      "layer": "prop",
+      "cx": 33.0,
+      "cy": 51.0,
+      "w": 3.0,
+      "h": 3.0,
+      "rotDeg": 0.0
+    },
+    {
+      "url": "/assets/props/prop_m08_stone_lantern.png",
+      "layer": "prop",
+      "cx": 57.0,
+      "cy": 51.0,
+      "w": 3.0,
+      "h": 3.0,
+      "rotDeg": 0.0
+    },
+    {
+      "url": "/assets/props/prop_m08_stone_lantern.png",
+      "layer": "prop",
+      "cx": 26.8,
+      "cy": 66.5,
+      "w": 3.0,
+      "h": 3.0,
+      "rotDeg": 0.0
+    },
+    {
+      "url": "/assets/props/prop_m08_stone_lantern.png",
+      "layer": "prop",
+      "cx": 34.0,
+      "cy": 73.0,
+      "w": 3.0,
+      "h": 3.0,
+      "rotDeg": 0.0
+    },
+    {
+      "url": "/assets/props/prop_m08_stone_lantern.png",
+      "layer": "prop",
+      "cx": 56.0,
+      "cy": 73.0,
+      "w": 3.0,
+      "h": 3.0,
+      "rotDeg": 0.0
+    },
+    {
+      "url": "/assets/props/prop_m08_stone_lantern.png",
+      "layer": "prop",
+      "cx": 63.5,
+      "cy": 30.5,
+      "w": 3.0,
+      "h": 3.0,
+      "rotDeg": 0.0
+    },
+    {
+      "url": "/assets/props/prop_m08_shrine_cedar_bush_v1.png",
+      "layer": "bush",
+      "cx": 8.0,
+      "cy": 33.5,
+      "w": 5.8,
+      "h": 5.2,
+      "rotDeg": 0.0
+    },
+    {
+      "url": "/assets/props/prop_m08_shrine_cedar_bush_v2.png",
+      "layer": "bush",
+      "cx": 14.5,
+      "cy": 37.5,
+      "w": 5.8,
+      "h": 5.2,
+      "rotDeg": 25.0
+    },
+    {
+      "url": "/assets/props/prop_m08_shrine_cedar_bush_v3.png",
+      "layer": "bush",
+      "cx": 23.5,
+      "cy": 31.5,
+      "w": 5.8,
+      "h": 5.2,
+      "rotDeg": 340.0
+    },
+    {
+      "url": "/assets/props/prop_m08_shrine_cedar_bush_v1.png",
+      "layer": "bush",
+      "cx": 8.0,
+      "cy": 46.5,
+      "w": 5.8,
+      "h": 5.2,
+      "rotDeg": 15.0
+    },
+    {
+      "url": "/assets/props/prop_m08_shrine_cedar_bush_v2.png",
+      "layer": "bush",
+      "cx": 82.0,
+      "cy": 37.5,
+      "w": 5.8,
+      "h": 5.2,
+      "rotDeg": 342.0
+    },
+    {
+      "url": "/assets/props/prop_m08_shrine_cedar_bush_v3.png",
+      "layer": "bush",
+      "cx": 74.5,
+      "cy": 44.5,
+      "w": 5.8,
+      "h": 5.2,
+      "rotDeg": 28.0
+    },
+    {
+      "url": "/assets/props/prop_m08_shrine_cedar_bush_v1.png",
+      "layer": "bush",
+      "cx": 63.0,
+      "cy": 46.0,
+      "w": 5.8,
+      "h": 5.2,
+      "rotDeg": 348.0
+    },
+    {
+      "url": "/assets/props/prop_m08_shrine_cedar_bush_v2.png",
+      "layer": "bush",
+      "cx": 29.0,
+      "cy": 80.5,
+      "w": 5.8,
+      "h": 5.2,
+      "rotDeg": 20.0
+    },
+    {
+      "url": "/assets/props/prop_m08_shrine_cedar_bush_v3.png",
+      "layer": "bush",
+      "cx": 61.0,
+      "cy": 80.5,
+      "w": 5.8,
+      "h": 5.2,
+      "rotDeg": 345.0
+    },
+    {
+      "url": "/assets/props/prop_m08_shrine_cedar_bush_v1.png",
+      "layer": "bush",
+      "cx": 27.5,
+      "cy": 14.0,
+      "w": 5.8,
+      "h": 5.2,
+      "rotDeg": 32.0
+    },
+    {
+      "url": "/assets/props/prop_m08_shrine_cedar_bush_v2.png",
+      "layer": "bush",
+      "cx": 63.5,
+      "cy": 12.0,
+      "w": 5.8,
+      "h": 5.2,
+      "rotDeg": 338.0
+    },
+    {
+      "url": "/assets/props/prop_m08_shrine_cedar_bush_v3.png",
+      "layer": "bush",
+      "cx": 32.5,
+      "cy": 77.5,
+      "w": 5.8,
+      "h": 5.2,
+      "rotDeg": 10.0
+    },
+    {
+      "url": "/assets/props/prop_m08_cedar_canopy_v1.png",
+      "layer": "canopy",
+      "cx": 7.5,
+      "cy": 29.5,
+      "w": 10.6,
+      "h": 10.6,
+      "rotDeg": 10.0
+    },
+    {
+      "url": "/assets/props/prop_m08_cedar_canopy_v2.png",
+      "layer": "canopy",
+      "cx": 16.5,
+      "cy": 31.0,
+      "w": 9.6,
+      "h": 9.6,
+      "rotDeg": 335.0
+    },
+    {
+      "url": "/assets/props/prop_m08_cedar_canopy_v1.png",
+      "layer": "canopy",
+      "cx": 7.5,
+      "cy": 43.0,
+      "w": 10.6,
+      "h": 10.6,
+      "rotDeg": 45.0
+    },
+    {
+      "url": "/assets/props/prop_m08_cedar_canopy_v2.png",
+      "layer": "canopy",
+      "cx": 21.5,
+      "cy": 42.5,
+      "w": 9.6,
+      "h": 9.6,
+      "rotDeg": 15.0
+    },
+    {
+      "url": "/assets/props/prop_m08_cedar_canopy_v1.png",
+      "layer": "canopy",
+      "cx": 26.5,
+      "cy": 8.0,
+      "w": 10.6,
+      "h": 10.6,
+      "rotDeg": 60.0
+    },
+    {
+      "url": "/assets/props/prop_m08_cedar_canopy_v2.png",
+      "layer": "canopy",
+      "cx": 82.0,
+      "cy": 34.0,
+      "w": 9.6,
+      "h": 9.6,
+      "rotDeg": 348.0
+    },
+    {
+      "url": "/assets/props/prop_m08_cedar_canopy_v1.png",
+      "layer": "canopy",
+      "cx": 75.5,
+      "cy": 40.5,
+      "w": 10.6,
+      "h": 10.6,
+      "rotDeg": 30.0
+    },
+    {
+      "url": "/assets/props/prop_m08_cedar_canopy_v2.png",
+      "layer": "canopy",
+      "cx": 82.5,
+      "cy": 48.0,
+      "w": 9.6,
+      "h": 9.6,
+      "rotDeg": 320.0
+    },
+    {
+      "url": "/assets/props/prop_m08_cedar_canopy_v1.png",
+      "layer": "canopy",
+      "cx": 66.5,
+      "cy": 50.0,
+      "w": 10.6,
+      "h": 10.6,
+      "rotDeg": 18.0
+    },
+    {
+      "url": "/assets/props/prop_m08_cedar_canopy_v2.png",
+      "layer": "canopy",
+      "cx": 29.5,
+      "cy": 78.0,
+      "w": 9.6,
+      "h": 9.6,
+      "rotDeg": 55.0
+    },
+    {
+      "url": "/assets/props/prop_m08_cedar_canopy_v1.png",
+      "layer": "canopy",
+      "cx": 22.0,
+      "cy": 82.0,
+      "w": 10.6,
+      "h": 10.6,
+      "rotDeg": 340.0
+    },
+    {
+      "url": "/assets/props/prop_m08_cedar_canopy_v2.png",
+      "layer": "canopy",
+      "cx": 62.5,
+      "cy": 78.5,
+      "w": 9.6,
+      "h": 9.6,
+      "rotDeg": 12.0
+    },
+    {
+      "url": "/assets/props/prop_m08_cedar_canopy_v1.png",
+      "layer": "canopy",
+      "cx": 74.0,
+      "cy": 82.0,
+      "w": 10.6,
+      "h": 10.6,
+      "rotDeg": 325.0
+    },
+    {
+      "url": "/assets/props/prop_m08_cedar_canopy_v2.png",
+      "layer": "canopy",
+      "cx": 82.5,
+      "cy": 79.0,
+      "w": 9.6,
+      "h": 9.6,
+      "rotDeg": 28.0
+    },
+    {
+      "url": "/assets/props/prop_m08_cedar_canopy_v1.png",
+      "layer": "canopy",
+      "cx": 8.0,
+      "cy": 81.5,
+      "w": 10.6,
+      "h": 10.6,
+      "rotDeg": 40.0
+    },
+    {
+      "url": "/assets/props/prop_m08_cedar_canopy_v2.png",
+      "layer": "canopy",
+      "cx": 8.5,
+      "cy": 8.0,
+      "w": 9.6,
+      "h": 9.6,
+      "rotDeg": 345.0
+    },
+    {
+      "url": "/assets/props/prop_m08_sakura_canopy_v1.png",
+      "layer": "canopy",
+      "cx": 77.5,
+      "cy": 13.5,
+      "w": 11.2,
+      "h": 11.2,
+      "rotDeg": 10.0
+    },
+    {
+      "url": "/assets/props/prop_m08_sakura_canopy_v2.png",
+      "layer": "canopy",
+      "cx": 67.5,
+      "cy": 18.5,
+      "w": 8.8,
+      "h": 8.8,
+      "rotDeg": 338.0
+    },
+    {
+      "url": "/assets/props/prop_m08_sakura_canopy_v2.png",
+      "layer": "canopy",
+      "cx": 79.5,
+      "cy": 23.0,
+      "w": 8.8,
+      "h": 8.8,
+      "rotDeg": 35.0
+    },
+    {
+      "url": "/assets/props/prop_m08_sakura_canopy_v1.png",
+      "layer": "canopy",
+      "cx": 64.5,
+      "cy": 9.5,
+      "w": 11.2,
+      "h": 11.2,
+      "rotDeg": 320.0
+    }
+  ]
+}

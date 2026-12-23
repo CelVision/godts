@@ -1,0 +1,19 @@
+{
+  "atomId": "tile.m34.ave_ew",
+  "name": "英灵殿金辉大道(东西)",
+  "category": "tile",
+  "worldW": 90.0,
+  "worldH": 10.0,
+  "visual": {
+    "asset": "/assets/tiles/floor_m34_avenue_ew.png",
+    "layer": "L0",
+    "pxPerM": 32
+  },
+  "physics": {
+    "shape": "none"
+  },
+  "lighting": {
+    "blocksVision": false,
+    "castsShadow": false
+  }
+}

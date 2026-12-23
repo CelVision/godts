@@ -1,0 +1,90 @@
+{
+  "roomId": "room.m01.ne_substation_main",
+  "name": "东北变电站",
+  "gridW": 16.8,
+  "gridH": 14.4,
+  "parts": [
+    {
+      "id": "c_nw",
+      "atomId": "wall.m01.rect_corner",
+      "x": 0.6,
+      "y": 0.6,
+      "rotDeg": 0
+    },
+    {
+      "id": "c_ne",
+      "atomId": "wall.m01.rect_corner",
+      "x": 16.2,
+      "y": 0.6,
+      "rotDeg": 90
+    },
+    {
+      "id": "c_se",
+      "atomId": "wall.m01.rect_corner",
+      "x": 16.2,
+      "y": 13.8,
+      "rotDeg": 180
+    },
+    {
+      "id": "c_sw",
+      "atomId": "wall.m01.rect_corner",
+      "x": 0.6,
+      "y": 13.8,
+      "rotDeg": 270
+    },
+    {
+      "id": "w_n",
+      "atomId": "wall.m01.seg_1440",
+      "x": 8.4,
+      "y": 0.6,
+      "rotDeg": 0
+    },
+    {
+      "id": "w_s_0",
+      "atomId": "wall.m01.seg_560",
+      "x": 4.0,
+      "y": 13.8,
+      "rotDeg": 0
+    },
+    {
+      "id": "w_s_1",
+      "atomId": "wall.m01.seg_560",
+      "x": 12.8,
+      "y": 13.8,
+      "rotDeg": 0
+    },
+    {
+      "id": "door_w_s",
+      "atomId": "device.m01.airlock_door",
+      "x": 8.4,
+      "y": 13.8,
+      "rotDeg": 0
+    },
+    {
+      "id": "w_w",
+      "atomId": "wall.m01.seg_1200",
+      "x": 0.6,
+      "y": 7.2,
+      "rotDeg": 90
+    },
+    {
+      "id": "w_e",
+      "atomId": "wall.m01.seg_1200",
+      "x": 16.2,
+      "y": 7.2,
+      "rotDeg": 90
+    }
+  ],
+  "interiorZone": {
+    "id": "inside",
+    "shape": "rect",
+    "x": 1.2,
+    "y": 1.2,
+    "w": 14.4,
+    "h": 12.0,
+    "tags": [
+      "indoor_shelter",
+      "full_lit_interior"
+    ]
+  }
+}

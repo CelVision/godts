@@ -1,0 +1,151 @@
+{
+  "roomId": "room.m03.timber_shop_88x88",
+  "name": "雪镇木屋商店",
+  "gridW": 8.8,
+  "gridH": 8.8,
+  "floorTileId": "tile.m03.timber_shop",
+  "parts": [
+    {
+      "id": "c_nw",
+      "atomId": "wall.m03.timber_brick_corner",
+      "x": 0.4,
+      "y": 0.4,
+      "rotDeg": 0
+    },
+    {
+      "id": "c_ne",
+      "atomId": "wall.m03.timber_brick_corner",
+      "x": 8.4,
+      "y": 0.4,
+      "rotDeg": 90
+    },
+    {
+      "id": "c_se",
+      "atomId": "wall.m03.timber_brick_corner",
+      "x": 8.4,
+      "y": 8.4,
+      "rotDeg": 180
+    },
+    {
+      "id": "c_sw",
+      "atomId": "wall.m03.timber_brick_corner",
+      "x": 0.4,
+      "y": 8.4,
+      "rotDeg": 270
+    },
+    {
+      "id": "w_n1",
+      "atomId": "wall.m03.timber_brick_240",
+      "x": 2.0,
+      "y": 0.4,
+      "rotDeg": 0
+    },
+    {
+      "id": "w_n2",
+      "atomId": "wall.m03.timber_brick_240",
+      "x": 4.4,
+      "y": 0.4,
+      "rotDeg": 0
+    },
+    {
+      "id": "w_n3",
+      "atomId": "wall.m03.timber_brick_240",
+      "x": 6.8,
+      "y": 0.4,
+      "rotDeg": 0
+    },
+    {
+      "id": "win_s1",
+      "atomId": "wall.m03.timber_brick_window_240",
+      "x": 2.0,
+      "y": 8.4,
+      "rotDeg": 0
+    },
+    {
+      "id": "door_s",
+      "atomId": "device.m03.timber_door",
+      "x": 4.4,
+      "y": 8.4,
+      "rotDeg": 0
+    },
+    {
+      "id": "win_s3",
+      "atomId": "wall.m03.timber_brick_window_240",
+      "x": 6.8,
+      "y": 8.4,
+      "rotDeg": 0
+    },
+    {
+      "id": "w_w1",
+      "atomId": "wall.m03.timber_brick_240",
+      "x": 0.4,
+      "y": 2.0,
+      "rotDeg": 90
+    },
+    {
+      "id": "win_w2",
+      "atomId": "wall.m03.timber_brick_window_240",
+      "x": 0.4,
+      "y": 4.4,
+      "rotDeg": 90
+    },
+    {
+      "id": "w_w3",
+      "atomId": "wall.m03.timber_brick_240",
+      "x": 0.4,
+      "y": 6.8,
+      "rotDeg": 90
+    },
+    {
+      "id": "w_e1",
+      "atomId": "wall.m03.timber_brick_240",
+      "x": 8.4,
+      "y": 2.0,
+      "rotDeg": 90
+    },
+    {
+      "id": "win_e2",
+      "atomId": "wall.m03.timber_brick_window_240",
+      "x": 8.4,
+      "y": 4.4,
+      "rotDeg": 90
+    },
+    {
+      "id": "w_e3",
+      "atomId": "wall.m03.timber_brick_240",
+      "x": 8.4,
+      "y": 6.8,
+      "rotDeg": 90
+    }
+  ],
+  "containerSlots": [
+    {
+      "id": "slot_craft",
+      "x": 2.2,
+      "y": 2.2,
+      "rotDeg": 0,
+      "lootRole": "snow_shop_craft",
+      "defaultAtomId": "container.m03.craft_chest"
+    },
+    {
+      "id": "slot_jam",
+      "x": 6.6,
+      "y": 2.2,
+      "rotDeg": 0,
+      "lootRole": "snow_shop_jam",
+      "defaultAtomId": "container.m03.jam_shelf"
+    }
+  ],
+  "interiorZone": {
+    "id": "inside",
+    "shape": "rect",
+    "x": 0.8,
+    "y": 0.8,
+    "w": 7.2,
+    "h": 7.2,
+    "tags": [
+      "indoor_shelter",
+      "full_lit_interior"
+    ]
+  }
+}

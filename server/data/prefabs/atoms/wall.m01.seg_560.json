@@ -1,0 +1,30 @@
+{
+  "atomId": "wall.m01.seg_560",
+  "name": "m01墙段(5.60m)",
+  "category": "wall",
+  "worldW": 5.6,
+  "worldH": 1.2,
+  "visual": {
+    "asset": "/assets/walls/wall_m01_foundation_hull.png",
+    "layer": "L2",
+    "pxPerM": 64
+  },
+  "physics": {
+    "shape": "rect",
+    "heightClass": "high",
+    "blocksMove": true,
+    "blocksBullets": true,
+    "blocksBlast": true,
+    "w": 5.6,
+    "h": 1.2
+  },
+  "lighting": {
+    "blocksVision": true,
+    "castsShadow": true,
+    "opacity": 1.0
+  },
+  "zones": [
+    "no_loot_spawn",
+    "no_trap_spawn"
+  ]
+}

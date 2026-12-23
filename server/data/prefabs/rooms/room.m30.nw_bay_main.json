@@ -1,0 +1,90 @@
+{
+  "roomId": "room.m30.nw_bay_main",
+  "name": "近战武器整备舱",
+  "gridW": 20.0,
+  "gridH": 17.5,
+  "parts": [
+    {
+      "id": "c_nw",
+      "atomId": "wall.m30.corner_150",
+      "x": 0.75,
+      "y": 0.75,
+      "rotDeg": 0
+    },
+    {
+      "id": "c_ne",
+      "atomId": "wall.m30.corner_150",
+      "x": 19.25,
+      "y": 0.75,
+      "rotDeg": 90
+    },
+    {
+      "id": "c_se",
+      "atomId": "wall.m30.corner_150",
+      "x": 19.25,
+      "y": 16.75,
+      "rotDeg": 180
+    },
+    {
+      "id": "c_sw",
+      "atomId": "wall.m30.corner_150",
+      "x": 0.75,
+      "y": 16.75,
+      "rotDeg": 270
+    },
+    {
+      "id": "w_n_0",
+      "atomId": "wall.m30.seg_1700",
+      "x": 10.0,
+      "y": 0.75,
+      "rotDeg": 0
+    },
+    {
+      "id": "w_s_0",
+      "atomId": "wall.m30.seg_620",
+      "x": 4.6,
+      "y": 16.75,
+      "rotDeg": 0
+    },
+    {
+      "id": "door_s_1",
+      "atomId": "device.m30.blast_door",
+      "x": 10.0,
+      "y": 16.75,
+      "rotDeg": 0
+    },
+    {
+      "id": "w_s_2",
+      "atomId": "wall.m30.seg_620",
+      "x": 15.4,
+      "y": 16.75,
+      "rotDeg": 0
+    },
+    {
+      "id": "w_w_0",
+      "atomId": "wall.m30.seg_1450",
+      "x": 0.75,
+      "y": 8.75,
+      "rotDeg": 90
+    },
+    {
+      "id": "w_e_0",
+      "atomId": "wall.m30.seg_1450",
+      "x": 19.25,
+      "y": 8.75,
+      "rotDeg": 90
+    }
+  ],
+  "interiorZone": {
+    "id": "inside",
+    "shape": "rect",
+    "x": 1.5,
+    "y": 1.5,
+    "w": 17.0,
+    "h": 14.5,
+    "tags": [
+      "indoor_shelter",
+      "full_lit_interior"
+    ]
+  }
+}

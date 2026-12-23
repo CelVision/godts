@@ -1,0 +1,19 @@
+{
+  "atomId": "device.m02.vending",
+  "name": "校园自动贩卖机",
+  "category": "device",
+  "worldW": 3.2,
+  "worldH": 2.4,
+  "visual": {
+    "asset": "/assets/devices/landmark_m02_vending_machine.png",
+    "layer": "L2",
+    "pxPerM": 64
+  },
+  "physics": {
+    "shape": "none"
+  },
+  "lighting": {
+    "blocksVision": false,
+    "castsShadow": false
+  }
+}

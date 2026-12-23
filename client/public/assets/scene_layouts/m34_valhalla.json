@@ -1,0 +1,249 @@
+{
+  "templateId": "m34_valhalla",
+  "slotId": 34,
+  "items": [
+    {
+      "url": "/assets/tiles/floor_m34_avenue_ns.png",
+      "layer": "floor",
+      "cx": 45.0,
+      "cy": 45.0,
+      "w": 10.0,
+      "h": 90.0,
+      "rotDeg": 0.0
+    },
+    {
+      "url": "/assets/tiles/floor_m34_avenue_ew.png",
+      "layer": "floor",
+      "cx": 45.0,
+      "cy": 45.0,
+      "w": 90.0,
+      "h": 10.0,
+      "rotDeg": 0.0
+    },
+    {
+      "url": "/assets/tiles/prop_m34_golden_sunburst_dais.png",
+      "layer": "floor",
+      "cx": 45.0,
+      "cy": 45.0,
+      "w": 32.0,
+      "h": 32.0,
+      "rotDeg": 0.0
+    },
+    {
+      "url": "/assets/props/prop_m34_fallen_hero_emblem.png",
+      "layer": "floor",
+      "cx": 22.5,
+      "cy": 22.5,
+      "w": 8.2,
+      "h": 8.2,
+      "rotDeg": 0.0
+    },
+    {
+      "url": "/assets/props/prop_m34_fallen_hero_emblem.png",
+      "layer": "floor",
+      "cx": 67.5,
+      "cy": 22.5,
+      "w": 8.2,
+      "h": 8.2,
+      "rotDeg": 0.0
+    },
+    {
+      "url": "/assets/props/prop_m34_fallen_hero_emblem.png",
+      "layer": "floor",
+      "cx": 22.5,
+      "cy": 67.5,
+      "w": 8.2,
+      "h": 8.2,
+      "rotDeg": 0.0
+    },
+    {
+      "url": "/assets/props/prop_m34_fallen_hero_emblem.png",
+      "layer": "floor",
+      "cx": 67.5,
+      "cy": 67.5,
+      "w": 8.2,
+      "h": 8.2,
+      "rotDeg": 0.0
+    },
+    {
+      "url": "/assets/props/prop_m34_golden_pillar_top.png",
+      "layer": "prop",
+      "cx": 26.6,
+      "cy": 11.1,
+      "w": 4.6,
+      "h": 4.6,
+      "rotDeg": 0.0
+    },
+    {
+      "url": "/assets/props/prop_m34_golden_pillar_top.png",
+      "layer": "prop",
+      "cx": 63.4,
+      "cy": 11.1,
+      "w": 4.6,
+      "h": 4.6,
+      "rotDeg": 0.0
+    },
+    {
+      "url": "/assets/props/prop_m34_golden_pillar_top.png",
+      "layer": "prop",
+      "cx": 11.1,
+      "cy": 26.6,
+      "w": 4.6,
+      "h": 4.6,
+      "rotDeg": 0.0
+    },
+    {
+      "url": "/assets/props/prop_m34_golden_pillar_top.png",
+      "layer": "prop",
+      "cx": 78.9,
+      "cy": 26.6,
+      "w": 4.6,
+      "h": 4.6,
+      "rotDeg": 0.0
+    },
+    {
+      "url": "/assets/props/prop_m34_golden_pillar_top.png",
+      "layer": "prop",
+      "cx": 11.1,
+      "cy": 63.4,
+      "w": 4.6,
+      "h": 4.6,
+      "rotDeg": 0.0
+    },
+    {
+      "url": "/assets/props/prop_m34_golden_pillar_top.png",
+      "layer": "prop",
+      "cx": 78.9,
+      "cy": 63.4,
+      "w": 4.6,
+      "h": 4.6,
+      "rotDeg": 0.0
+    },
+    {
+      "url": "/assets/props/prop_m34_golden_pillar_top.png",
+      "layer": "prop",
+      "cx": 26.6,
+      "cy": 78.9,
+      "w": 4.6,
+      "h": 4.6,
+      "rotDeg": 0.0
+    },
+    {
+      "url": "/assets/props/prop_m34_golden_pillar_top.png",
+      "layer": "prop",
+      "cx": 63.4,
+      "cy": 78.9,
+      "w": 4.6,
+      "h": 4.6,
+      "rotDeg": 0.0
+    },
+    {
+      "url": "/assets/props/prop_m34_blue_flame_brazier.png",
+      "layer": "prop",
+      "cx": 36.7,
+      "cy": 14.8,
+      "w": 3.4,
+      "h": 3.4,
+      "rotDeg": 0.0
+    },
+    {
+      "url": "/assets/props/prop_m34_blue_flame_brazier.png",
+      "layer": "prop",
+      "cx": 53.3,
+      "cy": 14.8,
+      "w": 3.4,
+      "h": 3.4,
+      "rotDeg": 0.0
+    },
+    {
+      "url": "/assets/props/prop_m34_blue_flame_brazier.png",
+      "layer": "prop",
+      "cx": 36.7,
+      "cy": 75.2,
+      "w": 3.4,
+      "h": 3.4,
+      "rotDeg": 0.0
+    },
+    {
+      "url": "/assets/props/prop_m34_blue_flame_brazier.png",
+      "layer": "prop",
+      "cx": 53.3,
+      "cy": 75.2,
+      "w": 3.4,
+      "h": 3.4,
+      "rotDeg": 0.0
+    },
+    {
+      "url": "/assets/props/prop_m34_blue_flame_brazier.png",
+      "layer": "prop",
+      "cx": 14.8,
+      "cy": 36.7,
+      "w": 3.4,
+      "h": 3.4,
+      "rotDeg": 0.0
+    },
+    {
+      "url": "/assets/props/prop_m34_blue_flame_brazier.png",
+      "layer": "prop",
+      "cx": 14.8,
+      "cy": 53.3,
+      "w": 3.4,
+      "h": 3.4,
+      "rotDeg": 0.0
+    },
+    {
+      "url": "/assets/props/prop_m34_blue_flame_brazier.png",
+      "layer": "prop",
+      "cx": 75.2,
+      "cy": 36.7,
+      "w": 3.4,
+      "h": 3.4,
+      "rotDeg": 0.0
+    },
+    {
+      "url": "/assets/props/prop_m34_blue_flame_brazier.png",
+      "layer": "prop",
+      "cx": 75.2,
+      "cy": 53.3,
+      "w": 3.4,
+      "h": 3.4,
+      "rotDeg": 0.0
+    },
+    {
+      "url": "/assets/props/prop_m34_astral_flame_veil.png",
+      "layer": "prop",
+      "cx": 13.5,
+      "cy": 12.5,
+      "w": 9.6,
+      "h": 7.6,
+      "rotDeg": 0.0
+    },
+    {
+      "url": "/assets/props/prop_m34_astral_flame_veil.png",
+      "layer": "prop",
+      "cx": 76.5,
+      "cy": 12.5,
+      "w": 9.6,
+      "h": 7.6,
+      "rotDeg": 0.0
+    },
+    {
+      "url": "/assets/props/prop_m34_astral_flame_veil.png",
+      "layer": "prop",
+      "cx": 13.5,
+      "cy": 77.5,
+      "w": 9.6,
+      "h": 7.6,
+      "rotDeg": 0.0
+    },
+    {
+      "url": "/assets/props/prop_m34_astral_flame_veil.png",
+      "layer": "prop",
+      "cx": 76.5,
+      "cy": 77.5,
+      "w": 9.6,
+      "h": 7.6,
+      "rotDeg": 0.0
+    }
+  ]
+}

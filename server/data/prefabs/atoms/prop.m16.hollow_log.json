@@ -1,0 +1,25 @@
+{
+  "atomId": "prop.m16.hollow_log",
+  "name": "空心蘑菇倒木",
+  "category": "cover",
+  "worldW": 9.8,
+  "worldH": 4.8,
+  "visual": {
+    "asset": "/assets/props/prop_m16_hollow_mushroom_log.png",
+    "layer": "L2",
+    "pxPerM": 64
+  },
+  "physics": {
+    "shape": "rect",
+    "heightClass": "low",
+    "blocksMove": true,
+    "blocksBullets": false,
+    "blocksBlast": false,
+    "w": 7.6,
+    "h": 3.2
+  },
+  "lighting": {
+    "blocksVision": false,
+    "castsShadow": false
+  }
+}

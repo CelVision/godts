@@ -1,0 +1,19 @@
+{
+  "atomId": "tile.m31.walk_ew",
+  "name": "东西干道",
+  "category": "tile",
+  "worldW": 90.0,
+  "worldH": 8.8,
+  "visual": {
+    "asset": "/assets/tiles/floor_m31_walk_ew.png",
+    "layer": "L0",
+    "pxPerM": 32
+  },
+  "physics": {
+    "shape": "none"
+  },
+  "lighting": {
+    "blocksVision": false,
+    "castsShadow": false
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "buildingId": "bld.m19.nw_wing",
+  "name": "更衣室与冷藏室",
+  "worldW": 36.5,
+  "worldH": 26.5,
+  "rooms": [
+    {
+      "id": "main",
+      "roomId": "room.m19.nw_wing_main",
+      "x": 0.0,
+      "y": 0.0,
+      "rotDeg": 0
+    }
+  ],
+  "notes": "A1 skin未过门禁(iou=0.788)，回退L1模块化墙"
+}

@@ -1,0 +1,19 @@
+{
+  "atomId": "prop.m09.candle",
+  "name": "墓地幽绿烛灯",
+  "category": "lamp",
+  "worldW": 2.6,
+  "worldH": 2.6,
+  "visual": {
+    "asset": "/assets/props/prop_m09_tomb_candle_lantern.png",
+    "layer": "L2",
+    "pxPerM": 64
+  },
+  "physics": {
+    "shape": "none"
+  },
+  "lighting": {
+    "blocksVision": false,
+    "castsShadow": false
+  }
+}

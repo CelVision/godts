@@ -1,0 +1,19 @@
+{
+  "atomId": "tile.m24.rune_ring",
+  "name": "星纹符阵光环",
+  "category": "tile",
+  "worldW": 24.0,
+  "worldH": 24.0,
+  "visual": {
+    "asset": "/assets/tiles/scenery_m24_star_rune_ring.png",
+    "layer": "L0",
+    "pxPerM": 32
+  },
+  "physics": {
+    "shape": "none"
+  },
+  "lighting": {
+    "blocksVision": false,
+    "castsShadow": false
+  }
+}

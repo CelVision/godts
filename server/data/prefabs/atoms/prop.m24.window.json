@@ -1,0 +1,25 @@
+{
+  "atomId": "prop.m24.window",
+  "name": "悬浮白玉窗框",
+  "category": "cover",
+  "worldW": 7.8,
+  "worldH": 10.0,
+  "visual": {
+    "asset": "/assets/props/prop_m24_floating_window_frame.png",
+    "layer": "L2",
+    "pxPerM": 64
+  },
+  "physics": {
+    "shape": "rect",
+    "heightClass": "low",
+    "blocksMove": true,
+    "blocksBullets": false,
+    "blocksBlast": false,
+    "w": 4.2,
+    "h": 3.2
+  },
+  "lighting": {
+    "blocksVision": false,
+    "castsShadow": false
+  }
+}

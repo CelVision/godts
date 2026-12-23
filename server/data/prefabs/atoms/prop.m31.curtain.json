@@ -1,0 +1,19 @@
+{
+  "atomId": "prop.m31.curtain",
+  "name": "吸音暗帘",
+  "category": "cover",
+  "worldW": 8.0,
+  "worldH": 1.8,
+  "visual": {
+    "asset": "/assets/props/prop_m31_acoustic_baffle_curtain.png",
+    "layer": "L3",
+    "pxPerM": 64
+  },
+  "physics": {
+    "shape": "none"
+  },
+  "lighting": {
+    "blocksVision": false,
+    "castsShadow": false
+  }
+}

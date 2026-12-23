@@ -1,0 +1,25 @@
+{
+  "atomId": "prop.m12.bar_counter",
+  "name": "海滨吧台高脚凳",
+  "category": "furniture",
+  "worldW": 8.4,
+  "worldH": 3.6,
+  "visual": {
+    "asset": "/assets/props/prop_m12_bar_counter_stools.png",
+    "layer": "L2",
+    "pxPerM": 64
+  },
+  "physics": {
+    "shape": "rect",
+    "heightClass": "low",
+    "blocksMove": true,
+    "blocksBullets": false,
+    "blocksBlast": false,
+    "w": 7.2,
+    "h": 1.8
+  },
+  "lighting": {
+    "blocksVision": false,
+    "castsShadow": false
+  }
+}

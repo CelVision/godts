@@ -1,0 +1,19 @@
+{
+  "atomId": "tile.m10.basalt_ramp",
+  "name": "玄武岩斜坡地形",
+  "category": "tile",
+  "worldW": 10.5,
+  "worldH": 6.0,
+  "visual": {
+    "asset": "/assets/tiles/prop_m10_basalt_ramp_scenery.png",
+    "layer": "L0",
+    "pxPerM": 32
+  },
+  "physics": {
+    "shape": "none"
+  },
+  "lighting": {
+    "blocksVision": false,
+    "castsShadow": false
+  }
+}

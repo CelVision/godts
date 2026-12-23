@@ -1,0 +1,15 @@
+{
+  "buildingId": "bld.m00.tactical_alcove",
+  "name": "黑曜石C形战术掩体",
+  "worldW": 6.0,
+  "worldH": 20.8,
+  "rooms": [
+    {
+      "id": "main",
+      "roomId": "room.m00.tactical_alcove_60x208",
+      "x": 0.0,
+      "y": 0.0,
+      "rotDeg": 0
+    }
+  ]
+}

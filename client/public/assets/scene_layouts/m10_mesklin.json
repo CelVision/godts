@@ -1,0 +1,429 @@
+{
+  "templateId": "m10_mesklin",
+  "slotId": 10,
+  "items": [
+    {
+      "url": "/assets/walls/prop_m10_hull_bridge_scrap.png",
+      "layer": "floor",
+      "cx": 36.2,
+      "cy": 20.0,
+      "w": 12.8,
+      "h": 4.6,
+      "rotDeg": 348.0
+    },
+    {
+      "url": "/assets/walls/prop_m10_hull_bridge_scrap.png",
+      "layer": "floor",
+      "cx": 55.2,
+      "cy": 65.0,
+      "w": 16.5,
+      "h": 5.2,
+      "rotDeg": 15.0
+    },
+    {
+      "url": "/assets/tiles/prop_m10_probe_debris_trail.png",
+      "layer": "floor",
+      "cx": 30.8,
+      "cy": 48.0,
+      "w": 13.5,
+      "h": 6.2,
+      "rotDeg": 28.0
+    },
+    {
+      "url": "/assets/tiles/prop_m10_basalt_ramp_scenery.png",
+      "layer": "floor",
+      "cx": 65.0,
+      "cy": 26.0,
+      "w": 10.5,
+      "h": 6.0,
+      "rotDeg": 338.0
+    },
+    {
+      "url": "/assets/tiles/prop_m10_basalt_ramp_scenery.png",
+      "layer": "floor",
+      "cx": 27.5,
+      "cy": 72.5,
+      "w": 10.5,
+      "h": 6.0,
+      "rotDeg": 18.0
+    },
+    {
+      "url": "/assets/devices/landmark_m10_crashed_polar_probe.png",
+      "layer": "prop",
+      "cx": 22.0,
+      "cy": 42.0,
+      "w": 14.0,
+      "h": 11.2,
+      "rotDeg": 20.0
+    },
+    {
+      "url": "/assets/props/prop_m10_sled_frame_decor.png",
+      "layer": "prop",
+      "cx": 68.5,
+      "cy": 24.5,
+      "w": 6.2,
+      "h": 3.0,
+      "rotDeg": 342.0
+    },
+    {
+      "url": "/assets/props/prop_m10_sled_frame_decor.png",
+      "layer": "prop",
+      "cx": 76.5,
+      "cy": 40.0,
+      "w": 6.2,
+      "h": 3.0,
+      "rotDeg": 22.0
+    },
+    {
+      "url": "/assets/walls/prop_m10_basalt_slab_cover.png",
+      "layer": "prop",
+      "cx": 16.0,
+      "cy": 25.0,
+      "w": 6.0,
+      "h": 3.0,
+      "rotDeg": 15.0
+    },
+    {
+      "url": "/assets/walls/prop_m10_basalt_slab_cover.png",
+      "layer": "prop",
+      "cx": 72.0,
+      "cy": 32.0,
+      "w": 6.0,
+      "h": 3.0,
+      "rotDeg": 340.0
+    },
+    {
+      "url": "/assets/walls/prop_m10_basalt_slab_cover.png",
+      "layer": "prop",
+      "cx": 28.0,
+      "cy": 62.0,
+      "w": 6.0,
+      "h": 3.0,
+      "rotDeg": 10.0
+    },
+    {
+      "url": "/assets/walls/prop_m10_basalt_slab_cover.png",
+      "layer": "prop",
+      "cx": 71.0,
+      "cy": 61.5,
+      "w": 6.0,
+      "h": 3.0,
+      "rotDeg": 346.0
+    },
+    {
+      "url": "/assets/walls/prop_m10_basalt_slab_cover.png",
+      "layer": "prop",
+      "cx": 11.5,
+      "cy": 54.0,
+      "w": 6.0,
+      "h": 3.0,
+      "rotDeg": 32.0
+    },
+    {
+      "url": "/assets/props/prop_m10_jagged_boulder_cluster.png",
+      "layer": "prop",
+      "cx": 27.5,
+      "cy": 14.5,
+      "w": 5.4,
+      "h": 4.4,
+      "rotDeg": 12.0
+    },
+    {
+      "url": "/assets/props/prop_m10_jagged_boulder_cluster.png",
+      "layer": "prop",
+      "cx": 57.5,
+      "cy": 13.5,
+      "w": 5.4,
+      "h": 4.4,
+      "rotDeg": 335.0
+    },
+    {
+      "url": "/assets/props/prop_m10_jagged_boulder_cluster.png",
+      "layer": "prop",
+      "cx": 64.5,
+      "cy": 39.5,
+      "w": 5.4,
+      "h": 4.4,
+      "rotDeg": 38.0
+    },
+    {
+      "url": "/assets/props/prop_m10_jagged_boulder_cluster.png",
+      "layer": "prop",
+      "cx": 38.5,
+      "cy": 56.5,
+      "w": 5.4,
+      "h": 4.4,
+      "rotDeg": 345.0
+    },
+    {
+      "url": "/assets/props/prop_m10_jagged_boulder_cluster.png",
+      "layer": "prop",
+      "cx": 12.5,
+      "cy": 34.5,
+      "w": 5.4,
+      "h": 4.4,
+      "rotDeg": 24.0
+    },
+    {
+      "url": "/assets/props/prop_m10_jagged_boulder_cluster.png",
+      "layer": "prop",
+      "cx": 80.0,
+      "cy": 51.0,
+      "w": 5.4,
+      "h": 4.4,
+      "rotDeg": 330.0
+    },
+    {
+      "url": "/assets/props/prop_m10_jagged_boulder_cluster.png",
+      "layer": "prop",
+      "cx": 38.5,
+      "cy": 76.5,
+      "w": 5.4,
+      "h": 4.4,
+      "rotDeg": 18.0
+    },
+    {
+      "url": "/assets/props/prop_m10_jagged_boulder_cluster.png",
+      "layer": "prop",
+      "cx": 80.5,
+      "cy": 21.5,
+      "w": 5.4,
+      "h": 4.4,
+      "rotDeg": 348.0
+    },
+    {
+      "url": "/assets/props/prop_m10_methane_crystal_v1.png",
+      "layer": "prop",
+      "cx": 30.0,
+      "cy": 28.0,
+      "w": 3.6,
+      "h": 3.6,
+      "rotDeg": 0.0
+    },
+    {
+      "url": "/assets/props/prop_m10_methane_crystal_v2.png",
+      "layer": "prop",
+      "cx": 64.5,
+      "cy": 54.0,
+      "w": 2.8,
+      "h": 2.8,
+      "rotDeg": 0.0
+    },
+    {
+      "url": "/assets/props/prop_m10_methane_crystal_v1.png",
+      "layer": "prop",
+      "cx": 45.0,
+      "cy": 72.0,
+      "w": 3.6,
+      "h": 3.6,
+      "rotDeg": 0.0
+    },
+    {
+      "url": "/assets/props/prop_m10_methane_crystal_v2.png",
+      "layer": "prop",
+      "cx": 31.0,
+      "cy": 14.0,
+      "w": 2.8,
+      "h": 2.8,
+      "rotDeg": 0.0
+    },
+    {
+      "url": "/assets/props/prop_m10_methane_crystal_v1.png",
+      "layer": "prop",
+      "cx": 34.2,
+      "cy": 32.5,
+      "w": 2.9,
+      "h": 2.9,
+      "rotDeg": 18.0
+    },
+    {
+      "url": "/assets/props/prop_m10_methane_crystal_v2.png",
+      "layer": "prop",
+      "cx": 49.5,
+      "cy": 11.5,
+      "w": 2.4,
+      "h": 2.4,
+      "rotDeg": 348.0
+    },
+    {
+      "url": "/assets/props/prop_m10_methane_crystal_v1.png",
+      "layer": "prop",
+      "cx": 46.2,
+      "cy": 26.5,
+      "w": 2.9,
+      "h": 2.9,
+      "rotDeg": 24.0
+    },
+    {
+      "url": "/assets/props/prop_m10_methane_crystal_v2.png",
+      "layer": "prop",
+      "cx": 57.2,
+      "cy": 37.5,
+      "w": 2.4,
+      "h": 2.4,
+      "rotDeg": 340.0
+    },
+    {
+      "url": "/assets/props/prop_m10_methane_crystal_v1.png",
+      "layer": "prop",
+      "cx": 61.5,
+      "cy": 44.5,
+      "w": 2.9,
+      "h": 2.9,
+      "rotDeg": 15.0
+    },
+    {
+      "url": "/assets/props/prop_m10_methane_crystal_v2.png",
+      "layer": "prop",
+      "cx": 44.8,
+      "cy": 51.5,
+      "w": 2.4,
+      "h": 2.4,
+      "rotDeg": 346.0
+    },
+    {
+      "url": "/assets/props/prop_m10_methane_crystal_v1.png",
+      "layer": "prop",
+      "cx": 47.8,
+      "cy": 64.5,
+      "w": 2.9,
+      "h": 2.9,
+      "rotDeg": 32.0
+    },
+    {
+      "url": "/assets/props/prop_m10_methane_crystal_v2.png",
+      "layer": "prop",
+      "cx": 65.5,
+      "cy": 75.5,
+      "w": 2.4,
+      "h": 2.4,
+      "rotDeg": 335.0
+    },
+    {
+      "url": "/assets/props/prop_m10_pressure_lichen_bush_v1.png",
+      "layer": "bush",
+      "cx": 12.5,
+      "cy": 12.5,
+      "w": 5.2,
+      "h": 4.6,
+      "rotDeg": 0.0
+    },
+    {
+      "url": "/assets/props/prop_m10_pressure_lichen_bush_v2.png",
+      "layer": "bush",
+      "cx": 77.5,
+      "cy": 12.5,
+      "w": 5.2,
+      "h": 4.6,
+      "rotDeg": 25.0
+    },
+    {
+      "url": "/assets/props/prop_m10_pressure_lichen_bush_v3.png",
+      "layer": "bush",
+      "cx": 12.5,
+      "cy": 77.5,
+      "w": 5.2,
+      "h": 4.6,
+      "rotDeg": 342.0
+    },
+    {
+      "url": "/assets/props/prop_m10_pressure_lichen_bush_v1.png",
+      "layer": "bush",
+      "cx": 77.5,
+      "cy": 77.5,
+      "w": 5.2,
+      "h": 4.6,
+      "rotDeg": 32.0
+    },
+    {
+      "url": "/assets/props/prop_m10_pressure_lichen_bush_v2.png",
+      "layer": "bush",
+      "cx": 24.5,
+      "cy": 21.5,
+      "w": 5.2,
+      "h": 4.6,
+      "rotDeg": 345.0
+    },
+    {
+      "url": "/assets/props/prop_m10_pressure_lichen_bush_v3.png",
+      "layer": "bush",
+      "cx": 54.0,
+      "cy": 21.5,
+      "w": 5.2,
+      "h": 4.6,
+      "rotDeg": 20.0
+    },
+    {
+      "url": "/assets/props/prop_m10_pressure_lichen_bush_v1.png",
+      "layer": "bush",
+      "cx": 14.0,
+      "cy": 46.5,
+      "w": 5.2,
+      "h": 4.6,
+      "rotDeg": 332.0
+    },
+    {
+      "url": "/assets/props/prop_m10_pressure_lichen_bush_v2.png",
+      "layer": "bush",
+      "cx": 24.0,
+      "cy": 56.5,
+      "w": 5.2,
+      "h": 4.6,
+      "rotDeg": 14.0
+    },
+    {
+      "url": "/assets/props/prop_m10_pressure_lichen_bush_v3.png",
+      "layer": "bush",
+      "cx": 33.5,
+      "cy": 67.0,
+      "w": 5.2,
+      "h": 4.6,
+      "rotDeg": 338.0
+    },
+    {
+      "url": "/assets/props/prop_m10_pressure_lichen_bush_v1.png",
+      "layer": "bush",
+      "cx": 68.5,
+      "cy": 47.5,
+      "w": 5.2,
+      "h": 4.6,
+      "rotDeg": 18.0
+    },
+    {
+      "url": "/assets/props/prop_m10_pressure_lichen_bush_v2.png",
+      "layer": "bush",
+      "cx": 70.5,
+      "cy": 70.5,
+      "w": 5.2,
+      "h": 4.6,
+      "rotDeg": 348.0
+    },
+    {
+      "url": "/assets/props/prop_m10_pressure_lichen_bush_v3.png",
+      "layer": "bush",
+      "cx": 61.5,
+      "cy": 17.5,
+      "w": 5.2,
+      "h": 4.6,
+      "rotDeg": 40.0
+    },
+    {
+      "url": "/assets/props/prop_m10_pressure_lichen_bush_v1.png",
+      "layer": "bush",
+      "cx": 18.5,
+      "cy": 65.5,
+      "w": 5.2,
+      "h": 4.6,
+      "rotDeg": 325.0
+    },
+    {
+      "url": "/assets/props/prop_m10_pressure_lichen_bush_v2.png",
+      "layer": "bush",
+      "cx": 79.5,
+      "cy": 64.5,
+      "w": 5.2,
+      "h": 4.6,
+      "rotDeg": 22.0
+    }
+  ]
+}

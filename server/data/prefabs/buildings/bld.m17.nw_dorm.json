@@ -1,0 +1,15 @@
+{
+  "buildingId": "bld.m17.nw_dorm",
+  "name": "女子宿舍楼",
+  "worldW": 26.5,
+  "worldH": 21.0,
+  "rooms": [
+    {
+      "id": "main",
+      "roomId": "room.m17.nw_dorm_main",
+      "x": 0.0,
+      "y": 0.0,
+      "rotDeg": 0
+    }
+  ]
+}

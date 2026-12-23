@@ -1,0 +1,30 @@
+{
+  "atomId": "wall.m14.seg_2940",
+  "name": "m14墙段(29.40m)",
+  "category": "wall",
+  "worldW": 29.4,
+  "worldH": 1.3,
+  "visual": {
+    "asset": "/assets/walls/wall_m14_hikarizaka_school_wall.png",
+    "layer": "L2",
+    "pxPerM": 64
+  },
+  "physics": {
+    "shape": "rect",
+    "heightClass": "high",
+    "blocksMove": true,
+    "blocksBullets": true,
+    "blocksBlast": true,
+    "w": 29.4,
+    "h": 1.3
+  },
+  "lighting": {
+    "blocksVision": true,
+    "castsShadow": true,
+    "opacity": 1.0
+  },
+  "zones": [
+    "no_loot_spawn",
+    "no_trap_spawn"
+  ]
+}

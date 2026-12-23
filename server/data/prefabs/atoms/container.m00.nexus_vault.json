@@ -1,0 +1,26 @@
+{
+  "atomId": "container.m00.nexus_vault",
+  "name": "暗金琥珀光中枢密匣",
+  "category": "container",
+  "worldW": 3.2,
+  "worldH": 2.4,
+  "visual": {
+    "asset": "/assets/containers/container_m00_nexus_vault.png",
+    "layer": "L2",
+    "pxPerM": 64
+  },
+  "physics": {
+    "shape": "rect",
+    "heightClass": "low",
+    "blocksMove": true,
+    "w": 2.8,
+    "h": 2.0
+  },
+  "lighting": {
+    "blocksVision": false,
+    "castsShadow": false
+  },
+  "zones": [
+    "no_trap_spawn"
+  ]
+}

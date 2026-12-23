@@ -1,0 +1,25 @@
+{
+  "atomId": "prop.m28.console",
+  "name": "基地控制终端排",
+  "category": "furniture",
+  "worldW": 7.8,
+  "worldH": 4.0,
+  "visual": {
+    "asset": "/assets/props/scenery_m28_lab_console_bank.png",
+    "layer": "L2",
+    "pxPerM": 64
+  },
+  "physics": {
+    "shape": "rect",
+    "heightClass": "low",
+    "blocksMove": true,
+    "blocksBullets": false,
+    "blocksBlast": false,
+    "w": 6.8,
+    "h": 3.0
+  },
+  "lighting": {
+    "blocksVision": false,
+    "castsShadow": false
+  }
+}

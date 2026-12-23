@@ -1,0 +1,19 @@
+{
+  "atomId": "prop.m16.campfire_benches",
+  "name": "原木篝火长凳",
+  "category": "furniture",
+  "worldW": 9.0,
+  "worldH": 6.4,
+  "visual": {
+    "asset": "/assets/props/prop_m16_campfire_benches.png",
+    "layer": "L2",
+    "pxPerM": 64
+  },
+  "physics": {
+    "shape": "none"
+  },
+  "lighting": {
+    "blocksVision": false,
+    "castsShadow": false
+  }
+}

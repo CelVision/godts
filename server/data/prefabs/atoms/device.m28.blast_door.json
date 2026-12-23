@@ -1,0 +1,33 @@
+{
+  "atomId": "device.m28.blast_door",
+  "name": "防爆闸门",
+  "category": "door",
+  "worldW": 4.2,
+  "worldH": 1.7,
+  "visual": {
+    "asset": "/assets/devices/prop_m05_blast_door_closed.png",
+    "openAsset": "/assets/devices/prop_m05_blast_door_open.png",
+    "layer": "L2",
+    "pxPerM": 64
+  },
+  "physics": {
+    "shape": "rect",
+    "heightClass": "high",
+    "blocksMove": true,
+    "blocksBullets": true,
+    "blocksBlast": true,
+    "w": 4.2,
+    "h": 1.7
+  },
+  "lighting": {
+    "blocksVision": false,
+    "castsShadow": false,
+    "opacity": 0.4
+  },
+  "device": {
+    "deviceKind": "door_iron",
+    "label": "防爆闸门",
+    "verb": "开启",
+    "interactRadiusM": 3.0
+  }
+}

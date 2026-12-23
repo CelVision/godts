@@ -1,0 +1,15 @@
+{
+  "buildingId": "bld.m12.seaside_bar",
+  "name": "海滨酒吧",
+  "worldW": 19.6,
+  "worldH": 15.1,
+  "rooms": [
+    {
+      "id": "main",
+      "roomId": "room.m12.seaside_bar_main",
+      "x": 0.0,
+      "y": 0.0,
+      "rotDeg": 0
+    }
+  ]
+}

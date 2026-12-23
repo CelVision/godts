@@ -1,0 +1,25 @@
+{
+  "atomId": "prop.m19.counter",
+  "name": "药房接待台",
+  "category": "furniture",
+  "worldW": 12.6,
+  "worldH": 3.6,
+  "visual": {
+    "asset": "/assets/props/prop_m19_lobby_bench_counter.png",
+    "layer": "L2",
+    "pxPerM": 64
+  },
+  "physics": {
+    "shape": "rect",
+    "heightClass": "low",
+    "blocksMove": true,
+    "blocksBullets": false,
+    "blocksBlast": false,
+    "w": 11.4,
+    "h": 2.6
+  },
+  "lighting": {
+    "blocksVision": false,
+    "castsShadow": false
+  }
+}

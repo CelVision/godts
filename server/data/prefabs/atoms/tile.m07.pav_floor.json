@@ -1,0 +1,19 @@
+{
+  "atomId": "tile.m07.pav_floor",
+  "name": "长廊大理石地板",
+  "category": "tile",
+  "worldW": 22.0,
+  "worldH": 20.0,
+  "visual": {
+    "asset": "/assets/tiles/floor_m07_corner_pavilion.png",
+    "layer": "L0",
+    "pxPerM": 32
+  },
+  "physics": {
+    "shape": "none"
+  },
+  "lighting": {
+    "blocksVision": false,
+    "castsShadow": false
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "atomId": "prop.m31.hedge_v",
+  "name": "修剪绿篱(竖)",
+  "category": "cover",
+  "worldW": 2.8,
+  "worldH": 8.2,
+  "visual": {
+    "asset": "/assets/props/prop_m31_trimmed_lab_hedge.png",
+    "layer": "L3",
+    "pxPerM": 64
+  },
+  "physics": {
+    "shape": "none"
+  },
+  "lighting": {
+    "blocksVision": false,
+    "castsShadow": false
+  }
+}

@@ -1,0 +1,31 @@
+{
+  "atomId": "device.m14.school_door",
+  "name": "教室木格滑门",
+  "category": "door",
+  "worldW": 4.6,
+  "worldH": 1.3,
+  "visual": {
+    "asset": "/assets/devices/door_m14_school_door_closed.png",
+    "openAsset": "/assets/devices/door_m14_school_door_open.png",
+    "layer": "L2",
+    "pxPerM": 64
+  },
+  "physics": {
+    "shape": "rect",
+    "heightClass": "high",
+    "blocksMove": true,
+    "blocksBullets": true,
+    "blocksBlast": false,
+    "w": 4.6,
+    "h": 1.3
+  },
+  "lighting": {
+    "blocksVision": true,
+    "castsShadow": true,
+    "opacity": 1.0
+  },
+  "zones": [
+    "no_loot_spawn",
+    "no_trap_spawn"
+  ]
+}

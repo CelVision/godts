@@ -1,0 +1,19 @@
+{
+  "atomId": "tile.m15.lilies",
+  "name": "湖面莲叶旋涡",
+  "category": "tile",
+  "worldW": 15.0,
+  "worldH": 15.0,
+  "visual": {
+    "asset": "/assets/tiles/prop_m15_wind_lake_lilies_decal.png",
+    "layer": "L0",
+    "pxPerM": 32
+  },
+  "physics": {
+    "shape": "none"
+  },
+  "lighting": {
+    "blocksVision": false,
+    "castsShadow": false
+  }
+}

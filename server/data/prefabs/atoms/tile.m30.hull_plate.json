@@ -1,0 +1,19 @@
+{
+  "atomId": "tile.m30.hull_plate",
+  "name": "外装甲死区地板",
+  "category": "tile",
+  "worldW": 14.0,
+  "worldH": 14.0,
+  "visual": {
+    "asset": "/assets/tiles/m30_outer_hull_plate.png",
+    "layer": "L0",
+    "pxPerM": 32
+  },
+  "physics": {
+    "shape": "none"
+  },
+  "lighting": {
+    "blocksVision": false,
+    "castsShadow": false
+  }
+}

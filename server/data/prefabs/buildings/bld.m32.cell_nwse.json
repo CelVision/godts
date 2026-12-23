@@ -1,0 +1,20 @@
+{
+  "buildingId": "bld.m32.cell_nwse",
+  "name": "SCP收容舱(NW/SE)",
+  "worldW": 34.3,
+  "worldH": 34.3,
+  "rooms": [
+    {
+      "id": "main",
+      "roomId": "room.m32.cell_nwse_main",
+      "x": 0.0,
+      "y": 0.0,
+      "rotDeg": 0
+    }
+  ],
+  "buildingSkin": {
+    "enabled": true,
+    "asset": "/assets/building_skins/bld_m32_cell_nwse_skin.png",
+    "iouScore": 0.9206
+  }
+}

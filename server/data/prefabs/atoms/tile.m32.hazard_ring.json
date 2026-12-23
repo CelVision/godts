@@ -1,0 +1,19 @@
+{
+  "atomId": "tile.m32.hazard_ring",
+  "name": "警戒黄黑圆环",
+  "category": "tile",
+  "worldW": 26.5,
+  "worldH": 26.5,
+  "visual": {
+    "asset": "/assets/props/prop_m32_hazard_ring_decal.png",
+    "layer": "L0",
+    "pxPerM": 32
+  },
+  "physics": {
+    "shape": "none"
+  },
+  "lighting": {
+    "blocksVision": false,
+    "castsShadow": false
+  }
+}

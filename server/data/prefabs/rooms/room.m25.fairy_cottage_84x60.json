@@ -1,0 +1,136 @@
+{
+  "roomId": "room.m25.fairy_cottage_84x60",
+  "name": "妖精林间小屋",
+  "gridW": 8.4,
+  "gridH": 6.0,
+  "floorTileId": "tile.m25.cottage_oak_plank",
+  "parts": [
+    {
+      "id": "c_nw",
+      "atomId": "wall.m25.fairy_cottage_corner",
+      "x": 0.3,
+      "y": 0.3,
+      "rotDeg": 0
+    },
+    {
+      "id": "c_ne",
+      "atomId": "wall.m25.fairy_cottage_corner",
+      "x": 8.1,
+      "y": 0.3,
+      "rotDeg": 90
+    },
+    {
+      "id": "c_se",
+      "atomId": "wall.m25.fairy_cottage_corner",
+      "x": 8.1,
+      "y": 5.7,
+      "rotDeg": 180
+    },
+    {
+      "id": "c_sw",
+      "atomId": "wall.m25.fairy_cottage_corner",
+      "x": 0.3,
+      "y": 5.7,
+      "rotDeg": 270
+    },
+    {
+      "id": "w_n1",
+      "atomId": "wall.m25.fairy_cottage_240",
+      "x": 1.8,
+      "y": 0.3,
+      "rotDeg": 0
+    },
+    {
+      "id": "w_n2",
+      "atomId": "wall.m25.fairy_cottage_240",
+      "x": 4.2,
+      "y": 0.3,
+      "rotDeg": 0
+    },
+    {
+      "id": "w_n3",
+      "atomId": "wall.m25.fairy_cottage_240",
+      "x": 6.6,
+      "y": 0.3,
+      "rotDeg": 0
+    },
+    {
+      "id": "w_s1",
+      "atomId": "wall.m25.fairy_cottage_240",
+      "x": 1.8,
+      "y": 5.7,
+      "rotDeg": 0
+    },
+    {
+      "id": "door_s",
+      "atomId": "device.m25.fairy_cottage_door",
+      "x": 4.2,
+      "y": 5.7,
+      "rotDeg": 0
+    },
+    {
+      "id": "w_s3",
+      "atomId": "wall.m25.fairy_cottage_240",
+      "x": 6.6,
+      "y": 5.7,
+      "rotDeg": 0
+    },
+    {
+      "id": "w_w1",
+      "atomId": "wall.m25.fairy_cottage_240",
+      "x": 0.3,
+      "y": 1.8,
+      "rotDeg": 90
+    },
+    {
+      "id": "w_w2",
+      "atomId": "wall.m25.fairy_cottage_240",
+      "x": 0.3,
+      "y": 4.2,
+      "rotDeg": 90
+    },
+    {
+      "id": "w_e1",
+      "atomId": "wall.m25.fairy_cottage_240",
+      "x": 8.1,
+      "y": 1.8,
+      "rotDeg": 90
+    },
+    {
+      "id": "w_e2",
+      "atomId": "wall.m25.fairy_cottage_240",
+      "x": 8.1,
+      "y": 4.2,
+      "rotDeg": 90
+    }
+  ],
+  "containerSlots": [
+    {
+      "id": "slot_candy",
+      "x": 2.0,
+      "y": 2.0,
+      "rotDeg": 0,
+      "lootRole": "fairy_candy",
+      "defaultAtomId": "container.m25.fairy_candy_jar"
+    },
+    {
+      "id": "slot_elixir",
+      "x": 6.4,
+      "y": 2.0,
+      "rotDeg": 0,
+      "lootRole": "fairy_elixir",
+      "defaultAtomId": "container.m25.grand_elixir_chest"
+    }
+  ],
+  "interiorZone": {
+    "id": "inside",
+    "shape": "rect",
+    "x": 0.6,
+    "y": 0.6,
+    "w": 7.2,
+    "h": 4.8,
+    "tags": [
+      "indoor_shelter"
+    ]
+  }
+}

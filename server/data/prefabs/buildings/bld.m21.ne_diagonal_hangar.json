@@ -1,0 +1,21 @@
+{
+  "buildingId": "bld.m21.ne_diagonal_hangar",
+  "name": "圣Gradius斜角建筑(ne_hangar)",
+  "worldW": 13.6,
+  "worldH": 13.6,
+  "rooms": [
+    {
+      "id": "main",
+      "roomId": "room.m21.ne_hangar_shell",
+      "x": 0.0,
+      "y": 0.0,
+      "rotDeg": 0
+    }
+  ],
+  "buildingSkin": {
+    "enabled": true,
+    "asset": "/assets/building_skins/bld_m21_ne_diagonal_hangar.png",
+    "iouScore": 0.9228
+  },
+  "notes": "A1 空心整墙边框实验达标入库 (pre-mask aligned IoU)"
+}

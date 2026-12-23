@@ -1,0 +1,19 @@
+{
+  "atomId": "prop.m03.pine_v3",
+  "name": "积雪苍松3",
+  "category": "tree",
+  "worldW": 8.0,
+  "worldH": 8.0,
+  "visual": {
+    "asset": "/assets/props/prop_m03_snowy_pine_tree_v3.png",
+    "layer": "L3",
+    "pxPerM": 64
+  },
+  "physics": {
+    "shape": "none"
+  },
+  "lighting": {
+    "blocksVision": false,
+    "castsShadow": false
+  }
+}

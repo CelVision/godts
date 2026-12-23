@@ -1,0 +1,19 @@
+{
+  "atomId": "tile.m27.sign",
+  "name": "掉落招牌",
+  "category": "tile",
+  "worldW": 7.8,
+  "worldH": 7.8,
+  "visual": {
+    "asset": "/assets/tiles/scenery_m27_fallen_signage_decal.png",
+    "layer": "L0",
+    "pxPerM": 32
+  },
+  "physics": {
+    "shape": "none"
+  },
+  "lighting": {
+    "blocksVision": false,
+    "castsShadow": false
+  }
+}

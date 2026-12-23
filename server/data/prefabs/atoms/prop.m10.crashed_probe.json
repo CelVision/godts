@@ -1,0 +1,25 @@
+{
+  "atomId": "prop.m10.crashed_probe",
+  "name": "极地坠毁探测舱",
+  "category": "cover",
+  "worldW": 14.0,
+  "worldH": 11.2,
+  "visual": {
+    "asset": "/assets/devices/landmark_m10_crashed_polar_probe.png",
+    "layer": "L2",
+    "pxPerM": 64
+  },
+  "physics": {
+    "shape": "rect",
+    "heightClass": "high",
+    "blocksMove": true,
+    "blocksBullets": true,
+    "blocksBlast": true,
+    "w": 10.5,
+    "h": 8.5
+  },
+  "lighting": {
+    "blocksVision": true,
+    "castsShadow": true
+  }
+}

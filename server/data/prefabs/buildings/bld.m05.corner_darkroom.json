@@ -1,0 +1,20 @@
+{
+  "buildingId": "bld.m05.corner_darkroom",
+  "name": "拐角暗房战备室",
+  "worldW": 22.0,
+  "worldH": 22.0,
+  "rooms": [
+    {
+      "id": "main",
+      "roomId": "room.m05.corner_darkroom_main",
+      "x": 0.0,
+      "y": 0.0,
+      "rotDeg": 0
+    }
+  ],
+  "buildingSkin": {
+    "enabled": true,
+    "asset": "/assets/building_skins/bld_m05_corner_darkroom.png",
+    "iouScore": 0.897
+  }
+}

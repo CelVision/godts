@@ -1,0 +1,19 @@
+{
+  "atomId": "tile.m23.snow_drift",
+  "name": "积雪覆盖薄层",
+  "category": "tile",
+  "worldW": 14.0,
+  "worldH": 12.0,
+  "visual": {
+    "asset": "/assets/tiles/scenery_m23_snow_drift_blanket.png",
+    "layer": "L0",
+    "pxPerM": 32
+  },
+  "physics": {
+    "shape": "none"
+  },
+  "lighting": {
+    "blocksVision": false,
+    "castsShadow": false
+  }
+}

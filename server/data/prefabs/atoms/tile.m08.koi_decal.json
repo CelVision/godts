@@ -1,0 +1,19 @@
+{
+  "atomId": "tile.m08.koi_decal",
+  "name": "锦鲤莲叶池面叠加",
+  "category": "tile",
+  "worldW": 12.0,
+  "worldH": 12.0,
+  "visual": {
+    "asset": "/assets/tiles/prop_m08_koi_fish_decal.png",
+    "layer": "L0",
+    "pxPerM": 32
+  },
+  "physics": {
+    "shape": "none"
+  },
+  "lighting": {
+    "blocksVision": false,
+    "castsShadow": false
+  }
+}

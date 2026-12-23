@@ -1,4 +1,5 @@
 {
+  "schemaVersion": 2,
   "templateId": "m21_st_gradius",
   "slotId": 21,
   "branchId": 0,
@@ -13,6 +14,469 @@
   "events": [
     "angel_barrage"
   ],
+  "baseFloor": {
+    "asset": "/assets/terrains/m21_ground_base.png",
+    "tileMeters": 90,
+    "isFullMap": true
+  },
+  "buildings": [
+    {
+      "id": "bld_nw_bunker",
+      "buildingId": "bld.m21.nw_bunker",
+      "x": 6.5,
+      "y": 5.5,
+      "rotDeg": 0
+    },
+    {
+      "id": "bld_north_barracks",
+      "buildingId": "bld.m21.north_barracks_v2",
+      "x": 29.0,
+      "y": 4.2,
+      "rotDeg": 0
+    },
+    {
+      "id": "bld_ne_hangar",
+      "buildingId": "bld.m21.ne_hangar_v2",
+      "x": 64.5,
+      "y": 4.8,
+      "rotDeg": 0
+    },
+    {
+      "id": "bld_e_ops",
+      "buildingId": "bld.m21.e_ops",
+      "x": 71.0,
+      "y": 33.5,
+      "rotDeg": 0
+    },
+    {
+      "id": "bld_sw_dorm",
+      "buildingId": "bld.m21.sw_dorm_v2",
+      "x": 4.8,
+      "y": 60.5,
+      "rotDeg": 0
+    },
+    {
+      "id": "bld_se_bay",
+      "buildingId": "bld.m21.ne_hangar_v2",
+      "x": 64.2,
+      "y": 61.5,
+      "rotDeg": 270
+    }
+  ],
+  "outdoorEntities": [
+    {
+      "id": "helipad",
+      "atomId": "tile.m21.helipad",
+      "x": 44.96,
+      "y": 42.32
+    },
+    {
+      "id": "tarmac_1",
+      "atomId": "tile.m21.tarmac_decal",
+      "x": 21.0,
+      "y": 50.0
+    },
+    {
+      "id": "tarmac_2",
+      "atomId": "tile.m21.tarmac_decal",
+      "x": 66.0,
+      "y": 52.0,
+      "rotDeg": 45
+    },
+    {
+      "id": "fl_nb",
+      "atomId": "tile.m21.fl_nb",
+      "x": 41.18,
+      "y": 11.74
+    },
+    {
+      "id": "fl_hg",
+      "atomId": "tile.m21.fl_hg",
+      "x": 74.36,
+      "y": 14.66
+    },
+    {
+      "id": "fl_sw",
+      "atomId": "tile.m21.fl_sw",
+      "x": 16.98,
+      "y": 69.2
+    },
+    {
+      "id": "fl_se",
+      "atomId": "tile.m21.fl_hg",
+      "x": 74.06,
+      "y": 71.36,
+      "rotDeg": 270
+    },
+    {
+      "id": "fl_nwb",
+      "atomId": "tile.m21.fl_nwb",
+      "x": 13.25,
+      "y": 12.25
+    },
+    {
+      "id": "fl_eops",
+      "atomId": "tile.m21.fl_eops",
+      "x": 77.25,
+      "y": 39.5
+    },
+    {
+      "id": "nb_tbl",
+      "atomId": "prop.m21.bunk_table",
+      "x": 35.4,
+      "y": 11.8
+    },
+    {
+      "id": "nb_pod",
+      "atomId": "prop.m21.weapon_pod_dec",
+      "x": 46.8,
+      "y": 10.5,
+      "rotDeg": 90
+    },
+    {
+      "id": "ne_con",
+      "atomId": "prop.m21.console",
+      "x": 73.5,
+      "y": 8.6
+    },
+    {
+      "id": "ne_v1",
+      "atomId": "prop.m21.valkyrie_dec",
+      "x": 79.0,
+      "y": 15.5,
+      "rotDeg": 45
+    },
+    {
+      "id": "se_v1",
+      "atomId": "prop.m21.valkyrie_dec",
+      "x": 74.0,
+      "y": 76.5,
+      "rotDeg": -45
+    },
+    {
+      "id": "se_v2",
+      "atomId": "prop.m21.valkyrie_dec",
+      "x": 79.2,
+      "y": 71.0,
+      "rotDeg": -45
+    },
+    {
+      "id": "eo_con",
+      "atomId": "prop.m21.console",
+      "x": 77.2,
+      "y": 36.8
+    },
+    {
+      "id": "sw_tbl",
+      "atomId": "prop.m21.bunk_table",
+      "x": 12.0,
+      "y": 69.2
+    },
+    {
+      "id": "w_hangar",
+      "atomId": "prop.m21.w_hangar",
+      "x": 15.8,
+      "y": 35.5,
+      "rotDeg": -38
+    },
+    {
+      "id": "s_bunker",
+      "atomId": "prop.m21.s_bunker",
+      "x": 45.0,
+      "y": 73.5
+    },
+    {
+      "id": "cc_w",
+      "atomId": "prop.m21.cargo_red",
+      "x": 27.2,
+      "y": 38.2,
+      "rotDeg": 90
+    },
+    {
+      "id": "cc_e",
+      "atomId": "prop.m21.cargo_red",
+      "x": 62.6,
+      "y": 46.8,
+      "rotDeg": 90
+    },
+    {
+      "id": "cc_s1",
+      "atomId": "prop.m21.cargo_blue",
+      "x": 38.5,
+      "y": 79.8
+    },
+    {
+      "id": "cc_s2",
+      "atomId": "prop.m21.cargo_red",
+      "x": 51.5,
+      "y": 79.8
+    },
+    {
+      "id": "cc_nw",
+      "atomId": "prop.m21.cargo_blue",
+      "x": 22.8,
+      "y": 18.8
+    },
+    {
+      "id": "br_n",
+      "atomId": "prop.m21.barrier",
+      "x": 45.0,
+      "y": 23.6
+    },
+    {
+      "id": "br_s",
+      "atomId": "prop.m21.barrier",
+      "x": 45.0,
+      "y": 61.2
+    },
+    {
+      "id": "br_w",
+      "atomId": "prop.m21.barrier",
+      "x": 26.2,
+      "y": 47.0,
+      "rotDeg": 90
+    },
+    {
+      "id": "br_e",
+      "atomId": "prop.m21.barrier",
+      "x": 63.8,
+      "y": 38.2,
+      "rotDeg": 90
+    },
+    {
+      "id": "br_nw",
+      "atomId": "prop.m21.barrier",
+      "x": 32.0,
+      "y": 29.0,
+      "rotDeg": -45
+    },
+    {
+      "id": "br_ne",
+      "atomId": "prop.m21.barrier",
+      "x": 58.0,
+      "y": 29.0,
+      "rotDeg": 45
+    },
+    {
+      "id": "br_sw",
+      "atomId": "prop.m21.barrier",
+      "x": 32.0,
+      "y": 55.6,
+      "rotDeg": 45
+    },
+    {
+      "id": "br_se",
+      "atomId": "prop.m21.barrier",
+      "x": 58.0,
+      "y": 55.6,
+      "rotDeg": -45
+    },
+    {
+      "id": "br_nw_out",
+      "atomId": "prop.m21.barrier",
+      "x": 24.0,
+      "y": 14.5,
+      "rotDeg": 45
+    },
+    {
+      "id": "br_ne_out",
+      "atomId": "prop.m21.barrier",
+      "x": 60.5,
+      "y": 16.0,
+      "rotDeg": -45
+    },
+    {
+      "id": "br_sw_out",
+      "atomId": "prop.m21.barrier",
+      "x": 23.5,
+      "y": 57.5,
+      "rotDeg": -45
+    },
+    {
+      "id": "br_se_out",
+      "atomId": "prop.m21.barrier",
+      "x": 60.5,
+      "y": 59.5,
+      "rotDeg": 45
+    },
+    {
+      "id": "cc_w2",
+      "atomId": "prop.m21.cargo_blue",
+      "x": 11.5,
+      "y": 51.5,
+      "rotDeg": 0
+    },
+    {
+      "id": "cc_e2",
+      "atomId": "prop.m21.cargo_red",
+      "x": 76.5,
+      "y": 53.5,
+      "rotDeg": 0
+    },
+    {
+      "id": "cc_n_gap",
+      "atomId": "prop.m21.cargo_blue",
+      "x": 58.5,
+      "y": 10.2,
+      "rotDeg": 90
+    },
+    {
+      "id": "cc_s_gap",
+      "atomId": "prop.m21.cargo_red",
+      "x": 33.5,
+      "y": 73.5,
+      "rotDeg": 90
+    },
+    {
+      "id": "wp_eops",
+      "atomId": "prop.m21.weapon_pod_dec",
+      "x": 68.5,
+      "y": 28.0,
+      "rotDeg": 0
+    },
+    {
+      "id": "wp_wlane",
+      "atomId": "prop.m21.weapon_pod_dec",
+      "x": 21.5,
+      "y": 44.5,
+      "rotDeg": 90
+    },
+    {
+      "id": "wp_sb_e",
+      "atomId": "prop.m21.weapon_pod_dec",
+      "x": 55.2,
+      "y": 70.5,
+      "rotDeg": 0
+    },
+    {
+      "id": "wp_sb_w",
+      "atomId": "prop.m21.weapon_pod_dec",
+      "x": 34.0,
+      "y": 64.5,
+      "rotDeg": 0
+    },
+    {
+      "id": "br_nw_w",
+      "atomId": "prop.m21.barrier",
+      "x": 14.5,
+      "y": 22.8,
+      "rotDeg": 0
+    },
+    {
+      "id": "br_s_ext",
+      "atomId": "prop.m21.barrier",
+      "x": 45.0,
+      "y": 84.2,
+      "rotDeg": 0
+    },
+    {
+      "id": "hg_1",
+      "atomId": "prop.m21.hedge",
+      "x": 20.5,
+      "y": 24.5
+    },
+    {
+      "id": "hg_2",
+      "atomId": "prop.m21.hedge",
+      "x": 60.5,
+      "y": 26.0,
+      "rotDeg": 45
+    },
+    {
+      "id": "hg_3",
+      "atomId": "prop.m21.hedge",
+      "x": 22.8,
+      "y": 52.0,
+      "rotDeg": -45
+    },
+    {
+      "id": "hg_4",
+      "atomId": "prop.m21.hedge",
+      "x": 58.2,
+      "y": 68.5,
+      "rotDeg": 90
+    },
+    {
+      "id": "hg_5",
+      "atomId": "prop.m21.hedge",
+      "x": 36.2,
+      "y": 20.8
+    },
+    {
+      "id": "hg_6",
+      "atomId": "prop.m21.hedge",
+      "x": 56.5,
+      "y": 83.2
+    },
+    {
+      "id": "tr_1",
+      "atomId": "prop.m21.tree_v1",
+      "x": 4.8,
+      "y": 26.5
+    },
+    {
+      "id": "tr_2",
+      "atomId": "prop.m21.tree_v2",
+      "x": 4.8,
+      "y": 46.5,
+      "rotDeg": 30
+    },
+    {
+      "id": "tr_3",
+      "atomId": "prop.m21.tree_v1",
+      "x": 85.2,
+      "y": 27.5,
+      "rotDeg": -20
+    },
+    {
+      "id": "tr_4",
+      "atomId": "prop.m21.tree_v2",
+      "x": 85.0,
+      "y": 51.5,
+      "rotDeg": 45
+    },
+    {
+      "id": "tr_5",
+      "atomId": "prop.m21.tree_v1",
+      "x": 5.2,
+      "y": 84.5,
+      "rotDeg": 15
+    },
+    {
+      "id": "tr_6",
+      "atomId": "prop.m21.tree_v2",
+      "x": 84.8,
+      "y": 84.2,
+      "rotDeg": -30
+    },
+    {
+      "id": "tr_7",
+      "atomId": "prop.m21.tree_v1",
+      "x": 24.5,
+      "y": 4.6,
+      "rotDeg": 22
+    },
+    {
+      "id": "tr_8",
+      "atomId": "prop.m21.tree_v2",
+      "x": 59.5,
+      "y": 4.6,
+      "rotDeg": -12
+    }
+  ],
+  "zoneRegions": [
+    {
+      "id": "tp_helipad_safe",
+      "shape": "circle",
+      "cx": 44.96,
+      "cy": 42.32,
+      "r": 11.5,
+      "tags": [
+        "player_tp_safe",
+        "no_trap_spawn"
+      ]
+    }
+  ],
   "spatial": {
     "width": 90,
     "height": 90,
@@ -26,315 +490,219 @@
     ],
     "chestPoints": [
       {
-        "x": 22,
-        "y": 22
+        "x": 13.0,
+        "y": 11.5
       },
       {
-        "x": 68,
-        "y": 68
+        "x": 23.0,
+        "y": 68.5
+      },
+      {
+        "x": 72.0,
+        "y": 73.5
+      },
+      {
+        "x": 75.5,
+        "y": 15.0
+      },
+      {
+        "x": 74.5,
+        "y": 68.5
+      },
+      {
+        "x": 34.0,
+        "y": 7.4
+      },
+      {
+        "x": 10.5,
+        "y": 63.5
+      },
+      {
+        "x": 48.0,
+        "y": 8.6
+      },
+      {
+        "x": 77.0,
+        "y": 41.5
+      },
+      {
+        "x": 77.5,
+        "y": 10.5
+      },
+      {
+        "x": 46.5,
+        "y": 14.5
+      },
+      {
+        "x": 25.5,
+        "y": 23.2
+      },
+      {
+        "x": 60.5,
+        "y": 21.5
+      },
+      {
+        "x": 35.5,
+        "y": 54.0
+      },
+      {
+        "x": 54.5,
+        "y": 54.0
       }
     ],
-    "obstacles": [
-      {
-        "id": "m21_nw_hall_n",
-        "kind": "wall",
-        "style": "urban_wall",
-        "x": 78,
-        "y": 11,
-        "w": 1,
-        "h": 16
-      },
-      {
-        "id": "m21_nw_hall_sw",
-        "kind": "wall",
-        "style": "urban_wall",
-        "x": 66,
-        "y": 11.000000000000002,
-        "w": 1,
-        "h": 6.2
-      },
-      {
-        "id": "m21_nw_hall_se",
-        "kind": "wall",
-        "style": "urban_wall",
-        "x": 66,
-        "y": 20.8,
-        "w": 1,
-        "h": 6.2
-      },
-      {
-        "id": "m21_nw_hall_w",
-        "kind": "wall",
-        "style": "urban_wall",
-        "x": 67,
-        "y": 11,
-        "w": 11,
-        "h": 1
-      },
-      {
-        "id": "m21_nw_hall_en",
-        "kind": "wall",
-        "style": "urban_wall",
-        "x": 74.30000000000001,
-        "y": 26,
-        "w": 3.7,
-        "h": 1
-      },
-      {
-        "id": "m21_nw_hall_es",
-        "kind": "wall",
-        "style": "urban_wall",
-        "x": 67,
-        "y": 26,
-        "w": 3.7,
-        "h": 1
-      },
-      {
-        "id": "m21_nw_desk1",
-        "kind": "cover",
-        "style": "school_desk",
-        "x": 73.19999999999999,
-        "y": 13.999999999999998,
-        "w": 1.8,
-        "h": 2.8
-      },
-      {
-        "id": "m21_nw_desk2",
-        "kind": "cover",
-        "style": "school_desk",
-        "x": 73.19999999999999,
-        "y": 21,
-        "w": 1.8,
-        "h": 2.8
-      },
-      {
-        "id": "m21_se_annex_nw",
-        "kind": "wall",
-        "style": "urban_wall",
-        "x": 25,
-        "y": 62.99999999999999,
-        "w": 1,
-        "h": 5.7
-      },
-      {
-        "id": "m21_se_annex_ne",
-        "kind": "wall",
-        "style": "urban_wall",
-        "x": 25,
-        "y": 72.3,
-        "w": 1,
-        "h": 5.7
-      },
-      {
-        "id": "m21_se_annex_s",
-        "kind": "wall",
-        "style": "urban_wall",
-        "x": 13,
-        "y": 63,
-        "w": 1,
-        "h": 15
-      },
-      {
-        "id": "m21_se_annex_wn",
-        "kind": "wall",
-        "style": "urban_wall",
-        "x": 21.300000000000004,
-        "y": 63,
-        "w": 3.7,
-        "h": 1
-      },
-      {
-        "id": "m21_se_annex_ws",
-        "kind": "wall",
-        "style": "urban_wall",
-        "x": 14.000000000000009,
-        "y": 63,
-        "w": 3.7,
-        "h": 1
-      },
-      {
-        "id": "m21_se_annex_e",
-        "kind": "wall",
-        "style": "urban_wall",
-        "x": 14,
-        "y": 77,
-        "w": 11,
-        "h": 1
-      },
-      {
-        "id": "m21_se_desk1",
-        "kind": "cover",
-        "style": "school_desk",
-        "x": 20.699999999999996,
-        "y": 66,
-        "w": 1.8,
-        "h": 2.8
-      },
-      {
-        "id": "m21_se_desk2",
-        "kind": "cover",
-        "style": "school_desk",
-        "x": 15.699999999999994,
-        "y": 72,
-        "w": 1.8,
-        "h": 2.8
-      },
-      {
-        "id": "m21_ne_cover1",
-        "kind": "cover",
-        "style": "school_desk",
-        "x": 62.599999999999994,
-        "y": 64,
-        "w": 2.4,
-        "h": 3.4
-      },
-      {
-        "id": "m21_ne_cover2",
-        "kind": "cover",
-        "style": "school_desk",
-        "x": 73.19999999999999,
-        "y": 73,
-        "w": 2.8,
-        "h": 2.8
-      },
-      {
-        "id": "m21_sw_wall1",
-        "kind": "wall",
-        "style": "urban_wall",
-        "x": 23.900000000000002,
-        "y": 14,
-        "w": 1.1,
-        "h": 10
-      },
-      {
-        "id": "m21_sw_wall2",
-        "kind": "wall",
-        "style": "urban_wall",
-        "x": 15.400000000000006,
-        "y": 14,
-        "w": 8.5,
-        "h": 1.1
-      },
-      {
-        "id": "m21_sw_bench",
-        "kind": "cover",
-        "style": "school_desk",
-        "x": 17,
-        "y": 21,
-        "w": 2,
-        "h": 3
-      }
-    ],
-    "bushes": [
-      {
-        "id": "m21_bush_n",
-        "kind": "bush",
-        "x": 73.5,
-        "y": 42,
-        "w": 4.5,
-        "h": 6
-      },
-      {
-        "id": "m21_bush_s",
-        "kind": "bush",
-        "x": 12,
-        "y": 42,
-        "w": 4.5,
-        "h": 6
-      },
-      {
-        "id": "m21_bush_w",
-        "kind": "bush",
-        "x": 41.5,
-        "y": 12,
-        "w": 6,
-        "h": 4.5
-      },
-      {
-        "id": "m21_bush_e",
-        "kind": "bush",
-        "x": 41.5,
-        "y": 73.5,
-        "w": 6,
-        "h": 4.5
-      },
-      {
-        "id": "m21_bush_ne",
-        "kind": "bush",
-        "x": 69.5,
-        "y": 57,
-        "w": 4.5,
-        "h": 4.5
-      },
-      {
-        "id": "m21_bush_sw",
-        "kind": "bush",
-        "x": 15.800000000000006,
-        "y": 28,
-        "w": 4.2,
-        "h": 5
-      }
-    ],
-    "scenery": [
-      {
-        "id": "m21_road_ns",
-        "kind": "road",
-        "style": "asphalt",
-        "x": 4,
-        "y": 41,
-        "w": 82,
-        "h": 8
-      },
-      {
-        "id": "m21_road_ew",
-        "kind": "road",
-        "style": "asphalt",
-        "x": 41,
-        "y": 4,
-        "w": 8,
-        "h": 82
-      },
-      {
-        "id": "m21_plaza",
-        "kind": "plaza",
-        "style": "urban",
-        "label": "中庭广场",
-        "x": 35,
-        "y": 35,
-        "w": 20,
-        "h": 20
-      },
-      {
-        "id": "m21_nw_hall_floor",
-        "kind": "floor_tile",
-        "style": "urban",
-        "label": "教学楼",
-        "x": 66,
-        "y": 11,
-        "w": 13,
-        "h": 16
-      },
-      {
-        "id": "m21_se_annex_floor",
-        "kind": "floor_wood",
-        "style": "urban",
-        "label": "社团活动室",
-        "x": 13,
-        "y": 63,
-        "w": 13,
-        "h": 15
-      },
-      {
-        "id": "m21_ne_garden",
-        "kind": "flower_bed",
-        "style": "urban",
-        "x": 67,
-        "y": 63,
-        "w": 10,
-        "h": 14
-      }
-    ]
+    "obstacles": [],
+    "bushes": [],
+    "scenery": []
   },
+  "devices": [
+    {
+      "id": "m21_turret_1",
+      "deviceKind": "prop_m21_defense_line_turret",
+      "prefabId": "prop.m21.defense_line_turret",
+      "x": 33.2,
+      "y": 30.8,
+      "w": 2.4,
+      "h": 2.4,
+      "interactRadiusM": 2.0
+    },
+    {
+      "id": "m21_turret_2",
+      "deviceKind": "prop_m21_defense_line_turret",
+      "prefabId": "prop.m21.defense_line_turret",
+      "x": 54.6,
+      "y": 30.8,
+      "w": 2.4,
+      "h": 2.4,
+      "interactRadiusM": 2.0
+    },
+    {
+      "id": "m21_turret_3",
+      "deviceKind": "prop_m21_defense_line_turret",
+      "prefabId": "prop.m21.defense_line_turret",
+      "x": 33.2,
+      "y": 51.8,
+      "w": 2.4,
+      "h": 2.4,
+      "interactRadiusM": 2.0
+    },
+    {
+      "id": "m21_turret_4",
+      "deviceKind": "prop_m21_defense_line_turret",
+      "prefabId": "prop.m21.defense_line_turret",
+      "x": 54.6,
+      "y": 51.8,
+      "w": 2.4,
+      "h": 2.4,
+      "interactRadiusM": 2.0
+    }
+  ],
+  "containers": [
+    {
+      "instanceId": "m21_hatch_1",
+      "containerId": "m21_underground_hatch_vault",
+      "x": 13.0,
+      "y": 11.5,
+      "capacityOverride": 4
+    },
+    {
+      "instanceId": "m21_hatch_2",
+      "containerId": "m21_underground_hatch_vault",
+      "x": 23.0,
+      "y": 68.5,
+      "capacityOverride": 4
+    },
+    {
+      "instanceId": "m21_hatch_3",
+      "containerId": "m21_underground_hatch_vault",
+      "x": 72.0,
+      "y": 73.5,
+      "capacityOverride": 4
+    },
+    {
+      "instanceId": "m21_drop_1",
+      "containerId": "m21_valkyrie_drop_pod",
+      "x": 75.5,
+      "y": 15.0,
+      "capacityOverride": 6
+    },
+    {
+      "instanceId": "m21_drop_2",
+      "containerId": "m21_valkyrie_drop_pod",
+      "x": 74.5,
+      "y": 68.5,
+      "capacityOverride": 6
+    },
+    {
+      "instanceId": "m21_ward_1",
+      "containerId": "m21_pilot_wardrobe",
+      "x": 34.0,
+      "y": 7.4,
+      "capacityOverride": 6
+    },
+    {
+      "instanceId": "m21_ward_2",
+      "containerId": "m21_pilot_wardrobe",
+      "x": 10.5,
+      "y": 63.5,
+      "capacityOverride": 6
+    },
+    {
+      "instanceId": "m21_pod_1",
+      "containerId": "m21_angel_weapon_pod",
+      "x": 48.0,
+      "y": 8.6,
+      "capacityOverride": 6
+    },
+    {
+      "instanceId": "m21_pod_2",
+      "containerId": "m21_angel_weapon_pod",
+      "x": 77.0,
+      "y": 41.5,
+      "capacityOverride": 6
+    },
+    {
+      "instanceId": "m21_ops_1",
+      "containerId": "m21_academy_ops_locker",
+      "x": 77.5,
+      "y": 10.5,
+      "capacityOverride": 6
+    },
+    {
+      "instanceId": "m21_ops_2",
+      "containerId": "m21_academy_ops_locker",
+      "x": 46.5,
+      "y": 14.5,
+      "capacityOverride": 6
+    },
+    {
+      "instanceId": "m21_ammo_1",
+      "containerId": "m21_ammo_pallet",
+      "x": 25.5,
+      "y": 23.2,
+      "capacityOverride": 4
+    },
+    {
+      "instanceId": "m21_ammo_2",
+      "containerId": "m21_ammo_pallet",
+      "x": 60.5,
+      "y": 21.5,
+      "capacityOverride": 4
+    },
+    {
+      "instanceId": "m21_ammo_3",
+      "containerId": "m21_ammo_pallet",
+      "x": 35.5,
+      "y": 54.0,
+      "capacityOverride": 4
+    },
+    {
+      "instanceId": "m21_ammo_4",
+      "containerId": "m21_ammo_pallet",
+      "x": 54.5,
+      "y": 54.0,
+      "capacityOverride": 4
+    }
+  ],
   "itemSpawns": [
     {
       "areaStage": 0,
@@ -698,5 +1066,6 @@
         "templateId": "itm_x_78e34f26"
       }
     }
-  ]
+  ],
+  "npcSpawns": {}
 }

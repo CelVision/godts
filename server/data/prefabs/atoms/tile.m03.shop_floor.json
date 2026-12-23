@@ -1,0 +1,19 @@
+{
+  "atomId": "tile.m03.shop_floor",
+  "name": "雪镇木店地板",
+  "category": "tile",
+  "worldW": 18.6,
+  "worldH": 18.6,
+  "visual": {
+    "asset": "/assets/tiles/floor_m03_chamfer_shop.png",
+    "layer": "L0",
+    "pxPerM": 32
+  },
+  "physics": {
+    "shape": "none"
+  },
+  "lighting": {
+    "blocksVision": false,
+    "castsShadow": false
+  }
+}

@@ -1,0 +1,91 @@
+{
+  "roomId": "room.m07.corner_pavilion_main",
+  "name": "石柱斜角廊亭主室",
+  "gridW": 22.0,
+  "gridH": 20.0,
+  "parts": [
+    {
+      "id": "w_00",
+      "atomId": "wall.m07.seg_1570",
+      "x": 13.45,
+      "y": 0.7,
+      "rotDeg": 0.0
+    },
+    {
+      "id": "w_01",
+      "atomId": "wall.m07.seg_1360",
+      "x": 21.3,
+      "y": 7.5,
+      "rotDeg": 90.0
+    },
+    {
+      "id": "w_02",
+      "atomId": "wall.m07.seg_210",
+      "x": 20.445,
+      "y": 14.911,
+      "rotDeg": 144.46
+    },
+    {
+      "id": "w_03",
+      "atomId": "wall.m07.seg_210",
+      "x": 15.155,
+      "y": 18.689,
+      "rotDeg": 144.46
+    },
+    {
+      "id": "w_04",
+      "atomId": "wall.m07.seg_1360",
+      "x": 7.5,
+      "y": 19.3,
+      "rotDeg": 180.0
+    },
+    {
+      "id": "w_05",
+      "atomId": "wall.m07.seg_1370",
+      "x": 0.7,
+      "y": 12.45,
+      "rotDeg": -90.0
+    },
+    {
+      "id": "w_06",
+      "atomId": "wall.m07.seg_693",
+      "x": 3.15,
+      "y": 3.15,
+      "rotDeg": -45.0
+    }
+  ],
+  "interiorZone": {
+    "id": "inside",
+    "shape": "polygon",
+    "points": [
+      {
+        "x": 5.6,
+        "y": 0.7
+      },
+      {
+        "x": 21.3,
+        "y": 0.7
+      },
+      {
+        "x": 21.3,
+        "y": 14.3
+      },
+      {
+        "x": 14.3,
+        "y": 19.3
+      },
+      {
+        "x": 0.7,
+        "y": 19.3
+      },
+      {
+        "x": 0.7,
+        "y": 5.6
+      }
+    ],
+    "tags": [
+      "indoor_shelter",
+      "full_lit_interior"
+    ]
+  }
+}

@@ -1,0 +1,25 @@
+{
+  "atomId": "prop.m30.cryo",
+  "name": "冰蓝休眠设备排",
+  "category": "furniture",
+  "worldW": 11.4,
+  "worldH": 5.6,
+  "visual": {
+    "asset": "/assets/props/prop_m30_cryo_pod_row.png",
+    "layer": "L2",
+    "pxPerM": 64
+  },
+  "physics": {
+    "shape": "rect",
+    "heightClass": "high",
+    "blocksMove": true,
+    "blocksBullets": true,
+    "blocksBlast": true,
+    "w": 10.4,
+    "h": 4.6
+  },
+  "lighting": {
+    "blocksVision": true,
+    "castsShadow": true
+  }
+}

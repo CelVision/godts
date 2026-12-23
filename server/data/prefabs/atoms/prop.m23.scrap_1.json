@@ -1,0 +1,25 @@
+{
+  "atomId": "prop.m23.scrap_1",
+  "name": "锈铁残骸1",
+  "category": "cover",
+  "worldW": 6.6,
+  "worldH": 5.8,
+  "visual": {
+    "asset": "/assets/props/prop_m23_rusted_scrap_cover.png",
+    "layer": "L2",
+    "pxPerM": 64
+  },
+  "physics": {
+    "shape": "rect",
+    "heightClass": "low",
+    "blocksMove": true,
+    "blocksBullets": false,
+    "blocksBlast": false,
+    "w": 4.8,
+    "h": 4.0
+  },
+  "lighting": {
+    "blocksVision": false,
+    "castsShadow": false
+  }
+}

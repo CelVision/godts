@@ -1,0 +1,19 @@
+{
+  "atomId": "tile.m19.pokeball",
+  "name": "精灵球地面徽章",
+  "category": "tile",
+  "worldW": 15.5,
+  "worldH": 15.5,
+  "visual": {
+    "asset": "/assets/tiles/scenery_m19_pokeball_floor_emblem.png",
+    "layer": "L0",
+    "pxPerM": 32
+  },
+  "physics": {
+    "shape": "none"
+  },
+  "lighting": {
+    "blocksVision": false,
+    "castsShadow": false
+  }
+}

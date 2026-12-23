@@ -1,0 +1,16 @@
+{
+  "buildingId": "bld.m19.sw_wing",
+  "name": "外科手术间",
+  "worldW": 36.5,
+  "worldH": 35.5,
+  "rooms": [
+    {
+      "id": "main",
+      "roomId": "room.m19.sw_wing_main",
+      "x": 0.0,
+      "y": 0.0,
+      "rotDeg": 0
+    }
+  ],
+  "notes": "A1 skin未过门禁(iou=0.792)，回退L1模块化墙"
+}

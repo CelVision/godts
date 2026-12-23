@@ -1,0 +1,20 @@
+{
+  "buildingId": "bld.m03.chamfer_shop",
+  "name": "雪镇斜角商铺",
+  "worldW": 20.0,
+  "worldH": 20.0,
+  "rooms": [
+    {
+      "id": "main",
+      "roomId": "room.m03.chamfer_shop_main",
+      "x": 0.0,
+      "y": 0.0,
+      "rotDeg": 0
+    }
+  ],
+  "buildingSkin": {
+    "enabled": true,
+    "asset": "/assets/building_skins/bld_m03_chamfer_shop.png",
+    "iouScore": 0.8733
+  }
+}

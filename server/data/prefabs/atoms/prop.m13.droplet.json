@@ -1,0 +1,25 @@
+{
+  "atomId": "prop.m13.droplet",
+  "name": "水滴探测器残骸",
+  "category": "cover",
+  "worldW": 3.6,
+  "worldH": 5.0,
+  "visual": {
+    "asset": "/assets/props/prop_m13_droplet_pod_decor.png",
+    "layer": "L2",
+    "pxPerM": 64
+  },
+  "physics": {
+    "shape": "rect",
+    "heightClass": "low",
+    "blocksMove": true,
+    "blocksBullets": false,
+    "blocksBlast": false,
+    "w": 2.6,
+    "h": 3.2
+  },
+  "lighting": {
+    "blocksVision": false,
+    "castsShadow": false
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "atomId": "device.m11.trap_plate",
+  "name": "防侵入陷阱踏板",
+  "category": "device",
+  "worldW": 2.6,
+  "worldH": 2.6,
+  "visual": {
+    "asset": "/assets/devices/prop_m11_booby_trap_plate.png",
+    "layer": "L2",
+    "pxPerM": 64
+  },
+  "physics": {
+    "shape": "none"
+  },
+  "lighting": {
+    "blocksVision": false,
+    "castsShadow": false
+  }
+}

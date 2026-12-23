@@ -1,0 +1,25 @@
+{
+  "atomId": "prop.m25.hearth",
+  "name": "林间营火堆",
+  "category": "cover",
+  "worldW": 4.6,
+  "worldH": 4.6,
+  "visual": {
+    "asset": "/assets/props/prop_m25_campfire_hearth.png",
+    "layer": "L2",
+    "pxPerM": 64
+  },
+  "physics": {
+    "shape": "rect",
+    "heightClass": "low",
+    "blocksMove": true,
+    "blocksBullets": false,
+    "blocksBlast": false,
+    "w": 2.6,
+    "h": 2.6
+  },
+  "lighting": {
+    "blocksVision": false,
+    "castsShadow": false
+  }
+}

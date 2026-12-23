@@ -1,0 +1,19 @@
+{
+  "atomId": "prop.m29.berry",
+  "name": "野红果灌木",
+  "category": "tree",
+  "worldW": 5.0,
+  "worldH": 5.0,
+  "visual": {
+    "asset": "/assets/props/prop_m29_berry_shrub_variant.png",
+    "layer": "L3",
+    "pxPerM": 64
+  },
+  "physics": {
+    "shape": "none"
+  },
+  "lighting": {
+    "blocksVision": false,
+    "castsShadow": false
+  }
+}

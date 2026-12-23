@@ -1,0 +1,25 @@
+{
+  "atomId": "prop.m23.gears",
+  "name": "雪埋齿轮组",
+  "category": "cover",
+  "worldW": 8.8,
+  "worldH": 7.8,
+  "visual": {
+    "asset": "/assets/props/prop_m23_snow_clock_gears.png",
+    "layer": "L2",
+    "pxPerM": 64
+  },
+  "physics": {
+    "shape": "rect",
+    "heightClass": "low",
+    "blocksMove": true,
+    "blocksBullets": false,
+    "blocksBlast": false,
+    "w": 5.6,
+    "h": 4.8
+  },
+  "lighting": {
+    "blocksVision": false,
+    "castsShadow": false
+  }
+}

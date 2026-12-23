@@ -1,0 +1,15 @@
+{
+  "buildingId": "bld.m08.kagura",
+  "name": "东南神乐殿",
+  "worldW": 16.8,
+  "worldH": 14.8,
+  "rooms": [
+    {
+      "id": "main",
+      "roomId": "room.m08.kagura_main",
+      "x": 0.0,
+      "y": 0.0,
+      "rotDeg": 0
+    }
+  ]
+}

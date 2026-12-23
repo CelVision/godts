@@ -1,0 +1,24 @@
+{
+  "atomId": "prop.m34.pillar",
+  "name": "英灵金饰巨柱",
+  "category": "cover",
+  "worldW": 4.6,
+  "worldH": 4.6,
+  "visual": {
+    "asset": "/assets/props/prop_m34_golden_pillar_top.png",
+    "layer": "L2",
+    "pxPerM": 64
+  },
+  "physics": {
+    "shape": "circle",
+    "heightClass": "high",
+    "blocksMove": true,
+    "blocksBullets": true,
+    "blocksBlast": true,
+    "r": 2.1
+  },
+  "lighting": {
+    "blocksVision": true,
+    "castsShadow": true
+  }
+}

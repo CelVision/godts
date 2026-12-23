@@ -1,0 +1,19 @@
+{
+  "atomId": "prop.m08.torii",
+  "name": "白穗大鸟居",
+  "category": "cover",
+  "worldW": 16.0,
+  "worldH": 5.2,
+  "visual": {
+    "asset": "/assets/devices/landmark_m08_torii_gate.png",
+    "layer": "L2",
+    "pxPerM": 64
+  },
+  "physics": {
+    "shape": "none"
+  },
+  "lighting": {
+    "blocksVision": false,
+    "castsShadow": false
+  }
+}

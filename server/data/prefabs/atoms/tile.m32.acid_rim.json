@@ -1,0 +1,19 @@
+{
+  "atomId": "tile.m32.acid_rim",
+  "name": "八角酸池钢框",
+  "category": "tile",
+  "worldW": 15.2,
+  "worldH": 15.2,
+  "visual": {
+    "asset": "/assets/tiles/prop_m32_octagonal_grate_pit.png",
+    "layer": "L0",
+    "pxPerM": 32
+  },
+  "physics": {
+    "shape": "none"
+  },
+  "lighting": {
+    "blocksVision": false,
+    "castsShadow": false
+  }
+}

@@ -1,0 +1,25 @@
+{
+  "atomId": "prop.m25.firewood",
+  "name": "柴火木垛",
+  "category": "furniture",
+  "worldW": 4.6,
+  "worldH": 2.8,
+  "visual": {
+    "asset": "/assets/props/scenery_m25_firewood_stack.png",
+    "layer": "L2",
+    "pxPerM": 64
+  },
+  "physics": {
+    "shape": "rect",
+    "heightClass": "low",
+    "blocksMove": true,
+    "blocksBullets": false,
+    "blocksBlast": false,
+    "w": 3.8,
+    "h": 2.0
+  },
+  "lighting": {
+    "blocksVision": false,
+    "castsShadow": false
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "buildingId": "bld.m12.boat_shed",
+  "name": "海滩船棚",
+  "worldW": 13.8,
+  "worldH": 6.8,
+  "rooms": [
+    {
+      "id": "main",
+      "roomId": "room.m12.boat_shed_main",
+      "x": 0.0,
+      "y": 0.0,
+      "rotDeg": 0
+    }
+  ]
+}

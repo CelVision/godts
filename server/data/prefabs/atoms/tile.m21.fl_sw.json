@@ -1,0 +1,19 @@
+{
+  "atomId": "tile.m21.fl_sw",
+  "name": "西南宿舍地板",
+  "category": "tile",
+  "worldW": 24.36,
+  "worldH": 17.4,
+  "visual": {
+    "asset": "/assets/tiles/floor_m21_sw_dorm.png",
+    "layer": "L0",
+    "pxPerM": 32
+  },
+  "physics": {
+    "shape": "none"
+  },
+  "lighting": {
+    "blocksVision": false,
+    "castsShadow": false
+  }
+}

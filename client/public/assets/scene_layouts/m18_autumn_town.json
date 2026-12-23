@@ -1,0 +1,942 @@
+{
+  "templateId": "m18_autumn_town",
+  "slotId": 18,
+  "items": [
+    {
+      "url": "/assets/tiles/floor_m18_shophouse_wood.png",
+      "layer": "floor",
+      "cx": 14.25,
+      "cy": 18.75,
+      "w": 11.4,
+      "h": 19.4,
+      "rotDeg": 0.0
+    },
+    {
+      "url": "/assets/tiles/floor_m18_shophouse_wood.png",
+      "layer": "floor",
+      "cx": 31.25,
+      "cy": 18.75,
+      "w": 11.4,
+      "h": 19.4,
+      "rotDeg": 0.0
+    },
+    {
+      "url": "/assets/tiles/floor_m18_retro_cafe_tile.png",
+      "layer": "floor",
+      "cx": 58.5,
+      "cy": 19.0,
+      "w": 11.8,
+      "h": 19.8,
+      "rotDeg": 0.0
+    },
+    {
+      "url": "/assets/tiles/floor_m18_sw_diner.png",
+      "layer": "floor",
+      "cx": 22.5,
+      "cy": 64.0,
+      "w": 31.0,
+      "h": 20.0,
+      "rotDeg": 0.0
+    },
+    {
+      "url": "/assets/tiles/floor_m18_se_showroom.png",
+      "layer": "floor",
+      "cx": 67.5,
+      "cy": 64.0,
+      "w": 31.0,
+      "h": 20.0,
+      "rotDeg": 0.0
+    },
+    {
+      "url": "/assets/tiles/scenery_m18_maple_plaza_emblem.png",
+      "layer": "floor",
+      "cx": 45.0,
+      "cy": 44.0,
+      "w": 10.5,
+      "h": 10.5,
+      "rotDeg": 0.0
+    },
+    {
+      "url": "/assets/tiles/scenery_m18_fallen_leaves_decal.png",
+      "layer": "floor",
+      "cx": 75.5,
+      "cy": 18.5,
+      "w": 11.0,
+      "h": 11.0,
+      "rotDeg": 0.0
+    },
+    {
+      "url": "/assets/tiles/scenery_m18_fallen_leaves_decal.png",
+      "layer": "floor",
+      "cx": 18.0,
+      "cy": 33.0,
+      "w": 11.0,
+      "h": 11.0,
+      "rotDeg": 45.0
+    },
+    {
+      "url": "/assets/tiles/scenery_m18_fallen_leaves_decal.png",
+      "layer": "floor",
+      "cx": 71.0,
+      "cy": 78.0,
+      "w": 11.0,
+      "h": 11.0,
+      "rotDeg": 335.0
+    },
+    {
+      "url": "/assets/walls/wall_corner_m18_showa_storefront_wall.png",
+      "layer": "prop",
+      "cx": 8.125,
+      "cy": 8.625,
+      "w": 1.25,
+      "h": 1.25,
+      "rotDeg": 0.0
+    },
+    {
+      "url": "/assets/walls/wall_corner_m18_showa_storefront_wall.png",
+      "layer": "prop",
+      "cx": 20.375,
+      "cy": 8.625,
+      "w": 1.25,
+      "h": 1.25,
+      "rotDeg": 90.0
+    },
+    {
+      "url": "/assets/walls/wall_corner_m18_showa_storefront_wall.png",
+      "layer": "prop",
+      "cx": 20.375,
+      "cy": 28.875,
+      "w": 1.25,
+      "h": 1.25,
+      "rotDeg": 180.0
+    },
+    {
+      "url": "/assets/walls/wall_corner_m18_showa_storefront_wall.png",
+      "layer": "prop",
+      "cx": 8.125,
+      "cy": 28.875,
+      "w": 1.25,
+      "h": 1.25,
+      "rotDeg": 270.0
+    },
+    {
+      "url": "/assets/walls/wall_m18_showa_storefront_wall.png",
+      "layer": "prop",
+      "cx": 14.25,
+      "cy": 8.625,
+      "w": 11.0,
+      "h": 1.25,
+      "rotDeg": 0.0
+    },
+    {
+      "url": "/assets/walls/wall_m18_showa_storefront_wall.png",
+      "layer": "prop",
+      "cx": 10.7,
+      "cy": 28.875,
+      "w": 3.9,
+      "h": 1.25,
+      "rotDeg": 0.0
+    },
+    {
+      "url": "/assets/devices/door_m18_showa_door_closed.png",
+      "layer": "door",
+      "cx": 14.25,
+      "cy": 28.875,
+      "w": 3.2,
+      "h": 1.3,
+      "rotDeg": 0.0
+    },
+    {
+      "url": "/assets/walls/wall_m18_showa_storefront_wall.png",
+      "layer": "prop",
+      "cx": 17.8,
+      "cy": 28.875,
+      "w": 3.9,
+      "h": 1.25,
+      "rotDeg": 0.0
+    },
+    {
+      "url": "/assets/walls/wall_m18_showa_storefront_wall.png",
+      "layer": "prop",
+      "cx": 8.125,
+      "cy": 18.75,
+      "w": 19.0,
+      "h": 1.25,
+      "rotDeg": 90.0
+    },
+    {
+      "url": "/assets/walls/wall_m18_showa_storefront_wall.png",
+      "layer": "prop",
+      "cx": 20.375,
+      "cy": 18.75,
+      "w": 19.0,
+      "h": 1.25,
+      "rotDeg": 90.0
+    },
+    {
+      "url": "/assets/walls/wall_corner_m18_showa_storefront_wall.png",
+      "layer": "prop",
+      "cx": 25.125,
+      "cy": 8.625,
+      "w": 1.25,
+      "h": 1.25,
+      "rotDeg": 0.0
+    },
+    {
+      "url": "/assets/walls/wall_corner_m18_showa_storefront_wall.png",
+      "layer": "prop",
+      "cx": 37.375,
+      "cy": 8.625,
+      "w": 1.25,
+      "h": 1.25,
+      "rotDeg": 90.0
+    },
+    {
+      "url": "/assets/walls/wall_corner_m18_showa_storefront_wall.png",
+      "layer": "prop",
+      "cx": 37.375,
+      "cy": 28.875,
+      "w": 1.25,
+      "h": 1.25,
+      "rotDeg": 180.0
+    },
+    {
+      "url": "/assets/walls/wall_corner_m18_showa_storefront_wall.png",
+      "layer": "prop",
+      "cx": 25.125,
+      "cy": 28.875,
+      "w": 1.25,
+      "h": 1.25,
+      "rotDeg": 270.0
+    },
+    {
+      "url": "/assets/walls/wall_m18_showa_storefront_wall.png",
+      "layer": "prop",
+      "cx": 31.25,
+      "cy": 8.625,
+      "w": 11.0,
+      "h": 1.25,
+      "rotDeg": 0.0
+    },
+    {
+      "url": "/assets/walls/wall_m18_showa_storefront_wall.png",
+      "layer": "prop",
+      "cx": 27.7,
+      "cy": 28.875,
+      "w": 3.9,
+      "h": 1.25,
+      "rotDeg": 0.0
+    },
+    {
+      "url": "/assets/devices/door_m18_showa_door_closed.png",
+      "layer": "door",
+      "cx": 31.25,
+      "cy": 28.875,
+      "w": 3.2,
+      "h": 1.3,
+      "rotDeg": 0.0
+    },
+    {
+      "url": "/assets/walls/wall_m18_showa_storefront_wall.png",
+      "layer": "prop",
+      "cx": 34.8,
+      "cy": 28.875,
+      "w": 3.9,
+      "h": 1.25,
+      "rotDeg": 0.0
+    },
+    {
+      "url": "/assets/walls/wall_m18_showa_storefront_wall.png",
+      "layer": "prop",
+      "cx": 25.125,
+      "cy": 18.75,
+      "w": 19.0,
+      "h": 1.25,
+      "rotDeg": 90.0
+    },
+    {
+      "url": "/assets/walls/wall_m18_showa_storefront_wall.png",
+      "layer": "prop",
+      "cx": 37.375,
+      "cy": 18.75,
+      "w": 19.0,
+      "h": 1.25,
+      "rotDeg": 90.0
+    },
+    {
+      "url": "/assets/walls/wall_corner_m18_showa_storefront_wall.png",
+      "layer": "prop",
+      "cx": 52.125,
+      "cy": 8.625,
+      "w": 1.25,
+      "h": 1.25,
+      "rotDeg": 0.0
+    },
+    {
+      "url": "/assets/walls/wall_corner_m18_showa_storefront_wall.png",
+      "layer": "prop",
+      "cx": 64.875,
+      "cy": 8.625,
+      "w": 1.25,
+      "h": 1.25,
+      "rotDeg": 90.0
+    },
+    {
+      "url": "/assets/walls/wall_corner_m18_showa_storefront_wall.png",
+      "layer": "prop",
+      "cx": 64.875,
+      "cy": 29.375,
+      "w": 1.25,
+      "h": 1.25,
+      "rotDeg": 180.0
+    },
+    {
+      "url": "/assets/walls/wall_corner_m18_showa_storefront_wall.png",
+      "layer": "prop",
+      "cx": 52.125,
+      "cy": 29.375,
+      "w": 1.25,
+      "h": 1.25,
+      "rotDeg": 270.0
+    },
+    {
+      "url": "/assets/walls/wall_m18_showa_storefront_wall.png",
+      "layer": "prop",
+      "cx": 58.5,
+      "cy": 8.625,
+      "w": 11.5,
+      "h": 1.25,
+      "rotDeg": 0.0
+    },
+    {
+      "url": "/assets/walls/wall_m18_showa_storefront_wall.png",
+      "layer": "prop",
+      "cx": 54.825,
+      "cy": 29.375,
+      "w": 4.15,
+      "h": 1.25,
+      "rotDeg": 0.0
+    },
+    {
+      "url": "/assets/devices/door_m18_showa_door_closed.png",
+      "layer": "door",
+      "cx": 58.5,
+      "cy": 29.375,
+      "w": 3.2,
+      "h": 1.3,
+      "rotDeg": 0.0
+    },
+    {
+      "url": "/assets/walls/wall_m18_showa_storefront_wall.png",
+      "layer": "prop",
+      "cx": 62.175,
+      "cy": 29.375,
+      "w": 4.15,
+      "h": 1.25,
+      "rotDeg": 0.0
+    },
+    {
+      "url": "/assets/walls/wall_m18_showa_storefront_wall.png",
+      "layer": "prop",
+      "cx": 52.125,
+      "cy": 19.0,
+      "w": 19.5,
+      "h": 1.25,
+      "rotDeg": 90.0
+    },
+    {
+      "url": "/assets/walls/wall_m18_showa_storefront_wall.png",
+      "layer": "prop",
+      "cx": 64.875,
+      "cy": 19.0,
+      "w": 19.5,
+      "h": 1.25,
+      "rotDeg": 90.0
+    },
+    {
+      "url": "/assets/walls/wall_corner_m18_showa_storefront_wall.png",
+      "layer": "prop",
+      "cx": 7.7,
+      "cy": 54.7,
+      "w": 1.3,
+      "h": 1.3,
+      "rotDeg": 0.0
+    },
+    {
+      "url": "/assets/walls/wall_corner_m18_showa_storefront_wall.png",
+      "layer": "prop",
+      "cx": 28.0,
+      "cy": 54.7,
+      "w": 1.3,
+      "h": 1.3,
+      "rotDeg": 0.0
+    },
+    {
+      "url": "/assets/walls/wall_corner_m18_showa_storefront_wall.png",
+      "layer": "prop",
+      "cx": 37.3,
+      "cy": 64.0,
+      "w": 1.3,
+      "h": 1.3,
+      "rotDeg": 0.0
+    },
+    {
+      "url": "/assets/walls/wall_corner_m18_showa_storefront_wall.png",
+      "layer": "prop",
+      "cx": 37.3,
+      "cy": 73.3,
+      "w": 1.3,
+      "h": 1.3,
+      "rotDeg": 0.0
+    },
+    {
+      "url": "/assets/walls/wall_corner_m18_showa_storefront_wall.png",
+      "layer": "prop",
+      "cx": 7.7,
+      "cy": 73.3,
+      "w": 1.3,
+      "h": 1.3,
+      "rotDeg": 0.0
+    },
+    {
+      "url": "/assets/walls/wall_m18_showa_storefront_wall.png",
+      "layer": "prop",
+      "cx": 14.917,
+      "cy": 54.7,
+      "w": 14.434,
+      "h": 1.3,
+      "rotDeg": 0.0
+    },
+    {
+      "url": "/assets/walls/wall_m18_showa_storefront_wall.png",
+      "layer": "prop",
+      "cx": 26.467,
+      "cy": 54.7,
+      "w": 3.066,
+      "h": 1.3,
+      "rotDeg": 0.0
+    },
+    {
+      "url": "/assets/walls/wall_m18_showa_storefront_wall.png",
+      "layer": "prop",
+      "cx": 32.65,
+      "cy": 59.35,
+      "w": 13.152,
+      "h": 1.3,
+      "rotDeg": 45.0
+    },
+    {
+      "url": "/assets/walls/wall_m18_showa_storefront_wall.png",
+      "layer": "prop",
+      "cx": 37.3,
+      "cy": 68.65,
+      "w": 9.3,
+      "h": 1.3,
+      "rotDeg": 90.0
+    },
+    {
+      "url": "/assets/walls/wall_m18_showa_storefront_wall.png",
+      "layer": "prop",
+      "cx": 32.87,
+      "cy": 73.3,
+      "w": 8.86,
+      "h": 1.3,
+      "rotDeg": 180.0
+    },
+    {
+      "url": "/assets/walls/wall_m18_showa_storefront_wall.png",
+      "layer": "prop",
+      "cx": 20.691,
+      "cy": 73.3,
+      "w": 9.499,
+      "h": 1.3,
+      "rotDeg": 180.0
+    },
+    {
+      "url": "/assets/walls/wall_m18_showa_storefront_wall.png",
+      "layer": "prop",
+      "cx": 10.321,
+      "cy": 73.3,
+      "w": 5.241,
+      "h": 1.3,
+      "rotDeg": 180.0
+    },
+    {
+      "url": "/assets/walls/wall_m18_showa_storefront_wall.png",
+      "layer": "prop",
+      "cx": 7.7,
+      "cy": 64.0,
+      "w": 18.6,
+      "h": 1.3,
+      "rotDeg": 270.0
+    },
+    {
+      "url": "/assets/walls/wall_m18_showa_storefront_wall.png",
+      "layer": "prop",
+      "cx": 19.0,
+      "cy": 60.646,
+      "w": 11.892,
+      "h": 1.3,
+      "rotDeg": 90.0
+    },
+    {
+      "url": "/assets/walls/wall_m18_showa_storefront_wall.png",
+      "layer": "prop",
+      "cx": 19.0,
+      "cy": 71.446,
+      "w": 3.708,
+      "h": 1.3,
+      "rotDeg": 90.0
+    },
+    {
+      "url": "/assets/devices/door_m18_showa_door_closed.png",
+      "layer": "door",
+      "cx": 23.534,
+      "cy": 54.7,
+      "w": 3.2,
+      "h": 1.3,
+      "rotDeg": 0.0
+    },
+    {
+      "url": "/assets/devices/door_m18_showa_door_closed.png",
+      "layer": "door",
+      "cx": 26.94,
+      "cy": 73.3,
+      "w": 3.2,
+      "h": 1.3,
+      "rotDeg": 180.0
+    },
+    {
+      "url": "/assets/devices/door_m18_showa_door_closed.png",
+      "layer": "door",
+      "cx": 14.441,
+      "cy": 73.3,
+      "w": 3.2,
+      "h": 1.3,
+      "rotDeg": 180.0
+    },
+    {
+      "url": "/assets/building_skins/bld_m18_se_showroom_skin.png",
+      "layer": "prop",
+      "cx": 67.5,
+      "cy": 64.0,
+      "w": 31.0,
+      "h": 20.0,
+      "rotDeg": 0.0
+    },
+    {
+      "url": "/assets/devices/door_m18_showa_door_closed.png",
+      "layer": "door",
+      "cx": 69.868,
+      "cy": 73.3,
+      "w": 3.2,
+      "h": 1.3,
+      "rotDeg": 180.0
+    },
+    {
+      "url": "/assets/containers/container_m18_cutlery_counter.png",
+      "layer": "prop",
+      "cx": 14.25,
+      "cy": 11.8,
+      "w": 7.8,
+      "h": 3.6,
+      "rotDeg": 0.0
+    },
+    {
+      "url": "/assets/containers/container_m18_tableware_shelf.png",
+      "layer": "prop",
+      "cx": 11.5,
+      "cy": 19.2,
+      "w": 6.2,
+      "h": 4.4,
+      "rotDeg": 90.0
+    },
+    {
+      "url": "/assets/containers/container_m18_tableware_shelf.png",
+      "layer": "prop",
+      "cx": 17.0,
+      "cy": 19.2,
+      "w": 6.2,
+      "h": 4.4,
+      "rotDeg": 90.0
+    },
+    {
+      "url": "/assets/containers/container_m18_tableware_shelf.png",
+      "layer": "prop",
+      "cx": 28.2,
+      "cy": 15.8,
+      "w": 6.2,
+      "h": 4.4,
+      "rotDeg": 90.0
+    },
+    {
+      "url": "/assets/containers/container_m18_tableware_shelf.png",
+      "layer": "prop",
+      "cx": 34.2,
+      "cy": 15.8,
+      "w": 6.2,
+      "h": 4.4,
+      "rotDeg": 90.0
+    },
+    {
+      "url": "/assets/props/prop_m18_cafe_round_table.png",
+      "layer": "prop",
+      "cx": 31.25,
+      "cy": 21.8,
+      "w": 3.6,
+      "h": 3.6,
+      "rotDeg": 0.0
+    },
+    {
+      "url": "/assets/props/prop_m18_diner_stool_counter.png",
+      "layer": "prop",
+      "cx": 58.5,
+      "cy": 12.2,
+      "w": 9.6,
+      "h": 3.8,
+      "rotDeg": 0.0
+    },
+    {
+      "url": "/assets/props/prop_m18_cafe_round_table.png",
+      "layer": "prop",
+      "cx": 55.8,
+      "cy": 19.2,
+      "w": 3.6,
+      "h": 3.6,
+      "rotDeg": 0.0
+    },
+    {
+      "url": "/assets/props/prop_m18_cafe_round_table.png",
+      "layer": "prop",
+      "cx": 61.2,
+      "cy": 19.2,
+      "w": 3.6,
+      "h": 3.6,
+      "rotDeg": 0.0
+    },
+    {
+      "url": "/assets/props/prop_m18_cafe_round_table.png",
+      "layer": "prop",
+      "cx": 58.5,
+      "cy": 24.4,
+      "w": 3.6,
+      "h": 3.6,
+      "rotDeg": 0.0
+    },
+    {
+      "url": "/assets/props/prop_m18_street_cart.png",
+      "layer": "prop",
+      "cx": 76.2,
+      "cy": 20.0,
+      "w": 5.8,
+      "h": 5.0,
+      "rotDeg": 0.0
+    },
+    {
+      "url": "/assets/props/prop_m18_autumn_streetlamp_bench.png",
+      "layer": "prop",
+      "cx": 76.5,
+      "cy": 11.2,
+      "w": 4.8,
+      "h": 2.4,
+      "rotDeg": 0.0
+    },
+    {
+      "url": "/assets/props/prop_m18_autumn_streetlamp_bench.png",
+      "layer": "prop",
+      "cx": 78.5,
+      "cy": 28.5,
+      "w": 4.8,
+      "h": 2.4,
+      "rotDeg": 0.0
+    },
+    {
+      "url": "/assets/props/prop_m18_low_stone_wall.png",
+      "layer": "prop",
+      "cx": 75.5,
+      "cy": 31.8,
+      "w": 9.2,
+      "h": 1.35,
+      "rotDeg": 0.0
+    },
+    {
+      "url": "/assets/props/prop_m18_diner_stool_counter.png",
+      "layer": "prop",
+      "cx": 27.5,
+      "cy": 65.5,
+      "w": 9.6,
+      "h": 3.8,
+      "rotDeg": 0.0
+    },
+    {
+      "url": "/assets/containers/container_m18_milk_diner_cooler.png",
+      "layer": "prop",
+      "cx": 12.6,
+      "cy": 59.8,
+      "w": 5.8,
+      "h": 3.4,
+      "rotDeg": 90.0
+    },
+    {
+      "url": "/assets/props/prop_m18_cafe_round_table.png",
+      "layer": "prop",
+      "cx": 15.2,
+      "cy": 66.8,
+      "w": 3.6,
+      "h": 3.6,
+      "rotDeg": 0.0
+    },
+    {
+      "url": "/assets/props/prop_m18_pottery_display_stall.png",
+      "layer": "prop",
+      "cx": 16.5,
+      "cy": 76.8,
+      "w": 7.8,
+      "h": 4.0,
+      "rotDeg": 0.0
+    },
+    {
+      "url": "/assets/props/prop_m18_pottery_display_stall.png",
+      "layer": "prop",
+      "cx": 28.5,
+      "cy": 76.8,
+      "w": 7.8,
+      "h": 4.0,
+      "rotDeg": 0.0
+    },
+    {
+      "url": "/assets/props/prop_m18_retro_living_set.png",
+      "layer": "prop",
+      "cx": 60.5,
+      "cy": 64.5,
+      "w": 8.2,
+      "h": 7.2,
+      "rotDeg": 0.0
+    },
+    {
+      "url": "/assets/props/prop_m18_mint_fridge_draped.png",
+      "layer": "prop",
+      "cx": 75.5,
+      "cy": 60.5,
+      "w": 6.8,
+      "h": 5.0,
+      "rotDeg": 0.0
+    },
+    {
+      "url": "/assets/devices/landmark_m18_autumn_postbox.png",
+      "layer": "prop",
+      "cx": 50.8,
+      "cy": 31.2,
+      "w": 2.4,
+      "h": 2.4,
+      "rotDeg": 0.0
+    },
+    {
+      "url": "/assets/props/prop_m18_retro_streetlamp.png",
+      "layer": "prop",
+      "cx": 39.2,
+      "cy": 29.0,
+      "w": 2.2,
+      "h": 2.2,
+      "rotDeg": 0.0
+    },
+    {
+      "url": "/assets/props/prop_m18_retro_streetlamp.png",
+      "layer": "prop",
+      "cx": 50.8,
+      "cy": 54.0,
+      "w": 2.2,
+      "h": 2.2,
+      "rotDeg": 0.0
+    },
+    {
+      "url": "/assets/props/prop_m18_retro_streetlamp.png",
+      "layer": "prop",
+      "cx": 39.2,
+      "cy": 74.0,
+      "w": 2.2,
+      "h": 2.2,
+      "rotDeg": 0.0
+    },
+    {
+      "url": "/assets/props/prop_m18_autumn_maple_bush.png",
+      "layer": "bush",
+      "cx": 70.0,
+      "cy": 28.5,
+      "w": 4.6,
+      "h": 4.2,
+      "rotDeg": 0.0
+    },
+    {
+      "url": "/assets/props/prop_m18_autumn_maple_bush.png",
+      "layer": "bush",
+      "cx": 82.0,
+      "cy": 28.5,
+      "w": 4.6,
+      "h": 4.2,
+      "rotDeg": 25.0
+    },
+    {
+      "url": "/assets/props/prop_m18_autumn_maple_bush.png",
+      "layer": "bush",
+      "cx": 12.0,
+      "cy": 32.5,
+      "w": 4.6,
+      "h": 4.2,
+      "rotDeg": 342.0
+    },
+    {
+      "url": "/assets/props/prop_m18_autumn_maple_bush.png",
+      "layer": "bush",
+      "cx": 76.0,
+      "cy": 77.5,
+      "w": 4.6,
+      "h": 4.2,
+      "rotDeg": 15.0
+    },
+    {
+      "url": "/assets/props/prop_m18_autumn_tree_canopy.png",
+      "layer": "canopy",
+      "cx": 5.2,
+      "cy": 14.0,
+      "w": 7.2,
+      "h": 7.2,
+      "rotDeg": 41.0
+    },
+    {
+      "url": "/assets/props/prop_m18_autumn_tree_canopy_v2.png",
+      "layer": "canopy",
+      "cx": 4.8,
+      "cy": 28.0,
+      "w": 6.4,
+      "h": 6.4,
+      "rotDeg": 82.0
+    },
+    {
+      "url": "/assets/props/prop_m18_autumn_tree_canopy_v3.png",
+      "layer": "canopy",
+      "cx": 21.8,
+      "cy": 5.2,
+      "w": 7.0,
+      "h": 7.0,
+      "rotDeg": 123.0
+    },
+    {
+      "url": "/assets/props/prop_m18_autumn_tree_canopy_v2.png",
+      "layer": "canopy",
+      "cx": 62.0,
+      "cy": 4.8,
+      "w": 6.4,
+      "h": 6.4,
+      "rotDeg": 82.0
+    },
+    {
+      "url": "/assets/props/prop_m18_autumn_tree_canopy.png",
+      "layer": "canopy",
+      "cx": 79.0,
+      "cy": 6.2,
+      "w": 7.2,
+      "h": 7.2,
+      "rotDeg": 41.0
+    },
+    {
+      "url": "/assets/props/prop_m18_autumn_tree_canopy_v3.png",
+      "layer": "canopy",
+      "cx": 84.5,
+      "cy": 19.5,
+      "w": 7.0,
+      "h": 7.0,
+      "rotDeg": 123.0
+    },
+    {
+      "url": "/assets/props/prop_m18_autumn_tree_canopy_v2.png",
+      "layer": "canopy",
+      "cx": 69.5,
+      "cy": 10.8,
+      "w": 6.4,
+      "h": 6.4,
+      "rotDeg": 82.0
+    },
+    {
+      "url": "/assets/props/prop_m18_autumn_tree_canopy.png",
+      "layer": "canopy",
+      "cx": 69.5,
+      "cy": 22.8,
+      "w": 7.2,
+      "h": 7.2,
+      "rotDeg": 41.0
+    },
+    {
+      "url": "/assets/props/prop_m18_autumn_tree_canopy_v3.png",
+      "layer": "canopy",
+      "cx": 5.4,
+      "cy": 62.0,
+      "w": 7.0,
+      "h": 7.0,
+      "rotDeg": 123.0
+    },
+    {
+      "url": "/assets/props/prop_m18_autumn_tree_canopy.png",
+      "layer": "canopy",
+      "cx": 6.2,
+      "cy": 79.5,
+      "w": 7.2,
+      "h": 7.2,
+      "rotDeg": 41.0
+    },
+    {
+      "url": "/assets/props/prop_m18_autumn_tree_canopy_v2.png",
+      "layer": "canopy",
+      "cx": 23.0,
+      "cy": 84.5,
+      "w": 6.4,
+      "h": 6.4,
+      "rotDeg": 82.0
+    },
+    {
+      "url": "/assets/props/prop_m18_autumn_tree_canopy.png",
+      "layer": "canopy",
+      "cx": 84.4,
+      "cy": 61.0,
+      "w": 7.2,
+      "h": 7.2,
+      "rotDeg": 41.0
+    },
+    {
+      "url": "/assets/props/prop_m18_autumn_tree_canopy_v3.png",
+      "layer": "canopy",
+      "cx": 83.2,
+      "cy": 79.0,
+      "w": 7.0,
+      "h": 7.0,
+      "rotDeg": 123.0
+    },
+    {
+      "url": "/assets/props/prop_m18_autumn_tree_canopy_v2.png",
+      "layer": "canopy",
+      "cx": 67.5,
+      "cy": 84.5,
+      "w": 6.4,
+      "h": 6.4,
+      "rotDeg": 82.0
+    },
+    {
+      "url": "/assets/props/prop_m18_autumn_tree_canopy_v3.png",
+      "layer": "canopy",
+      "cx": 55.5,
+      "cy": 84.2,
+      "w": 7.0,
+      "h": 7.0,
+      "rotDeg": 123.0
+    },
+    {
+      "url": "/assets/props/prop_m18_autumn_tree_canopy.png",
+      "layer": "canopy",
+      "cx": 35.5,
+      "cy": 84.0,
+      "w": 7.2,
+      "h": 7.2,
+      "rotDeg": 41.0
+    }
+  ]
+}

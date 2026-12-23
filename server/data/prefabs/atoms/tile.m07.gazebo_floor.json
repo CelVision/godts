@@ -1,0 +1,19 @@
+{
+  "atomId": "tile.m07.gazebo_floor",
+  "name": "八角亭大理石地板",
+  "category": "tile",
+  "worldW": 16.0,
+  "worldH": 16.0,
+  "visual": {
+    "asset": "/assets/tiles/floor_m07_sw_gazebo.png",
+    "layer": "L0",
+    "pxPerM": 32
+  },
+  "physics": {
+    "shape": "none"
+  },
+  "lighting": {
+    "blocksVision": false,
+    "castsShadow": false
+  }
+}

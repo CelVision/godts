@@ -1,0 +1,91 @@
+{
+  "roomId": "room.m06.corner_wing_main",
+  "name": "梦幻馆斜角翼楼主室",
+  "gridW": 22.0,
+  "gridH": 22.0,
+  "parts": [
+    {
+      "id": "w_00",
+      "atomId": "wall.m06.seg_1510",
+      "x": 13.75,
+      "y": 0.7,
+      "rotDeg": 0.0
+    },
+    {
+      "id": "w_01",
+      "atomId": "wall.m06.seg_1510",
+      "x": 21.3,
+      "y": 8.25,
+      "rotDeg": 90.0
+    },
+    {
+      "id": "w_02",
+      "atomId": "wall.m06.seg_209",
+      "x": 20.561,
+      "y": 16.539,
+      "rotDeg": 135.0
+    },
+    {
+      "id": "w_03",
+      "atomId": "wall.m06.seg_209",
+      "x": 16.539,
+      "y": 20.561,
+      "rotDeg": 135.0
+    },
+    {
+      "id": "w_04",
+      "atomId": "wall.m06.seg_1510",
+      "x": 8.25,
+      "y": 21.3,
+      "rotDeg": 180.0
+    },
+    {
+      "id": "w_05",
+      "atomId": "wall.m06.seg_1510",
+      "x": 0.7,
+      "y": 13.75,
+      "rotDeg": -90.0
+    },
+    {
+      "id": "w_06",
+      "atomId": "wall.m06.seg_778",
+      "x": 3.45,
+      "y": 3.45,
+      "rotDeg": -45.0
+    }
+  ],
+  "interiorZone": {
+    "id": "inside",
+    "shape": "polygon",
+    "points": [
+      {
+        "x": 6.2,
+        "y": 0.7
+      },
+      {
+        "x": 21.3,
+        "y": 0.7
+      },
+      {
+        "x": 21.3,
+        "y": 15.8
+      },
+      {
+        "x": 15.8,
+        "y": 21.3
+      },
+      {
+        "x": 0.7,
+        "y": 21.3
+      },
+      {
+        "x": 0.7,
+        "y": 6.2
+      }
+    ],
+    "tags": [
+      "indoor_shelter",
+      "full_lit_interior"
+    ]
+  }
+}

@@ -1,0 +1,25 @@
+{
+  "atomId": "prop.m13.crate",
+  "name": "金属补给箱",
+  "category": "furniture",
+  "worldW": 3.2,
+  "worldH": 3.2,
+  "visual": {
+    "asset": "/assets/props/prop_m13_metal_crate_decor.png",
+    "layer": "L2",
+    "pxPerM": 64
+  },
+  "physics": {
+    "shape": "rect",
+    "heightClass": "low",
+    "blocksMove": true,
+    "blocksBullets": false,
+    "blocksBlast": false,
+    "w": 2.6,
+    "h": 2.6
+  },
+  "lighting": {
+    "blocksVision": false,
+    "castsShadow": false
+  }
+}

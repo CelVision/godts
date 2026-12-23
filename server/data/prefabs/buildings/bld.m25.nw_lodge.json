@@ -1,0 +1,15 @@
+{
+  "buildingId": "bld.m25.nw_lodge",
+  "name": "妖精木屋(西北)",
+  "worldW": 19.0,
+  "worldH": 13.0,
+  "rooms": [
+    {
+      "id": "main",
+      "roomId": "room.m25.nw_lodge_main",
+      "x": 0.0,
+      "y": 0.0,
+      "rotDeg": 0
+    }
+  ]
+}

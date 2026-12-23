@@ -1,0 +1,25 @@
+{
+  "atomId": "prop.m11.map_tbl",
+  "name": "沙盘战术桌",
+  "category": "furniture",
+  "worldW": 10.6,
+  "worldH": 6.8,
+  "visual": {
+    "asset": "/assets/props/prop_m11_tactical_map_table.png",
+    "layer": "L2",
+    "pxPerM": 64
+  },
+  "physics": {
+    "shape": "rect",
+    "heightClass": "low",
+    "blocksMove": true,
+    "blocksBullets": false,
+    "blocksBlast": false,
+    "w": 9.2,
+    "h": 5.4
+  },
+  "lighting": {
+    "blocksVision": false,
+    "castsShadow": false
+  }
+}

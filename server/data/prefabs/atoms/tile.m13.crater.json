@@ -1,0 +1,19 @@
+{
+  "atomId": "tile.m13.crater",
+  "name": "陨石撞击坑",
+  "category": "tile",
+  "worldW": 12.5,
+  "worldH": 12.5,
+  "visual": {
+    "asset": "/assets/tiles/prop_m13_impact_crater_decal.png",
+    "layer": "L0",
+    "pxPerM": 32
+  },
+  "physics": {
+    "shape": "none"
+  },
+  "lighting": {
+    "blocksVision": false,
+    "castsShadow": false
+  }
+}

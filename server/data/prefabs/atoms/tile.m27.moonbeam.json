@@ -1,0 +1,19 @@
+{
+  "atomId": "tile.m27.moonbeam",
+  "name": "天窗月光投影",
+  "category": "tile",
+  "worldW": 32.0,
+  "worldH": 32.0,
+  "visual": {
+    "asset": "/assets/tiles/prop_m27_skylight_moonbeam_decal.png",
+    "layer": "L0",
+    "pxPerM": 32
+  },
+  "physics": {
+    "shape": "none"
+  },
+  "lighting": {
+    "blocksVision": false,
+    "castsShadow": false
+  }
+}

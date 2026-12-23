@@ -1,0 +1,25 @@
+{
+  "atomId": "prop.m20.bakery_cnt",
+  "name": "面包服务柜台",
+  "category": "furniture",
+  "worldW": 10.8,
+  "worldH": 3.6,
+  "visual": {
+    "asset": "/assets/props/prop_m20_bakery_counter.png",
+    "layer": "L2",
+    "pxPerM": 64
+  },
+  "physics": {
+    "shape": "rect",
+    "heightClass": "low",
+    "blocksMove": true,
+    "blocksBullets": false,
+    "blocksBlast": false,
+    "w": 9.6,
+    "h": 2.6
+  },
+  "lighting": {
+    "blocksVision": false,
+    "castsShadow": false
+  }
+}

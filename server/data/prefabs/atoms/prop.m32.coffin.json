@@ -1,0 +1,25 @@
+{
+  "atomId": "prop.m32.coffin",
+  "name": "SCP-076暗岩石棺",
+  "category": "cover",
+  "worldW": 8.0,
+  "worldH": 4.2,
+  "visual": {
+    "asset": "/assets/props/prop_m32_stone_coffin_dais.png",
+    "layer": "L2",
+    "pxPerM": 64
+  },
+  "physics": {
+    "shape": "rect",
+    "heightClass": "low",
+    "blocksMove": true,
+    "blocksBullets": false,
+    "blocksBlast": false,
+    "w": 8.0,
+    "h": 4.2
+  },
+  "lighting": {
+    "blocksVision": false,
+    "castsShadow": false
+  }
+}

@@ -1,0 +1,30 @@
+{
+  "atomId": "wall.m03.timber_brick_window_240",
+  "name": "积雪砖木窗墙(2.4m)",
+  "category": "window",
+  "worldW": 2.4,
+  "worldH": 0.8,
+  "visual": {
+    "asset": "/assets/walls/wall_m03_timber_brick_window_240cm.png",
+    "layer": "L2",
+    "pxPerM": 64
+  },
+  "physics": {
+    "shape": "rect",
+    "heightClass": "glass",
+    "blocksMove": true,
+    "blocksBullets": false,
+    "blocksBlast": true,
+    "w": 2.4,
+    "h": 0.8
+  },
+  "lighting": {
+    "blocksVision": false,
+    "castsShadow": false,
+    "opacity": 0.25
+  },
+  "zones": [
+    "no_loot_spawn",
+    "no_trap_spawn"
+  ]
+}

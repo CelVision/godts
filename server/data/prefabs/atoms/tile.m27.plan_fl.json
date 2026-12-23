@@ -1,0 +1,19 @@
+{
+  "atomId": "tile.m27.plan_fl",
+  "name": "天象厅地毯",
+  "category": "tile",
+  "worldW": 26.0,
+  "worldH": 26.0,
+  "visual": {
+    "asset": "/assets/tiles/floor_m27_nw_planetarium.png",
+    "layer": "L0",
+    "pxPerM": 32
+  },
+  "physics": {
+    "shape": "none"
+  },
+  "lighting": {
+    "blocksVision": false,
+    "castsShadow": false
+  }
+}

@@ -1,0 +1,30 @@
+{
+  "atomId": "wall.m28.seg_470",
+  "name": "m28墙段(4.70m)",
+  "category": "wall",
+  "worldW": 4.7,
+  "worldH": 1.7,
+  "visual": {
+    "asset": "/assets/walls/wall_m28_fargo_striped_bulkhead.png",
+    "layer": "L2",
+    "pxPerM": 64
+  },
+  "physics": {
+    "shape": "rect",
+    "heightClass": "high",
+    "blocksMove": true,
+    "blocksBullets": true,
+    "blocksBlast": true,
+    "w": 4.7,
+    "h": 1.7
+  },
+  "lighting": {
+    "blocksVision": true,
+    "castsShadow": true,
+    "opacity": 1.0
+  },
+  "zones": [
+    "no_loot_spawn",
+    "no_trap_spawn"
+  ]
+}

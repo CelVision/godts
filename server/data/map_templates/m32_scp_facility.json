@@ -1,4 +1,5 @@
 {
+  "schemaVersion": 2,
   "templateId": "m32_scp_facility",
   "slotId": 32,
   "branchId": 0,
@@ -9,319 +10,501 @@
   "thumbnail": "location/32.jpg",
   "biomeId": "scifi_facility",
   "isIndoor": true,
-  "weatherExposure": 0.22,
+  "weatherExposure": 0.0,
   "flags": [
     "deepzone"
+  ],
+  "baseFloor": {
+    "asset": "/assets/terrains/m32_scp_sterile_corridor.png",
+    "tileMeters": 15,
+    "isFullMap": false
+  },
+  "buildings": [
+    {
+      "id": "cell_nw",
+      "buildingId": "bld.m32.cell_nwse",
+      "x": 2.6,
+      "y": 2.6,
+      "rotDeg": 0
+    },
+    {
+      "id": "cell_ne",
+      "buildingId": "bld.m32.cell_nesw",
+      "x": 53.1,
+      "y": 2.6,
+      "rotDeg": 0
+    },
+    {
+      "id": "cell_sw",
+      "buildingId": "bld.m32.cell_nesw",
+      "x": 2.6,
+      "y": 53.1,
+      "rotDeg": 180
+    },
+    {
+      "id": "cell_se",
+      "buildingId": "bld.m32.cell_nwse",
+      "x": 53.1,
+      "y": 53.1,
+      "rotDeg": 180
+    }
+  ],
+  "outdoorEntities": [
+    {
+      "id": "fl_nw",
+      "atomId": "tile.m32.fl_nw",
+      "x": 19.75,
+      "y": 19.75
+    },
+    {
+      "id": "fl_ne",
+      "atomId": "tile.m32.fl_ne",
+      "x": 70.25,
+      "y": 19.75
+    },
+    {
+      "id": "fl_sw",
+      "atomId": "tile.m32.fl_sw",
+      "x": 19.75,
+      "y": 70.25
+    },
+    {
+      "id": "fl_se",
+      "atomId": "tile.m32.fl_se",
+      "x": 70.25,
+      "y": 70.25
+    },
+    {
+      "id": "fl_ctrl",
+      "atomId": "tile.m32.fl_ctrl",
+      "x": 45.0,
+      "y": 45.0
+    },
+    {
+      "id": "acid_rim",
+      "atomId": "tile.m32.acid_rim",
+      "x": 19.0,
+      "y": 19.0
+    },
+    {
+      "id": "haz_ne",
+      "atomId": "tile.m32.hazard_ring",
+      "x": 70.25,
+      "y": 19.75
+    },
+    {
+      "id": "gr_n",
+      "atomId": "tile.m32.grate_h",
+      "x": 45.0,
+      "y": 14.0,
+      "rotDeg": 90
+    },
+    {
+      "id": "gr_s",
+      "atomId": "tile.m32.grate_h",
+      "x": 45.0,
+      "y": 76.0,
+      "rotDeg": 90
+    },
+    {
+      "id": "gr_w",
+      "atomId": "tile.m32.grate_h",
+      "x": 16.0,
+      "y": 45.0
+    },
+    {
+      "id": "gr_e",
+      "atomId": "tile.m32.grate_h",
+      "x": 74.0,
+      "y": 45.0
+    },
+    {
+      "id": "m32_sw_coffin",
+      "atomId": "prop.m32.coffin",
+      "x": 19.0,
+      "y": 67.1
+    },
+    {
+      "id": "nw_p1",
+      "atomId": "prop.m32.pillar",
+      "x": 9.5,
+      "y": 9.5
+    },
+    {
+      "id": "nw_p2",
+      "atomId": "prop.m32.pillar",
+      "x": 27.6,
+      "y": 27.6
+    },
+    {
+      "id": "ne_p1",
+      "atomId": "prop.m32.pillar",
+      "x": 64.0,
+      "y": 14.0
+    },
+    {
+      "id": "ne_p2",
+      "atomId": "prop.m32.pillar",
+      "x": 76.0,
+      "y": 25.0
+    },
+    {
+      "id": "sw_p1",
+      "atomId": "prop.m32.pillar",
+      "x": 10.0,
+      "y": 61.0
+    },
+    {
+      "id": "sw_p2",
+      "atomId": "prop.m32.pillar",
+      "x": 28.0,
+      "y": 79.0
+    },
+    {
+      "id": "se_p1",
+      "atomId": "prop.m32.pillar",
+      "x": 62.5,
+      "y": 64.0
+    },
+    {
+      "id": "se_p2",
+      "atomId": "prop.m32.pillar",
+      "x": 78.5,
+      "y": 76.0
+    },
+    {
+      "id": "se_b1",
+      "atomId": "prop.m32.bench",
+      "x": 65.5,
+      "y": 73.0
+    },
+    {
+      "id": "se_b2",
+      "atomId": "prop.m32.bench",
+      "x": 75.5,
+      "y": 73.0
+    },
+    {
+      "id": "mt_nw",
+      "atomId": "prop.m32.mon_tbl",
+      "x": 10.5,
+      "y": 22.0,
+      "rotDeg": 90
+    },
+    {
+      "id": "mt_ne",
+      "atomId": "prop.m32.mon_tbl",
+      "x": 62.0,
+      "y": 25.0
+    },
+    {
+      "id": "mt_sw",
+      "atomId": "prop.m32.mon_tbl",
+      "x": 26.5,
+      "y": 62.5
+    },
+    {
+      "id": "mt_se",
+      "atomId": "prop.m32.mon_tbl",
+      "x": 75.0,
+      "y": 62.5
+    },
+    {
+      "id": "ctrl_s",
+      "atomId": "prop.m32.ctrl_desk",
+      "x": 45.8,
+      "y": 51.6,
+      "rotDeg": 180
+    },
+    {
+      "id": "dc_nw",
+      "atomId": "prop.m32.decon_curtain",
+      "x": 32.6,
+      "y": 21.75
+    },
+    {
+      "id": "dc_ne",
+      "atomId": "prop.m32.decon_curtain",
+      "x": 57.4,
+      "y": 21.75
+    },
+    {
+      "id": "dc_sw",
+      "atomId": "prop.m32.decon_curtain",
+      "x": 32.6,
+      "y": 68.25
+    },
+    {
+      "id": "dc_se",
+      "atomId": "prop.m32.decon_curtain",
+      "x": 57.4,
+      "y": 68.25
+    }
+  ],
+  "zoneRegions": [
+    {
+      "id": "tp_ctrl_safe",
+      "shape": "circle",
+      "cx": 45.0,
+      "cy": 45.0,
+      "r": 6.0,
+      "tags": [
+        "player_tp_safe",
+        "no_trap_spawn"
+      ]
+    },
+    {
+      "id": "tp_corr_n",
+      "shape": "rect",
+      "x": 39.5,
+      "y": 4.0,
+      "w": 11.0,
+      "h": 30.0,
+      "tags": [
+        "player_tp_safe",
+        "no_trap_spawn"
+      ]
+    },
+    {
+      "id": "tp_corr_s",
+      "shape": "rect",
+      "x": 39.5,
+      "y": 56.0,
+      "w": 11.0,
+      "h": 30.0,
+      "tags": [
+        "player_tp_safe",
+        "no_trap_spawn"
+      ]
+    },
+    {
+      "id": "tp_corr_w",
+      "shape": "rect",
+      "x": 4.0,
+      "y": 39.5,
+      "w": 30.0,
+      "h": 11.0,
+      "tags": [
+        "player_tp_safe",
+        "no_trap_spawn"
+      ]
+    },
+    {
+      "id": "tp_corr_e",
+      "shape": "rect",
+      "x": 56.0,
+      "y": 39.5,
+      "w": 30.0,
+      "h": 11.0,
+      "tags": [
+        "player_tp_safe",
+        "no_trap_spawn"
+      ]
+    },
+    {
+      "id": "m32_acid_pit_zone",
+      "shape": "rect",
+      "x": 13.0,
+      "y": 13.0,
+      "w": 12.0,
+      "h": 12.0,
+      "tags": [
+        "water_deep",
+        "no_loot_spawn",
+        "no_trap_spawn",
+        "npc_forbidden",
+        "no_player_tp"
+      ]
+    }
   ],
   "spatial": {
     "width": 90,
     "height": 90,
     "landmarks": [
       {
-        "name": "SCP研究设施中心",
+        "name": "中央八角主控室",
         "kind": "zone_center",
         "x": 45,
         "y": 45
+      },
+      {
+        "name": "SCP-682 翠酸收容舱",
+        "kind": "containment_nw",
+        "x": 19,
+        "y": 19
+      },
+      {
+        "name": "SCP-173 警戒混凝土舱",
+        "kind": "containment_ne",
+        "x": 70,
+        "y": 19
+      },
+      {
+        "name": "SCP-076 暗岩石棺舱",
+        "kind": "containment_sw",
+        "x": 19,
+        "y": 70
+      },
+      {
+        "name": "SCP-958 无菌白瓷舱",
+        "kind": "containment_se",
+        "x": 70,
+        "y": 70
+      }
+    ],
+    "terrainZones": [
+      {
+        "id": "m32_acid_pit",
+        "kind": "water_deep",
+        "style": "pool",
+        "x": 13.0,
+        "y": 13.0,
+        "w": 12.0,
+        "h": 12.0
       }
     ],
     "chestPoints": [
       {
-        "x": 22,
-        "y": 22
-      },
-      {
-        "x": 68,
-        "y": 68
-      }
-    ],
-    "obstacles": [
-      {
-        "id": "m32_bay_nw_n",
-        "kind": "wall",
-        "style": "scifi_bulkhead",
         "x": 11,
-        "y": 11,
-        "w": 16,
-        "h": 1.1
+        "y": 29
       },
       {
-        "id": "m32_bay_nw_sw",
-        "kind": "wall",
-        "style": "scifi_bulkhead",
-        "x": 11,
-        "y": 23.9,
-        "w": 6.1,
-        "h": 1.1
+        "x": 28,
+        "y": 11
       },
       {
-        "id": "m32_bay_nw_se",
-        "kind": "wall",
-        "style": "scifi_bulkhead",
-        "x": 20.9,
-        "y": 23.9,
-        "w": 6.1,
-        "h": 1.1
-      },
-      {
-        "id": "m32_bay_nw_w",
-        "kind": "wall",
-        "style": "scifi_bulkhead",
-        "x": 11,
-        "y": 12.1,
-        "w": 1.1,
-        "h": 11.8
-      },
-      {
-        "id": "m32_bay_nw_en",
-        "kind": "wall",
-        "style": "scifi_bulkhead",
-        "x": 25.9,
-        "y": 12.1,
-        "w": 1.1,
-        "h": 4
-      },
-      {
-        "id": "m32_bay_nw_es",
-        "kind": "wall",
-        "style": "scifi_bulkhead",
-        "x": 25.9,
-        "y": 19.9,
-        "w": 1.1,
-        "h": 4
-      },
-      {
-        "id": "m32_bay_nw_c1",
-        "kind": "cover",
-        "style": "scifi_unit",
-        "x": 15,
-        "y": 16,
-        "w": 3,
-        "h": 2.4
-      },
-      {
-        "id": "m32_bay_se_nw",
-        "kind": "wall",
-        "style": "scifi_bulkhead",
-        "x": 63,
-        "y": 63,
-        "w": 6.1,
-        "h": 1.1
-      },
-      {
-        "id": "m32_bay_se_ne",
-        "kind": "wall",
-        "style": "scifi_bulkhead",
-        "x": 72.9,
-        "y": 63,
-        "w": 6.1,
-        "h": 1.1
-      },
-      {
-        "id": "m32_bay_se_s",
-        "kind": "wall",
-        "style": "scifi_bulkhead",
-        "x": 63,
-        "y": 75.9,
-        "w": 16,
-        "h": 1.1
-      },
-      {
-        "id": "m32_bay_se_wn",
-        "kind": "wall",
-        "style": "scifi_bulkhead",
-        "x": 63,
-        "y": 64.1,
-        "w": 1.1,
-        "h": 4
-      },
-      {
-        "id": "m32_bay_se_ws",
-        "kind": "wall",
-        "style": "scifi_bulkhead",
-        "x": 63,
-        "y": 71.9,
-        "w": 1.1,
-        "h": 4
-      },
-      {
-        "id": "m32_bay_se_e",
-        "kind": "wall",
-        "style": "scifi_bulkhead",
-        "x": 77.9,
-        "y": 64.1,
-        "w": 1.1,
-        "h": 11.8
-      },
-      {
-        "id": "m32_bay_se_c1",
-        "kind": "cover",
-        "style": "scifi_unit",
-        "x": 71,
-        "y": 69,
-        "w": 3,
-        "h": 2.4
-      },
-      {
-        "id": "m32_ne_bulk_h",
-        "kind": "wall",
-        "style": "scifi_bulkhead",
         "x": 62,
-        "y": 14,
-        "w": 13,
-        "h": 1.1
+        "y": 29
       },
       {
-        "id": "m32_ne_bulk_v",
-        "kind": "wall",
-        "style": "scifi_bulkhead",
-        "x": 74,
-        "y": 15.1,
-        "w": 1.1,
-        "h": 10
+        "x": 79,
+        "y": 11
       },
       {
-        "id": "m32_ne_rack",
-        "kind": "cover",
-        "style": "scifi_unit",
-        "x": 65,
-        "y": 20,
-        "w": 3.2,
-        "h": 2.6
-      },
-      {
-        "id": "m32_sw_bulk_h",
-        "kind": "wall",
-        "style": "scifi_bulkhead",
-        "x": 14,
-        "y": 74,
-        "w": 13,
-        "h": 1.1
-      },
-      {
-        "id": "m32_sw_bulk_v",
-        "kind": "wall",
-        "style": "scifi_bulkhead",
-        "x": 14,
-        "y": 63,
-        "w": 1.1,
-        "h": 11
-      },
-      {
-        "id": "m32_sw_rack",
-        "kind": "cover",
-        "style": "scifi_unit",
-        "x": 21,
-        "y": 66,
-        "w": 3.2,
-        "h": 2.6
-      }
-    ],
-    "bushes": [
-      {
-        "id": "m32_bush_n",
-        "kind": "bush",
-        "x": 42,
-        "y": 13,
-        "w": 6,
-        "h": 4.2
-      },
-      {
-        "id": "m32_bush_s",
-        "kind": "bush",
-        "x": 42,
-        "y": 72.8,
-        "w": 6,
-        "h": 4.2
-      },
-      {
-        "id": "m32_bush_w",
-        "kind": "bush",
-        "x": 12,
-        "y": 42.5,
-        "w": 4.2,
-        "h": 6
-      },
-      {
-        "id": "m32_bush_e",
-        "kind": "bush",
-        "x": 73.8,
-        "y": 42.5,
-        "w": 4.2,
-        "h": 6
-      },
-      {
-        "id": "m32_bush_mid1",
-        "kind": "bush",
-        "x": 29,
-        "y": 29,
-        "w": 4.2,
-        "h": 4.2
-      },
-      {
-        "id": "m32_bush_mid2",
-        "kind": "bush",
-        "x": 57,
-        "y": 57,
-        "w": 4.2,
-        "h": 4.2
-      }
-    ],
-    "scenery": [
-      {
-        "id": "m32_corr_ns",
-        "kind": "floor_metal",
-        "style": "corridor",
-        "x": 41,
-        "y": 6,
-        "w": 8,
-        "h": 78
-      },
-      {
-        "id": "m32_corr_ew",
-        "kind": "floor_metal",
-        "style": "corridor",
-        "x": 6,
-        "y": 41,
-        "w": 78,
-        "h": 8
-      },
-      {
-        "id": "m32_helipad",
-        "kind": "helipad",
-        "style": "tech",
-        "label": "战术起降坪",
-        "x": 36,
-        "y": 36,
-        "w": 18,
-        "h": 18
-      },
-      {
-        "id": "m32_bay_nw_floor",
-        "kind": "floor_metal",
-        "style": "lab",
-        "label": "控制舱室",
         "x": 11,
-        "y": 11,
-        "w": 16,
-        "h": 14
+        "y": 79
       },
       {
-        "id": "m32_bay_se_floor",
-        "kind": "floor_metal",
-        "style": "containment",
-        "label": "收容区段",
-        "x": 63,
-        "y": 63,
-        "w": 16,
-        "h": 14
+        "x": 28,
+        "y": 60
+      },
+      {
+        "x": 62,
+        "y": 79
+      },
+      {
+        "x": 79,
+        "y": 60
       }
-    ]
+    ],
+    "obstacles": [],
+    "bushes": [],
+    "scenery": []
   },
+  "devices": [
+    {
+      "id": "m32_door_nw",
+      "deviceKind": "prop_m32_scp_blast_door",
+      "prefabId": "prop.m32.scp_blast_door",
+      "x": 34.6,
+      "y": 17.5,
+      "w": 2.3,
+      "h": 8.5,
+      "interactRadiusM": 3.2
+    },
+    {
+      "id": "m32_door_ne",
+      "deviceKind": "prop_m32_scp_blast_door",
+      "prefabId": "prop.m32.scp_blast_door",
+      "x": 53.1,
+      "y": 17.5,
+      "w": 2.3,
+      "h": 8.5,
+      "interactRadiusM": 3.2
+    },
+    {
+      "id": "m32_door_sw",
+      "deviceKind": "prop_m32_scp_blast_door",
+      "prefabId": "prop.m32.scp_blast_door",
+      "x": 34.6,
+      "y": 64.0,
+      "w": 2.3,
+      "h": 8.5,
+      "interactRadiusM": 3.2
+    },
+    {
+      "id": "m32_door_se",
+      "deviceKind": "prop_m32_scp_blast_door",
+      "prefabId": "prop.m32.scp_blast_door",
+      "x": 53.1,
+      "y": 64.0,
+      "w": 2.3,
+      "h": 8.5,
+      "interactRadiusM": 3.2
+    },
+    {
+      "id": "m32_breach_button",
+      "deviceKind": "landmark_m32_breach_master_button",
+      "prefabId": "landmark.m32.breach_master_button",
+      "x": 41.2,
+      "y": 36.8,
+      "w": 7.6,
+      "h": 3.2,
+      "interactRadiusM": 3.0
+    },
+    {
+      "id": "m32_scp294_host",
+      "deviceKind": "landmark_m32_scp294_main_machine",
+      "prefabId": "landmark.m32.scp294_main_machine",
+      "x": 37.6,
+      "y": 49.4,
+      "w": 3.0,
+      "h": 2.4,
+      "interactRadiusM": 2.6
+    }
+  ],
+  "containers": [
+    {
+      "instanceId": "m32_ctr_1",
+      "containerId": "m32_scp_cell_vault_locker",
+      "x": 10.5,
+      "y": 29.0,
+      "capacityOverride": 6
+    },
+    {
+      "instanceId": "m32_ctr_2",
+      "containerId": "m32_scp_cell_vault_locker",
+      "x": 79.0,
+      "y": 11.0,
+      "capacityOverride": 6
+    },
+    {
+      "instanceId": "m32_ctr_3",
+      "containerId": "m32_scp_cell_vault_locker",
+      "x": 11.0,
+      "y": 79.0,
+      "capacityOverride": 6
+    },
+    {
+      "instanceId": "m32_ctr_4",
+      "containerId": "m32_scp_cell_vault_locker",
+      "x": 79.0,
+      "y": 60.0,
+      "capacityOverride": 6
+    },
+    {
+      "instanceId": "m32_ctr_5",
+      "containerId": "m32_scp294_dispenser_bar",
+      "x": 39.5,
+      "y": 48.0,
+      "capacityOverride": 4
+    }
+  ],
   "itemSpawns": [
     {
       "areaStage": 0,
       "count": 1,
-      "spawnTier": "chest",
+      "spawnTier": "ground_hidden",
       "item": {
         "templateId": "itm_fy_02b82330"
       }

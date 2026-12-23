@@ -1,0 +1,79 @@
+{
+  "roomId": "room.m01.se_ruin_outpost_main",
+  "name": "石质废墟哨站主室",
+  "gridW": 20.0,
+  "gridH": 18.0,
+  "parts": [
+    {
+      "id": "w_00",
+      "atomId": "wall.m01.seg_1280",
+      "x": 13.0,
+      "y": 0.6,
+      "rotDeg": 0.0
+    },
+    {
+      "id": "w_01",
+      "atomId": "wall.m01.seg_1680",
+      "x": 19.4,
+      "y": 9.0,
+      "rotDeg": 90.0
+    },
+    {
+      "id": "w_02",
+      "atomId": "wall.m01.seg_1880",
+      "x": 10.0,
+      "y": 17.4,
+      "rotDeg": 180.0
+    },
+    {
+      "id": "w_03",
+      "atomId": "wall.m01.seg_1080",
+      "x": 0.6,
+      "y": 12.0,
+      "rotDeg": -90.0
+    },
+    {
+      "id": "w_04",
+      "atomId": "wall.m01.seg_204",
+      "x": 1.322,
+      "y": 5.878,
+      "rotDeg": -45.0
+    },
+    {
+      "id": "w_05",
+      "atomId": "wall.m01.seg_204",
+      "x": 5.878,
+      "y": 1.322,
+      "rotDeg": -45.0
+    }
+  ],
+  "interiorZone": {
+    "id": "inside",
+    "shape": "polygon",
+    "points": [
+      {
+        "x": 6.6,
+        "y": 0.6
+      },
+      {
+        "x": 19.4,
+        "y": 0.6
+      },
+      {
+        "x": 19.4,
+        "y": 17.4
+      },
+      {
+        "x": 0.6,
+        "y": 17.4
+      },
+      {
+        "x": 0.6,
+        "y": 6.6
+      }
+    ],
+    "tags": [
+      "indoor_shelter"
+    ]
+  }
+}

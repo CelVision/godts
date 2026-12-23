@@ -1,0 +1,25 @@
+{
+  "atomId": "prop.m17.coil_dec",
+  "name": "高压线圈塔",
+  "category": "cover",
+  "worldW": 5.4,
+  "worldH": 5.4,
+  "visual": {
+    "asset": "/assets/containers/container_m17_hv_coil_rack.png",
+    "layer": "L2",
+    "pxPerM": 64
+  },
+  "physics": {
+    "shape": "rect",
+    "heightClass": "high",
+    "blocksMove": true,
+    "blocksBullets": true,
+    "blocksBlast": true,
+    "w": 3.4,
+    "h": 3.4
+  },
+  "lighting": {
+    "blocksVision": true,
+    "castsShadow": true
+  }
+}

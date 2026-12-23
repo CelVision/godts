@@ -1,0 +1,25 @@
+{
+  "atomId": "prop.m33.wreck",
+  "name": "残骸掩体",
+  "category": "cover",
+  "worldW": 7.8,
+  "worldH": 5.4,
+  "visual": {
+    "asset": "/assets/props/prop_m33_ruined_steel_beam_cover.png",
+    "layer": "L2",
+    "pxPerM": 64
+  },
+  "physics": {
+    "shape": "rect",
+    "heightClass": "low",
+    "blocksMove": true,
+    "blocksBullets": false,
+    "blocksBlast": false,
+    "w": 5.6,
+    "h": 3.8
+  },
+  "lighting": {
+    "blocksVision": false,
+    "castsShadow": false
+  }
+}

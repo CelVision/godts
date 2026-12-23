@@ -1,0 +1,25 @@
+{
+  "atomId": "prop.m11.briefing_tbl",
+  "name": "会议长桌组",
+  "category": "furniture",
+  "worldW": 11.2,
+  "worldH": 5.4,
+  "visual": {
+    "asset": "/assets/props/prop_m11_briefing_table.png",
+    "layer": "L2",
+    "pxPerM": 64
+  },
+  "physics": {
+    "shape": "rect",
+    "heightClass": "low",
+    "blocksMove": true,
+    "blocksBullets": false,
+    "blocksBlast": false,
+    "w": 9.6,
+    "h": 3.8
+  },
+  "lighting": {
+    "blocksVision": false,
+    "castsShadow": false
+  }
+}

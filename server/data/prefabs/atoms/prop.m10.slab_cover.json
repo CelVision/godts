@@ -1,0 +1,25 @@
+{
+  "atomId": "prop.m10.slab_cover",
+  "name": "重压玄武岩掩体",
+  "category": "cover",
+  "worldW": 6.0,
+  "worldH": 3.0,
+  "visual": {
+    "asset": "/assets/walls/prop_m10_basalt_slab_cover.png",
+    "layer": "L2",
+    "pxPerM": 64
+  },
+  "physics": {
+    "shape": "rect",
+    "heightClass": "low",
+    "blocksMove": true,
+    "blocksBullets": false,
+    "blocksBlast": false,
+    "w": 4.8,
+    "h": 2.4
+  },
+  "lighting": {
+    "blocksVision": false,
+    "castsShadow": false
+  }
+}

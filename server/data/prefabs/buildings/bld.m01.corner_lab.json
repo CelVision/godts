@@ -1,0 +1,20 @@
+{
+  "buildingId": "bld.m01.corner_lab",
+  "name": "基地斜角实验舱",
+  "worldW": 20.0,
+  "worldH": 18.0,
+  "rooms": [
+    {
+      "id": "main",
+      "roomId": "room.m01.corner_lab_main",
+      "x": 0.0,
+      "y": 0.0,
+      "rotDeg": 0
+    }
+  ],
+  "buildingSkin": {
+    "enabled": true,
+    "asset": "/assets/building_skins/bld_m01_corner_lab.png",
+    "iouScore": 0.9201
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "atomId": "tile.m28.conduit",
+  "name": "中央能量管线阵",
+  "category": "tile",
+  "worldW": 30.0,
+  "worldH": 30.0,
+  "visual": {
+    "asset": "/assets/tiles/prop_m28_energy_conduit_decal.png",
+    "layer": "L0",
+    "pxPerM": 32
+  },
+  "physics": {
+    "shape": "none"
+  },
+  "lighting": {
+    "blocksVision": false,
+    "castsShadow": false
+  }
+}

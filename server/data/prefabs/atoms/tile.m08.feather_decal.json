@@ -1,0 +1,19 @@
+{
+  "atomId": "tile.m08.feather_decal",
+  "name": "白羽花瓣贴花",
+  "category": "tile",
+  "worldW": 7.2,
+  "worldH": 7.2,
+  "visual": {
+    "asset": "/assets/tiles/prop_m08_feather_petal_decal.png",
+    "layer": "L0",
+    "pxPerM": 32
+  },
+  "physics": {
+    "shape": "none"
+  },
+  "lighting": {
+    "blocksVision": false,
+    "castsShadow": false
+  }
+}

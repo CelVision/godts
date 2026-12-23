@@ -1,0 +1,30 @@
+{
+  "atomId": "wall.m25.fairy_cottage_corner",
+  "name": "妖精小屋转角",
+  "category": "wall",
+  "worldW": 0.6,
+  "worldH": 0.6,
+  "visual": {
+    "asset": "/assets/walls/wall_m25_fairy_cottage_corner.png",
+    "layer": "L2",
+    "pxPerM": 64
+  },
+  "physics": {
+    "shape": "rect",
+    "heightClass": "high",
+    "blocksMove": true,
+    "blocksBullets": true,
+    "blocksBlast": true,
+    "w": 0.6,
+    "h": 0.6
+  },
+  "lighting": {
+    "blocksVision": true,
+    "castsShadow": true,
+    "opacity": 1.0
+  },
+  "zones": [
+    "no_loot_spawn",
+    "no_trap_spawn"
+  ]
+}

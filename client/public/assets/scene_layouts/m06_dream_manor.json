@@ -1,0 +1,519 @@
+{
+  "templateId": "m06_dream_manor",
+  "slotId": 6,
+  "items": [
+    {
+      "url": "/assets/tiles/floor_m06_corner_wing.png",
+      "layer": "floor",
+      "cx": 17.0,
+      "cy": 17.0,
+      "w": 22.0,
+      "h": 22.0,
+      "rotDeg": 0.0
+    },
+    {
+      "url": "/assets/tiles/floor_m06_corner_wing.png",
+      "layer": "floor",
+      "cx": 73.0,
+      "cy": 17.0,
+      "w": 22.0,
+      "h": 22.0,
+      "rotDeg": 90.0
+    },
+    {
+      "url": "/assets/tiles/floor_m06_corner_wing.png",
+      "layer": "floor",
+      "cx": 73.0,
+      "cy": 73.0,
+      "w": 22.0,
+      "h": 22.0,
+      "rotDeg": 180.0
+    },
+    {
+      "url": "/assets/tiles/floor_m06_corner_wing.png",
+      "layer": "floor",
+      "cx": 17.0,
+      "cy": 73.0,
+      "w": 22.0,
+      "h": 22.0,
+      "rotDeg": 270.0
+    },
+    {
+      "url": "/assets/tiles/floor_m06_corridor_strip.png",
+      "layer": "floor",
+      "cx": 30.5,
+      "cy": 30.5,
+      "w": 16.5,
+      "h": 5.6,
+      "rotDeg": 45.0
+    },
+    {
+      "url": "/assets/tiles/floor_m06_corridor_strip.png",
+      "layer": "floor",
+      "cx": 59.5,
+      "cy": 30.5,
+      "w": 16.5,
+      "h": 5.6,
+      "rotDeg": 315.0
+    },
+    {
+      "url": "/assets/tiles/floor_m06_corridor_strip.png",
+      "layer": "floor",
+      "cx": 30.5,
+      "cy": 59.5,
+      "w": 16.5,
+      "h": 5.6,
+      "rotDeg": 315.0
+    },
+    {
+      "url": "/assets/tiles/floor_m06_corridor_strip.png",
+      "layer": "floor",
+      "cx": 59.5,
+      "cy": 59.5,
+      "w": 16.5,
+      "h": 5.6,
+      "rotDeg": 45.0
+    },
+    {
+      "url": "/assets/tiles/landmark_m06_dream_mosaic_plaza.png",
+      "layer": "floor",
+      "cx": 45.0,
+      "cy": 45.0,
+      "w": 24.0,
+      "h": 24.0,
+      "rotDeg": 0.0
+    },
+    {
+      "url": "/assets/tiles/scenery_m06_crimson_runner_rug.png",
+      "layer": "floor",
+      "cx": 73.0,
+      "cy": 17.0,
+      "w": 12.5,
+      "h": 4.6,
+      "rotDeg": 315.0
+    },
+    {
+      "url": "/assets/tiles/prop_m06_broken_tiles_rubble.png",
+      "layer": "floor",
+      "cx": 70.8,
+      "cy": 73.5,
+      "w": 7.6,
+      "h": 7.6,
+      "rotDeg": 12.0
+    },
+    {
+      "url": "/assets/building_skins/bld_m06_corner_wing.png",
+      "layer": "prop",
+      "cx": 17.0,
+      "cy": 17.0,
+      "w": 22.0,
+      "h": 22.0,
+      "rotDeg": 0.0
+    },
+    {
+      "url": "/assets/building_skins/bld_m06_corner_wing.png",
+      "layer": "prop",
+      "cx": 73.0,
+      "cy": 17.0,
+      "w": 22.0,
+      "h": 22.0,
+      "rotDeg": 90.0
+    },
+    {
+      "url": "/assets/building_skins/bld_m06_corner_wing.png",
+      "layer": "prop",
+      "cx": 73.0,
+      "cy": 73.0,
+      "w": 22.0,
+      "h": 22.0,
+      "rotDeg": 180.0
+    },
+    {
+      "url": "/assets/building_skins/bld_m06_corner_wing.png",
+      "layer": "prop",
+      "cx": 17.0,
+      "cy": 73.0,
+      "w": 22.0,
+      "h": 22.0,
+      "rotDeg": 270.0
+    },
+    {
+      "url": "/assets/props/prop_m06_manor_table_set.png",
+      "layer": "prop",
+      "cx": 70.2,
+      "cy": 19.6,
+      "w": 5.0,
+      "h": 3.0,
+      "rotDeg": 315.0
+    },
+    {
+      "url": "/assets/props/prop_m06_manor_table_set.png",
+      "layer": "prop",
+      "cx": 77.2,
+      "cy": 69.2,
+      "w": 5.0,
+      "h": 3.0,
+      "rotDeg": 45.0
+    },
+    {
+      "url": "/assets/props/landmark_m06_yuuka_parasol_seat.png",
+      "layer": "prop",
+      "cx": 14.5,
+      "cy": 72.5,
+      "w": 6.8,
+      "h": 6.8,
+      "rotDeg": 0.0
+    },
+    {
+      "url": "/assets/props/prop_m06_wooden_crate_planter.png",
+      "layer": "prop",
+      "cx": 12.2,
+      "cy": 79.0,
+      "w": 3.0,
+      "h": 3.0,
+      "rotDeg": 0.0
+    },
+    {
+      "url": "/assets/props/prop_m06_wooden_crate_planter.png",
+      "layer": "prop",
+      "cx": 20.5,
+      "cy": 11.2,
+      "w": 3.0,
+      "h": 3.0,
+      "rotDeg": 0.0
+    },
+    {
+      "url": "/assets/devices/landmark_m06_wrought_iron_gate.png",
+      "layer": "prop",
+      "cx": 45.0,
+      "cy": 81.5,
+      "w": 5.8,
+      "h": 2.0,
+      "rotDeg": 0.0
+    },
+    {
+      "url": "/assets/devices/prop_m06_youkai_ward_node.png",
+      "layer": "prop",
+      "cx": 45.0,
+      "cy": 29.2,
+      "w": 2.8,
+      "h": 2.8,
+      "rotDeg": 0.0
+    },
+    {
+      "url": "/assets/devices/prop_m06_youkai_ward_node.png",
+      "layer": "prop",
+      "cx": 45.0,
+      "cy": 60.8,
+      "w": 2.8,
+      "h": 2.8,
+      "rotDeg": 0.0
+    },
+    {
+      "url": "/assets/devices/prop_m06_youkai_ward_node.png",
+      "layer": "prop",
+      "cx": 30.5,
+      "cy": 30.5,
+      "w": 2.8,
+      "h": 2.8,
+      "rotDeg": 0.0
+    },
+    {
+      "url": "/assets/devices/prop_m06_youkai_ward_node.png",
+      "layer": "prop",
+      "cx": 59.5,
+      "cy": 30.5,
+      "w": 2.8,
+      "h": 2.8,
+      "rotDeg": 0.0
+    },
+    {
+      "url": "/assets/devices/prop_m06_youkai_ward_node.png",
+      "layer": "prop",
+      "cx": 30.5,
+      "cy": 59.5,
+      "w": 2.8,
+      "h": 2.8,
+      "rotDeg": 0.0
+    },
+    {
+      "url": "/assets/devices/prop_m06_youkai_ward_node.png",
+      "layer": "prop",
+      "cx": 59.5,
+      "cy": 59.5,
+      "w": 2.8,
+      "h": 2.8,
+      "rotDeg": 0.0
+    },
+    {
+      "url": "/assets/walls/prop_m06_mossy_garden_wall.png",
+      "layer": "prop",
+      "cx": 27.5,
+      "cy": 40.2,
+      "w": 7.2,
+      "h": 1.4,
+      "rotDeg": 0.0
+    },
+    {
+      "url": "/assets/walls/prop_m06_mossy_garden_wall.png",
+      "layer": "prop",
+      "cx": 62.5,
+      "cy": 49.8,
+      "w": 7.2,
+      "h": 1.4,
+      "rotDeg": 0.0
+    },
+    {
+      "url": "/assets/walls/prop_m06_mossy_garden_wall.png",
+      "layer": "prop",
+      "cx": 38.5,
+      "cy": 21.5,
+      "w": 7.2,
+      "h": 1.4,
+      "rotDeg": 90.0
+    },
+    {
+      "url": "/assets/walls/prop_m06_mossy_garden_wall.png",
+      "layer": "prop",
+      "cx": 51.5,
+      "cy": 68.5,
+      "w": 7.2,
+      "h": 1.4,
+      "rotDeg": 90.0
+    },
+    {
+      "url": "/assets/walls/prop_m06_mossy_garden_wall.png",
+      "layer": "prop",
+      "cx": 33.8,
+      "cy": 24.5,
+      "w": 7.2,
+      "h": 1.4,
+      "rotDeg": 45.0
+    },
+    {
+      "url": "/assets/walls/prop_m06_mossy_garden_wall.png",
+      "layer": "prop",
+      "cx": 56.2,
+      "cy": 24.5,
+      "w": 7.2,
+      "h": 1.4,
+      "rotDeg": 315.0
+    },
+    {
+      "url": "/assets/walls/prop_m06_mossy_garden_wall.png",
+      "layer": "prop",
+      "cx": 33.8,
+      "cy": 65.5,
+      "w": 7.2,
+      "h": 1.4,
+      "rotDeg": 315.0
+    },
+    {
+      "url": "/assets/walls/prop_m06_mossy_garden_wall.png",
+      "layer": "prop",
+      "cx": 56.2,
+      "cy": 65.5,
+      "w": 7.2,
+      "h": 1.4,
+      "rotDeg": 45.0
+    },
+    {
+      "url": "/assets/props/prop_m06_wooden_crate_planter.png",
+      "layer": "prop",
+      "cx": 35.5,
+      "cy": 16.0,
+      "w": 3.0,
+      "h": 3.0,
+      "rotDeg": 0.0
+    },
+    {
+      "url": "/assets/props/prop_m06_wooden_crate_planter.png",
+      "layer": "prop",
+      "cx": 54.5,
+      "cy": 16.0,
+      "w": 3.0,
+      "h": 3.0,
+      "rotDeg": 0.0
+    },
+    {
+      "url": "/assets/props/prop_m06_wooden_crate_planter.png",
+      "layer": "prop",
+      "cx": 16.5,
+      "cy": 41.0,
+      "w": 3.0,
+      "h": 3.0,
+      "rotDeg": 0.0
+    },
+    {
+      "url": "/assets/props/prop_m06_wooden_crate_planter.png",
+      "layer": "prop",
+      "cx": 73.5,
+      "cy": 49.0,
+      "w": 3.0,
+      "h": 3.0,
+      "rotDeg": 0.0
+    },
+    {
+      "url": "/assets/props/prop_m06_sunflower_bush_v1.png",
+      "layer": "bush",
+      "cx": 33.0,
+      "cy": 10.5,
+      "w": 5.2,
+      "h": 4.7,
+      "rotDeg": 0.0
+    },
+    {
+      "url": "/assets/props/prop_m06_sunflower_bush_v2.png",
+      "layer": "bush",
+      "cx": 38.0,
+      "cy": 9.0,
+      "w": 4.4,
+      "h": 4.0,
+      "rotDeg": 20.0
+    },
+    {
+      "url": "/assets/props/prop_m06_sunflower_bush_v2.png",
+      "layer": "bush",
+      "cx": 57.0,
+      "cy": 10.5,
+      "w": 5.2,
+      "h": 4.7,
+      "rotDeg": 345.0
+    },
+    {
+      "url": "/assets/props/prop_m06_sunflower_bush_v3.png",
+      "layer": "bush",
+      "cx": 52.0,
+      "cy": 9.2,
+      "w": 4.4,
+      "h": 4.0,
+      "rotDeg": 12.0
+    },
+    {
+      "url": "/assets/props/prop_m06_sunflower_bush_v3.png",
+      "layer": "bush",
+      "cx": 39.2,
+      "cy": 15.8,
+      "w": 5.2,
+      "h": 4.7,
+      "rotDeg": 30.0
+    },
+    {
+      "url": "/assets/props/prop_m06_sunflower_bush_v1.png",
+      "layer": "bush",
+      "cx": 50.8,
+      "cy": 15.8,
+      "w": 4.4,
+      "h": 4.0,
+      "rotDeg": 335.0
+    },
+    {
+      "url": "/assets/props/prop_m06_sunflower_bush_v1.png",
+      "layer": "bush",
+      "cx": 10.5,
+      "cy": 33.8,
+      "w": 5.2,
+      "h": 4.7,
+      "rotDeg": 15.0
+    },
+    {
+      "url": "/assets/props/prop_m06_sunflower_bush_v2.png",
+      "layer": "bush",
+      "cx": 17.5,
+      "cy": 34.5,
+      "w": 4.4,
+      "h": 4.0,
+      "rotDeg": 342.0
+    },
+    {
+      "url": "/assets/props/prop_m06_sunflower_bush_v2.png",
+      "layer": "bush",
+      "cx": 10.5,
+      "cy": 55.8,
+      "w": 5.2,
+      "h": 4.7,
+      "rotDeg": 350.0
+    },
+    {
+      "url": "/assets/props/prop_m06_sunflower_bush_v3.png",
+      "layer": "bush",
+      "cx": 17.5,
+      "cy": 55.2,
+      "w": 4.4,
+      "h": 4.0,
+      "rotDeg": 22.0
+    },
+    {
+      "url": "/assets/props/prop_m06_sunflower_bush_v3.png",
+      "layer": "bush",
+      "cx": 79.5,
+      "cy": 34.0,
+      "w": 5.2,
+      "h": 4.7,
+      "rotDeg": 340.0
+    },
+    {
+      "url": "/assets/props/prop_m06_sunflower_bush_v1.png",
+      "layer": "bush",
+      "cx": 72.5,
+      "cy": 34.8,
+      "w": 4.4,
+      "h": 4.0,
+      "rotDeg": 18.0
+    },
+    {
+      "url": "/assets/props/prop_m06_sunflower_bush_v1.png",
+      "layer": "bush",
+      "cx": 79.5,
+      "cy": 56.0,
+      "w": 5.2,
+      "h": 4.7,
+      "rotDeg": 14.0
+    },
+    {
+      "url": "/assets/props/prop_m06_sunflower_bush_v2.png",
+      "layer": "bush",
+      "cx": 72.5,
+      "cy": 55.2,
+      "w": 4.4,
+      "h": 4.0,
+      "rotDeg": 348.0
+    },
+    {
+      "url": "/assets/props/prop_m06_sunflower_bush_v2.png",
+      "layer": "bush",
+      "cx": 33.0,
+      "cy": 78.5,
+      "w": 5.2,
+      "h": 4.7,
+      "rotDeg": 16.0
+    },
+    {
+      "url": "/assets/props/prop_m06_sunflower_bush_v3.png",
+      "layer": "bush",
+      "cx": 38.2,
+      "cy": 76.5,
+      "w": 4.4,
+      "h": 4.0,
+      "rotDeg": 338.0
+    },
+    {
+      "url": "/assets/props/prop_m06_sunflower_bush_v3.png",
+      "layer": "bush",
+      "cx": 57.0,
+      "cy": 78.5,
+      "w": 5.2,
+      "h": 4.7,
+      "rotDeg": 346.0
+    },
+    {
+      "url": "/assets/props/prop_m06_sunflower_bush_v1.png",
+      "layer": "bush",
+      "cx": 51.8,
+      "cy": 76.5,
+      "w": 4.4,
+      "h": 4.0,
+      "rotDeg": 24.0
+    }
+  ]
+}

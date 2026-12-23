@@ -1,0 +1,25 @@
+{
+  "atomId": "prop.m19.healing_bay",
+  "name": "六槽精灵治疗机台",
+  "category": "cover",
+  "worldW": 18.0,
+  "worldH": 9.0,
+  "visual": {
+    "asset": "/assets/devices/landmark_m19_healing_machine_bay.png",
+    "layer": "L2",
+    "pxPerM": 64
+  },
+  "physics": {
+    "shape": "rect",
+    "heightClass": "low",
+    "blocksMove": true,
+    "blocksBullets": false,
+    "blocksBlast": false,
+    "w": 15.0,
+    "h": 5.4
+  },
+  "lighting": {
+    "blocksVision": false,
+    "castsShadow": false
+  }
+}

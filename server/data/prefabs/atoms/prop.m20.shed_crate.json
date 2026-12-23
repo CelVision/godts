@@ -1,0 +1,25 @@
+{
+  "atomId": "prop.m20.shed_crate",
+  "name": "木屋工具箱",
+  "category": "furniture",
+  "worldW": 4.0,
+  "worldH": 3.8,
+  "visual": {
+    "asset": "/assets/containers/container_m20_town_shed_crate.png",
+    "layer": "L2",
+    "pxPerM": 64
+  },
+  "physics": {
+    "shape": "rect",
+    "heightClass": "low",
+    "blocksMove": true,
+    "blocksBullets": false,
+    "blocksBlast": false,
+    "w": 3.2,
+    "h": 3.0
+  },
+  "lighting": {
+    "blocksVision": false,
+    "castsShadow": false
+  }
+}

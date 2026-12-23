@@ -1,0 +1,133 @@
+{
+  "roomId": "room.m02.nw_classroom_main",
+  "name": "西北L形教学楼主室",
+  "gridW": 26.0,
+  "gridH": 22.0,
+  "parts": [
+    {
+      "id": "w_00",
+      "atomId": "wall.m02.seg_2480",
+      "x": 13.0,
+      "y": 0.6,
+      "rotDeg": 0.0
+    },
+    {
+      "id": "w_01",
+      "atomId": "wall.m02.seg_350",
+      "x": 25.4,
+      "y": 2.35,
+      "rotDeg": 90.0
+    },
+    {
+      "id": "w_02",
+      "atomId": "wall.m02.seg_350",
+      "x": 25.4,
+      "y": 8.85,
+      "rotDeg": 90.0
+    },
+    {
+      "id": "w_03",
+      "atomId": "wall.m02.seg_1280",
+      "x": 19.0,
+      "y": 10.6,
+      "rotDeg": 180.0
+    },
+    {
+      "id": "w_04",
+      "atomId": "wall.m02.seg_1080",
+      "x": 12.6,
+      "y": 16.0,
+      "rotDeg": 90.0
+    },
+    {
+      "id": "w_05",
+      "atomId": "wall.m02.seg_450",
+      "x": 10.35,
+      "y": 21.4,
+      "rotDeg": 180.0
+    },
+    {
+      "id": "w_06",
+      "atomId": "wall.m02.seg_450",
+      "x": 2.85,
+      "y": 21.4,
+      "rotDeg": 180.0
+    },
+    {
+      "id": "w_07",
+      "atomId": "wall.m02.seg_2080",
+      "x": 0.6,
+      "y": 11.0,
+      "rotDeg": -90.0
+    },
+    {
+      "id": "w_08",
+      "atomId": "wall.m02.seg_460",
+      "x": 2.9,
+      "y": 10.6,
+      "rotDeg": 0.0
+    },
+    {
+      "id": "w_09",
+      "atomId": "wall.m02.seg_460",
+      "x": 10.3,
+      "y": 10.6,
+      "rotDeg": 0.0
+    },
+    {
+      "id": "door_e",
+      "atomId": "device.m02.school_door",
+      "x": 25.4,
+      "y": 5.6,
+      "rotDeg": 90.0
+    },
+    {
+      "id": "door_s",
+      "atomId": "device.m02.school_door",
+      "x": 6.6,
+      "y": 21.4,
+      "rotDeg": 180.0
+    },
+    {
+      "id": "door_mid",
+      "atomId": "device.m02.school_door",
+      "x": 6.6,
+      "y": 10.6,
+      "rotDeg": 0.0
+    }
+  ],
+  "interiorZone": {
+    "id": "inside",
+    "shape": "polygon",
+    "points": [
+      {
+        "x": 0.6,
+        "y": 0.6
+      },
+      {
+        "x": 25.4,
+        "y": 0.6
+      },
+      {
+        "x": 25.4,
+        "y": 10.6
+      },
+      {
+        "x": 12.6,
+        "y": 10.6
+      },
+      {
+        "x": 12.6,
+        "y": 21.4
+      },
+      {
+        "x": 0.6,
+        "y": 21.4
+      }
+    ],
+    "tags": [
+      "indoor_shelter",
+      "full_lit_interior"
+    ]
+  }
+}

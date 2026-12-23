@@ -1,0 +1,92 @@
+{
+  "roomId": "room.m19.outer_shell",
+  "name": "精灵中心外围珊瑚墙",
+  "gridW": 90.0,
+  "gridH": 90.0,
+  "parts": [
+    {
+      "id": "pn_w",
+      "atomId": "wall.m19p.seg_4120",
+      "x": 21.3,
+      "y": 0.9,
+      "rotDeg": 0
+    },
+    {
+      "id": "pn_e",
+      "atomId": "wall.m19p.seg_4120",
+      "x": 68.7,
+      "y": 0.9,
+      "rotDeg": 0
+    },
+    {
+      "id": "ps_w",
+      "atomId": "wall.m19p.seg_4120",
+      "x": 21.3,
+      "y": 89.1,
+      "rotDeg": 0
+    },
+    {
+      "id": "ps_e",
+      "atomId": "wall.m19p.seg_4120",
+      "x": 68.7,
+      "y": 89.1,
+      "rotDeg": 0
+    },
+    {
+      "id": "pw_n",
+      "atomId": "wall.m19p.seg_3880",
+      "x": 0.9,
+      "y": 21.0,
+      "rotDeg": 90
+    },
+    {
+      "id": "pw_s",
+      "atomId": "wall.m19p.seg_4180",
+      "x": 0.9,
+      "y": 67.5,
+      "rotDeg": 90
+    },
+    {
+      "id": "pe_n",
+      "atomId": "wall.m19p.seg_3880",
+      "x": 89.1,
+      "y": 21.0,
+      "rotDeg": 90
+    },
+    {
+      "id": "pe_s",
+      "atomId": "wall.m19p.seg_4180",
+      "x": 89.1,
+      "y": 67.5,
+      "rotDeg": 90
+    },
+    {
+      "id": "gate_n",
+      "atomId": "device.m19.outer_glass_door",
+      "x": 45.0,
+      "y": 0.9,
+      "rotDeg": 0
+    },
+    {
+      "id": "gate_s",
+      "atomId": "device.m19.outer_glass_door",
+      "x": 45.0,
+      "y": 89.1,
+      "rotDeg": 0
+    },
+    {
+      "id": "gate_w",
+      "atomId": "device.m19.outer_glass_door",
+      "x": 0.9,
+      "y": 43.5,
+      "rotDeg": 90
+    },
+    {
+      "id": "gate_e",
+      "atomId": "device.m19.outer_glass_door",
+      "x": 89.1,
+      "y": 43.5,
+      "rotDeg": 90
+    }
+  ]
+}

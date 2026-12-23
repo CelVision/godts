@@ -1,0 +1,19 @@
+{
+  "atomId": "tile.m31.hall_wood",
+  "name": "测音厅木地板",
+  "category": "tile",
+  "worldW": 60.2,
+  "worldH": 15.3,
+  "visual": {
+    "asset": "/assets/tiles/floor_m31_hall_wood.png",
+    "layer": "L0",
+    "pxPerM": 32
+  },
+  "physics": {
+    "shape": "none"
+  },
+  "lighting": {
+    "blocksVision": false,
+    "castsShadow": false
+  }
+}

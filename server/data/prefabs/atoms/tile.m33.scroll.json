@@ -1,0 +1,19 @@
+{
+  "atomId": "tile.m33.scroll",
+  "name": "生命之理古卷",
+  "category": "tile",
+  "worldW": 26.0,
+  "worldH": 17.4,
+  "visual": {
+    "asset": "/assets/tiles/prop_m33_moonlit_scroll_carpet.png",
+    "layer": "L0",
+    "pxPerM": 32
+  },
+  "physics": {
+    "shape": "none"
+  },
+  "lighting": {
+    "blocksVision": false,
+    "castsShadow": false
+  }
+}

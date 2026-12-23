@@ -1,0 +1,19 @@
+{
+  "atomId": "prop.m12.pine_bush_v1",
+  "name": "海岸松灌木1",
+  "category": "tree",
+  "worldW": 5.2,
+  "worldH": 4.8,
+  "visual": {
+    "asset": "/assets/props/prop_m12_coastal_pine_bush.png",
+    "layer": "L3",
+    "pxPerM": 64
+  },
+  "physics": {
+    "shape": "none"
+  },
+  "lighting": {
+    "blocksVision": false,
+    "castsShadow": false
+  }
+}

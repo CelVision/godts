@@ -1,0 +1,19 @@
+{
+  "atomId": "tile.m19.fl_ne",
+  "name": "东北翼地板",
+  "category": "tile",
+  "worldW": 36.5,
+  "worldH": 24.5,
+  "visual": {
+    "asset": "/assets/tiles/floor_m19_ne_wing.png",
+    "layer": "L0",
+    "pxPerM": 32
+  },
+  "physics": {
+    "shape": "none"
+  },
+  "lighting": {
+    "blocksVision": false,
+    "castsShadow": false
+  }
+}

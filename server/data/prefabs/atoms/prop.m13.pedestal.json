@@ -1,0 +1,25 @@
+{
+  "atomId": "prop.m13.pedestal",
+  "name": "执剑人控制台",
+  "category": "cover",
+  "worldW": 4.4,
+  "worldH": 4.4,
+  "visual": {
+    "asset": "/assets/props/prop_m13_deterrence_pedestal.png",
+    "layer": "L2",
+    "pxPerM": 64
+  },
+  "physics": {
+    "shape": "rect",
+    "heightClass": "low",
+    "blocksMove": true,
+    "blocksBullets": false,
+    "blocksBlast": false,
+    "w": 3.2,
+    "h": 3.2
+  },
+  "lighting": {
+    "blocksVision": false,
+    "castsShadow": false
+  }
+}

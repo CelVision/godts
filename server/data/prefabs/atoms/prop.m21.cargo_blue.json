@@ -1,0 +1,25 @@
+{
+  "atomId": "prop.m21.cargo_blue",
+  "name": "蓝钢军用集装箱",
+  "category": "cover",
+  "worldW": 6.8,
+  "worldH": 3.4,
+  "visual": {
+    "asset": "/assets/props/prop_m21_blue_cargo_container.png",
+    "layer": "L2",
+    "pxPerM": 64
+  },
+  "physics": {
+    "shape": "rect",
+    "heightClass": "high",
+    "blocksMove": true,
+    "blocksBullets": true,
+    "blocksBlast": true,
+    "w": 6.0,
+    "h": 2.8
+  },
+  "lighting": {
+    "blocksVision": true,
+    "castsShadow": true
+  }
+}

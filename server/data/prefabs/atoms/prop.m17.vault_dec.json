@@ -1,0 +1,25 @@
+{
+  "atomId": "prop.m17.vault_dec",
+  "name": "实验核心舱",
+  "category": "cover",
+  "worldW": 6.2,
+  "worldH": 6.0,
+  "visual": {
+    "asset": "/assets/containers/container_m17_academy_tech_vault_dormant.png",
+    "layer": "L2",
+    "pxPerM": 64
+  },
+  "physics": {
+    "shape": "rect",
+    "heightClass": "high",
+    "blocksMove": true,
+    "blocksBullets": true,
+    "blocksBlast": true,
+    "w": 4.8,
+    "h": 4.6
+  },
+  "lighting": {
+    "blocksVision": true,
+    "castsShadow": true
+  }
+}

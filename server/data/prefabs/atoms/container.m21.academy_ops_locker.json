@@ -1,0 +1,29 @@
+{
+  "atomId": "container.m21.academy_ops_locker",
+  "name": "作战军械储物柜",
+  "category": "container",
+  "worldW": 1.5,
+  "worldH": 1.0,
+  "visual": {
+    "asset": "/assets/containers/container_m21_academy_ops_locker.png",
+    "layer": "L2",
+    "pxPerM": 64
+  },
+  "physics": {
+    "shape": "rect",
+    "heightClass": "high",
+    "blocksMove": true,
+    "blocksBullets": true,
+    "blocksBlast": true,
+    "w": 1.5,
+    "h": 1.0
+  },
+  "lighting": {
+    "blocksVision": true,
+    "castsShadow": true,
+    "opacity": 1.0
+  },
+  "zones": [
+    "no_trap_spawn"
+  ]
+}

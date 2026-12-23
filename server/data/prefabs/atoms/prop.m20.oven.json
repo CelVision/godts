@@ -1,0 +1,25 @@
+{
+  "atomId": "prop.m20.oven",
+  "name": "古河砖窑烤炉",
+  "category": "cover",
+  "worldW": 6.2,
+  "worldH": 4.2,
+  "visual": {
+    "asset": "/assets/devices/landmark_m20_furukawa_brick_oven.png",
+    "layer": "L2",
+    "pxPerM": 64
+  },
+  "physics": {
+    "shape": "rect",
+    "heightClass": "high",
+    "blocksMove": true,
+    "blocksBullets": true,
+    "blocksBlast": true,
+    "w": 5.2,
+    "h": 3.2
+  },
+  "lighting": {
+    "blocksVision": true,
+    "castsShadow": true
+  }
+}

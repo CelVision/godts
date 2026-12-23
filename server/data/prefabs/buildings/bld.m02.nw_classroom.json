@@ -1,0 +1,20 @@
+{
+  "buildingId": "bld.m02.nw_classroom",
+  "name": "西北L形教学楼",
+  "worldW": 26.0,
+  "worldH": 22.0,
+  "rooms": [
+    {
+      "id": "main",
+      "roomId": "room.m02.nw_classroom_main",
+      "x": 0.0,
+      "y": 0.0,
+      "rotDeg": 0
+    }
+  ],
+  "buildingSkin": {
+    "enabled": true,
+    "asset": "/assets/building_skins/bld_m02_nw_classroom.png",
+    "iouScore": 0.8854
+  }
+}

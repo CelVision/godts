@@ -1,0 +1,15 @@
+{
+  "buildingId": "bld.m14.ne_lab",
+  "name": "理科实验室与医务室",
+  "worldW": 32.0,
+  "worldH": 22.0,
+  "rooms": [
+    {
+      "id": "main",
+      "roomId": "room.m14.ne_lab_main",
+      "x": 0.0,
+      "y": 0.0,
+      "rotDeg": 0
+    }
+  ]
+}

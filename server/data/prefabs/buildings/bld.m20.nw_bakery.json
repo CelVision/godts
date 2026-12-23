@@ -1,0 +1,15 @@
+{
+  "buildingId": "bld.m20.nw_bakery",
+  "name": "古河面包店",
+  "worldW": 18.0,
+  "worldH": 26.0,
+  "rooms": [
+    {
+      "id": "main",
+      "roomId": "room.m20.nw_bakery_main",
+      "x": 0.0,
+      "y": 0.0,
+      "rotDeg": 0
+    }
+  ]
+}

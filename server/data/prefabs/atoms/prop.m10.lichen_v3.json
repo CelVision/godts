@@ -1,0 +1,19 @@
+{
+  "atomId": "prop.m10.lichen_v3",
+  "name": "高压地衣丛3",
+  "category": "tree",
+  "worldW": 5.2,
+  "worldH": 4.6,
+  "visual": {
+    "asset": "/assets/props/prop_m10_pressure_lichen_bush_v3.png",
+    "layer": "L3",
+    "pxPerM": 64
+  },
+  "physics": {
+    "shape": "none"
+  },
+  "lighting": {
+    "blocksVision": false,
+    "castsShadow": false
+  }
+}

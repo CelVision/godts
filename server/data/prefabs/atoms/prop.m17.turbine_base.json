@@ -1,0 +1,25 @@
+{
+  "atomId": "prop.m17.turbine_base",
+  "name": "风力涡轮塔座",
+  "category": "cover",
+  "worldW": 11.25,
+  "worldH": 11.25,
+  "visual": {
+    "asset": "/assets/devices/landmark_m17_wind_turbine_base.png",
+    "layer": "L2",
+    "pxPerM": 64
+  },
+  "physics": {
+    "shape": "rect",
+    "heightClass": "high",
+    "blocksMove": true,
+    "blocksBullets": true,
+    "blocksBlast": true,
+    "w": 6.8,
+    "h": 6.8
+  },
+  "lighting": {
+    "blocksVision": true,
+    "castsShadow": true
+  }
+}

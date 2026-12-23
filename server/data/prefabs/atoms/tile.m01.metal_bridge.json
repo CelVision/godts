@@ -1,0 +1,19 @@
+{
+  "atomId": "tile.m01.metal_bridge",
+  "name": "金属通道桥面",
+  "category": "tile",
+  "worldW": 20.0,
+  "worldH": 5.7,
+  "visual": {
+    "asset": "/assets/tiles/scenery_m01_metal_bridge_deck.png",
+    "layer": "L0",
+    "pxPerM": 32
+  },
+  "physics": {
+    "shape": "none"
+  },
+  "lighting": {
+    "blocksVision": false,
+    "castsShadow": false
+  }
+}

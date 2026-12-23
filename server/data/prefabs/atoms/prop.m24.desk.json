@@ -1,0 +1,25 @@
+{
+  "atomId": "prop.m24.desk",
+  "name": "永恒记忆书桌浮岛",
+  "category": "cover",
+  "worldW": 22.0,
+  "worldH": 14.8,
+  "visual": {
+    "asset": "/assets/props/landmark_m24_eternal_memory_desk.png",
+    "layer": "L2",
+    "pxPerM": 64
+  },
+  "physics": {
+    "shape": "rect",
+    "heightClass": "low",
+    "blocksMove": true,
+    "blocksBullets": false,
+    "blocksBlast": false,
+    "w": 7.0,
+    "h": 4.2
+  },
+  "lighting": {
+    "blocksVision": false,
+    "castsShadow": false
+  }
+}

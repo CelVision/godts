@@ -1,10 +1,10 @@
 {
+  "schemaVersion": 2,
   "templateId": "m12_summer_town",
   "slotId": 12,
   "branchId": 0,
   "name": "夏之镇",
   "description": "洒满了阳光的靠海的村庄，青色的天空吸引人久久凝望、不能罢怀。",
-  "tag": "seed",
   "bg": "12",
   "thumbnail": "location/12.jpg",
   "biomeId": "school_urban",
@@ -13,328 +13,548 @@
   "events": [
     "crows"
   ],
+  "baseFloor": {
+    "asset": "/assets/terrains/m12_ground_base.png",
+    "tileMeters": 90,
+    "isFullMap": true
+  },
+  "buildings": [
+    {
+      "id": "bld_kamio",
+      "buildingId": "bld.m12.kamio_house",
+      "x": 3.9,
+      "y": 17.9,
+      "rotDeg": 0
+    },
+    {
+      "id": "bld_shop",
+      "buildingId": "bld.m12.general_shop",
+      "x": 27.9,
+      "y": 20.4,
+      "rotDeg": 0
+    },
+    {
+      "id": "bld_bar",
+      "buildingId": "bld.m12.seaside_bar",
+      "x": 55.0,
+      "y": 18.6,
+      "rotDeg": 0
+    },
+    {
+      "id": "bld_shed",
+      "buildingId": "bld.m12.boat_shed",
+      "x": 6.5,
+      "y": 55.9,
+      "rotDeg": 0
+    }
+  ],
+  "outdoorEntities": [
+    {
+      "id": "fl_kamio",
+      "atomId": "tile.m12.tatami",
+      "x": 11.45,
+      "y": 25.8
+    },
+    {
+      "id": "fl_shop",
+      "atomId": "tile.m12.hinoki_shop",
+      "x": 34.2,
+      "y": 27.2
+    },
+    {
+      "id": "fl_bar",
+      "atomId": "tile.m12.hinoki_bar",
+      "x": 64.8,
+      "y": 26.15
+    },
+    {
+      "id": "fl_shed",
+      "atomId": "tile.m12.hinoki_shed",
+      "x": 13.4,
+      "y": 59.3
+    },
+    {
+      "id": "pier_n",
+      "atomId": "tile.m12.pier_n",
+      "x": 45.0,
+      "y": 6.5
+    },
+    {
+      "id": "pier_s1",
+      "atomId": "tile.m12.pier_s1",
+      "x": 45.0,
+      "y": 65.0
+    },
+    {
+      "id": "pier_s2",
+      "atomId": "tile.m12.pier_s2",
+      "x": 45.0,
+      "y": 81.8
+    },
+    {
+      "id": "stairs_w",
+      "atomId": "tile.m12.stairs",
+      "x": 32.0,
+      "y": 57.5
+    },
+    {
+      "id": "stairs_e",
+      "atomId": "tile.m12.stairs",
+      "x": 58.0,
+      "y": 57.5
+    },
+    {
+      "id": "rocks_1",
+      "atomId": "tile.m12.beach_rocks",
+      "x": 24.5,
+      "y": 68.5,
+      "rotDeg": 15
+    },
+    {
+      "id": "rocks_2",
+      "atomId": "tile.m12.beach_rocks",
+      "x": 74.0,
+      "y": 69.0,
+      "rotDeg": -28
+    },
+    {
+      "id": "rocks_3",
+      "atomId": "tile.m12.beach_rocks",
+      "x": 17.5,
+      "y": 73.5,
+      "rotDeg": 42
+    },
+    {
+      "id": "rocks_4",
+      "atomId": "tile.m12.beach_rocks",
+      "x": 62.5,
+      "y": 13.5,
+      "rotDeg": -12
+    },
+    {
+      "id": "sw_w",
+      "atomId": "prop.m12.seawall_sm",
+      "x": 3.2,
+      "y": 55.6
+    },
+    {
+      "id": "sw_m1",
+      "atomId": "prop.m12.seawall",
+      "x": 25.0,
+      "y": 55.6
+    },
+    {
+      "id": "sw_m2",
+      "atomId": "prop.m12.seawall_sm",
+      "x": 38.4,
+      "y": 55.6
+    },
+    {
+      "id": "sw_m3",
+      "atomId": "prop.m12.seawall_sm",
+      "x": 51.6,
+      "y": 55.6
+    },
+    {
+      "id": "sw_m4",
+      "atomId": "prop.m12.seawall",
+      "x": 66.5,
+      "y": 55.6
+    },
+    {
+      "id": "sw_e",
+      "atomId": "prop.m12.seawall",
+      "x": 82.0,
+      "y": 55.6
+    },
+    {
+      "id": "chabu",
+      "atomId": "prop.m12.chabudai",
+      "x": 11.45,
+      "y": 26.8
+    },
+    {
+      "id": "awning_shop",
+      "atomId": "prop.m12.awning",
+      "x": 34.2,
+      "y": 35.2
+    },
+    {
+      "id": "bar_cnt",
+      "atomId": "prop.m12.bar_counter",
+      "x": 64.8,
+      "y": 25.6
+    },
+    {
+      "id": "lifevest",
+      "atomId": "prop.m12.lifevest",
+      "x": 13.4,
+      "y": 57.6
+    },
+    {
+      "id": "tarp_1",
+      "atomId": "prop.m12.blue_tarp",
+      "x": 22.8,
+      "y": 28.0
+    },
+    {
+      "id": "tarp_2",
+      "atomId": "prop.m12.blue_tarp",
+      "x": 79.5,
+      "y": 28.5
+    },
+    {
+      "id": "boat_s",
+      "atomId": "prop.m12.rowboat",
+      "x": 52.8,
+      "y": 77.5,
+      "rotDeg": -16
+    },
+    {
+      "id": "vend_vis",
+      "atomId": "device.m12.peach_vend",
+      "x": 43.4,
+      "y": 31.9
+    },
+    {
+      "id": "pb_1",
+      "atomId": "prop.m12.pine_bush_v1",
+      "x": 22.0,
+      "y": 14.5
+    },
+    {
+      "id": "pb_2",
+      "atomId": "prop.m12.pine_bush_v2",
+      "x": 51.5,
+      "y": 14.5,
+      "rotDeg": 20
+    },
+    {
+      "id": "pb_3",
+      "atomId": "prop.m12.pine_bush_v1",
+      "x": 11.0,
+      "y": 67.5,
+      "rotDeg": -15
+    },
+    {
+      "id": "pb_4",
+      "atomId": "prop.m12.pine_bush_v2",
+      "x": 69.5,
+      "y": 66.5,
+      "rotDeg": 28
+    },
+    {
+      "id": "pb_5",
+      "atomId": "prop.m12.pine_bush_v1",
+      "x": 78.5,
+      "y": 15.5,
+      "rotDeg": -12
+    },
+    {
+      "id": "pb_6",
+      "atomId": "prop.m12.pine_bush_v2",
+      "x": 58.0,
+      "y": 69.5,
+      "rotDeg": 16
+    },
+    {
+      "id": "pc_1",
+      "atomId": "prop.m12.pine_canopy_v1",
+      "x": 6.2,
+      "y": 14.0
+    },
+    {
+      "id": "pc_2",
+      "atomId": "prop.m12.pine_canopy_v2",
+      "x": 83.8,
+      "y": 14.5,
+      "rotDeg": 25
+    },
+    {
+      "id": "pc_3",
+      "atomId": "prop.m12.pine_canopy_v1",
+      "x": 6.5,
+      "y": 69.5,
+      "rotDeg": -18
+    },
+    {
+      "id": "pc_4",
+      "atomId": "prop.m12.pine_canopy_v2",
+      "x": 83.5,
+      "y": 69.5,
+      "rotDeg": 32
+    },
+    {
+      "id": "pc_5",
+      "atomId": "prop.m12.pine_canopy_v1",
+      "x": 83.5,
+      "y": 21.5,
+      "rotDeg": 12
+    },
+    {
+      "id": "pc_6",
+      "atomId": "prop.m12.pine_canopy_v2",
+      "x": 23.0,
+      "y": 17.5,
+      "rotDeg": -22
+    },
+    {
+      "id": "pc_7",
+      "atomId": "prop.m12.pine_canopy_v1",
+      "x": 51.0,
+      "y": 18.0,
+      "rotDeg": 15
+    },
+    {
+      "id": "pc_8",
+      "atomId": "prop.m12.pine_canopy_v2",
+      "x": 76.5,
+      "y": 65.5,
+      "rotDeg": -14
+    }
+  ],
+  "zoneRegions": [
+    {
+      "id": "tp_road_safe",
+      "shape": "circle",
+      "cx": 45.0,
+      "cy": 45.0,
+      "r": 7.0,
+      "tags": [
+        "player_tp_safe",
+        "no_trap_spawn"
+      ]
+    },
+    {
+      "id": "m12_sea_n_zone",
+      "shape": "rect",
+      "x": 0,
+      "y": 0,
+      "w": 90,
+      "h": 11.4,
+      "tags": [
+        "water_wadeable",
+        "no_loot_spawn",
+        "no_trap_spawn",
+        "no_player_tp"
+      ]
+    },
+    {
+      "id": "m12_sea_s_zone",
+      "shape": "rect",
+      "x": 0,
+      "y": 78.2,
+      "w": 90,
+      "h": 11.8,
+      "tags": [
+        "water_wadeable",
+        "no_loot_spawn",
+        "no_trap_spawn",
+        "no_player_tp"
+      ]
+    }
+  ],
   "spatial": {
     "width": 90,
     "height": 90,
     "landmarks": [
       {
-        "name": "夏之镇中心",
+        "name": "夏之镇海岸公路",
         "kind": "zone_center",
         "x": 45,
         "y": 45
+      },
+      {
+        "name": "神尾家",
+        "kind": "house",
+        "x": 11.4,
+        "y": 25.8
+      },
+      {
+        "name": "海边杂货铺",
+        "kind": "shop",
+        "x": 34.1,
+        "y": 27.1
+      },
+      {
+        "name": "海滨酒吧",
+        "kind": "bar",
+        "x": 64.9,
+        "y": 26.2
+      }
+    ],
+    "terrainZones": [
+      {
+        "id": "m12_sea_n",
+        "kind": "water_wadeable",
+        "style": "summer_sea",
+        "x": 0,
+        "y": 0,
+        "w": 90,
+        "h": 11.4
+      },
+      {
+        "id": "m12_sea_s",
+        "kind": "water_wadeable",
+        "style": "summer_sea",
+        "x": 0,
+        "y": 78.2,
+        "w": 90,
+        "h": 11.8
       }
     ],
     "chestPoints": [
       {
-        "x": 22,
-        "y": 22
+        "x": 47.6,
+        "y": 33.0
       },
       {
-        "x": 68,
-        "y": 68
+        "x": 17.9,
+        "y": 60.6
+      },
+      {
+        "x": 62.5,
+        "y": 22.0
+      },
+      {
+        "x": 65.2,
+        "y": 30.2
+      },
+      {
+        "x": 68.9,
+        "y": 53.0
+      },
+      {
+        "x": 32.2,
+        "y": 24.1
+      },
+      {
+        "x": 34.5,
+        "y": 29.7
+      },
+      {
+        "x": 14.8,
+        "y": 22.5
+      },
+      {
+        "x": 7.6,
+        "y": 22.5
+      },
+      {
+        "x": 10.7,
+        "y": 59.8
+      },
+      {
+        "x": 23.6,
+        "y": 24.3
+      },
+      {
+        "x": 78.2,
+        "y": 25.1
       }
     ],
-    "obstacles": [
-      {
-        "id": "m12_nw_hall_n",
-        "kind": "wall",
-        "style": "urban_wall",
-        "x": 11,
-        "y": 11,
-        "w": 16,
-        "h": 1
-      },
-      {
-        "id": "m12_nw_hall_sw",
-        "kind": "wall",
-        "style": "urban_wall",
-        "x": 11,
-        "y": 23,
-        "w": 6.2,
-        "h": 1
-      },
-      {
-        "id": "m12_nw_hall_se",
-        "kind": "wall",
-        "style": "urban_wall",
-        "x": 20.8,
-        "y": 23,
-        "w": 6.2,
-        "h": 1
-      },
-      {
-        "id": "m12_nw_hall_w",
-        "kind": "wall",
-        "style": "urban_wall",
-        "x": 11,
-        "y": 12,
-        "w": 1,
-        "h": 11
-      },
-      {
-        "id": "m12_nw_hall_en",
-        "kind": "wall",
-        "style": "urban_wall",
-        "x": 26,
-        "y": 12,
-        "w": 1,
-        "h": 3.7
-      },
-      {
-        "id": "m12_nw_hall_es",
-        "kind": "wall",
-        "style": "urban_wall",
-        "x": 26,
-        "y": 19.3,
-        "w": 1,
-        "h": 3.7
-      },
-      {
-        "id": "m12_nw_desk1",
-        "kind": "cover",
-        "style": "school_desk",
-        "x": 14,
-        "y": 15,
-        "w": 2.8,
-        "h": 1.8
-      },
-      {
-        "id": "m12_nw_desk2",
-        "kind": "cover",
-        "style": "school_desk",
-        "x": 21,
-        "y": 15,
-        "w": 2.8,
-        "h": 1.8
-      },
-      {
-        "id": "m12_se_annex_nw",
-        "kind": "wall",
-        "style": "urban_wall",
-        "x": 63,
-        "y": 64,
-        "w": 5.7,
-        "h": 1
-      },
-      {
-        "id": "m12_se_annex_ne",
-        "kind": "wall",
-        "style": "urban_wall",
-        "x": 72.3,
-        "y": 64,
-        "w": 5.7,
-        "h": 1
-      },
-      {
-        "id": "m12_se_annex_s",
-        "kind": "wall",
-        "style": "urban_wall",
-        "x": 63,
-        "y": 76,
-        "w": 15,
-        "h": 1
-      },
-      {
-        "id": "m12_se_annex_wn",
-        "kind": "wall",
-        "style": "urban_wall",
-        "x": 63,
-        "y": 65,
-        "w": 1,
-        "h": 3.7
-      },
-      {
-        "id": "m12_se_annex_ws",
-        "kind": "wall",
-        "style": "urban_wall",
-        "x": 63,
-        "y": 72.3,
-        "w": 1,
-        "h": 3.7
-      },
-      {
-        "id": "m12_se_annex_e",
-        "kind": "wall",
-        "style": "urban_wall",
-        "x": 77,
-        "y": 65,
-        "w": 1,
-        "h": 11
-      },
-      {
-        "id": "m12_se_desk1",
-        "kind": "cover",
-        "style": "school_desk",
-        "x": 66,
-        "y": 67.5,
-        "w": 2.8,
-        "h": 1.8
-      },
-      {
-        "id": "m12_se_desk2",
-        "kind": "cover",
-        "style": "school_desk",
-        "x": 72,
-        "y": 72.5,
-        "w": 2.8,
-        "h": 1.8
-      },
-      {
-        "id": "m12_ne_cover1",
-        "kind": "cover",
-        "style": "school_desk",
-        "x": 64,
-        "y": 25,
-        "w": 3.4,
-        "h": 2.4
-      },
-      {
-        "id": "m12_ne_cover2",
-        "kind": "cover",
-        "style": "school_desk",
-        "x": 73,
-        "y": 14,
-        "w": 2.8,
-        "h": 2.8
-      },
-      {
-        "id": "m12_sw_wall1",
-        "kind": "wall",
-        "style": "urban_wall",
-        "x": 14,
-        "y": 65,
-        "w": 10,
-        "h": 1.1
-      },
-      {
-        "id": "m12_sw_wall2",
-        "kind": "wall",
-        "style": "urban_wall",
-        "x": 14,
-        "y": 66.1,
-        "w": 1.1,
-        "h": 8.5
-      },
-      {
-        "id": "m12_sw_bench",
-        "kind": "cover",
-        "style": "school_desk",
-        "x": 21,
-        "y": 71,
-        "w": 3,
-        "h": 2
-      }
-    ],
-    "bushes": [
-      {
-        "id": "m12_bush_n",
-        "kind": "bush",
-        "x": 42,
-        "y": 12,
-        "w": 6,
-        "h": 4.5
-      },
-      {
-        "id": "m12_bush_s",
-        "kind": "bush",
-        "x": 42,
-        "y": 73.5,
-        "w": 6,
-        "h": 4.5
-      },
-      {
-        "id": "m12_bush_w",
-        "kind": "bush",
-        "x": 12,
-        "y": 42.5,
-        "w": 4.5,
-        "h": 6
-      },
-      {
-        "id": "m12_bush_e",
-        "kind": "bush",
-        "x": 73.5,
-        "y": 42.5,
-        "w": 4.5,
-        "h": 6
-      },
-      {
-        "id": "m12_bush_ne",
-        "kind": "bush",
-        "x": 57,
-        "y": 16,
-        "w": 4.5,
-        "h": 4.5
-      },
-      {
-        "id": "m12_bush_sw",
-        "kind": "bush",
-        "x": 28,
-        "y": 70,
-        "w": 5,
-        "h": 4.2
-      }
-    ],
-    "scenery": [
-      {
-        "id": "m12_road_ns",
-        "kind": "road",
-        "style": "asphalt",
-        "x": 41,
-        "y": 4,
-        "w": 8,
-        "h": 82
-      },
-      {
-        "id": "m12_road_ew",
-        "kind": "road",
-        "style": "asphalt",
-        "x": 4,
-        "y": 41,
-        "w": 82,
-        "h": 8
-      },
-      {
-        "id": "m12_plaza",
-        "kind": "plaza",
-        "style": "urban",
-        "label": "中庭广场",
-        "x": 35,
-        "y": 35,
-        "w": 20,
-        "h": 20
-      },
-      {
-        "id": "m12_nw_hall_floor",
-        "kind": "floor_tile",
-        "style": "urban",
-        "label": "教学楼",
-        "x": 11,
-        "y": 11,
-        "w": 16,
-        "h": 13
-      },
-      {
-        "id": "m12_se_annex_floor",
-        "kind": "floor_wood",
-        "style": "urban",
-        "label": "社团活动室",
-        "x": 63,
-        "y": 64,
-        "w": 15,
-        "h": 13
-      },
-      {
-        "id": "m12_ne_garden",
-        "kind": "flower_bed",
-        "style": "urban",
-        "x": 63,
-        "y": 13,
-        "w": 14,
-        "h": 10
-      }
-    ]
+    "obstacles": [],
+    "bushes": [],
+    "scenery": []
   },
+  "devices": [
+    {
+      "id": "m12_peach_vend",
+      "deviceKind": "landmark_m12_peach_vending_machine",
+      "prefabId": "landmark.m12.peach_vending_machine",
+      "x": 41.7,
+      "y": 30.4,
+      "w": 3.4,
+      "h": 3.0,
+      "interactRadiusM": 3.0
+    }
+  ],
+  "containers": [
+    {
+      "instanceId": "m12_ctr_cooler_1",
+      "containerId": "m12_beach_cooler",
+      "x": 47.6,
+      "y": 33.0,
+      "capacityOverride": 4
+    },
+    {
+      "instanceId": "m12_ctr_cooler_2",
+      "containerId": "m12_beach_cooler",
+      "x": 17.9,
+      "y": 60.6,
+      "capacityOverride": 4
+    },
+    {
+      "instanceId": "m12_ctr_bar_1",
+      "containerId": "m12_seaside_bar_rack",
+      "x": 62.5,
+      "y": 22.0,
+      "capacityOverride": 4
+    },
+    {
+      "instanceId": "m12_ctr_bar_2",
+      "containerId": "m12_seaside_bar_rack",
+      "x": 65.2,
+      "y": 30.2,
+      "capacityOverride": 4
+    },
+    {
+      "instanceId": "m12_ctr_bar_3",
+      "containerId": "m12_seaside_bar_rack",
+      "x": 68.9,
+      "y": 53.0,
+      "capacityOverride": 4
+    },
+    {
+      "instanceId": "m12_ctr_kitch_1",
+      "containerId": "m12_kitchen_shelf",
+      "x": 32.2,
+      "y": 24.1,
+      "capacityOverride": 6
+    },
+    {
+      "instanceId": "m12_ctr_kitch_2",
+      "containerId": "m12_kitchen_shelf",
+      "x": 34.5,
+      "y": 29.7,
+      "capacityOverride": 6
+    },
+    {
+      "instanceId": "m12_ctr_kitch_3",
+      "containerId": "m12_kitchen_shelf",
+      "x": 14.8,
+      "y": 22.5,
+      "capacityOverride": 6
+    },
+    {
+      "instanceId": "m12_ctr_cup_1",
+      "containerId": "m12_home_cupboard",
+      "x": 7.6,
+      "y": 22.5,
+      "capacityOverride": 6
+    },
+    {
+      "instanceId": "m12_ctr_cup_2",
+      "containerId": "m12_home_cupboard",
+      "x": 10.7,
+      "y": 59.8,
+      "capacityOverride": 6
+    },
+    {
+      "instanceId": "m12_ctr_cache_1",
+      "containerId": "m12_furniture_cache",
+      "x": 23.6,
+      "y": 24.3,
+      "capacityOverride": 6
+    },
+    {
+      "instanceId": "m12_ctr_cache_2",
+      "containerId": "m12_furniture_cache",
+      "x": 78.2,
+      "y": 25.1,
+      "capacityOverride": 6
+    }
+  ],
   "itemSpawns": [
     {
       "areaStage": 0,

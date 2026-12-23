@@ -1,0 +1,25 @@
+{
+  "atomId": "prop.m27.crate_cov",
+  "name": "废弃纸箱掩体",
+  "category": "cover",
+  "worldW": 6.2,
+  "worldH": 4.6,
+  "visual": {
+    "asset": "/assets/props/prop_m27_security_crate_cover.png",
+    "layer": "L2",
+    "pxPerM": 64
+  },
+  "physics": {
+    "shape": "rect",
+    "heightClass": "low",
+    "blocksMove": true,
+    "blocksBullets": false,
+    "blocksBlast": false,
+    "w": 5.2,
+    "h": 3.6
+  },
+  "lighting": {
+    "blocksVision": false,
+    "castsShadow": false
+  }
+}

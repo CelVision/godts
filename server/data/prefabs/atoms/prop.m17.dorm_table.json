@@ -1,0 +1,25 @@
+{
+  "atomId": "prop.m17.dorm_table",
+  "name": "宿舍茶歇长桌",
+  "category": "furniture",
+  "worldW": 6.2,
+  "worldH": 4.4,
+  "visual": {
+    "asset": "/assets/props/prop_m17_dorm_lounge_table.png",
+    "layer": "L2",
+    "pxPerM": 64
+  },
+  "physics": {
+    "shape": "rect",
+    "heightClass": "low",
+    "blocksMove": true,
+    "blocksBullets": false,
+    "blocksBlast": false,
+    "w": 5.2,
+    "h": 3.4
+  },
+  "lighting": {
+    "blocksVision": false,
+    "castsShadow": false
+  }
+}

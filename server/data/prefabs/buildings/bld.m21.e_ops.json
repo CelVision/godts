@@ -1,0 +1,15 @@
+{
+  "buildingId": "bld.m21.e_ops",
+  "name": "东翼作战室",
+  "worldW": 12.5,
+  "worldH": 12.0,
+  "rooms": [
+    {
+      "id": "main",
+      "roomId": "room.m21.e_ops_main",
+      "x": 0.0,
+      "y": 0.0,
+      "rotDeg": 0
+    }
+  ]
+}

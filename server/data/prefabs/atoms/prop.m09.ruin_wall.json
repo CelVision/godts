@@ -1,0 +1,25 @@
+{
+  "atomId": "prop.m09.ruin_wall",
+  "name": "残破墓园石墙",
+  "category": "wall",
+  "worldW": 7.0,
+  "worldH": 1.75,
+  "visual": {
+    "asset": "/assets/walls/prop_m09_ruined_stone_wall.png",
+    "layer": "L2",
+    "pxPerM": 64
+  },
+  "physics": {
+    "shape": "rect",
+    "heightClass": "low",
+    "blocksMove": true,
+    "blocksBullets": false,
+    "blocksBlast": false,
+    "w": 6.6,
+    "h": 1.4
+  },
+  "lighting": {
+    "blocksVision": false,
+    "castsShadow": false
+  }
+}

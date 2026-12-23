@@ -1,0 +1,25 @@
+{
+  "atomId": "prop.m22.boulder_1",
+  "name": "青苔巨石1",
+  "category": "cover",
+  "worldW": 4.6,
+  "worldH": 4.0,
+  "visual": {
+    "asset": "/assets/props/prop_m22_meadow_boulder_v1.png",
+    "layer": "L2",
+    "pxPerM": 64
+  },
+  "physics": {
+    "shape": "rect",
+    "heightClass": "low",
+    "blocksMove": true,
+    "blocksBullets": false,
+    "blocksBlast": false,
+    "w": 3.6,
+    "h": 3.0
+  },
+  "lighting": {
+    "blocksVision": false,
+    "castsShadow": false
+  }
+}

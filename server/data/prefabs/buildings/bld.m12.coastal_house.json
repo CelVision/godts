@@ -1,0 +1,16 @@
+{
+  "buildingId": "bld.m12.coastal_house",
+  "name": "夏之镇海滨民居小屋",
+  "worldW": 8.4,
+  "worldH": 6.0,
+  "rooms": [
+    {
+      "id": "main",
+      "roomId": "room.m12.coastal_house_84x60",
+      "x": 0.0,
+      "y": 0.0,
+      "rotDeg": 0
+    }
+  ],
+  "notes": "带采光透视窗与2.4m推拉障子门"
+}

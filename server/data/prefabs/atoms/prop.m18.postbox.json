@@ -1,0 +1,25 @@
+{
+  "atomId": "prop.m18.postbox",
+  "name": "红色复古邮筒",
+  "category": "cover",
+  "worldW": 2.4,
+  "worldH": 2.4,
+  "visual": {
+    "asset": "/assets/devices/landmark_m18_autumn_postbox.png",
+    "layer": "L2",
+    "pxPerM": 64
+  },
+  "physics": {
+    "shape": "rect",
+    "heightClass": "low",
+    "blocksMove": true,
+    "blocksBullets": false,
+    "blocksBlast": false,
+    "w": 1.4,
+    "h": 1.4
+  },
+  "lighting": {
+    "blocksVision": false,
+    "castsShadow": false
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "atomId": "tile.m25.floor_ne",
+  "name": "木屋橡木地板(NE)",
+  "category": "tile",
+  "worldW": 16.6,
+  "worldH": 11.6,
+  "visual": {
+    "asset": "/assets/tiles/m25_cottage_oak_plank.png",
+    "layer": "L0",
+    "pxPerM": 32
+  },
+  "physics": {
+    "shape": "none"
+  },
+  "lighting": {
+    "blocksVision": false,
+    "castsShadow": false
+  }
+}

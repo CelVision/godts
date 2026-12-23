@@ -1,0 +1,25 @@
+{
+  "atomId": "prop.m19.bin",
+  "name": "医疗垃圾桶",
+  "category": "furniture",
+  "worldW": 2.2,
+  "worldH": 1.8,
+  "visual": {
+    "asset": "/assets/props/prop_m19_medical_crate_bin.png",
+    "layer": "L2",
+    "pxPerM": 64
+  },
+  "physics": {
+    "shape": "rect",
+    "heightClass": "low",
+    "blocksMove": true,
+    "blocksBullets": false,
+    "blocksBlast": false,
+    "w": 1.6,
+    "h": 1.4
+  },
+  "lighting": {
+    "blocksVision": false,
+    "castsShadow": false
+  }
+}

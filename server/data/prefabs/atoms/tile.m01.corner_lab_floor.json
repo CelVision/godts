@@ -1,0 +1,19 @@
+{
+  "atomId": "tile.m01.corner_lab_floor",
+  "name": "斜角实验舱地板",
+  "category": "tile",
+  "worldW": 20.0,
+  "worldH": 18.0,
+  "visual": {
+    "asset": "/assets/tiles/floor_m01_corner_lab.png",
+    "layer": "L0",
+    "pxPerM": 32
+  },
+  "physics": {
+    "shape": "none"
+  },
+  "lighting": {
+    "blocksVision": false,
+    "castsShadow": false
+  }
+}

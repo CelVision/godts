@@ -1,0 +1,19 @@
+{
+  "atomId": "prop.m17.hedge_v1",
+  "name": "学园绿篱1",
+  "category": "tree",
+  "worldW": 5.8,
+  "worldH": 2.6,
+  "visual": {
+    "asset": "/assets/props/prop_m17_academy_hedge_bush.png",
+    "layer": "L3",
+    "pxPerM": 64
+  },
+  "physics": {
+    "shape": "none"
+  },
+  "lighting": {
+    "blocksVision": false,
+    "castsShadow": false
+  }
+}

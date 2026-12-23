@@ -1,0 +1,19 @@
+{
+  "atomId": "device.m12.peach_vend",
+  "name": "水蜜桃贩卖机",
+  "category": "device",
+  "worldW": 3.4,
+  "worldH": 3.0,
+  "visual": {
+    "asset": "/assets/devices/landmark_m12_peach_vending_machine.png",
+    "layer": "L2",
+    "pxPerM": 64
+  },
+  "physics": {
+    "shape": "none"
+  },
+  "lighting": {
+    "blocksVision": false,
+    "castsShadow": false
+  }
+}

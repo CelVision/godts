@@ -1,0 +1,90 @@
+{
+  "roomId": "room.m21.e_ops_main",
+  "name": "东翼作战室",
+  "gridW": 12.5,
+  "gridH": 12.0,
+  "parts": [
+    {
+      "id": "c_nw",
+      "atomId": "wall.m21.corner_115",
+      "x": 0.575,
+      "y": 0.575,
+      "rotDeg": 0
+    },
+    {
+      "id": "c_ne",
+      "atomId": "wall.m21.corner_115",
+      "x": 11.925,
+      "y": 0.575,
+      "rotDeg": 90
+    },
+    {
+      "id": "c_se",
+      "atomId": "wall.m21.corner_115",
+      "x": 11.925,
+      "y": 11.425,
+      "rotDeg": 180
+    },
+    {
+      "id": "c_sw",
+      "atomId": "wall.m21.corner_115",
+      "x": 0.575,
+      "y": 11.425,
+      "rotDeg": 270
+    },
+    {
+      "id": "w_n_0",
+      "atomId": "wall.m21.seg_1020",
+      "x": 6.25,
+      "y": 0.575,
+      "rotDeg": 0
+    },
+    {
+      "id": "w_s_0",
+      "atomId": "wall.m21.seg_336",
+      "x": 2.83,
+      "y": 11.425,
+      "rotDeg": 0
+    },
+    {
+      "id": "door_s_1",
+      "atomId": "device.m21.blast_door_lg",
+      "x": 6.25,
+      "y": 11.425,
+      "rotDeg": 0
+    },
+    {
+      "id": "w_s_2",
+      "atomId": "wall.m21.seg_336",
+      "x": 9.67,
+      "y": 11.425,
+      "rotDeg": 0
+    },
+    {
+      "id": "w_w_0",
+      "atomId": "wall.m21.seg_970",
+      "x": 0.575,
+      "y": 6.0,
+      "rotDeg": 90
+    },
+    {
+      "id": "w_e_0",
+      "atomId": "wall.m21.seg_970",
+      "x": 11.925,
+      "y": 6.0,
+      "rotDeg": 90
+    }
+  ],
+  "interiorZone": {
+    "id": "inside",
+    "shape": "rect",
+    "x": 1.15,
+    "y": 1.15,
+    "w": 10.2,
+    "h": 9.7,
+    "tags": [
+      "indoor_shelter",
+      "full_lit_interior"
+    ]
+  }
+}

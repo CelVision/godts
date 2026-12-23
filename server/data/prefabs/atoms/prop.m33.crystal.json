@@ -1,0 +1,19 @@
+{
+  "atomId": "prop.m33.crystal",
+  "name": "月光结晶花簇",
+  "category": "furniture",
+  "worldW": 4.6,
+  "worldH": 4.6,
+  "visual": {
+    "asset": "/assets/props/prop_m33_crystal_flower_cluster.png",
+    "layer": "L2",
+    "pxPerM": 64
+  },
+  "physics": {
+    "shape": "none"
+  },
+  "lighting": {
+    "blocksVision": false,
+    "castsShadow": false
+  }
+}

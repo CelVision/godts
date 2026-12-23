@@ -1,0 +1,25 @@
+{
+  "atomId": "prop.m24.gate",
+  "name": "断环永恒之门",
+  "category": "cover",
+  "worldW": 21.0,
+  "worldH": 19.4,
+  "visual": {
+    "asset": "/assets/props/landmark_m24_eternal_gate_ring.png",
+    "layer": "L2",
+    "pxPerM": 64
+  },
+  "physics": {
+    "shape": "rect",
+    "heightClass": "low",
+    "blocksMove": true,
+    "blocksBullets": false,
+    "blocksBlast": false,
+    "w": 4.8,
+    "h": 4.8
+  },
+  "lighting": {
+    "blocksVision": false,
+    "castsShadow": false
+  }
+}

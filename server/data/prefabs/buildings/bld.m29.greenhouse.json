@@ -1,0 +1,15 @@
+{
+  "buildingId": "bld.m29.greenhouse",
+  "name": "废弃玻璃温室",
+  "worldW": 18.0,
+  "worldH": 14.5,
+  "rooms": [
+    {
+      "id": "main",
+      "roomId": "room.m29.greenhouse_main",
+      "x": 0.0,
+      "y": 0.0,
+      "rotDeg": 0
+    }
+  ]
+}

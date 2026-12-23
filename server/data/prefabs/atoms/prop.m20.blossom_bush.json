@@ -1,0 +1,19 @@
+{
+  "atomId": "prop.m20.blossom_bush",
+  "name": "樱花低灌木",
+  "category": "tree",
+  "worldW": 4.8,
+  "worldH": 4.4,
+  "visual": {
+    "asset": "/assets/props/prop_m20_spring_blossom_bush.png",
+    "layer": "L3",
+    "pxPerM": 64
+  },
+  "physics": {
+    "shape": "none"
+  },
+  "lighting": {
+    "blocksVision": false,
+    "castsShadow": false
+  }
+}

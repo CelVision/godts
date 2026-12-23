@@ -1,0 +1,20 @@
+{
+  "buildingId": "bld.m19.se_wing",
+  "name": "住院病房与储物双室",
+  "worldW": 36.5,
+  "worldH": 35.5,
+  "rooms": [
+    {
+      "id": "main",
+      "roomId": "room.m19.se_wing_main",
+      "x": 0.0,
+      "y": 0.0,
+      "rotDeg": 0
+    }
+  ],
+  "buildingSkin": {
+    "enabled": true,
+    "asset": "/assets/building_skins/bld_m19_se_wing_skin.png",
+    "iouScore": 0.8416
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "atomId": "tile.m17.ne_lab_floor",
+  "name": "实验室地板",
+  "category": "tile",
+  "worldW": 29.0,
+  "worldH": 27.0,
+  "visual": {
+    "asset": "/assets/tiles/floor_m17_ne_lab.png",
+    "layer": "L0",
+    "pxPerM": 32
+  },
+  "physics": {
+    "shape": "none"
+  },
+  "lighting": {
+    "blocksVision": false,
+    "castsShadow": false
+  }
+}

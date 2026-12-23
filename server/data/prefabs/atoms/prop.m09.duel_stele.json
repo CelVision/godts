@@ -1,0 +1,25 @@
+{
+  "atomId": "prop.m09.duel_stele",
+  "name": "决斗墓碑方尖",
+  "category": "cover",
+  "worldW": 6.2,
+  "worldH": 6.2,
+  "visual": {
+    "asset": "/assets/devices/landmark_m09_duel_grave_stele.png",
+    "layer": "L2",
+    "pxPerM": 64
+  },
+  "physics": {
+    "shape": "rect",
+    "heightClass": "high",
+    "blocksMove": true,
+    "blocksBullets": true,
+    "blocksBlast": true,
+    "w": 3.6,
+    "h": 3.6
+  },
+  "lighting": {
+    "blocksVision": true,
+    "castsShadow": true
+  }
+}

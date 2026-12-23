@@ -1,4 +1,5 @@
 {
+  "schemaVersion": 2,
   "templateId": "m29_kazamatsuri_forest",
   "slotId": 29,
   "branchId": 0,
@@ -10,6 +11,297 @@
   "biomeId": "daisy_forest",
   "isIndoor": false,
   "weatherExposure": 1,
+  "baseFloor": {
+    "asset": "/assets/terrains/m29_kazamatsuri_moss_floor.png",
+    "tileMeters": 15,
+    "isFullMap": false
+  },
+  "buildings": [
+    {
+      "id": "bld_gh",
+      "buildingId": "bld.m29.greenhouse",
+      "x": 61.5,
+      "y": 8.0,
+      "rotDeg": 0
+    }
+  ],
+  "outdoorEntities": [
+    {
+      "id": "brk_0",
+      "atomId": "tile.m29.brook_seg",
+      "x": 24.9,
+      "y": 7.5
+    },
+    {
+      "id": "brk_1",
+      "atomId": "tile.m29.brook_seg",
+      "x": 24.9,
+      "y": 22.5
+    },
+    {
+      "id": "brk_2",
+      "atomId": "tile.m29.brook_seg",
+      "x": 24.9,
+      "y": 37.5
+    },
+    {
+      "id": "brk_3",
+      "atomId": "tile.m29.brook_seg",
+      "x": 24.9,
+      "y": 52.5
+    },
+    {
+      "id": "brk_4",
+      "atomId": "tile.m29.brook_seg",
+      "x": 24.9,
+      "y": 67.5
+    },
+    {
+      "id": "brk_5",
+      "atomId": "tile.m29.brook_seg",
+      "x": 24.9,
+      "y": 82.5
+    },
+    {
+      "id": "brg_n",
+      "atomId": "tile.m29.bridge",
+      "x": 24.9,
+      "y": 27.0
+    },
+    {
+      "id": "brg_s",
+      "atomId": "tile.m29.bridge",
+      "x": 24.9,
+      "y": 65.5
+    },
+    {
+      "id": "fl_gh",
+      "atomId": "tile.m29.gh_floor",
+      "x": 70.5,
+      "y": 15.25
+    },
+    {
+      "id": "ring_c",
+      "atomId": "tile.m29.stone_ring",
+      "x": 51.0,
+      "y": 47.0
+    },
+    {
+      "id": "us_1",
+      "atomId": "tile.m29.understory",
+      "x": 45.0,
+      "y": 18.0
+    },
+    {
+      "id": "us_2",
+      "atomId": "tile.m29.understory",
+      "x": 74.0,
+      "y": 48.0,
+      "rotDeg": 35
+    },
+    {
+      "id": "us_3",
+      "atomId": "tile.m29.understory",
+      "x": 46.0,
+      "y": 75.0,
+      "rotDeg": -20
+    },
+    {
+      "id": "arch_sw",
+      "atomId": "prop.m29.arch",
+      "x": 11.8,
+      "y": 66.0
+    },
+    {
+      "id": "sp_0",
+      "atomId": "prop.m29.spout",
+      "x": 16.5,
+      "y": 16.5
+    },
+    {
+      "id": "sp_1",
+      "atomId": "prop.m29.spout",
+      "x": 16.5,
+      "y": 24.5
+    },
+    {
+      "id": "sp_2",
+      "atomId": "prop.m29.spout",
+      "x": 16.5,
+      "y": 34.0
+    },
+    {
+      "id": "sp_3",
+      "atomId": "prop.m29.spout",
+      "x": 16.5,
+      "y": 42.5
+    },
+    {
+      "id": "sp_4",
+      "atomId": "prop.m29.spout",
+      "x": 16.5,
+      "y": 51.0
+    },
+    {
+      "id": "gp_1",
+      "atomId": "prop.m29.planter",
+      "x": 66.5,
+      "y": 11.8
+    },
+    {
+      "id": "gp_2",
+      "atomId": "prop.m29.planter",
+      "x": 74.5,
+      "y": 11.8
+    },
+    {
+      "id": "mn_1",
+      "atomId": "prop.m29.monolith",
+      "x": 48.5,
+      "y": 62.5
+    },
+    {
+      "id": "mn_2",
+      "atomId": "prop.m29.monolith",
+      "x": 72.5,
+      "y": 44.5
+    },
+    {
+      "id": "fn_1",
+      "atomId": "prop.m29.fern_1",
+      "x": 11.5,
+      "y": 29.0
+    },
+    {
+      "id": "fn_2",
+      "atomId": "prop.m29.berry",
+      "x": 10.5,
+      "y": 42.0
+    },
+    {
+      "id": "fn_3",
+      "atomId": "prop.m29.fern_2",
+      "x": 38.0,
+      "y": 11.5
+    },
+    {
+      "id": "fn_4",
+      "atomId": "prop.m29.berry",
+      "x": 55.5,
+      "y": 27.5
+    },
+    {
+      "id": "fn_5",
+      "atomId": "prop.m29.fern_3",
+      "x": 79.5,
+      "y": 33.0
+    },
+    {
+      "id": "fn_6",
+      "atomId": "prop.m29.berry",
+      "x": 78.5,
+      "y": 58.0
+    },
+    {
+      "id": "fn_7",
+      "atomId": "prop.m29.fern_1",
+      "x": 58.0,
+      "y": 78.0
+    },
+    {
+      "id": "fn_8",
+      "atomId": "prop.m29.fern_2",
+      "x": 37.5,
+      "y": 76.5
+    },
+    {
+      "id": "fn_9",
+      "atomId": "prop.m29.berry",
+      "x": 42.5,
+      "y": 25.0
+    },
+    {
+      "id": "fn_10",
+      "atomId": "prop.m29.fern_3",
+      "x": 63.0,
+      "y": 64.5
+    },
+    {
+      "id": "cn_1",
+      "atomId": "prop.m29.canopy_v1",
+      "x": 8.5,
+      "y": 10.5
+    },
+    {
+      "id": "cn_2",
+      "atomId": "prop.m29.canopy_v2",
+      "x": 8.8,
+      "y": 51.0
+    },
+    {
+      "id": "cn_3",
+      "atomId": "prop.m29.canopy_v3",
+      "x": 9.5,
+      "y": 81.0
+    },
+    {
+      "id": "cn_4",
+      "atomId": "prop.m29.canopy_v4",
+      "x": 46.5,
+      "y": 8.5
+    },
+    {
+      "id": "cn_5",
+      "atomId": "prop.m29.canopy_v1",
+      "x": 82.5,
+      "y": 11.5
+    },
+    {
+      "id": "cn_6",
+      "atomId": "prop.m29.canopy_v2",
+      "x": 82.0,
+      "y": 44.5
+    },
+    {
+      "id": "cn_7",
+      "atomId": "prop.m29.canopy_v3",
+      "x": 81.5,
+      "y": 76.5
+    },
+    {
+      "id": "cn_8",
+      "atomId": "prop.m29.canopy_v4",
+      "x": 42.5,
+      "y": 82.0
+    }
+  ],
+  "zoneRegions": [
+    {
+      "id": "tp_ring_safe",
+      "shape": "circle",
+      "cx": 51.0,
+      "cy": 47.0,
+      "r": 9.0,
+      "tags": [
+        "player_tp_safe",
+        "no_trap_spawn"
+      ]
+    },
+    {
+      "id": "west_brook_z",
+      "shape": "rect",
+      "x": 20.5,
+      "y": 0.0,
+      "w": 8.8,
+      "h": 90.0,
+      "tags": [
+        "water_wadeable",
+        "no_loot_spawn",
+        "no_trap_spawn",
+        "no_player_tp"
+      ]
+    }
+  ],
   "spatial": {
     "width": 90,
     "height": 90,
@@ -21,324 +313,147 @@
         "y": 45
       }
     ],
+    "terrainZones": [
+      {
+        "id": "m29_west_brook",
+        "kind": "water_wadeable",
+        "style": "brook",
+        "x": 20.5,
+        "y": 0,
+        "w": 8.8,
+        "h": 90
+      }
+    ],
     "chestPoints": [
       {
-        "x": 22,
-        "y": 22
+        "x": 38.0,
+        "y": 17.5
       },
       {
-        "x": 68,
-        "y": 68
+        "x": 70.5,
+        "y": 18.5
+      },
+      {
+        "x": 14.0,
+        "y": 76.0
+      },
+      {
+        "x": 71.0,
+        "y": 74.0
+      },
+      {
+        "x": 35.5,
+        "y": 33.5
+      },
+      {
+        "x": 68.0,
+        "y": 29.5
       }
     ],
-    "obstacles": [
-      {
-        "id": "m29_cabin_nw_n",
-        "kind": "wall",
-        "style": "wood_wall",
-        "x": 77,
-        "y": 12,
-        "w": 1,
-        "h": 14
-      },
-      {
-        "id": "m29_cabin_nw_sw",
-        "kind": "wall",
-        "style": "wood_wall",
-        "x": 66,
-        "y": 11.999999999999998,
-        "w": 1,
-        "h": 5.3
-      },
-      {
-        "id": "m29_cabin_nw_se",
-        "kind": "wall",
-        "style": "wood_wall",
-        "x": 66,
-        "y": 20.7,
-        "w": 1,
-        "h": 5.3
-      },
-      {
-        "id": "m29_cabin_nw_w",
-        "kind": "wall",
-        "style": "wood_wall",
-        "x": 67,
-        "y": 12,
-        "w": 10,
-        "h": 1
-      },
-      {
-        "id": "m29_cabin_nw_en",
-        "kind": "wall",
-        "style": "wood_wall",
-        "x": 73.69999999999999,
-        "y": 25,
-        "w": 3.3,
-        "h": 1
-      },
-      {
-        "id": "m29_cabin_nw_es",
-        "kind": "wall",
-        "style": "wood_wall",
-        "x": 67,
-        "y": 25,
-        "w": 3.3,
-        "h": 1
-      },
-      {
-        "id": "m29_lodge_se_nw",
-        "kind": "wall",
-        "style": "wood_wall",
-        "x": 24,
-        "y": 64,
-        "w": 1,
-        "h": 5.3
-      },
-      {
-        "id": "m29_lodge_se_ne",
-        "kind": "wall",
-        "style": "wood_wall",
-        "x": 24,
-        "y": 72.7,
-        "w": 1,
-        "h": 5.3
-      },
-      {
-        "id": "m29_lodge_se_s",
-        "kind": "wall",
-        "style": "wood_wall",
-        "x": 13,
-        "y": 64,
-        "w": 1,
-        "h": 14
-      },
-      {
-        "id": "m29_lodge_se_wn",
-        "kind": "wall",
-        "style": "wood_wall",
-        "x": 20.699999999999996,
-        "y": 64,
-        "w": 3.3,
-        "h": 1
-      },
-      {
-        "id": "m29_lodge_se_ws",
-        "kind": "wall",
-        "style": "wood_wall",
-        "x": 13.999999999999991,
-        "y": 64,
-        "w": 3.3,
-        "h": 1
-      },
-      {
-        "id": "m29_lodge_se_e",
-        "kind": "wall",
-        "style": "wood_wall",
-        "x": 14,
-        "y": 77,
-        "w": 10,
-        "h": 1
-      },
-      {
-        "id": "m29_tree_ne1",
-        "kind": "tree",
-        "style": "pine",
-        "x": 73,
-        "y": 65,
-        "w": 3,
-        "h": 3
-      },
-      {
-        "id": "m29_tree_ne2",
-        "kind": "tree",
-        "style": "oak",
-        "x": 64.80000000000001,
-        "y": 75,
-        "w": 3.2,
-        "h": 3.2
-      },
-      {
-        "id": "m29_tree_sw1",
-        "kind": "tree",
-        "style": "oak",
-        "x": 19.800000000000004,
-        "y": 14.000000000000002,
-        "w": 3.2,
-        "h": 3.2
-      },
-      {
-        "id": "m29_tree_sw2",
-        "kind": "tree",
-        "style": "pine",
-        "x": 13,
-        "y": 23,
-        "w": 3,
-        "h": 3
-      },
-      {
-        "id": "m29_stone_mid1",
-        "kind": "cover",
-        "style": "forest_stone",
-        "x": 61.2,
-        "y": 30,
-        "w": 2.8,
-        "h": 3.2
-      },
-      {
-        "id": "m29_stone_mid2",
-        "kind": "cover",
-        "style": "forest_stone",
-        "x": 27.200000000000003,
-        "y": 58,
-        "w": 2.8,
-        "h": 3.2
-      },
-      {
-        "id": "m29_stone_e",
-        "kind": "cover",
-        "style": "forest_stone",
-        "x": 57.2,
-        "y": 62,
-        "w": 2.8,
-        "h": 2.8
-      }
-    ],
-    "bushes": [
-      {
-        "id": "m29_bush_n",
-        "kind": "bush",
-        "x": 72.5,
-        "y": 42,
-        "w": 4.5,
-        "h": 6
-      },
-      {
-        "id": "m29_bush_s",
-        "kind": "bush",
-        "x": 13,
-        "y": 42,
-        "w": 4.5,
-        "h": 6
-      },
-      {
-        "id": "m29_bush_w",
-        "kind": "bush",
-        "x": 41.5,
-        "y": 12,
-        "w": 6,
-        "h": 4.5
-      },
-      {
-        "id": "m29_bush_e",
-        "kind": "bush",
-        "x": 41.5,
-        "y": 73.5,
-        "w": 6,
-        "h": 4.5
-      },
-      {
-        "id": "m29_bush_nw_f",
-        "kind": "bush",
-        "x": 71.5,
-        "y": 29,
-        "w": 4.5,
-        "h": 5.5
-      },
-      {
-        "id": "m29_bush_ne_f",
-        "kind": "bush",
-        "x": 63.5,
-        "y": 57,
-        "w": 4.5,
-        "h": 5.5
-      },
-      {
-        "id": "m29_bush_sw_f",
-        "kind": "bush",
-        "x": 29.5,
-        "y": 16,
-        "w": 4.5,
-        "h": 5.5
-      },
-      {
-        "id": "m29_bush_se_f",
-        "kind": "bush",
-        "x": 12.5,
-        "y": 55,
-        "w": 4.5,
-        "h": 5.5
-      }
-    ],
+    "obstacles": [],
+    "bushes": [],
     "scenery": [
       {
-        "id": "m29_path_ns",
-        "kind": "road",
-        "style": "dirt",
-        "x": 6,
-        "y": 42,
-        "w": 78,
-        "h": 6
+        "id": "m29_canopy_meta_0",
+        "kind": "canopy",
+        "style": "forest_canopy",
+        "x": 4.5,
+        "y": 6.5,
+        "w": 8,
+        "h": 8
       },
       {
-        "id": "m29_path_ew",
-        "kind": "road",
-        "style": "dirt",
-        "x": 42,
-        "y": 6,
-        "w": 6,
-        "h": 78
+        "id": "m29_canopy_meta_1",
+        "kind": "canopy",
+        "style": "forest_canopy",
+        "x": 4.8,
+        "y": 47.0,
+        "w": 8,
+        "h": 8
       },
       {
-        "id": "m29_glade",
-        "kind": "plaza",
-        "style": "meadow",
-        "label": "林间空地",
-        "x": 36,
-        "y": 36,
-        "w": 18,
-        "h": 18
+        "id": "m29_canopy_meta_2",
+        "kind": "canopy",
+        "style": "forest_canopy",
+        "x": 5.5,
+        "y": 77.0,
+        "w": 8,
+        "h": 8
       },
       {
-        "id": "m29_flower_nw",
-        "kind": "flower_bed",
-        "style": "daisy",
-        "x": 54,
-        "y": 13,
-        "w": 6,
-        "h": 10
+        "id": "m29_canopy_meta_3",
+        "kind": "canopy",
+        "style": "forest_canopy",
+        "x": 42.5,
+        "y": 4.5,
+        "w": 8,
+        "h": 8
       },
       {
-        "id": "m29_flower_se",
-        "kind": "flower_bed",
-        "style": "daisy",
-        "x": 28,
-        "y": 66,
-        "w": 6,
-        "h": 10
+        "id": "m29_canopy_meta_4",
+        "kind": "canopy",
+        "style": "forest_canopy",
+        "x": 78.5,
+        "y": 7.5,
+        "w": 8,
+        "h": 8
       },
       {
-        "id": "m29_cabin_nw_floor",
-        "kind": "floor_wood",
-        "style": "forest",
-        "label": "林间木屋",
-        "x": 66,
-        "y": 12,
-        "w": 12,
-        "h": 14
-      },
-      {
-        "id": "m29_lodge_se_floor",
-        "kind": "floor_wood",
-        "style": "forest",
-        "label": "守林小屋",
-        "x": 13,
-        "y": 64,
-        "w": 12,
-        "h": 14
+        "id": "m29_canopy_meta_5",
+        "kind": "canopy",
+        "style": "forest_canopy",
+        "x": 78.0,
+        "y": 40.5,
+        "w": 8,
+        "h": 8
       }
     ]
   },
+  "devices": [],
+  "containers": [
+    {
+      "instanceId": "m29_ctr_1",
+      "containerId": "m29_hollow_log_nest",
+      "x": 38.0,
+      "y": 17.5,
+      "capacityOverride": 4
+    },
+    {
+      "instanceId": "m29_ctr_2",
+      "containerId": "m29_hunter_snare_pack",
+      "x": 70.5,
+      "y": 18.5,
+      "capacityOverride": 4
+    },
+    {
+      "instanceId": "m29_ctr_3",
+      "containerId": "m29_spellcard_moss_shrine",
+      "x": 14.0,
+      "y": 76.0,
+      "capacityOverride": 4
+    },
+    {
+      "instanceId": "m29_ctr_4",
+      "containerId": "m29_spring_water_basin",
+      "x": 71.0,
+      "y": 74.0,
+      "capacityOverride": 4
+    },
+    {
+      "instanceId": "m29_ctr_5",
+      "containerId": "m29_wheelchair_wreck_spot",
+      "x": 35.5,
+      "y": 33.5,
+      "capacityOverride": 4
+    },
+    {
+      "instanceId": "m29_ctr_6",
+      "containerId": "m29_wild_fruit_bush_basket",
+      "x": 68.0,
+      "y": 29.5,
+      "capacityOverride": 4
+    }
+  ],
   "itemSpawns": [
     {
       "areaStage": 99,

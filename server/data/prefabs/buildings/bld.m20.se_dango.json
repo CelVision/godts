@@ -1,0 +1,15 @@
+{
+  "buildingId": "bld.m20.se_dango",
+  "name": "团子小铺",
+  "worldW": 21.0,
+  "worldH": 22.0,
+  "rooms": [
+    {
+      "id": "main",
+      "roomId": "room.m20.se_dango_main",
+      "x": 0.0,
+      "y": 0.0,
+      "rotDeg": 0
+    }
+  ]
+}

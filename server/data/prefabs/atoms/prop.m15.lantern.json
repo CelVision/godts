@@ -1,0 +1,25 @@
+{
+  "atomId": "prop.m15.lantern",
+  "name": "青苔石灯笼",
+  "category": "lamp",
+  "worldW": 3.0,
+  "worldH": 3.0,
+  "visual": {
+    "asset": "/assets/props/prop_m15_stone_lantern_cool.png",
+    "layer": "L2",
+    "pxPerM": 64
+  },
+  "physics": {
+    "shape": "rect",
+    "heightClass": "low",
+    "blocksMove": true,
+    "blocksBullets": false,
+    "blocksBlast": false,
+    "w": 1.6,
+    "h": 1.6
+  },
+  "lighting": {
+    "blocksVision": false,
+    "castsShadow": false
+  }
+}

@@ -1,0 +1,25 @@
+{
+  "atomId": "prop.m21.valkyrie_dec",
+  "name": "女武神空降舱",
+  "category": "furniture",
+  "worldW": 3.2,
+  "worldH": 7.6,
+  "visual": {
+    "asset": "/assets/containers/container_m21_valkyrie_drop_pod_dormant.png",
+    "layer": "L2",
+    "pxPerM": 64
+  },
+  "physics": {
+    "shape": "rect",
+    "heightClass": "low",
+    "blocksMove": true,
+    "blocksBullets": false,
+    "blocksBlast": false,
+    "w": 2.6,
+    "h": 6.6
+  },
+  "lighting": {
+    "blocksVision": false,
+    "castsShadow": false
+  }
+}

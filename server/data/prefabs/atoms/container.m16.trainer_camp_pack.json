@@ -1,0 +1,29 @@
+{
+  "atomId": "container.m16.trainer_camp_pack",
+  "name": "野营背包",
+  "category": "container",
+  "worldW": 1.2,
+  "worldH": 1.2,
+  "visual": {
+    "asset": "/assets/containers/container_m16_trainer_camp_pack.png",
+    "layer": "L2",
+    "pxPerM": 64
+  },
+  "physics": {
+    "shape": "rect",
+    "heightClass": "low",
+    "blocksMove": true,
+    "blocksBullets": false,
+    "blocksBlast": false,
+    "w": 1.2,
+    "h": 1.2
+  },
+  "lighting": {
+    "blocksVision": false,
+    "castsShadow": false,
+    "opacity": 0.0
+  },
+  "zones": [
+    "no_trap_spawn"
+  ]
+}

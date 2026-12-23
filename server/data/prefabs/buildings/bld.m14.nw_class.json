@@ -1,0 +1,15 @@
+{
+  "buildingId": "bld.m14.nw_class",
+  "name": "光坂教室与话剧社",
+  "worldW": 32.0,
+  "worldH": 22.0,
+  "rooms": [
+    {
+      "id": "main",
+      "roomId": "room.m14.nw_class_main",
+      "x": 0.0,
+      "y": 0.0,
+      "rotDeg": 0
+    }
+  ]
+}

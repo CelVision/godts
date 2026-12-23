@@ -1,0 +1,321 @@
+{
+  "templateId": "m32_scp_facility",
+  "slotId": 32,
+  "items": [
+    {
+      "url": "/assets/tiles/floor_m32_cell_nw_chamfer.png",
+      "layer": "floor",
+      "cx": 19.75,
+      "cy": 19.75,
+      "w": 34.3,
+      "h": 34.3,
+      "rotDeg": 0.0
+    },
+    {
+      "url": "/assets/tiles/floor_m32_cell_ne_chamfer.png",
+      "layer": "floor",
+      "cx": 70.25,
+      "cy": 19.75,
+      "w": 34.3,
+      "h": 34.3,
+      "rotDeg": 0.0
+    },
+    {
+      "url": "/assets/tiles/floor_m32_cell_sw_chamfer.png",
+      "layer": "floor",
+      "cx": 19.75,
+      "cy": 70.25,
+      "w": 34.3,
+      "h": 34.3,
+      "rotDeg": 0.0
+    },
+    {
+      "url": "/assets/tiles/floor_m32_cell_se_chamfer.png",
+      "layer": "floor",
+      "cx": 70.25,
+      "cy": 70.25,
+      "w": 34.3,
+      "h": 34.3,
+      "rotDeg": 0.0
+    },
+    {
+      "url": "/assets/tiles/floor_m32_control_octagon.png",
+      "layer": "floor",
+      "cx": 45.0,
+      "cy": 45.0,
+      "w": 18.6,
+      "h": 18.6,
+      "rotDeg": 0.0
+    },
+    {
+      "url": "/assets/tiles/prop_m32_octagonal_grate_pit.png",
+      "layer": "floor",
+      "cx": 19.0,
+      "cy": 19.0,
+      "w": 15.2,
+      "h": 15.2,
+      "rotDeg": 0.0
+    },
+    {
+      "url": "/assets/props/prop_m32_hazard_ring_decal.png",
+      "layer": "floor",
+      "cx": 70.25,
+      "cy": 19.75,
+      "w": 26.5,
+      "h": 26.5,
+      "rotDeg": 0.0
+    },
+    {
+      "url": "/assets/props/prop_m32_drain_grate_strip.png",
+      "layer": "floor",
+      "cx": 45.0,
+      "cy": 14.0,
+      "w": 9.6,
+      "h": 2.2,
+      "rotDeg": 90.0
+    },
+    {
+      "url": "/assets/props/prop_m32_drain_grate_strip.png",
+      "layer": "floor",
+      "cx": 45.0,
+      "cy": 76.0,
+      "w": 9.6,
+      "h": 2.2,
+      "rotDeg": 90.0
+    },
+    {
+      "url": "/assets/props/prop_m32_drain_grate_strip.png",
+      "layer": "floor",
+      "cx": 16.0,
+      "cy": 45.0,
+      "w": 9.6,
+      "h": 2.2,
+      "rotDeg": 0.0
+    },
+    {
+      "url": "/assets/props/prop_m32_drain_grate_strip.png",
+      "layer": "floor",
+      "cx": 74.0,
+      "cy": 45.0,
+      "w": 9.6,
+      "h": 2.2,
+      "rotDeg": 0.0
+    },
+    {
+      "url": "/assets/building_skins/bld_m32_cell_nwse_skin.png",
+      "layer": "prop",
+      "cx": 19.75,
+      "cy": 19.75,
+      "w": 34.3,
+      "h": 34.3,
+      "rotDeg": 0.0
+    },
+    {
+      "url": "/assets/building_skins/bld_m32_cell_nesw_skin.png",
+      "layer": "prop",
+      "cx": 70.25,
+      "cy": 19.75,
+      "w": 34.3,
+      "h": 34.3,
+      "rotDeg": 0.0
+    },
+    {
+      "url": "/assets/building_skins/bld_m32_cell_nesw_skin.png",
+      "layer": "prop",
+      "cx": 19.75,
+      "cy": 70.25,
+      "w": 34.3,
+      "h": 34.3,
+      "rotDeg": 180.0
+    },
+    {
+      "url": "/assets/building_skins/bld_m32_cell_nwse_skin.png",
+      "layer": "prop",
+      "cx": 70.25,
+      "cy": 70.25,
+      "w": 34.3,
+      "h": 34.3,
+      "rotDeg": 180.0
+    },
+    {
+      "url": "/assets/props/prop_m32_stone_coffin_dais.png",
+      "layer": "prop",
+      "cx": 19.0,
+      "cy": 67.1,
+      "w": 8.0,
+      "h": 4.2,
+      "rotDeg": 0.0
+    },
+    {
+      "url": "/assets/props/prop_m32_cover_pillar.png",
+      "layer": "prop",
+      "cx": 9.5,
+      "cy": 9.5,
+      "w": 2.8,
+      "h": 2.8,
+      "rotDeg": 0.0
+    },
+    {
+      "url": "/assets/props/prop_m32_cover_pillar.png",
+      "layer": "prop",
+      "cx": 27.6,
+      "cy": 27.6,
+      "w": 2.8,
+      "h": 2.8,
+      "rotDeg": 0.0
+    },
+    {
+      "url": "/assets/props/prop_m32_cover_pillar.png",
+      "layer": "prop",
+      "cx": 64.0,
+      "cy": 14.0,
+      "w": 2.8,
+      "h": 2.8,
+      "rotDeg": 0.0
+    },
+    {
+      "url": "/assets/props/prop_m32_cover_pillar.png",
+      "layer": "prop",
+      "cx": 76.0,
+      "cy": 25.0,
+      "w": 2.8,
+      "h": 2.8,
+      "rotDeg": 0.0
+    },
+    {
+      "url": "/assets/props/prop_m32_cover_pillar.png",
+      "layer": "prop",
+      "cx": 10.0,
+      "cy": 61.0,
+      "w": 2.8,
+      "h": 2.8,
+      "rotDeg": 0.0
+    },
+    {
+      "url": "/assets/props/prop_m32_cover_pillar.png",
+      "layer": "prop",
+      "cx": 28.0,
+      "cy": 79.0,
+      "w": 2.8,
+      "h": 2.8,
+      "rotDeg": 0.0
+    },
+    {
+      "url": "/assets/props/prop_m32_cover_pillar.png",
+      "layer": "prop",
+      "cx": 62.5,
+      "cy": 64.0,
+      "w": 2.8,
+      "h": 2.8,
+      "rotDeg": 0.0
+    },
+    {
+      "url": "/assets/props/prop_m32_cover_pillar.png",
+      "layer": "prop",
+      "cx": 78.5,
+      "cy": 76.0,
+      "w": 2.8,
+      "h": 2.8,
+      "rotDeg": 0.0
+    },
+    {
+      "url": "/assets/props/prop_m32_containment_glass_bench.png",
+      "layer": "prop",
+      "cx": 65.5,
+      "cy": 73.0,
+      "w": 2.8,
+      "h": 7.6,
+      "rotDeg": 0.0
+    },
+    {
+      "url": "/assets/props/prop_m32_containment_glass_bench.png",
+      "layer": "prop",
+      "cx": 75.5,
+      "cy": 73.0,
+      "w": 2.8,
+      "h": 7.6,
+      "rotDeg": 0.0
+    },
+    {
+      "url": "/assets/props/prop_m32_lab_monitor_table.png",
+      "layer": "prop",
+      "cx": 10.5,
+      "cy": 22.0,
+      "w": 4.6,
+      "h": 3.0,
+      "rotDeg": 90.0
+    },
+    {
+      "url": "/assets/props/prop_m32_lab_monitor_table.png",
+      "layer": "prop",
+      "cx": 62.0,
+      "cy": 25.0,
+      "w": 4.6,
+      "h": 3.0,
+      "rotDeg": 0.0
+    },
+    {
+      "url": "/assets/props/prop_m32_lab_monitor_table.png",
+      "layer": "prop",
+      "cx": 26.5,
+      "cy": 62.5,
+      "w": 4.6,
+      "h": 3.0,
+      "rotDeg": 0.0
+    },
+    {
+      "url": "/assets/props/prop_m32_lab_monitor_table.png",
+      "layer": "prop",
+      "cx": 75.0,
+      "cy": 62.5,
+      "w": 4.6,
+      "h": 3.0,
+      "rotDeg": 0.0
+    },
+    {
+      "url": "/assets/props/prop_m32_control_desk_console.png",
+      "layer": "prop",
+      "cx": 45.8,
+      "cy": 51.6,
+      "w": 6.8,
+      "h": 2.8,
+      "rotDeg": 180.0
+    },
+    {
+      "url": "/assets/props/prop_m32_bio_decon_curtain.png",
+      "layer": "prop",
+      "cx": 32.6,
+      "cy": 21.75,
+      "w": 1.8,
+      "h": 7.5,
+      "rotDeg": 0.0
+    },
+    {
+      "url": "/assets/props/prop_m32_bio_decon_curtain.png",
+      "layer": "prop",
+      "cx": 57.4,
+      "cy": 21.75,
+      "w": 1.8,
+      "h": 7.5,
+      "rotDeg": 0.0
+    },
+    {
+      "url": "/assets/props/prop_m32_bio_decon_curtain.png",
+      "layer": "prop",
+      "cx": 32.6,
+      "cy": 68.25,
+      "w": 1.8,
+      "h": 7.5,
+      "rotDeg": 0.0
+    },
+    {
+      "url": "/assets/props/prop_m32_bio_decon_curtain.png",
+      "layer": "prop",
+      "cx": 57.4,
+      "cy": 68.25,
+      "w": 1.8,
+      "h": 7.5,
+      "rotDeg": 0.0
+    }
+  ]
+}

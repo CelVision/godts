@@ -1,0 +1,30 @@
+{
+  "atomId": "wall.m25.seg_1600",
+  "name": "m25墙段(16.00m)",
+  "category": "wall",
+  "worldW": 16.0,
+  "worldH": 1.0,
+  "visual": {
+    "asset": "/assets/walls/wall_m25_fairy_cottage_240cm.png",
+    "layer": "L2",
+    "pxPerM": 64
+  },
+  "physics": {
+    "shape": "rect",
+    "heightClass": "high",
+    "blocksMove": true,
+    "blocksBullets": true,
+    "blocksBlast": true,
+    "w": 16.0,
+    "h": 1.0
+  },
+  "lighting": {
+    "blocksVision": true,
+    "castsShadow": true,
+    "opacity": 1.0
+  },
+  "zones": [
+    "no_loot_spawn",
+    "no_trap_spawn"
+  ]
+}

@@ -1,0 +1,19 @@
+{
+  "atomId": "tile.m25.steps",
+  "name": "青苔踏步石",
+  "category": "tile",
+  "worldW": 6.2,
+  "worldH": 4.2,
+  "visual": {
+    "asset": "/assets/tiles/scenery_m25_stepping_stones.png",
+    "layer": "L0",
+    "pxPerM": 32
+  },
+  "physics": {
+    "shape": "none"
+  },
+  "lighting": {
+    "blocksVision": false,
+    "castsShadow": false
+  }
+}

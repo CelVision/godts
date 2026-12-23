@@ -1,0 +1,25 @@
+{
+  "atomId": "prop.m25.props_cl",
+  "name": "木屋杂物簇",
+  "category": "furniture",
+  "worldW": 4.2,
+  "worldH": 3.0,
+  "visual": {
+    "asset": "/assets/props/scenery_m25_cabin_props_cluster.png",
+    "layer": "L2",
+    "pxPerM": 64
+  },
+  "physics": {
+    "shape": "rect",
+    "heightClass": "low",
+    "blocksMove": true,
+    "blocksBullets": false,
+    "blocksBlast": false,
+    "w": 3.4,
+    "h": 2.2
+  },
+  "lighting": {
+    "blocksVision": false,
+    "castsShadow": false
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "atomId": "tile.m18.leaves_decal",
+  "name": "秋日落叶地贴",
+  "category": "tile",
+  "worldW": 11.0,
+  "worldH": 11.0,
+  "visual": {
+    "asset": "/assets/tiles/scenery_m18_fallen_leaves_decal.png",
+    "layer": "L0",
+    "pxPerM": 32
+  },
+  "physics": {
+    "shape": "none"
+  },
+  "lighting": {
+    "blocksVision": false,
+    "castsShadow": false
+  }
+}

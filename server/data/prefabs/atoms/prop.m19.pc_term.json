@@ -1,0 +1,19 @@
+{
+  "atomId": "prop.m19.pc_term",
+  "name": "PC联络终端",
+  "category": "device",
+  "worldW": 5.8,
+  "worldH": 3.2,
+  "visual": {
+    "asset": "/assets/devices/landmark_m19_pc_link_terminal.png",
+    "layer": "L2",
+    "pxPerM": 64
+  },
+  "physics": {
+    "shape": "none"
+  },
+  "lighting": {
+    "blocksVision": false,
+    "castsShadow": false
+  }
+}

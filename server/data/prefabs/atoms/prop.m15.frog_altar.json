@@ -1,0 +1,25 @@
+{
+  "atomId": "prop.m15.frog_altar",
+  "name": "青蛙神像祠",
+  "category": "cover",
+  "worldW": 5.8,
+  "worldH": 5.8,
+  "visual": {
+    "asset": "/assets/devices/landmark_m15_frog_statue_altar.png",
+    "layer": "L2",
+    "pxPerM": 64
+  },
+  "physics": {
+    "shape": "rect",
+    "heightClass": "low",
+    "blocksMove": true,
+    "blocksBullets": false,
+    "blocksBlast": false,
+    "w": 4.0,
+    "h": 4.0
+  },
+  "lighting": {
+    "blocksVision": false,
+    "castsShadow": false
+  }
+}

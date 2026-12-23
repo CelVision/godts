@@ -1,0 +1,19 @@
+{
+  "atomId": "tile.m31.master_taiko",
+  "name": "主太鼓展台",
+  "category": "tile",
+  "worldW": 6.2,
+  "worldH": 6.2,
+  "visual": {
+    "asset": "/assets/props/landmark_m31_master_taiko_stage.png",
+    "layer": "L0",
+    "pxPerM": 32
+  },
+  "physics": {
+    "shape": "none"
+  },
+  "lighting": {
+    "blocksVision": false,
+    "castsShadow": false
+  }
+}

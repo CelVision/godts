@@ -1,0 +1,25 @@
+{
+  "atomId": "prop.m17.bench",
+  "name": "学园长椅",
+  "category": "furniture",
+  "worldW": 4.6,
+  "worldH": 1.8,
+  "visual": {
+    "asset": "/assets/props/prop_m17_campus_bench.png",
+    "layer": "L2",
+    "pxPerM": 64
+  },
+  "physics": {
+    "shape": "rect",
+    "heightClass": "low",
+    "blocksMove": true,
+    "blocksBullets": false,
+    "blocksBlast": false,
+    "w": 4.0,
+    "h": 1.4
+  },
+  "lighting": {
+    "blocksVision": false,
+    "castsShadow": false
+  }
+}

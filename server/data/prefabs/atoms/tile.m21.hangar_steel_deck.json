@@ -1,0 +1,19 @@
+{
+  "atomId": "tile.m21.hangar_steel_deck",
+  "name": "机库钢板地面",
+  "category": "tile",
+  "worldW": 2.4,
+  "worldH": 2.4,
+  "visual": {
+    "asset": "/assets/tiles/floor_m21_hangar_steel_deck.png",
+    "layer": "L0",
+    "pxPerM": 32
+  },
+  "physics": {
+    "shape": "none"
+  },
+  "lighting": {
+    "blocksVision": false,
+    "castsShadow": false
+  }
+}

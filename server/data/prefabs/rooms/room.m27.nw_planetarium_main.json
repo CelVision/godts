@@ -1,0 +1,120 @@
+{
+  "roomId": "room.m27.nw_planetarium_main",
+  "name": "天象仪大厅主室",
+  "gridW": 26.0,
+  "gridH": 26.0,
+  "parts": [
+    {
+      "id": "w_00",
+      "atomId": "wall.m27.seg_1000",
+      "x": 13.0,
+      "y": 0.8,
+      "rotDeg": 0.0
+    },
+    {
+      "id": "w_01",
+      "atomId": "wall.m27.seg_1018",
+      "x": 21.6,
+      "y": 4.4,
+      "rotDeg": 45.0
+    },
+    {
+      "id": "w_02",
+      "atomId": "wall.m27.seg_1000",
+      "x": 25.2,
+      "y": 13.0,
+      "rotDeg": 90.0
+    },
+    {
+      "id": "w_03",
+      "atomId": "wall.m27.seg_1018",
+      "x": 21.6,
+      "y": 21.6,
+      "rotDeg": 135.0
+    },
+    {
+      "id": "w_04",
+      "atomId": "wall.m27.seg_240",
+      "x": 16.8,
+      "y": 25.2,
+      "rotDeg": 180.0
+    },
+    {
+      "id": "w_05",
+      "atomId": "wall.m27.seg_240",
+      "x": 9.2,
+      "y": 25.2,
+      "rotDeg": 180.0
+    },
+    {
+      "id": "w_06",
+      "atomId": "wall.m27.seg_1018",
+      "x": 4.4,
+      "y": 21.6,
+      "rotDeg": -135.0
+    },
+    {
+      "id": "w_07",
+      "atomId": "wall.m27.seg_1000",
+      "x": 0.8,
+      "y": 13.0,
+      "rotDeg": -90.0
+    },
+    {
+      "id": "w_08",
+      "atomId": "wall.m27.seg_1018",
+      "x": 4.4,
+      "y": 4.4,
+      "rotDeg": -45.0
+    },
+    {
+      "id": "door_s",
+      "atomId": "device.m19.auto_glass_door",
+      "x": 13.0,
+      "y": 25.2,
+      "rotDeg": 180.0
+    }
+  ],
+  "interiorZone": {
+    "id": "inside",
+    "shape": "polygon",
+    "points": [
+      {
+        "x": 8.0,
+        "y": 0.8
+      },
+      {
+        "x": 18.0,
+        "y": 0.8
+      },
+      {
+        "x": 25.2,
+        "y": 8.0
+      },
+      {
+        "x": 25.2,
+        "y": 18.0
+      },
+      {
+        "x": 18.0,
+        "y": 25.2
+      },
+      {
+        "x": 8.0,
+        "y": 25.2
+      },
+      {
+        "x": 0.8,
+        "y": 18.0
+      },
+      {
+        "x": 0.8,
+        "y": 8.0
+      }
+    ],
+    "tags": [
+      "indoor_shelter",
+      "full_lit_interior"
+    ]
+  }
+}

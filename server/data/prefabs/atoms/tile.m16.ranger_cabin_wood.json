@@ -1,0 +1,19 @@
+{
+  "atomId": "tile.m16.ranger_cabin_wood",
+  "name": "护林员木屋地板",
+  "category": "tile",
+  "worldW": 2.4,
+  "worldH": 2.4,
+  "visual": {
+    "asset": "/assets/tiles/floor_m16_ranger_cabin_wood.png",
+    "layer": "L0",
+    "pxPerM": 32
+  },
+  "physics": {
+    "shape": "none"
+  },
+  "lighting": {
+    "blocksVision": false,
+    "castsShadow": false
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "atomId": "prop.m20.planter",
+  "name": "木制花窗花箱",
+  "category": "furniture",
+  "worldW": 5.2,
+  "worldH": 1.9,
+  "visual": {
+    "asset": "/assets/props/prop_m20_flower_planter_box.png",
+    "layer": "L2",
+    "pxPerM": 64
+  },
+  "physics": {
+    "shape": "none"
+  },
+  "lighting": {
+    "blocksVision": false,
+    "castsShadow": false
+  }
+}

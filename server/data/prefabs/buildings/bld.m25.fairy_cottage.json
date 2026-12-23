@@ -1,0 +1,16 @@
+{
+  "buildingId": "bld.m25.fairy_cottage",
+  "name": "妖精驿站林间小屋",
+  "worldW": 8.4,
+  "worldH": 6.0,
+  "rooms": [
+    {
+      "id": "main",
+      "roomId": "room.m25.fairy_cottage_84x60",
+      "x": 0.0,
+      "y": 0.0,
+      "rotDeg": 0
+    }
+  ],
+  "notes": "补齐转角墙与双态拱木门后组装的首批小屋"
+}

@@ -1,0 +1,19 @@
+{
+  "atomId": "tile.m07.center_mosaic",
+  "name": "清水池中心马赛克",
+  "category": "tile",
+  "worldW": 17.5,
+  "worldH": 17.5,
+  "visual": {
+    "asset": "/assets/tiles/landmark_m07_center_fountain_mosaic.png",
+    "layer": "L0",
+    "pxPerM": 32
+  },
+  "physics": {
+    "shape": "none"
+  },
+  "lighting": {
+    "blocksVision": false,
+    "castsShadow": false
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "atomId": "prop.m18.maple_bush",
+  "name": "秋红灌木",
+  "category": "tree",
+  "worldW": 4.6,
+  "worldH": 4.2,
+  "visual": {
+    "asset": "/assets/props/prop_m18_autumn_maple_bush.png",
+    "layer": "L3",
+    "pxPerM": 64
+  },
+  "physics": {
+    "shape": "none"
+  },
+  "lighting": {
+    "blocksVision": false,
+    "castsShadow": false
+  }
+}

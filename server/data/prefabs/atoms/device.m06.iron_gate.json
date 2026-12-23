@@ -1,0 +1,19 @@
+{
+  "atomId": "device.m06.iron_gate",
+  "name": "雕花铁艺大门",
+  "category": "device",
+  "worldW": 5.8,
+  "worldH": 2.0,
+  "visual": {
+    "asset": "/assets/devices/landmark_m06_wrought_iron_gate.png",
+    "layer": "L2",
+    "pxPerM": 64
+  },
+  "physics": {
+    "shape": "none"
+  },
+  "lighting": {
+    "blocksVision": false,
+    "castsShadow": false
+  }
+}

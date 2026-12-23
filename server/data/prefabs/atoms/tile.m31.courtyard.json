@@ -1,0 +1,19 @@
+{
+  "atomId": "tile.m31.courtyard",
+  "name": "中庭石板广场",
+  "category": "tile",
+  "worldW": 63.0,
+  "worldH": 42.0,
+  "visual": {
+    "asset": "/assets/tiles/floor_m31_courtyard_pad.png",
+    "layer": "L0",
+    "pxPerM": 32
+  },
+  "physics": {
+    "shape": "none"
+  },
+  "lighting": {
+    "blocksVision": false,
+    "castsShadow": false
+  }
+}

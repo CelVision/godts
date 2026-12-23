@@ -1,0 +1,31 @@
+{
+  "atomId": "device.m00.void_gate",
+  "name": "虚空灵能滑门(4.0x2.0m)",
+  "category": "door",
+  "worldW": 4.0,
+  "worldH": 2.0,
+  "visual": {
+    "asset": "/assets/devices/door_m00_void_gate_closed.png",
+    "openAsset": "/assets/devices/door_m00_void_gate_open.png",
+    "layer": "L2",
+    "pxPerM": 64
+  },
+  "physics": {
+    "shape": "rect",
+    "heightClass": "high",
+    "blocksMove": true,
+    "blocksBullets": true,
+    "blocksBlast": true,
+    "w": 4.0,
+    "h": 2.0
+  },
+  "lighting": {
+    "blocksVision": true,
+    "castsShadow": true,
+    "opacity": 1.0
+  },
+  "zones": [
+    "no_loot_spawn",
+    "no_trap_spawn"
+  ]
+}

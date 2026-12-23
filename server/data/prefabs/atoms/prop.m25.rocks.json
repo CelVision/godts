@@ -1,0 +1,25 @@
+{
+  "atomId": "prop.m25.rocks",
+  "name": "青苔石簇",
+  "category": "cover",
+  "worldW": 3.8,
+  "worldH": 3.4,
+  "visual": {
+    "asset": "/assets/props/scenery_m25_moss_rock_cluster.png",
+    "layer": "L2",
+    "pxPerM": 64
+  },
+  "physics": {
+    "shape": "rect",
+    "heightClass": "low",
+    "blocksMove": true,
+    "blocksBullets": false,
+    "blocksBlast": false,
+    "w": 2.8,
+    "h": 2.4
+  },
+  "lighting": {
+    "blocksVision": false,
+    "castsShadow": false
+  }
+}

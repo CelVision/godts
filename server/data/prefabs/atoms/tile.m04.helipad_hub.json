@@ -1,0 +1,19 @@
+{
+  "atomId": "tile.m04.helipad_hub",
+  "name": "索拉里斯中央圆台",
+  "category": "tile",
+  "worldW": 20.0,
+  "worldH": 20.0,
+  "visual": {
+    "asset": "/assets/tiles/scenery_m04_helipad_hub.png",
+    "layer": "L0",
+    "pxPerM": 32
+  },
+  "physics": {
+    "shape": "none"
+  },
+  "lighting": {
+    "blocksVision": false,
+    "castsShadow": false
+  }
+}

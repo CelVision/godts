@@ -1,0 +1,25 @@
+{
+  "atomId": "prop.m23.hull",
+  "name": "雪埋残骸船壳",
+  "category": "cover",
+  "worldW": 9.6,
+  "worldH": 7.6,
+  "visual": {
+    "asset": "/assets/props/prop_m23_snow_hull_plate.png",
+    "layer": "L2",
+    "pxPerM": 64
+  },
+  "physics": {
+    "shape": "rect",
+    "heightClass": "low",
+    "blocksMove": true,
+    "blocksBullets": false,
+    "blocksBlast": false,
+    "w": 6.4,
+    "h": 4.8
+  },
+  "lighting": {
+    "blocksVision": false,
+    "castsShadow": false
+  }
+}

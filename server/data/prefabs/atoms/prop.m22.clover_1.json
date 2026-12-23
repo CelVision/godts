@@ -1,0 +1,19 @@
+{
+  "atomId": "prop.m22.clover_1",
+  "name": "三叶草花丛1",
+  "category": "tree",
+  "worldW": 5.4,
+  "worldH": 5.0,
+  "visual": {
+    "asset": "/assets/props/prop_m22_clover_meadow_bush.png",
+    "layer": "L3",
+    "pxPerM": 64
+  },
+  "physics": {
+    "shape": "none"
+  },
+  "lighting": {
+    "blocksVision": false,
+    "castsShadow": false
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "atomId": "device.m05.cipher_safe",
+  "name": "指挥中心密码金库",
+  "category": "device",
+  "worldW": 4.8,
+  "worldH": 4.8,
+  "visual": {
+    "asset": "/assets/devices/landmark_m05_cipher_safe.png",
+    "layer": "L2",
+    "pxPerM": 64
+  },
+  "physics": {
+    "shape": "none"
+  },
+  "lighting": {
+    "blocksVision": false,
+    "castsShadow": false
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "atomId": "tile.m13.dust_crack",
+  "name": "焦土裂纹贴花",
+  "category": "tile",
+  "worldW": 9.0,
+  "worldH": 7.0,
+  "visual": {
+    "asset": "/assets/tiles/scenery_m13_dust_crack_decal.png",
+    "layer": "L0",
+    "pxPerM": 32
+  },
+  "physics": {
+    "shape": "none"
+  },
+  "lighting": {
+    "blocksVision": false,
+    "castsShadow": false
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "buildingId": "bld.m01.se_ruin_outpost",
+  "name": "石质废墟哨站",
+  "worldW": 20.0,
+  "worldH": 18.0,
+  "rooms": [
+    {
+      "id": "main",
+      "roomId": "room.m01.se_ruin_outpost_main",
+      "x": 0.0,
+      "y": 0.0,
+      "rotDeg": 0
+    }
+  ],
+  "buildingSkin": {
+    "enabled": true,
+    "asset": "/assets/building_skins/bld_m01_se_ruin_outpost.png",
+    "iouScore": 0.9127
+  }
+}

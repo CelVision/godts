@@ -1,0 +1,89 @@
+{
+  "roomId": "room.m02.ne_shed_main",
+  "name": "东北器材仓库",
+  "gridW": 14.4,
+  "gridH": 11.2,
+  "parts": [
+    {
+      "id": "c_nw",
+      "atomId": "wall.m02.rect_corner",
+      "x": 0.6,
+      "y": 0.6,
+      "rotDeg": 0
+    },
+    {
+      "id": "c_ne",
+      "atomId": "wall.m02.rect_corner",
+      "x": 13.8,
+      "y": 0.6,
+      "rotDeg": 90
+    },
+    {
+      "id": "c_se",
+      "atomId": "wall.m02.rect_corner",
+      "x": 13.8,
+      "y": 10.6,
+      "rotDeg": 180
+    },
+    {
+      "id": "c_sw",
+      "atomId": "wall.m02.rect_corner",
+      "x": 0.6,
+      "y": 10.6,
+      "rotDeg": 270
+    },
+    {
+      "id": "w_n",
+      "atomId": "wall.m02.seg_1200",
+      "x": 7.2,
+      "y": 0.6,
+      "rotDeg": 0
+    },
+    {
+      "id": "w_s_0",
+      "atomId": "wall.m02.seg_440",
+      "x": 3.4,
+      "y": 10.6,
+      "rotDeg": 0
+    },
+    {
+      "id": "w_s_1",
+      "atomId": "wall.m02.seg_440",
+      "x": 11.0,
+      "y": 10.6,
+      "rotDeg": 0
+    },
+    {
+      "id": "door_w_s",
+      "atomId": "device.m02.school_door",
+      "x": 7.2,
+      "y": 10.6,
+      "rotDeg": 0
+    },
+    {
+      "id": "w_w",
+      "atomId": "wall.m02.seg_880",
+      "x": 0.6,
+      "y": 5.6,
+      "rotDeg": 90
+    },
+    {
+      "id": "w_e",
+      "atomId": "wall.m02.seg_880",
+      "x": 13.8,
+      "y": 5.6,
+      "rotDeg": 90
+    }
+  ],
+  "interiorZone": {
+    "id": "inside",
+    "shape": "rect",
+    "x": 1.2,
+    "y": 1.2,
+    "w": 12.0,
+    "h": 8.8,
+    "tags": [
+      "indoor_shelter"
+    ]
+  }
+}

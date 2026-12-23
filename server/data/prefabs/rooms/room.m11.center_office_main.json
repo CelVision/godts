@@ -1,0 +1,129 @@
+{
+  "roomId": "room.m11.center_office_main",
+  "name": "中央校长室",
+  "gridW": 32.6,
+  "gridH": 30.0,
+  "parts": [
+    {
+      "id": "c_nw",
+      "atomId": "wall.m11.rect_corner",
+      "x": 0.65,
+      "y": 0.65,
+      "rotDeg": 0
+    },
+    {
+      "id": "c_ne",
+      "atomId": "wall.m11.rect_corner",
+      "x": 31.95,
+      "y": 0.65,
+      "rotDeg": 90
+    },
+    {
+      "id": "c_se",
+      "atomId": "wall.m11.rect_corner",
+      "x": 31.95,
+      "y": 29.35,
+      "rotDeg": 180
+    },
+    {
+      "id": "c_sw",
+      "atomId": "wall.m11.rect_corner",
+      "x": 0.65,
+      "y": 29.35,
+      "rotDeg": 270
+    },
+    {
+      "id": "w_n_0",
+      "atomId": "wall.m11.seg_3000",
+      "x": 16.3,
+      "y": 0.65,
+      "rotDeg": 0
+    },
+    {
+      "id": "w_s_0",
+      "atomId": "wall.m11.seg_1260",
+      "x": 7.6,
+      "y": 29.35,
+      "rotDeg": 0
+    },
+    {
+      "id": "w_s_1",
+      "atomId": "wall.m11.seg_1260",
+      "x": 25.0,
+      "y": 29.35,
+      "rotDeg": 0
+    },
+    {
+      "id": "w_w_0",
+      "atomId": "wall.m11.seg_1140",
+      "x": 0.65,
+      "y": 7.0,
+      "rotDeg": 90
+    },
+    {
+      "id": "d_w_1",
+      "atomId": "device.m11.office_door",
+      "x": 0.65,
+      "y": 15.0,
+      "rotDeg": 90
+    },
+    {
+      "id": "w_w_2",
+      "atomId": "wall.m11.seg_1140",
+      "x": 0.65,
+      "y": 23.0,
+      "rotDeg": 90
+    },
+    {
+      "id": "w_e_0",
+      "atomId": "wall.m11.seg_1140",
+      "x": 31.95,
+      "y": 7.0,
+      "rotDeg": 90
+    },
+    {
+      "id": "d_e_1",
+      "atomId": "device.m11.office_door",
+      "x": 31.95,
+      "y": 15.0,
+      "rotDeg": 90
+    },
+    {
+      "id": "w_e_2",
+      "atomId": "wall.m11.seg_1140",
+      "x": 31.95,
+      "y": 23.0,
+      "rotDeg": 90
+    }
+  ],
+  "doorSlots": [
+    {
+      "id": "ds_w_1",
+      "x": 0.65,
+      "y": 15.0,
+      "w": 1.3,
+      "h": 4.6,
+      "defaultDevice": "device.m11.office_door"
+    },
+    {
+      "id": "ds_e_1",
+      "x": 31.95,
+      "y": 15.0,
+      "w": 1.3,
+      "h": 4.6,
+      "defaultDevice": "device.m11.office_door"
+    }
+  ],
+  "interiorZone": {
+    "id": "inside",
+    "shape": "rect",
+    "x": 1.3,
+    "y": 1.3,
+    "w": 30.0,
+    "h": 27.4,
+    "tags": [
+      "indoor_shelter",
+      "full_lit_interior"
+    ]
+  }
+}

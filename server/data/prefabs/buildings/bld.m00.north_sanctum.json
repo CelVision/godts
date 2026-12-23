@@ -1,0 +1,15 @@
+{
+  "buildingId": "bld.m00.north_sanctum",
+  "name": "无月北侧圣殿",
+  "worldW": 32.0,
+  "worldH": 20.8,
+  "rooms": [
+    {
+      "id": "main",
+      "roomId": "room.m00.north_sanctum_320x208",
+      "x": 0.0,
+      "y": 0.0,
+      "rotDeg": 0
+    }
+  ]
+}

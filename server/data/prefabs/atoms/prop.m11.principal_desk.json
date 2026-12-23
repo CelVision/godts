@@ -1,0 +1,25 @@
+{
+  "atomId": "prop.m11.principal_desk",
+  "name": "校长办公桌",
+  "category": "furniture",
+  "worldW": 9.6,
+  "worldH": 3.6,
+  "visual": {
+    "asset": "/assets/devices/landmark_m11_principal_desk.png",
+    "layer": "L2",
+    "pxPerM": 64
+  },
+  "physics": {
+    "shape": "rect",
+    "heightClass": "low",
+    "blocksMove": true,
+    "blocksBullets": false,
+    "blocksBlast": false,
+    "w": 8.4,
+    "h": 2.6
+  },
+  "lighting": {
+    "blocksVision": false,
+    "castsShadow": false
+  }
+}

@@ -1,0 +1,25 @@
+{
+  "atomId": "prop.m28.bench",
+  "name": "军械整备工作台",
+  "category": "furniture",
+  "worldW": 8.6,
+  "worldH": 4.6,
+  "visual": {
+    "asset": "/assets/props/prop_m28_hazmat_workbench.png",
+    "layer": "L2",
+    "pxPerM": 64
+  },
+  "physics": {
+    "shape": "rect",
+    "heightClass": "low",
+    "blocksMove": true,
+    "blocksBullets": false,
+    "blocksBlast": false,
+    "w": 7.6,
+    "h": 3.6
+  },
+  "lighting": {
+    "blocksVision": false,
+    "castsShadow": false
+  }
+}

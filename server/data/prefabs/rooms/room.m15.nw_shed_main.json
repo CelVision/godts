@@ -1,0 +1,83 @@
+{
+  "roomId": "room.m15.nw_shed_main",
+  "name": "湖畔宝库",
+  "gridW": 12.0,
+  "gridH": 8.8,
+  "parts": [
+    {
+      "id": "c_nw",
+      "atomId": "wall.m15.rect_corner",
+      "x": 0.55,
+      "y": 0.55,
+      "rotDeg": 0
+    },
+    {
+      "id": "c_ne",
+      "atomId": "wall.m15.rect_corner",
+      "x": 11.45,
+      "y": 0.55,
+      "rotDeg": 90
+    },
+    {
+      "id": "c_se",
+      "atomId": "wall.m15.rect_corner",
+      "x": 11.45,
+      "y": 8.25,
+      "rotDeg": 180
+    },
+    {
+      "id": "c_sw",
+      "atomId": "wall.m15.rect_corner",
+      "x": 0.55,
+      "y": 8.25,
+      "rotDeg": 270
+    },
+    {
+      "id": "w_n_0",
+      "atomId": "wall.m15.seg_980",
+      "x": 6.0,
+      "y": 0.55,
+      "rotDeg": 0
+    },
+    {
+      "id": "w_s_0",
+      "atomId": "wall.m15.seg_110",
+      "x": 1.65,
+      "y": 8.25,
+      "rotDeg": 0
+    },
+    {
+      "id": "w_s_1",
+      "atomId": "wall.m15.seg_110",
+      "x": 10.35,
+      "y": 8.25,
+      "rotDeg": 0
+    },
+    {
+      "id": "w_w_0",
+      "atomId": "wall.m15.seg_660",
+      "x": 0.55,
+      "y": 4.4,
+      "rotDeg": 90
+    },
+    {
+      "id": "w_e_0",
+      "atomId": "wall.m15.seg_660",
+      "x": 11.45,
+      "y": 4.4,
+      "rotDeg": 90
+    }
+  ],
+  "doorSlots": [],
+  "interiorZone": {
+    "id": "inside",
+    "shape": "rect",
+    "x": 1.1,
+    "y": 1.1,
+    "w": 9.8,
+    "h": 6.6,
+    "tags": [
+      "indoor_shelter"
+    ]
+  }
+}

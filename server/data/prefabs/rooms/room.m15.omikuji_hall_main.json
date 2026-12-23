@@ -1,0 +1,83 @@
+{
+  "roomId": "room.m15.omikuji_hall_main",
+  "name": "神签授与所",
+  "gridW": 17.5,
+  "gridH": 9.0,
+  "parts": [
+    {
+      "id": "c_nw",
+      "atomId": "wall.m15.rect_corner",
+      "x": 0.55,
+      "y": 0.55,
+      "rotDeg": 0
+    },
+    {
+      "id": "c_ne",
+      "atomId": "wall.m15.rect_corner",
+      "x": 16.95,
+      "y": 0.55,
+      "rotDeg": 90
+    },
+    {
+      "id": "c_se",
+      "atomId": "wall.m15.rect_corner",
+      "x": 16.95,
+      "y": 8.45,
+      "rotDeg": 180
+    },
+    {
+      "id": "c_sw",
+      "atomId": "wall.m15.rect_corner",
+      "x": 0.55,
+      "y": 8.45,
+      "rotDeg": 270
+    },
+    {
+      "id": "w_n_0",
+      "atomId": "wall.m15.seg_1530",
+      "x": 8.75,
+      "y": 0.55,
+      "rotDeg": 0
+    },
+    {
+      "id": "w_s_0",
+      "atomId": "wall.m15.seg_190",
+      "x": 2.05,
+      "y": 8.45,
+      "rotDeg": 0
+    },
+    {
+      "id": "w_s_1",
+      "atomId": "wall.m15.seg_190",
+      "x": 15.45,
+      "y": 8.45,
+      "rotDeg": 0
+    },
+    {
+      "id": "w_w_0",
+      "atomId": "wall.m15.seg_680",
+      "x": 0.55,
+      "y": 4.5,
+      "rotDeg": 90
+    },
+    {
+      "id": "w_e_0",
+      "atomId": "wall.m15.seg_680",
+      "x": 16.95,
+      "y": 4.5,
+      "rotDeg": 90
+    }
+  ],
+  "doorSlots": [],
+  "interiorZone": {
+    "id": "inside",
+    "shape": "rect",
+    "x": 1.1,
+    "y": 1.1,
+    "w": 15.3,
+    "h": 6.8,
+    "tags": [
+      "indoor_shelter"
+    ]
+  }
+}

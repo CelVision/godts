@@ -1,0 +1,19 @@
+{
+  "atomId": "tile.m20.dango_floor",
+  "name": "团子铺地砖",
+  "category": "tile",
+  "worldW": 19.0,
+  "worldH": 20.0,
+  "visual": {
+    "asset": "/assets/tiles/floor_m20_faded_shop_tile.png",
+    "layer": "L0",
+    "pxPerM": 32
+  },
+  "physics": {
+    "shape": "none"
+  },
+  "lighting": {
+    "blocksVision": false,
+    "castsShadow": false
+  }
+}

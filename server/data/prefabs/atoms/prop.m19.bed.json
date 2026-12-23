@@ -1,0 +1,25 @@
+{
+  "atomId": "prop.m19.bed",
+  "name": "住院恢复病床",
+  "category": "furniture",
+  "worldW": 5.2,
+  "worldH": 8.6,
+  "visual": {
+    "asset": "/assets/props/prop_m19_recovery_bed_cover.png",
+    "layer": "L2",
+    "pxPerM": 64
+  },
+  "physics": {
+    "shape": "rect",
+    "heightClass": "low",
+    "blocksMove": true,
+    "blocksBullets": false,
+    "blocksBlast": false,
+    "w": 4.2,
+    "h": 7.4
+  },
+  "lighting": {
+    "blocksVision": false,
+    "castsShadow": false
+  }
+}

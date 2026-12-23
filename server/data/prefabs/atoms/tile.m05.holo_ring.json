@@ -1,0 +1,19 @@
+{
+  "atomId": "tile.m05.holo_ring",
+  "name": "战术全息雷达环",
+  "category": "tile",
+  "worldW": 22.0,
+  "worldH": 22.0,
+  "visual": {
+    "asset": "/assets/devices/landmark_m05_tactical_holo_ring.png",
+    "layer": "L0",
+    "pxPerM": 32
+  },
+  "physics": {
+    "shape": "none"
+  },
+  "lighting": {
+    "blocksVision": false,
+    "castsShadow": false
+  }
+}

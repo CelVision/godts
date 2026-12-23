@@ -1,4 +1,5 @@
 {
+  "schemaVersion": 2,
   "templateId": "m20_spring_town",
   "slotId": 20,
   "branchId": 0,
@@ -10,6 +11,384 @@
   "biomeId": "school_urban",
   "isIndoor": false,
   "weatherExposure": 1,
+  "baseFloor": {
+    "asset": "/assets/terrains/m20_ground_base.png",
+    "tileMeters": 90,
+    "isFullMap": true
+  },
+  "buildings": [
+    {
+      "id": "bld_nw_shed",
+      "buildingId": "bld.m20.nw_shed",
+      "x": 7.5,
+      "y": 12.5,
+      "rotDeg": 0
+    },
+    {
+      "id": "bld_nw_bakery",
+      "buildingId": "bld.m20.nw_bakery",
+      "x": 20.0,
+      "y": 7.5,
+      "rotDeg": 0
+    },
+    {
+      "id": "bld_se_dango",
+      "buildingId": "bld.m20.se_dango",
+      "x": 60.5,
+      "y": 52.0,
+      "rotDeg": 0
+    }
+  ],
+  "outdoorEntities": [
+    {
+      "id": "fl_shed",
+      "atomId": "tile.m20.shed_floor",
+      "x": 14.0,
+      "y": 23.0
+    },
+    {
+      "id": "fl_bake",
+      "atomId": "tile.m20.bakery_floor",
+      "x": 29.0,
+      "y": 20.5
+    },
+    {
+      "id": "fl_dango",
+      "atomId": "tile.m20.dango_floor",
+      "x": 71.0,
+      "y": 63.0
+    },
+    {
+      "id": "pt_1",
+      "atomId": "tile.m20.petals",
+      "x": 45.0,
+      "y": 45.0
+    },
+    {
+      "id": "pt_2",
+      "atomId": "tile.m20.petals",
+      "x": 68.0,
+      "y": 20.0,
+      "rotDeg": 30
+    },
+    {
+      "id": "pt_3",
+      "atomId": "tile.m20.petals",
+      "x": 20.0,
+      "y": 60.0,
+      "rotDeg": -20
+    },
+    {
+      "id": "oven_nw",
+      "atomId": "prop.m20.oven",
+      "x": 28.5,
+      "y": 11.4
+    },
+    {
+      "id": "bcnt_nw",
+      "atomId": "prop.m20.bakery_cnt",
+      "x": 29.0,
+      "y": 16.5
+    },
+    {
+      "id": "brk_1",
+      "atomId": "prop.m20.bread_rack",
+      "x": 29.0,
+      "y": 21.5
+    },
+    {
+      "id": "brk_2",
+      "atomId": "prop.m20.bread_rack",
+      "x": 29.0,
+      "y": 28.0
+    },
+    {
+      "id": "sh_cr1",
+      "atomId": "prop.m20.shed_crate",
+      "x": 12.2,
+      "y": 17.8
+    },
+    {
+      "id": "sh_cr2",
+      "atomId": "prop.m20.bench",
+      "x": 13.8,
+      "y": 25.0
+    },
+    {
+      "id": "pl_b1",
+      "atomId": "prop.m20.planter",
+      "x": 24.5,
+      "y": 35.0
+    },
+    {
+      "id": "pl_b2",
+      "atomId": "prop.m20.planter",
+      "x": 33.5,
+      "y": 35.0
+    },
+    {
+      "id": "lg_ne1",
+      "atomId": "prop.m20.ledge",
+      "x": 54.0,
+      "y": 27.5,
+      "rotDeg": 24
+    },
+    {
+      "id": "lg_ne2",
+      "atomId": "prop.m20.ledge",
+      "x": 66.5,
+      "y": 33.0,
+      "rotDeg": 24
+    },
+    {
+      "id": "lg_ne3",
+      "atomId": "prop.m20.ledge",
+      "x": 79.0,
+      "y": 35.5,
+      "rotDeg": 0
+    },
+    {
+      "id": "st_ne1",
+      "atomId": "tile.m20.stairs",
+      "x": 60.2,
+      "y": 30.2,
+      "rotDeg": 24
+    },
+    {
+      "id": "st_ne2",
+      "atomId": "tile.m20.stairs",
+      "x": 72.5,
+      "y": 35.2,
+      "rotDeg": 12
+    },
+    {
+      "id": "bn_ne1",
+      "atomId": "prop.m20.bench",
+      "x": 64.5,
+      "y": 16.5,
+      "rotDeg": 22
+    },
+    {
+      "id": "bn_ne2",
+      "atomId": "prop.m20.bench",
+      "x": 77.5,
+      "y": 28.5,
+      "rotDeg": 22
+    },
+    {
+      "id": "bs_n",
+      "atomId": "prop.m20.backstop",
+      "x": 25.8,
+      "y": 52.0,
+      "rotDeg": 0
+    },
+    {
+      "id": "bs_d",
+      "atomId": "prop.m20.backstop",
+      "x": 32.0,
+      "y": 54.7,
+      "rotDeg": 45
+    },
+    {
+      "id": "bs_e",
+      "atomId": "prop.m20.backstop",
+      "x": 34.7,
+      "y": 60.8,
+      "rotDeg": 90
+    },
+    {
+      "id": "home_p",
+      "atomId": "tile.m20.home_plate",
+      "x": 19.5,
+      "y": 68.5
+    },
+    {
+      "id": "bat_dug",
+      "atomId": "prop.m20.bat_dugout",
+      "x": 8.8,
+      "y": 67.5
+    },
+    {
+      "id": "dg_cnt",
+      "atomId": "prop.m20.bakery_cnt",
+      "x": 71.0,
+      "y": 55.8
+    },
+    {
+      "id": "dg_r1",
+      "atomId": "prop.m20.dango_rack",
+      "x": 74.0,
+      "y": 60.8
+    },
+    {
+      "id": "dg_r2",
+      "atomId": "prop.m20.dango_rack",
+      "x": 74.0,
+      "y": 65.2
+    },
+    {
+      "id": "dg_r3",
+      "atomId": "prop.m20.dango_rack",
+      "x": 74.0,
+      "y": 69.5
+    },
+    {
+      "id": "clock",
+      "atomId": "prop.m20.clock",
+      "x": 55.8,
+      "y": 73.5
+    },
+    {
+      "id": "bn_se",
+      "atomId": "prop.m20.bench",
+      "x": 74.5,
+      "y": 76.2
+    },
+    {
+      "id": "pl_d1",
+      "atomId": "prop.m20.planter",
+      "x": 63.5,
+      "y": 75.6
+    },
+    {
+      "id": "bb_1",
+      "atomId": "prop.m20.blossom_bush",
+      "x": 55.8,
+      "y": 62.5
+    },
+    {
+      "id": "bb_2",
+      "atomId": "prop.m20.blossom_bush",
+      "x": 55.8,
+      "y": 57.5,
+      "rotDeg": 25
+    },
+    {
+      "id": "bb_3",
+      "atomId": "prop.m20.blossom_bush",
+      "x": 37.0,
+      "y": 53.0,
+      "rotDeg": -18
+    },
+    {
+      "id": "bb_4",
+      "atomId": "prop.m20.blossom_bush",
+      "x": 11.5,
+      "y": 52.2,
+      "rotDeg": 15
+    },
+    {
+      "id": "bb_5",
+      "atomId": "prop.m20.blossom_bush",
+      "x": 61.5,
+      "y": 24.5,
+      "rotDeg": -22
+    },
+    {
+      "id": "bb_6",
+      "atomId": "prop.m20.blossom_bush",
+      "x": 80.5,
+      "y": 22.0,
+      "rotDeg": 18
+    },
+    {
+      "id": "sk_01",
+      "atomId": "prop.m20.sakura_v1",
+      "x": 6.0,
+      "y": 7.2,
+      "rotDeg": 33
+    },
+    {
+      "id": "sk_02",
+      "atomId": "prop.m20.sakura_v2",
+      "x": 5.2,
+      "y": 26.5,
+      "rotDeg": 66
+    },
+    {
+      "id": "sk_03",
+      "atomId": "prop.m20.sakura_v3",
+      "x": 59.5,
+      "y": 14.5,
+      "rotDeg": 99
+    },
+    {
+      "id": "sk_04",
+      "atomId": "prop.m20.sakura_v1",
+      "x": 74.5,
+      "y": 25.0,
+      "rotDeg": 33
+    },
+    {
+      "id": "sk_05",
+      "atomId": "prop.m20.sakura_v2",
+      "x": 71.0,
+      "y": 7.0,
+      "rotDeg": 66
+    },
+    {
+      "id": "sk_06",
+      "atomId": "prop.m20.sakura_v3",
+      "x": 83.8,
+      "y": 11.5,
+      "rotDeg": 99
+    },
+    {
+      "id": "sk_07",
+      "atomId": "prop.m20.sakura_v2",
+      "x": 5.6,
+      "y": 56.0,
+      "rotDeg": 66
+    },
+    {
+      "id": "sk_08",
+      "atomId": "prop.m20.sakura_v1",
+      "x": 6.2,
+      "y": 82.0,
+      "rotDeg": 33
+    },
+    {
+      "id": "sk_09",
+      "atomId": "prop.m20.sakura_v3",
+      "x": 21.5,
+      "y": 84.0,
+      "rotDeg": 99
+    },
+    {
+      "id": "sk_10",
+      "atomId": "prop.m20.sakura_v2",
+      "x": 84.2,
+      "y": 55.5,
+      "rotDeg": 66
+    },
+    {
+      "id": "sk_11",
+      "atomId": "prop.m20.sakura_v1",
+      "x": 83.2,
+      "y": 82.5,
+      "rotDeg": 33
+    },
+    {
+      "id": "sk_12",
+      "atomId": "prop.m20.sakura_v3",
+      "x": 66.5,
+      "y": 84.2,
+      "rotDeg": 99
+    }
+  ],
+  "zoneRegions": [
+    {
+      "id": "tp_circle_safe",
+      "shape": "circle",
+      "cx": 45.0,
+      "cy": 45.0,
+      "r": 8.5,
+      "tags": [
+        "player_tp_safe",
+        "no_trap_spawn"
+      ]
+    }
+  ],
   "spatial": {
     "width": 90,
     "height": 90,
@@ -23,315 +402,57 @@
     ],
     "chestPoints": [
       {
-        "x": 22,
-        "y": 22
+        "x": 23.0,
+        "y": 24.5
       },
       {
-        "x": 68,
-        "y": 68
+        "x": 65.5,
+        "y": 63.0
+      },
+      {
+        "x": 76.5,
+        "y": 14.5
+      },
+      {
+        "x": 34.5,
+        "y": 76.5
       }
     ],
-    "obstacles": [
-      {
-        "id": "m20_nw_hall_n",
-        "kind": "wall",
-        "style": "urban_wall",
-        "x": 11,
-        "y": 11,
-        "w": 16,
-        "h": 1
-      },
-      {
-        "id": "m20_nw_hall_sw",
-        "kind": "wall",
-        "style": "urban_wall",
-        "x": 11,
-        "y": 23,
-        "w": 6.2,
-        "h": 1
-      },
-      {
-        "id": "m20_nw_hall_se",
-        "kind": "wall",
-        "style": "urban_wall",
-        "x": 20.8,
-        "y": 23,
-        "w": 6.2,
-        "h": 1
-      },
-      {
-        "id": "m20_nw_hall_w",
-        "kind": "wall",
-        "style": "urban_wall",
-        "x": 11,
-        "y": 12,
-        "w": 1,
-        "h": 11
-      },
-      {
-        "id": "m20_nw_hall_en",
-        "kind": "wall",
-        "style": "urban_wall",
-        "x": 26,
-        "y": 12,
-        "w": 1,
-        "h": 3.7
-      },
-      {
-        "id": "m20_nw_hall_es",
-        "kind": "wall",
-        "style": "urban_wall",
-        "x": 26,
-        "y": 19.3,
-        "w": 1,
-        "h": 3.7
-      },
-      {
-        "id": "m20_nw_desk1",
-        "kind": "cover",
-        "style": "school_desk",
-        "x": 14,
-        "y": 15,
-        "w": 2.8,
-        "h": 1.8
-      },
-      {
-        "id": "m20_nw_desk2",
-        "kind": "cover",
-        "style": "school_desk",
-        "x": 21,
-        "y": 15,
-        "w": 2.8,
-        "h": 1.8
-      },
-      {
-        "id": "m20_se_annex_nw",
-        "kind": "wall",
-        "style": "urban_wall",
-        "x": 63,
-        "y": 64,
-        "w": 5.7,
-        "h": 1
-      },
-      {
-        "id": "m20_se_annex_ne",
-        "kind": "wall",
-        "style": "urban_wall",
-        "x": 72.3,
-        "y": 64,
-        "w": 5.7,
-        "h": 1
-      },
-      {
-        "id": "m20_se_annex_s",
-        "kind": "wall",
-        "style": "urban_wall",
-        "x": 63,
-        "y": 76,
-        "w": 15,
-        "h": 1
-      },
-      {
-        "id": "m20_se_annex_wn",
-        "kind": "wall",
-        "style": "urban_wall",
-        "x": 63,
-        "y": 65,
-        "w": 1,
-        "h": 3.7
-      },
-      {
-        "id": "m20_se_annex_ws",
-        "kind": "wall",
-        "style": "urban_wall",
-        "x": 63,
-        "y": 72.3,
-        "w": 1,
-        "h": 3.7
-      },
-      {
-        "id": "m20_se_annex_e",
-        "kind": "wall",
-        "style": "urban_wall",
-        "x": 77,
-        "y": 65,
-        "w": 1,
-        "h": 11
-      },
-      {
-        "id": "m20_se_desk1",
-        "kind": "cover",
-        "style": "school_desk",
-        "x": 66,
-        "y": 67.5,
-        "w": 2.8,
-        "h": 1.8
-      },
-      {
-        "id": "m20_se_desk2",
-        "kind": "cover",
-        "style": "school_desk",
-        "x": 72,
-        "y": 72.5,
-        "w": 2.8,
-        "h": 1.8
-      },
-      {
-        "id": "m20_ne_cover1",
-        "kind": "cover",
-        "style": "school_desk",
-        "x": 64,
-        "y": 25,
-        "w": 3.4,
-        "h": 2.4
-      },
-      {
-        "id": "m20_ne_cover2",
-        "kind": "cover",
-        "style": "school_desk",
-        "x": 73,
-        "y": 14,
-        "w": 2.8,
-        "h": 2.8
-      },
-      {
-        "id": "m20_sw_wall1",
-        "kind": "wall",
-        "style": "urban_wall",
-        "x": 14,
-        "y": 65,
-        "w": 10,
-        "h": 1.1
-      },
-      {
-        "id": "m20_sw_wall2",
-        "kind": "wall",
-        "style": "urban_wall",
-        "x": 14,
-        "y": 66.1,
-        "w": 1.1,
-        "h": 8.5
-      },
-      {
-        "id": "m20_sw_bench",
-        "kind": "cover",
-        "style": "school_desk",
-        "x": 21,
-        "y": 71,
-        "w": 3,
-        "h": 2
-      }
-    ],
-    "bushes": [
-      {
-        "id": "m20_bush_n",
-        "kind": "bush",
-        "x": 42,
-        "y": 12,
-        "w": 6,
-        "h": 4.5
-      },
-      {
-        "id": "m20_bush_s",
-        "kind": "bush",
-        "x": 42,
-        "y": 73.5,
-        "w": 6,
-        "h": 4.5
-      },
-      {
-        "id": "m20_bush_w",
-        "kind": "bush",
-        "x": 12,
-        "y": 42.5,
-        "w": 4.5,
-        "h": 6
-      },
-      {
-        "id": "m20_bush_e",
-        "kind": "bush",
-        "x": 73.5,
-        "y": 42.5,
-        "w": 4.5,
-        "h": 6
-      },
-      {
-        "id": "m20_bush_ne",
-        "kind": "bush",
-        "x": 57,
-        "y": 16,
-        "w": 4.5,
-        "h": 4.5
-      },
-      {
-        "id": "m20_bush_sw",
-        "kind": "bush",
-        "x": 28,
-        "y": 70,
-        "w": 5,
-        "h": 4.2
-      }
-    ],
-    "scenery": [
-      {
-        "id": "m20_road_ns",
-        "kind": "road",
-        "style": "asphalt",
-        "x": 41,
-        "y": 4,
-        "w": 8,
-        "h": 82
-      },
-      {
-        "id": "m20_road_ew",
-        "kind": "road",
-        "style": "asphalt",
-        "x": 4,
-        "y": 41,
-        "w": 82,
-        "h": 8
-      },
-      {
-        "id": "m20_plaza",
-        "kind": "plaza",
-        "style": "urban",
-        "label": "中庭广场",
-        "x": 35,
-        "y": 35,
-        "w": 20,
-        "h": 20
-      },
-      {
-        "id": "m20_nw_hall_floor",
-        "kind": "floor_tile",
-        "style": "urban",
-        "label": "教学楼",
-        "x": 11,
-        "y": 11,
-        "w": 16,
-        "h": 13
-      },
-      {
-        "id": "m20_se_annex_floor",
-        "kind": "floor_wood",
-        "style": "urban",
-        "label": "社团活动室",
-        "x": 63,
-        "y": 64,
-        "w": 15,
-        "h": 13
-      },
-      {
-        "id": "m20_ne_garden",
-        "kind": "flower_bed",
-        "style": "urban",
-        "x": 63,
-        "y": 13,
-        "w": 14,
-        "h": 10
-      }
-    ]
+    "obstacles": [],
+    "bushes": [],
+    "scenery": []
   },
+  "devices": [],
+  "containers": [
+    {
+      "instanceId": "m20_ctr_1",
+      "containerId": "m20_bakery_display",
+      "x": 23.0,
+      "y": 24.5,
+      "capacityOverride": 4
+    },
+    {
+      "instanceId": "m20_ctr_2",
+      "containerId": "m20_dango_shelf",
+      "x": 65.5,
+      "y": 63.0,
+      "capacityOverride": 6
+    },
+    {
+      "instanceId": "m20_ctr_3",
+      "containerId": "m20_town_shed_crate",
+      "x": 76.5,
+      "y": 14.5,
+      "capacityOverride": 4
+    },
+    {
+      "instanceId": "m20_ctr_4",
+      "containerId": "prop_m20_dango_stall_cart",
+      "x": 34.5,
+      "y": 76.5,
+      "capacityOverride": 4
+    }
+  ],
   "itemSpawns": [
     {
       "areaStage": 0,

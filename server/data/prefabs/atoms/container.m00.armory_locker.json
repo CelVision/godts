@@ -1,0 +1,28 @@
+{
+  "atomId": "container.m00.armory_locker",
+  "name": "封锁双态军械柜",
+  "category": "container",
+  "worldW": 3.4,
+  "worldH": 2.4,
+  "visual": {
+    "asset": "/assets/containers/container_m00_armory_locker_locked.png",
+    "activeAsset": "/assets/containers/container_m00_armory_locker_active.png",
+    "layer": "L2",
+    "pxPerM": 64
+  },
+  "physics": {
+    "shape": "rect",
+    "heightClass": "high",
+    "blocksMove": true,
+    "blocksBullets": true,
+    "w": 3.0,
+    "h": 2.0
+  },
+  "lighting": {
+    "blocksVision": true,
+    "castsShadow": true
+  },
+  "zones": [
+    "no_trap_spawn"
+  ]
+}

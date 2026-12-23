@@ -1,0 +1,25 @@
+{
+  "atomId": "prop.m23.airship",
+  "name": "坠毁铁皮飞艇",
+  "category": "cover",
+  "worldW": 31.0,
+  "worldH": 27.5,
+  "visual": {
+    "asset": "/assets/props/landmark_m23_scrap_airship_wreck.png",
+    "layer": "L2",
+    "pxPerM": 64
+  },
+  "physics": {
+    "shape": "rect",
+    "heightClass": "low",
+    "blocksMove": true,
+    "blocksBullets": false,
+    "blocksBlast": false,
+    "w": 15.0,
+    "h": 9.0
+  },
+  "lighting": {
+    "blocksVision": false,
+    "castsShadow": false
+  }
+}

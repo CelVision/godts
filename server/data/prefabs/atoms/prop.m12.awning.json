@@ -1,0 +1,19 @@
+{
+  "atomId": "prop.m12.awning",
+  "name": "蓝白遮阳棚",
+  "category": "furniture",
+  "worldW": 8.8,
+  "worldH": 2.8,
+  "visual": {
+    "asset": "/assets/props/prop_m12_striped_awning.png",
+    "layer": "L2",
+    "pxPerM": 64
+  },
+  "physics": {
+    "shape": "none"
+  },
+  "lighting": {
+    "blocksVision": false,
+    "castsShadow": false
+  }
+}

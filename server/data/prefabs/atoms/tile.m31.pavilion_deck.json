@@ -1,0 +1,19 @@
+{
+  "atomId": "tile.m31.pavilion_deck",
+  "name": "东南鼓亭木台",
+  "category": "tile",
+  "worldW": 13.0,
+  "worldH": 13.0,
+  "visual": {
+    "asset": "/assets/props/landmark_m31_drum_pavilion_deck.png",
+    "layer": "L0",
+    "pxPerM": 32
+  },
+  "physics": {
+    "shape": "none"
+  },
+  "lighting": {
+    "blocksVision": false,
+    "castsShadow": false
+  }
+}

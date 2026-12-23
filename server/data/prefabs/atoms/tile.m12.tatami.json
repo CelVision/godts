@@ -1,0 +1,19 @@
+{
+  "atomId": "tile.m12.tatami",
+  "name": "榻榻米地板",
+  "category": "tile",
+  "worldW": 13.2,
+  "worldH": 13.8,
+  "visual": {
+    "asset": "/assets/tiles/floor_m12_tatami_wood.png",
+    "layer": "L0",
+    "pxPerM": 32
+  },
+  "physics": {
+    "shape": "none"
+  },
+  "lighting": {
+    "blocksVision": false,
+    "castsShadow": false
+  }
+}

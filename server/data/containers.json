@@ -1,0 +1,4331 @@
+{
+  "version": "dts2d-containers-v1",
+  "containers": [
+    {
+      "containerId": "chest_rare",
+      "label": "稀有补给宝箱",
+      "verb": "开启",
+      "prefabId": "prop.chest_large",
+      "poolTags": [
+        "rare",
+        "weapon",
+        "armor"
+      ],
+      "scope": "exclusive",
+      "defaultCapacity": 12,
+      "interactScript": "instant_sp",
+      "spCost": 10,
+      "searchSec": 0,
+      "noiseRadiusM": 0,
+      "restockable": true
+    },
+    {
+      "containerId": "chest_supply",
+      "label": "小型补给箱",
+      "verb": "开启",
+      "prefabId": "prop.chest_small",
+      "poolTags": [
+        "supply",
+        "regular"
+      ],
+      "scope": "exclusive",
+      "defaultCapacity": 8,
+      "interactScript": "instant_free",
+      "spCost": 0,
+      "searchSec": 0,
+      "noiseRadiusM": 0,
+      "restockable": true
+    },
+    {
+      "containerId": "med_cabinet",
+      "label": "药柜",
+      "verb": "搜刮",
+      "prefabId": "container.med_cabinet",
+      "poolTags": [
+        "med",
+        "syringe"
+      ],
+      "scope": "exclusive",
+      "defaultCapacity": 6,
+      "interactScript": "instant_free",
+      "spCost": 0,
+      "searchSec": 0,
+      "noiseRadiusM": 0,
+      "restockable": true,
+      "collider": {
+        "solid": true,
+        "blocksVision": false,
+        "w": 2.2,
+        "h": 1.0,
+        "offsetX": 0,
+        "offsetY": 0,
+        "heightClass": "low"
+      }
+    },
+    {
+      "containerId": "street_stall",
+      "label": "路边摊",
+      "verb": "翻找",
+      "prefabId": "container.street_stall",
+      "poolTags": [
+        "food",
+        "stall"
+      ],
+      "scope": "exclusive",
+      "defaultCapacity": 6,
+      "interactScript": "instant_free",
+      "spCost": 0,
+      "searchSec": 0,
+      "noiseRadiusM": 0,
+      "restockable": true,
+      "collider": {
+        "solid": true,
+        "blocksVision": false,
+        "w": 2.6,
+        "h": 1.3,
+        "offsetX": 0,
+        "offsetY": 0,
+        "heightClass": "low"
+      }
+    },
+    {
+      "containerId": "shelf",
+      "label": "货架",
+      "verb": "搜刮",
+      "prefabId": "container.shelf",
+      "poolTags": [
+        "shelf",
+        "food",
+        "grocery",
+        "part"
+      ],
+      "scope": "exclusive",
+      "defaultCapacity": 8,
+      "interactScript": "instant_free",
+      "spCost": 0,
+      "searchSec": 0,
+      "noiseRadiusM": 0,
+      "restockable": true,
+      "collider": {
+        "solid": true,
+        "blocksVision": true,
+        "w": 2.4,
+        "h": 0.9,
+        "offsetX": 0,
+        "offsetY": 0,
+        "heightClass": "high"
+      }
+    },
+    {
+      "containerId": "weapon_rack",
+      "label": "武器架",
+      "verb": "撬取",
+      "prefabId": "container.weapon_rack",
+      "poolTags": [
+        "weapon",
+        "melee"
+      ],
+      "scope": "exclusive",
+      "defaultCapacity": 4,
+      "interactScript": "channel_noisy",
+      "spCost": 0,
+      "searchSec": 1.2,
+      "noiseRadiusM": 14,
+      "restockable": true,
+      "collider": {
+        "solid": true,
+        "blocksVision": false,
+        "w": 2.4,
+        "h": 0.9,
+        "offsetX": 0,
+        "offsetY": 0,
+        "heightClass": "low"
+      }
+    },
+    {
+      "containerId": "gun_rack",
+      "label": "枪架",
+      "verb": "撬取",
+      "prefabId": "container.gun_rack",
+      "poolTags": [
+        "gun",
+        "ammo"
+      ],
+      "scope": "exclusive",
+      "defaultCapacity": 4,
+      "interactScript": "channel_noisy",
+      "spCost": 0,
+      "searchSec": 1.3,
+      "noiseRadiusM": 16,
+      "restockable": true,
+      "collider": {
+        "solid": true,
+        "blocksVision": false,
+        "w": 2.4,
+        "h": 0.9,
+        "offsetX": 0,
+        "offsetY": 0,
+        "heightClass": "low"
+      }
+    },
+    {
+      "containerId": "armor_rack",
+      "label": "盔甲架",
+      "verb": "拆取",
+      "prefabId": "container.armor_rack",
+      "poolTags": [
+        "armor",
+        "equip"
+      ],
+      "scope": "exclusive",
+      "defaultCapacity": 4,
+      "interactScript": "channel_noisy",
+      "spCost": 0,
+      "searchSec": 1.1,
+      "noiseRadiusM": 12,
+      "restockable": true,
+      "collider": {
+        "solid": true,
+        "blocksVision": false,
+        "w": 1.8,
+        "h": 1.0,
+        "offsetX": 0,
+        "offsetY": 0,
+        "heightClass": "low"
+      }
+    },
+    {
+      "containerId": "ammo_crate",
+      "label": "弹药箱",
+      "verb": "撬开",
+      "prefabId": "container.ammo_crate",
+      "poolTags": [
+        "ammo",
+        "explosive"
+      ],
+      "scope": "exclusive",
+      "defaultCapacity": 6,
+      "interactScript": "channel_noisy",
+      "spCost": 0,
+      "searchSec": 0.9,
+      "noiseRadiusM": 12,
+      "restockable": true
+    },
+    {
+      "containerId": "locker",
+      "label": "储物柜",
+      "verb": "翻找",
+      "prefabId": "container.locker",
+      "poolTags": [
+        "locker",
+        "misc",
+        "part"
+      ],
+      "scope": "exclusive",
+      "defaultCapacity": 6,
+      "interactScript": "instant_free",
+      "spCost": 0,
+      "searchSec": 0,
+      "noiseRadiusM": 0,
+      "restockable": true,
+      "collider": {
+        "solid": true,
+        "blocksVision": true,
+        "w": 1.8,
+        "h": 0.9,
+        "offsetX": 0,
+        "offsetY": 0,
+        "heightClass": "high"
+      }
+    },
+    {
+      "containerId": "safe",
+      "label": "加密保险柜",
+      "verb": "解锁",
+      "prefabId": "container.safe",
+      "poolTags": [
+        "rare",
+        "vault"
+      ],
+      "scope": "exclusive",
+      "defaultCapacity": 6,
+      "interactScript": "locked_key",
+      "spCost": 10,
+      "searchSec": 0,
+      "noiseRadiusM": 0,
+      "restockable": false,
+      "collider": {
+        "solid": true,
+        "blocksVision": true,
+        "w": 1.5,
+        "h": 1.5,
+        "offsetX": 0,
+        "offsetY": 0,
+        "heightClass": "high"
+      }
+    },
+    {
+      "containerId": "cardboard_box",
+      "label": "散落纸箱",
+      "verb": "翻找",
+      "prefabId": "container.cardboard_box",
+      "poolTags": [
+        "global_random"
+      ],
+      "scope": "global_random",
+      "defaultCapacity": 3,
+      "interactScript": "instant_free",
+      "spCost": 0,
+      "searchSec": 0,
+      "noiseRadiusM": 0,
+      "restockable": false
+    },
+    {
+      "containerId": "trash_can",
+      "label": "路边垃圾桶",
+      "verb": "翻找",
+      "prefabId": "container.trash_can",
+      "poolTags": [
+        "global_random"
+      ],
+      "scope": "global_random",
+      "defaultCapacity": 2,
+      "interactScript": "instant_free",
+      "spCost": 0,
+      "searchSec": 0,
+      "noiseRadiusM": 0,
+      "restockable": false
+    },
+    {
+      "containerId": "storage_crate",
+      "label": "通用储物箱",
+      "verb": "翻找",
+      "prefabId": "container.storage_crate",
+      "poolTags": [
+        "global_random",
+        "overflow"
+      ],
+      "scope": "global_random",
+      "defaultCapacity": 5,
+      "interactScript": "instant_free",
+      "spCost": 0,
+      "searchSec": 0,
+      "noiseRadiusM": 0,
+      "restockable": true
+    },
+    {
+      "containerId": "m00_armory_locker",
+      "label": "封锁/激活双态军械柜",
+      "verb": "解锁",
+      "prefabId": "container.m00.armory_locker",
+      "poolTags": [
+        "m00"
+      ],
+      "scope": "exclusive",
+      "defaultCapacity": 6,
+      "interactScript": "channel_noisy",
+      "spCost": 0,
+      "searchSec": 1.1,
+      "noiseRadiusM": 14.0,
+      "restockable": true,
+      "collider": {
+        "solid": true,
+        "heightClass": "high",
+        "blocksVision": true,
+        "w": 1.6,
+        "h": 1.2,
+        "offsetX": 0,
+        "offsetY": 0
+      }
+    },
+    {
+      "containerId": "m00_nexus_vault",
+      "label": "暗金琥珀光中枢密匣",
+      "verb": "搜刮",
+      "prefabId": "container.m00.nexus_vault",
+      "poolTags": [
+        "m00"
+      ],
+      "scope": "exclusive",
+      "defaultCapacity": 4,
+      "interactScript": "instant_free",
+      "spCost": 0,
+      "searchSec": 0.0,
+      "noiseRadiusM": 0.0,
+      "restockable": true,
+      "collider": {
+        "solid": true,
+        "heightClass": "low",
+        "blocksVision": false,
+        "w": 1.6,
+        "h": 1.2,
+        "offsetX": 0,
+        "offsetY": 0
+      }
+    },
+    {
+      "containerId": "m01_dormant_pod",
+      "label": "休眠/激活双态隔离舱",
+      "verb": "解锁",
+      "prefabId": "container.m01.dormant_pod",
+      "poolTags": [
+        "m01"
+      ],
+      "scope": "exclusive",
+      "defaultCapacity": 6,
+      "interactScript": "channel_noisy",
+      "spCost": 0,
+      "searchSec": 1.1,
+      "noiseRadiusM": 14.0,
+      "restockable": true,
+      "collider": {
+        "solid": true,
+        "heightClass": "high",
+        "blocksVision": true,
+        "w": 1.6,
+        "h": 1.2,
+        "offsetX": 0,
+        "offsetY": 0
+      }
+    },
+    {
+      "containerId": "m01_mental_med_cabinet",
+      "label": "心灵配药试剂柜",
+      "verb": "搜刮",
+      "prefabId": "container.m01.mental_med_cabinet",
+      "poolTags": [
+        "m01"
+      ],
+      "scope": "exclusive",
+      "defaultCapacity": 6,
+      "interactScript": "instant_free",
+      "spCost": 0,
+      "searchSec": 0.0,
+      "noiseRadiusM": 0.0,
+      "restockable": true,
+      "collider": {
+        "solid": true,
+        "heightClass": "high",
+        "blocksVision": true,
+        "w": 1.7,
+        "h": 1.1,
+        "offsetX": 0,
+        "offsetY": 0
+      }
+    },
+    {
+      "containerId": "m01_pulse_ammo_crate",
+      "label": "琥珀警戒条脉冲军械箱",
+      "verb": "解锁",
+      "prefabId": "container.m01.pulse_ammo_crate",
+      "poolTags": [
+        "m01"
+      ],
+      "scope": "exclusive",
+      "defaultCapacity": 4,
+      "interactScript": "channel_noisy",
+      "spCost": 0,
+      "searchSec": 1.1,
+      "noiseRadiusM": 14.0,
+      "restockable": true,
+      "collider": {
+        "solid": true,
+        "heightClass": "low",
+        "blocksVision": false,
+        "w": 1.5,
+        "h": 1.1,
+        "offsetX": 0,
+        "offsetY": 0
+      }
+    },
+    {
+      "containerId": "m01_tech_cabinet",
+      "label": "电子增幅机柜",
+      "verb": "搜刮",
+      "prefabId": "container.m01.tech_cabinet",
+      "poolTags": [
+        "m01"
+      ],
+      "scope": "exclusive",
+      "defaultCapacity": 6,
+      "interactScript": "instant_free",
+      "spCost": 0,
+      "searchSec": 0.0,
+      "noiseRadiusM": 0.0,
+      "restockable": true,
+      "collider": {
+        "solid": true,
+        "heightClass": "high",
+        "blocksVision": true,
+        "w": 1.7,
+        "h": 1.1,
+        "offsetX": 0,
+        "offsetY": 0
+      }
+    },
+    {
+      "containerId": "m02_baseball_crate",
+      "label": "木质棒球器材箱",
+      "verb": "搜刮",
+      "prefabId": "container.m02.baseball_crate",
+      "poolTags": [
+        "m02"
+      ],
+      "scope": "exclusive",
+      "defaultCapacity": 4,
+      "interactScript": "instant_free",
+      "spCost": 0,
+      "searchSec": 0.0,
+      "noiseRadiusM": 0.0,
+      "restockable": true,
+      "collider": {
+        "solid": true,
+        "heightClass": "low",
+        "blocksVision": false,
+        "w": 1.5,
+        "h": 1.1,
+        "offsetX": 0,
+        "offsetY": 0
+      }
+    },
+    {
+      "containerId": "m02_card_desk",
+      "label": "绿呢卡牌社对决课桌/展示桌",
+      "verb": "搜刮",
+      "prefabId": "container.m02.card_desk",
+      "poolTags": [
+        "m02"
+      ],
+      "scope": "exclusive",
+      "defaultCapacity": 4,
+      "interactScript": "instant_free",
+      "spCost": 0,
+      "searchSec": 0.0,
+      "noiseRadiusM": 0.0,
+      "restockable": true,
+      "collider": {
+        "solid": true,
+        "heightClass": "low",
+        "blocksVision": false,
+        "w": 2.0,
+        "h": 1.1,
+        "offsetX": 0,
+        "offsetY": 0
+      }
+    },
+    {
+      "containerId": "m02_school_locker",
+      "label": "钢制走廊更衣暗柜",
+      "verb": "搜刮",
+      "prefabId": "container.m02.school_locker",
+      "poolTags": [
+        "m02"
+      ],
+      "scope": "exclusive",
+      "defaultCapacity": 6,
+      "interactScript": "instant_free",
+      "spCost": 0,
+      "searchSec": 0.0,
+      "noiseRadiusM": 0.0,
+      "restockable": true,
+      "collider": {
+        "solid": true,
+        "heightClass": "high",
+        "blocksVision": true,
+        "w": 1.6,
+        "h": 1.2,
+        "offsetX": 0,
+        "offsetY": 0
+      }
+    },
+    {
+      "containerId": "m02_trophy_vault",
+      "label": "平置玻璃展柜休眠/激活双态社团荣誉柜",
+      "verb": "解锁",
+      "prefabId": "container.m02.trophy_vault",
+      "poolTags": [
+        "m02"
+      ],
+      "scope": "exclusive",
+      "defaultCapacity": 4,
+      "interactScript": "channel_noisy",
+      "spCost": 0,
+      "searchSec": 1.1,
+      "noiseRadiusM": 14.0,
+      "restockable": true,
+      "collider": {
+        "solid": true,
+        "heightClass": "low",
+        "blocksVision": false,
+        "w": 1.6,
+        "h": 1.2,
+        "offsetX": 0,
+        "offsetY": 0
+      }
+    },
+    {
+      "containerId": "m03_craft_chest",
+      "label": "裁缝/修缮木质工具箱",
+      "verb": "搜刮",
+      "prefabId": "container.m03.craft_chest",
+      "poolTags": [
+        "m03"
+      ],
+      "scope": "exclusive",
+      "defaultCapacity": 4,
+      "interactScript": "instant_free",
+      "spCost": 0,
+      "searchSec": 0.0,
+      "noiseRadiusM": 0.0,
+      "restockable": true,
+      "collider": {
+        "solid": true,
+        "heightClass": "low",
+        "blocksVision": false,
+        "w": 1.5,
+        "h": 1.1,
+        "offsetX": 0,
+        "offsetY": 0
+      }
+    },
+    {
+      "containerId": "m03_jam_shelf",
+      "label": "杂货铺果酱木格展示箱",
+      "verb": "搜刮",
+      "prefabId": "container.m03.jam_shelf",
+      "poolTags": [
+        "m03"
+      ],
+      "scope": "exclusive",
+      "defaultCapacity": 4,
+      "interactScript": "instant_free",
+      "spCost": 0,
+      "searchSec": 0.0,
+      "noiseRadiusM": 0.0,
+      "restockable": true,
+      "collider": {
+        "solid": true,
+        "heightClass": "low",
+        "blocksVision": false,
+        "w": 1.5,
+        "h": 1.1,
+        "offsetX": 0,
+        "offsetY": 0
+      }
+    },
+    {
+      "containerId": "m03_taiyaki_stall",
+      "label": "鲷鱼烧路边摊位",
+      "verb": "搜刮",
+      "prefabId": "container.m03.taiyaki_stall",
+      "poolTags": [
+        "m03"
+      ],
+      "scope": "exclusive",
+      "defaultCapacity": 4,
+      "interactScript": "instant_free",
+      "spCost": 0,
+      "searchSec": 0.0,
+      "noiseRadiusM": 0.0,
+      "restockable": true,
+      "collider": {
+        "solid": true,
+        "heightClass": "low",
+        "blocksVision": false,
+        "w": 2.4,
+        "h": 1.3,
+        "offsetX": 0,
+        "offsetY": 0
+      }
+    },
+    {
+      "containerId": "m03_tavern_crate",
+      "label": "酒馆伏特加/啤酒分格木箱",
+      "verb": "搜刮",
+      "prefabId": "container.m03.tavern_crate",
+      "poolTags": [
+        "m03"
+      ],
+      "scope": "exclusive",
+      "defaultCapacity": 4,
+      "interactScript": "instant_free",
+      "spCost": 0,
+      "searchSec": 0.0,
+      "noiseRadiusM": 0.0,
+      "restockable": true,
+      "collider": {
+        "solid": true,
+        "heightClass": "low",
+        "blocksVision": false,
+        "w": 1.5,
+        "h": 1.1,
+        "offsetX": 0,
+        "offsetY": 0
+      }
+    },
+    {
+      "containerId": "m03_trap_locker",
+      "label": "窄巷暗器/爆竹金属工具匣",
+      "verb": "搜刮",
+      "prefabId": "container.m03.trap_locker",
+      "poolTags": [
+        "m03"
+      ],
+      "scope": "exclusive",
+      "defaultCapacity": 4,
+      "interactScript": "instant_free",
+      "spCost": 0,
+      "searchSec": 0.0,
+      "noiseRadiusM": 0.0,
+      "restockable": true,
+      "collider": {
+        "solid": true,
+        "heightClass": "low",
+        "blocksVision": false,
+        "w": 1.6,
+        "h": 1.2,
+        "offsetX": 0,
+        "offsetY": 0
+      }
+    },
+    {
+      "containerId": "m03_weather_kiosk",
+      "label": "八角铜顶休眠/激活双态气象亭",
+      "verb": "解锁",
+      "prefabId": "container.m03.weather_kiosk",
+      "poolTags": [
+        "m03"
+      ],
+      "scope": "exclusive",
+      "defaultCapacity": 6,
+      "interactScript": "channel_noisy",
+      "spCost": 0,
+      "searchSec": 1.1,
+      "noiseRadiusM": 14.0,
+      "restockable": true,
+      "collider": {
+        "solid": true,
+        "heightClass": "high",
+        "blocksVision": true,
+        "w": 2.4,
+        "h": 1.3,
+        "offsetX": 0,
+        "offsetY": 0
+      }
+    },
+    {
+      "containerId": "m04_eva_locker",
+      "label": "冷银拉丝平置玻璃舱米白宇航服箱",
+      "verb": "搜刮",
+      "prefabId": "container.m04.eva_locker",
+      "poolTags": [
+        "m04"
+      ],
+      "scope": "exclusive",
+      "defaultCapacity": 4,
+      "interactScript": "instant_free",
+      "spCost": 0,
+      "searchSec": 0.0,
+      "noiseRadiusM": 0.0,
+      "restockable": true,
+      "collider": {
+        "solid": true,
+        "heightClass": "low",
+        "blocksVision": false,
+        "w": 1.6,
+        "h": 1.2,
+        "offsetX": 0,
+        "offsetY": 0
+      }
+    },
+    {
+      "containerId": "m04_hazard_case",
+      "label": "拉丝铝制科考行李箱",
+      "verb": "搜刮",
+      "prefabId": "container.m04.hazard_case",
+      "poolTags": [
+        "m04"
+      ],
+      "scope": "exclusive",
+      "defaultCapacity": 4,
+      "interactScript": "instant_free",
+      "spCost": 0,
+      "searchSec": 0.0,
+      "noiseRadiusM": 0.0,
+      "restockable": true,
+      "collider": {
+        "solid": true,
+        "heightClass": "low",
+        "blocksVision": false,
+        "w": 1.2,
+        "h": 0.9,
+        "offsetX": 0,
+        "offsetY": 0
+      }
+    },
+    {
+      "containerId": "m04_orbital_pod",
+      "label": "银灰休眠/激活双态轨道空投舱",
+      "verb": "解锁",
+      "prefabId": "container.m04.orbital_pod",
+      "poolTags": [
+        "m04"
+      ],
+      "scope": "exclusive",
+      "defaultCapacity": 6,
+      "interactScript": "channel_noisy",
+      "spCost": 0,
+      "searchSec": 1.1,
+      "noiseRadiusM": 14.0,
+      "restockable": true,
+      "collider": {
+        "solid": true,
+        "heightClass": "high",
+        "blocksVision": true,
+        "w": 1.6,
+        "h": 1.2,
+        "offsetX": 0,
+        "offsetY": 0
+      }
+    },
+    {
+      "containerId": "m04_sample_vat",
+      "label": "不锈钢圆盖雾青琥珀胶体采样罐",
+      "verb": "搜刮",
+      "prefabId": "container.m04.sample_vat",
+      "poolTags": [
+        "m04"
+      ],
+      "scope": "exclusive",
+      "defaultCapacity": 4,
+      "interactScript": "instant_free",
+      "spCost": 0,
+      "searchSec": 0.0,
+      "noiseRadiusM": 0.0,
+      "restockable": true,
+      "collider": {
+        "solid": true,
+        "heightClass": "low",
+        "blocksVision": false,
+        "w": 1.5,
+        "h": 1.1,
+        "offsetX": 0,
+        "offsetY": 0
+      }
+    },
+    {
+      "containerId": "m04_weather_box",
+      "label": "复古示波器气象终端箱",
+      "verb": "搜刮",
+      "prefabId": "container.m04.weather_box",
+      "poolTags": [
+        "m04"
+      ],
+      "scope": "exclusive",
+      "defaultCapacity": 4,
+      "interactScript": "instant_free",
+      "spCost": 0,
+      "searchSec": 0.0,
+      "noiseRadiusM": 0.0,
+      "restockable": true,
+      "collider": {
+        "solid": true,
+        "heightClass": "low",
+        "blocksVision": false,
+        "w": 1.2,
+        "h": 0.9,
+        "offsetX": 0,
+        "offsetY": 0
+      }
+    },
+    {
+      "containerId": "m05_ammo_case",
+      "label": "军绿红条小型弹药/项圈箱",
+      "verb": "搜刮",
+      "prefabId": "container.m05.ammo_case",
+      "poolTags": [
+        "m05"
+      ],
+      "scope": "exclusive",
+      "defaultCapacity": 4,
+      "interactScript": "instant_free",
+      "spCost": 0,
+      "searchSec": 0.0,
+      "noiseRadiusM": 0.0,
+      "restockable": true,
+      "collider": {
+        "solid": true,
+        "heightClass": "low",
+        "blocksVision": false,
+        "w": 1.2,
+        "h": 0.9,
+        "offsetX": 0,
+        "offsetY": 0
+      }
+    },
+    {
+      "containerId": "m05_ration_cabinet",
+      "label": "军绿钢制值班配膳补给箱",
+      "verb": "搜刮",
+      "prefabId": "container.m05.ration_cabinet",
+      "poolTags": [
+        "m05"
+      ],
+      "scope": "exclusive",
+      "defaultCapacity": 4,
+      "interactScript": "instant_free",
+      "spCost": 0,
+      "searchSec": 0.0,
+      "noiseRadiusM": 0.0,
+      "restockable": true,
+      "collider": {
+        "solid": true,
+        "heightClass": "low",
+        "blocksVision": false,
+        "w": 1.5,
+        "h": 1.1,
+        "offsetX": 0,
+        "offsetY": 0
+      }
+    },
+    {
+      "containerId": "m05_tech_rack",
+      "label": "俯视敞口电子铜圈与电池配件托盘",
+      "verb": "搜刮",
+      "prefabId": "container.m05.tech_rack",
+      "poolTags": [
+        "m05"
+      ],
+      "scope": "exclusive",
+      "defaultCapacity": 4,
+      "interactScript": "instant_free",
+      "spCost": 0,
+      "searchSec": 0.0,
+      "noiseRadiusM": 0.0,
+      "restockable": true,
+      "collider": {
+        "solid": true,
+        "heightClass": "low",
+        "blocksVision": false,
+        "w": 2.0,
+        "h": 1.1,
+        "offsetX": 0,
+        "offsetY": 0
+      }
+    },
+    {
+      "containerId": "m06_moonlight_basin",
+      "label": "银青微光月光凝露石盆",
+      "verb": "搜刮",
+      "prefabId": "container.m06.moonlight_basin",
+      "poolTags": [
+        "m06"
+      ],
+      "scope": "exclusive",
+      "defaultCapacity": 4,
+      "interactScript": "instant_free",
+      "spCost": 0,
+      "searchSec": 0.0,
+      "noiseRadiusM": 0.0,
+      "restockable": true,
+      "collider": {
+        "solid": true,
+        "heightClass": "low",
+        "blocksVision": false,
+        "w": 1.8,
+        "h": 1.6,
+        "offsetX": 0,
+        "offsetY": 0
+      }
+    },
+    {
+      "containerId": "m06_scythe_rack",
+      "label": "铁艺平置双镰陈列架",
+      "verb": "搜刮",
+      "prefabId": "container.m06.scythe_rack",
+      "poolTags": [
+        "m06"
+      ],
+      "scope": "exclusive",
+      "defaultCapacity": 4,
+      "interactScript": "instant_free",
+      "spCost": 0,
+      "searchSec": 0.0,
+      "noiseRadiusM": 0.0,
+      "restockable": true,
+      "collider": {
+        "solid": true,
+        "heightClass": "low",
+        "blocksVision": false,
+        "w": 2.0,
+        "h": 1.1,
+        "offsetX": 0,
+        "offsetY": 0
+      }
+    },
+    {
+      "containerId": "m06_spell_desk",
+      "label": "绯红桌布空白符卡书案",
+      "verb": "搜刮",
+      "prefabId": "container.m06.spell_desk",
+      "poolTags": [
+        "m06"
+      ],
+      "scope": "exclusive",
+      "defaultCapacity": 4,
+      "interactScript": "instant_free",
+      "spCost": 0,
+      "searchSec": 0.0,
+      "noiseRadiusM": 0.0,
+      "restockable": true,
+      "collider": {
+        "solid": true,
+        "heightClass": "low",
+        "blocksVision": false,
+        "w": 2.0,
+        "h": 1.1,
+        "offsetX": 0,
+        "offsetY": 0
+      }
+    },
+    {
+      "containerId": "m06_sunflower_planter",
+      "label": "石砌向日葵盛开花圃",
+      "verb": "搜刮",
+      "prefabId": "container.m06.sunflower_planter",
+      "poolTags": [
+        "m06"
+      ],
+      "scope": "exclusive",
+      "defaultCapacity": 4,
+      "interactScript": "instant_free",
+      "spCost": 0,
+      "searchSec": 0.0,
+      "noiseRadiusM": 0.0,
+      "restockable": true,
+      "collider": {
+        "solid": true,
+        "heightClass": "low",
+        "blocksVision": false,
+        "w": 1.8,
+        "h": 1.6,
+        "offsetX": 0,
+        "offsetY": 0
+      }
+    },
+    {
+      "containerId": "m06_tile_pile",
+      "label": "碎裂棋盘地砖散落堆",
+      "verb": "搜刮",
+      "prefabId": "container.m06.tile_pile",
+      "poolTags": [
+        "m06"
+      ],
+      "scope": "exclusive",
+      "defaultCapacity": 4,
+      "interactScript": "instant_free",
+      "spCost": 0,
+      "searchSec": 0.0,
+      "noiseRadiusM": 0.0,
+      "restockable": true,
+      "collider": {
+        "solid": true,
+        "heightClass": "low",
+        "blocksVision": false,
+        "w": 1.5,
+        "h": 1.1,
+        "offsetX": 0,
+        "offsetY": 0
+      }
+    },
+    {
+      "containerId": "m07_ice_bucket",
+      "label": "覆霜冰块木桶",
+      "verb": "搜刮",
+      "prefabId": "container.m07.ice_bucket",
+      "poolTags": [
+        "m07"
+      ],
+      "scope": "exclusive",
+      "defaultCapacity": 4,
+      "interactScript": "instant_free",
+      "spCost": 0,
+      "searchSec": 0.0,
+      "noiseRadiusM": 0.0,
+      "restockable": true,
+      "collider": {
+        "solid": true,
+        "heightClass": "low",
+        "blocksVision": false,
+        "w": 1.2,
+        "h": 0.9,
+        "offsetX": 0,
+        "offsetY": 0
+      }
+    },
+    {
+      "containerId": "m07_park_tool_box",
+      "label": "公园深绿金属维修工具箱",
+      "verb": "搜刮",
+      "prefabId": "container.m07.park_tool_box",
+      "poolTags": [
+        "m07"
+      ],
+      "scope": "exclusive",
+      "defaultCapacity": 4,
+      "interactScript": "instant_free",
+      "spCost": 0,
+      "searchSec": 0.0,
+      "noiseRadiusM": 0.0,
+      "restockable": true,
+      "collider": {
+        "solid": true,
+        "heightClass": "low",
+        "blocksVision": false,
+        "w": 1.2,
+        "h": 0.9,
+        "offsetX": 0,
+        "offsetY": 0
+      }
+    },
+    {
+      "containerId": "m07_poolside_fountain",
+      "label": "池畔石雕蓄水盆/水泉容器",
+      "verb": "搜刮",
+      "prefabId": "container.m07.poolside_fountain",
+      "poolTags": [
+        "m07"
+      ],
+      "scope": "exclusive",
+      "defaultCapacity": 4,
+      "interactScript": "instant_free",
+      "spCost": 0,
+      "searchSec": 0.0,
+      "noiseRadiusM": 0.0,
+      "restockable": true,
+      "collider": {
+        "solid": true,
+        "heightClass": "low",
+        "blocksVision": false,
+        "w": 1.8,
+        "h": 1.6,
+        "offsetX": 0,
+        "offsetY": 0
+      }
+    },
+    {
+      "containerId": "m07_sluice_basket",
+      "label": "水闸铁丝滤网捞鱼筐",
+      "verb": "搜刮",
+      "prefabId": "container.m07.sluice_basket",
+      "poolTags": [
+        "m07"
+      ],
+      "scope": "exclusive",
+      "defaultCapacity": 4,
+      "interactScript": "instant_free",
+      "spCost": 0,
+      "searchSec": 0.0,
+      "noiseRadiusM": 0.0,
+      "restockable": true,
+      "collider": {
+        "solid": true,
+        "heightClass": "low",
+        "blocksVision": false,
+        "w": 1.2,
+        "h": 0.9,
+        "offsetX": 0,
+        "offsetY": 0
+      }
+    },
+    {
+      "containerId": "m08_feather_box",
+      "label": "注连绳木质羽毛匣",
+      "verb": "搜刮",
+      "prefabId": "container.m08.feather_box",
+      "poolTags": [
+        "m08"
+      ],
+      "scope": "exclusive",
+      "defaultCapacity": 4,
+      "interactScript": "instant_free",
+      "spCost": 0,
+      "searchSec": 0.0,
+      "noiseRadiusM": 0.0,
+      "restockable": true,
+      "collider": {
+        "solid": true,
+        "heightClass": "low",
+        "blocksVision": false,
+        "w": 1.2,
+        "h": 0.9,
+        "offsetX": 0,
+        "offsetY": 0
+      }
+    },
+    {
+      "containerId": "m08_omikuji_box",
+      "label": "木质御神签抽屉柜",
+      "verb": "搜刮",
+      "prefabId": "container.m08.omikuji_box",
+      "poolTags": [
+        "m08"
+      ],
+      "scope": "exclusive",
+      "defaultCapacity": 4,
+      "interactScript": "instant_free",
+      "spCost": 0,
+      "searchSec": 0.0,
+      "noiseRadiusM": 0.0,
+      "restockable": true,
+      "collider": {
+        "solid": true,
+        "heightClass": "low",
+        "blocksVision": false,
+        "w": 1.2,
+        "h": 0.9,
+        "offsetX": 0,
+        "offsetY": 0
+      }
+    },
+    {
+      "containerId": "m08_talisman_stand",
+      "label": "平置式符札/绘马木托盘",
+      "verb": "搜刮",
+      "prefabId": "container.m08.talisman_stand",
+      "poolTags": [
+        "m08"
+      ],
+      "scope": "exclusive",
+      "defaultCapacity": 4,
+      "interactScript": "instant_free",
+      "spCost": 0,
+      "searchSec": 0.0,
+      "noiseRadiusM": 0.0,
+      "restockable": true,
+      "collider": {
+        "solid": true,
+        "heightClass": "low",
+        "blocksVision": false,
+        "w": 1.5,
+        "h": 1.1,
+        "offsetX": 0,
+        "offsetY": 0
+      }
+    },
+    {
+      "containerId": "m08_vestment_chest",
+      "label": "朱漆巫女服/面具木箱",
+      "verb": "搜刮",
+      "prefabId": "container.m08.vestment_chest",
+      "poolTags": [
+        "m08"
+      ],
+      "scope": "exclusive",
+      "defaultCapacity": 4,
+      "interactScript": "instant_free",
+      "spCost": 0,
+      "searchSec": 0.0,
+      "noiseRadiusM": 0.0,
+      "restockable": true,
+      "collider": {
+        "solid": true,
+        "heightClass": "low",
+        "blocksVision": false,
+        "w": 1.5,
+        "h": 1.1,
+        "offsetX": 0,
+        "offsetY": 0
+      }
+    },
+    {
+      "containerId": "m08_wing_reliquary",
+      "label": "休眠/激活双态翼人圣匣神龛",
+      "verb": "解锁",
+      "prefabId": "container.m08.wing_reliquary",
+      "poolTags": [
+        "m08"
+      ],
+      "scope": "exclusive",
+      "defaultCapacity": 4,
+      "interactScript": "channel_noisy",
+      "spCost": 0,
+      "searchSec": 1.1,
+      "noiseRadiusM": 14.0,
+      "restockable": true,
+      "collider": {
+        "solid": true,
+        "heightClass": "low",
+        "blocksVision": false,
+        "w": 1.5,
+        "h": 1.1,
+        "offsetX": 0,
+        "offsetY": 0
+      }
+    },
+    {
+      "containerId": "m09_blood_coffin",
+      "label": "休眠/激活双态猩红封印圣棺",
+      "verb": "解锁",
+      "prefabId": "container.m09.blood_coffin",
+      "poolTags": [
+        "m09"
+      ],
+      "scope": "exclusive",
+      "defaultCapacity": 4,
+      "interactScript": "channel_noisy",
+      "spCost": 0,
+      "searchSec": 1.1,
+      "noiseRadiusM": 14.0,
+      "restockable": true,
+      "collider": {
+        "solid": true,
+        "heightClass": "low",
+        "blocksVision": false,
+        "w": 2.0,
+        "h": 1.1,
+        "offsetX": 0,
+        "offsetY": 0
+      }
+    },
+    {
+      "containerId": "m09_grave_coffin",
+      "label": "露天青苔灰石棺",
+      "verb": "搜刮",
+      "prefabId": "container.m09.grave_coffin",
+      "poolTags": [
+        "m09"
+      ],
+      "scope": "exclusive",
+      "defaultCapacity": 4,
+      "interactScript": "instant_free",
+      "spCost": 0,
+      "searchSec": 0.0,
+      "noiseRadiusM": 0.0,
+      "restockable": true,
+      "collider": {
+        "solid": true,
+        "heightClass": "low",
+        "blocksVision": false,
+        "w": 2.0,
+        "h": 1.1,
+        "offsetX": 0,
+        "offsetY": 0
+      }
+    },
+    {
+      "containerId": "m09_tomb_trap_cache",
+      "label": "三烛石祭龛",
+      "verb": "搜刮",
+      "prefabId": "container.m09.tomb_trap_cache",
+      "poolTags": [
+        "m09"
+      ],
+      "scope": "exclusive",
+      "defaultCapacity": 4,
+      "interactScript": "instant_free",
+      "spCost": 0,
+      "searchSec": 0.0,
+      "noiseRadiusM": 0.0,
+      "restockable": true,
+      "collider": {
+        "solid": true,
+        "heightClass": "low",
+        "blocksVision": false,
+        "w": 1.5,
+        "h": 1.1,
+        "offsetX": 0,
+        "offsetY": 0
+      }
+    },
+    {
+      "containerId": "m10_gas_cylinder_rack",
+      "label": "河岸采样高压气瓶架",
+      "verb": "搜刮",
+      "prefabId": "container.m10.gas_cylinder_rack",
+      "poolTags": [
+        "m10"
+      ],
+      "scope": "exclusive",
+      "defaultCapacity": 4,
+      "interactScript": "instant_free",
+      "spCost": 0,
+      "searchSec": 0.0,
+      "noiseRadiusM": 0.0,
+      "restockable": true,
+      "collider": {
+        "solid": true,
+        "heightClass": "low",
+        "blocksVision": false,
+        "w": 2.0,
+        "h": 1.1,
+        "offsetX": 0,
+        "offsetY": 0
+      }
+    },
+    {
+      "containerId": "m10_optics_pod",
+      "label": "休眠/激活双态圆柱高耐压光学载荷舱",
+      "verb": "解锁",
+      "prefabId": "container.m10.optics_pod",
+      "poolTags": [
+        "m10"
+      ],
+      "scope": "exclusive",
+      "defaultCapacity": 6,
+      "interactScript": "channel_noisy",
+      "spCost": 0,
+      "searchSec": 1.1,
+      "noiseRadiusM": 14.0,
+      "restockable": true,
+      "collider": {
+        "solid": true,
+        "heightClass": "high",
+        "blocksVision": true,
+        "w": 1.6,
+        "h": 1.2,
+        "offsetX": 0,
+        "offsetY": 0
+      }
+    },
+    {
+      "containerId": "m10_probe_case",
+      "label": "钛灰橙条黑匣子通讯箱",
+      "verb": "搜刮",
+      "prefabId": "container.m10.probe_case",
+      "poolTags": [
+        "m10"
+      ],
+      "scope": "exclusive",
+      "defaultCapacity": 4,
+      "interactScript": "instant_free",
+      "spCost": 0,
+      "searchSec": 0.0,
+      "noiseRadiusM": 0.0,
+      "restockable": true,
+      "collider": {
+        "solid": true,
+        "heightClass": "low",
+        "blocksVision": false,
+        "w": 1.2,
+        "h": 0.9,
+        "offsetX": 0,
+        "offsetY": 0
+      }
+    },
+    {
+      "containerId": "m10_rock_pile",
+      "label": "重玄武岩碎岩堆",
+      "verb": "搜刮",
+      "prefabId": "container.m10.rock_pile",
+      "poolTags": [
+        "m10"
+      ],
+      "scope": "exclusive",
+      "defaultCapacity": 4,
+      "interactScript": "instant_free",
+      "spCost": 0,
+      "searchSec": 0.0,
+      "noiseRadiusM": 0.0,
+      "restockable": true,
+      "collider": {
+        "solid": true,
+        "heightClass": "low",
+        "blocksVision": false,
+        "w": 1.5,
+        "h": 1.1,
+        "offsetX": 0,
+        "offsetY": 0
+      }
+    },
+    {
+      "containerId": "m10_sled_weapon_rack",
+      "label": "骨木土著冰橇长矛架",
+      "verb": "搜刮",
+      "prefabId": "container.m10.sled_weapon_rack",
+      "poolTags": [
+        "m10"
+      ],
+      "scope": "exclusive",
+      "defaultCapacity": 4,
+      "interactScript": "instant_free",
+      "spCost": 0,
+      "searchSec": 0.0,
+      "noiseRadiusM": 0.0,
+      "restockable": true,
+      "collider": {
+        "solid": true,
+        "heightClass": "low",
+        "blocksVision": false,
+        "w": 2.0,
+        "h": 1.1,
+        "offsetX": 0,
+        "offsetY": 0
+      }
+    },
+    {
+      "containerId": "m11_distortion_vault",
+      "label": "休眠/激活双态青光特装机密柜",
+      "verb": "解锁",
+      "prefabId": "container.m11.distortion_vault",
+      "poolTags": [
+        "m11"
+      ],
+      "scope": "exclusive",
+      "defaultCapacity": 6,
+      "interactScript": "channel_noisy",
+      "spCost": 0,
+      "searchSec": 1.1,
+      "noiseRadiusM": 14.0,
+      "restockable": true,
+      "collider": {
+        "solid": true,
+        "heightClass": "high",
+        "blocksVision": true,
+        "w": 1.6,
+        "h": 1.2,
+        "offsetX": 0,
+        "offsetY": 0
+      }
+    },
+    {
+      "containerId": "m11_guild_workbench",
+      "label": "公会铁匠杂物工具台",
+      "verb": "搜刮",
+      "prefabId": "container.m11.guild_workbench",
+      "poolTags": [
+        "m11"
+      ],
+      "scope": "exclusive",
+      "defaultCapacity": 4,
+      "interactScript": "instant_free",
+      "spCost": 0,
+      "searchSec": 0.0,
+      "noiseRadiusM": 0.0,
+      "restockable": true,
+      "collider": {
+        "solid": true,
+        "heightClass": "low",
+        "blocksVision": false,
+        "w": 2.0,
+        "h": 1.1,
+        "offsetX": 0,
+        "offsetY": 0
+      }
+    },
+    {
+      "containerId": "m11_mapo_warmer",
+      "label": "对称不锈钢辣味麻婆豆腐保温台",
+      "verb": "搜刮",
+      "prefabId": "container.m11.mapo_warmer",
+      "poolTags": [
+        "m11"
+      ],
+      "scope": "exclusive",
+      "defaultCapacity": 4,
+      "interactScript": "instant_free",
+      "spCost": 0,
+      "searchSec": 0.0,
+      "noiseRadiusM": 0.0,
+      "restockable": true,
+      "collider": {
+        "solid": true,
+        "heightClass": "low",
+        "blocksVision": false,
+        "w": 1.5,
+        "h": 1.1,
+        "offsetX": 0,
+        "offsetY": 0
+      }
+    },
+    {
+      "containerId": "m11_sss_ammo_crate",
+      "label": "木质军需弹药箱",
+      "verb": "搜刮",
+      "prefabId": "container.m11.sss_ammo_crate",
+      "poolTags": [
+        "m11"
+      ],
+      "scope": "exclusive",
+      "defaultCapacity": 4,
+      "interactScript": "instant_free",
+      "spCost": 0,
+      "searchSec": 0.0,
+      "noiseRadiusM": 0.0,
+      "restockable": true,
+      "collider": {
+        "solid": true,
+        "heightClass": "low",
+        "blocksVision": false,
+        "w": 1.5,
+        "h": 1.1,
+        "offsetX": 0,
+        "offsetY": 0
+      }
+    },
+    {
+      "containerId": "m11_sss_chair_rack",
+      "label": "平置式折叠凳金属托架",
+      "verb": "搜刮",
+      "prefabId": "container.m11.sss_chair_rack",
+      "poolTags": [
+        "m11"
+      ],
+      "scope": "exclusive",
+      "defaultCapacity": 4,
+      "interactScript": "instant_free",
+      "spCost": 0,
+      "searchSec": 0.0,
+      "noiseRadiusM": 0.0,
+      "restockable": true,
+      "collider": {
+        "solid": true,
+        "heightClass": "low",
+        "blocksVision": false,
+        "w": 2.0,
+        "h": 1.1,
+        "offsetX": 0,
+        "offsetY": 0
+      }
+    },
+    {
+      "containerId": "m11_sss_gun_case",
+      "label": "军绿硬壳战术装备/枪械箱",
+      "verb": "搜刮",
+      "prefabId": "container.m11.sss_gun_case",
+      "poolTags": [
+        "m11"
+      ],
+      "scope": "exclusive",
+      "defaultCapacity": 4,
+      "interactScript": "instant_free",
+      "spCost": 0,
+      "searchSec": 0.0,
+      "noiseRadiusM": 0.0,
+      "restockable": true,
+      "collider": {
+        "solid": true,
+        "heightClass": "low",
+        "blocksVision": false,
+        "w": 1.2,
+        "h": 0.9,
+        "offsetX": 0,
+        "offsetY": 0
+      }
+    },
+    {
+      "containerId": "m12_beach_cooler",
+      "label": "蓝白海滩冷饮保温箱",
+      "verb": "搜刮",
+      "prefabId": "container.m12.beach_cooler",
+      "poolTags": [
+        "m12"
+      ],
+      "scope": "exclusive",
+      "defaultCapacity": 4,
+      "interactScript": "instant_free",
+      "spCost": 0,
+      "searchSec": 0.0,
+      "noiseRadiusM": 0.0,
+      "restockable": true,
+      "collider": {
+        "solid": true,
+        "heightClass": "low",
+        "blocksVision": false,
+        "w": 1.5,
+        "h": 1.1,
+        "offsetX": 0,
+        "offsetY": 0
+      }
+    },
+    {
+      "containerId": "m12_furniture_cache",
+      "label": "休眠/激活双态蓝布罩搬家家电堆",
+      "verb": "解锁",
+      "prefabId": "container.m12.furniture_cache",
+      "poolTags": [
+        "m12"
+      ],
+      "scope": "exclusive",
+      "defaultCapacity": 6,
+      "interactScript": "channel_noisy",
+      "spCost": 0,
+      "searchSec": 1.1,
+      "noiseRadiusM": 14.0,
+      "restockable": true,
+      "collider": {
+        "solid": true,
+        "heightClass": "high",
+        "blocksVision": true,
+        "w": 1.7,
+        "h": 1.1,
+        "offsetX": 0,
+        "offsetY": 0
+      }
+    },
+    {
+      "containerId": "m12_home_cupboard",
+      "label": "日式民居木橱柜",
+      "verb": "搜刮",
+      "prefabId": "container.m12.home_cupboard",
+      "poolTags": [
+        "m12"
+      ],
+      "scope": "exclusive",
+      "defaultCapacity": 6,
+      "interactScript": "instant_free",
+      "spCost": 0,
+      "searchSec": 0.0,
+      "noiseRadiusM": 0.0,
+      "restockable": true,
+      "collider": {
+        "solid": true,
+        "heightClass": "high",
+        "blocksVision": true,
+        "w": 1.7,
+        "h": 1.1,
+        "offsetX": 0,
+        "offsetY": 0
+      }
+    },
+    {
+      "containerId": "m12_kitchen_shelf",
+      "label": "老杂货铺碗锅玻璃杯厨具货架",
+      "verb": "搜刮",
+      "prefabId": "container.m12.kitchen_shelf",
+      "poolTags": [
+        "m12"
+      ],
+      "scope": "exclusive",
+      "defaultCapacity": 6,
+      "interactScript": "instant_free",
+      "spCost": 0,
+      "searchSec": 0.0,
+      "noiseRadiusM": 0.0,
+      "restockable": true,
+      "collider": {
+        "solid": true,
+        "heightClass": "high",
+        "blocksVision": true,
+        "w": 1.7,
+        "h": 1.1,
+        "offsetX": 0,
+        "offsetY": 0
+      }
+    },
+    {
+      "containerId": "m12_seaside_bar_rack",
+      "label": "海边小酒馆木制俯视酒瓶台架",
+      "verb": "搜刮",
+      "prefabId": "container.m12.seaside_bar_rack",
+      "poolTags": [
+        "m12"
+      ],
+      "scope": "exclusive",
+      "defaultCapacity": 4,
+      "interactScript": "instant_free",
+      "spCost": 0,
+      "searchSec": 0.0,
+      "noiseRadiusM": 0.0,
+      "restockable": true,
+      "collider": {
+        "solid": true,
+        "heightClass": "low",
+        "blocksVision": false,
+        "w": 2.0,
+        "h": 1.1,
+        "offsetX": 0,
+        "offsetY": 0
+      }
+    },
+    {
+      "containerId": "m13_cosmic_vault",
+      "label": "休眠/激活双态水滴/二向箔银铬封装舱",
+      "verb": "解锁",
+      "prefabId": "container.m13.cosmic_vault",
+      "poolTags": [
+        "m13"
+      ],
+      "scope": "exclusive",
+      "defaultCapacity": 6,
+      "interactScript": "channel_noisy",
+      "spCost": 0,
+      "searchSec": 1.1,
+      "noiseRadiusM": 14.0,
+      "restockable": true,
+      "collider": {
+        "solid": true,
+        "heightClass": "high",
+        "blocksVision": true,
+        "w": 1.6,
+        "h": 1.2,
+        "offsetX": 0,
+        "offsetY": 0
+      }
+    },
+    {
+      "containerId": "m13_pendulum_rack",
+      "label": "平置式铜铁三体钟摆仪器架",
+      "verb": "搜刮",
+      "prefabId": "container.m13.pendulum_rack",
+      "poolTags": [
+        "m13"
+      ],
+      "scope": "exclusive",
+      "defaultCapacity": 4,
+      "interactScript": "instant_free",
+      "spCost": 0,
+      "searchSec": 0.0,
+      "noiseRadiusM": 0.0,
+      "restockable": true,
+      "collider": {
+        "solid": true,
+        "heightClass": "low",
+        "blocksVision": false,
+        "w": 2.0,
+        "h": 1.1,
+        "offsetX": 0,
+        "offsetY": 0
+      }
+    },
+    {
+      "containerId": "m13_rehydration_cistern",
+      "label": "浸泡池畔石雕蓄水缸",
+      "verb": "搜刮",
+      "prefabId": "container.m13.rehydration_cistern",
+      "poolTags": [
+        "m13"
+      ],
+      "scope": "exclusive",
+      "defaultCapacity": 4,
+      "interactScript": "instant_free",
+      "spCost": 0,
+      "searchSec": 0.0,
+      "noiseRadiusM": 0.0,
+      "restockable": true,
+      "collider": {
+        "solid": true,
+        "heightClass": "low",
+        "blocksVision": false,
+        "w": 1.5,
+        "h": 1.1,
+        "offsetX": 0,
+        "offsetY": 0
+      }
+    },
+    {
+      "containerId": "m13_sophon_array",
+      "label": "银镜多面体智子阵列箱",
+      "verb": "搜刮",
+      "prefabId": "container.m13.sophon_array",
+      "poolTags": [
+        "m13"
+      ],
+      "scope": "exclusive",
+      "defaultCapacity": 4,
+      "interactScript": "instant_free",
+      "spCost": 0,
+      "searchSec": 0.0,
+      "noiseRadiusM": 0.0,
+      "restockable": true,
+      "collider": {
+        "solid": true,
+        "heightClass": "low",
+        "blocksVision": false,
+        "w": 1.5,
+        "h": 1.1,
+        "offsetX": 0,
+        "offsetY": 0
+      }
+    },
+    {
+      "containerId": "m13_trisolaran_terminal",
+      "label": "黑银棱角通讯终端箱",
+      "verb": "搜刮",
+      "prefabId": "container.m13.trisolaran_terminal",
+      "poolTags": [
+        "m13"
+      ],
+      "scope": "exclusive",
+      "defaultCapacity": 4,
+      "interactScript": "instant_free",
+      "spCost": 0,
+      "searchSec": 0.0,
+      "noiseRadiusM": 0.0,
+      "restockable": true,
+      "collider": {
+        "solid": true,
+        "heightClass": "low",
+        "blocksVision": false,
+        "w": 1.5,
+        "h": 1.1,
+        "offsetX": 0,
+        "offsetY": 0
+      }
+    },
+    {
+      "containerId": "m14_chalk_podium",
+      "label": "木质教室讲台与粉笔教具柜",
+      "verb": "搜刮",
+      "prefabId": "container.m14.chalk_podium",
+      "poolTags": [
+        "m14"
+      ],
+      "scope": "exclusive",
+      "defaultCapacity": 4,
+      "interactScript": "instant_free",
+      "spCost": 0,
+      "searchSec": 0.0,
+      "noiseRadiusM": 0.0,
+      "restockable": true,
+      "collider": {
+        "solid": true,
+        "heightClass": "low",
+        "blocksVision": false,
+        "w": 1.6,
+        "h": 1.2,
+        "offsetX": 0,
+        "offsetY": 0
+      }
+    },
+    {
+      "containerId": "m14_drama_club_rack",
+      "label": "演剧部平置式服装道具箱",
+      "verb": "搜刮",
+      "prefabId": "container.m14.drama_club_rack",
+      "poolTags": [
+        "m14"
+      ],
+      "scope": "exclusive",
+      "defaultCapacity": 4,
+      "interactScript": "instant_free",
+      "spCost": 0,
+      "searchSec": 0.0,
+      "noiseRadiusM": 0.0,
+      "restockable": true,
+      "collider": {
+        "solid": true,
+        "heightClass": "low",
+        "blocksVision": false,
+        "w": 2.0,
+        "h": 1.1,
+        "offsetX": 0,
+        "offsetY": 0
+      }
+    },
+    {
+      "containerId": "m14_infirmary_cabinet",
+      "label": "保健室白漆医药玻璃柜",
+      "verb": "搜刮",
+      "prefabId": "container.m14.infirmary_cabinet",
+      "poolTags": [
+        "m14"
+      ],
+      "scope": "exclusive",
+      "defaultCapacity": 6,
+      "interactScript": "instant_free",
+      "spCost": 0,
+      "searchSec": 0.0,
+      "noiseRadiusM": 0.0,
+      "restockable": true,
+      "collider": {
+        "solid": true,
+        "heightClass": "high",
+        "blocksVision": true,
+        "w": 1.7,
+        "h": 1.1,
+        "offsetX": 0,
+        "offsetY": 0
+      }
+    },
+    {
+      "containerId": "m14_science_lab_bench",
+      "label": "理科实验台",
+      "verb": "搜刮",
+      "prefabId": "container.m14.science_lab_bench",
+      "poolTags": [
+        "m14"
+      ],
+      "scope": "exclusive",
+      "defaultCapacity": 4,
+      "interactScript": "instant_free",
+      "spCost": 0,
+      "searchSec": 0.0,
+      "noiseRadiusM": 0.0,
+      "restockable": true,
+      "collider": {
+        "solid": true,
+        "heightClass": "low",
+        "blocksVision": false,
+        "w": 2.0,
+        "h": 1.1,
+        "offsetX": 0,
+        "offsetY": 0
+      }
+    },
+    {
+      "containerId": "m14_shaved_ice_counter",
+      "label": "木质冰沙小摊推车与糖浆冷柜台面",
+      "verb": "搜刮",
+      "prefabId": "container.m14.shaved_ice_counter",
+      "poolTags": [
+        "m14"
+      ],
+      "scope": "exclusive",
+      "defaultCapacity": 4,
+      "interactScript": "instant_free",
+      "spCost": 0,
+      "searchSec": 0.0,
+      "noiseRadiusM": 0.0,
+      "restockable": true,
+      "collider": {
+        "solid": true,
+        "heightClass": "low",
+        "blocksVision": false,
+        "w": 1.5,
+        "h": 1.1,
+        "offsetX": 0,
+        "offsetY": 0
+      }
+    },
+    {
+      "containerId": "m14_sports_locker",
+      "label": "深绿钢制校园体育器材锁箱",
+      "verb": "解锁",
+      "prefabId": "container.m14.sports_locker",
+      "poolTags": [
+        "m14"
+      ],
+      "scope": "exclusive",
+      "defaultCapacity": 6,
+      "interactScript": "channel_noisy",
+      "spCost": 0,
+      "searchSec": 1.1,
+      "noiseRadiusM": 14.0,
+      "restockable": true,
+      "collider": {
+        "solid": true,
+        "heightClass": "high",
+        "blocksVision": true,
+        "w": 1.6,
+        "h": 1.2,
+        "offsetX": 0,
+        "offsetY": 0
+      }
+    },
+    {
+      "containerId": "m15_faith_reliquary",
+      "label": "休眠/激活双态靛蓝注连绳信仰圣匣",
+      "verb": "解锁",
+      "prefabId": "container.m15.faith_reliquary",
+      "poolTags": [
+        "m15"
+      ],
+      "scope": "exclusive",
+      "defaultCapacity": 4,
+      "interactScript": "channel_noisy",
+      "spCost": 0,
+      "searchSec": 1.1,
+      "noiseRadiusM": 14.0,
+      "restockable": true,
+      "collider": {
+        "solid": true,
+        "heightClass": "low",
+        "blocksVision": false,
+        "w": 1.5,
+        "h": 1.1,
+        "offsetX": 0,
+        "offsetY": 0
+      }
+    },
+    {
+      "containerId": "m15_miko_wardrobe",
+      "label": "靛蓝白风祝木制神职服饰与祭具箱",
+      "verb": "搜刮",
+      "prefabId": "container.m15.miko_wardrobe",
+      "poolTags": [
+        "m15"
+      ],
+      "scope": "exclusive",
+      "defaultCapacity": 6,
+      "interactScript": "instant_free",
+      "spCost": 0,
+      "searchSec": 0.0,
+      "noiseRadiusM": 0.0,
+      "restockable": true,
+      "collider": {
+        "solid": true,
+        "heightClass": "high",
+        "blocksVision": true,
+        "w": 1.6,
+        "h": 1.2,
+        "offsetX": 0,
+        "offsetY": 0
+      }
+    },
+    {
+      "containerId": "m15_moriya_omikuji_rack",
+      "label": "素木御神签抽屉与空白符卡架",
+      "verb": "搜刮",
+      "prefabId": "container.m15.moriya_omikuji_rack",
+      "poolTags": [
+        "m15"
+      ],
+      "scope": "exclusive",
+      "defaultCapacity": 4,
+      "interactScript": "instant_free",
+      "spCost": 0,
+      "searchSec": 0.0,
+      "noiseRadiusM": 0.0,
+      "restockable": true,
+      "collider": {
+        "solid": true,
+        "heightClass": "low",
+        "blocksVision": false,
+        "w": 2.0,
+        "h": 1.1,
+        "offsetX": 0,
+        "offsetY": 0
+      }
+    },
+    {
+      "containerId": "m15_onbashira_talisman_box",
+      "label": "御柱底座暗铜灵符弹幕匣",
+      "verb": "搜刮",
+      "prefabId": "container.m15.onbashira_talisman_box",
+      "poolTags": [
+        "m15"
+      ],
+      "scope": "exclusive",
+      "defaultCapacity": 4,
+      "interactScript": "instant_free",
+      "spCost": 0,
+      "searchSec": 0.0,
+      "noiseRadiusM": 0.0,
+      "restockable": true,
+      "collider": {
+        "solid": true,
+        "heightClass": "low",
+        "blocksVision": false,
+        "w": 1.2,
+        "h": 0.9,
+        "offsetX": 0,
+        "offsetY": 0
+      }
+    },
+    {
+      "containerId": "m16_bug_catcher_crate",
+      "label": "捕虫网与红白精灵球木质捕虫箱",
+      "verb": "搜刮",
+      "prefabId": "container.m16.bug_catcher_crate",
+      "poolTags": [
+        "m16"
+      ],
+      "scope": "exclusive",
+      "defaultCapacity": 4,
+      "interactScript": "instant_free",
+      "spCost": 0,
+      "searchSec": 0.0,
+      "noiseRadiusM": 0.0,
+      "restockable": true,
+      "collider": {
+        "solid": true,
+        "heightClass": "low",
+        "blocksVision": false,
+        "w": 1.5,
+        "h": 1.1,
+        "offsetX": 0,
+        "offsetY": 0
+      }
+    },
+    {
+      "containerId": "m16_fruit_basket",
+      "label": "林间藤编果篮",
+      "verb": "搜刮",
+      "prefabId": "container.m16.fruit_basket",
+      "poolTags": [
+        "m16"
+      ],
+      "scope": "exclusive",
+      "defaultCapacity": 4,
+      "interactScript": "instant_free",
+      "spCost": 0,
+      "searchSec": 0.0,
+      "noiseRadiusM": 0.0,
+      "restockable": true,
+      "collider": {
+        "solid": true,
+        "heightClass": "low",
+        "blocksVision": false,
+        "w": 1.2,
+        "h": 0.9,
+        "offsetX": 0,
+        "offsetY": 0
+      }
+    },
+    {
+      "containerId": "m16_hunter_trap_box",
+      "label": "暗铁捕兽夹与毒剂收纳铁箱",
+      "verb": "搜刮",
+      "prefabId": "container.m16.hunter_trap_box",
+      "poolTags": [
+        "m16"
+      ],
+      "scope": "exclusive",
+      "defaultCapacity": 4,
+      "interactScript": "instant_free",
+      "spCost": 0,
+      "searchSec": 0.0,
+      "noiseRadiusM": 0.0,
+      "restockable": true,
+      "collider": {
+        "solid": true,
+        "heightClass": "low",
+        "blocksVision": false,
+        "w": 1.2,
+        "h": 0.9,
+        "offsetX": 0,
+        "offsetY": 0
+      }
+    },
+    {
+      "containerId": "m16_mushroom_log",
+      "label": "覆红斑毒菇与松茸的倾倒青苔腐木",
+      "verb": "搜刮",
+      "prefabId": "container.m16.mushroom_log",
+      "poolTags": [
+        "m16"
+      ],
+      "scope": "exclusive",
+      "defaultCapacity": 4,
+      "interactScript": "instant_free",
+      "spCost": 0,
+      "searchSec": 0.0,
+      "noiseRadiusM": 0.0,
+      "restockable": true,
+      "collider": {
+        "solid": true,
+        "heightClass": "low",
+        "blocksVision": false,
+        "w": 1.5,
+        "h": 1.1,
+        "offsetX": 0,
+        "offsetY": 0
+      }
+    },
+    {
+      "containerId": "m16_trainer_camp_pack",
+      "label": "鹅黄草帽款训练家野营帆布包",
+      "verb": "搜刮",
+      "prefabId": "container.m16.trainer_camp_pack",
+      "poolTags": [
+        "m16"
+      ],
+      "scope": "exclusive",
+      "defaultCapacity": 4,
+      "interactScript": "instant_free",
+      "spCost": 0,
+      "searchSec": 0.0,
+      "noiseRadiusM": 0.0,
+      "restockable": true,
+      "collider": {
+        "solid": true,
+        "heightClass": "low",
+        "blocksVision": false,
+        "w": 1.5,
+        "h": 1.1,
+        "offsetX": 0,
+        "offsetY": 0
+      }
+    },
+    {
+      "containerId": "m16_viridian_trainer_vault",
+      "label": "休眠/激活双态翡翠金饰常磐训练家锁箱",
+      "verb": "解锁",
+      "prefabId": "container.m16.viridian_trainer_vault",
+      "poolTags": [
+        "m16"
+      ],
+      "scope": "exclusive",
+      "defaultCapacity": 4,
+      "interactScript": "channel_noisy",
+      "spCost": 0,
+      "searchSec": 1.1,
+      "noiseRadiusM": 14.0,
+      "restockable": true,
+      "collider": {
+        "solid": true,
+        "heightClass": "low",
+        "blocksVision": false,
+        "w": 1.6,
+        "h": 1.2,
+        "offsetX": 0,
+        "offsetY": 0
+      }
+    },
+    {
+      "containerId": "m17_academy_tech_vault",
+      "label": "休眠/激活双态青光生物识别机密舱",
+      "verb": "解锁",
+      "prefabId": "container.m17.academy_tech_vault",
+      "poolTags": [
+        "m17"
+      ],
+      "scope": "exclusive",
+      "defaultCapacity": 6,
+      "interactScript": "channel_noisy",
+      "spCost": 0,
+      "searchSec": 1.1,
+      "noiseRadiusM": 14.0,
+      "restockable": true,
+      "collider": {
+        "solid": true,
+        "heightClass": "high",
+        "blocksVision": true,
+        "w": 1.6,
+        "h": 1.2,
+        "offsetX": 0,
+        "offsetY": 0
+      }
+    },
+    {
+      "containerId": "m17_academy_vending",
+      "label": "钴蓝学园都市自动售货机",
+      "verb": "搜刮",
+      "prefabId": "container.m17.academy_vending",
+      "poolTags": [
+        "m17"
+      ],
+      "scope": "exclusive",
+      "defaultCapacity": 6,
+      "interactScript": "instant_free",
+      "spCost": 0,
+      "searchSec": 0.0,
+      "noiseRadiusM": 0.0,
+      "restockable": true,
+      "collider": {
+        "solid": true,
+        "heightClass": "high",
+        "blocksVision": true,
+        "w": 1.7,
+        "h": 1.1,
+        "offsetX": 0,
+        "offsetY": 0
+      }
+    },
+    {
+      "containerId": "m17_dorm_wardrobe",
+      "label": "常磐台宿舍白木双门衣柜",
+      "verb": "搜刮",
+      "prefabId": "container.m17.dorm_wardrobe",
+      "poolTags": [
+        "m17"
+      ],
+      "scope": "exclusive",
+      "defaultCapacity": 6,
+      "interactScript": "instant_free",
+      "spCost": 0,
+      "searchSec": 0.0,
+      "noiseRadiusM": 0.0,
+      "restockable": true,
+      "collider": {
+        "solid": true,
+        "heightClass": "high",
+        "blocksVision": true,
+        "w": 1.6,
+        "h": 1.2,
+        "offsetX": 0,
+        "offsetY": 0
+      }
+    },
+    {
+      "containerId": "m17_esper_audio_terminal",
+      "label": "幻想御手声波分析终端桌",
+      "verb": "搜刮",
+      "prefabId": "container.m17.esper_audio_terminal",
+      "poolTags": [
+        "m17"
+      ],
+      "scope": "exclusive",
+      "defaultCapacity": 4,
+      "interactScript": "instant_free",
+      "spCost": 0,
+      "searchSec": 0.0,
+      "noiseRadiusM": 0.0,
+      "restockable": true,
+      "collider": {
+        "solid": true,
+        "heightClass": "low",
+        "blocksVision": false,
+        "w": 1.5,
+        "h": 1.1,
+        "offsetX": 0,
+        "offsetY": 0
+      }
+    },
+    {
+      "containerId": "m17_hv_coil_rack",
+      "label": "铜钢高压特斯拉线圈与造雾设备架",
+      "verb": "搜刮",
+      "prefabId": "container.m17.hv_coil_rack",
+      "poolTags": [
+        "m17"
+      ],
+      "scope": "exclusive",
+      "defaultCapacity": 4,
+      "interactScript": "instant_free",
+      "spCost": 0,
+      "searchSec": 0.0,
+      "noiseRadiusM": 0.0,
+      "restockable": true,
+      "collider": {
+        "solid": true,
+        "heightClass": "low",
+        "blocksVision": false,
+        "w": 2.0,
+        "h": 1.1,
+        "offsetX": 0,
+        "offsetY": 0
+      }
+    },
+    {
+      "containerId": "m17_maintenance_locker",
+      "label": "黄红警戒条钢制轻油与信管维护柜",
+      "verb": "搜刮",
+      "prefabId": "container.m17.maintenance_locker",
+      "poolTags": [
+        "m17"
+      ],
+      "scope": "exclusive",
+      "defaultCapacity": 6,
+      "interactScript": "instant_free",
+      "spCost": 0,
+      "searchSec": 0.0,
+      "noiseRadiusM": 0.0,
+      "restockable": true,
+      "collider": {
+        "solid": true,
+        "heightClass": "high",
+        "blocksVision": true,
+        "w": 1.6,
+        "h": 1.2,
+        "offsetX": 0,
+        "offsetY": 0
+      }
+    },
+    {
+      "containerId": "m18_cutlery_counter",
+      "label": "刃物五金铺木质菜刀与磨刀石柜台",
+      "verb": "搜刮",
+      "prefabId": "container.m18.cutlery_counter",
+      "poolTags": [
+        "m18"
+      ],
+      "scope": "exclusive",
+      "defaultCapacity": 4,
+      "interactScript": "instant_free",
+      "spCost": 0,
+      "searchSec": 0.0,
+      "noiseRadiusM": 0.0,
+      "restockable": true,
+      "collider": {
+        "solid": true,
+        "heightClass": "low",
+        "blocksVision": false,
+        "w": 1.5,
+        "h": 1.1,
+        "offsetX": 0,
+        "offsetY": 0
+      }
+    },
+    {
+      "containerId": "m18_furniture_showroom",
+      "label": "休眠/激活双态复古彩电沙发冰箱展厅",
+      "verb": "解锁",
+      "prefabId": "container.m18.furniture_showroom",
+      "poolTags": [
+        "m18"
+      ],
+      "scope": "exclusive",
+      "defaultCapacity": 6,
+      "interactScript": "channel_noisy",
+      "spCost": 0,
+      "searchSec": 1.1,
+      "noiseRadiusM": 14.0,
+      "restockable": true,
+      "collider": {
+        "solid": true,
+        "heightClass": "high",
+        "blocksVision": true,
+        "w": 2.8,
+        "h": 2.2,
+        "offsetX": 0,
+        "offsetY": 0
+      }
+    },
+    {
+      "containerId": "m18_milk_diner_cooler",
+      "label": "长森牛奶蓝白玻璃冷柜与热汤餐台",
+      "verb": "搜刮",
+      "prefabId": "container.m18.milk_diner_cooler",
+      "poolTags": [
+        "m18"
+      ],
+      "scope": "exclusive",
+      "defaultCapacity": 6,
+      "interactScript": "instant_free",
+      "spCost": 0,
+      "searchSec": 0.0,
+      "noiseRadiusM": 0.0,
+      "restockable": true,
+      "collider": {
+        "solid": true,
+        "heightClass": "high",
+        "blocksVision": true,
+        "w": 1.7,
+        "h": 1.1,
+        "offsetX": 0,
+        "offsetY": 0
+      }
+    },
+    {
+      "containerId": "m18_tableware_shelf",
+      "label": "餐具百货堆满碗锅与玻璃杯的木货架",
+      "verb": "搜刮",
+      "prefabId": "container.m18.tableware_shelf",
+      "poolTags": [
+        "m18"
+      ],
+      "scope": "exclusive",
+      "defaultCapacity": 6,
+      "interactScript": "instant_free",
+      "spCost": 0,
+      "searchSec": 0.0,
+      "noiseRadiusM": 0.0,
+      "restockable": true,
+      "collider": {
+        "solid": true,
+        "heightClass": "high",
+        "blocksVision": true,
+        "w": 2.0,
+        "h": 1.1,
+        "offsetX": 0,
+        "offsetY": 0
+      }
+    },
+    {
+      "containerId": "m18_teahouse_counter",
+      "label": "昭和喫茶店露天木质茶摊推车与茶罐台",
+      "verb": "搜刮",
+      "prefabId": "container.m18.teahouse_counter",
+      "poolTags": [
+        "m18"
+      ],
+      "scope": "exclusive",
+      "defaultCapacity": 4,
+      "interactScript": "instant_free",
+      "spCost": 0,
+      "searchSec": 0.0,
+      "noiseRadiusM": 0.0,
+      "restockable": true,
+      "collider": {
+        "solid": true,
+        "heightClass": "low",
+        "blocksVision": false,
+        "w": 1.5,
+        "h": 1.1,
+        "offsetX": 0,
+        "offsetY": 0
+      }
+    },
+    {
+      "containerId": "m19_ailment_shelf",
+      "label": "五色异常状态解药分类药架",
+      "verb": "搜刮",
+      "prefabId": "container.m19.ailment_shelf",
+      "poolTags": [
+        "m19"
+      ],
+      "scope": "exclusive",
+      "defaultCapacity": 6,
+      "interactScript": "instant_free",
+      "spCost": 0,
+      "searchSec": 0.0,
+      "noiseRadiusM": 0.0,
+      "restockable": true,
+      "collider": {
+        "solid": true,
+        "heightClass": "high",
+        "blocksVision": true,
+        "w": 1.7,
+        "h": 1.1,
+        "offsetX": 0,
+        "offsetY": 0
+      }
+    },
+    {
+      "containerId": "m19_biohazard_cooler",
+      "label": "黄紫警戒条高危冷链毒剂冰箱",
+      "verb": "搜刮",
+      "prefabId": "container.m19.biohazard_cooler",
+      "poolTags": [
+        "m19"
+      ],
+      "scope": "exclusive",
+      "defaultCapacity": 6,
+      "interactScript": "instant_free",
+      "spCost": 0,
+      "searchSec": 0.0,
+      "noiseRadiusM": 0.0,
+      "restockable": true,
+      "collider": {
+        "solid": true,
+        "heightClass": "high",
+        "blocksVision": true,
+        "w": 1.7,
+        "h": 1.1,
+        "offsetX": 0,
+        "offsetY": 0
+      }
+    },
+    {
+      "containerId": "m19_medicine_cabinet",
+      "label": "青白玻璃药剂柜",
+      "verb": "搜刮",
+      "prefabId": "container.m19.medicine_cabinet",
+      "poolTags": [
+        "m19"
+      ],
+      "scope": "exclusive",
+      "defaultCapacity": 6,
+      "interactScript": "instant_free",
+      "spCost": 0,
+      "searchSec": 0.0,
+      "noiseRadiusM": 0.0,
+      "restockable": true,
+      "collider": {
+        "solid": true,
+        "heightClass": "high",
+        "blocksVision": true,
+        "w": 1.7,
+        "h": 1.1,
+        "offsetX": 0,
+        "offsetY": 0
+      }
+    },
+    {
+      "containerId": "m19_nurse_locker",
+      "label": "粉白医护白衣与护士帽更衣柜",
+      "verb": "搜刮",
+      "prefabId": "container.m19.nurse_locker",
+      "poolTags": [
+        "m19"
+      ],
+      "scope": "exclusive",
+      "defaultCapacity": 6,
+      "interactScript": "instant_free",
+      "spCost": 0,
+      "searchSec": 0.0,
+      "noiseRadiusM": 0.0,
+      "restockable": true,
+      "collider": {
+        "solid": true,
+        "heightClass": "high",
+        "blocksVision": true,
+        "w": 1.6,
+        "h": 1.2,
+        "offsetX": 0,
+        "offsetY": 0
+      }
+    },
+    {
+      "containerId": "m19_surgical_cart",
+      "label": "不锈钢滚轮手术刀与针筒器械车",
+      "verb": "搜刮",
+      "prefabId": "container.m19.surgical_cart",
+      "poolTags": [
+        "m19"
+      ],
+      "scope": "exclusive",
+      "defaultCapacity": 4,
+      "interactScript": "instant_free",
+      "spCost": 0,
+      "searchSec": 0.0,
+      "noiseRadiusM": 0.0,
+      "restockable": true,
+      "collider": {
+        "solid": true,
+        "heightClass": "low",
+        "blocksVision": false,
+        "w": 2.0,
+        "h": 1.1,
+        "offsetX": 0,
+        "offsetY": 0
+      }
+    },
+    {
+      "containerId": "m20_bakery_display",
+      "label": "严格顶视古河面包房玻璃面包柜",
+      "verb": "搜刮",
+      "prefabId": "container.m20.bakery_display",
+      "poolTags": [
+        "m20"
+      ],
+      "scope": "exclusive",
+      "defaultCapacity": 4,
+      "interactScript": "instant_free",
+      "spCost": 0,
+      "searchSec": 0.0,
+      "noiseRadiusM": 0.0,
+      "restockable": true,
+      "collider": {
+        "solid": true,
+        "heightClass": "low",
+        "blocksVision": false,
+        "w": 1.5,
+        "h": 1.1,
+        "offsetX": 0,
+        "offsetY": 0
+      }
+    },
+    {
+      "containerId": "m20_dango_shelf",
+      "label": "严格顶视粉彩团子玩偶与和果子木货架",
+      "verb": "搜刮",
+      "prefabId": "container.m20.dango_shelf",
+      "poolTags": [
+        "m20"
+      ],
+      "scope": "exclusive",
+      "defaultCapacity": 6,
+      "interactScript": "instant_free",
+      "spCost": 0,
+      "searchSec": 0.0,
+      "noiseRadiusM": 0.0,
+      "restockable": true,
+      "collider": {
+        "solid": true,
+        "heightClass": "high",
+        "blocksVision": true,
+        "w": 1.7,
+        "h": 1.1,
+        "offsetX": 0,
+        "offsetY": 0
+      }
+    },
+    {
+      "containerId": "m20_town_shed_crate",
+      "label": "废弃铁棚喷雾罐与棒球器材木箱",
+      "verb": "搜刮",
+      "prefabId": "container.m20.town_shed_crate",
+      "poolTags": [
+        "m20"
+      ],
+      "scope": "exclusive",
+      "defaultCapacity": 4,
+      "interactScript": "instant_free",
+      "spCost": 0,
+      "searchSec": 0.0,
+      "noiseRadiusM": 0.0,
+      "restockable": true,
+      "collider": {
+        "solid": true,
+        "heightClass": "low",
+        "blocksVision": false,
+        "w": 1.5,
+        "h": 1.1,
+        "offsetX": 0,
+        "offsetY": 0
+      }
+    },
+    {
+      "containerId": "m21_academy_ops_locker",
+      "label": "通讯机房激光近战与非法枪械零件工作台",
+      "verb": "搜刮",
+      "prefabId": "container.m21.academy_ops_locker",
+      "poolTags": [
+        "m21"
+      ],
+      "scope": "exclusive",
+      "defaultCapacity": 6,
+      "interactScript": "instant_free",
+      "spCost": 0,
+      "searchSec": 0.0,
+      "noiseRadiusM": 0.0,
+      "restockable": true,
+      "collider": {
+        "solid": true,
+        "heightClass": "high",
+        "blocksVision": true,
+        "w": 1.6,
+        "h": 1.2,
+        "offsetX": 0,
+        "offsetY": 0
+      }
+    },
+    {
+      "containerId": "m21_ammo_pallet",
+      "label": "军绿重装弹药与电池木托盘箱",
+      "verb": "搜刮",
+      "prefabId": "container.m21.ammo_pallet",
+      "poolTags": [
+        "m21"
+      ],
+      "scope": "exclusive",
+      "defaultCapacity": 4,
+      "interactScript": "instant_free",
+      "spCost": 0,
+      "searchSec": 0.0,
+      "noiseRadiusM": 0.0,
+      "restockable": true,
+      "collider": {
+        "solid": true,
+        "heightClass": "low",
+        "blocksVision": false,
+        "w": 1.5,
+        "h": 1.1,
+        "offsetX": 0,
+        "offsetY": 0
+      }
+    },
+    {
+      "containerId": "m21_angel_weapon_pod",
+      "label": "白藏青天使队火神炮与激光武装柜",
+      "verb": "搜刮",
+      "prefabId": "container.m21.angel_weapon_pod",
+      "poolTags": [
+        "m21"
+      ],
+      "scope": "exclusive",
+      "defaultCapacity": 6,
+      "interactScript": "instant_free",
+      "spCost": 0,
+      "searchSec": 0.0,
+      "noiseRadiusM": 0.0,
+      "restockable": true,
+      "collider": {
+        "solid": true,
+        "heightClass": "high",
+        "blocksVision": true,
+        "w": 1.6,
+        "h": 1.2,
+        "offsetX": 0,
+        "offsetY": 0
+      }
+    },
+    {
+      "containerId": "m21_pilot_wardrobe",
+      "label": "贵族女校飞行员服红木更衣柜顶盖",
+      "verb": "搜刮",
+      "prefabId": "container.m21.pilot_wardrobe",
+      "poolTags": [
+        "m21"
+      ],
+      "scope": "exclusive",
+      "defaultCapacity": 6,
+      "interactScript": "instant_free",
+      "spCost": 0,
+      "searchSec": 0.0,
+      "noiseRadiusM": 0.0,
+      "restockable": true,
+      "collider": {
+        "solid": true,
+        "heightClass": "high",
+        "blocksVision": true,
+        "w": 1.6,
+        "h": 1.2,
+        "offsetX": 0,
+        "offsetY": 0
+      }
+    },
+    {
+      "containerId": "m21_underground_hatch_vault",
+      "label": "休眠/激活双态钴青地面加密军械提货舱",
+      "verb": "解锁",
+      "prefabId": "container.m21.underground_hatch_vault",
+      "poolTags": [
+        "m21"
+      ],
+      "scope": "exclusive",
+      "defaultCapacity": 4,
+      "interactScript": "channel_noisy",
+      "spCost": 0,
+      "searchSec": 1.1,
+      "noiseRadiusM": 14.0,
+      "restockable": true,
+      "collider": {
+        "solid": true,
+        "heightClass": "low",
+        "blocksVision": false,
+        "w": 1.6,
+        "h": 1.2,
+        "offsetX": 0,
+        "offsetY": 0
+      }
+    },
+    {
+      "containerId": "m21_valkyrie_drop_pod",
+      "label": "休眠/激活双态白藏青决战兵器空投舱",
+      "verb": "解锁",
+      "prefabId": "container.m21.valkyrie_drop_pod",
+      "poolTags": [
+        "m21"
+      ],
+      "scope": "exclusive",
+      "defaultCapacity": 6,
+      "interactScript": "channel_noisy",
+      "spCost": 0,
+      "searchSec": 1.1,
+      "noiseRadiusM": 14.0,
+      "restockable": true,
+      "collider": {
+        "solid": true,
+        "heightClass": "high",
+        "blocksVision": true,
+        "w": 1.6,
+        "h": 1.2,
+        "offsetX": 0,
+        "offsetY": 0
+      }
+    },
+    {
+      "containerId": "m22_gift_doll_box",
+      "label": "四季石台丝带纪念玩偶礼盒",
+      "verb": "搜刮",
+      "prefabId": "container.m22.gift_doll_box",
+      "poolTags": [
+        "m22"
+      ],
+      "scope": "exclusive",
+      "defaultCapacity": 4,
+      "interactScript": "instant_free",
+      "spCost": 0,
+      "searchSec": 0.0,
+      "noiseRadiusM": 0.0,
+      "restockable": true,
+      "collider": {
+        "solid": true,
+        "heightClass": "low",
+        "blocksVision": false,
+        "w": 1.2,
+        "h": 0.9,
+        "offsetX": 0,
+        "offsetY": 0
+      }
+    },
+    {
+      "containerId": "m22_memorial_satchel",
+      "label": "青苔石凳与亚由纪念装束包",
+      "verb": "搜刮",
+      "prefabId": "container.m22.memorial_satchel",
+      "poolTags": [
+        "m22"
+      ],
+      "scope": "exclusive",
+      "defaultCapacity": 4,
+      "interactScript": "instant_free",
+      "spCost": 0,
+      "searchSec": 0.0,
+      "noiseRadiusM": 0.0,
+      "restockable": true,
+      "collider": {
+        "solid": true,
+        "heightClass": "low",
+        "blocksVision": false,
+        "w": 1.2,
+        "h": 0.9,
+        "offsetX": 0,
+        "offsetY": 0
+      }
+    },
+    {
+      "containerId": "m22_miracle_root_hollow",
+      "label": "休眠/激活双态中央巨树根下奇迹树洞",
+      "verb": "解锁",
+      "prefabId": "container.m22.miracle_root_hollow",
+      "poolTags": [
+        "m22"
+      ],
+      "scope": "exclusive",
+      "defaultCapacity": 4,
+      "interactScript": "channel_noisy",
+      "spCost": 0,
+      "searchSec": 1.1,
+      "noiseRadiusM": 14.0,
+      "restockable": true,
+      "collider": {
+        "solid": true,
+        "heightClass": "low",
+        "blocksVision": false,
+        "w": 1.5,
+        "h": 1.1,
+        "offsetX": 0,
+        "offsetY": 0
+      }
+    },
+    {
+      "containerId": "m22_picnic_basket",
+      "label": "草坪格布野餐垫与编织野餐篮",
+      "verb": "搜刮",
+      "prefabId": "container.m22.picnic_basket",
+      "poolTags": [
+        "m22"
+      ],
+      "scope": "exclusive",
+      "defaultCapacity": 4,
+      "interactScript": "instant_free",
+      "spCost": 0,
+      "searchSec": 0.0,
+      "noiseRadiusM": 0.0,
+      "restockable": true,
+      "collider": {
+        "solid": true,
+        "heightClass": "low",
+        "blocksVision": false,
+        "w": 1.2,
+        "h": 0.9,
+        "offsetX": 0,
+        "offsetY": 0
+      }
+    },
+    {
+      "containerId": "m22_season_doll_monument",
+      "label": "四季单层草丘石阶八角雕纹石台",
+      "verb": "搜刮",
+      "prefabId": "container.m22.season_doll_monument",
+      "poolTags": [
+        "m22"
+      ],
+      "scope": "exclusive",
+      "defaultCapacity": 4,
+      "interactScript": "instant_free",
+      "spCost": 0,
+      "searchSec": 0.0,
+      "noiseRadiusM": 0.0,
+      "restockable": true,
+      "collider": {
+        "solid": true,
+        "heightClass": "low",
+        "blocksVision": false,
+        "w": 1.5,
+        "h": 1.1,
+        "offsetX": 0,
+        "offsetY": 0
+      }
+    },
+    {
+      "containerId": "m23_chrono_snow_coffer",
+      "label": "休眠/激活双态时空冰晶封存匣",
+      "verb": "解锁",
+      "prefabId": "container.m23.chrono_snow_coffer",
+      "poolTags": [
+        "m23"
+      ],
+      "scope": "exclusive",
+      "defaultCapacity": 4,
+      "interactScript": "channel_noisy",
+      "spCost": 0,
+      "searchSec": 1.1,
+      "noiseRadiusM": 14.0,
+      "restockable": true,
+      "collider": {
+        "solid": true,
+        "heightClass": "low",
+        "blocksVision": false,
+        "w": 1.5,
+        "h": 1.1,
+        "offsetX": 0,
+        "offsetY": 0
+      }
+    },
+    {
+      "containerId": "m23_light_orb_cradle",
+      "label": "淡金微光「光玉」雪地石环龛",
+      "verb": "搜刮",
+      "prefabId": "container.m23.light_orb_cradle",
+      "poolTags": [
+        "m23"
+      ],
+      "scope": "exclusive",
+      "defaultCapacity": 4,
+      "interactScript": "instant_free",
+      "spCost": 0,
+      "searchSec": 0.0,
+      "noiseRadiusM": 0.0,
+      "restockable": true,
+      "collider": {
+        "solid": true,
+        "heightClass": "low",
+        "blocksVision": false,
+        "w": 1.5,
+        "h": 1.1,
+        "offsetX": 0,
+        "offsetY": 0
+      }
+    },
+    {
+      "containerId": "m23_scrap_relic_pile",
+      "label": "覆雪人偶废铁遗物堆",
+      "verb": "搜刮",
+      "prefabId": "container.m23.scrap_relic_pile",
+      "poolTags": [
+        "m23"
+      ],
+      "scope": "exclusive",
+      "defaultCapacity": 4,
+      "interactScript": "instant_free",
+      "spCost": 0,
+      "searchSec": 0.0,
+      "noiseRadiusM": 0.0,
+      "restockable": true,
+      "collider": {
+        "solid": true,
+        "heightClass": "low",
+        "blocksVision": false,
+        "w": 1.5,
+        "h": 1.1,
+        "offsetX": 0,
+        "offsetY": 0
+      }
+    },
+    {
+      "containerId": "m24_eternal_bucket_shrine",
+      "label": "星光倒影银白记忆铁桶座",
+      "verb": "搜刮",
+      "prefabId": "container.m24.eternal_bucket_shrine",
+      "poolTags": [
+        "m24"
+      ],
+      "scope": "exclusive",
+      "defaultCapacity": 4,
+      "interactScript": "instant_free",
+      "spCost": 0,
+      "searchSec": 0.0,
+      "noiseRadiusM": 0.0,
+      "restockable": true,
+      "collider": {
+        "solid": true,
+        "heightClass": "low",
+        "blocksVision": false,
+        "w": 1.8,
+        "h": 1.6,
+        "offsetX": 0,
+        "offsetY": 0
+      }
+    },
+    {
+      "containerId": "m24_floating_blade_pedestal",
+      "label": "淡青星纹悬空银刃光环座",
+      "verb": "搜刮",
+      "prefabId": "container.m24.floating_blade_pedestal",
+      "poolTags": [
+        "m24"
+      ],
+      "scope": "exclusive",
+      "defaultCapacity": 4,
+      "interactScript": "instant_free",
+      "spCost": 0,
+      "searchSec": 0.0,
+      "noiseRadiusM": 0.0,
+      "restockable": true,
+      "collider": {
+        "solid": true,
+        "heightClass": "low",
+        "blocksVision": false,
+        "w": 1.5,
+        "h": 1.1,
+        "offsetX": 0,
+        "offsetY": 0
+      }
+    },
+    {
+      "containerId": "m24_mirror_shard_coffer",
+      "label": "浮石银白星光记忆残片匣",
+      "verb": "搜刮",
+      "prefabId": "container.m24.mirror_shard_coffer",
+      "poolTags": [
+        "m24"
+      ],
+      "scope": "exclusive",
+      "defaultCapacity": 4,
+      "interactScript": "instant_free",
+      "spCost": 0,
+      "searchSec": 0.0,
+      "noiseRadiusM": 0.0,
+      "restockable": true,
+      "collider": {
+        "solid": true,
+        "heightClass": "low",
+        "blocksVision": false,
+        "w": 1.5,
+        "h": 1.1,
+        "offsetX": 0,
+        "offsetY": 0
+      }
+    },
+    {
+      "containerId": "m25_campfire_pack",
+      "label": "营火旁帆布红蓝强化药行囊包",
+      "verb": "搜刮",
+      "prefabId": "container.m25.campfire_pack",
+      "poolTags": [
+        "m25"
+      ],
+      "scope": "exclusive",
+      "defaultCapacity": 4,
+      "interactScript": "instant_free",
+      "spCost": 0,
+      "searchSec": 0.0,
+      "noiseRadiusM": 0.0,
+      "restockable": true,
+      "collider": {
+        "solid": true,
+        "heightClass": "low",
+        "blocksVision": false,
+        "w": 1.5,
+        "h": 1.1,
+        "offsetX": 0,
+        "offsetY": 0
+      }
+    },
+    {
+      "containerId": "m25_fairy_candy_jar",
+      "label": "桌/树桩置放的发光粉蓝玻璃奇异甜食罐",
+      "verb": "搜刮",
+      "prefabId": "container.m25.fairy_candy_jar",
+      "poolTags": [
+        "m25"
+      ],
+      "scope": "exclusive",
+      "defaultCapacity": 4,
+      "interactScript": "instant_free",
+      "spCost": 0,
+      "searchSec": 0.0,
+      "noiseRadiusM": 0.0,
+      "restockable": true,
+      "collider": {
+        "solid": true,
+        "heightClass": "low",
+        "blocksVision": false,
+        "w": 1.5,
+        "h": 1.1,
+        "offsetX": 0,
+        "offsetY": 0
+      }
+    },
+    {
+      "containerId": "m25_grand_elixir_chest",
+      "label": "石台中央精钢嵌金强化药大宝箱",
+      "verb": "搜刮",
+      "prefabId": "container.m25.grand_elixir_chest",
+      "poolTags": [
+        "m25"
+      ],
+      "scope": "exclusive",
+      "defaultCapacity": 4,
+      "interactScript": "instant_free",
+      "spCost": 0,
+      "searchSec": 0.0,
+      "noiseRadiusM": 0.0,
+      "restockable": true,
+      "collider": {
+        "solid": true,
+        "heightClass": "low",
+        "blocksVision": false,
+        "w": 1.5,
+        "h": 1.1,
+        "offsetX": 0,
+        "offsetY": 0
+      }
+    },
+    {
+      "containerId": "m25_holo_training_pod",
+      "label": "休眠/激活双态室内全息补给舱",
+      "verb": "解锁",
+      "prefabId": "container.m25.holo_training_pod",
+      "poolTags": [
+        "m25"
+      ],
+      "scope": "exclusive",
+      "defaultCapacity": 6,
+      "interactScript": "channel_noisy",
+      "spCost": 0,
+      "searchSec": 1.1,
+      "noiseRadiusM": 14.0,
+      "restockable": true,
+      "collider": {
+        "solid": true,
+        "heightClass": "high",
+        "blocksVision": true,
+        "w": 1.6,
+        "h": 1.2,
+        "offsetX": 0,
+        "offsetY": 0
+      }
+    },
+    {
+      "containerId": "m26_apex_sealed_mound",
+      "label": "休眠/激活双态一禁冰火圣剑冢",
+      "verb": "解锁",
+      "prefabId": "container.m26.apex_sealed_mound",
+      "poolTags": [
+        "m26"
+      ],
+      "scope": "exclusive",
+      "defaultCapacity": 4,
+      "interactScript": "channel_noisy",
+      "spCost": 0,
+      "searchSec": 1.1,
+      "noiseRadiusM": 14.0,
+      "restockable": true,
+      "collider": {
+        "solid": true,
+        "heightClass": "low",
+        "blocksVision": false,
+        "w": 2.8,
+        "h": 2.2,
+        "offsetX": 0,
+        "offsetY": 0
+      }
+    },
+    {
+      "containerId": "m26_flame_keyblade_mound",
+      "label": "炎息剑冢",
+      "verb": "搜刮",
+      "prefabId": "container.m26.flame_keyblade_mound",
+      "poolTags": [
+        "m26"
+      ],
+      "scope": "exclusive",
+      "defaultCapacity": 4,
+      "interactScript": "instant_free",
+      "spCost": 0,
+      "searchSec": 0.0,
+      "noiseRadiusM": 0.0,
+      "restockable": true,
+      "collider": {
+        "solid": true,
+        "heightClass": "low",
+        "blocksVision": false,
+        "w": 2.8,
+        "h": 2.2,
+        "offsetX": 0,
+        "offsetY": 0
+      }
+    },
+    {
+      "containerId": "m26_frost_keyblade_mound",
+      "label": "寒霜剑冢",
+      "verb": "搜刮",
+      "prefabId": "container.m26.frost_keyblade_mound",
+      "poolTags": [
+        "m26"
+      ],
+      "scope": "exclusive",
+      "defaultCapacity": 4,
+      "interactScript": "instant_free",
+      "spCost": 0,
+      "searchSec": 0.0,
+      "noiseRadiusM": 0.0,
+      "restockable": true,
+      "collider": {
+        "solid": true,
+        "heightClass": "low",
+        "blocksVision": false,
+        "w": 2.8,
+        "h": 2.2,
+        "offsetX": 0,
+        "offsetY": 0
+      }
+    },
+    {
+      "containerId": "m26_keyblade_mound",
+      "label": "荒野古剑冢",
+      "verb": "搜刮",
+      "prefabId": "container.m26.keyblade_mound",
+      "poolTags": [
+        "m26"
+      ],
+      "scope": "exclusive",
+      "defaultCapacity": 4,
+      "interactScript": "instant_free",
+      "spCost": 0,
+      "searchSec": 0.0,
+      "noiseRadiusM": 0.0,
+      "restockable": true,
+      "collider": {
+        "solid": true,
+        "heightClass": "low",
+        "blocksVision": false,
+        "w": 2.8,
+        "h": 2.2,
+        "offsetX": 0,
+        "offsetY": 0
+      }
+    },
+    {
+      "containerId": "m27_bouquet_display_stand",
+      "label": "废墟展示托座",
+      "verb": "搜刮",
+      "prefabId": "container.m27.bouquet_display_stand",
+      "poolTags": [
+        "m27"
+      ],
+      "scope": "exclusive",
+      "defaultCapacity": 4,
+      "interactScript": "instant_free",
+      "spCost": 0,
+      "searchSec": 0.0,
+      "noiseRadiusM": 0.0,
+      "restockable": true,
+      "collider": {
+        "solid": true,
+        "heightClass": "low",
+        "blocksVision": false,
+        "w": 1.5,
+        "h": 1.1,
+        "offsetX": 0,
+        "offsetY": 0
+      }
+    },
+    {
+      "containerId": "m27_mall_salvage_shelf",
+      "label": "断电商铺倾斜杂货货架与收银柜台",
+      "verb": "搜刮",
+      "prefabId": "container.m27.mall_salvage_shelf",
+      "poolTags": [
+        "m27"
+      ],
+      "scope": "exclusive",
+      "defaultCapacity": 6,
+      "interactScript": "instant_free",
+      "spCost": 0,
+      "searchSec": 0.0,
+      "noiseRadiusM": 0.0,
+      "restockable": true,
+      "collider": {
+        "solid": true,
+        "heightClass": "high",
+        "blocksVision": true,
+        "w": 1.7,
+        "h": 1.1,
+        "offsetX": 0,
+        "offsetY": 0
+      }
+    },
+    {
+      "containerId": "m27_war_salvage_locker",
+      "label": "东南维修隔间锈蚀重型工业铁柜",
+      "verb": "搜刮",
+      "prefabId": "container.m27.war_salvage_locker",
+      "poolTags": [
+        "m27"
+      ],
+      "scope": "exclusive",
+      "defaultCapacity": 6,
+      "interactScript": "instant_free",
+      "spCost": 0,
+      "searchSec": 0.0,
+      "noiseRadiusM": 0.0,
+      "restockable": true,
+      "collider": {
+        "solid": true,
+        "heightClass": "high",
+        "blocksVision": true,
+        "w": 1.6,
+        "h": 1.2,
+        "offsetX": 0,
+        "offsetY": 0
+      }
+    },
+    {
+      "containerId": "m28_blast_mine_locker",
+      "label": "南北防爆隔间重型钢制防爆锁柜",
+      "verb": "解锁",
+      "prefabId": "container.m28.blast_mine_locker",
+      "poolTags": [
+        "m28"
+      ],
+      "scope": "exclusive",
+      "defaultCapacity": 6,
+      "interactScript": "channel_noisy",
+      "spCost": 0,
+      "searchSec": 1.1,
+      "noiseRadiusM": 14.0,
+      "restockable": true,
+      "collider": {
+        "solid": true,
+        "heightClass": "high",
+        "blocksVision": true,
+        "w": 1.6,
+        "h": 1.2,
+        "offsetX": 0,
+        "offsetY": 0
+      }
+    },
+    {
+      "containerId": "m28_detonator_case",
+      "label": "战术灰黑防震引爆器手提箱",
+      "verb": "搜刮",
+      "prefabId": "container.m28.detonator_case",
+      "poolTags": [
+        "m28"
+      ],
+      "scope": "exclusive",
+      "defaultCapacity": 4,
+      "interactScript": "instant_free",
+      "spCost": 0,
+      "searchSec": 0.0,
+      "noiseRadiusM": 0.0,
+      "restockable": true,
+      "collider": {
+        "solid": true,
+        "heightClass": "low",
+        "blocksVision": false,
+        "w": 1.2,
+        "h": 0.9,
+        "offsetX": 0,
+        "offsetY": 0
+      }
+    },
+    {
+      "containerId": "m28_dud_bomb_bin",
+      "label": "密封彩色顶盖报废哑弹处理圆桶",
+      "verb": "搜刮",
+      "prefabId": "container.m28.dud_bomb_bin",
+      "poolTags": [
+        "m28"
+      ],
+      "scope": "exclusive",
+      "defaultCapacity": 4,
+      "interactScript": "instant_free",
+      "spCost": 0,
+      "searchSec": 0.0,
+      "noiseRadiusM": 0.0,
+      "restockable": true,
+      "collider": {
+        "solid": true,
+        "heightClass": "low",
+        "blocksVision": false,
+        "w": 1.5,
+        "h": 1.1,
+        "offsetX": 0,
+        "offsetY": 0
+      }
+    },
+    {
+      "containerId": "m28_mine_ordnance_crate",
+      "label": "走廊黄黑警示条纹地雷木箱",
+      "verb": "搜刮",
+      "prefabId": "container.m28.mine_ordnance_crate",
+      "poolTags": [
+        "m28"
+      ],
+      "scope": "exclusive",
+      "defaultCapacity": 4,
+      "interactScript": "instant_free",
+      "spCost": 0,
+      "searchSec": 0.0,
+      "noiseRadiusM": 0.0,
+      "restockable": true,
+      "collider": {
+        "solid": true,
+        "heightClass": "low",
+        "blocksVision": false,
+        "w": 1.5,
+        "h": 1.1,
+        "offsetX": 0,
+        "offsetY": 0
+      }
+    },
+    {
+      "containerId": "m28_psi_ordnance_vault",
+      "label": "休眠/激活双态紫色异常兵器加密收容舱",
+      "verb": "解锁",
+      "prefabId": "container.m28.psi_ordnance_vault",
+      "poolTags": [
+        "m28"
+      ],
+      "scope": "exclusive",
+      "defaultCapacity": 6,
+      "interactScript": "channel_noisy",
+      "spCost": 0,
+      "searchSec": 1.1,
+      "noiseRadiusM": 14.0,
+      "restockable": true,
+      "collider": {
+        "solid": true,
+        "heightClass": "high",
+        "blocksVision": true,
+        "w": 1.6,
+        "h": 1.2,
+        "offsetX": 0,
+        "offsetY": 0
+      }
+    },
+    {
+      "containerId": "m28_scrap_tool_rack",
+      "label": "废墟金属工程工具架",
+      "verb": "搜刮",
+      "prefabId": "container.m28.scrap_tool_rack",
+      "poolTags": [
+        "m28"
+      ],
+      "scope": "exclusive",
+      "defaultCapacity": 6,
+      "interactScript": "instant_free",
+      "spCost": 0,
+      "searchSec": 0.0,
+      "noiseRadiusM": 0.0,
+      "restockable": true,
+      "collider": {
+        "solid": true,
+        "heightClass": "high",
+        "blocksVision": true,
+        "w": 2.0,
+        "h": 1.1,
+        "offsetX": 0,
+        "offsetY": 0
+      }
+    },
+    {
+      "containerId": "m28_shock_restraint_locker",
+      "label": "黄黑高压电击器材柜",
+      "verb": "搜刮",
+      "prefabId": "container.m28.shock_restraint_locker",
+      "poolTags": [
+        "m28"
+      ],
+      "scope": "exclusive",
+      "defaultCapacity": 6,
+      "interactScript": "instant_free",
+      "spCost": 0,
+      "searchSec": 0.0,
+      "noiseRadiusM": 0.0,
+      "restockable": true,
+      "collider": {
+        "solid": true,
+        "heightClass": "high",
+        "blocksVision": true,
+        "w": 1.6,
+        "h": 1.2,
+        "offsetX": 0,
+        "offsetY": 0
+      }
+    },
+    {
+      "containerId": "m29_hollow_log_nest",
+      "label": "苔藓空心枯木洞",
+      "verb": "搜刮",
+      "prefabId": "container.m29.hollow_log_nest",
+      "poolTags": [
+        "m29"
+      ],
+      "scope": "exclusive",
+      "defaultCapacity": 4,
+      "interactScript": "instant_free",
+      "spCost": 0,
+      "searchSec": 0.0,
+      "noiseRadiusM": 0.0,
+      "restockable": true,
+      "collider": {
+        "solid": true,
+        "heightClass": "low",
+        "blocksVision": false,
+        "w": 1.5,
+        "h": 1.1,
+        "offsetX": 0,
+        "offsetY": 0
+      }
+    },
+    {
+      "containerId": "m29_hunter_snare_pack",
+      "label": "林道帆布陷阱行囊",
+      "verb": "搜刮",
+      "prefabId": "container.m29.hunter_snare_pack",
+      "poolTags": [
+        "m29"
+      ],
+      "scope": "exclusive",
+      "defaultCapacity": 4,
+      "interactScript": "instant_free",
+      "spCost": 0,
+      "searchSec": 0.0,
+      "noiseRadiusM": 0.0,
+      "restockable": true,
+      "collider": {
+        "solid": true,
+        "heightClass": "low",
+        "blocksVision": false,
+        "w": 1.5,
+        "h": 1.1,
+        "offsetX": 0,
+        "offsetY": 0
+      }
+    },
+    {
+      "containerId": "m29_spellcard_moss_shrine",
+      "label": "泛淡青灵光的古林符石龛",
+      "verb": "搜刮",
+      "prefabId": "container.m29.spellcard_moss_shrine",
+      "poolTags": [
+        "m29"
+      ],
+      "scope": "exclusive",
+      "defaultCapacity": 4,
+      "interactScript": "instant_free",
+      "spCost": 0,
+      "searchSec": 0.0,
+      "noiseRadiusM": 0.0,
+      "restockable": true,
+      "collider": {
+        "solid": true,
+        "heightClass": "low",
+        "blocksVision": false,
+        "w": 1.8,
+        "h": 1.6,
+        "offsetX": 0,
+        "offsetY": 0
+      }
+    },
+    {
+      "containerId": "m29_spring_water_basin",
+      "label": "溪岸竹筒引泉石钵",
+      "verb": "搜刮",
+      "prefabId": "container.m29.spring_water_basin",
+      "poolTags": [
+        "m29"
+      ],
+      "scope": "exclusive",
+      "defaultCapacity": 4,
+      "interactScript": "instant_free",
+      "spCost": 0,
+      "searchSec": 0.0,
+      "noiseRadiusM": 0.0,
+      "restockable": true,
+      "collider": {
+        "solid": true,
+        "heightClass": "low",
+        "blocksVision": false,
+        "w": 1.8,
+        "h": 1.6,
+        "offsetX": 0,
+        "offsetY": 0
+      }
+    },
+    {
+      "containerId": "m29_wheelchair_wreck_spot",
+      "label": "覆苔林间遗弃轮椅点位",
+      "verb": "搜刮",
+      "prefabId": "container.m29.wheelchair_wreck_spot",
+      "poolTags": [
+        "m29"
+      ],
+      "scope": "exclusive",
+      "defaultCapacity": 4,
+      "interactScript": "instant_free",
+      "spCost": 0,
+      "searchSec": 0.0,
+      "noiseRadiusM": 0.0,
+      "restockable": true,
+      "collider": {
+        "solid": true,
+        "heightClass": "low",
+        "blocksVision": false,
+        "w": 1.5,
+        "h": 1.1,
+        "offsetX": 0,
+        "offsetY": 0
+      }
+    },
+    {
+      "containerId": "m29_wild_fruit_bush_basket",
+      "label": "林间野果姜丛编织采摘篮",
+      "verb": "搜刮",
+      "prefabId": "container.m29.wild_fruit_bush_basket",
+      "poolTags": [
+        "m29"
+      ],
+      "scope": "exclusive",
+      "defaultCapacity": 4,
+      "interactScript": "instant_free",
+      "spCost": 0,
+      "searchSec": 0.0,
+      "noiseRadiusM": 0.0,
+      "restockable": true,
+      "collider": {
+        "solid": true,
+        "heightClass": "low",
+        "blocksVision": false,
+        "w": 1.2,
+        "h": 0.9,
+        "offsetX": 0,
+        "offsetY": 0
+      }
+    },
+    {
+      "containerId": "m30_crew_ration_fridge",
+      "label": "钢制乘员野战餐配冷柜",
+      "verb": "搜刮",
+      "prefabId": "container.m30.crew_ration_fridge",
+      "poolTags": [
+        "m30"
+      ],
+      "scope": "exclusive",
+      "defaultCapacity": 6,
+      "interactScript": "instant_free",
+      "spCost": 0,
+      "searchSec": 0.0,
+      "noiseRadiusM": 0.0,
+      "restockable": true,
+      "collider": {
+        "solid": true,
+        "heightClass": "high",
+        "blocksVision": true,
+        "w": 1.6,
+        "h": 1.2,
+        "offsetX": 0,
+        "offsetY": 0
+      }
+    },
+    {
+      "containerId": "m30_fuel_drum_rack",
+      "label": "橙红航空油料桶架",
+      "verb": "搜刮",
+      "prefabId": "container.m30.fuel_drum_rack",
+      "poolTags": [
+        "m30"
+      ],
+      "scope": "exclusive",
+      "defaultCapacity": 4,
+      "interactScript": "instant_free",
+      "spCost": 0,
+      "searchSec": 0.0,
+      "noiseRadiusM": 0.0,
+      "restockable": true,
+      "collider": {
+        "solid": true,
+        "heightClass": "low",
+        "blocksVision": false,
+        "w": 2.0,
+        "h": 1.1,
+        "offsetX": 0,
+        "offsetY": 0
+      }
+    },
+    {
+      "containerId": "m30_hangar_parts_crate",
+      "label": "灰黄工业工程部件维修箱",
+      "verb": "搜刮",
+      "prefabId": "container.m30.hangar_parts_crate",
+      "poolTags": [
+        "m30"
+      ],
+      "scope": "exclusive",
+      "defaultCapacity": 4,
+      "interactScript": "instant_free",
+      "spCost": 0,
+      "searchSec": 0.0,
+      "noiseRadiusM": 0.0,
+      "restockable": true,
+      "collider": {
+        "solid": true,
+        "heightClass": "low",
+        "blocksVision": false,
+        "w": 1.5,
+        "h": 1.1,
+        "offsetX": 0,
+        "offsetY": 0
+      }
+    },
+    {
+      "containerId": "m30_proto_accessory_case",
+      "label": "精密电子实验饰品检定手提匣",
+      "verb": "搜刮",
+      "prefabId": "container.m30.proto_accessory_case",
+      "poolTags": [
+        "m30"
+      ],
+      "scope": "exclusive",
+      "defaultCapacity": 4,
+      "interactScript": "instant_free",
+      "spCost": 0,
+      "searchSec": 0.0,
+      "noiseRadiusM": 0.0,
+      "restockable": true,
+      "collider": {
+        "solid": true,
+        "heightClass": "low",
+        "blocksVision": false,
+        "w": 1.2,
+        "h": 0.9,
+        "offsetX": 0,
+        "offsetY": 0
+      }
+    },
+    {
+      "containerId": "m30_proto_armor_locker",
+      "label": "蓝白灯带实验装甲整备舱",
+      "verb": "搜刮",
+      "prefabId": "container.m30.proto_armor_locker",
+      "poolTags": [
+        "m30"
+      ],
+      "scope": "exclusive",
+      "defaultCapacity": 6,
+      "interactScript": "instant_free",
+      "spCost": 0,
+      "searchSec": 0.0,
+      "noiseRadiusM": 0.0,
+      "restockable": true,
+      "collider": {
+        "solid": true,
+        "heightClass": "high",
+        "blocksVision": true,
+        "w": 1.6,
+        "h": 1.2,
+        "offsetX": 0,
+        "offsetY": 0
+      }
+    },
+    {
+      "containerId": "m30_proto_weapon_rack",
+      "label": "模块化原型兵器整备舱顶盖",
+      "verb": "搜刮",
+      "prefabId": "container.m30.proto_weapon_rack",
+      "poolTags": [
+        "m30"
+      ],
+      "scope": "exclusive",
+      "defaultCapacity": 6,
+      "interactScript": "instant_free",
+      "spCost": 0,
+      "searchSec": 0.0,
+      "noiseRadiusM": 0.0,
+      "restockable": true,
+      "collider": {
+        "solid": true,
+        "heightClass": "high",
+        "blocksVision": true,
+        "w": 2.0,
+        "h": 1.1,
+        "offsetX": 0,
+        "offsetY": 0
+      }
+    },
+    {
+      "containerId": "m30_water_dispenser_unit",
+      "label": "青白纯水补给饮水机",
+      "verb": "搜刮",
+      "prefabId": "container.m30.water_dispenser_unit",
+      "poolTags": [
+        "m30"
+      ],
+      "scope": "exclusive",
+      "defaultCapacity": 6,
+      "interactScript": "instant_free",
+      "spCost": 0,
+      "searchSec": 0.0,
+      "noiseRadiusM": 0.0,
+      "restockable": true,
+      "collider": {
+        "solid": true,
+        "heightClass": "high",
+        "blocksVision": true,
+        "w": 1.7,
+        "h": 1.1,
+        "offsetX": 0,
+        "offsetY": 0
+      }
+    },
+    {
+      "containerId": "m31_kuroto_bachi_cabinet",
+      "label": "休眠/激活双态 1 禁青蓝光声学鼓棒",
+      "verb": "解锁",
+      "prefabId": "container.m31.kuroto_bachi_cabinet",
+      "poolTags": [
+        "m31"
+      ],
+      "scope": "exclusive",
+      "defaultCapacity": 4,
+      "interactScript": "channel_noisy",
+      "spCost": 0,
+      "searchSec": 1.1,
+      "noiseRadiusM": 14.0,
+      "restockable": true,
+      "collider": {
+        "solid": true,
+        "heightClass": "low",
+        "blocksVision": false,
+        "w": 1.5,
+        "h": 1.1,
+        "offsetX": 0,
+        "offsetY": 0
+      }
+    },
+    {
+      "containerId": "m31_master_bachi_case",
+      "label": "休眠/激活双态 2 禁朱红金漆达人秘",
+      "verb": "解锁",
+      "prefabId": "container.m31.master_bachi_case",
+      "poolTags": [
+        "m31"
+      ],
+      "scope": "exclusive",
+      "defaultCapacity": 4,
+      "interactScript": "channel_noisy",
+      "spCost": 0,
+      "searchSec": 1.1,
+      "noiseRadiusM": 14.0,
+      "restockable": true,
+      "collider": {
+        "solid": true,
+        "heightClass": "low",
+        "blocksVision": false,
+        "w": 1.2,
+        "h": 0.9,
+        "offsetX": 0,
+        "offsetY": 0
+      }
+    },
+    {
+      "containerId": "m31_normal_bachi_rack",
+      "label": "0 禁原木鼓棒陈列架",
+      "verb": "搜刮",
+      "prefabId": "container.m31.normal_bachi_rack",
+      "poolTags": [
+        "m31"
+      ],
+      "scope": "exclusive",
+      "defaultCapacity": 4,
+      "interactScript": "instant_free",
+      "spCost": 0,
+      "searchSec": 0.0,
+      "noiseRadiusM": 0.0,
+      "restockable": true,
+      "collider": {
+        "solid": true,
+        "heightClass": "low",
+        "blocksVision": false,
+        "w": 2.0,
+        "h": 1.1,
+        "offsetX": 0,
+        "offsetY": 0
+      }
+    },
+    {
+      "containerId": "m32_scp294_dispenser_bar",
+      "label": "舱内不锈钢纸杯饮料盲盒配给车",
+      "verb": "搜刮",
+      "prefabId": "container.m32.scp294_dispenser_bar",
+      "poolTags": [
+        "m32"
+      ],
+      "scope": "exclusive",
+      "defaultCapacity": 4,
+      "interactScript": "instant_free",
+      "spCost": 0,
+      "searchSec": 0.0,
+      "noiseRadiusM": 0.0,
+      "restockable": true,
+      "collider": {
+        "solid": true,
+        "heightClass": "low",
+        "blocksVision": false,
+        "w": 2.0,
+        "h": 1.1,
+        "offsetX": 0,
+        "offsetY": 0
+      }
+    },
+    {
+      "containerId": "m32_scp_cell_vault_locker",
+      "label": "舱内青光复合异常封装锁柜",
+      "verb": "解锁",
+      "prefabId": "container.m32.scp_cell_vault_locker",
+      "poolTags": [
+        "m32"
+      ],
+      "scope": "exclusive",
+      "defaultCapacity": 6,
+      "interactScript": "channel_noisy",
+      "spCost": 0,
+      "searchSec": 1.1,
+      "noiseRadiusM": 14.0,
+      "restockable": true,
+      "collider": {
+        "solid": true,
+        "heightClass": "high",
+        "blocksVision": true,
+        "w": 1.6,
+        "h": 1.2,
+        "offsetX": 0,
+        "offsetY": 0
+      }
+    },
+    {
+      "containerId": "m33_aurora_ribbon_relic",
+      "label": "黑曜石红丝带缠绕欧若拉光球共鸣墩",
+      "verb": "搜刮",
+      "prefabId": "container.m33.aurora_ribbon_relic",
+      "poolTags": [
+        "m33"
+      ],
+      "scope": "exclusive",
+      "defaultCapacity": 4,
+      "interactScript": "instant_free",
+      "spCost": 0,
+      "searchSec": 0.0,
+      "noiseRadiusM": 0.0,
+      "restockable": true,
+      "collider": {
+        "solid": true,
+        "heightClass": "low",
+        "blocksVision": false,
+        "w": 1.8,
+        "h": 1.6,
+        "offsetX": 0,
+        "offsetY": 0
+      }
+    },
+    {
+      "containerId": "m33_aurora_wreck_pod",
+      "label": "休眠/激活双态青色欧若拉晶簇残骸",
+      "verb": "解锁",
+      "prefabId": "container.m33.aurora_wreck_pod",
+      "poolTags": [
+        "m33"
+      ],
+      "scope": "exclusive",
+      "defaultCapacity": 4,
+      "interactScript": "channel_noisy",
+      "spCost": 0,
+      "searchSec": 1.1,
+      "noiseRadiusM": 14.0,
+      "restockable": true,
+      "collider": {
+        "solid": true,
+        "heightClass": "low",
+        "blocksVision": false,
+        "w": 1.6,
+        "h": 1.2,
+        "offsetX": 0,
+        "offsetY": 0
+      }
+    },
+    {
+      "containerId": "m33_battle_wreck_large",
+      "label": "大型白雏菊半掩碎石钢筋战场遗骸堆",
+      "verb": "搜刮",
+      "prefabId": "container.m33.battle_wreck_large",
+      "poolTags": [
+        "m33"
+      ],
+      "scope": "exclusive",
+      "defaultCapacity": 4,
+      "interactScript": "instant_free",
+      "spCost": 0,
+      "searchSec": 0.0,
+      "noiseRadiusM": 0.0,
+      "restockable": true,
+      "collider": {
+        "solid": true,
+        "heightClass": "low",
+        "blocksVision": false,
+        "w": 2.8,
+        "h": 2.2,
+        "offsetX": 0,
+        "offsetY": 0
+      }
+    },
+    {
+      "containerId": "m33_battle_wreck_small",
+      "label": "小型苔石卵石与碎金属遗骸堆",
+      "verb": "搜刮",
+      "prefabId": "container.m33.battle_wreck_small",
+      "poolTags": [
+        "m33"
+      ],
+      "scope": "exclusive",
+      "defaultCapacity": 4,
+      "interactScript": "instant_free",
+      "spCost": 0,
+      "searchSec": 0.0,
+      "noiseRadiusM": 0.0,
+      "restockable": true,
+      "collider": {
+        "solid": true,
+        "heightClass": "low",
+        "blocksVision": false,
+        "w": 1.2,
+        "h": 0.9,
+        "offsetX": 0,
+        "offsetY": 0
+      }
+    },
+    {
+      "containerId": "m33_coffee_thermos_spot",
+      "label": "矮石台银色保温瓶与棕色罐装咖啡守望点",
+      "verb": "搜刮",
+      "prefabId": "container.m33.coffee_thermos_spot",
+      "poolTags": [
+        "m33"
+      ],
+      "scope": "exclusive",
+      "defaultCapacity": 4,
+      "interactScript": "instant_free",
+      "spCost": 0,
+      "searchSec": 0.0,
+      "noiseRadiusM": 0.0,
+      "restockable": true,
+      "collider": {
+        "solid": true,
+        "heightClass": "low",
+        "blocksVision": false,
+        "w": 1.2,
+        "h": 0.9,
+        "offsetX": 0,
+        "offsetY": 0
+      }
+    },
+    {
+      "containerId": "m33_daisy_clump_black",
+      "label": "曜石暗蓝花瓣金芯可摘取黑色雏菊花簇",
+      "verb": "采摘",
+      "prefabId": "container.m33.daisy_clump_black",
+      "poolTags": [
+        "m33"
+      ],
+      "scope": "exclusive",
+      "defaultCapacity": 6,
+      "interactScript": "instant_free",
+      "spCost": 0,
+      "searchSec": 0.0,
+      "noiseRadiusM": 0.0,
+      "restockable": true
+    },
+    {
+      "containerId": "m33_daisy_clump_pink",
+      "label": "柔粉玫瑰色花瓣可摘取粉红雏菊花簇",
+      "verb": "采摘",
+      "prefabId": "container.m33.daisy_clump_pink",
+      "poolTags": [
+        "m33"
+      ],
+      "scope": "exclusive",
+      "defaultCapacity": 6,
+      "interactScript": "instant_free",
+      "spCost": 0,
+      "searchSec": 0.0,
+      "noiseRadiusM": 0.0,
+      "restockable": true
+    },
+    {
+      "containerId": "m33_daisy_clump_white",
+      "label": "露水盛放亮白可摘取雏菊花簇",
+      "verb": "采摘",
+      "prefabId": "container.m33.daisy_clump_white",
+      "poolTags": [
+        "m33"
+      ],
+      "scope": "exclusive",
+      "defaultCapacity": 6,
+      "interactScript": "instant_free",
+      "spCost": 0,
+      "searchSec": 0.0,
+      "noiseRadiusM": 0.0,
+      "restockable": true
+    },
+    {
+      "containerId": "m33_daisy_clump_yellow",
+      "label": "暖金黄花瓣可摘取黄色雏菊花簇",
+      "verb": "采摘",
+      "prefabId": "container.m33.daisy_clump_yellow",
+      "poolTags": [
+        "m33"
+      ],
+      "scope": "exclusive",
+      "defaultCapacity": 6,
+      "interactScript": "instant_free",
+      "spCost": 0,
+      "searchSec": 0.0,
+      "noiseRadiusM": 0.0,
+      "restockable": true
+    },
+    {
+      "containerId": "m33_druidic_trap_wreck",
+      "label": "花海半埋风化木质陷阱箱",
+      "verb": "搜刮",
+      "prefabId": "container.m33.druidic_trap_wreck",
+      "poolTags": [
+        "m33"
+      ],
+      "scope": "exclusive",
+      "defaultCapacity": 4,
+      "interactScript": "instant_free",
+      "spCost": 0,
+      "searchSec": 0.0,
+      "noiseRadiusM": 0.0,
+      "restockable": true,
+      "collider": {
+        "solid": true,
+        "heightClass": "low",
+        "blocksVision": false,
+        "w": 1.5,
+        "h": 1.1,
+        "offsetX": 0,
+        "offsetY": 0
+      }
+    },
+    {
+      "containerId": "m33_occult_satchel_relic",
+      "label": "遗留旧帆布社团提包",
+      "verb": "搜刮",
+      "prefabId": "container.m33.occult_satchel_relic",
+      "poolTags": [
+        "m33"
+      ],
+      "scope": "exclusive",
+      "defaultCapacity": 4,
+      "interactScript": "instant_free",
+      "spCost": 0,
+      "searchSec": 0.0,
+      "noiseRadiusM": 0.0,
+      "restockable": true,
+      "collider": {
+        "solid": true,
+        "heightClass": "low",
+        "blocksVision": false,
+        "w": 1.2,
+        "h": 0.9,
+        "offsetX": 0,
+        "offsetY": 0
+      }
+    },
+    {
+      "containerId": "prop_m20_dango_stall_cart",
+      "label": "路边旧木顶棚团子小推车",
+      "verb": "搜刮",
+      "prefabId": "prop.m20.dango_stall_cart",
+      "poolTags": [
+        "m20"
+      ],
+      "scope": "exclusive",
+      "defaultCapacity": 4,
+      "interactScript": "instant_free",
+      "spCost": 0,
+      "searchSec": 0.0,
+      "noiseRadiusM": 0.0,
+      "restockable": true,
+      "collider": {
+        "solid": true,
+        "heightClass": "low",
+        "blocksVision": false,
+        "w": 2.4,
+        "h": 1.3,
+        "offsetX": 0,
+        "offsetY": 0
+      }
+    }
+  ]
+}

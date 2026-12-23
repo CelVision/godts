@@ -1,0 +1,90 @@
+{
+  "roomId": "room.m20.nw_bakery_main",
+  "name": "古河面包店",
+  "gridW": 18.0,
+  "gridH": 26.0,
+  "parts": [
+    {
+      "id": "c_nw",
+      "atomId": "wall.m20.corner_125",
+      "x": 0.625,
+      "y": 0.625,
+      "rotDeg": 0
+    },
+    {
+      "id": "c_ne",
+      "atomId": "wall.m20.corner_125",
+      "x": 17.375,
+      "y": 0.625,
+      "rotDeg": 90
+    },
+    {
+      "id": "c_se",
+      "atomId": "wall.m20.corner_125",
+      "x": 17.375,
+      "y": 25.375,
+      "rotDeg": 180
+    },
+    {
+      "id": "c_sw",
+      "atomId": "wall.m20.corner_125",
+      "x": 0.625,
+      "y": 25.375,
+      "rotDeg": 270
+    },
+    {
+      "id": "w_n_0",
+      "atomId": "wall.m20.seg_1550",
+      "x": 9.0,
+      "y": 0.625,
+      "rotDeg": 0
+    },
+    {
+      "id": "w_s_0",
+      "atomId": "wall.m20.seg_615",
+      "x": 4.325,
+      "y": 25.375,
+      "rotDeg": 0
+    },
+    {
+      "id": "door_s_1",
+      "atomId": "device.m20.town_door",
+      "x": 9.0,
+      "y": 25.375,
+      "rotDeg": 0
+    },
+    {
+      "id": "w_s_2",
+      "atomId": "wall.m20.seg_615",
+      "x": 13.675,
+      "y": 25.375,
+      "rotDeg": 0
+    },
+    {
+      "id": "w_w_0",
+      "atomId": "wall.m20.seg_2350",
+      "x": 0.625,
+      "y": 13.0,
+      "rotDeg": 90
+    },
+    {
+      "id": "w_e_0",
+      "atomId": "wall.m20.seg_2350",
+      "x": 17.375,
+      "y": 13.0,
+      "rotDeg": 90
+    }
+  ],
+  "interiorZone": {
+    "id": "inside",
+    "shape": "rect",
+    "x": 1.25,
+    "y": 1.25,
+    "w": 15.5,
+    "h": 23.5,
+    "tags": [
+      "indoor_shelter",
+      "full_lit_interior"
+    ]
+  }
+}

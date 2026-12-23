@@ -1,0 +1,19 @@
+{
+  "atomId": "tile.m21.helipad",
+  "name": "中央八角停机坪",
+  "category": "tile",
+  "worldW": 35.6,
+  "worldH": 33.8,
+  "visual": {
+    "asset": "/assets/tiles/landmark_m21_central_helipad.png",
+    "layer": "L0",
+    "pxPerM": 32
+  },
+  "physics": {
+    "shape": "none"
+  },
+  "lighting": {
+    "blocksVision": false,
+    "castsShadow": false
+  }
+}

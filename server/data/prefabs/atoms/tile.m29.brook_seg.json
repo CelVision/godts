@@ -1,0 +1,19 @@
+{
+  "atomId": "tile.m29.brook_seg",
+  "name": "溪流水面段",
+  "category": "tile",
+  "worldW": 9.2,
+  "worldH": 15.0,
+  "visual": {
+    "asset": "/assets/terrains/m29_forest_brook_water.png",
+    "layer": "L0",
+    "pxPerM": 32
+  },
+  "physics": {
+    "shape": "none"
+  },
+  "lighting": {
+    "blocksVision": false,
+    "castsShadow": false
+  }
+}

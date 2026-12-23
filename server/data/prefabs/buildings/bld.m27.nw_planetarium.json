@@ -1,0 +1,20 @@
+{
+  "buildingId": "bld.m27.nw_planetarium",
+  "name": "天象仪大厅",
+  "worldW": 26.0,
+  "worldH": 26.0,
+  "rooms": [
+    {
+      "id": "main",
+      "roomId": "room.m27.nw_planetarium_main",
+      "x": 0.0,
+      "y": 0.0,
+      "rotDeg": 0
+    }
+  ],
+  "buildingSkin": {
+    "enabled": true,
+    "asset": "/assets/building_skins/bld_m27_nw_planetarium_skin.png",
+    "iouScore": 0.8295
+  }
+}

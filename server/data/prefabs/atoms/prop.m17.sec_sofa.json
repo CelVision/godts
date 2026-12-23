@@ -1,0 +1,25 @@
+{
+  "atomId": "prop.m17.sec_sofa",
+  "name": "现代休闲沙发",
+  "category": "furniture",
+  "worldW": 6.2,
+  "worldH": 3.2,
+  "visual": {
+    "asset": "/assets/props/prop_m17_security_sofa.png",
+    "layer": "L2",
+    "pxPerM": 64
+  },
+  "physics": {
+    "shape": "rect",
+    "heightClass": "low",
+    "blocksMove": true,
+    "blocksBullets": false,
+    "blocksBlast": false,
+    "w": 5.2,
+    "h": 2.4
+  },
+  "lighting": {
+    "blocksVision": false,
+    "castsShadow": false
+  }
+}

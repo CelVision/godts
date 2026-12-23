@@ -1,0 +1,30 @@
+{
+  "atomId": "wall.m21s.seg_401",
+  "name": "m21s墙段(4.01m)",
+  "category": "wall",
+  "worldW": 4.014,
+  "worldH": 1.16,
+  "visual": {
+    "asset": "/assets/walls/wall_m21_brick_steel_240cm.png",
+    "layer": "L2",
+    "pxPerM": 64
+  },
+  "physics": {
+    "shape": "rect",
+    "heightClass": "high",
+    "blocksMove": true,
+    "blocksBullets": true,
+    "blocksBlast": true,
+    "w": 4.014,
+    "h": 1.16
+  },
+  "lighting": {
+    "blocksVision": true,
+    "castsShadow": true,
+    "opacity": 1.0
+  },
+  "zones": [
+    "no_loot_spawn",
+    "no_trap_spawn"
+  ]
+}

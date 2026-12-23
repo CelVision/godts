@@ -1,0 +1,90 @@
+{
+  "roomId": "room.m18.ne_cafe_main",
+  "name": "秋日咖啡馆",
+  "gridW": 14.0,
+  "gridH": 22.0,
+  "parts": [
+    {
+      "id": "c_nw",
+      "atomId": "wall.m18.corner_125",
+      "x": 0.625,
+      "y": 0.625,
+      "rotDeg": 0
+    },
+    {
+      "id": "c_ne",
+      "atomId": "wall.m18.corner_125",
+      "x": 13.375,
+      "y": 0.625,
+      "rotDeg": 90
+    },
+    {
+      "id": "c_se",
+      "atomId": "wall.m18.corner_125",
+      "x": 13.375,
+      "y": 21.375,
+      "rotDeg": 180
+    },
+    {
+      "id": "c_sw",
+      "atomId": "wall.m18.corner_125",
+      "x": 0.625,
+      "y": 21.375,
+      "rotDeg": 270
+    },
+    {
+      "id": "w_n_0",
+      "atomId": "wall.m18.seg_1150",
+      "x": 7.0,
+      "y": 0.625,
+      "rotDeg": 0
+    },
+    {
+      "id": "w_s_0",
+      "atomId": "wall.m18.seg_415",
+      "x": 3.325,
+      "y": 21.375,
+      "rotDeg": 0
+    },
+    {
+      "id": "door_s_1",
+      "atomId": "device.m18.showa_door",
+      "x": 7.0,
+      "y": 21.375,
+      "rotDeg": 0
+    },
+    {
+      "id": "w_s_2",
+      "atomId": "wall.m18.seg_415",
+      "x": 10.675,
+      "y": 21.375,
+      "rotDeg": 0
+    },
+    {
+      "id": "w_w_0",
+      "atomId": "wall.m18.seg_1950",
+      "x": 0.625,
+      "y": 11.0,
+      "rotDeg": 90
+    },
+    {
+      "id": "w_e_0",
+      "atomId": "wall.m18.seg_1950",
+      "x": 13.375,
+      "y": 11.0,
+      "rotDeg": 90
+    }
+  ],
+  "interiorZone": {
+    "id": "inside",
+    "shape": "rect",
+    "x": 1.25,
+    "y": 1.25,
+    "w": 11.5,
+    "h": 19.5,
+    "tags": [
+      "indoor_shelter",
+      "full_lit_interior"
+    ]
+  }
+}

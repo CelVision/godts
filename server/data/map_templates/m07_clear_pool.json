@@ -1,10 +1,10 @@
 {
+  "schemaVersion": 2,
   "templateId": "m07_clear_pool",
   "slotId": 7,
   "branchId": 0,
   "name": "清水池",
   "description": "各种各样的雕像环绕着一个欧式的大水池。\n池水十分清澈，也许可以直接饮用。",
-  "tag": "equip",
   "bg": "7",
   "thumbnail": "location/7.jpg",
   "biomeId": "school_urban",
@@ -13,330 +13,521 @@
   "events": [
     "slip_pool"
   ],
+  "baseFloor": {
+    "asset": "/assets/terrains/m07_ground_base.png",
+    "tileMeters": 90,
+    "isFullMap": true
+  },
+  "buildings": [
+    {
+      "id": "bld_nw_pav",
+      "buildingId": "bld.m07.corner_pavilion",
+      "x": 4.5,
+      "y": 4.5,
+      "rotDeg": 0
+    },
+    {
+      "id": "bld_se_pav",
+      "buildingId": "bld.m07.corner_pavilion",
+      "x": 63.5,
+      "y": 65.5,
+      "rotDeg": 180
+    },
+    {
+      "id": "bld_sw_gaz",
+      "buildingId": "bld.m07.sw_gazebo",
+      "x": 5.5,
+      "y": 68.5,
+      "rotDeg": 0
+    }
+  ],
+  "outdoorEntities": [
+    {
+      "id": "fl_nw",
+      "atomId": "tile.m07.pav_floor",
+      "x": 15.5,
+      "y": 14.5,
+      "rotDeg": 0
+    },
+    {
+      "id": "fl_se",
+      "atomId": "tile.m07.pav_floor",
+      "x": 74.5,
+      "y": 75.5,
+      "rotDeg": 180
+    },
+    {
+      "id": "fl_sw",
+      "atomId": "tile.m07.gazebo_floor",
+      "x": 13.5,
+      "y": 76.5
+    },
+    {
+      "id": "mosaic_center",
+      "atomId": "tile.m07.center_mosaic",
+      "x": 45.0,
+      "y": 45.0
+    },
+    {
+      "id": "ice_ne",
+      "atomId": "tile.m07.ice_patch",
+      "x": 68.5,
+      "y": 22.0,
+      "rotDeg": -18
+    },
+    {
+      "id": "font_sw",
+      "atomId": "prop.m07.drinking_font",
+      "x": 13.5,
+      "y": 76.5
+    },
+    {
+      "id": "statue_nw",
+      "atomId": "prop.m07.statue",
+      "x": 16.5,
+      "y": 13.0
+    },
+    {
+      "id": "statue_ne",
+      "atomId": "prop.m07.statue",
+      "x": 76.5,
+      "y": 26.5
+    },
+    {
+      "id": "statue_se",
+      "atomId": "prop.m07.statue",
+      "x": 74.5,
+      "y": 72.0
+    },
+    {
+      "id": "statue_sw",
+      "atomId": "prop.m07.statue",
+      "x": 8.5,
+      "y": 58.0
+    },
+    {
+      "id": "urn_1",
+      "atomId": "prop.m07.urn_planter",
+      "x": 35.2,
+      "y": 14.2
+    },
+    {
+      "id": "urn_2",
+      "atomId": "prop.m07.urn_planter",
+      "x": 54.8,
+      "y": 14.2
+    },
+    {
+      "id": "urn_3",
+      "atomId": "prop.m07.urn_planter",
+      "x": 35.2,
+      "y": 75.8
+    },
+    {
+      "id": "urn_4",
+      "atomId": "prop.m07.urn_planter",
+      "x": 54.8,
+      "y": 75.8
+    },
+    {
+      "id": "pillar_1",
+      "atomId": "prop.m07.fallen_pillar",
+      "x": 68.5,
+      "y": 78.5,
+      "rotDeg": 24
+    },
+    {
+      "id": "pillar_2",
+      "atomId": "prop.m07.fallen_pillar",
+      "x": 27.5,
+      "y": 77.5,
+      "rotDeg": -16
+    },
+    {
+      "id": "pillar_3",
+      "atomId": "prop.m07.fallen_pillar",
+      "x": 78.5,
+      "y": 35.5,
+      "rotDeg": 68
+    },
+    {
+      "id": "bust_1",
+      "atomId": "prop.m07.hidden_bust_v1",
+      "x": 82.0,
+      "y": 28.0
+    },
+    {
+      "id": "bust_2",
+      "atomId": "prop.m07.hidden_bust_v2",
+      "x": 8.0,
+      "y": 60.0
+    },
+    {
+      "id": "bust_3",
+      "atomId": "prop.m07.hidden_bust_v3",
+      "x": 82.0,
+      "y": 60.0
+    },
+    {
+      "id": "bench_1",
+      "atomId": "prop.m07.bench",
+      "x": 70.78,
+      "y": 58.71,
+      "rotDeg": 118
+    },
+    {
+      "id": "bench_2",
+      "atomId": "prop.m07.bench",
+      "x": 58.71,
+      "y": 70.78,
+      "rotDeg": 152
+    },
+    {
+      "id": "bench_3",
+      "atomId": "prop.m07.bench",
+      "x": 31.29,
+      "y": 70.78,
+      "rotDeg": 208
+    },
+    {
+      "id": "bench_4",
+      "atomId": "prop.m07.bench",
+      "x": 19.22,
+      "y": 58.71,
+      "rotDeg": 242
+    },
+    {
+      "id": "bench_5",
+      "atomId": "prop.m07.bench",
+      "x": 19.22,
+      "y": 31.29,
+      "rotDeg": 298
+    },
+    {
+      "id": "bench_6",
+      "atomId": "prop.m07.bench",
+      "x": 31.29,
+      "y": 19.22,
+      "rotDeg": 332
+    },
+    {
+      "id": "bench_7",
+      "atomId": "prop.m07.bench",
+      "x": 58.71,
+      "y": 19.22,
+      "rotDeg": 28
+    },
+    {
+      "id": "bench_8",
+      "atomId": "prop.m07.bench",
+      "x": 70.78,
+      "y": 31.29,
+      "rotDeg": 62
+    },
+    {
+      "id": "lamp_1",
+      "atomId": "prop.m07.lamp",
+      "x": 37.5,
+      "y": 9.5
+    },
+    {
+      "id": "lamp_2",
+      "atomId": "prop.m07.lamp",
+      "x": 52.5,
+      "y": 9.5
+    },
+    {
+      "id": "lamp_3",
+      "atomId": "prop.m07.lamp",
+      "x": 37.5,
+      "y": 80.5
+    },
+    {
+      "id": "lamp_4",
+      "atomId": "prop.m07.lamp",
+      "x": 52.5,
+      "y": 80.5
+    },
+    {
+      "id": "lamp_5",
+      "atomId": "prop.m07.lamp",
+      "x": 9.5,
+      "y": 37.5
+    },
+    {
+      "id": "lamp_6",
+      "atomId": "prop.m07.lamp",
+      "x": 9.5,
+      "y": 52.5
+    },
+    {
+      "id": "lamp_7",
+      "atomId": "prop.m07.lamp",
+      "x": 80.5,
+      "y": 37.5
+    },
+    {
+      "id": "lamp_8",
+      "atomId": "prop.m07.lamp",
+      "x": 80.5,
+      "y": 52.5
+    },
+    {
+      "id": "hedge_01",
+      "atomId": "prop.m07.hedge_v1",
+      "x": 33.5,
+      "y": 8.8
+    },
+    {
+      "id": "hedge_02",
+      "atomId": "prop.m07.hedge_v2",
+      "x": 56.5,
+      "y": 8.8
+    },
+    {
+      "id": "hedge_03",
+      "atomId": "prop.m07.hedge_v3",
+      "x": 64.5,
+      "y": 10.5,
+      "rotDeg": 22
+    },
+    {
+      "id": "hedge_04",
+      "atomId": "prop.m07.hedge_v1",
+      "x": 33.5,
+      "y": 81.2
+    },
+    {
+      "id": "hedge_05",
+      "atomId": "prop.m07.hedge_v2",
+      "x": 56.5,
+      "y": 81.2
+    },
+    {
+      "id": "hedge_06",
+      "atomId": "prop.m07.hedge_v3",
+      "x": 26.8,
+      "y": 79.0,
+      "rotDeg": 0
+    },
+    {
+      "id": "hedge_07",
+      "atomId": "prop.m07.hedge_v1",
+      "x": 8.8,
+      "y": 33.5,
+      "rotDeg": 90
+    },
+    {
+      "id": "hedge_08",
+      "atomId": "prop.m07.hedge_v2",
+      "x": 8.8,
+      "y": 56.5,
+      "rotDeg": 90
+    },
+    {
+      "id": "hedge_09",
+      "atomId": "prop.m07.hedge_v3",
+      "x": 81.2,
+      "y": 33.5,
+      "rotDeg": 90
+    },
+    {
+      "id": "hedge_10",
+      "atomId": "prop.m07.hedge_v1",
+      "x": 81.2,
+      "y": 56.5,
+      "rotDeg": 90
+    },
+    {
+      "id": "hedge_11",
+      "atomId": "prop.m07.hedge_v2",
+      "x": 79.0,
+      "y": 16.5,
+      "rotDeg": 45
+    },
+    {
+      "id": "hedge_12",
+      "atomId": "prop.m07.hedge_v3",
+      "x": 63.0,
+      "y": 78.0,
+      "rotDeg": -28
+    }
+  ],
+  "zoneRegions": [
+    {
+      "id": "tp_center_safe",
+      "shape": "circle",
+      "cx": 45.0,
+      "cy": 45.0,
+      "r": 8.0,
+      "tags": [
+        "player_tp_safe",
+        "no_trap_spawn"
+      ]
+    },
+    {
+      "id": "pool_nw",
+      "shape": "rect",
+      "x": 20.5,
+      "y": 20.5,
+      "w": 20.5,
+      "h": 20.5,
+      "tags": [
+        "water_deep",
+        "no_loot_spawn",
+        "no_trap_spawn",
+        "npc_forbidden",
+        "no_player_tp"
+      ]
+    },
+    {
+      "id": "pool_ne",
+      "shape": "rect",
+      "x": 49.0,
+      "y": 20.5,
+      "w": 20.5,
+      "h": 20.5,
+      "tags": [
+        "water_deep",
+        "no_loot_spawn",
+        "no_trap_spawn",
+        "npc_forbidden",
+        "no_player_tp"
+      ]
+    },
+    {
+      "id": "pool_sw",
+      "shape": "rect",
+      "x": 20.5,
+      "y": 49.0,
+      "w": 20.5,
+      "h": 20.5,
+      "tags": [
+        "water_deep",
+        "no_loot_spawn",
+        "no_trap_spawn",
+        "npc_forbidden",
+        "no_player_tp"
+      ]
+    },
+    {
+      "id": "pool_se",
+      "shape": "rect",
+      "x": 49.0,
+      "y": 49.0,
+      "w": 20.5,
+      "h": 20.5,
+      "tags": [
+        "water_deep",
+        "no_loot_spawn",
+        "no_trap_spawn",
+        "npc_forbidden",
+        "no_player_tp"
+      ]
+    }
+  ],
   "spatial": {
     "width": 90,
     "height": 90,
+    "landmarks": [
+      {
+        "name": "清水池中心",
+        "kind": "zone_center",
+        "x": 45,
+        "y": 45
+      }
+    ],
+    "terrainZones": [
+      {
+        "id": "m07_pool_nw",
+        "kind": "water_deep",
+        "style": "pool",
+        "x": 20.5,
+        "y": 20.5,
+        "w": 20.5,
+        "h": 20.5
+      },
+      {
+        "id": "m07_pool_ne",
+        "kind": "water_deep",
+        "style": "pool",
+        "x": 49.0,
+        "y": 20.5,
+        "w": 20.5,
+        "h": 20.5
+      },
+      {
+        "id": "m07_pool_sw",
+        "kind": "water_deep",
+        "style": "pool",
+        "x": 20.5,
+        "y": 49.0,
+        "w": 20.5,
+        "h": 20.5
+      },
+      {
+        "id": "m07_pool_se",
+        "kind": "water_deep",
+        "style": "pool",
+        "x": 49.0,
+        "y": 49.0,
+        "w": 20.5,
+        "h": 20.5
+      }
+    ],
     "chestPoints": [
       {
-        "x": 22,
-        "y": 22
+        "x": 11.5,
+        "y": 9.5
       },
       {
-        "x": 68,
-        "y": 68
+        "x": 77.5,
+        "y": 9.5
+      },
+      {
+        "x": 13.5,
+        "y": 64.0
+      },
+      {
+        "x": 76.5,
+        "y": 78.5
       }
     ],
-    "obstacles": [
-      {
-        "id": "m7_nw_hall_n",
-        "kind": "wall",
-        "style": "urban_wall",
-        "x": 11,
-        "y": 63,
-        "w": 1,
-        "h": 16
-      },
-      {
-        "id": "m7_nw_hall_sw",
-        "kind": "wall",
-        "style": "urban_wall",
-        "x": 23,
-        "y": 72.8,
-        "w": 1,
-        "h": 6.2
-      },
-      {
-        "id": "m7_nw_hall_se",
-        "kind": "wall",
-        "style": "urban_wall",
-        "x": 23,
-        "y": 63,
-        "w": 1,
-        "h": 6.2
-      },
-      {
-        "id": "m7_nw_hall_w",
-        "kind": "wall",
-        "style": "urban_wall",
-        "x": 12,
-        "y": 78,
-        "w": 11,
-        "h": 1
-      },
-      {
-        "id": "m7_nw_hall_en",
-        "kind": "wall",
-        "style": "urban_wall",
-        "x": 12,
-        "y": 63,
-        "w": 3.7,
-        "h": 1
-      },
-      {
-        "id": "m7_nw_hall_es",
-        "kind": "wall",
-        "style": "urban_wall",
-        "x": 19.3,
-        "y": 63,
-        "w": 3.7,
-        "h": 1
-      },
-      {
-        "id": "m7_nw_desk1",
-        "kind": "cover",
-        "style": "school_desk",
-        "x": 15,
-        "y": 73.2,
-        "w": 1.8,
-        "h": 2.8
-      },
-      {
-        "id": "m7_nw_desk2",
-        "kind": "cover",
-        "style": "school_desk",
-        "x": 15,
-        "y": 66.2,
-        "w": 1.8,
-        "h": 2.8
-      },
-      {
-        "id": "m7_se_annex_nw",
-        "kind": "wall",
-        "style": "urban_wall",
-        "x": 64,
-        "y": 21.3,
-        "w": 1,
-        "h": 5.7
-      },
-      {
-        "id": "m7_se_annex_ne",
-        "kind": "wall",
-        "style": "urban_wall",
-        "x": 64,
-        "y": 12,
-        "w": 1,
-        "h": 5.7
-      },
-      {
-        "id": "m7_se_annex_s",
-        "kind": "wall",
-        "style": "urban_wall",
-        "x": 76,
-        "y": 12,
-        "w": 1,
-        "h": 15
-      },
-      {
-        "id": "m7_se_annex_wn",
-        "kind": "wall",
-        "style": "urban_wall",
-        "x": 65,
-        "y": 26,
-        "w": 3.7,
-        "h": 1
-      },
-      {
-        "id": "m7_se_annex_ws",
-        "kind": "wall",
-        "style": "urban_wall",
-        "x": 72.3,
-        "y": 26,
-        "w": 3.7,
-        "h": 1
-      },
-      {
-        "id": "m7_se_annex_e",
-        "kind": "wall",
-        "style": "urban_wall",
-        "x": 65,
-        "y": 12,
-        "w": 11,
-        "h": 1
-      },
-      {
-        "id": "m7_se_desk1",
-        "kind": "cover",
-        "style": "school_desk",
-        "x": 67.5,
-        "y": 21.2,
-        "w": 1.8,
-        "h": 2.8
-      },
-      {
-        "id": "m7_se_desk2",
-        "kind": "cover",
-        "style": "school_desk",
-        "x": 72.5,
-        "y": 15.2,
-        "w": 1.8,
-        "h": 2.8
-      },
-      {
-        "id": "m7_ne_pav1",
-        "kind": "pillar",
-        "style": "stone",
-        "x": 12,
-        "y": 28,
-        "w": 2,
-        "h": 2
-      },
-      {
-        "id": "m7_ne_pav2",
-        "kind": "pillar",
-        "style": "stone",
-        "x": 25,
-        "y": 11,
-        "w": 2,
-        "h": 2
-      },
-      {
-        "id": "m7_sw_wall1",
-        "kind": "wall",
-        "style": "urban_wall",
-        "x": 65,
-        "y": 66,
-        "w": 1.1,
-        "h": 10
-      },
-      {
-        "id": "m7_sw_wall2",
-        "kind": "wall",
-        "style": "urban_wall",
-        "x": 66.1,
-        "y": 74.9,
-        "w": 8.5,
-        "h": 1.1
-      },
-      {
-        "id": "m7_sw_bench",
-        "kind": "cover",
-        "style": "school_desk",
-        "x": 71,
-        "y": 66,
-        "w": 2,
-        "h": 3
-      },
-      {
-        "id": "obs_fountain_xmsq",
-        "kind": "fountain",
-        "style": "school_urban",
-        "x": 43,
-        "y": 43,
-        "w": 4.5,
-        "h": 4.5
-      }
-    ],
-    "bushes": [
-      {
-        "id": "m7_bush_n",
-        "kind": "bush",
-        "x": 12,
-        "y": 42,
-        "w": 4.5,
-        "h": 6
-      },
-      {
-        "id": "m7_bush_s",
-        "kind": "bush",
-        "x": 73.5,
-        "y": 42,
-        "w": 4.5,
-        "h": 6
-      },
-      {
-        "id": "m7_bush_w",
-        "kind": "bush",
-        "x": 42.5,
-        "y": 73.5,
-        "w": 6,
-        "h": 4.5
-      },
-      {
-        "id": "m7_bush_e",
-        "kind": "bush",
-        "x": 42.5,
-        "y": 12,
-        "w": 6,
-        "h": 4.5
-      },
-      {
-        "id": "m7_bush_ne",
-        "kind": "bush",
-        "x": 16,
-        "y": 28.5,
-        "w": 4.5,
-        "h": 4.5
-      },
-      {
-        "id": "m7_bush_sw",
-        "kind": "bush",
-        "x": 70,
-        "y": 57,
-        "w": 4.2,
-        "h": 5
-      }
-    ],
-    "scenery": [
-      {
-        "id": "m7_road_ns",
-        "kind": "road",
-        "style": "asphalt",
-        "x": 4,
-        "y": 41,
-        "w": 82,
-        "h": 8
-      },
-      {
-        "id": "m7_road_ew",
-        "kind": "road",
-        "style": "asphalt",
-        "x": 41,
-        "y": 4,
-        "w": 8,
-        "h": 82
-      },
-      {
-        "id": "m7_plaza",
-        "kind": "plaza",
-        "style": "urban",
-        "label": "中庭广场",
-        "x": 35,
-        "y": 35,
-        "w": 20,
-        "h": 20
-      },
-      {
-        "id": "m7_nw_hall_floor",
-        "kind": "floor_tile",
-        "style": "urban",
-        "label": "教学楼",
-        "x": 11,
-        "y": 63,
-        "w": 13,
-        "h": 16
-      },
-      {
-        "id": "m7_se_annex_floor",
-        "kind": "floor_wood",
-        "style": "urban",
-        "label": "社团活动室",
-        "x": 64,
-        "y": 12,
-        "w": 13,
-        "h": 15
-      },
-      {
-        "id": "m7_pond_ne",
-        "kind": "water_pond",
-        "style": "clear",
-        "label": "清水池",
-        "x": 13,
-        "y": 13,
-        "w": 11,
-        "h": 15
-      }
-    ]
+    "obstacles": [],
+    "bushes": [],
+    "scenery": []
   },
+  "devices": [],
+  "containers": [
+    {
+      "instanceId": "m07_ctr_1",
+      "containerId": "m07_ice_bucket",
+      "x": 11.5,
+      "y": 9.5,
+      "capacityOverride": 5
+    },
+    {
+      "instanceId": "m07_ctr_2",
+      "containerId": "m07_park_tool_box",
+      "x": 77.5,
+      "y": 9.5,
+      "capacityOverride": 5
+    },
+    {
+      "instanceId": "m07_ctr_3",
+      "containerId": "m07_poolside_fountain",
+      "x": 13.5,
+      "y": 64.0,
+      "capacityOverride": 5
+    },
+    {
+      "instanceId": "m07_ctr_4",
+      "containerId": "m07_sluice_basket",
+      "x": 76.5,
+      "y": 78.5,
+      "capacityOverride": 5
+    }
+  ],
   "itemSpawns": [
     {
       "areaStage": 0,
@@ -506,5 +697,6 @@
         "templateId": "wep_wp_52dcbb16"
       }
     }
-  ]
+  ],
+  "npcSpawns": {}
 }

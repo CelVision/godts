@@ -1,0 +1,19 @@
+{
+  "atomId": "prop.m16.basket_dec",
+  "name": "浆果竹筐",
+  "category": "furniture",
+  "worldW": 3.6,
+  "worldH": 3.2,
+  "visual": {
+    "asset": "/assets/containers/container_m16_fruit_basket.png",
+    "layer": "L2",
+    "pxPerM": 64
+  },
+  "physics": {
+    "shape": "none"
+  },
+  "lighting": {
+    "blocksVision": false,
+    "castsShadow": false
+  }
+}

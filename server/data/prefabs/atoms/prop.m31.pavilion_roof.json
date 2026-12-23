@@ -1,0 +1,19 @@
+{
+  "atomId": "prop.m31.pavilion_roof",
+  "name": "鼓亭瓦顶",
+  "category": "tree",
+  "worldW": 14.8,
+  "worldH": 14.8,
+  "visual": {
+    "asset": "/assets/props/prop_m31_pavilion_tile_roof_canopy.png",
+    "layer": "L4",
+    "pxPerM": 64
+  },
+  "physics": {
+    "shape": "none"
+  },
+  "lighting": {
+    "blocksVision": false,
+    "castsShadow": false
+  }
+}

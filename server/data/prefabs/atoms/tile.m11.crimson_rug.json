@@ -1,0 +1,19 @@
+{
+  "atomId": "tile.m11.crimson_rug",
+  "name": "校长室绯红地毯",
+  "category": "tile",
+  "worldW": 17.5,
+  "worldH": 11.5,
+  "visual": {
+    "asset": "/assets/tiles/scenery_m11_principal_crimson_rug.png",
+    "layer": "L0",
+    "pxPerM": 32
+  },
+  "physics": {
+    "shape": "none"
+  },
+  "lighting": {
+    "blocksVision": false,
+    "castsShadow": false
+  }
+}

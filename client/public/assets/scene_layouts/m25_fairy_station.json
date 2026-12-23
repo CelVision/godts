@@ -1,0 +1,834 @@
+{
+  "templateId": "m25_fairy_station",
+  "slotId": 25,
+  "items": [
+    {
+      "url": "/assets/tiles/m25_cottage_oak_plank.png",
+      "layer": "floor",
+      "cx": 23.0,
+      "cy": 16.5,
+      "w": 17.6,
+      "h": 11.6,
+      "rotDeg": 0.0
+    },
+    {
+      "url": "/assets/tiles/m25_cottage_oak_plank.png",
+      "layer": "floor",
+      "cx": 67.0,
+      "cy": 16.5,
+      "w": 16.6,
+      "h": 11.6,
+      "rotDeg": 0.0
+    },
+    {
+      "url": "/assets/tiles/m25_cottage_oak_plank.png",
+      "layer": "floor",
+      "cx": 20.5,
+      "cy": 66.25,
+      "w": 13.6,
+      "h": 11.1,
+      "rotDeg": 0.0
+    },
+    {
+      "url": "/assets/tiles/m25_cottage_oak_plank.png",
+      "layer": "floor",
+      "cx": 69.25,
+      "cy": 67.25,
+      "w": 14.1,
+      "h": 11.1,
+      "rotDeg": 0.0
+    },
+    {
+      "url": "/assets/tiles/landmark_m25_holo_training_pad.png",
+      "layer": "floor",
+      "cx": 45.0,
+      "cy": 46.0,
+      "w": 19.0,
+      "h": 19.0,
+      "rotDeg": 0.0
+    },
+    {
+      "url": "/assets/tiles/prop_m25_elixir_stone_plinth.png",
+      "layer": "floor",
+      "cx": 45.5,
+      "cy": 17.5,
+      "w": 11.2,
+      "h": 9.0,
+      "rotDeg": 0.0
+    },
+    {
+      "url": "/assets/tiles/scenery_m25_stepping_stones.png",
+      "layer": "floor",
+      "cx": 34.5,
+      "cy": 30.0,
+      "w": 6.2,
+      "h": 4.2,
+      "rotDeg": 25.0
+    },
+    {
+      "url": "/assets/tiles/scenery_m25_stepping_stones.png",
+      "layer": "floor",
+      "cx": 55.5,
+      "cy": 30.0,
+      "w": 6.2,
+      "h": 4.2,
+      "rotDeg": 335.0
+    },
+    {
+      "url": "/assets/tiles/scenery_m25_stepping_stones.png",
+      "layer": "floor",
+      "cx": 33.5,
+      "cy": 60.0,
+      "w": 6.2,
+      "h": 4.2,
+      "rotDeg": 340.0
+    },
+    {
+      "url": "/assets/walls/wall_m25_fairy_cottage_corner.png",
+      "layer": "prop",
+      "cx": 14.0,
+      "cy": 10.5,
+      "w": 1.0,
+      "h": 1.0,
+      "rotDeg": 0.0
+    },
+    {
+      "url": "/assets/walls/wall_m25_fairy_cottage_corner.png",
+      "layer": "prop",
+      "cx": 32.0,
+      "cy": 10.5,
+      "w": 1.0,
+      "h": 1.0,
+      "rotDeg": 90.0
+    },
+    {
+      "url": "/assets/walls/wall_m25_fairy_cottage_corner.png",
+      "layer": "prop",
+      "cx": 32.0,
+      "cy": 22.5,
+      "w": 1.0,
+      "h": 1.0,
+      "rotDeg": 180.0
+    },
+    {
+      "url": "/assets/walls/wall_m25_fairy_cottage_corner.png",
+      "layer": "prop",
+      "cx": 14.0,
+      "cy": 22.5,
+      "w": 1.0,
+      "h": 1.0,
+      "rotDeg": 270.0
+    },
+    {
+      "url": "/assets/walls/wall_m25_fairy_cottage_240cm.png",
+      "layer": "prop",
+      "cx": 23.0,
+      "cy": 10.5,
+      "w": 17.0,
+      "h": 1.0,
+      "rotDeg": 0.0
+    },
+    {
+      "url": "/assets/walls/wall_m25_fairy_cottage_240cm.png",
+      "layer": "prop",
+      "cx": 18.15,
+      "cy": 22.5,
+      "w": 7.3,
+      "h": 1.0,
+      "rotDeg": 0.0
+    },
+    {
+      "url": "/assets/devices/door_m25_fairy_cottage_door_closed.png",
+      "layer": "door",
+      "cx": 23.0,
+      "cy": 22.5,
+      "w": 2.4,
+      "h": 0.6,
+      "rotDeg": 0.0
+    },
+    {
+      "url": "/assets/walls/wall_m25_fairy_cottage_240cm.png",
+      "layer": "prop",
+      "cx": 27.85,
+      "cy": 22.5,
+      "w": 7.3,
+      "h": 1.0,
+      "rotDeg": 0.0
+    },
+    {
+      "url": "/assets/walls/wall_m25_fairy_cottage_240cm.png",
+      "layer": "prop",
+      "cx": 14.0,
+      "cy": 16.5,
+      "w": 11.0,
+      "h": 1.0,
+      "rotDeg": 90.0
+    },
+    {
+      "url": "/assets/walls/wall_m25_fairy_cottage_240cm.png",
+      "layer": "prop",
+      "cx": 32.0,
+      "cy": 16.5,
+      "w": 11.0,
+      "h": 1.0,
+      "rotDeg": 90.0
+    },
+    {
+      "url": "/assets/walls/wall_m25_fairy_cottage_corner.png",
+      "layer": "prop",
+      "cx": 58.5,
+      "cy": 10.5,
+      "w": 1.0,
+      "h": 1.0,
+      "rotDeg": 0.0
+    },
+    {
+      "url": "/assets/walls/wall_m25_fairy_cottage_corner.png",
+      "layer": "prop",
+      "cx": 75.5,
+      "cy": 10.5,
+      "w": 1.0,
+      "h": 1.0,
+      "rotDeg": 90.0
+    },
+    {
+      "url": "/assets/walls/wall_m25_fairy_cottage_corner.png",
+      "layer": "prop",
+      "cx": 75.5,
+      "cy": 22.5,
+      "w": 1.0,
+      "h": 1.0,
+      "rotDeg": 180.0
+    },
+    {
+      "url": "/assets/walls/wall_m25_fairy_cottage_corner.png",
+      "layer": "prop",
+      "cx": 58.5,
+      "cy": 22.5,
+      "w": 1.0,
+      "h": 1.0,
+      "rotDeg": 270.0
+    },
+    {
+      "url": "/assets/walls/wall_m25_fairy_cottage_240cm.png",
+      "layer": "prop",
+      "cx": 67.0,
+      "cy": 10.5,
+      "w": 16.0,
+      "h": 1.0,
+      "rotDeg": 0.0
+    },
+    {
+      "url": "/assets/walls/wall_m25_fairy_cottage_240cm.png",
+      "layer": "prop",
+      "cx": 62.4,
+      "cy": 22.5,
+      "w": 6.8,
+      "h": 1.0,
+      "rotDeg": 0.0
+    },
+    {
+      "url": "/assets/devices/door_m25_fairy_cottage_door_closed.png",
+      "layer": "door",
+      "cx": 67.0,
+      "cy": 22.5,
+      "w": 2.4,
+      "h": 0.6,
+      "rotDeg": 0.0
+    },
+    {
+      "url": "/assets/walls/wall_m25_fairy_cottage_240cm.png",
+      "layer": "prop",
+      "cx": 71.6,
+      "cy": 22.5,
+      "w": 6.8,
+      "h": 1.0,
+      "rotDeg": 0.0
+    },
+    {
+      "url": "/assets/walls/wall_m25_fairy_cottage_240cm.png",
+      "layer": "prop",
+      "cx": 58.5,
+      "cy": 16.5,
+      "w": 11.0,
+      "h": 1.0,
+      "rotDeg": 90.0
+    },
+    {
+      "url": "/assets/walls/wall_m25_fairy_cottage_240cm.png",
+      "layer": "prop",
+      "cx": 75.5,
+      "cy": 16.5,
+      "w": 11.0,
+      "h": 1.0,
+      "rotDeg": 90.0
+    },
+    {
+      "url": "/assets/walls/wall_m25_fairy_cottage_corner.png",
+      "layer": "prop",
+      "cx": 13.5,
+      "cy": 60.5,
+      "w": 1.0,
+      "h": 1.0,
+      "rotDeg": 0.0
+    },
+    {
+      "url": "/assets/walls/wall_m25_fairy_cottage_corner.png",
+      "layer": "prop",
+      "cx": 27.5,
+      "cy": 60.5,
+      "w": 1.0,
+      "h": 1.0,
+      "rotDeg": 90.0
+    },
+    {
+      "url": "/assets/walls/wall_m25_fairy_cottage_corner.png",
+      "layer": "prop",
+      "cx": 27.5,
+      "cy": 72.0,
+      "w": 1.0,
+      "h": 1.0,
+      "rotDeg": 180.0
+    },
+    {
+      "url": "/assets/walls/wall_m25_fairy_cottage_corner.png",
+      "layer": "prop",
+      "cx": 13.5,
+      "cy": 72.0,
+      "w": 1.0,
+      "h": 1.0,
+      "rotDeg": 270.0
+    },
+    {
+      "url": "/assets/walls/wall_m25_fairy_cottage_240cm.png",
+      "layer": "prop",
+      "cx": 16.65,
+      "cy": 60.5,
+      "w": 5.3,
+      "h": 1.0,
+      "rotDeg": 0.0
+    },
+    {
+      "url": "/assets/devices/door_m25_fairy_cottage_door_closed.png",
+      "layer": "door",
+      "cx": 20.5,
+      "cy": 60.5,
+      "w": 2.4,
+      "h": 0.6,
+      "rotDeg": 0.0
+    },
+    {
+      "url": "/assets/walls/wall_m25_fairy_cottage_240cm.png",
+      "layer": "prop",
+      "cx": 24.35,
+      "cy": 60.5,
+      "w": 5.3,
+      "h": 1.0,
+      "rotDeg": 0.0
+    },
+    {
+      "url": "/assets/walls/wall_m25_fairy_cottage_240cm.png",
+      "layer": "prop",
+      "cx": 20.5,
+      "cy": 72.0,
+      "w": 13.0,
+      "h": 1.0,
+      "rotDeg": 0.0
+    },
+    {
+      "url": "/assets/walls/wall_m25_fairy_cottage_240cm.png",
+      "layer": "prop",
+      "cx": 13.5,
+      "cy": 66.25,
+      "w": 10.5,
+      "h": 1.0,
+      "rotDeg": 90.0
+    },
+    {
+      "url": "/assets/walls/wall_m25_fairy_cottage_240cm.png",
+      "layer": "prop",
+      "cx": 27.5,
+      "cy": 66.25,
+      "w": 10.5,
+      "h": 1.0,
+      "rotDeg": 90.0
+    },
+    {
+      "url": "/assets/walls/wall_m25_fairy_cottage_corner.png",
+      "layer": "prop",
+      "cx": 62.0,
+      "cy": 61.5,
+      "w": 1.0,
+      "h": 1.0,
+      "rotDeg": 0.0
+    },
+    {
+      "url": "/assets/walls/wall_m25_fairy_cottage_corner.png",
+      "layer": "prop",
+      "cx": 76.5,
+      "cy": 61.5,
+      "w": 1.0,
+      "h": 1.0,
+      "rotDeg": 90.0
+    },
+    {
+      "url": "/assets/walls/wall_m25_fairy_cottage_corner.png",
+      "layer": "prop",
+      "cx": 76.5,
+      "cy": 73.0,
+      "w": 1.0,
+      "h": 1.0,
+      "rotDeg": 180.0
+    },
+    {
+      "url": "/assets/walls/wall_m25_fairy_cottage_corner.png",
+      "layer": "prop",
+      "cx": 62.0,
+      "cy": 73.0,
+      "w": 1.0,
+      "h": 1.0,
+      "rotDeg": 270.0
+    },
+    {
+      "url": "/assets/walls/wall_m25_fairy_cottage_240cm.png",
+      "layer": "prop",
+      "cx": 65.275,
+      "cy": 61.5,
+      "w": 5.55,
+      "h": 1.0,
+      "rotDeg": 0.0
+    },
+    {
+      "url": "/assets/devices/door_m25_fairy_cottage_door_closed.png",
+      "layer": "door",
+      "cx": 69.25,
+      "cy": 61.5,
+      "w": 2.4,
+      "h": 0.6,
+      "rotDeg": 0.0
+    },
+    {
+      "url": "/assets/walls/wall_m25_fairy_cottage_240cm.png",
+      "layer": "prop",
+      "cx": 73.225,
+      "cy": 61.5,
+      "w": 5.55,
+      "h": 1.0,
+      "rotDeg": 0.0
+    },
+    {
+      "url": "/assets/walls/wall_m25_fairy_cottage_240cm.png",
+      "layer": "prop",
+      "cx": 69.25,
+      "cy": 73.0,
+      "w": 13.5,
+      "h": 1.0,
+      "rotDeg": 0.0
+    },
+    {
+      "url": "/assets/walls/wall_m25_fairy_cottage_240cm.png",
+      "layer": "prop",
+      "cx": 62.0,
+      "cy": 67.25,
+      "w": 10.5,
+      "h": 1.0,
+      "rotDeg": 90.0
+    },
+    {
+      "url": "/assets/walls/wall_m25_fairy_cottage_240cm.png",
+      "layer": "prop",
+      "cx": 76.5,
+      "cy": 67.25,
+      "w": 10.5,
+      "h": 1.0,
+      "rotDeg": 90.0
+    },
+    {
+      "url": "/assets/devices/prop_m25_holo_emitter_pylon.png",
+      "layer": "prop",
+      "cx": 45.0,
+      "cy": 37.8,
+      "w": 2.8,
+      "h": 2.8,
+      "rotDeg": 0.0
+    },
+    {
+      "url": "/assets/devices/prop_m25_holo_emitter_pylon.png",
+      "layer": "prop",
+      "cx": 38.0,
+      "cy": 50.8,
+      "w": 2.8,
+      "h": 2.8,
+      "rotDeg": 0.0
+    },
+    {
+      "url": "/assets/devices/prop_m25_holo_emitter_pylon.png",
+      "layer": "prop",
+      "cx": 52.0,
+      "cy": 50.8,
+      "w": 2.8,
+      "h": 2.8,
+      "rotDeg": 0.0
+    },
+    {
+      "url": "/assets/walls/prop_m25_moss_stone_wall.png",
+      "layer": "prop",
+      "cx": 16.5,
+      "cy": 49.5,
+      "w": 8.0,
+      "h": 2.2,
+      "rotDeg": 332.0
+    },
+    {
+      "url": "/assets/walls/prop_m25_moss_stone_wall.png",
+      "layer": "prop",
+      "cx": 74.0,
+      "cy": 33.0,
+      "w": 8.0,
+      "h": 2.2,
+      "rotDeg": 0.0
+    },
+    {
+      "url": "/assets/walls/prop_m25_moss_stone_wall.png",
+      "layer": "prop",
+      "cx": 73.5,
+      "cy": 51.0,
+      "w": 8.0,
+      "h": 2.2,
+      "rotDeg": 0.0
+    },
+    {
+      "url": "/assets/walls/prop_m25_moss_stone_wall.png",
+      "layer": "prop",
+      "cx": 43.0,
+      "cy": 76.5,
+      "w": 8.0,
+      "h": 2.2,
+      "rotDeg": 12.0
+    },
+    {
+      "url": "/assets/props/prop_m25_training_dummy_cover.png",
+      "layer": "prop",
+      "cx": 21.5,
+      "cy": 39.0,
+      "w": 3.6,
+      "h": 3.6,
+      "rotDeg": 0.0
+    },
+    {
+      "url": "/assets/props/prop_m25_training_dummy_cover.png",
+      "layer": "prop",
+      "cx": 68.0,
+      "cy": 42.0,
+      "w": 3.6,
+      "h": 3.6,
+      "rotDeg": 0.0
+    },
+    {
+      "url": "/assets/props/prop_m25_cottage_candy_table.png",
+      "layer": "prop",
+      "cx": 25.5,
+      "cy": 15.8,
+      "w": 6.4,
+      "h": 3.6,
+      "rotDeg": 0.0
+    },
+    {
+      "url": "/assets/props/scenery_m25_cabin_props_cluster.png",
+      "layer": "prop",
+      "cx": 17.2,
+      "cy": 14.0,
+      "w": 4.2,
+      "h": 3.0,
+      "rotDeg": 0.0
+    },
+    {
+      "url": "/assets/props/prop_m25_notice_board.png",
+      "layer": "prop",
+      "cx": 23.0,
+      "cy": 26.2,
+      "w": 5.6,
+      "h": 3.2,
+      "rotDeg": 0.0
+    },
+    {
+      "url": "/assets/props/prop_m25_cottage_candy_table.png",
+      "layer": "prop",
+      "cx": 64.5,
+      "cy": 15.5,
+      "w": 6.4,
+      "h": 3.6,
+      "rotDeg": 0.0
+    },
+    {
+      "url": "/assets/props/scenery_m25_cabin_props_cluster.png",
+      "layer": "prop",
+      "cx": 72.2,
+      "cy": 14.2,
+      "w": 4.2,
+      "h": 3.0,
+      "rotDeg": 0.0
+    },
+    {
+      "url": "/assets/props/prop_m25_cottage_candy_table.png",
+      "layer": "prop",
+      "cx": 20.5,
+      "cy": 66.5,
+      "w": 6.4,
+      "h": 3.6,
+      "rotDeg": 0.0
+    },
+    {
+      "url": "/assets/props/scenery_m25_firewood_stack.png",
+      "layer": "prop",
+      "cx": 16.5,
+      "cy": 74.2,
+      "w": 4.6,
+      "h": 2.8,
+      "rotDeg": 0.0
+    },
+    {
+      "url": "/assets/props/prop_m25_cottage_candy_table.png",
+      "layer": "prop",
+      "cx": 69.2,
+      "cy": 67.2,
+      "w": 6.4,
+      "h": 3.6,
+      "rotDeg": 0.0
+    },
+    {
+      "url": "/assets/props/prop_m25_campfire_hearth.png",
+      "layer": "prop",
+      "cx": 7.8,
+      "cy": 10.5,
+      "w": 4.6,
+      "h": 4.6,
+      "rotDeg": 0.0
+    },
+    {
+      "url": "/assets/props/prop_m25_campfire_hearth.png",
+      "layer": "prop",
+      "cx": 9.8,
+      "cy": 43.0,
+      "w": 4.6,
+      "h": 4.6,
+      "rotDeg": 0.0
+    },
+    {
+      "url": "/assets/props/prop_m25_campfire_hearth.png",
+      "layer": "prop",
+      "cx": 9.2,
+      "cy": 78.5,
+      "w": 4.6,
+      "h": 4.6,
+      "rotDeg": 0.0
+    },
+    {
+      "url": "/assets/props/prop_m25_campfire_hearth.png",
+      "layer": "prop",
+      "cx": 82.0,
+      "cy": 14.5,
+      "w": 4.6,
+      "h": 4.6,
+      "rotDeg": 0.0
+    },
+    {
+      "url": "/assets/props/prop_m25_campfire_hearth.png",
+      "layer": "prop",
+      "cx": 80.5,
+      "cy": 41.5,
+      "w": 4.6,
+      "h": 4.6,
+      "rotDeg": 0.0
+    },
+    {
+      "url": "/assets/props/prop_m25_campfire_hearth.png",
+      "layer": "prop",
+      "cx": 80.5,
+      "cy": 77.5,
+      "w": 4.6,
+      "h": 4.6,
+      "rotDeg": 0.0
+    },
+    {
+      "url": "/assets/props/scenery_m25_moss_rock_cluster.png",
+      "layer": "prop",
+      "cx": 34.5,
+      "cy": 21.5,
+      "w": 3.8,
+      "h": 3.4,
+      "rotDeg": 0.0
+    },
+    {
+      "url": "/assets/props/scenery_m25_moss_rock_cluster.png",
+      "layer": "prop",
+      "cx": 59.5,
+      "cy": 78.0,
+      "w": 3.8,
+      "h": 3.4,
+      "rotDeg": 0.0
+    },
+    {
+      "url": "/assets/props/scenery_m25_moss_rock_cluster.png",
+      "layer": "prop",
+      "cx": 31.5,
+      "cy": 79.0,
+      "w": 3.8,
+      "h": 3.4,
+      "rotDeg": 0.0
+    },
+    {
+      "url": "/assets/props/scenery_m25_wildflower_cluster.png",
+      "layer": "prop",
+      "cx": 32.0,
+      "cy": 40.0,
+      "w": 4.2,
+      "h": 4.2,
+      "rotDeg": 0.0
+    },
+    {
+      "url": "/assets/props/scenery_m25_wildflower_cluster.png",
+      "layer": "prop",
+      "cx": 58.0,
+      "cy": 27.5,
+      "w": 4.2,
+      "h": 4.2,
+      "rotDeg": 0.0
+    },
+    {
+      "url": "/assets/props/scenery_m25_wildflower_cluster.png",
+      "layer": "prop",
+      "cx": 58.5,
+      "cy": 54.0,
+      "w": 4.2,
+      "h": 4.2,
+      "rotDeg": 0.0
+    },
+    {
+      "url": "/assets/props/scenery_m25_wildflower_cluster.png",
+      "layer": "prop",
+      "cx": 28.0,
+      "cy": 53.5,
+      "w": 4.2,
+      "h": 4.2,
+      "rotDeg": 0.0
+    },
+    {
+      "url": "/assets/props/scenery_m25_wildflower_cluster.png",
+      "layer": "prop",
+      "cx": 45.0,
+      "cy": 65.0,
+      "w": 4.2,
+      "h": 4.2,
+      "rotDeg": 0.0
+    },
+    {
+      "url": "/assets/props/prop_m25_fairy_fern_bush.png",
+      "layer": "bush",
+      "cx": 35.5,
+      "cy": 15.5,
+      "w": 4.6,
+      "h": 4.6,
+      "rotDeg": 0.0
+    },
+    {
+      "url": "/assets/props/prop_m25_fairy_fern_bush_v2.png",
+      "layer": "bush",
+      "cx": 54.0,
+      "cy": 24.5,
+      "w": 4.2,
+      "h": 4.2,
+      "rotDeg": 20.0
+    },
+    {
+      "url": "/assets/props/prop_m25_fairy_fern_bush.png",
+      "layer": "bush",
+      "cx": 30.5,
+      "cy": 66.5,
+      "w": 4.6,
+      "h": 4.6,
+      "rotDeg": 342.0
+    },
+    {
+      "url": "/assets/props/prop_m25_fairy_fern_bush_v2.png",
+      "layer": "bush",
+      "cx": 56.5,
+      "cy": 67.5,
+      "w": 4.2,
+      "h": 4.2,
+      "rotDeg": 28.0
+    },
+    {
+      "url": "/assets/props/prop_m25_fairy_fern_bush.png",
+      "layer": "bush",
+      "cx": 21.0,
+      "cy": 78.5,
+      "w": 4.6,
+      "h": 4.6,
+      "rotDeg": 12.0
+    },
+    {
+      "url": "/assets/props/prop_m25_fairy_fern_bush_v2.png",
+      "layer": "bush",
+      "cx": 70.0,
+      "cy": 79.0,
+      "w": 4.2,
+      "h": 4.2,
+      "rotDeg": 338.0
+    },
+    {
+      "url": "/assets/props/scenery_m25_fairy_canopy_v1.png",
+      "layer": "canopy",
+      "cx": 6.8,
+      "cy": 26.5,
+      "w": 7.6,
+      "h": 7.6,
+      "rotDeg": 0.0
+    },
+    {
+      "url": "/assets/props/scenery_m25_fairy_canopy_v2.png",
+      "layer": "canopy",
+      "cx": 83.2,
+      "cy": 28.0,
+      "w": 6.8,
+      "h": 6.8,
+      "rotDeg": 30.0
+    },
+    {
+      "url": "/assets/props/scenery_m25_fairy_canopy_v3.png",
+      "layer": "canopy",
+      "cx": 7.0,
+      "cy": 58.0,
+      "w": 7.2,
+      "h": 7.2,
+      "rotDeg": 340.0
+    },
+    {
+      "url": "/assets/props/scenery_m25_fairy_canopy_v1.png",
+      "layer": "canopy",
+      "cx": 83.0,
+      "cy": 58.5,
+      "w": 7.6,
+      "h": 7.6,
+      "rotDeg": 45.0
+    },
+    {
+      "url": "/assets/props/scenery_m25_fairy_canopy_v2.png",
+      "layer": "canopy",
+      "cx": 36.5,
+      "cy": 82.0,
+      "w": 6.8,
+      "h": 6.8,
+      "rotDeg": 18.0
+    },
+    {
+      "url": "/assets/props/scenery_m25_fairy_canopy_v3.png",
+      "layer": "canopy",
+      "cx": 52.5,
+      "cy": 82.5,
+      "w": 7.2,
+      "h": 7.2,
+      "rotDeg": 345.0
+    }
+  ]
+}

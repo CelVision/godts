@@ -1,0 +1,19 @@
+{
+  "atomId": "tile.m13.ash_patch",
+  "name": "灰烬碎石贴花",
+  "category": "tile",
+  "worldW": 8.0,
+  "worldH": 8.0,
+  "visual": {
+    "asset": "/assets/tiles/scenery_m13_ash_pebble_patch.png",
+    "layer": "L0",
+    "pxPerM": 32
+  },
+  "physics": {
+    "shape": "none"
+  },
+  "lighting": {
+    "blocksVision": false,
+    "castsShadow": false
+  }
+}

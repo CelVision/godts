@@ -1,0 +1,19 @@
+{
+  "atomId": "prop.m12.pine_canopy_v1",
+  "name": "海岸松高冠1",
+  "category": "tree",
+  "worldW": 8.6,
+  "worldH": 8.6,
+  "visual": {
+    "asset": "/assets/props/prop_m12_coastal_pine_canopy_v1.png",
+    "layer": "L4",
+    "pxPerM": 64
+  },
+  "physics": {
+    "shape": "none"
+  },
+  "lighting": {
+    "blocksVision": false,
+    "castsShadow": false
+  }
+}

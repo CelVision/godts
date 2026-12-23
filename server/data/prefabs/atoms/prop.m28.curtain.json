@@ -1,0 +1,19 @@
+{
+  "atomId": "prop.m28.curtain",
+  "name": "隔离条纹垂帘",
+  "category": "tree",
+  "worldW": 6.4,
+  "worldH": 2.2,
+  "visual": {
+    "asset": "/assets/props/prop_m28_fargo_containment_curtain.png",
+    "layer": "L3",
+    "pxPerM": 64
+  },
+  "physics": {
+    "shape": "none"
+  },
+  "lighting": {
+    "blocksVision": false,
+    "castsShadow": false
+  }
+}

@@ -1,0 +1,25 @@
+{
+  "atomId": "prop.m18.cutlery_dec",
+  "name": "餐具陈列柜",
+  "category": "furniture",
+  "worldW": 7.8,
+  "worldH": 3.6,
+  "visual": {
+    "asset": "/assets/containers/container_m18_cutlery_counter.png",
+    "layer": "L2",
+    "pxPerM": 64
+  },
+  "physics": {
+    "shape": "rect",
+    "heightClass": "low",
+    "blocksMove": true,
+    "blocksBullets": false,
+    "blocksBlast": false,
+    "w": 6.8,
+    "h": 2.8
+  },
+  "lighting": {
+    "blocksVision": false,
+    "castsShadow": false
+  }
+}

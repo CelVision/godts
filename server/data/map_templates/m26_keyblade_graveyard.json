@@ -1,4 +1,5 @@
 {
+  "schemaVersion": 2,
   "templateId": "m26_keyblade_graveyard",
   "slotId": 26,
   "branchId": 0,
@@ -13,6 +14,349 @@
   "events": [
     "kagari_graveyard"
   ],
+  "baseFloor": {
+    "asset": "/assets/terrains/m26_ochre_wasteland_dust.png",
+    "tileMeters": 15,
+    "isFullMap": false
+  },
+  "buildings": [],
+  "outdoorEntities": [
+    {
+      "id": "crater",
+      "atomId": "tile.m26.crater",
+      "x": 45.0,
+      "y": 45.0
+    },
+    {
+      "id": "ms_nw",
+      "atomId": "prop.m26.mesa_1",
+      "x": 18.0,
+      "y": 28.0,
+      "rotDeg": 24
+    },
+    {
+      "id": "ms_ne",
+      "atomId": "prop.m26.mesa_1",
+      "x": 70.0,
+      "y": 26.0,
+      "rotDeg": -28
+    },
+    {
+      "id": "ms_sw",
+      "atomId": "prop.m26.mesa_1",
+      "x": 21.0,
+      "y": 64.0,
+      "rotDeg": 32
+    },
+    {
+      "id": "ms_se",
+      "atomId": "prop.m26.mesa_1",
+      "x": 68.5,
+      "y": 63.0,
+      "rotDeg": -26
+    },
+    {
+      "id": "ms_n",
+      "atomId": "prop.m26.mesa_2",
+      "x": 49.0,
+      "y": 20.0
+    },
+    {
+      "id": "ms_s",
+      "atomId": "prop.m26.mesa_2",
+      "x": 42.0,
+      "y": 72.5
+    },
+    {
+      "id": "kb_f1",
+      "atomId": "prop.m26.flame_kb",
+      "x": 22.0,
+      "y": 17.0
+    },
+    {
+      "id": "kb_f2",
+      "atomId": "prop.m26.flame_kb",
+      "x": 72.0,
+      "y": 41.0
+    },
+    {
+      "id": "kb_f3",
+      "atomId": "prop.m26.flame_kb",
+      "x": 74.5,
+      "y": 73.0
+    },
+    {
+      "id": "kb_c1",
+      "atomId": "prop.m26.frost_kb",
+      "x": 14.5,
+      "y": 42.0
+    },
+    {
+      "id": "kb_c2",
+      "atomId": "prop.m26.frost_kb",
+      "x": 60.5,
+      "y": 64.5
+    },
+    {
+      "id": "kb_c3",
+      "atomId": "prop.m26.frost_kb",
+      "x": 38.0,
+      "y": 15.0
+    },
+    {
+      "id": "kt_1",
+      "atomId": "prop.m26.thicket",
+      "x": 31.5,
+      "y": 31.5
+    },
+    {
+      "id": "kt_2",
+      "atomId": "prop.m26.thicket",
+      "x": 58.0,
+      "y": 31.0
+    },
+    {
+      "id": "kt_3",
+      "atomId": "prop.m26.thicket",
+      "x": 30.0,
+      "y": 61.0
+    },
+    {
+      "id": "kt_4",
+      "atomId": "prop.m26.thicket",
+      "x": 54.0,
+      "y": 74.5
+    },
+    {
+      "id": "pl_1",
+      "atomId": "prop.m26.pillar",
+      "x": 10.5,
+      "y": 14.0
+    },
+    {
+      "id": "pl_2",
+      "atomId": "prop.m26.pillar",
+      "x": 22.5,
+      "y": 40.0
+    },
+    {
+      "id": "pl_3",
+      "atomId": "prop.m26.pillar",
+      "x": 69.5,
+      "y": 11.0
+    },
+    {
+      "id": "pl_4",
+      "atomId": "prop.m26.pillar",
+      "x": 81.0,
+      "y": 36.0
+    },
+    {
+      "id": "pl_5",
+      "atomId": "prop.m26.pillar",
+      "x": 80.5,
+      "y": 53.0
+    },
+    {
+      "id": "pl_6",
+      "atomId": "prop.m26.pillar",
+      "x": 33.0,
+      "y": 79.0
+    },
+    {
+      "id": "sk_1",
+      "atomId": "prop.m26.skull",
+      "x": 34.5,
+      "y": 23.5,
+      "rotDeg": -18
+    },
+    {
+      "id": "sk_2",
+      "atomId": "prop.m26.skull",
+      "x": 57.5,
+      "y": 56.5,
+      "rotDeg": 24
+    },
+    {
+      "id": "sk_3",
+      "atomId": "prop.m26.skull",
+      "x": 16.5,
+      "y": 69.5,
+      "rotDeg": 12
+    },
+    {
+      "id": "bn_1",
+      "atomId": "prop.m26.bones",
+      "x": 53.5,
+      "y": 35.0
+    },
+    {
+      "id": "bn_2",
+      "atomId": "prop.m26.bones",
+      "x": 36.5,
+      "y": 55.0,
+      "rotDeg": 45
+    },
+    {
+      "id": "bn_3",
+      "atomId": "prop.m26.bones",
+      "x": 66.5,
+      "y": 21.0,
+      "rotDeg": -30
+    },
+    {
+      "id": "bn_4",
+      "atomId": "prop.m26.bones",
+      "x": 24.0,
+      "y": 79.0,
+      "rotDeg": 18
+    },
+    {
+      "id": "bn_5",
+      "atomId": "prop.m26.bones",
+      "x": 79.5,
+      "y": 63.0,
+      "rotDeg": -15
+    },
+    {
+      "id": "ab_0",
+      "atomId": "prop.m26.ash_bush",
+      "x": 11.5,
+      "y": 25.0,
+      "rotDeg": 0
+    },
+    {
+      "id": "ab_1",
+      "atomId": "prop.m26.ash_bush",
+      "x": 62.0,
+      "y": 12.0,
+      "rotDeg": 37
+    },
+    {
+      "id": "ab_2",
+      "atomId": "prop.m26.ash_bush",
+      "x": 80.5,
+      "y": 25.0,
+      "rotDeg": 74
+    },
+    {
+      "id": "ab_3",
+      "atomId": "prop.m26.ash_bush",
+      "x": 8.5,
+      "y": 55.0,
+      "rotDeg": 111
+    },
+    {
+      "id": "ab_4",
+      "atomId": "prop.m26.ash_bush",
+      "x": 78.5,
+      "y": 48.0,
+      "rotDeg": 148
+    },
+    {
+      "id": "ab_5",
+      "atomId": "prop.m26.ash_bush",
+      "x": 26.5,
+      "y": 73.0,
+      "rotDeg": 185
+    },
+    {
+      "id": "ab_6",
+      "atomId": "prop.m26.ash_bush",
+      "x": 63.5,
+      "y": 79.0,
+      "rotDeg": 222
+    },
+    {
+      "id": "ab_7",
+      "atomId": "prop.m26.ash_bush",
+      "x": 45.0,
+      "y": 81.5,
+      "rotDeg": 259
+    },
+    {
+      "id": "dt_01",
+      "atomId": "prop.m26.dead_tree_3",
+      "x": 13.0,
+      "y": 11.5
+    },
+    {
+      "id": "dt_02",
+      "atomId": "prop.m26.dead_tree_1",
+      "x": 45.0,
+      "y": 9.5,
+      "rotDeg": 22
+    },
+    {
+      "id": "dt_03",
+      "atomId": "prop.m26.dead_tree_2",
+      "x": 79.5,
+      "y": 14.5,
+      "rotDeg": -18
+    },
+    {
+      "id": "dt_04",
+      "atomId": "prop.m26.dead_tree_1",
+      "x": 9.5,
+      "y": 36.0,
+      "rotDeg": 35
+    },
+    {
+      "id": "dt_05",
+      "atomId": "prop.m26.dead_tree_3",
+      "x": 8.8,
+      "y": 66.5,
+      "rotDeg": -28
+    },
+    {
+      "id": "dt_06",
+      "atomId": "prop.m26.dead_tree_2",
+      "x": 13.5,
+      "y": 80.5,
+      "rotDeg": 15
+    },
+    {
+      "id": "dt_07",
+      "atomId": "prop.m26.dead_tree_1",
+      "x": 47.0,
+      "y": 80.0,
+      "rotDeg": -14
+    },
+    {
+      "id": "dt_08",
+      "atomId": "prop.m26.dead_tree_3",
+      "x": 80.5,
+      "y": 79.5,
+      "rotDeg": 40
+    },
+    {
+      "id": "dt_09",
+      "atomId": "prop.m26.dead_tree_2",
+      "x": 82.0,
+      "y": 29.0,
+      "rotDeg": 26
+    },
+    {
+      "id": "dt_10",
+      "atomId": "prop.m26.dead_tree_1",
+      "x": 27.0,
+      "y": 12.0,
+      "rotDeg": -32
+    }
+  ],
+  "zoneRegions": [
+    {
+      "id": "tp_crater_safe",
+      "shape": "circle",
+      "cx": 45.0,
+      "cy": 45.0,
+      "r": 10.0,
+      "tags": [
+        "player_tp_safe",
+        "no_trap_spawn"
+      ]
+    }
+  ],
   "spatial": {
     "width": 90,
     "height": 90,
@@ -26,297 +370,57 @@
     ],
     "chestPoints": [
       {
-        "x": 22,
-        "y": 22
+        "x": 17.5,
+        "y": 21.0
       },
       {
-        "x": 68,
-        "y": 68
+        "x": 74.0,
+        "y": 21.0
+      },
+      {
+        "x": 19.5,
+        "y": 75.5
+      },
+      {
+        "x": 71.5,
+        "y": 67.5
       }
     ],
-    "obstacles": [
-      {
-        "id": "m26_ruin_nw_nw",
-        "kind": "wall",
-        "style": "ruin_wall",
-        "x": 72.6,
-        "y": 76.9,
-        "w": 5.4,
-        "h": 1.1
-      },
-      {
-        "id": "m26_ruin_nw_ne",
-        "kind": "wall",
-        "style": "ruin_wall",
-        "x": 63,
-        "y": 76.9,
-        "w": 5.4,
-        "h": 1.1
-      },
-      {
-        "id": "m26_ruin_nw_sw",
-        "kind": "wall",
-        "style": "ruin_wall",
-        "x": 72.6,
-        "y": 65,
-        "w": 5.4,
-        "h": 1.1
-      },
-      {
-        "id": "m26_ruin_nw_se",
-        "kind": "wall",
-        "style": "ruin_wall",
-        "x": 63,
-        "y": 65,
-        "w": 5.4,
-        "h": 1.1
-      },
-      {
-        "id": "m26_ruin_nw_w",
-        "kind": "wall",
-        "style": "ruin_wall",
-        "x": 76.9,
-        "y": 66.1,
-        "w": 1.1,
-        "h": 10.8
-      },
-      {
-        "id": "m26_ruin_nw_en",
-        "kind": "wall",
-        "style": "ruin_wall",
-        "x": 63,
-        "y": 73.6,
-        "w": 1.1,
-        "h": 3.3000000000000003
-      },
-      {
-        "id": "m26_ruin_nw_es",
-        "kind": "wall",
-        "style": "ruin_wall",
-        "x": 63,
-        "y": 66.1,
-        "w": 1.1,
-        "h": 3.3000000000000003
-      },
-      {
-        "id": "m26_mono_nw",
-        "kind": "cover",
-        "style": "grave_monolith",
-        "x": 69.2,
-        "y": 70.2,
-        "w": 2.8,
-        "h": 2.8
-      },
-      {
-        "id": "m26_ruin_se_nw",
-        "kind": "wall",
-        "style": "ruin_wall",
-        "x": 21.599999999999994,
-        "y": 24.900000000000006,
-        "w": 5.4,
-        "h": 1.1
-      },
-      {
-        "id": "m26_ruin_se_ne",
-        "kind": "wall",
-        "style": "ruin_wall",
-        "x": 12,
-        "y": 24.900000000000006,
-        "w": 5.4,
-        "h": 1.1
-      },
-      {
-        "id": "m26_ruin_se_sw",
-        "kind": "wall",
-        "style": "ruin_wall",
-        "x": 21.599999999999994,
-        "y": 13,
-        "w": 5.4,
-        "h": 1.1
-      },
-      {
-        "id": "m26_ruin_se_se",
-        "kind": "wall",
-        "style": "ruin_wall",
-        "x": 12,
-        "y": 13,
-        "w": 5.4,
-        "h": 1.1
-      },
-      {
-        "id": "m26_ruin_se_wn",
-        "kind": "wall",
-        "style": "ruin_wall",
-        "x": 25.900000000000006,
-        "y": 21.60000000000001,
-        "w": 1.1,
-        "h": 3.3000000000000003
-      },
-      {
-        "id": "m26_ruin_se_ws",
-        "kind": "wall",
-        "style": "ruin_wall",
-        "x": 25.900000000000006,
-        "y": 14.099999999999994,
-        "w": 1.1,
-        "h": 3.3000000000000003
-      },
-      {
-        "id": "m26_ruin_se_e",
-        "kind": "wall",
-        "style": "ruin_wall",
-        "x": 12,
-        "y": 14.100000000000009,
-        "w": 1.1,
-        "h": 10.8
-      },
-      {
-        "id": "m26_mono_se",
-        "kind": "cover",
-        "style": "grave_monolith",
-        "x": 18.200000000000003,
-        "y": 18.200000000000003,
-        "w": 2.8,
-        "h": 2.8
-      },
-      {
-        "id": "m26_mono_ne1",
-        "kind": "pillar",
-        "style": "grave_monolith",
-        "x": 24,
-        "y": 72,
-        "w": 3,
-        "h": 3
-      },
-      {
-        "id": "m26_mono_ne2",
-        "kind": "pillar",
-        "style": "grave_monolith",
-        "x": 14,
-        "y": 66,
-        "w": 3,
-        "h": 3
-      },
-      {
-        "id": "m26_mono_ne3",
-        "kind": "cover",
-        "style": "grave_monolith",
-        "x": 22.599999999999994,
-        "y": 60.6,
-        "w": 3.4,
-        "h": 2.4
-      },
-      {
-        "id": "m26_mono_sw1",
-        "kind": "pillar",
-        "style": "grave_monolith",
-        "x": 72,
-        "y": 22,
-        "w": 3,
-        "h": 3
-      },
-      {
-        "id": "m26_mono_sw2",
-        "kind": "pillar",
-        "style": "grave_monolith",
-        "x": 63,
-        "y": 14,
-        "w": 3,
-        "h": 3
-      }
-    ],
-    "bushes": [
-      {
-        "id": "m26_bush_n",
-        "kind": "bush",
-        "x": 42,
-        "y": 72.5,
-        "w": 6,
-        "h": 4.5
-      },
-      {
-        "id": "m26_bush_s",
-        "kind": "bush",
-        "x": 42,
-        "y": 13,
-        "w": 6,
-        "h": 4.5
-      },
-      {
-        "id": "m26_bush_w",
-        "kind": "bush",
-        "x": 73.5,
-        "y": 42,
-        "w": 4.5,
-        "h": 6
-      },
-      {
-        "id": "m26_bush_e",
-        "kind": "bush",
-        "x": 12,
-        "y": 42,
-        "w": 4.5,
-        "h": 6
-      },
-      {
-        "id": "m26_bush_nw",
-        "kind": "bush",
-        "x": 56.5,
-        "y": 65.5,
-        "w": 4.5,
-        "h": 4.5
-      },
-      {
-        "id": "m26_bush_se",
-        "kind": "bush",
-        "x": 29.5,
-        "y": 20.5,
-        "w": 4.5,
-        "h": 4.5
-      }
-    ],
-    "scenery": [
-      {
-        "id": "m26_ruin_pad",
-        "kind": "ruin_pad",
-        "style": "grave",
-        "label": "遗迹荒坛",
-        "x": 35,
-        "y": 35,
-        "w": 20,
-        "h": 20
-      },
-      {
-        "id": "m26_causeway_ew",
-        "kind": "floor_stone",
-        "style": "cracked",
-        "x": 8,
-        "y": 42,
-        "w": 74,
-        "h": 6
-      },
-      {
-        "id": "m26_ruin_nw_floor",
-        "kind": "floor_stone",
-        "style": "cracked",
-        "label": "残破遗迹",
-        "x": 63,
-        "y": 65,
-        "w": 15,
-        "h": 13
-      },
-      {
-        "id": "m26_ruin_se_floor",
-        "kind": "floor_stone",
-        "style": "cracked",
-        "label": "墓碑回廊",
-        "x": 12,
-        "y": 13,
-        "w": 15,
-        "h": 13
-      }
-    ]
+    "obstacles": [],
+    "bushes": [],
+    "scenery": []
   },
+  "devices": [],
+  "containers": [
+    {
+      "instanceId": "m26_ctr_1",
+      "containerId": "m26_apex_sealed_mound",
+      "x": 17.5,
+      "y": 21.0,
+      "capacityOverride": 4
+    },
+    {
+      "instanceId": "m26_ctr_2",
+      "containerId": "m26_flame_keyblade_mound",
+      "x": 74.0,
+      "y": 21.0,
+      "capacityOverride": 4
+    },
+    {
+      "instanceId": "m26_ctr_3",
+      "containerId": "m26_frost_keyblade_mound",
+      "x": 19.5,
+      "y": 75.5,
+      "capacityOverride": 4
+    },
+    {
+      "instanceId": "m26_ctr_4",
+      "containerId": "m26_keyblade_mound",
+      "x": 71.5,
+      "y": 67.5,
+      "capacityOverride": 4
+    }
+  ],
   "itemSpawns": [
     {
       "areaStage": 0,
@@ -438,5 +542,6 @@
         "templateId": "wep_wk_19c33848"
       }
     }
-  ]
+  ],
+  "npcSpawns": {}
 }

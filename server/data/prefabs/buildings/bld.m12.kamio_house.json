@@ -1,0 +1,15 @@
+{
+  "buildingId": "bld.m12.kamio_house",
+  "name": "神尾家",
+  "worldW": 15.1,
+  "worldH": 15.8,
+  "rooms": [
+    {
+      "id": "main",
+      "roomId": "room.m12.kamio_house_main",
+      "x": 0.0,
+      "y": 0.0,
+      "rotDeg": 0
+    }
+  ]
+}

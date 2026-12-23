@@ -1,0 +1,19 @@
+{
+  "atomId": "tile.m30.oct_deck",
+  "name": "八角升降主甲板",
+  "category": "tile",
+  "worldW": 31.0,
+  "worldH": 31.0,
+  "visual": {
+    "asset": "/assets/tiles/prop_m30_hazard_octagon_deck.png",
+    "layer": "L0",
+    "pxPerM": 32
+  },
+  "physics": {
+    "shape": "none"
+  },
+  "lighting": {
+    "blocksVision": false,
+    "castsShadow": false
+  }
+}

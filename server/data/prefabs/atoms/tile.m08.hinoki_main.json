@@ -1,0 +1,19 @@
+{
+  "atomId": "tile.m08.hinoki_main",
+  "name": "拜殿桧木地板",
+  "category": "tile",
+  "worldW": 25.0,
+  "worldH": 17.6,
+  "visual": {
+    "asset": "/assets/tiles/floor_m08_shrine_hinoki.png",
+    "layer": "L0",
+    "pxPerM": 32
+  },
+  "physics": {
+    "shape": "none"
+  },
+  "lighting": {
+    "blocksVision": false,
+    "castsShadow": false
+  }
+}

@@ -1,0 +1,25 @@
+{
+  "atomId": "prop.m29.spout",
+  "name": "竹筒清泉钵",
+  "category": "cover",
+  "worldW": 4.2,
+  "worldH": 4.2,
+  "visual": {
+    "asset": "/assets/props/prop_m29_bamboo_spring_spout.png",
+    "layer": "L2",
+    "pxPerM": 64
+  },
+  "physics": {
+    "shape": "rect",
+    "heightClass": "low",
+    "blocksMove": true,
+    "blocksBullets": false,
+    "blocksBlast": false,
+    "w": 2.6,
+    "h": 2.6
+  },
+  "lighting": {
+    "blocksVision": false,
+    "castsShadow": false
+  }
+}

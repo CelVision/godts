@@ -1,0 +1,19 @@
+{
+  "atomId": "device.m01.amplification_core",
+  "name": "心灵放大核心",
+  "category": "device",
+  "worldW": 20.0,
+  "worldH": 20.0,
+  "visual": {
+    "asset": "/assets/devices/landmark_m01_amplification_core.png",
+    "layer": "L2",
+    "pxPerM": 64
+  },
+  "physics": {
+    "shape": "none"
+  },
+  "lighting": {
+    "blocksVision": false,
+    "castsShadow": false
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "buildingId": "bld.m11.se_warroom",
+  "name": "东南指挥作战室",
+  "worldW": 37.6,
+  "worldH": 25.4,
+  "rooms": [
+    {
+      "id": "main",
+      "roomId": "room.m11.se_warroom_main",
+      "x": 0.0,
+      "y": 0.0,
+      "rotDeg": 0
+    }
+  ]
+}

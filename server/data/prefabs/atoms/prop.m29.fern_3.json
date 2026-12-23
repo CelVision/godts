@@ -1,0 +1,19 @@
+{
+  "atomId": "prop.m29.fern_3",
+  "name": "古蕨丛3",
+  "category": "tree",
+  "worldW": 4.6,
+  "worldH": 4.4,
+  "visual": {
+    "asset": "/assets/props/prop_m29_ancient_canopy_fern_v3.png",
+    "layer": "L3",
+    "pxPerM": 64
+  },
+  "physics": {
+    "shape": "none"
+  },
+  "lighting": {
+    "blocksVision": false,
+    "castsShadow": false
+  }
+}

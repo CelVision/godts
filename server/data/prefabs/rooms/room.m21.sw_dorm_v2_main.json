@@ -1,0 +1,159 @@
+{
+  "roomId": "room.m21.sw_dorm_v2_main",
+  "name": "西南宿舍翼主室",
+  "gridW": 24.36,
+  "gridH": 17.4,
+  "parts": [
+    {
+      "id": "w_00",
+      "atomId": "wall.m21s.seg_1334",
+      "x": 7.25,
+      "y": 0.58,
+      "rotDeg": 0.0
+    },
+    {
+      "id": "w_01",
+      "atomId": "wall.m21s.seg_348",
+      "x": 13.92,
+      "y": 2.32,
+      "rotDeg": 90.0
+    },
+    {
+      "id": "w_02",
+      "atomId": "wall.m21s.seg_638",
+      "x": 17.11,
+      "y": 4.06,
+      "rotDeg": 0.0
+    },
+    {
+      "id": "w_03",
+      "atomId": "wall.m21s.seg_492",
+      "x": 22.04,
+      "y": 5.8,
+      "rotDeg": 45.0
+    },
+    {
+      "id": "w_04",
+      "atomId": "wall.m21s.seg_580",
+      "x": 23.78,
+      "y": 10.44,
+      "rotDeg": 90.0
+    },
+    {
+      "id": "w_05",
+      "atomId": "wall.m21s.seg_492",
+      "x": 22.04,
+      "y": 15.08,
+      "rotDeg": 135.0
+    },
+    {
+      "id": "w_06",
+      "atomId": "wall.m21s.seg_638",
+      "x": 17.11,
+      "y": 16.82,
+      "rotDeg": 180.0
+    },
+    {
+      "id": "w_07",
+      "atomId": "wall.m21s.seg_1102",
+      "x": 0.58,
+      "y": 6.09,
+      "rotDeg": -90.0
+    },
+    {
+      "id": "w_08",
+      "atomId": "wall.m21s.seg_738",
+      "x": 3.19,
+      "y": 14.21,
+      "rotDeg": 45.0
+    },
+    {
+      "id": "w_09",
+      "atomId": "wall.m21s.seg_232",
+      "x": 12.76,
+      "y": 16.82,
+      "rotDeg": 180.0
+    },
+    {
+      "id": "w_10",
+      "atomId": "wall.m21s.seg_232",
+      "x": 6.96,
+      "y": 16.82,
+      "rotDeg": 180.0
+    },
+    {
+      "id": "w_11",
+      "atomId": "wall.m21s.seg_464",
+      "x": 13.92,
+      "y": 6.38,
+      "rotDeg": 90.0
+    },
+    {
+      "id": "w_12",
+      "atomId": "wall.m21s.seg_464",
+      "x": 13.92,
+      "y": 14.5,
+      "rotDeg": 90.0
+    },
+    {
+      "id": "door_s",
+      "atomId": "device.m21.blast_door_lg",
+      "x": 9.86,
+      "y": 16.82,
+      "rotDeg": 180.0
+    },
+    {
+      "id": "door_mid",
+      "atomId": "device.m21.blast_door_lg",
+      "x": 13.92,
+      "y": 10.44,
+      "rotDeg": 90.0
+    }
+  ],
+  "interiorZone": {
+    "id": "inside",
+    "shape": "polygon",
+    "points": [
+      {
+        "x": 0.58,
+        "y": 0.58
+      },
+      {
+        "x": 13.92,
+        "y": 0.58
+      },
+      {
+        "x": 13.92,
+        "y": 4.06
+      },
+      {
+        "x": 20.3,
+        "y": 4.06
+      },
+      {
+        "x": 23.78,
+        "y": 7.54
+      },
+      {
+        "x": 23.78,
+        "y": 13.34
+      },
+      {
+        "x": 20.3,
+        "y": 16.82
+      },
+      {
+        "x": 5.8,
+        "y": 16.82
+      },
+      {
+        "x": 0.58,
+        "y": 11.6
+      }
+    ],
+    "tags": [
+      "indoor_shelter",
+      "full_lit_interior"
+    ]
+  }
+}

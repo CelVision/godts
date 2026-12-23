@@ -1,0 +1,25 @@
+{
+  "atomId": "prop.m30.mainframe",
+  "name": "天使队主控核心",
+  "category": "cover",
+  "worldW": 22.0,
+  "worldH": 8.6,
+  "visual": {
+    "asset": "/assets/devices/landmark_m30_angel_mainframe_core.png",
+    "layer": "L2",
+    "pxPerM": 64
+  },
+  "physics": {
+    "shape": "rect",
+    "heightClass": "high",
+    "blocksMove": true,
+    "blocksBullets": true,
+    "blocksBlast": true,
+    "w": 20.0,
+    "h": 6.0
+  },
+  "lighting": {
+    "blocksVision": true,
+    "castsShadow": true
+  }
+}

@@ -1,0 +1,25 @@
+{
+  "atomId": "prop.m21.console",
+  "name": "三联作战控制台",
+  "category": "furniture",
+  "worldW": 6.8,
+  "worldH": 3.6,
+  "visual": {
+    "asset": "/assets/props/prop_m21_command_console.png",
+    "layer": "L2",
+    "pxPerM": 64
+  },
+  "physics": {
+    "shape": "rect",
+    "heightClass": "low",
+    "blocksMove": true,
+    "blocksBullets": false,
+    "blocksBlast": false,
+    "w": 5.8,
+    "h": 2.8
+  },
+  "lighting": {
+    "blocksVision": false,
+    "castsShadow": false
+  }
+}

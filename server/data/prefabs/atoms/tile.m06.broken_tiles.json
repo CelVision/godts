@@ -1,0 +1,19 @@
+{
+  "atomId": "tile.m06.broken_tiles",
+  "name": "碎裂大理石地砖",
+  "category": "tile",
+  "worldW": 7.6,
+  "worldH": 7.6,
+  "visual": {
+    "asset": "/assets/tiles/prop_m06_broken_tiles_rubble.png",
+    "layer": "L0",
+    "pxPerM": 32
+  },
+  "physics": {
+    "shape": "none"
+  },
+  "lighting": {
+    "blocksVision": false,
+    "castsShadow": false
+  }
+}

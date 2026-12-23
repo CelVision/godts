@@ -1,0 +1,25 @@
+{
+  "atomId": "prop.m07.fallen_pillar",
+  "name": "倾倒断柱",
+  "category": "cover",
+  "worldW": 4.2,
+  "worldH": 2.1,
+  "visual": {
+    "asset": "/assets/props/prop_m07_fallen_marble_pillar.png",
+    "layer": "L2",
+    "pxPerM": 64
+  },
+  "physics": {
+    "shape": "rect",
+    "heightClass": "low",
+    "blocksMove": true,
+    "blocksBullets": false,
+    "blocksBlast": false,
+    "w": 3.4,
+    "h": 1.6
+  },
+  "lighting": {
+    "blocksVision": false,
+    "castsShadow": false
+  }
+}

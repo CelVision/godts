@@ -1,0 +1,19 @@
+{
+  "atomId": "tile.m24.center_ripple",
+  "name": "星镜中心涟漪",
+  "category": "tile",
+  "worldW": 34.0,
+  "worldH": 34.0,
+  "visual": {
+    "asset": "/assets/tiles/scenery_m24_center_ripple_decal.png",
+    "layer": "L0",
+    "pxPerM": 32
+  },
+  "physics": {
+    "shape": "none"
+  },
+  "lighting": {
+    "blocksVision": false,
+    "castsShadow": false
+  }
+}

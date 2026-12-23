@@ -1,0 +1,25 @@
+{
+  "atomId": "prop.m30.beacon",
+  "name": "甲板警示护栏",
+  "category": "cover",
+  "worldW": 7.6,
+  "worldH": 1.8,
+  "visual": {
+    "asset": "/assets/walls/prop_m30_deck_beacon_barrier.png",
+    "layer": "L2",
+    "pxPerM": 64
+  },
+  "physics": {
+    "shape": "rect",
+    "heightClass": "low",
+    "blocksMove": true,
+    "blocksBullets": false,
+    "blocksBlast": false,
+    "w": 6.8,
+    "h": 1.2
+  },
+  "lighting": {
+    "blocksVision": false,
+    "castsShadow": false
+  }
+}

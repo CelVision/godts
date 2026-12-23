@@ -1,0 +1,25 @@
+{
+  "atomId": "prop.m25.notice",
+  "name": "驿站公告牌",
+  "category": "furniture",
+  "worldW": 5.6,
+  "worldH": 3.2,
+  "visual": {
+    "asset": "/assets/props/prop_m25_notice_board.png",
+    "layer": "L2",
+    "pxPerM": 64
+  },
+  "physics": {
+    "shape": "rect",
+    "heightClass": "low",
+    "blocksMove": true,
+    "blocksBullets": false,
+    "blocksBlast": false,
+    "w": 4.6,
+    "h": 2.0
+  },
+  "lighting": {
+    "blocksVision": false,
+    "castsShadow": false
+  }
+}

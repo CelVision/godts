@@ -1,0 +1,30 @@
+{
+  "atomId": "wall.m03.rect_corner",
+  "name": "m03转角柱",
+  "category": "wall",
+  "worldW": 1.4,
+  "worldH": 1.4,
+  "visual": {
+    "asset": "/assets/walls/wall_corner_m03_timber_brick_snow.png",
+    "layer": "L2",
+    "pxPerM": 64
+  },
+  "physics": {
+    "shape": "rect",
+    "heightClass": "high",
+    "blocksMove": true,
+    "blocksBullets": true,
+    "blocksBlast": true,
+    "w": 1.4,
+    "h": 1.4
+  },
+  "lighting": {
+    "blocksVision": true,
+    "castsShadow": true,
+    "opacity": 1.0
+  },
+  "zones": [
+    "no_loot_spawn",
+    "no_trap_spawn"
+  ]
+}

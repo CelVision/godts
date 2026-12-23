@@ -1,0 +1,19 @@
+{
+  "atomId": "tile.m03.timber_shop",
+  "name": "雪镇商店木地板",
+  "category": "tile",
+  "worldW": 2.4,
+  "worldH": 2.4,
+  "visual": {
+    "asset": "/assets/tiles/floor_m03_timber_shop.png",
+    "layer": "L0",
+    "pxPerM": 32
+  },
+  "physics": {
+    "shape": "none"
+  },
+  "lighting": {
+    "blocksVision": false,
+    "castsShadow": false
+  }
+}

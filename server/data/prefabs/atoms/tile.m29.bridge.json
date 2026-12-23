@@ -1,0 +1,19 @@
+{
+  "atomId": "tile.m29.bridge",
+  "name": "青苔石板桥",
+  "category": "tile",
+  "worldW": 11.4,
+  "worldH": 5.6,
+  "visual": {
+    "asset": "/assets/tiles/prop_m29_brook_stone_bridge.png",
+    "layer": "L0",
+    "pxPerM": 32
+  },
+  "physics": {
+    "shape": "none"
+  },
+  "lighting": {
+    "blocksVision": false,
+    "castsShadow": false
+  }
+}

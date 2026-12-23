@@ -1,0 +1,19 @@
+{
+  "atomId": "prop.m26.bones",
+  "name": "古老骨骸",
+  "category": "furniture",
+  "worldW": 5.2,
+  "worldH": 4.2,
+  "visual": {
+    "asset": "/assets/props/scenery_m26_ancient_bones.png",
+    "layer": "L2",
+    "pxPerM": 64
+  },
+  "physics": {
+    "shape": "none"
+  },
+  "lighting": {
+    "blocksVision": false,
+    "castsShadow": false
+  }
+}

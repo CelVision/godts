@@ -1,0 +1,25 @@
+{
+  "atomId": "prop.m28.stasis",
+  "name": "紫色生化休眠舱",
+  "category": "cover",
+  "worldW": 6.2,
+  "worldH": 6.2,
+  "visual": {
+    "asset": "/assets/props/prop_m28_purple_stasis_pod.png",
+    "layer": "L2",
+    "pxPerM": 64
+  },
+  "physics": {
+    "shape": "rect",
+    "heightClass": "high",
+    "blocksMove": true,
+    "blocksBullets": true,
+    "blocksBlast": true,
+    "w": 4.0,
+    "h": 4.0
+  },
+  "lighting": {
+    "blocksVision": true,
+    "castsShadow": true
+  }
+}

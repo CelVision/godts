@@ -1,0 +1,19 @@
+{
+  "atomId": "tile.m25.holo_pad",
+  "name": "全息训练法阵",
+  "category": "tile",
+  "worldW": 19.0,
+  "worldH": 19.0,
+  "visual": {
+    "asset": "/assets/tiles/landmark_m25_holo_training_pad.png",
+    "layer": "L0",
+    "pxPerM": 32
+  },
+  "physics": {
+    "shape": "none"
+  },
+  "lighting": {
+    "blocksVision": false,
+    "castsShadow": false
+  }
+}

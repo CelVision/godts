@@ -1,0 +1,25 @@
+{
+  "atomId": "prop.m22.root_cov",
+  "name": "盘根掩体",
+  "category": "cover",
+  "worldW": 5.8,
+  "worldH": 4.4,
+  "visual": {
+    "asset": "/assets/props/prop_m22_ancient_root_cover.png",
+    "layer": "L2",
+    "pxPerM": 64
+  },
+  "physics": {
+    "shape": "rect",
+    "heightClass": "low",
+    "blocksMove": true,
+    "blocksBullets": false,
+    "blocksBlast": false,
+    "w": 4.6,
+    "h": 3.2
+  },
+  "lighting": {
+    "blocksVision": false,
+    "castsShadow": false
+  }
+}

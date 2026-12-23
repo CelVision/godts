@@ -1,0 +1,798 @@
+{
+  "templateId": "m11_anti_angel_hq",
+  "slotId": 11,
+  "items": [
+    {
+      "url": "/assets/tiles/scenery_m11_principal_crimson_rug.png",
+      "layer": "floor",
+      "cx": 45.0,
+      "cy": 46.8,
+      "w": 17.5,
+      "h": 11.5,
+      "rotDeg": 0.0
+    },
+    {
+      "url": "/assets/walls/wall_corner_m11_school_office_wall.png",
+      "layer": "prop",
+      "cx": 1.75,
+      "cy": 1.75,
+      "w": 1.3,
+      "h": 1.3,
+      "rotDeg": 0.0
+    },
+    {
+      "url": "/assets/walls/wall_corner_m11_school_office_wall.png",
+      "layer": "prop",
+      "cx": 38.05,
+      "cy": 1.75,
+      "w": 1.3,
+      "h": 1.3,
+      "rotDeg": 90.0
+    },
+    {
+      "url": "/assets/walls/wall_corner_m11_school_office_wall.png",
+      "layer": "prop",
+      "cx": 38.05,
+      "cy": 25.85,
+      "w": 1.3,
+      "h": 1.3,
+      "rotDeg": 180.0
+    },
+    {
+      "url": "/assets/walls/wall_corner_m11_school_office_wall.png",
+      "layer": "prop",
+      "cx": 1.75,
+      "cy": 25.85,
+      "w": 1.3,
+      "h": 1.3,
+      "rotDeg": 270.0
+    },
+    {
+      "url": "/assets/walls/wall_m11_school_office_wall.png",
+      "layer": "prop",
+      "cx": 19.9,
+      "cy": 1.75,
+      "w": 35.0,
+      "h": 1.3,
+      "rotDeg": 0.0
+    },
+    {
+      "url": "/assets/walls/wall_m11_school_office_wall.png",
+      "layer": "prop",
+      "cx": 11.6,
+      "cy": 25.85,
+      "w": 18.4,
+      "h": 1.3,
+      "rotDeg": 0.0
+    },
+    {
+      "url": "/assets/devices/door_m11_office_door_closed.png",
+      "layer": "door",
+      "cx": 23.1,
+      "cy": 25.85,
+      "w": 4.6,
+      "h": 1.3,
+      "rotDeg": 0.0
+    },
+    {
+      "url": "/assets/walls/wall_m11_school_office_wall.png",
+      "layer": "prop",
+      "cx": 31.4,
+      "cy": 25.85,
+      "w": 12.0,
+      "h": 1.3,
+      "rotDeg": 0.0
+    },
+    {
+      "url": "/assets/walls/wall_m11_school_office_wall.png",
+      "layer": "prop",
+      "cx": 1.75,
+      "cy": 13.8,
+      "w": 22.8,
+      "h": 1.3,
+      "rotDeg": 90.0
+    },
+    {
+      "url": "/assets/walls/wall_m11_school_office_wall.png",
+      "layer": "prop",
+      "cx": 38.05,
+      "cy": 7.1,
+      "w": 9.4,
+      "h": 1.3,
+      "rotDeg": 90.0
+    },
+    {
+      "url": "/assets/walls/wall_m11_school_office_wall.png",
+      "layer": "prop",
+      "cx": 38.05,
+      "cy": 20.8,
+      "w": 8.8,
+      "h": 1.3,
+      "rotDeg": 90.0
+    },
+    {
+      "url": "/assets/walls/wall_corner_m11_school_office_wall.png",
+      "layer": "prop",
+      "cx": 51.95,
+      "cy": 1.75,
+      "w": 1.3,
+      "h": 1.3,
+      "rotDeg": 0.0
+    },
+    {
+      "url": "/assets/walls/wall_corner_m11_school_office_wall.png",
+      "layer": "prop",
+      "cx": 88.25,
+      "cy": 1.75,
+      "w": 1.3,
+      "h": 1.3,
+      "rotDeg": 90.0
+    },
+    {
+      "url": "/assets/walls/wall_corner_m11_school_office_wall.png",
+      "layer": "prop",
+      "cx": 88.25,
+      "cy": 25.85,
+      "w": 1.3,
+      "h": 1.3,
+      "rotDeg": 180.0
+    },
+    {
+      "url": "/assets/walls/wall_corner_m11_school_office_wall.png",
+      "layer": "prop",
+      "cx": 51.95,
+      "cy": 25.85,
+      "w": 1.3,
+      "h": 1.3,
+      "rotDeg": 270.0
+    },
+    {
+      "url": "/assets/walls/wall_m11_school_office_wall.png",
+      "layer": "prop",
+      "cx": 70.1,
+      "cy": 1.75,
+      "w": 35.0,
+      "h": 1.3,
+      "rotDeg": 0.0
+    },
+    {
+      "url": "/assets/walls/wall_m11_school_office_wall.png",
+      "layer": "prop",
+      "cx": 58.8,
+      "cy": 25.85,
+      "w": 12.4,
+      "h": 1.3,
+      "rotDeg": 0.0
+    },
+    {
+      "url": "/assets/devices/door_m11_office_door_closed.png",
+      "layer": "door",
+      "cx": 67.3,
+      "cy": 25.85,
+      "w": 4.6,
+      "h": 1.3,
+      "rotDeg": 0.0
+    },
+    {
+      "url": "/assets/walls/wall_m11_school_office_wall.png",
+      "layer": "prop",
+      "cx": 78.6,
+      "cy": 25.85,
+      "w": 18.0,
+      "h": 1.3,
+      "rotDeg": 0.0
+    },
+    {
+      "url": "/assets/walls/wall_m11_school_office_wall.png",
+      "layer": "prop",
+      "cx": 51.95,
+      "cy": 7.1,
+      "w": 9.4,
+      "h": 1.3,
+      "rotDeg": 90.0
+    },
+    {
+      "url": "/assets/walls/wall_m11_school_office_wall.png",
+      "layer": "prop",
+      "cx": 51.95,
+      "cy": 20.8,
+      "w": 8.8,
+      "h": 1.3,
+      "rotDeg": 90.0
+    },
+    {
+      "url": "/assets/walls/wall_m11_school_office_wall.png",
+      "layer": "prop",
+      "cx": 88.25,
+      "cy": 13.8,
+      "w": 22.8,
+      "h": 1.3,
+      "rotDeg": 90.0
+    },
+    {
+      "url": "/assets/walls/wall_corner_m11_school_office_wall.png",
+      "layer": "prop",
+      "cx": 29.35,
+      "cy": 30.35,
+      "w": 1.3,
+      "h": 1.3,
+      "rotDeg": 0.0
+    },
+    {
+      "url": "/assets/walls/wall_corner_m11_school_office_wall.png",
+      "layer": "prop",
+      "cx": 60.65,
+      "cy": 30.35,
+      "w": 1.3,
+      "h": 1.3,
+      "rotDeg": 90.0
+    },
+    {
+      "url": "/assets/walls/wall_corner_m11_school_office_wall.png",
+      "layer": "prop",
+      "cx": 60.65,
+      "cy": 59.05,
+      "w": 1.3,
+      "h": 1.3,
+      "rotDeg": 180.0
+    },
+    {
+      "url": "/assets/walls/wall_corner_m11_school_office_wall.png",
+      "layer": "prop",
+      "cx": 29.35,
+      "cy": 59.05,
+      "w": 1.3,
+      "h": 1.3,
+      "rotDeg": 270.0
+    },
+    {
+      "url": "/assets/walls/wall_m11_school_office_wall.png",
+      "layer": "prop",
+      "cx": 45.0,
+      "cy": 30.35,
+      "w": 30.0,
+      "h": 1.3,
+      "rotDeg": 0.0
+    },
+    {
+      "url": "/assets/walls/wall_m11_school_office_wall.png",
+      "layer": "prop",
+      "cx": 36.3,
+      "cy": 59.05,
+      "w": 12.6,
+      "h": 1.3,
+      "rotDeg": 0.0
+    },
+    {
+      "url": "/assets/walls/wall_m11_school_office_wall.png",
+      "layer": "prop",
+      "cx": 53.7,
+      "cy": 59.05,
+      "w": 12.6,
+      "h": 1.3,
+      "rotDeg": 0.0
+    },
+    {
+      "url": "/assets/walls/wall_m11_school_office_wall.png",
+      "layer": "prop",
+      "cx": 29.35,
+      "cy": 36.7,
+      "w": 11.4,
+      "h": 1.3,
+      "rotDeg": 90.0
+    },
+    {
+      "url": "/assets/devices/door_m11_office_door_closed.png",
+      "layer": "door",
+      "cx": 29.35,
+      "cy": 44.7,
+      "w": 4.6,
+      "h": 1.3,
+      "rotDeg": 90.0
+    },
+    {
+      "url": "/assets/walls/wall_m11_school_office_wall.png",
+      "layer": "prop",
+      "cx": 29.35,
+      "cy": 52.7,
+      "w": 11.4,
+      "h": 1.3,
+      "rotDeg": 90.0
+    },
+    {
+      "url": "/assets/walls/wall_m11_school_office_wall.png",
+      "layer": "prop",
+      "cx": 60.65,
+      "cy": 36.7,
+      "w": 11.4,
+      "h": 1.3,
+      "rotDeg": 90.0
+    },
+    {
+      "url": "/assets/devices/door_m11_office_door_closed.png",
+      "layer": "door",
+      "cx": 60.65,
+      "cy": 44.7,
+      "w": 4.6,
+      "h": 1.3,
+      "rotDeg": 90.0
+    },
+    {
+      "url": "/assets/walls/wall_m11_school_office_wall.png",
+      "layer": "prop",
+      "cx": 60.65,
+      "cy": 52.7,
+      "w": 11.4,
+      "h": 1.3,
+      "rotDeg": 90.0
+    },
+    {
+      "url": "/assets/walls/wall_corner_m11_school_office_wall.png",
+      "layer": "prop",
+      "cx": 1.75,
+      "cy": 64.15,
+      "w": 1.3,
+      "h": 1.3,
+      "rotDeg": 0.0
+    },
+    {
+      "url": "/assets/walls/wall_corner_m11_school_office_wall.png",
+      "layer": "prop",
+      "cx": 38.05,
+      "cy": 64.15,
+      "w": 1.3,
+      "h": 1.3,
+      "rotDeg": 90.0
+    },
+    {
+      "url": "/assets/walls/wall_corner_m11_school_office_wall.png",
+      "layer": "prop",
+      "cx": 38.05,
+      "cy": 88.25,
+      "w": 1.3,
+      "h": 1.3,
+      "rotDeg": 180.0
+    },
+    {
+      "url": "/assets/walls/wall_corner_m11_school_office_wall.png",
+      "layer": "prop",
+      "cx": 1.75,
+      "cy": 88.25,
+      "w": 1.3,
+      "h": 1.3,
+      "rotDeg": 270.0
+    },
+    {
+      "url": "/assets/walls/wall_m11_school_office_wall.png",
+      "layer": "prop",
+      "cx": 11.6,
+      "cy": 64.15,
+      "w": 18.4,
+      "h": 1.3,
+      "rotDeg": 0.0
+    },
+    {
+      "url": "/assets/devices/door_m11_office_door_closed.png",
+      "layer": "door",
+      "cx": 23.1,
+      "cy": 64.15,
+      "w": 4.6,
+      "h": 1.3,
+      "rotDeg": 0.0
+    },
+    {
+      "url": "/assets/walls/wall_m11_school_office_wall.png",
+      "layer": "prop",
+      "cx": 31.4,
+      "cy": 64.15,
+      "w": 12.0,
+      "h": 1.3,
+      "rotDeg": 0.0
+    },
+    {
+      "url": "/assets/walls/wall_m11_school_office_wall.png",
+      "layer": "prop",
+      "cx": 19.9,
+      "cy": 88.25,
+      "w": 35.0,
+      "h": 1.3,
+      "rotDeg": 0.0
+    },
+    {
+      "url": "/assets/walls/wall_m11_school_office_wall.png",
+      "layer": "prop",
+      "cx": 1.75,
+      "cy": 76.2,
+      "w": 22.8,
+      "h": 1.3,
+      "rotDeg": 90.0
+    },
+    {
+      "url": "/assets/walls/wall_m11_school_office_wall.png",
+      "layer": "prop",
+      "cx": 38.05,
+      "cy": 69.5,
+      "w": 9.4,
+      "h": 1.3,
+      "rotDeg": 90.0
+    },
+    {
+      "url": "/assets/walls/wall_m11_school_office_wall.png",
+      "layer": "prop",
+      "cx": 38.05,
+      "cy": 83.2,
+      "w": 8.8,
+      "h": 1.3,
+      "rotDeg": 90.0
+    },
+    {
+      "url": "/assets/walls/wall_corner_m11_school_office_wall.png",
+      "layer": "prop",
+      "cx": 51.95,
+      "cy": 64.15,
+      "w": 1.3,
+      "h": 1.3,
+      "rotDeg": 0.0
+    },
+    {
+      "url": "/assets/walls/wall_corner_m11_school_office_wall.png",
+      "layer": "prop",
+      "cx": 88.25,
+      "cy": 64.15,
+      "w": 1.3,
+      "h": 1.3,
+      "rotDeg": 90.0
+    },
+    {
+      "url": "/assets/walls/wall_corner_m11_school_office_wall.png",
+      "layer": "prop",
+      "cx": 88.25,
+      "cy": 88.25,
+      "w": 1.3,
+      "h": 1.3,
+      "rotDeg": 180.0
+    },
+    {
+      "url": "/assets/walls/wall_corner_m11_school_office_wall.png",
+      "layer": "prop",
+      "cx": 51.95,
+      "cy": 88.25,
+      "w": 1.3,
+      "h": 1.3,
+      "rotDeg": 270.0
+    },
+    {
+      "url": "/assets/walls/wall_m11_school_office_wall.png",
+      "layer": "prop",
+      "cx": 58.8,
+      "cy": 64.15,
+      "w": 12.4,
+      "h": 1.3,
+      "rotDeg": 0.0
+    },
+    {
+      "url": "/assets/devices/door_m11_office_door_closed.png",
+      "layer": "door",
+      "cx": 67.3,
+      "cy": 64.15,
+      "w": 4.6,
+      "h": 1.3,
+      "rotDeg": 0.0
+    },
+    {
+      "url": "/assets/walls/wall_m11_school_office_wall.png",
+      "layer": "prop",
+      "cx": 78.6,
+      "cy": 64.15,
+      "w": 18.0,
+      "h": 1.3,
+      "rotDeg": 0.0
+    },
+    {
+      "url": "/assets/walls/wall_m11_school_office_wall.png",
+      "layer": "prop",
+      "cx": 70.1,
+      "cy": 88.25,
+      "w": 35.0,
+      "h": 1.3,
+      "rotDeg": 0.0
+    },
+    {
+      "url": "/assets/walls/wall_m11_school_office_wall.png",
+      "layer": "prop",
+      "cx": 51.95,
+      "cy": 69.5,
+      "w": 9.4,
+      "h": 1.3,
+      "rotDeg": 90.0
+    },
+    {
+      "url": "/assets/walls/wall_m11_school_office_wall.png",
+      "layer": "prop",
+      "cx": 51.95,
+      "cy": 83.2,
+      "w": 8.8,
+      "h": 1.3,
+      "rotDeg": 90.0
+    },
+    {
+      "url": "/assets/walls/wall_m11_school_office_wall.png",
+      "layer": "prop",
+      "cx": 88.25,
+      "cy": 76.2,
+      "w": 22.8,
+      "h": 1.3,
+      "rotDeg": 90.0
+    },
+    {
+      "url": "/assets/devices/landmark_m11_principal_desk.png",
+      "layer": "prop",
+      "cx": 45.0,
+      "cy": 35.8,
+      "w": 9.6,
+      "h": 3.6,
+      "rotDeg": 0.0
+    },
+    {
+      "url": "/assets/props/prop_m11_leather_sofa_cover.png",
+      "layer": "prop",
+      "cx": 38.8,
+      "cy": 47.0,
+      "w": 4.6,
+      "h": 2.2,
+      "rotDeg": 90.0
+    },
+    {
+      "url": "/assets/props/prop_m11_leather_sofa_cover.png",
+      "layer": "prop",
+      "cx": 51.2,
+      "cy": 47.0,
+      "w": 4.6,
+      "h": 2.2,
+      "rotDeg": 270.0
+    },
+    {
+      "url": "/assets/props/prop_m11_coffee_table.png",
+      "layer": "prop",
+      "cx": 45.0,
+      "cy": 47.0,
+      "w": 4.0,
+      "h": 2.4,
+      "rotDeg": 0.0
+    },
+    {
+      "url": "/assets/props/prop_m11_briefing_table.png",
+      "layer": "prop",
+      "cx": 19.5,
+      "cy": 11.2,
+      "w": 11.2,
+      "h": 5.4,
+      "rotDeg": 0.0
+    },
+    {
+      "url": "/assets/props/prop_m11_wooden_crates_stack.png",
+      "layer": "prop",
+      "cx": 8.0,
+      "cy": 20.5,
+      "w": 4.2,
+      "h": 3.2,
+      "rotDeg": 0.0
+    },
+    {
+      "url": "/assets/props/prop_m11_guild_anvil_pad.png",
+      "layer": "prop",
+      "cx": 63.5,
+      "cy": 13.0,
+      "w": 4.2,
+      "h": 4.2,
+      "rotDeg": 0.0
+    },
+    {
+      "url": "/assets/props/prop_m11_guild_anvil_pad.png",
+      "layer": "prop",
+      "cx": 76.5,
+      "cy": 13.0,
+      "w": 4.2,
+      "h": 4.2,
+      "rotDeg": 0.0
+    },
+    {
+      "url": "/assets/props/prop_m11_wooden_crates_stack.png",
+      "layer": "prop",
+      "cx": 83.2,
+      "cy": 20.0,
+      "w": 4.2,
+      "h": 3.2,
+      "rotDeg": 90.0
+    },
+    {
+      "url": "/assets/props/prop_m11_wooden_crates_stack.png",
+      "layer": "prop",
+      "cx": 10.5,
+      "cy": 75.5,
+      "w": 4.2,
+      "h": 3.2,
+      "rotDeg": 0.0
+    },
+    {
+      "url": "/assets/props/prop_m11_wooden_crates_stack.png",
+      "layer": "prop",
+      "cx": 27.5,
+      "cy": 78.5,
+      "w": 4.2,
+      "h": 3.2,
+      "rotDeg": 0.0
+    },
+    {
+      "url": "/assets/props/prop_m11_tactical_map_table.png",
+      "layer": "prop",
+      "cx": 69.5,
+      "cy": 76.0,
+      "w": 10.6,
+      "h": 6.8,
+      "rotDeg": 354.0
+    },
+    {
+      "url": "/assets/props/prop_m11_wooden_crates_stack.png",
+      "layer": "prop",
+      "cx": 82.0,
+      "cy": 69.5,
+      "w": 4.2,
+      "h": 3.2,
+      "rotDeg": 0.0
+    },
+    {
+      "url": "/assets/props/prop_m11_wooden_crates_stack.png",
+      "layer": "prop",
+      "cx": 83.5,
+      "cy": 57.5,
+      "w": 4.2,
+      "h": 3.2,
+      "rotDeg": 0.0
+    },
+    {
+      "url": "/assets/props/prop_m11_blackout_curtain_alcove.png",
+      "layer": "prop",
+      "cx": 14.5,
+      "cy": 28.4,
+      "w": 5.6,
+      "h": 1.8,
+      "rotDeg": 0.0
+    },
+    {
+      "url": "/assets/props/prop_m11_blackout_curtain_alcove.png",
+      "layer": "prop",
+      "cx": 14.5,
+      "cy": 61.6,
+      "w": 5.6,
+      "h": 1.8,
+      "rotDeg": 0.0
+    },
+    {
+      "url": "/assets/props/prop_m11_blackout_curtain_alcove.png",
+      "layer": "prop",
+      "cx": 76.5,
+      "cy": 28.4,
+      "w": 5.6,
+      "h": 1.8,
+      "rotDeg": 0.0
+    },
+    {
+      "url": "/assets/walls/wall_m11_school_office_wall.png",
+      "layer": "prop",
+      "cx": 0.65,
+      "cy": 31.3,
+      "w": 9.6,
+      "h": 1.3,
+      "rotDeg": 90.0
+    },
+    {
+      "url": "/assets/walls/wall_m11_school_office_wall.png",
+      "layer": "prop",
+      "cx": 0.65,
+      "cy": 58.6,
+      "w": 9.6,
+      "h": 1.3,
+      "rotDeg": 90.0
+    },
+    {
+      "url": "/assets/walls/wall_m11_school_office_wall.png",
+      "layer": "prop",
+      "cx": 89.35,
+      "cy": 31.3,
+      "w": 9.6,
+      "h": 1.3,
+      "rotDeg": 90.0
+    },
+    {
+      "url": "/assets/walls/wall_m11_school_office_wall.png",
+      "layer": "prop",
+      "cx": 89.35,
+      "cy": 58.6,
+      "w": 9.6,
+      "h": 1.3,
+      "rotDeg": 90.0
+    },
+    {
+      "url": "/assets/walls/wall_corner_m11_school_office_wall.png",
+      "layer": "prop",
+      "cx": 0.65,
+      "cy": 36.1,
+      "w": 1.3,
+      "h": 1.3,
+      "rotDeg": 0.0
+    },
+    {
+      "url": "/assets/walls/wall_corner_m11_school_office_wall.png",
+      "layer": "prop",
+      "cx": 0.65,
+      "cy": 53.8,
+      "w": 1.3,
+      "h": 1.3,
+      "rotDeg": 0.0
+    },
+    {
+      "url": "/assets/walls/wall_corner_m11_school_office_wall.png",
+      "layer": "prop",
+      "cx": 89.35,
+      "cy": 36.1,
+      "w": 1.3,
+      "h": 1.3,
+      "rotDeg": 0.0
+    },
+    {
+      "url": "/assets/walls/wall_corner_m11_school_office_wall.png",
+      "layer": "prop",
+      "cx": 89.35,
+      "cy": 53.8,
+      "w": 1.3,
+      "h": 1.3,
+      "rotDeg": 0.0
+    },
+    {
+      "url": "/assets/devices/landmark_m11_meal_ticket_machine.png",
+      "layer": "prop",
+      "cx": 6.86,
+      "cy": 30.23,
+      "w": 4.0,
+      "h": 4.0,
+      "rotDeg": 0.0
+    },
+    {
+      "url": "/assets/devices/prop_m11_booby_trap_plate.png",
+      "layer": "prop",
+      "cx": 24.8,
+      "cy": 44.7,
+      "w": 2.6,
+      "h": 2.6,
+      "rotDeg": 0.0
+    },
+    {
+      "url": "/assets/devices/prop_m11_booby_trap_plate.png",
+      "layer": "prop",
+      "cx": 65.2,
+      "cy": 44.7,
+      "w": 2.6,
+      "h": 2.6,
+      "rotDeg": 0.0
+    },
+    {
+      "url": "/assets/devices/prop_m11_booby_trap_plate.png",
+      "layer": "prop",
+      "cx": 45.0,
+      "cy": 25.0,
+      "w": 2.6,
+      "h": 2.6,
+      "rotDeg": 0.0
+    },
+    {
+      "url": "/assets/devices/prop_m11_booby_trap_plate.png",
+      "layer": "prop",
+      "cx": 45.0,
+      "cy": 63.0,
+      "w": 2.6,
+      "h": 2.6,
+      "rotDeg": 0.0
+    }
+  ]
+}

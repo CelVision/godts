@@ -1,0 +1,25 @@
+{
+  "atomId": "prop.m14.bike_rack",
+  "name": "自行车停放棚",
+  "category": "cover",
+  "worldW": 9.8,
+  "worldH": 5.0,
+  "visual": {
+    "asset": "/assets/props/prop_m14_bicycle_rack_cover.png",
+    "layer": "L2",
+    "pxPerM": 64
+  },
+  "physics": {
+    "shape": "rect",
+    "heightClass": "low",
+    "blocksMove": true,
+    "blocksBullets": false,
+    "blocksBlast": false,
+    "w": 8.4,
+    "h": 3.8
+  },
+  "lighting": {
+    "blocksVision": false,
+    "castsShadow": false
+  }
+}

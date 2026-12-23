@@ -1,0 +1,19 @@
+{
+  "atomId": "tile.m21.pilot_dorm_wood",
+  "name": "飞行员宿舍木地板",
+  "category": "tile",
+  "worldW": 2.4,
+  "worldH": 2.4,
+  "visual": {
+    "asset": "/assets/tiles/floor_m21_pilot_dorm_wood.png",
+    "layer": "L0",
+    "pxPerM": 32
+  },
+  "physics": {
+    "shape": "none"
+  },
+  "lighting": {
+    "blocksVision": false,
+    "castsShadow": false
+  }
+}

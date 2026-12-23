@@ -1,0 +1,25 @@
+{
+  "atomId": "prop.m04.spire",
+  "name": "对称体穹顶尖塔",
+  "category": "cover",
+  "worldW": 5.8,
+  "worldH": 5.8,
+  "visual": {
+    "asset": "/assets/devices/prop_m04_symmetriad_spire.png",
+    "layer": "L2",
+    "pxPerM": 64
+  },
+  "physics": {
+    "shape": "rect",
+    "heightClass": "high",
+    "blocksMove": true,
+    "blocksBullets": true,
+    "blocksBlast": true,
+    "w": 4.2,
+    "h": 4.2
+  },
+  "lighting": {
+    "blocksVision": true,
+    "castsShadow": true
+  }
+}

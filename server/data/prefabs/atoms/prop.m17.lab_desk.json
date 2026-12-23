@@ -1,0 +1,25 @@
+{
+  "atomId": "prop.m17.lab_desk",
+  "name": "超能力分析台",
+  "category": "furniture",
+  "worldW": 6.4,
+  "worldH": 4.2,
+  "visual": {
+    "asset": "/assets/props/prop_m17_lab_workstation.png",
+    "layer": "L2",
+    "pxPerM": 64
+  },
+  "physics": {
+    "shape": "rect",
+    "heightClass": "low",
+    "blocksMove": true,
+    "blocksBullets": false,
+    "blocksBlast": false,
+    "w": 5.4,
+    "h": 3.2
+  },
+  "lighting": {
+    "blocksVision": false,
+    "castsShadow": false
+  }
+}

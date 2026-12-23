@@ -1,0 +1,15 @@
+{
+  "buildingId": "bld.m19.outer_shell",
+  "name": "精灵中心外围墙体",
+  "worldW": 90.0,
+  "worldH": 90.0,
+  "rooms": [
+    {
+      "id": "main",
+      "roomId": "room.m19.outer_shell",
+      "x": 0.0,
+      "y": 0.0,
+      "rotDeg": 0
+    }
+  ]
+}

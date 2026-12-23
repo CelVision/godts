@@ -1,0 +1,69 @@
+{
+  "roomId": "room.m08.main_hall_main",
+  "name": "白穗主拜殿",
+  "gridW": 28.0,
+  "gridH": 20.0,
+  "parts": [
+    {
+      "id": "c_nw",
+      "atomId": "wall.m08.rect_corner",
+      "x": 0.7,
+      "y": 0.7,
+      "rotDeg": 0
+    },
+    {
+      "id": "c_ne",
+      "atomId": "wall.m08.rect_corner",
+      "x": 27.3,
+      "y": 0.7,
+      "rotDeg": 90
+    },
+    {
+      "id": "c_se",
+      "atomId": "wall.m08.rect_corner",
+      "x": 27.3,
+      "y": 19.3,
+      "rotDeg": 180
+    },
+    {
+      "id": "c_sw",
+      "atomId": "wall.m08.rect_corner",
+      "x": 0.7,
+      "y": 19.3,
+      "rotDeg": 270
+    },
+    {
+      "id": "w_n",
+      "atomId": "wall.m08.seg_2520",
+      "x": 14.0,
+      "y": 0.7,
+      "rotDeg": 0
+    },
+    {
+      "id": "w_w",
+      "atomId": "wall.m08.seg_1720",
+      "x": 0.7,
+      "y": 10.0,
+      "rotDeg": 90
+    },
+    {
+      "id": "w_e",
+      "atomId": "wall.m08.seg_1720",
+      "x": 27.3,
+      "y": 10.0,
+      "rotDeg": 90
+    }
+  ],
+  "interiorZone": {
+    "id": "inside",
+    "shape": "rect",
+    "x": 1.4,
+    "y": 1.4,
+    "w": 25.2,
+    "h": 17.2,
+    "tags": [
+      "indoor_shelter",
+      "full_lit_interior"
+    ]
+  }
+}

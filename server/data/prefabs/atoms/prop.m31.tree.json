@@ -1,0 +1,19 @@
+{
+  "atomId": "prop.m31.tree",
+  "name": "院落樟树冠",
+  "category": "tree",
+  "worldW": 8.4,
+  "worldH": 8.4,
+  "visual": {
+    "asset": "/assets/props/prop_m31_institute_corner_tree.png",
+    "layer": "L4",
+    "pxPerM": 64
+  },
+  "physics": {
+    "shape": "none"
+  },
+  "lighting": {
+    "blocksVision": false,
+    "castsShadow": false
+  }
+}

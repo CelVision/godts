@@ -1,0 +1,90 @@
+{
+  "roomId": "room.m21.nw_bunker_main",
+  "name": "西北地下入口堡",
+  "gridW": 13.5,
+  "gridH": 13.5,
+  "parts": [
+    {
+      "id": "c_nw",
+      "atomId": "wall.m21.corner_115",
+      "x": 0.575,
+      "y": 0.575,
+      "rotDeg": 0
+    },
+    {
+      "id": "c_ne",
+      "atomId": "wall.m21.corner_115",
+      "x": 12.925,
+      "y": 0.575,
+      "rotDeg": 90
+    },
+    {
+      "id": "c_se",
+      "atomId": "wall.m21.corner_115",
+      "x": 12.925,
+      "y": 12.925,
+      "rotDeg": 180
+    },
+    {
+      "id": "c_sw",
+      "atomId": "wall.m21.corner_115",
+      "x": 0.575,
+      "y": 12.925,
+      "rotDeg": 270
+    },
+    {
+      "id": "w_n_0",
+      "atomId": "wall.m21.seg_1120",
+      "x": 6.75,
+      "y": 0.575,
+      "rotDeg": 0
+    },
+    {
+      "id": "w_s_0",
+      "atomId": "wall.m21.seg_386",
+      "x": 3.08,
+      "y": 12.925,
+      "rotDeg": 0
+    },
+    {
+      "id": "door_s_1",
+      "atomId": "device.m21.blast_door_lg",
+      "x": 6.75,
+      "y": 12.925,
+      "rotDeg": 0
+    },
+    {
+      "id": "w_s_2",
+      "atomId": "wall.m21.seg_386",
+      "x": 10.42,
+      "y": 12.925,
+      "rotDeg": 0
+    },
+    {
+      "id": "w_w_0",
+      "atomId": "wall.m21.seg_1120",
+      "x": 0.575,
+      "y": 6.75,
+      "rotDeg": 90
+    },
+    {
+      "id": "w_e_0",
+      "atomId": "wall.m21.seg_1120",
+      "x": 12.925,
+      "y": 6.75,
+      "rotDeg": 90
+    }
+  ],
+  "interiorZone": {
+    "id": "inside",
+    "shape": "rect",
+    "x": 1.15,
+    "y": 1.15,
+    "w": 11.2,
+    "h": 11.2,
+    "tags": [
+      "indoor_shelter",
+      "full_lit_interior"
+    ]
+  }
+}

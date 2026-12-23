@@ -1,0 +1,122 @@
+{
+  "roomId": "room.m21.north_barracks_v2_main",
+  "name": "北翼兵营主室",
+  "gridW": 24.36,
+  "gridH": 15.08,
+  "parts": [
+    {
+      "id": "w_00",
+      "atomId": "wall.m21s.seg_1636",
+      "x": 8.758,
+      "y": 0.58,
+      "rotDeg": 0.0
+    },
+    {
+      "id": "w_01",
+      "atomId": "wall.m21s.seg_336",
+      "x": 22.098,
+      "y": 0.58,
+      "rotDeg": 0.0
+    },
+    {
+      "id": "w_02",
+      "atomId": "wall.m21s.seg_870",
+      "x": 23.78,
+      "y": 4.93,
+      "rotDeg": 90.0
+    },
+    {
+      "id": "w_03",
+      "atomId": "wall.m21s.seg_738",
+      "x": 21.17,
+      "y": 11.89,
+      "rotDeg": 135.0
+    },
+    {
+      "id": "w_04",
+      "atomId": "wall.m21s.seg_1049",
+      "x": 13.317,
+      "y": 14.5,
+      "rotDeg": 180.0
+    },
+    {
+      "id": "w_05",
+      "atomId": "wall.m21s.seg_401",
+      "x": 2.587,
+      "y": 14.5,
+      "rotDeg": 180.0
+    },
+    {
+      "id": "w_06",
+      "atomId": "wall.m21s.seg_1392",
+      "x": 0.58,
+      "y": 7.54,
+      "rotDeg": -90.0
+    },
+    {
+      "id": "w_07",
+      "atomId": "wall.m21s.seg_522",
+      "x": 12.76,
+      "y": 3.19,
+      "rotDeg": 90.0
+    },
+    {
+      "id": "w_08",
+      "atomId": "wall.m21s.seg_522",
+      "x": 12.76,
+      "y": 11.89,
+      "rotDeg": 90.0
+    },
+    {
+      "id": "door_ne",
+      "atomId": "device.m21.blast_door_lg",
+      "x": 18.676,
+      "y": 0.58,
+      "rotDeg": 0.0
+    },
+    {
+      "id": "door_s",
+      "atomId": "device.m21.blast_door_lg",
+      "x": 6.334,
+      "y": 14.5,
+      "rotDeg": 180.0
+    },
+    {
+      "id": "door_mid",
+      "atomId": "device.m21.blast_door_lg",
+      "x": 12.76,
+      "y": 7.54,
+      "rotDeg": 90.0
+    }
+  ],
+  "interiorZone": {
+    "id": "inside",
+    "shape": "polygon",
+    "points": [
+      {
+        "x": 0.58,
+        "y": 0.58
+      },
+      {
+        "x": 23.78,
+        "y": 0.58
+      },
+      {
+        "x": 23.78,
+        "y": 9.28
+      },
+      {
+        "x": 18.56,
+        "y": 14.5
+      },
+      {
+        "x": 0.58,
+        "y": 14.5
+      }
+    ],
+    "tags": [
+      "indoor_shelter",
+      "full_lit_interior"
+    ]
+  }
+}

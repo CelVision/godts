@@ -1,0 +1,312 @@
+{
+  "templateId": "m01_terminus",
+  "slotId": 1,
+  "items": [
+    {
+      "url": "/assets/tiles/floor_m01_corner_lab.png",
+      "layer": "floor",
+      "cx": 16.0,
+      "cy": 15.0,
+      "w": 20.0,
+      "h": 18.0,
+      "rotDeg": 0.0
+    },
+    {
+      "url": "/assets/tiles/floor_m01_corner_lab.png",
+      "layer": "floor",
+      "cx": 16.0,
+      "cy": 75.0,
+      "w": 20.0,
+      "h": 18.0,
+      "rotDeg": 270.0
+    },
+    {
+      "url": "/assets/tiles/scenery_m01_alloy_plaza_pad.png",
+      "layer": "floor",
+      "cx": 45.0,
+      "cy": 45.0,
+      "w": 26.0,
+      "h": 26.0,
+      "rotDeg": 0.0
+    },
+    {
+      "url": "/assets/tiles/floor_patch_m01_grating_substation_edged.png",
+      "layer": "floor",
+      "cx": 74.4,
+      "cy": 14.2,
+      "w": 14.4,
+      "h": 12.0,
+      "rotDeg": 0.0
+    },
+    {
+      "url": "/assets/tiles/scenery_m01_metal_bridge_deck.png",
+      "layer": "floor",
+      "cx": 30.0,
+      "cy": 30.0,
+      "w": 20.0,
+      "h": 5.7,
+      "rotDeg": 45.0
+    },
+    {
+      "url": "/assets/tiles/scenery_m01_metal_bridge_deck.png",
+      "layer": "floor",
+      "cx": 60.0,
+      "cy": 30.0,
+      "w": 20.0,
+      "h": 5.7,
+      "rotDeg": 315.0
+    },
+    {
+      "url": "/assets/tiles/scenery_m01_metal_bridge_deck.png",
+      "layer": "floor",
+      "cx": 30.0,
+      "cy": 60.0,
+      "w": 20.0,
+      "h": 5.7,
+      "rotDeg": 315.0
+    },
+    {
+      "url": "/assets/tiles/scenery_m01_metal_bridge_deck.png",
+      "layer": "floor",
+      "cx": 60.0,
+      "cy": 60.0,
+      "w": 20.0,
+      "h": 5.7,
+      "rotDeg": 45.0
+    },
+    {
+      "url": "/assets/building_skins/bld_m01_corner_lab.png",
+      "layer": "prop",
+      "cx": 16.0,
+      "cy": 15.0,
+      "w": 20.0,
+      "h": 18.0,
+      "rotDeg": 0.0
+    },
+    {
+      "url": "/assets/devices/door_m01_airlock_closed.png",
+      "layer": "door",
+      "cx": 22.4,
+      "cy": 20.4,
+      "w": 3.2,
+      "h": 1.2,
+      "rotDeg": 135.0
+    },
+    {
+      "url": "/assets/walls/wall_corner_m01_foundation_hull.png",
+      "layer": "prop",
+      "cx": 66.6,
+      "cy": 7.6,
+      "w": 1.2,
+      "h": 1.2,
+      "rotDeg": 0.0
+    },
+    {
+      "url": "/assets/walls/wall_corner_m01_foundation_hull.png",
+      "layer": "prop",
+      "cx": 82.2,
+      "cy": 7.6,
+      "w": 1.2,
+      "h": 1.2,
+      "rotDeg": 90.0
+    },
+    {
+      "url": "/assets/walls/wall_corner_m01_foundation_hull.png",
+      "layer": "prop",
+      "cx": 82.2,
+      "cy": 20.8,
+      "w": 1.2,
+      "h": 1.2,
+      "rotDeg": 180.0
+    },
+    {
+      "url": "/assets/walls/wall_corner_m01_foundation_hull.png",
+      "layer": "prop",
+      "cx": 66.6,
+      "cy": 20.8,
+      "w": 1.2,
+      "h": 1.2,
+      "rotDeg": 270.0
+    },
+    {
+      "url": "/assets/walls/wall_m01_foundation_hull.png",
+      "layer": "prop",
+      "cx": 74.4,
+      "cy": 7.6,
+      "w": 14.4,
+      "h": 1.2,
+      "rotDeg": 0.0
+    },
+    {
+      "url": "/assets/walls/wall_m01_foundation_hull.png",
+      "layer": "prop",
+      "cx": 70.0,
+      "cy": 20.8,
+      "w": 5.6,
+      "h": 1.2,
+      "rotDeg": 0.0
+    },
+    {
+      "url": "/assets/walls/wall_m01_foundation_hull.png",
+      "layer": "prop",
+      "cx": 78.8,
+      "cy": 20.8,
+      "w": 5.6,
+      "h": 1.2,
+      "rotDeg": 0.0
+    },
+    {
+      "url": "/assets/devices/door_m01_airlock_closed.png",
+      "layer": "door",
+      "cx": 74.4,
+      "cy": 20.8,
+      "w": 3.2,
+      "h": 1.2,
+      "rotDeg": 0.0
+    },
+    {
+      "url": "/assets/walls/wall_m01_foundation_hull.png",
+      "layer": "prop",
+      "cx": 66.6,
+      "cy": 14.2,
+      "w": 12.0,
+      "h": 1.2,
+      "rotDeg": 90.0
+    },
+    {
+      "url": "/assets/walls/wall_m01_foundation_hull.png",
+      "layer": "prop",
+      "cx": 82.2,
+      "cy": 14.2,
+      "w": 12.0,
+      "h": 1.2,
+      "rotDeg": 90.0
+    },
+    {
+      "url": "/assets/building_skins/bld_m01_corner_lab.png",
+      "layer": "prop",
+      "cx": 16.0,
+      "cy": 75.0,
+      "w": 20.0,
+      "h": 18.0,
+      "rotDeg": 270.0
+    },
+    {
+      "url": "/assets/devices/door_m01_airlock_closed.png",
+      "layer": "door",
+      "cx": 21.4,
+      "cy": 68.6,
+      "w": 3.2,
+      "h": 1.2,
+      "rotDeg": 45.0
+    },
+    {
+      "url": "/assets/building_skins/bld_m01_se_ruin_outpost.png",
+      "layer": "prop",
+      "cx": 74.0,
+      "cy": 75.0,
+      "w": 20.0,
+      "h": 18.0,
+      "rotDeg": 0.0
+    },
+    {
+      "url": "/assets/devices/landmark_m01_amplification_core.png",
+      "layer": "prop",
+      "cx": 45.0,
+      "cy": 45.0,
+      "w": 20.0,
+      "h": 20.0,
+      "rotDeg": 0.0
+    },
+    {
+      "url": "/assets/devices/prop_m01_pulse_pylon.png",
+      "layer": "prop",
+      "cx": 32.1,
+      "cy": 44.9,
+      "w": 2.8,
+      "h": 2.8,
+      "rotDeg": 0.0
+    },
+    {
+      "url": "/assets/devices/prop_m01_pulse_pylon.png",
+      "layer": "prop",
+      "cx": 57.9,
+      "cy": 44.9,
+      "w": 2.8,
+      "h": 2.8,
+      "rotDeg": 0.0
+    },
+    {
+      "url": "/assets/props/prop_m01_basalt_ridge_cover_v1.png",
+      "layer": "prop",
+      "cx": 45.0,
+      "cy": 24.5,
+      "w": 6.4,
+      "h": 3.2,
+      "rotDeg": 0.0
+    },
+    {
+      "url": "/assets/props/prop_m01_basalt_ridge_cover_v1.png",
+      "layer": "prop",
+      "cx": 45.0,
+      "cy": 65.5,
+      "w": 6.4,
+      "h": 3.2,
+      "rotDeg": 0.0
+    },
+    {
+      "url": "/assets/props/prop_m01_alien_scrub_bush_v1.png",
+      "layer": "bush",
+      "cx": 32.5,
+      "cy": 11.5,
+      "w": 5.0,
+      "h": 4.4,
+      "rotDeg": 0.0
+    },
+    {
+      "url": "/assets/props/prop_m01_alien_scrub_bush_v2.png",
+      "layer": "bush",
+      "cx": 57.5,
+      "cy": 11.5,
+      "w": 5.0,
+      "h": 4.4,
+      "rotDeg": 0.0
+    },
+    {
+      "url": "/assets/props/prop_m01_alien_scrub_bush_v3.png",
+      "layer": "bush",
+      "cx": 11.0,
+      "cy": 36.0,
+      "w": 5.0,
+      "h": 4.4,
+      "rotDeg": 0.0
+    },
+    {
+      "url": "/assets/props/prop_m01_alien_scrub_bush_v1.png",
+      "layer": "bush",
+      "cx": 79.0,
+      "cy": 36.0,
+      "w": 5.0,
+      "h": 4.4,
+      "rotDeg": 0.0
+    },
+    {
+      "url": "/assets/props/prop_m01_alien_scrub_bush_v2.png",
+      "layer": "bush",
+      "cx": 11.0,
+      "cy": 54.0,
+      "w": 5.0,
+      "h": 4.4,
+      "rotDeg": 0.0
+    },
+    {
+      "url": "/assets/props/prop_m01_alien_scrub_bush_v3.png",
+      "layer": "bush",
+      "cx": 79.0,
+      "cy": 54.0,
+      "w": 5.0,
+      "h": 4.4,
+      "rotDeg": 0.0
+    }
+  ]
+}

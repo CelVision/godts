@@ -1,0 +1,30 @@
+{
+  "atomId": "wall.m18.seg_1315",
+  "name": "m18墙段(13.15m)",
+  "category": "wall",
+  "worldW": 13.152,
+  "worldH": 1.3,
+  "visual": {
+    "asset": "/assets/walls/wall_m18_showa_storefront_wall.png",
+    "layer": "L2",
+    "pxPerM": 64
+  },
+  "physics": {
+    "shape": "rect",
+    "heightClass": "high",
+    "blocksMove": true,
+    "blocksBullets": true,
+    "blocksBlast": true,
+    "w": 13.152,
+    "h": 1.3
+  },
+  "lighting": {
+    "blocksVision": true,
+    "castsShadow": true,
+    "opacity": 1.0
+  },
+  "zones": [
+    "no_loot_spawn",
+    "no_trap_spawn"
+  ]
+}

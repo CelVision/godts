@@ -1,0 +1,30 @@
+{
+  "atomId": "wall.m12.seg_1160",
+  "name": "m12墙段(11.60m)",
+  "category": "wall",
+  "worldW": 11.6,
+  "worldH": 1.1,
+  "visual": {
+    "asset": "/assets/walls/wall_m12_coastal_house_240cm.png",
+    "layer": "L2",
+    "pxPerM": 64
+  },
+  "physics": {
+    "shape": "rect",
+    "heightClass": "high",
+    "blocksMove": true,
+    "blocksBullets": true,
+    "blocksBlast": true,
+    "w": 11.6,
+    "h": 1.1
+  },
+  "lighting": {
+    "blocksVision": true,
+    "castsShadow": true,
+    "opacity": 1.0
+  },
+  "zones": [
+    "no_loot_spawn",
+    "no_trap_spawn"
+  ]
+}

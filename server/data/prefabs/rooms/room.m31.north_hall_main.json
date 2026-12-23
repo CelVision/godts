@@ -1,0 +1,104 @@
+{
+  "roomId": "room.m31.north_hall_main",
+  "name": "北馆测音大厅主室",
+  "gridW": 63.2,
+  "gridH": 18.3,
+  "parts": [
+    {
+      "id": "w_00",
+      "atomId": "wall.m31.seg_2720x300",
+      "x": 13.6,
+      "y": 1.5,
+      "rotDeg": 0.0
+    },
+    {
+      "id": "w_01",
+      "atomId": "wall.m31.seg_2720x300",
+      "x": 49.6,
+      "y": 1.5,
+      "rotDeg": 0.0
+    },
+    {
+      "id": "w_02",
+      "atomId": "wall.m31.seg_2720x300",
+      "x": 13.6,
+      "y": 16.8,
+      "rotDeg": 0.0
+    },
+    {
+      "id": "w_03",
+      "atomId": "wall.m31.seg_2720x300",
+      "x": 49.6,
+      "y": 16.8,
+      "rotDeg": 0.0
+    },
+    {
+      "id": "w_04",
+      "atomId": "wall.m31.seg_1230x300",
+      "x": 1.5,
+      "y": 9.15,
+      "rotDeg": 90.0
+    },
+    {
+      "id": "w_05",
+      "atomId": "wall.m31.seg_1230x300",
+      "x": 61.7,
+      "y": 9.15,
+      "rotDeg": 90.0
+    },
+    {
+      "id": "w_06",
+      "atomId": "wall.m31.seg_420x190",
+      "x": 20.45,
+      "y": 5.1,
+      "rotDeg": 90.0
+    },
+    {
+      "id": "w_07",
+      "atomId": "wall.m31.seg_300x190",
+      "x": 20.45,
+      "y": 13.8,
+      "rotDeg": 90.0
+    },
+    {
+      "id": "w_08",
+      "atomId": "wall.m31.seg_420x190",
+      "x": 42.75,
+      "y": 5.1,
+      "rotDeg": 90.0
+    },
+    {
+      "id": "w_09",
+      "atomId": "wall.m31.seg_300x190",
+      "x": 42.75,
+      "y": 13.8,
+      "rotDeg": 90.0
+    }
+  ],
+  "interiorZone": {
+    "id": "inside",
+    "shape": "polygon",
+    "points": [
+      {
+        "x": 1.5,
+        "y": 1.5
+      },
+      {
+        "x": 61.7,
+        "y": 1.5
+      },
+      {
+        "x": 61.7,
+        "y": 16.8
+      },
+      {
+        "x": 1.5,
+        "y": 16.8
+      }
+    ],
+    "tags": [
+      "no_trap_spawn",
+      "indoor_shelter"
+    ]
+  }
+}

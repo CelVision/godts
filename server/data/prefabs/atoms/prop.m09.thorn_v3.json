@@ -1,0 +1,19 @@
+{
+  "atomId": "prop.m09.thorn_v3",
+  "name": "荆棘丛3",
+  "category": "tree",
+  "worldW": 5.4,
+  "worldH": 4.8,
+  "visual": {
+    "asset": "/assets/props/prop_m09_thorn_grave_bush_v3.png",
+    "layer": "L3",
+    "pxPerM": 64
+  },
+  "physics": {
+    "shape": "none"
+  },
+  "lighting": {
+    "blocksVision": false,
+    "castsShadow": false
+  }
+}

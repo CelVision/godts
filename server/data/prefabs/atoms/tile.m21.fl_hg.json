@@ -1,0 +1,19 @@
+{
+  "atomId": "tile.m21.fl_hg",
+  "name": "斜角机库地板",
+  "category": "tile",
+  "worldW": 19.72,
+  "worldH": 19.72,
+  "visual": {
+    "asset": "/assets/tiles/floor_m21_ne_hangar.png",
+    "layer": "L0",
+    "pxPerM": 32
+  },
+  "physics": {
+    "shape": "none"
+  },
+  "lighting": {
+    "blocksVision": false,
+    "castsShadow": false
+  }
+}

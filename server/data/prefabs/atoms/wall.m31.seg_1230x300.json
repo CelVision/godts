@@ -1,0 +1,30 @@
+{
+  "atomId": "wall.m31.seg_1230x300",
+  "name": "m31墙段(12.30x3.00m)",
+  "category": "wall",
+  "worldW": 12.3,
+  "worldH": 3.0,
+  "visual": {
+    "asset": "/assets/walls/wall_m31_wadamachi_white_wall.png",
+    "layer": "L2",
+    "pxPerM": 64
+  },
+  "physics": {
+    "shape": "rect",
+    "heightClass": "high",
+    "blocksMove": true,
+    "blocksBullets": true,
+    "blocksBlast": true,
+    "w": 12.3,
+    "h": 3.0
+  },
+  "lighting": {
+    "blocksVision": true,
+    "castsShadow": true,
+    "opacity": 1.0
+  },
+  "zones": [
+    "no_loot_spawn",
+    "no_trap_spawn"
+  ]
+}

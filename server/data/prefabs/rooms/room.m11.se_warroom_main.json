@@ -1,0 +1,107 @@
+{
+  "roomId": "room.m11.se_warroom_main",
+  "name": "东南指挥作战室",
+  "gridW": 37.6,
+  "gridH": 25.4,
+  "parts": [
+    {
+      "id": "c_nw",
+      "atomId": "wall.m11.rect_corner",
+      "x": 0.65,
+      "y": 0.65,
+      "rotDeg": 0
+    },
+    {
+      "id": "c_ne",
+      "atomId": "wall.m11.rect_corner",
+      "x": 36.95,
+      "y": 0.65,
+      "rotDeg": 90
+    },
+    {
+      "id": "c_se",
+      "atomId": "wall.m11.rect_corner",
+      "x": 36.95,
+      "y": 24.75,
+      "rotDeg": 180
+    },
+    {
+      "id": "c_sw",
+      "atomId": "wall.m11.rect_corner",
+      "x": 0.65,
+      "y": 24.75,
+      "rotDeg": 270
+    },
+    {
+      "id": "w_n_0",
+      "atomId": "wall.m11.seg_1240",
+      "x": 7.5,
+      "y": 0.65,
+      "rotDeg": 0
+    },
+    {
+      "id": "d_n_1",
+      "atomId": "device.m11.office_door",
+      "x": 16.0,
+      "y": 0.65,
+      "rotDeg": 0
+    },
+    {
+      "id": "w_n_2",
+      "atomId": "wall.m11.seg_1800",
+      "x": 27.3,
+      "y": 0.65,
+      "rotDeg": 0
+    },
+    {
+      "id": "w_s_0",
+      "atomId": "wall.m11.seg_3500",
+      "x": 18.8,
+      "y": 24.75,
+      "rotDeg": 0
+    },
+    {
+      "id": "w_w_0",
+      "atomId": "wall.m11.seg_940",
+      "x": 0.65,
+      "y": 6.0,
+      "rotDeg": 90
+    },
+    {
+      "id": "w_w_1",
+      "atomId": "wall.m11.seg_880",
+      "x": 0.65,
+      "y": 19.7,
+      "rotDeg": 90
+    },
+    {
+      "id": "w_e_0",
+      "atomId": "wall.m11.seg_2280",
+      "x": 36.95,
+      "y": 12.7,
+      "rotDeg": 90
+    }
+  ],
+  "doorSlots": [
+    {
+      "id": "ds_n_1",
+      "x": 16.0,
+      "y": 0.65,
+      "w": 4.6,
+      "h": 1.3,
+      "defaultDevice": "device.m11.office_door"
+    }
+  ],
+  "interiorZone": {
+    "id": "inside",
+    "shape": "rect",
+    "x": 1.3,
+    "y": 1.3,
+    "w": 35.0,
+    "h": 22.8,
+    "tags": [
+      "indoor_shelter",
+      "full_lit_interior"
+    ]
+  }
+}

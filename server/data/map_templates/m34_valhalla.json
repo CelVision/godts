@@ -1,4 +1,5 @@
 {
+  "schemaVersion": 2,
   "templateId": "m34_valhalla",
   "slotId": 34,
   "branchId": 0,
@@ -20,274 +21,219 @@
   "events": [
     "valhalla_gate"
   ],
+  "baseFloor": {
+    "asset": "/assets/terrains/m34_valhalla_marble_plaza.png",
+    "tileMeters": 15,
+    "isFullMap": false
+  },
+  "buildings": [],
+  "outdoorEntities": [
+    {
+      "id": "ave_ns",
+      "atomId": "tile.m34.ave_ns",
+      "x": 45.0,
+      "y": 45.0
+    },
+    {
+      "id": "ave_ew",
+      "atomId": "tile.m34.ave_ew",
+      "x": 45.0,
+      "y": 45.0
+    },
+    {
+      "id": "sunburst",
+      "atomId": "tile.m34.sunburst",
+      "x": 45.0,
+      "y": 45.0
+    },
+    {
+      "id": "em_nw",
+      "atomId": "tile.m34.emblem",
+      "x": 22.5,
+      "y": 22.5
+    },
+    {
+      "id": "em_ne",
+      "atomId": "tile.m34.emblem",
+      "x": 67.5,
+      "y": 22.5
+    },
+    {
+      "id": "em_sw",
+      "atomId": "tile.m34.emblem",
+      "x": 22.5,
+      "y": 67.5
+    },
+    {
+      "id": "em_se",
+      "atomId": "tile.m34.emblem",
+      "x": 67.5,
+      "y": 67.5
+    },
+    {
+      "id": "m34_pil_1",
+      "atomId": "prop.m34.pillar",
+      "x": 26.6,
+      "y": 11.1
+    },
+    {
+      "id": "m34_pil_2",
+      "atomId": "prop.m34.pillar",
+      "x": 63.4,
+      "y": 11.1
+    },
+    {
+      "id": "m34_pil_3",
+      "atomId": "prop.m34.pillar",
+      "x": 11.1,
+      "y": 26.6
+    },
+    {
+      "id": "m34_pil_4",
+      "atomId": "prop.m34.pillar",
+      "x": 78.9,
+      "y": 26.6
+    },
+    {
+      "id": "m34_pil_5",
+      "atomId": "prop.m34.pillar",
+      "x": 11.1,
+      "y": 63.4
+    },
+    {
+      "id": "m34_pil_6",
+      "atomId": "prop.m34.pillar",
+      "x": 78.9,
+      "y": 63.4
+    },
+    {
+      "id": "m34_pil_7",
+      "atomId": "prop.m34.pillar",
+      "x": 26.6,
+      "y": 78.9
+    },
+    {
+      "id": "m34_pil_8",
+      "atomId": "prop.m34.pillar",
+      "x": 63.4,
+      "y": 78.9
+    },
+    {
+      "id": "m34_brz_n1",
+      "atomId": "prop.m34.brazier",
+      "x": 36.7,
+      "y": 14.8
+    },
+    {
+      "id": "m34_brz_n2",
+      "atomId": "prop.m34.brazier",
+      "x": 53.3,
+      "y": 14.8
+    },
+    {
+      "id": "m34_brz_s1",
+      "atomId": "prop.m34.brazier",
+      "x": 36.7,
+      "y": 75.2
+    },
+    {
+      "id": "m34_brz_s2",
+      "atomId": "prop.m34.brazier",
+      "x": 53.3,
+      "y": 75.2
+    },
+    {
+      "id": "m34_brz_w1",
+      "atomId": "prop.m34.brazier",
+      "x": 14.8,
+      "y": 36.7
+    },
+    {
+      "id": "m34_brz_w2",
+      "atomId": "prop.m34.brazier",
+      "x": 14.8,
+      "y": 53.3
+    },
+    {
+      "id": "m34_brz_e1",
+      "atomId": "prop.m34.brazier",
+      "x": 75.2,
+      "y": 36.7
+    },
+    {
+      "id": "m34_brz_e2",
+      "atomId": "prop.m34.brazier",
+      "x": 75.2,
+      "y": 53.3
+    },
+    {
+      "id": "m34_veil_nw",
+      "atomId": "prop.m34.veil",
+      "x": 13.5,
+      "y": 12.5
+    },
+    {
+      "id": "m34_veil_ne",
+      "atomId": "prop.m34.veil",
+      "x": 76.5,
+      "y": 12.5
+    },
+    {
+      "id": "m34_veil_sw",
+      "atomId": "prop.m34.veil",
+      "x": 13.5,
+      "y": 77.5
+    },
+    {
+      "id": "m34_veil_se",
+      "atomId": "prop.m34.veil",
+      "x": 76.5,
+      "y": 77.5
+    }
+  ],
+  "zoneRegions": [
+    {
+      "id": "tp_shrine_safe",
+      "shape": "circle",
+      "cx": 45.0,
+      "cy": 45.0,
+      "r": 7.5,
+      "tags": [
+        "player_tp_safe",
+        "no_trap_spawn"
+      ]
+    }
+  ],
   "spatial": {
     "width": 90,
     "height": 90,
     "landmarks": [
       {
-        "name": "英灵殿中心",
+        "name": "英灵殿中央圣坛",
         "kind": "zone_center",
         "x": 45,
         "y": 45
       }
     ],
-    "chestPoints": [
-      {
-        "x": 22,
-        "y": 22
-      },
-      {
-        "x": 68,
-        "y": 68
-      }
-    ],
-    "obstacles": [
-      {
-        "id": "m34_bunk_nw_n",
-        "kind": "wall",
-        "style": "moonless_wall",
-        "x": 64,
-        "y": 77,
-        "w": 14,
-        "h": 1
-      },
-      {
-        "id": "m34_bunk_nw_sw",
-        "kind": "wall",
-        "style": "moonless_wall",
-        "x": 72.9,
-        "y": 65,
-        "w": 5.1,
-        "h": 1
-      },
-      {
-        "id": "m34_bunk_nw_se",
-        "kind": "wall",
-        "style": "moonless_wall",
-        "x": 64,
-        "y": 65,
-        "w": 5.1,
-        "h": 1
-      },
-      {
-        "id": "m34_bunk_nw_w",
-        "kind": "wall",
-        "style": "moonless_wall",
-        "x": 77,
-        "y": 66,
-        "w": 1,
-        "h": 11
-      },
-      {
-        "id": "m34_bunk_nw_en",
-        "kind": "wall",
-        "style": "moonless_wall",
-        "x": 64,
-        "y": 73.4,
-        "w": 1,
-        "h": 3.6
-      },
-      {
-        "id": "m34_bunk_nw_es",
-        "kind": "wall",
-        "style": "moonless_wall",
-        "x": 64,
-        "y": 66,
-        "w": 1,
-        "h": 3.6
-      },
-      {
-        "id": "m34_bunk_se_nw",
-        "kind": "wall",
-        "style": "moonless_wall",
-        "x": 20.900000000000006,
-        "y": 24,
-        "w": 5.1,
-        "h": 1
-      },
-      {
-        "id": "m34_bunk_se_ne",
-        "kind": "wall",
-        "style": "moonless_wall",
-        "x": 12,
-        "y": 24,
-        "w": 5.1,
-        "h": 1
-      },
-      {
-        "id": "m34_bunk_se_s",
-        "kind": "wall",
-        "style": "moonless_wall",
-        "x": 12,
-        "y": 12,
-        "w": 14,
-        "h": 1
-      },
-      {
-        "id": "m34_bunk_se_wn",
-        "kind": "wall",
-        "style": "moonless_wall",
-        "x": 25,
-        "y": 20.400000000000006,
-        "w": 1,
-        "h": 3.6
-      },
-      {
-        "id": "m34_bunk_se_ws",
-        "kind": "wall",
-        "style": "moonless_wall",
-        "x": 25,
-        "y": 13,
-        "w": 1,
-        "h": 3.6
-      },
-      {
-        "id": "m34_bunk_se_e",
-        "kind": "wall",
-        "style": "moonless_wall",
-        "x": 12,
-        "y": 13,
-        "w": 1,
-        "h": 11
-      },
-      {
-        "id": "m34_pil_ne1",
-        "kind": "pillar",
-        "style": "moonless_wall",
-        "x": 20.599999999999994,
-        "y": 68.6,
-        "w": 3.4,
-        "h": 3.4
-      },
-      {
-        "id": "m34_pil_ne2",
-        "kind": "cover",
-        "style": "moonless_wall",
-        "x": 13.799999999999997,
-        "y": 62.2,
-        "w": 3.2,
-        "h": 2.8
-      },
-      {
-        "id": "m34_pil_sw1",
-        "kind": "pillar",
-        "style": "moonless_wall",
-        "x": 68.6,
-        "y": 20.599999999999994,
-        "w": 3.4,
-        "h": 3.4
-      },
-      {
-        "id": "m34_pil_sw2",
-        "kind": "cover",
-        "style": "moonless_wall",
-        "x": 61.8,
-        "y": 14.200000000000003,
-        "w": 3.2,
-        "h": 2.8
-      }
-    ],
-    "bushes": [
-      {
-        "id": "m34_bush_n",
-        "kind": "bush",
-        "x": 42,
-        "y": 73.5,
-        "w": 6,
-        "h": 4.5
-      },
-      {
-        "id": "m34_bush_s",
-        "kind": "bush",
-        "x": 42,
-        "y": 12,
-        "w": 6,
-        "h": 4.5
-      },
-      {
-        "id": "m34_bush_w",
-        "kind": "bush",
-        "x": 73.5,
-        "y": 41.25,
-        "w": 4.5,
-        "h": 6
-      },
-      {
-        "id": "m34_bush_e",
-        "kind": "bush",
-        "x": 12,
-        "y": 41.25,
-        "w": 4.5,
-        "h": 6
-      },
-      {
-        "id": "m34_bush_ne",
-        "kind": "bush",
-        "x": 27.200000000000003,
-        "y": 69.6,
-        "w": 4.8,
-        "h": 4.4
-      },
-      {
-        "id": "m34_bush_sw",
-        "kind": "bush",
-        "x": 58.2,
-        "y": 17.599999999999994,
-        "w": 4.8,
-        "h": 4.4
-      }
-    ],
-    "scenery": [
-      {
-        "id": "m34_runic_arena",
-        "kind": "runic_circle",
-        "style": "moonless",
-        "label": "无月核心阵",
-        "x": 35,
-        "y": 35,
-        "w": 20,
-        "h": 20
-      },
-      {
-        "id": "m34_axis_ns",
-        "kind": "floor_stone",
-        "style": "moonless",
-        "x": 42.5,
-        "y": 8,
-        "w": 5,
-        "h": 74
-      },
-      {
-        "id": "m34_axis_ew",
-        "kind": "floor_stone",
-        "style": "moonless",
-        "x": 8,
-        "y": 42.5,
-        "w": 74,
-        "h": 5
-      },
-      {
-        "id": "m34_bunk_nw_floor",
-        "kind": "floor_stone",
-        "style": "moonless",
-        "label": "黑曜哨所",
-        "x": 64,
-        "y": 65,
-        "w": 14,
-        "h": 13
-      },
-      {
-        "id": "m34_bunk_se_floor",
-        "kind": "floor_stone",
-        "style": "moonless",
-        "label": "黑曜禁库",
-        "x": 12,
-        "y": 12,
-        "w": 14,
-        "h": 13
-      }
-    ]
+    "chestPoints": [],
+    "obstacles": [],
+    "bushes": [],
+    "scenery": []
   },
+  "devices": [
+    {
+      "id": "m34_central_shrine",
+      "deviceKind": "landmark_m34_valhalla_central_shrine",
+      "prefabId": "landmark.m34.valhalla_central_shrine",
+      "x": 40.5,
+      "y": 40.5,
+      "w": 9.0,
+      "h": 9.0,
+      "interactRadiusM": 4.2
+    }
+  ],
+  "containers": [],
+  "itemSpawns": [],
   "npcSpawns": {
     "20": 10,
     "21": 5,

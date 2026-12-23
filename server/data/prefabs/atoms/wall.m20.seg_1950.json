@@ -1,0 +1,30 @@
+{
+  "atomId": "wall.m20.seg_1950",
+  "name": "m20墙段(19.50m)",
+  "category": "wall",
+  "worldW": 19.5,
+  "worldH": 1.25,
+  "visual": {
+    "asset": "/assets/walls/wall_m20_weathered_town_wall.png",
+    "layer": "L2",
+    "pxPerM": 64
+  },
+  "physics": {
+    "shape": "rect",
+    "heightClass": "high",
+    "blocksMove": true,
+    "blocksBullets": true,
+    "blocksBlast": true,
+    "w": 19.5,
+    "h": 1.25
+  },
+  "lighting": {
+    "blocksVision": true,
+    "castsShadow": true,
+    "opacity": 1.0
+  },
+  "zones": [
+    "no_loot_spawn",
+    "no_trap_spawn"
+  ]
+}

@@ -1,0 +1,25 @@
+{
+  "atomId": "prop.m09.grave_v3",
+  "name": "墓碑掩体3",
+  "category": "cover",
+  "worldW": 3.0,
+  "worldH": 2.4,
+  "visual": {
+    "asset": "/assets/props/prop_m09_gravestone_cover_v3.png",
+    "layer": "L2",
+    "pxPerM": 64
+  },
+  "physics": {
+    "shape": "rect",
+    "heightClass": "low",
+    "blocksMove": true,
+    "blocksBullets": false,
+    "blocksBlast": false,
+    "w": 2.2,
+    "h": 1.6
+  },
+  "lighting": {
+    "blocksVision": false,
+    "castsShadow": false
+  }
+}

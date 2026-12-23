@@ -1,0 +1,16 @@
+{
+  "buildingId": "bld.m03.timber_shop",
+  "name": "雪之镇木屋商店",
+  "worldW": 8.8,
+  "worldH": 8.8,
+  "rooms": [
+    {
+      "id": "main",
+      "roomId": "room.m03.timber_shop_88x88",
+      "x": 0.0,
+      "y": 0.0,
+      "rotDeg": 0
+    }
+  ],
+  "notes": "三面带窗积雪砖木店屋，南侧2.4m双开门"
+}

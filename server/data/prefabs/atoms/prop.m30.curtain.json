@@ -1,0 +1,19 @@
+{
+  "atomId": "prop.m30.curtain",
+  "name": "机库气帘",
+  "category": "tree",
+  "worldW": 7.2,
+  "worldH": 2.2,
+  "visual": {
+    "asset": "/assets/props/prop_m30_hangar_strip_curtain.png",
+    "layer": "L3",
+    "pxPerM": 64
+  },
+  "physics": {
+    "shape": "none"
+  },
+  "lighting": {
+    "blocksVision": false,
+    "castsShadow": false
+  }
+}

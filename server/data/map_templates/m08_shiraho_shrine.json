@@ -1,323 +1,511 @@
 {
+  "schemaVersion": 2,
   "templateId": "m08_shiraho_shrine",
   "slotId": 8,
   "branchId": 0,
   "name": "白穗神社",
   "description": "神社空无一人。\n但是，在这里仰望天空的话，总觉得会被某种忧伤的思绪所感染。",
-  "tag": "growth",
   "bg": "8",
   "thumbnail": "location/8.jpg",
   "biomeId": "shrine_eastern",
   "isIndoor": false,
   "weatherExposure": 1,
+  "baseFloor": {
+    "asset": "/assets/terrains/m08_ground_base.png",
+    "tileMeters": 90,
+    "isFullMap": true
+  },
+  "buildings": [
+    {
+      "id": "bld_main",
+      "buildingId": "bld.m08.main_hall",
+      "x": 31.0,
+      "y": 5.5,
+      "rotDeg": 0
+    },
+    {
+      "id": "bld_nw",
+      "buildingId": "bld.m08.shamusho",
+      "x": 6.5,
+      "y": 9.0,
+      "rotDeg": 0
+    },
+    {
+      "id": "bld_se",
+      "buildingId": "bld.m08.kagura",
+      "x": 66.5,
+      "y": 58.0,
+      "rotDeg": 0
+    }
+  ],
+  "outdoorEntities": [
+    {
+      "id": "fl_main",
+      "atomId": "tile.m08.hinoki_main",
+      "x": 45.0,
+      "y": 15.6
+    },
+    {
+      "id": "fl_nw",
+      "atomId": "tile.m08.hinoki_side",
+      "x": 14.9,
+      "y": 16.4
+    },
+    {
+      "id": "fl_se",
+      "atomId": "tile.m08.hinoki_side",
+      "x": 74.9,
+      "y": 65.4
+    },
+    {
+      "id": "koi_overlay",
+      "atomId": "tile.m08.koi_decal",
+      "x": 14.2,
+      "y": 67.6,
+      "rotDeg": 8
+    },
+    {
+      "id": "feather_1",
+      "atomId": "tile.m08.feather_decal",
+      "x": 45.0,
+      "y": 42.0
+    },
+    {
+      "id": "feather_2",
+      "atomId": "tile.m08.feather_decal",
+      "x": 66.0,
+      "y": 24.5,
+      "rotDeg": 40
+    },
+    {
+      "id": "feather_3",
+      "atomId": "tile.m08.feather_decal",
+      "x": 39.5,
+      "y": 53.5,
+      "rotDeg": -25
+    },
+    {
+      "id": "torii_s",
+      "atomId": "prop.m08.torii",
+      "x": 45.0,
+      "y": 61.5
+    },
+    {
+      "id": "saisen_n",
+      "atomId": "prop.m08.saisen",
+      "x": 45.0,
+      "y": 24.5
+    },
+    {
+      "id": "altar_main",
+      "atomId": "prop.m08.altar",
+      "x": 45.0,
+      "y": 9.2
+    },
+    {
+      "id": "ema_nw",
+      "atomId": "prop.m08.ema_rack",
+      "x": 14.9,
+      "y": 12.2
+    },
+    {
+      "id": "ema_ne",
+      "atomId": "prop.m08.ema_rack",
+      "x": 71.5,
+      "y": 28.5,
+      "rotDeg": -10
+    },
+    {
+      "id": "chozuya_w",
+      "atomId": "prop.m08.chozuya",
+      "x": 16.0,
+      "y": 53.5
+    },
+    {
+      "id": "lan_nw",
+      "atomId": "prop.m08.lantern",
+      "x": 33.0,
+      "y": 33.0
+    },
+    {
+      "id": "lan_ne",
+      "atomId": "prop.m08.lantern",
+      "x": 57.0,
+      "y": 33.0
+    },
+    {
+      "id": "lan_sw",
+      "atomId": "prop.m08.lantern",
+      "x": 33.0,
+      "y": 51.0
+    },
+    {
+      "id": "lan_se",
+      "atomId": "prop.m08.lantern",
+      "x": 57.0,
+      "y": 51.0
+    },
+    {
+      "id": "lan_pond",
+      "atomId": "prop.m08.lantern",
+      "x": 26.8,
+      "y": 66.5
+    },
+    {
+      "id": "lan_tor_w",
+      "atomId": "prop.m08.lantern",
+      "x": 34.0,
+      "y": 73.0
+    },
+    {
+      "id": "lan_tor_e",
+      "atomId": "prop.m08.lantern",
+      "x": 56.0,
+      "y": 73.0
+    },
+    {
+      "id": "lan_sak",
+      "atomId": "prop.m08.lantern",
+      "x": 63.5,
+      "y": 30.5
+    },
+    {
+      "id": "ced_01",
+      "atomId": "prop.m08.cedar_v1",
+      "x": 8.0,
+      "y": 33.5
+    },
+    {
+      "id": "ced_02",
+      "atomId": "prop.m08.cedar_v2",
+      "x": 14.5,
+      "y": 37.5,
+      "rotDeg": 25
+    },
+    {
+      "id": "ced_03",
+      "atomId": "prop.m08.cedar_v3",
+      "x": 23.5,
+      "y": 31.5,
+      "rotDeg": -20
+    },
+    {
+      "id": "ced_04",
+      "atomId": "prop.m08.cedar_v1",
+      "x": 8.0,
+      "y": 46.5,
+      "rotDeg": 15
+    },
+    {
+      "id": "ced_05",
+      "atomId": "prop.m08.cedar_v2",
+      "x": 82.0,
+      "y": 37.5,
+      "rotDeg": -18
+    },
+    {
+      "id": "ced_06",
+      "atomId": "prop.m08.cedar_v3",
+      "x": 74.5,
+      "y": 44.5,
+      "rotDeg": 28
+    },
+    {
+      "id": "ced_07",
+      "atomId": "prop.m08.cedar_v1",
+      "x": 63.0,
+      "y": 46.0,
+      "rotDeg": -12
+    },
+    {
+      "id": "ced_08",
+      "atomId": "prop.m08.cedar_v2",
+      "x": 29.0,
+      "y": 80.5,
+      "rotDeg": 20
+    },
+    {
+      "id": "ced_09",
+      "atomId": "prop.m08.cedar_v3",
+      "x": 61.0,
+      "y": 80.5,
+      "rotDeg": -15
+    },
+    {
+      "id": "ced_10",
+      "atomId": "prop.m08.cedar_v1",
+      "x": 27.5,
+      "y": 14.0,
+      "rotDeg": 32
+    },
+    {
+      "id": "ced_11",
+      "atomId": "prop.m08.cedar_v2",
+      "x": 63.5,
+      "y": 12.0,
+      "rotDeg": -22
+    },
+    {
+      "id": "ced_12",
+      "atomId": "prop.m08.cedar_v3",
+      "x": 32.5,
+      "y": 77.5,
+      "rotDeg": 10
+    },
+    {
+      "id": "can_s01",
+      "atomId": "prop.m08.cedar_canopy_v1",
+      "x": 7.5,
+      "y": 29.5,
+      "rotDeg": 10
+    },
+    {
+      "id": "can_s02",
+      "atomId": "prop.m08.cedar_canopy_v2",
+      "x": 16.5,
+      "y": 31.0,
+      "rotDeg": -25
+    },
+    {
+      "id": "can_s03",
+      "atomId": "prop.m08.cedar_canopy_v1",
+      "x": 7.5,
+      "y": 43.0,
+      "rotDeg": 45
+    },
+    {
+      "id": "can_s04",
+      "atomId": "prop.m08.cedar_canopy_v2",
+      "x": 21.5,
+      "y": 42.5,
+      "rotDeg": 15
+    },
+    {
+      "id": "can_s05",
+      "atomId": "prop.m08.cedar_canopy_v1",
+      "x": 26.5,
+      "y": 8.0,
+      "rotDeg": 60
+    },
+    {
+      "id": "can_s06",
+      "atomId": "prop.m08.cedar_canopy_v2",
+      "x": 82.0,
+      "y": 34.0,
+      "rotDeg": -12
+    },
+    {
+      "id": "can_s07",
+      "atomId": "prop.m08.cedar_canopy_v1",
+      "x": 75.5,
+      "y": 40.5,
+      "rotDeg": 30
+    },
+    {
+      "id": "can_s08",
+      "atomId": "prop.m08.cedar_canopy_v2",
+      "x": 82.5,
+      "y": 48.0,
+      "rotDeg": -40
+    },
+    {
+      "id": "can_s09",
+      "atomId": "prop.m08.cedar_canopy_v1",
+      "x": 66.5,
+      "y": 50.0,
+      "rotDeg": 18
+    },
+    {
+      "id": "can_s10",
+      "atomId": "prop.m08.cedar_canopy_v2",
+      "x": 29.5,
+      "y": 78.0,
+      "rotDeg": 55
+    },
+    {
+      "id": "can_s11",
+      "atomId": "prop.m08.cedar_canopy_v1",
+      "x": 22.0,
+      "y": 82.0,
+      "rotDeg": -20
+    },
+    {
+      "id": "can_s12",
+      "atomId": "prop.m08.cedar_canopy_v2",
+      "x": 62.5,
+      "y": 78.5,
+      "rotDeg": 12
+    },
+    {
+      "id": "can_s13",
+      "atomId": "prop.m08.cedar_canopy_v1",
+      "x": 74.0,
+      "y": 82.0,
+      "rotDeg": -35
+    },
+    {
+      "id": "can_s14",
+      "atomId": "prop.m08.cedar_canopy_v2",
+      "x": 82.5,
+      "y": 79.0,
+      "rotDeg": 28
+    },
+    {
+      "id": "can_s15",
+      "atomId": "prop.m08.cedar_canopy_v1",
+      "x": 8.0,
+      "y": 81.5,
+      "rotDeg": 40
+    },
+    {
+      "id": "can_s16",
+      "atomId": "prop.m08.cedar_canopy_v2",
+      "x": 8.5,
+      "y": 8.0,
+      "rotDeg": -15
+    },
+    {
+      "id": "sakura_1",
+      "atomId": "prop.m08.sakura_lg_v1",
+      "x": 77.5,
+      "y": 13.5,
+      "rotDeg": 10
+    },
+    {
+      "id": "sakura_2",
+      "atomId": "prop.m08.sakura_sm_v2",
+      "x": 67.5,
+      "y": 18.5,
+      "rotDeg": -22
+    },
+    {
+      "id": "sakura_3",
+      "atomId": "prop.m08.sakura_sm_v2",
+      "x": 79.5,
+      "y": 23.0,
+      "rotDeg": 35
+    },
+    {
+      "id": "sakura_4",
+      "atomId": "prop.m08.sakura_lg_v1",
+      "x": 64.5,
+      "y": 9.5,
+      "rotDeg": -40
+    }
+  ],
+  "zoneRegions": [
+    {
+      "id": "tp_plaza_safe",
+      "shape": "circle",
+      "cx": 45.0,
+      "cy": 43.0,
+      "r": 9.0,
+      "tags": [
+        "player_tp_safe",
+        "no_trap_spawn"
+      ]
+    },
+    {
+      "id": "koi_pond_z",
+      "shape": "rect",
+      "x": 3.5,
+      "y": 57.0,
+      "w": 20.5,
+      "h": 22.0,
+      "tags": [
+        "water_wadeable",
+        "no_loot_spawn",
+        "no_trap_spawn",
+        "no_player_tp"
+      ]
+    }
+  ],
   "spatial": {
     "width": 90,
     "height": 90,
     "landmarks": [
       {
-        "name": "白穗神社中心",
+        "name": "白穗神社石坪",
         "kind": "zone_center",
         "x": 45,
-        "y": 45
+        "y": 43
+      }
+    ],
+    "terrainZones": [
+      {
+        "id": "m08_koi_pond",
+        "kind": "water_wadeable",
+        "style": "pond",
+        "x": 3.5,
+        "y": 57.0,
+        "w": 20.5,
+        "h": 22.0
       }
     ],
     "chestPoints": [
       {
-        "x": 22,
-        "y": 22
+        "x": 14.9,
+        "y": 16.4
       },
       {
-        "x": 68,
-        "y": 68
+        "x": 45.0,
+        "y": 13.5
+      },
+      {
+        "x": 74.9,
+        "y": 65.4
+      },
+      {
+        "x": 54.0,
+        "y": 14.0
+      },
+      {
+        "x": 36.0,
+        "y": 14.0
       }
     ],
-    "obstacles": [
-      {
-        "id": "m8_shrine_main_n",
-        "kind": "wall",
-        "style": "shrine_wall",
-        "x": 31,
-        "y": 9,
-        "w": 28,
-        "h": 1
-      },
-      {
-        "id": "m8_shrine_main_sw",
-        "kind": "wall",
-        "style": "shrine_wall",
-        "x": 31,
-        "y": 23,
-        "w": 11.6,
-        "h": 1
-      },
-      {
-        "id": "m8_shrine_main_se",
-        "kind": "wall",
-        "style": "shrine_wall",
-        "x": 47.4,
-        "y": 23,
-        "w": 11.6,
-        "h": 1
-      },
-      {
-        "id": "m8_shrine_main_wn",
-        "kind": "wall",
-        "style": "shrine_wall",
-        "x": 31,
-        "y": 10,
-        "w": 1,
-        "h": 4.1
-      },
-      {
-        "id": "m8_shrine_main_ws",
-        "kind": "wall",
-        "style": "shrine_wall",
-        "x": 31,
-        "y": 18.9,
-        "w": 1,
-        "h": 4.1
-      },
-      {
-        "id": "m8_shrine_main_en",
-        "kind": "wall",
-        "style": "shrine_wall",
-        "x": 58,
-        "y": 10,
-        "w": 1,
-        "h": 4.1
-      },
-      {
-        "id": "m8_shrine_main_es",
-        "kind": "wall",
-        "style": "shrine_wall",
-        "x": 58,
-        "y": 18.9,
-        "w": 1,
-        "h": 4.1
-      },
-      {
-        "id": "m8_shrine_altar",
-        "kind": "cover",
-        "style": "shrine_pillar",
-        "x": 43,
-        "y": 13.5,
-        "w": 4,
-        "h": 2.4
-      },
-      {
-        "id": "m8_lantern_nw",
-        "kind": "pillar",
-        "style": "shrine_pillar",
-        "x": 33,
-        "y": 28,
-        "w": 2.4,
-        "h": 2.4
-      },
-      {
-        "id": "m8_lantern_ne",
-        "kind": "pillar",
-        "style": "shrine_pillar",
-        "x": 54.6,
-        "y": 28,
-        "w": 2.4,
-        "h": 2.4
-      },
-      {
-        "id": "m8_lantern_sw",
-        "kind": "pillar",
-        "style": "shrine_pillar",
-        "x": 33,
-        "y": 58,
-        "w": 2.4,
-        "h": 2.4
-      },
-      {
-        "id": "m8_lantern_se",
-        "kind": "pillar",
-        "style": "shrine_pillar",
-        "x": 54.6,
-        "y": 58,
-        "w": 2.4,
-        "h": 2.4
-      },
-      {
-        "id": "m8_kagura_e_nw",
-        "kind": "wall",
-        "style": "shrine_wall",
-        "x": 64,
-        "y": 62,
-        "w": 5.3,
-        "h": 1
-      },
-      {
-        "id": "m8_kagura_e_ne",
-        "kind": "wall",
-        "style": "shrine_wall",
-        "x": 72.7,
-        "y": 62,
-        "w": 5.3,
-        "h": 1
-      },
-      {
-        "id": "m8_kagura_e_s",
-        "kind": "wall",
-        "style": "shrine_wall",
-        "x": 64,
-        "y": 74,
-        "w": 14,
-        "h": 1
-      },
-      {
-        "id": "m8_kagura_e_wn",
-        "kind": "wall",
-        "style": "shrine_wall",
-        "x": 64,
-        "y": 63,
-        "w": 1,
-        "h": 3.8
-      },
-      {
-        "id": "m8_kagura_e_ws",
-        "kind": "wall",
-        "style": "shrine_wall",
-        "x": 64,
-        "y": 70.2,
-        "w": 1,
-        "h": 3.8
-      },
-      {
-        "id": "m8_kagura_e_e",
-        "kind": "wall",
-        "style": "shrine_wall",
-        "x": 77,
-        "y": 63,
-        "w": 1,
-        "h": 11
-      },
-      {
-        "id": "m8_tree_nw",
-        "kind": "tree",
-        "style": "sakura",
-        "x": 14,
-        "y": 16,
-        "w": 3.4,
-        "h": 3.4
-      },
-      {
-        "id": "m8_tree_ne",
-        "kind": "tree",
-        "style": "sakura",
-        "x": 72,
-        "y": 16,
-        "w": 3.4,
-        "h": 3.4
-      }
-    ],
-    "bushes": [
-      {
-        "id": "m8_bush_w",
-        "kind": "bush",
-        "x": 12,
-        "y": 42,
-        "w": 4.8,
-        "h": 6.2
-      },
-      {
-        "id": "m8_bush_e",
-        "kind": "bush",
-        "x": 73.2,
-        "y": 42,
-        "w": 4.8,
-        "h": 6.2
-      },
-      {
-        "id": "m8_bush_nw",
-        "kind": "bush",
-        "x": 18,
-        "y": 28,
-        "w": 5.5,
-        "h": 4.5
-      },
-      {
-        "id": "m8_bush_ne",
-        "kind": "bush",
-        "x": 66,
-        "y": 28,
-        "w": 5.5,
-        "h": 4.5
-      },
-      {
-        "id": "m8_bush_s",
-        "kind": "bush",
-        "x": 42,
-        "y": 74,
-        "w": 6,
-        "h": 4.5
-      }
-    ],
-    "scenery": [
-      {
-        "id": "m8_approach_ns",
-        "kind": "floor_stone",
-        "style": "shrine_path",
-        "label": "参道",
-        "x": 41,
-        "y": 8,
-        "w": 8,
-        "h": 74
-      },
-      {
-        "id": "m8_plaza",
-        "kind": "plaza",
-        "style": "shrine",
-        "label": "神社前庭",
-        "x": 35,
-        "y": 35,
-        "w": 20,
-        "h": 20
-      },
-      {
-        "id": "m8_torii_s",
-        "kind": "torii_gate",
-        "style": "vermilion",
-        "label": "大鸟居",
-        "x": 39,
-        "y": 57,
-        "w": 12,
-        "h": 2.4
-      },
-      {
-        "id": "m8_pond_sw",
-        "kind": "water_pond",
-        "style": "koi",
-        "label": "御手洗池",
-        "x": 14,
-        "y": 62,
-        "w": 13,
-        "h": 10
-      },
-      {
-        "id": "m8_shrine_main_floor",
-        "kind": "floor_shrine",
-        "style": "shrine",
-        "label": "本殿",
-        "x": 31,
-        "y": 9,
-        "w": 28,
-        "h": 15
-      },
-      {
-        "id": "m8_kagura_e_floor",
-        "kind": "floor_wood",
-        "style": "shrine",
-        "label": "神乐殿",
-        "x": 64,
-        "y": 62,
-        "w": 14,
-        "h": 13
-      }
-    ]
+    "obstacles": [],
+    "bushes": [],
+    "scenery": []
   },
+  "devices": [],
+  "containers": [
+    {
+      "instanceId": "m08_ctr_1",
+      "containerId": "m08_feather_box",
+      "x": 14.9,
+      "y": 16.4,
+      "capacityOverride": 5
+    },
+    {
+      "instanceId": "m08_ctr_2",
+      "containerId": "m08_omikuji_box",
+      "x": 45.0,
+      "y": 13.5,
+      "capacityOverride": 5
+    },
+    {
+      "instanceId": "m08_ctr_3",
+      "containerId": "m08_talisman_stand",
+      "x": 74.9,
+      "y": 65.4,
+      "capacityOverride": 5
+    },
+    {
+      "instanceId": "m08_ctr_4",
+      "containerId": "m08_vestment_chest",
+      "x": 54.0,
+      "y": 14.0,
+      "capacityOverride": 5
+    },
+    {
+      "instanceId": "m08_ctr_5",
+      "containerId": "m08_wing_reliquary",
+      "x": 36.0,
+      "y": 14.0,
+      "capacityOverride": 5
+    }
+  ],
   "itemSpawns": [
     {
       "areaStage": 99,
@@ -423,5 +611,6 @@
         "templateId": "trp_to_7bcceeec"
       }
     }
-  ]
+  ],
+  "npcSpawns": {}
 }

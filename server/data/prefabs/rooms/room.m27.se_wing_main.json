@@ -1,0 +1,94 @@
+{
+  "roomId": "room.m27.se_wing_main",
+  "name": "商厦东南废墟翼主室",
+  "gridW": 25.0,
+  "gridH": 24.0,
+  "parts": [
+    {
+      "id": "w_00",
+      "atomId": "wall.m27.seg_429",
+      "x": 12.145,
+      "y": 0.8,
+      "rotDeg": 0.0
+    },
+    {
+      "id": "w_01",
+      "atomId": "wall.m27.seg_571",
+      "x": 21.345,
+      "y": 0.8,
+      "rotDeg": 0.0
+    },
+    {
+      "id": "w_02",
+      "atomId": "wall.m27.seg_2240",
+      "x": 24.2,
+      "y": 12.0,
+      "rotDeg": 90.0
+    },
+    {
+      "id": "w_03",
+      "atomId": "wall.m27.seg_2340",
+      "x": 12.5,
+      "y": 23.2,
+      "rotDeg": 180.0
+    },
+    {
+      "id": "w_04",
+      "atomId": "wall.m27.seg_1320",
+      "x": 0.8,
+      "y": 16.6,
+      "rotDeg": -90.0
+    },
+    {
+      "id": "w_05",
+      "atomId": "wall.m27.seg_421",
+      "x": 2.287,
+      "y": 8.513,
+      "rotDeg": -45.0
+    },
+    {
+      "id": "w_06",
+      "atomId": "wall.m27.seg_421",
+      "x": 8.513,
+      "y": 2.287,
+      "rotDeg": -45.0
+    },
+    {
+      "id": "door_nw",
+      "atomId": "device.m19.auto_glass_door",
+      "x": 5.4,
+      "y": 5.4,
+      "rotDeg": -45.0
+    }
+  ],
+  "interiorZone": {
+    "id": "inside",
+    "shape": "polygon",
+    "points": [
+      {
+        "x": 10.0,
+        "y": 0.8
+      },
+      {
+        "x": 24.2,
+        "y": 0.8
+      },
+      {
+        "x": 24.2,
+        "y": 23.2
+      },
+      {
+        "x": 0.8,
+        "y": 23.2
+      },
+      {
+        "x": 0.8,
+        "y": 10.0
+      }
+    ],
+    "tags": [
+      "indoor_shelter",
+      "full_lit_interior"
+    ]
+  }
+}

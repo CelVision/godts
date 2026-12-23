@@ -1,0 +1,25 @@
+{
+  "atomId": "prop.m20.dango_rack",
+  "name": "团子陈列架",
+  "category": "furniture",
+  "worldW": 7.8,
+  "worldH": 3.6,
+  "visual": {
+    "asset": "/assets/containers/container_m20_dango_shelf.png",
+    "layer": "L2",
+    "pxPerM": 64
+  },
+  "physics": {
+    "shape": "rect",
+    "heightClass": "low",
+    "blocksMove": true,
+    "blocksBullets": false,
+    "blocksBlast": false,
+    "w": 6.8,
+    "h": 2.8
+  },
+  "lighting": {
+    "blocksVision": false,
+    "castsShadow": false
+  }
+}

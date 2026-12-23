@@ -1,0 +1,19 @@
+{
+  "atomId": "tile.m06.wing_floor",
+  "name": "洋馆棋盘格翼楼地板",
+  "category": "tile",
+  "worldW": 22.0,
+  "worldH": 22.0,
+  "visual": {
+    "asset": "/assets/tiles/floor_m06_corner_wing.png",
+    "layer": "L0",
+    "pxPerM": 32
+  },
+  "physics": {
+    "shape": "none"
+  },
+  "lighting": {
+    "blocksVision": false,
+    "castsShadow": false
+  }
+}

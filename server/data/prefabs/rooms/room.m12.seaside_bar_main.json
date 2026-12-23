@@ -1,0 +1,100 @@
+{
+  "roomId": "room.m12.seaside_bar_main",
+  "name": "海滨酒吧",
+  "gridW": 19.6,
+  "gridH": 15.1,
+  "parts": [
+    {
+      "id": "c_nw",
+      "atomId": "wall.m12.rect_corner",
+      "x": 0.6,
+      "y": 0.6,
+      "rotDeg": 0
+    },
+    {
+      "id": "c_ne",
+      "atomId": "wall.m12.rect_corner",
+      "x": 19.0,
+      "y": 0.6,
+      "rotDeg": 90
+    },
+    {
+      "id": "c_se",
+      "atomId": "wall.m12.rect_corner",
+      "x": 19.0,
+      "y": 14.5,
+      "rotDeg": 180
+    },
+    {
+      "id": "c_sw",
+      "atomId": "wall.m12.rect_corner",
+      "x": 0.6,
+      "y": 14.5,
+      "rotDeg": 270
+    },
+    {
+      "id": "w_n_0",
+      "atomId": "wall.m12.seg_1720",
+      "x": 9.8,
+      "y": 0.6,
+      "rotDeg": 0
+    },
+    {
+      "id": "w_s_0",
+      "atomId": "wall.m12.seg_640",
+      "x": 4.4,
+      "y": 14.5,
+      "rotDeg": 0
+    },
+    {
+      "id": "d_s_1",
+      "atomId": "device.m12.sliding_shoji_door",
+      "x": 9.8,
+      "y": 14.5,
+      "rotDeg": 0
+    },
+    {
+      "id": "w_s_2",
+      "atomId": "wall.m12.seg_640",
+      "x": 15.2,
+      "y": 14.5,
+      "rotDeg": 0
+    },
+    {
+      "id": "w_w_0",
+      "atomId": "wall.m12.seg_1270",
+      "x": 0.6,
+      "y": 7.55,
+      "rotDeg": 90
+    },
+    {
+      "id": "w_e_0",
+      "atomId": "wall.m12.seg_1270",
+      "x": 19.0,
+      "y": 7.55,
+      "rotDeg": 90
+    }
+  ],
+  "doorSlots": [
+    {
+      "id": "ds_s_1",
+      "x": 9.8,
+      "y": 14.5,
+      "w": 4.4,
+      "h": 1.2,
+      "defaultDevice": "device.m12.sliding_shoji_door"
+    }
+  ],
+  "interiorZone": {
+    "id": "inside",
+    "shape": "rect",
+    "x": 1.2,
+    "y": 1.2,
+    "w": 17.2,
+    "h": 12.7,
+    "tags": [
+      "indoor_shelter",
+      "full_lit_interior"
+    ]
+  }
+}

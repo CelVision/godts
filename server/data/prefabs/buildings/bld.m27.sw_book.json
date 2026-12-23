@@ -1,0 +1,15 @@
+{
+  "buildingId": "bld.m27.sw_book",
+  "name": "废墟书店",
+  "worldW": 22.0,
+  "worldH": 17.0,
+  "rooms": [
+    {
+      "id": "main",
+      "roomId": "room.m27.sw_book_main",
+      "x": 0.0,
+      "y": 0.0,
+      "rotDeg": 0
+    }
+  ]
+}

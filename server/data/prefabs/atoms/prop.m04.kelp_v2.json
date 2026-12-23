@@ -1,0 +1,19 @@
+{
+  "atomId": "prop.m04.kelp_v2",
+  "name": "胶质海藻丛2",
+  "category": "tree",
+  "worldW": 5.2,
+  "worldH": 4.4,
+  "visual": {
+    "asset": "/assets/props/prop_m04_alien_kelp_bush_v2.png",
+    "layer": "L3",
+    "pxPerM": 64
+  },
+  "physics": {
+    "shape": "none"
+  },
+  "lighting": {
+    "blocksVision": false,
+    "castsShadow": false
+  }
+}

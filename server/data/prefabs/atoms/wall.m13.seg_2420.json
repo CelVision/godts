@@ -1,0 +1,30 @@
+{
+  "atomId": "wall.m13.seg_2420",
+  "name": "m13墙段(24.20m)",
+  "category": "wall",
+  "worldW": 24.2,
+  "worldH": 1.4,
+  "visual": {
+    "asset": "/assets/walls/wall_m13_trisolaran_monolith.png",
+    "layer": "L2",
+    "pxPerM": 64
+  },
+  "physics": {
+    "shape": "rect",
+    "heightClass": "high",
+    "blocksMove": true,
+    "blocksBullets": true,
+    "blocksBlast": true,
+    "w": 24.2,
+    "h": 1.4
+  },
+  "lighting": {
+    "blocksVision": true,
+    "castsShadow": true,
+    "opacity": 1.0
+  },
+  "zones": [
+    "no_loot_spawn",
+    "no_trap_spawn"
+  ]
+}

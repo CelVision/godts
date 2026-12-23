@@ -1,0 +1,15 @@
+{
+  "buildingId": "bld.m08.main_hall",
+  "name": "白穗主拜殿",
+  "worldW": 28.0,
+  "worldH": 20.0,
+  "rooms": [
+    {
+      "id": "main",
+      "roomId": "room.m08.main_hall_main",
+      "x": 0.0,
+      "y": 0.0,
+      "rotDeg": 0
+    }
+  ]
+}

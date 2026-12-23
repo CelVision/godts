@@ -1,0 +1,19 @@
+{
+  "atomId": "prop.m31.bachi_rack",
+  "name": "木制鼓槌架",
+  "category": "furniture",
+  "worldW": 4.2,
+  "worldH": 3.0,
+  "visual": {
+    "asset": "/assets/props/prop_m31_wooden_bachi_rack_decor.png",
+    "layer": "L2",
+    "pxPerM": 64
+  },
+  "physics": {
+    "shape": "none"
+  },
+  "lighting": {
+    "blocksVision": false,
+    "castsShadow": false
+  }
+}

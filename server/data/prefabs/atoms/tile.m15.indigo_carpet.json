@@ -1,0 +1,19 @@
+{
+  "atomId": "tile.m15.indigo_carpet",
+  "name": "绀青神殿地毯",
+  "category": "tile",
+  "worldW": 4.6,
+  "worldH": 11.0,
+  "visual": {
+    "asset": "/assets/tiles/prop_m15_indigo_shrine_carpet.png",
+    "layer": "L0",
+    "pxPerM": 32
+  },
+  "physics": {
+    "shape": "none"
+  },
+  "lighting": {
+    "blocksVision": false,
+    "castsShadow": false
+  }
+}

@@ -1,0 +1,25 @@
+{
+  "atomId": "prop.m26.thicket",
+  "name": "锈蚀键刃丛",
+  "category": "cover",
+  "worldW": 6.2,
+  "worldH": 6.2,
+  "visual": {
+    "asset": "/assets/props/prop_m26_rusted_keyblade_thicket.png",
+    "layer": "L2",
+    "pxPerM": 64
+  },
+  "physics": {
+    "shape": "rect",
+    "heightClass": "low",
+    "blocksMove": true,
+    "blocksBullets": false,
+    "blocksBlast": false,
+    "w": 3.8,
+    "h": 3.8
+  },
+  "lighting": {
+    "blocksVision": false,
+    "castsShadow": false
+  }
+}

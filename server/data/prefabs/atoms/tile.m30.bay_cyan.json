@@ -1,0 +1,19 @@
+{
+  "atomId": "tile.m30.bay_cyan",
+  "name": "青蓝远程区地板",
+  "category": "tile",
+  "worldW": 17.4,
+  "worldH": 15.0,
+  "visual": {
+    "asset": "/assets/tiles/m30_bay_cyan_ranged.png",
+    "layer": "L0",
+    "pxPerM": 32
+  },
+  "physics": {
+    "shape": "none"
+  },
+  "lighting": {
+    "blocksVision": false,
+    "castsShadow": false
+  }
+}

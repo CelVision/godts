@@ -1,0 +1,19 @@
+{
+  "atomId": "tile.m12.stairs",
+  "name": "海堤台阶",
+  "category": "tile",
+  "worldW": 6.2,
+  "worldH": 5.8,
+  "visual": {
+    "asset": "/assets/tiles/prop_m12_seawall_stairs.png",
+    "layer": "L0",
+    "pxPerM": 32
+  },
+  "physics": {
+    "shape": "none"
+  },
+  "lighting": {
+    "blocksVision": false,
+    "castsShadow": false
+  }
+}

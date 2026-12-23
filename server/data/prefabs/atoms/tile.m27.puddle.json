@@ -1,0 +1,19 @@
+{
+  "atomId": "tile.m27.puddle",
+  "name": "商厦浅水洼",
+  "category": "tile",
+  "worldW": 9.0,
+  "worldH": 9.0,
+  "visual": {
+    "asset": "/assets/tiles/scenery_m27_shallow_puddle_decal.png",
+    "layer": "L0",
+    "pxPerM": 32
+  },
+  "physics": {
+    "shape": "none"
+  },
+  "lighting": {
+    "blocksVision": false,
+    "castsShadow": false
+  }
+}

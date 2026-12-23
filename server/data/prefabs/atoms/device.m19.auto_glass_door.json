@@ -1,0 +1,33 @@
+{
+  "atomId": "device.m19.auto_glass_door",
+  "name": "自动玻璃门",
+  "category": "door",
+  "worldW": 4.0,
+  "worldH": 1.4,
+  "visual": {
+    "asset": "/assets/devices/door_m19_auto_glass_door_closed.png",
+    "openAsset": "/assets/devices/door_m19_auto_glass_door_open.png",
+    "layer": "L2",
+    "pxPerM": 64
+  },
+  "physics": {
+    "shape": "rect",
+    "heightClass": "high",
+    "blocksMove": true,
+    "blocksBullets": true,
+    "blocksBlast": true,
+    "w": 4.0,
+    "h": 1.4
+  },
+  "lighting": {
+    "blocksVision": false,
+    "castsShadow": false,
+    "opacity": 0.4
+  },
+  "device": {
+    "deviceKind": "door_glass",
+    "label": "自动玻璃门",
+    "verb": "开启",
+    "interactRadiusM": 3.0
+  }
+}

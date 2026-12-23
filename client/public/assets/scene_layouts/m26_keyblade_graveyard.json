@@ -1,0 +1,447 @@
+{
+  "templateId": "m26_keyblade_graveyard",
+  "slotId": 26,
+  "items": [
+    {
+      "url": "/assets/tiles/landmark_m26_ancient_clash_crater.png",
+      "layer": "floor",
+      "cx": 45.0,
+      "cy": 45.0,
+      "w": 30.0,
+      "h": 30.0,
+      "rotDeg": 0.0
+    },
+    {
+      "url": "/assets/walls/prop_m26_canyon_mesa_ledge.png",
+      "layer": "prop",
+      "cx": 18.0,
+      "cy": 28.0,
+      "w": 12.0,
+      "h": 3.0,
+      "rotDeg": 24.0
+    },
+    {
+      "url": "/assets/walls/prop_m26_canyon_mesa_ledge.png",
+      "layer": "prop",
+      "cx": 70.0,
+      "cy": 26.0,
+      "w": 12.0,
+      "h": 3.0,
+      "rotDeg": 332.0
+    },
+    {
+      "url": "/assets/walls/prop_m26_canyon_mesa_ledge.png",
+      "layer": "prop",
+      "cx": 21.0,
+      "cy": 64.0,
+      "w": 12.0,
+      "h": 3.0,
+      "rotDeg": 32.0
+    },
+    {
+      "url": "/assets/walls/prop_m26_canyon_mesa_ledge.png",
+      "layer": "prop",
+      "cx": 68.5,
+      "cy": 63.0,
+      "w": 12.0,
+      "h": 3.0,
+      "rotDeg": 334.0
+    },
+    {
+      "url": "/assets/walls/prop_m26_canyon_mesa_ledge_v2.png",
+      "layer": "prop",
+      "cx": 49.0,
+      "cy": 20.0,
+      "w": 9.6,
+      "h": 5.4,
+      "rotDeg": 0.0
+    },
+    {
+      "url": "/assets/walls/prop_m26_canyon_mesa_ledge_v2.png",
+      "layer": "prop",
+      "cx": 42.0,
+      "cy": 72.5,
+      "w": 9.6,
+      "h": 5.4,
+      "rotDeg": 0.0
+    },
+    {
+      "url": "/assets/props/prop_m26_flame_keyblade_cluster.png",
+      "layer": "prop",
+      "cx": 22.0,
+      "cy": 17.0,
+      "w": 7.8,
+      "h": 7.8,
+      "rotDeg": 0.0
+    },
+    {
+      "url": "/assets/props/prop_m26_flame_keyblade_cluster.png",
+      "layer": "prop",
+      "cx": 72.0,
+      "cy": 41.0,
+      "w": 7.8,
+      "h": 7.8,
+      "rotDeg": 0.0
+    },
+    {
+      "url": "/assets/props/prop_m26_flame_keyblade_cluster.png",
+      "layer": "prop",
+      "cx": 74.5,
+      "cy": 73.0,
+      "w": 7.8,
+      "h": 7.8,
+      "rotDeg": 0.0
+    },
+    {
+      "url": "/assets/props/prop_m26_frost_keyblade_cluster.png",
+      "layer": "prop",
+      "cx": 14.5,
+      "cy": 42.0,
+      "w": 7.8,
+      "h": 7.8,
+      "rotDeg": 0.0
+    },
+    {
+      "url": "/assets/props/prop_m26_frost_keyblade_cluster.png",
+      "layer": "prop",
+      "cx": 60.5,
+      "cy": 64.5,
+      "w": 7.8,
+      "h": 7.8,
+      "rotDeg": 0.0
+    },
+    {
+      "url": "/assets/props/prop_m26_frost_keyblade_cluster.png",
+      "layer": "prop",
+      "cx": 38.0,
+      "cy": 15.0,
+      "w": 7.8,
+      "h": 7.8,
+      "rotDeg": 0.0
+    },
+    {
+      "url": "/assets/props/prop_m26_rusted_keyblade_thicket.png",
+      "layer": "prop",
+      "cx": 31.5,
+      "cy": 31.5,
+      "w": 6.2,
+      "h": 6.2,
+      "rotDeg": 0.0
+    },
+    {
+      "url": "/assets/props/prop_m26_rusted_keyblade_thicket.png",
+      "layer": "prop",
+      "cx": 58.0,
+      "cy": 31.0,
+      "w": 6.2,
+      "h": 6.2,
+      "rotDeg": 0.0
+    },
+    {
+      "url": "/assets/props/prop_m26_rusted_keyblade_thicket.png",
+      "layer": "prop",
+      "cx": 30.0,
+      "cy": 61.0,
+      "w": 6.2,
+      "h": 6.2,
+      "rotDeg": 0.0
+    },
+    {
+      "url": "/assets/props/prop_m26_rusted_keyblade_thicket.png",
+      "layer": "prop",
+      "cx": 54.0,
+      "cy": 74.5,
+      "w": 6.2,
+      "h": 6.2,
+      "rotDeg": 0.0
+    },
+    {
+      "url": "/assets/props/prop_m26_ruined_monolith_pillar.png",
+      "layer": "prop",
+      "cx": 10.5,
+      "cy": 14.0,
+      "w": 3.6,
+      "h": 3.6,
+      "rotDeg": 0.0
+    },
+    {
+      "url": "/assets/props/prop_m26_ruined_monolith_pillar.png",
+      "layer": "prop",
+      "cx": 22.5,
+      "cy": 40.0,
+      "w": 3.6,
+      "h": 3.6,
+      "rotDeg": 0.0
+    },
+    {
+      "url": "/assets/props/prop_m26_ruined_monolith_pillar.png",
+      "layer": "prop",
+      "cx": 69.5,
+      "cy": 11.0,
+      "w": 3.6,
+      "h": 3.6,
+      "rotDeg": 0.0
+    },
+    {
+      "url": "/assets/props/prop_m26_ruined_monolith_pillar.png",
+      "layer": "prop",
+      "cx": 81.0,
+      "cy": 36.0,
+      "w": 3.6,
+      "h": 3.6,
+      "rotDeg": 0.0
+    },
+    {
+      "url": "/assets/props/prop_m26_ruined_monolith_pillar.png",
+      "layer": "prop",
+      "cx": 80.5,
+      "cy": 53.0,
+      "w": 3.6,
+      "h": 3.6,
+      "rotDeg": 0.0
+    },
+    {
+      "url": "/assets/props/prop_m26_ruined_monolith_pillar.png",
+      "layer": "prop",
+      "cx": 33.0,
+      "cy": 79.0,
+      "w": 3.6,
+      "h": 3.6,
+      "rotDeg": 0.0
+    },
+    {
+      "url": "/assets/props/prop_m26_giant_skull_bones.png",
+      "layer": "prop",
+      "cx": 34.5,
+      "cy": 23.5,
+      "w": 7.8,
+      "h": 5.8,
+      "rotDeg": 342.0
+    },
+    {
+      "url": "/assets/props/prop_m26_giant_skull_bones.png",
+      "layer": "prop",
+      "cx": 57.5,
+      "cy": 56.5,
+      "w": 7.8,
+      "h": 5.8,
+      "rotDeg": 24.0
+    },
+    {
+      "url": "/assets/props/prop_m26_giant_skull_bones.png",
+      "layer": "prop",
+      "cx": 16.5,
+      "cy": 69.5,
+      "w": 7.8,
+      "h": 5.8,
+      "rotDeg": 12.0
+    },
+    {
+      "url": "/assets/props/scenery_m26_ancient_bones.png",
+      "layer": "prop",
+      "cx": 53.5,
+      "cy": 35.0,
+      "w": 5.2,
+      "h": 4.2,
+      "rotDeg": 0.0
+    },
+    {
+      "url": "/assets/props/scenery_m26_ancient_bones.png",
+      "layer": "prop",
+      "cx": 36.5,
+      "cy": 55.0,
+      "w": 5.2,
+      "h": 4.2,
+      "rotDeg": 45.0
+    },
+    {
+      "url": "/assets/props/scenery_m26_ancient_bones.png",
+      "layer": "prop",
+      "cx": 66.5,
+      "cy": 21.0,
+      "w": 5.2,
+      "h": 4.2,
+      "rotDeg": 330.0
+    },
+    {
+      "url": "/assets/props/scenery_m26_ancient_bones.png",
+      "layer": "prop",
+      "cx": 24.0,
+      "cy": 79.0,
+      "w": 5.2,
+      "h": 4.2,
+      "rotDeg": 18.0
+    },
+    {
+      "url": "/assets/props/scenery_m26_ancient_bones.png",
+      "layer": "prop",
+      "cx": 79.5,
+      "cy": 63.0,
+      "w": 5.2,
+      "h": 4.2,
+      "rotDeg": 345.0
+    },
+    {
+      "url": "/assets/props/prop_m26_blood_ash_whirl_bush.png",
+      "layer": "bush",
+      "cx": 11.5,
+      "cy": 25.0,
+      "w": 6.8,
+      "h": 6.2,
+      "rotDeg": 0.0
+    },
+    {
+      "url": "/assets/props/prop_m26_blood_ash_whirl_bush.png",
+      "layer": "bush",
+      "cx": 62.0,
+      "cy": 12.0,
+      "w": 6.8,
+      "h": 6.2,
+      "rotDeg": 37.0
+    },
+    {
+      "url": "/assets/props/prop_m26_blood_ash_whirl_bush.png",
+      "layer": "bush",
+      "cx": 80.5,
+      "cy": 25.0,
+      "w": 6.8,
+      "h": 6.2,
+      "rotDeg": 74.0
+    },
+    {
+      "url": "/assets/props/prop_m26_blood_ash_whirl_bush.png",
+      "layer": "bush",
+      "cx": 8.5,
+      "cy": 55.0,
+      "w": 6.8,
+      "h": 6.2,
+      "rotDeg": 111.0
+    },
+    {
+      "url": "/assets/props/prop_m26_blood_ash_whirl_bush.png",
+      "layer": "bush",
+      "cx": 78.5,
+      "cy": 48.0,
+      "w": 6.8,
+      "h": 6.2,
+      "rotDeg": 148.0
+    },
+    {
+      "url": "/assets/props/prop_m26_blood_ash_whirl_bush.png",
+      "layer": "bush",
+      "cx": 26.5,
+      "cy": 73.0,
+      "w": 6.8,
+      "h": 6.2,
+      "rotDeg": 185.0
+    },
+    {
+      "url": "/assets/props/prop_m26_blood_ash_whirl_bush.png",
+      "layer": "bush",
+      "cx": 63.5,
+      "cy": 79.0,
+      "w": 6.8,
+      "h": 6.2,
+      "rotDeg": 222.0
+    },
+    {
+      "url": "/assets/props/prop_m26_blood_ash_whirl_bush.png",
+      "layer": "bush",
+      "cx": 45.0,
+      "cy": 81.5,
+      "w": 6.8,
+      "h": 6.2,
+      "rotDeg": 259.0
+    },
+    {
+      "url": "/assets/props/prop_m26_withered_dead_tree_v3.png",
+      "layer": "canopy",
+      "cx": 13.0,
+      "cy": 11.5,
+      "w": 12.0,
+      "h": 12.0,
+      "rotDeg": 0.0
+    },
+    {
+      "url": "/assets/props/prop_m26_withered_dead_tree.png",
+      "layer": "canopy",
+      "cx": 45.0,
+      "cy": 9.5,
+      "w": 10.6,
+      "h": 10.6,
+      "rotDeg": 22.0
+    },
+    {
+      "url": "/assets/props/prop_m26_withered_dead_tree_v2.png",
+      "layer": "canopy",
+      "cx": 79.5,
+      "cy": 14.5,
+      "w": 9.6,
+      "h": 9.6,
+      "rotDeg": 342.0
+    },
+    {
+      "url": "/assets/props/prop_m26_withered_dead_tree.png",
+      "layer": "canopy",
+      "cx": 9.5,
+      "cy": 36.0,
+      "w": 10.6,
+      "h": 10.6,
+      "rotDeg": 35.0
+    },
+    {
+      "url": "/assets/props/prop_m26_withered_dead_tree_v3.png",
+      "layer": "canopy",
+      "cx": 8.8,
+      "cy": 66.5,
+      "w": 12.0,
+      "h": 12.0,
+      "rotDeg": 332.0
+    },
+    {
+      "url": "/assets/props/prop_m26_withered_dead_tree_v2.png",
+      "layer": "canopy",
+      "cx": 13.5,
+      "cy": 80.5,
+      "w": 9.6,
+      "h": 9.6,
+      "rotDeg": 15.0
+    },
+    {
+      "url": "/assets/props/prop_m26_withered_dead_tree.png",
+      "layer": "canopy",
+      "cx": 47.0,
+      "cy": 80.0,
+      "w": 10.6,
+      "h": 10.6,
+      "rotDeg": 346.0
+    },
+    {
+      "url": "/assets/props/prop_m26_withered_dead_tree_v3.png",
+      "layer": "canopy",
+      "cx": 80.5,
+      "cy": 79.5,
+      "w": 12.0,
+      "h": 12.0,
+      "rotDeg": 40.0
+    },
+    {
+      "url": "/assets/props/prop_m26_withered_dead_tree_v2.png",
+      "layer": "canopy",
+      "cx": 82.0,
+      "cy": 29.0,
+      "w": 9.6,
+      "h": 9.6,
+      "rotDeg": 26.0
+    },
+    {
+      "url": "/assets/props/prop_m26_withered_dead_tree.png",
+      "layer": "canopy",
+      "cx": 27.0,
+      "cy": 12.0,
+      "w": 10.6,
+      "h": 10.6,
+      "rotDeg": 328.0
+    }
+  ]
+}

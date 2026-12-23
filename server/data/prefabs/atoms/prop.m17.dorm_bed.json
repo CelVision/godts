@@ -1,0 +1,25 @@
+{
+  "atomId": "prop.m17.dorm_bed",
+  "name": "宿舍床铺桌椅",
+  "category": "furniture",
+  "worldW": 3.4,
+  "worldH": 5.2,
+  "visual": {
+    "asset": "/assets/props/prop_m17_dorm_desk_bed_decor.png",
+    "layer": "L2",
+    "pxPerM": 64
+  },
+  "physics": {
+    "shape": "rect",
+    "heightClass": "low",
+    "blocksMove": true,
+    "blocksBullets": false,
+    "blocksBlast": false,
+    "w": 2.8,
+    "h": 4.4
+  },
+  "lighting": {
+    "blocksVision": false,
+    "castsShadow": false
+  }
+}

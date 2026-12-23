@@ -1,0 +1,19 @@
+{
+  "atomId": "tile.m15.bridge",
+  "name": "风神湖木桥",
+  "category": "tile",
+  "worldW": 22.0,
+  "worldH": 6.4,
+  "visual": {
+    "asset": "/assets/tiles/scenery_m15_lake_wood_bridge.png",
+    "layer": "L0",
+    "pxPerM": 32
+  },
+  "physics": {
+    "shape": "none"
+  },
+  "lighting": {
+    "blocksVision": false,
+    "castsShadow": false
+  }
+}

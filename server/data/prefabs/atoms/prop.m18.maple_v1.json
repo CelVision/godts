@@ -1,0 +1,19 @@
+{
+  "atomId": "prop.m18.maple_v1",
+  "name": "秋枫树冠1",
+  "category": "tree",
+  "worldW": 7.2,
+  "worldH": 7.2,
+  "visual": {
+    "asset": "/assets/props/prop_m18_autumn_tree_canopy.png",
+    "layer": "L4",
+    "pxPerM": 64
+  },
+  "physics": {
+    "shape": "none"
+  },
+  "lighting": {
+    "blocksVision": false,
+    "castsShadow": false
+  }
+}

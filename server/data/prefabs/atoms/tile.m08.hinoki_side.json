@@ -1,0 +1,19 @@
+{
+  "atomId": "tile.m08.hinoki_side",
+  "name": "社务所桧木地板",
+  "category": "tile",
+  "worldW": 14.4,
+  "worldH": 12.4,
+  "visual": {
+    "asset": "/assets/tiles/floor_m08_shrine_hinoki.png",
+    "layer": "L0",
+    "pxPerM": 32
+  },
+  "physics": {
+    "shape": "none"
+  },
+  "lighting": {
+    "blocksVision": false,
+    "castsShadow": false
+  }
+}

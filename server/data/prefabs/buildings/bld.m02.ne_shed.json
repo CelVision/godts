@@ -1,0 +1,15 @@
+{
+  "buildingId": "bld.m02.ne_shed",
+  "name": "东北器材仓库",
+  "worldW": 14.4,
+  "worldH": 11.2,
+  "rooms": [
+    {
+      "id": "main",
+      "roomId": "room.m02.ne_shed_main",
+      "x": 0.0,
+      "y": 0.0,
+      "rotDeg": 0
+    }
+  ]
+}

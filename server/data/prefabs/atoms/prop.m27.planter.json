@@ -1,0 +1,25 @@
+{
+  "atomId": "prop.m27.planter",
+  "name": "废墟花槽",
+  "category": "cover",
+  "worldW": 5.8,
+  "worldH": 4.8,
+  "visual": {
+    "asset": "/assets/props/prop_m27_ruined_planter_rubble.png",
+    "layer": "L2",
+    "pxPerM": 64
+  },
+  "physics": {
+    "shape": "rect",
+    "heightClass": "low",
+    "blocksMove": true,
+    "blocksBullets": false,
+    "blocksBlast": false,
+    "w": 4.6,
+    "h": 3.6
+  },
+  "lighting": {
+    "blocksVision": false,
+    "castsShadow": false
+  }
+}

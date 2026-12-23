@@ -1,0 +1,19 @@
+{
+  "atomId": "prop.m27.drape",
+  "name": "破损垂帘",
+  "category": "tree",
+  "worldW": 7.6,
+  "worldH": 2.4,
+  "visual": {
+    "asset": "/assets/props/prop_m27_tattered_drape_curtain.png",
+    "layer": "L3",
+    "pxPerM": 64
+  },
+  "physics": {
+    "shape": "none"
+  },
+  "lighting": {
+    "blocksVision": false,
+    "castsShadow": false
+  }
+}

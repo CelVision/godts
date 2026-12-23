@@ -1,0 +1,30 @@
+{
+  "atomId": "wall.m20.corner_125",
+  "name": "m20角柱",
+  "category": "wall",
+  "worldW": 1.25,
+  "worldH": 1.25,
+  "visual": {
+    "asset": "/assets/walls/wall_corner_m20_weathered_town_wall.png",
+    "layer": "L2",
+    "pxPerM": 64
+  },
+  "physics": {
+    "shape": "rect",
+    "heightClass": "high",
+    "blocksMove": true,
+    "blocksBullets": true,
+    "blocksBlast": true,
+    "w": 1.25,
+    "h": 1.25
+  },
+  "lighting": {
+    "blocksVision": true,
+    "castsShadow": true,
+    "opacity": 1.0
+  },
+  "zones": [
+    "no_loot_spawn",
+    "no_trap_spawn"
+  ]
+}

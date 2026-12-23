@@ -1,0 +1,15 @@
+{
+  "buildingId": "bld.m03.ne_shop",
+  "name": "雪镇东北商铺",
+  "worldW": 20.0,
+  "worldH": 17.6,
+  "rooms": [
+    {
+      "id": "main",
+      "roomId": "room.m03.ne_shop_main",
+      "x": 0.0,
+      "y": 0.0,
+      "rotDeg": 0
+    }
+  ]
+}

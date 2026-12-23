@@ -1,0 +1,19 @@
+{
+  "atomId": "prop.m25.flowers",
+  "name": "紫白野花簇",
+  "category": "furniture",
+  "worldW": 4.2,
+  "worldH": 4.2,
+  "visual": {
+    "asset": "/assets/props/scenery_m25_wildflower_cluster.png",
+    "layer": "L2",
+    "pxPerM": 64
+  },
+  "physics": {
+    "shape": "none"
+  },
+  "lighting": {
+    "blocksVision": false,
+    "castsShadow": false
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "atomId": "prop.m16.tree_v2",
+  "name": "常磐古树冠2",
+  "category": "tree",
+  "worldW": 8.8,
+  "worldH": 8.8,
+  "visual": {
+    "asset": "/assets/props/prop_m16_ancient_forest_tree_v2.png",
+    "layer": "L4",
+    "pxPerM": 64
+  },
+  "physics": {
+    "shape": "none"
+  },
+  "lighting": {
+    "blocksVision": false,
+    "castsShadow": false
+  }
+}

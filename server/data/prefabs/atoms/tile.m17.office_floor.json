@@ -1,0 +1,19 @@
+{
+  "atomId": "tile.m17.office_floor",
+  "name": "保安室科技地板",
+  "category": "tile",
+  "worldW": 23.0,
+  "worldH": 12.5,
+  "visual": {
+    "asset": "/assets/tiles/floor_m17_esper_lab_tile.png",
+    "layer": "L0",
+    "pxPerM": 32
+  },
+  "physics": {
+    "shape": "none"
+  },
+  "lighting": {
+    "blocksVision": false,
+    "castsShadow": false
+  }
+}

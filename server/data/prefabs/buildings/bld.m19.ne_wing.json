@@ -1,0 +1,20 @@
+{
+  "buildingId": "bld.m19.ne_wing",
+  "name": "调剂药房",
+  "worldW": 36.5,
+  "worldH": 24.5,
+  "rooms": [
+    {
+      "id": "main",
+      "roomId": "room.m19.ne_wing_main",
+      "x": 0.0,
+      "y": 0.0,
+      "rotDeg": 0
+    }
+  ],
+  "buildingSkin": {
+    "enabled": true,
+    "asset": "/assets/building_skins/bld_m19_ne_wing_skin.png",
+    "iouScore": 0.8115
+  }
+}

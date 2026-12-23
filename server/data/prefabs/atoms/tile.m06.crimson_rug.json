@@ -1,0 +1,19 @@
+{
+  "atomId": "tile.m06.crimson_rug",
+  "name": "洋馆绯红地毯",
+  "category": "tile",
+  "worldW": 12.5,
+  "worldH": 4.6,
+  "visual": {
+    "asset": "/assets/tiles/scenery_m06_crimson_runner_rug.png",
+    "layer": "L0",
+    "pxPerM": 32
+  },
+  "physics": {
+    "shape": "none"
+  },
+  "lighting": {
+    "blocksVision": false,
+    "castsShadow": false
+  }
+}

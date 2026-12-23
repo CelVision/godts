@@ -1,0 +1,19 @@
+{
+  "atomId": "tile.m20.petals",
+  "name": "樱瓣落花地贴",
+  "category": "tile",
+  "worldW": 10.5,
+  "worldH": 10.5,
+  "visual": {
+    "asset": "/assets/tiles/scenery_m20_sakura_petal_decal.png",
+    "layer": "L0",
+    "pxPerM": 32
+  },
+  "physics": {
+    "shape": "none"
+  },
+  "lighting": {
+    "blocksVision": false,
+    "castsShadow": false
+  }
+}

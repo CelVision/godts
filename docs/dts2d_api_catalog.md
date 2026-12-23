@@ -29,7 +29,7 @@
 | Method | Path | 鉴权 | DB / 缓存策略 | 前端主调用点 | 用途说明 |
 | :--- | :--- | :--- | :--- | :--- | :--- |
 | `GET` | `/healthz` | 公开 | 0 DB（纯内存） | 运维健康检查 | 返回 `tickRate`、`tick`、`mapSize`、`roomCount` |
-| `GET` | `/ws` | 可选 Token + Query 参数 | Join 时按 `userID` 预载 1 次生涯胜率到 `PlayerRuntime` 内存，战斗过程 0 DB；`WorldSnapshot` 对静态地形（`obstacles`/`bushes`/`scenery`，由 `staticIncluded` 标识）与 `maps` 列表（由 `mapsIncluded` 标识）按连接游标差量复用，仅在首帧/切图/地图状态或区内 NPC 数变更时下发；`ActorView` 新增 `camoStealth` 与 `attackWindup` 区分草丛隐蔽与爆系潜行/前摇减速，新增可选语义字段 `relation`（`self`/`ally`/`friendly`/`neutral`/`hostile`）与 `interactive`，以及 `#22` 战斗对策可视字段 `barrierMask`（`1=B`/`2=b`/`4=h`/`8=broken`）、`barrierHeatPct`（`0..1`）与 `drainAuraMask`（`1=+`/`2=*`/`4=-`）；`buy_item` 指令通过 `BuyItemPayload` 支持可选 `quantity` 批量购买（可堆叠≤99、非堆叠≤20）；新增 `use_deathnote` 指令（`UseDeathNotePayload`：`slot`, `targetName`, `gender`, `avatar`, `deathCause`）承载 `■DeathNote■` 与假笔记跨图/反杀判定 | `net.ts`（`GameArena.vue`） | 30Hz 实时战场双向 WebSocket（移动/攻击/合成/商店/传送/聊天等） |
+| `GET` | `/ws` | 可选 Token + Query 参数 | Join 时按 `userID` 预载 1 次生涯胜率到 `PlayerRuntime` 内存，战斗过程 0 DB；`WorldSnapshot` 对静态地形（`obstacles`/`bushes`/`terrainZones`/`scenery`，由 `staticIncluded` 标识）与 `maps` 列表（由 `mapsIncluded` 标识）按连接游标差量复用，仅在首帧/切图/地图状态或区内 NPC 数变更时下发；新增 `doors[]`/`nearDoorId`（`DoorView`）与 `devices[]`/`nearDeviceId`（`DeviceView`）承载可开关防爆/铁门/玻璃门与交互地标装置；`ActorView` 新增 `camoStealth`、`attackWindup`、`inWater`（涉水 `×0.60` 移速/`×0.68` 视野与脚下水纹水花物理反馈），新增可选语义字段 `relation`（`self`/`ally`/`friendly`/`neutral`/`hostile`）与 `interactive`，以及 `#22` 战斗对策可视字段 `barrierMask`（`1=B`/`2=b`/`4=h`/`8=broken`）、`barrierHeatPct`（`0..1`）与 `drainAuraMask`（`1=+`/`2=*`/`4=-`）；`buy_item` 指令通过 `BuyItemPayload` 支持可选 `quantity` 批量购买（可堆叠≤99、非堆叠≤20）；新增 `toggle_door`（`{ doorId }`）与 `use_device`（`{ deviceId }`）指令（`[F]` `interact` 亦自动优先响应最近门禁/装置）；新增 `use_deathnote` 指令（`UseDeathNotePayload`：`slot`, `targetName`, `gender`, `avatar`, `deathCause`）承载 `■DeathNote■` 与假笔记跨图/反杀判定 | `net.ts`（`GameArena.vue`） | 30Hz 实时战场双向 WebSocket（移动/攻击/交互门禁/合成/商店/传送/聊天等） |
 
 ---
 
@@ -141,6 +141,14 @@
 | `POST` | `/api/admin/backup/data` | `AdminAuditBackupView.vue` | 仅打包 `server/data/` 白名单 JSON 的 `.tar.gz` 归档下载（绝不含 `.env`） |
 | `GET` | `/api/dev/maps` | `DevMapEditor.vue`、`DevLootEditor.vue`、`DevNpcEditor.vue` | 列出可编辑地图（`0..34`） |
 | `GET/PUT` | `/api/dev/maps/{id}` / `/spatial` / `/spatial/apply-preset` / `/spawns` / `/rebalance-loot` | `DevMapEditor.vue`、`DevLootEditor.vue`、`DevNpcEditor.vue` | 读取、保存地图拓扑、刷物/NPC 池与一键平衡 |
+| `GET` | `/api/dev/templates` | `DevMapEditor.vue`、`DevMapWorkshopV2.vue`（隔离管理端） | 按 `templateId` 列出全部独立 `MapTemplate` 摘要（含 v2 `schemaVersion`、`roomFrames`、`zoneRegions` 计数） |
+| `GET/PUT` | `/api/dev/templates/{templateId}` | `DevMapEditor.vue`、`DevMapWorkshopV2.vue`（隔离管理端） | 读取或经 `ValidateMapTemplate` + `commitDevDataChange` 原子写入并热重载 `map_templates/<templateId>.json` |
+| `GET` | `/api/dev/room-shells` | `DevRoomShellEditor.vue`、`DevMapWorkshopV2.vue`（隔离管理端） | 列出全部已注册的复合房间壳 `RoomShellDef` |
+| `GET/PUT/DELETE` | `/api/dev/room-shells/{shellId}` | `DevRoomShellEditor.vue`（隔离管理端） | 读取、原子保存并热重载 `room_shells/<shellId>.json`，或删除（被 `MapTemplate.roomFrames` 引用时返回 `409 Conflict`） |
+| `GET` | `/api/dev/assets/list` | `DevRoomShellEditor.vue`、`DevMapWorkshopV2.vue`（隔离管理端） | 按可选 `?category=` 枚举 `webDir/assets/{tiles,terrains,room_shells,props,containers,devices}/*.png`（排除 `scene_layouts/`） |
+| `GET` | `/api/dev/inspect/maps` | `DevMapInspect.vue`（隔离管理端） | 列出全部已加载 `MapTemplate` 及其在指定 `?room=` 房间内的实体与异常计数摘要 |
+| `GET` | `/api/dev/inspect/map/{templateId}` | `DevMapInspect.vue`（隔离管理端） | 返回无迷雾/无视线遮挡的完整 `90m×90m` `WorldSnapshot`（含真实 `ground_hidden` 物品名）及纯函数审计报告 |
+| `POST/GET` | `/api/dev/inspect/map/{templateId}/screenshot` | `DevMapInspect.vue`（隔离管理端） | 保存或读取全照亮巡检 PNG 截图（`variant=clean\|overlay`，仅接受 PNG 魔数头，落盘 `scratch/inspect_shots/`） |
 | `GET/POST/PUT/DELETE` | `/api/dev/npcs` / `/api/dev/npcs/{id}` | `DevNpcEditor.vue` | NPC 配置增删改查 |
 | `POST/PUT/DELETE` | `/api/dev/items` / `/api/dev/items/{templateId}` | `DevItemEditor.vue` | 物品目录模板增删改 |
 
@@ -158,6 +166,9 @@
 
 ## 九、变更登记（协作用）
 
+- **2026-12-21（LootPrefab L1~L3 · #38/#39/#40）**：
+  - 新增 `server/data/containers.json`（14 类 `ContainerPrefab` 字典）、`MapTemplate.containers[]` / `lootPools[]` 与 `ItemTemplate` 反向来源池索引 `PoolSourcesByItem`，纯函数 `judge_loot.go` 接管有限库存无放回抽取、异容比例配额、分布溢出与全局随机容器/地面分流（存量图平滑映射到 `chest_rare`/`chest_supply`）；
+  - `ChestView`（复用 `WorldSnapshot.chests` / `nearChestId` / `loot_chest` 通道）增量新增可选字段：`containerId`、`prefabId`、`label`、`verb`、`interactScript`（`instant_free`/`instant_sp`/`channel_noisy`/`locked_key`）、`spCost`、`capacity`、`locked`、`dormant`、`unlockStage`、`unlockKey`、`searchSec`、`searchProgress`、`solid`、`colliderW`、`colliderH`（保留 `tier` 兼容）；同步更新 `client/src/game/types.ts`、`predictor.ts`、`prefabRegistry.ts`、`propDevicePass.ts`、`GameArena.vue` 与 `RightMenu.vue`。
 - **2026-12-20（MapPrefab MP1/MP2 · #33/#34）**：
   - `WorldSnapshot` 增量携带当前槽位实际选中的独立地图模板契约：`templateId`、`biomeId`、`weatherExposure`（`*float64` 指针，确保 `0.0` 完整室内值不被 `omitempty` 吞掉）、`isIndoor`；
   - `MapListEntry` 增量携带 `templateId`、`biomeId`、`thumbnail`；`/api/config/maps` 公共契约保持不变，继续严禁泄露 `spatial`（`obstacles` / `bushes` / `scenery` / `chestPoints`）；
@@ -167,6 +178,10 @@
   - `MatchEndingView` 新增可选 `matchId` 与 `report: InvestigationReportView`（胜利/解离报告严格清空 `comments`，绝不展示 `【Ｅ】`/`【Ｐ】` 便签）；`WinnerActorSnapshot` 扩展 `playerKills`、`npcKills`、`damageTaken`、`maxDamage`、`weatherName`、`manifesto`；
   - 新增 `POST /api/matches/{id}/manifesto`（登录且须为本局 `winners` 成员，401/403 校验），写回 `matches.winner_json` 与主优胜者 `summary_json.winnerMotto` 并递增 `ArchiveVersion`；
   - `/winner`（`WinnerArchiveTab.vue` / `WinnerProfilePanel.vue`）接入 `查看胜利报告` 入口，复用 `InvestigationReportSheet.vue` 与 `reportBuilder.ts` 从归档 `winners` + `news` 还原报告并支持优胜者补写宣言。
+- **2026-12-24（四级语义区域与工坊收口）**：
+  - 管理面（`127.0.0.1:9090`）新增 `GET /api/dev/prefabs`（`DevPrefabsResponse`），返回已加载的 L1 `atoms`、L2 `rooms`、L3 `buildings` 摘要供 `DevMapWorkshopV2.vue` 渲染四级装配清单与轮廓；
+  - `GET /api/dev/templates`（`DevTemplateSummary`）新增可选计数 `buildings` 与 `outdoorEntities`；
+  - `WorldSnapshot` 新增可选 `zoneRegions?: ZoneRegionView[]`（仅在全照亮巡检快照 `BuildFullZoneInspectSnapshot` 中下发，包含地图级、L2/L3 继承室内区及镜像水域标签，零增加 30Hz 局内同步开销）。
 - **2026-12-19（#2 / #3 / #21 二批）**：
   - `WorldSnapshot` 新增可选 `death`（`DeathReportView`：`deathCause`、`killerName`、`lastWord`、`pages`），仅在 `!self.alive && matchPhase != "ended"` 时下发，承载 `dead_local` 阵亡剧情弹窗；
   - `POST /api/rooms` 与 `POST /api/admin/rooms` 请求体支持可选 `titlePerksEnabled?: boolean` 开关（默认 `true`）；

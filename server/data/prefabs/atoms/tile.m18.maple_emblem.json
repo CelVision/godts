@@ -1,0 +1,19 @@
+{
+  "atomId": "tile.m18.maple_emblem",
+  "name": "红枫十字徽章",
+  "category": "tile",
+  "worldW": 10.5,
+  "worldH": 10.5,
+  "visual": {
+    "asset": "/assets/tiles/scenery_m18_maple_plaza_emblem.png",
+    "layer": "L0",
+    "pxPerM": 32
+  },
+  "physics": {
+    "shape": "none"
+  },
+  "lighting": {
+    "blocksVision": false,
+    "castsShadow": false
+  }
+}

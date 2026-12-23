@@ -1,0 +1,19 @@
+{
+  "atomId": "tile.m14.class_floor",
+  "name": "教室实木地板",
+  "category": "tile",
+  "worldW": 29.6,
+  "worldH": 19.6,
+  "visual": {
+    "asset": "/assets/tiles/floor_m14_classroom_parquet.png",
+    "layer": "L0",
+    "pxPerM": 32
+  },
+  "physics": {
+    "shape": "none"
+  },
+  "lighting": {
+    "blocksVision": false,
+    "castsShadow": false
+  }
+}

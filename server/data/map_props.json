@@ -1,0 +1,6645 @@
+{
+  "version": "dts2d-map-props-v1",
+  "props": [
+    {
+      "prefabId": "floor.m00.nexus_grid",
+      "archetype": "T0_interior_floor",
+      "layer": "L0",
+      "label": "无缝 90° 纯俯视中枢能量网格地板",
+      "assets": {
+        "default": "tiles/floor_m00_nexus_grid.png"
+      },
+      "collider": {
+        "shape": "none"
+      }
+    },
+    {
+      "prefabId": "floor.m01.foundation_alloy",
+      "archetype": "T0_interior_floor",
+      "layer": "L0",
+      "label": "无缝 90° 纯俯视银蓝基地科研合金",
+      "assets": {
+        "default": "tiles/floor_m01_foundation_alloy.png"
+      },
+      "collider": {
+        "shape": "none"
+      }
+    },
+    {
+      "prefabId": "floor.m02.classroom_wood",
+      "archetype": "T0_interior_floor",
+      "layer": "L0",
+      "label": "无缝 90° 纯俯视日式教室旧木地板",
+      "assets": {
+        "default": "tiles/floor_m02_classroom_wood.png"
+      },
+      "collider": {
+        "shape": "none"
+      }
+    },
+    {
+      "prefabId": "floor.m03.timber_shop",
+      "archetype": "T0_interior_floor",
+      "layer": "L0",
+      "label": "无缝 90° 纯俯视暖色木屋/铺面地",
+      "assets": {
+        "default": "tiles/floor_m03_timber_shop.png"
+      },
+      "collider": {
+        "shape": "none"
+      }
+    },
+    {
+      "prefabId": "floor.m04.station_grating",
+      "archetype": "T0_interior_floor",
+      "layer": "L0",
+      "label": "无缝 90° 纯俯视 1972 冷银",
+      "assets": {
+        "default": "tiles/floor_m04_station_grating.png"
+      },
+      "collider": {
+        "shape": "none"
+      }
+    },
+    {
+      "prefabId": "floor.m05.command_steel",
+      "archetype": "T0_interior_floor",
+      "layer": "L0",
+      "label": "无缝 90° 纯俯视深钢灰工业格栅走",
+      "assets": {
+        "default": "tiles/floor_m05_command_steel.png"
+      },
+      "collider": {
+        "shape": "none"
+      }
+    },
+    {
+      "prefabId": "floor.m06.dream_checkered",
+      "archetype": "T0_interior_floor",
+      "layer": "L0",
+      "label": "无缝 90° 纯俯视黑白/象牙岩灰棋",
+      "assets": {
+        "default": "tiles/floor_m06_dream_checkered.png"
+      },
+      "collider": {
+        "shape": "none"
+      }
+    },
+    {
+      "prefabId": "floor.m07.gazebo_marble",
+      "archetype": "T0_interior_floor",
+      "layer": "L0",
+      "label": "无缝 90° 纯俯视欧式凉亭/长廊浅",
+      "assets": {
+        "default": "tiles/floor_m07_gazebo_marble.png"
+      },
+      "collider": {
+        "shape": "none"
+      }
+    },
+    {
+      "prefabId": "floor.m08.shrine_hinoki",
+      "archetype": "T0_interior_floor",
+      "layer": "L0",
+      "label": "无缝 90° 纯俯视暖木色桧木本殿/",
+      "assets": {
+        "default": "tiles/floor_m08_shrine_hinoki.png"
+      },
+      "collider": {
+        "shape": "none"
+      }
+    },
+    {
+      "prefabId": "floor.m11.guild_grating",
+      "archetype": "T0_interior_floor",
+      "layer": "L0",
+      "label": "无缝 90° 纯俯视公会地下工坊深灰",
+      "assets": {
+        "default": "tiles/floor_m11_guild_grating.png"
+      },
+      "collider": {
+        "shape": "none"
+      }
+    },
+    {
+      "prefabId": "floor.m11.principal_parquet",
+      "archetype": "T0_interior_floor",
+      "layer": "L0",
+      "label": "无缝 90° 纯俯视校长室深胡桃拼木",
+      "assets": {
+        "default": "tiles/floor_m11_principal_parquet.png"
+      },
+      "collider": {
+        "shape": "none"
+      }
+    },
+    {
+      "prefabId": "floor.m12.tatami_wood",
+      "archetype": "T0_interior_floor",
+      "layer": "L0",
+      "label": "无缝 90° 纯俯视日式海滨民居 榻",
+      "assets": {
+        "default": "tiles/floor_m12_tatami_wood.png"
+      },
+      "collider": {
+        "shape": "none"
+      }
+    },
+    {
+      "prefabId": "floor.m13.pyramid_basalt",
+      "archetype": "T0_interior_floor",
+      "layer": "L0",
+      "label": "无缝 90° 纯俯视三体黑曜石金字塔",
+      "assets": {
+        "default": "tiles/m13_floor_pyramid_basalt.png"
+      },
+      "collider": {
+        "shape": "none"
+      }
+    },
+    {
+      "prefabId": "floor.m14.classroom_parquet",
+      "archetype": "T0_interior_floor",
+      "layer": "L0",
+      "label": "无缝 90° 纯俯视光坂教室与演剧部",
+      "assets": {
+        "default": "tiles/floor_m14_classroom_parquet.png"
+      },
+      "collider": {
+        "shape": "none"
+      }
+    },
+    {
+      "prefabId": "floor.m14.lab_ceramic_tile",
+      "archetype": "T0_interior_floor",
+      "layer": "L0",
+      "label": "无缝 90° 纯俯视理科室与保健室 ",
+      "assets": {
+        "default": "tiles/floor_m14_lab_ceramic_tile.png"
+      },
+      "collider": {
+        "shape": "none"
+      }
+    },
+    {
+      "prefabId": "floor.m15.moriya_hinoki",
+      "archetype": "T0_interior_floor",
+      "layer": "L0",
+      "label": "无缝 90° 纯俯视守矢神社浅色素木",
+      "assets": {
+        "default": "tiles/floor_m15_moriya_hinoki.png"
+      },
+      "collider": {
+        "shape": "none"
+      }
+    },
+    {
+      "prefabId": "floor.m16.ranger_cabin_wood",
+      "archetype": "T0_interior_floor",
+      "layer": "L0",
+      "label": "无缝 90° 纯俯视林间护林原木屋松",
+      "assets": {
+        "default": "tiles/floor_m16_ranger_cabin_wood.png"
+      },
+      "collider": {
+        "shape": "none"
+      }
+    },
+    {
+      "prefabId": "floor.m17.dorm_cream_parquet",
+      "archetype": "T0_interior_floor",
+      "layer": "L0",
+      "label": "无缝 90° 纯俯视常磐台女子宿舍暖",
+      "assets": {
+        "default": "tiles/floor_m17_dorm_cream_parquet.png"
+      },
+      "collider": {
+        "shape": "none"
+      }
+    },
+    {
+      "prefabId": "floor.m17.esper_lab_tile",
+      "archetype": "T0_interior_floor",
+      "layer": "L0",
+      "label": "无缝 90° 纯俯视超能力高压实验室",
+      "assets": {
+        "default": "tiles/floor_m17_esper_lab_tile.png"
+      },
+      "collider": {
+        "shape": "none"
+      }
+    },
+    {
+      "prefabId": "floor.m18.retro_cafe_tile",
+      "archetype": "T0_interior_floor",
+      "layer": "L0",
+      "label": "无缝 90° 纯俯视复古米褐方格喫茶",
+      "assets": {
+        "default": "tiles/floor_m18_retro_cafe_tile.png"
+      },
+      "collider": {
+        "shape": "none"
+      }
+    },
+    {
+      "prefabId": "floor.m18.shophouse_wood",
+      "archetype": "T0_interior_floor",
+      "layer": "L0",
+      "label": "无缝 90° 纯俯视昭和木造商铺与汤",
+      "assets": {
+        "default": "tiles/floor_m18_shophouse_wood.png"
+      },
+      "collider": {
+        "shape": "none"
+      }
+    },
+    {
+      "prefabId": "floor.m19.surgical_aqua_tile",
+      "archetype": "T0_interior_floor",
+      "layer": "L0",
+      "label": "无缝 90° 纯俯视无菌浅青临床手术",
+      "assets": {
+        "default": "tiles/floor_m19_surgical_aqua_tile.png"
+      },
+      "collider": {
+        "shape": "none"
+      }
+    },
+    {
+      "prefabId": "floor.m19.ward_cream_tile",
+      "archetype": "T0_interior_floor",
+      "layer": "L0",
+      "label": "无缝 90° 纯俯视静养病房与更衣室",
+      "assets": {
+        "default": "tiles/floor_m19_ward_cream_tile.png"
+      },
+      "collider": {
+        "shape": "none"
+      }
+    },
+    {
+      "prefabId": "floor.m20.bakery_timber",
+      "archetype": "T0_interior_floor",
+      "layer": "L0",
+      "label": "无缝 90° 纯俯视古河面包房暖色旧",
+      "assets": {
+        "default": "tiles/floor_m20_bakery_timber.png"
+      },
+      "collider": {
+        "shape": "none"
+      }
+    },
+    {
+      "prefabId": "floor.m20.faded_shop_tile",
+      "archetype": "T0_interior_floor",
+      "layer": "L0",
+      "label": "无缝 90° 纯俯视团子大家族杂货铺",
+      "assets": {
+        "default": "tiles/floor_m20_faded_shop_tile.png"
+      },
+      "collider": {
+        "shape": "none"
+      }
+    },
+    {
+      "prefabId": "floor.m21.hangar_steel_deck",
+      "archetype": "T0_interior_floor",
+      "layer": "L0",
+      "label": "无缝 90° 纯俯视军械/通讯地堡舱",
+      "assets": {
+        "default": "tiles/floor_m21_hangar_steel_deck.png"
+      },
+      "collider": {
+        "shape": "none"
+      }
+    },
+    {
+      "prefabId": "floor.m21.pilot_dorm_wood",
+      "archetype": "T0_interior_floor",
+      "layer": "L0",
+      "label": "无缝 90° 纯俯视圣G贵族女校飞行",
+      "assets": {
+        "default": "tiles/floor_m21_pilot_dorm_wood.png"
+      },
+      "collider": {
+        "shape": "none"
+      }
+    },
+    {
+      "prefabId": "floor.m25.cottage_oak_plank",
+      "archetype": "T0_interior_floor",
+      "layer": "L0",
+      "label": "无缝 90° 纯俯视妖精小屋暖色旧橡",
+      "assets": {
+        "default": "tiles/m25_cottage_oak_plank.png"
+      },
+      "collider": {
+        "shape": "none"
+      }
+    },
+    {
+      "prefabId": "floor.m27.planetarium_carpet",
+      "archetype": "T0_interior_floor",
+      "layer": "L0",
+      "label": "无缝 90° 纯俯视花菱天象馆深靛蓝",
+      "assets": {
+        "default": "tiles/m27_planetarium_carpet.png"
+      },
+      "collider": {
+        "shape": "none"
+      }
+    },
+    {
+      "prefabId": "floor.m29.greenhouse_timber",
+      "archetype": "T0_interior_floor",
+      "layer": "L0",
+      "label": "无缝 90° 纯俯视林中植物温室旧木",
+      "assets": {
+        "default": "tiles/m29_greenhouse_timber.png"
+      },
+      "collider": {
+        "shape": "none"
+      }
+    },
+    {
+      "prefabId": "floor.m30.bay_decks",
+      "archetype": "T0_interior_floor",
+      "layer": "L0",
+      "label": "5 款做旧军事钢板整备区地坪贴花",
+      "assets": {},
+      "collider": {
+        "shape": "none"
+      }
+    },
+    {
+      "prefabId": "floor.m30.launch_deck_apron",
+      "archetype": "T0_interior_floor",
+      "layer": "L0",
+      "label": "无缝 90° 纯俯视橄榄灰黄黑警示边",
+      "assets": {
+        "default": "tiles/m30_launch_deck_apron.png"
+      },
+      "collider": {
+        "shape": "none"
+      }
+    },
+    {
+      "prefabId": "floor.m31.acoustic_studio_floor",
+      "archetype": "T0_interior_floor",
+      "layer": "L0",
+      "label": "无缝 90° 纯俯视研究所浅色桦木吸",
+      "assets": {
+        "default": "tiles/m31_acoustic_studio_floor.png"
+      },
+      "collider": {
+        "shape": "none"
+      }
+    },
+    {
+      "prefabId": "floor.m32.containment_cell_floor",
+      "archetype": "T0_interior_floor",
+      "layer": "L0",
+      "label": "无缝 90° 纯俯视四座巨型收容舱区",
+      "assets": {},
+      "collider": {
+        "shape": "none"
+      }
+    },
+    {
+      "prefabId": "floor_patch.m00.nexus_grid_edged",
+      "archetype": "T0_interior_floor",
+      "layer": "L0",
+      "label": "带碎石风化过渡边缘中枢网格整块地板",
+      "assets": {
+        "default": "props/floor_patch_m00_nexus_grid_edged.png"
+      },
+      "collider": {
+        "shape": "none"
+      }
+    },
+    {
+      "prefabId": "floor_patch.m01.grating_substation_edged",
+      "archetype": "T0_interior_floor",
+      "layer": "L0",
+      "label": "东北变电所金属格栅整块平台",
+      "assets": {
+        "default": "props/floor_patch_m01_grating_substation_edged.png"
+      },
+      "collider": {
+        "shape": "none"
+      }
+    },
+    {
+      "prefabId": "floor_patch.m02.classroom_wood_edged",
+      "archetype": "T0_interior_floor",
+      "layer": "L0",
+      "label": "带混凝土门槛风化过渡边缘教室木地板整",
+      "assets": {
+        "default": "props/floor_patch_m02_classroom_wood_edged.png"
+      },
+      "collider": {
+        "shape": "none"
+      }
+    },
+    {
+      "prefabId": "floor_patch.m03.timber_shop_edged",
+      "archetype": "T0_interior_floor",
+      "layer": "L0",
+      "label": "带积雪木石门槛风化过渡边缘木屋地板整",
+      "assets": {
+        "default": "props/floor_patch_m03_timber_shop_edged.png"
+      },
+      "collider": {
+        "shape": "none"
+      }
+    },
+    {
+      "prefabId": "floor_patch.m04.station_grating_edged",
+      "archetype": "T0_interior_floor",
+      "layer": "L0",
+      "label": "圆八角银灰混凝土钢板平台整块",
+      "assets": {
+        "default": "props/floor_patch_m04_station_grating_edged.png"
+      },
+      "collider": {
+        "shape": "none"
+      }
+    },
+    {
+      "prefabId": "floor_patch.m05.grating_room_edged",
+      "archetype": "T0_interior_floor",
+      "layer": "L0",
+      "label": "警示边钢格栅房间地板整块",
+      "assets": {
+        "default": "props/floor_patch_m05_grating_room_edged.png"
+      },
+      "collider": {
+        "shape": "none"
+      }
+    },
+    {
+      "prefabId": "floor_patch.m06.checkered_wing_edged",
+      "archetype": "T0_interior_floor",
+      "layer": "L0",
+      "label": "苔石包边棋盘大理石翼楼整块",
+      "assets": {
+        "default": "props/floor_patch_m06_checkered_wing_edged.png"
+      },
+      "collider": {
+        "shape": "none"
+      }
+    },
+    {
+      "prefabId": "ground_base.m00.void_courtyard",
+      "archetype": "T0_ground_base",
+      "layer": "L0",
+      "label": "无缝/全幅 90° 纯俯视 无月虚空",
+      "assets": {
+        "default": "tiles/m00_ground_base.png"
+      },
+      "collider": {
+        "shape": "none"
+      }
+    },
+    {
+      "prefabId": "ground_base.m01.terminus_basin",
+      "archetype": "T0_ground_base",
+      "layer": "L0",
+      "label": "无缝/全幅 90° 纯俯视 蓝白裂隙",
+      "assets": {
+        "default": "tiles/m01_ground_base.png"
+      },
+      "collider": {
+        "shape": "none"
+      }
+    },
+    {
+      "prefabId": "ground_base.m02.campus_courtyard",
+      "archetype": "T0_ground_base",
+      "layer": "L0",
+      "label": "无缝/全幅 90° 纯俯视 暮色校园",
+      "assets": {
+        "default": "tiles/m02_ground_base.png"
+      },
+      "collider": {
+        "shape": "none"
+      }
+    },
+    {
+      "prefabId": "ground_base.m03.snow_town_square",
+      "archetype": "T0_ground_base",
+      "layer": "L0",
+      "label": "无缝/全幅 90° 纯俯视 冬日石板",
+      "assets": {
+        "default": "tiles/m03_ground_base.png"
+      },
+      "collider": {
+        "shape": "none"
+      }
+    },
+    {
+      "prefabId": "ground_base.m04.solaris_island",
+      "archetype": "T0_ground_base",
+      "layer": "L0",
+      "label": "无缝/全幅 90° 纯俯视 极低平漫",
+      "assets": {
+        "default": "tiles/m04_ground_base.png"
+      },
+      "collider": {
+        "shape": "none"
+      }
+    },
+    {
+      "prefabId": "ground_base.m05.command_bunker",
+      "archetype": "T0_ground_base",
+      "layer": "L0",
+      "label": "无缝/全幅 90° 纯俯视 室内防爆",
+      "assets": {
+        "default": "tiles/m05_ground_base.png"
+      },
+      "collider": {
+        "shape": "none"
+      }
+    },
+    {
+      "prefabId": "ground_base.m06.manor_garden",
+      "archetype": "T0_ground_base",
+      "layer": "L0",
+      "label": "无缝/全幅 90° 纯俯视 月光花园",
+      "assets": {
+        "default": "tiles/m06_ground_base.png"
+      },
+      "collider": {
+        "shape": "none"
+      }
+    },
+    {
+      "prefabId": "ground_base.m07.clear_pool_park",
+      "archetype": "T0_ground_base",
+      "layer": "L0",
+      "label": "无缝/全幅 90° 纯俯视 欧式封闭",
+      "assets": {
+        "default": "tiles/m07_ground_base.png"
+      },
+      "collider": {
+        "shape": "none"
+      }
+    },
+    {
+      "prefabId": "ground_base.m08.shiraho_grounds",
+      "archetype": "T0_ground_base",
+      "layer": "L0",
+      "label": "无缝/全幅 90° 纯俯视 暮色神社",
+      "assets": {
+        "default": "tiles/m08_ground_base.png"
+      },
+      "collider": {
+        "shape": "none"
+      }
+    },
+    {
+      "prefabId": "ground_base.m09.graveyard_field",
+      "archetype": "T0_ground_base",
+      "layer": "L0",
+      "label": "无缝/全幅 90° 纯俯视 非对称冷",
+      "assets": {
+        "default": "tiles/m09_ground_base.png"
+      },
+      "collider": {
+        "shape": "none"
+      }
+    },
+    {
+      "prefabId": "ground_base.m10.mesklin_valley",
+      "archetype": "T0_ground_base",
+      "layer": "L0",
+      "label": "无缝/全幅 90° 纯俯视 玄武岩谷",
+      "assets": {
+        "default": "tiles/m10_ground_base.png"
+      },
+      "collider": {
+        "shape": "none"
+      }
+    },
+    {
+      "prefabId": "ground_base.m11.sss_hq_floorplan",
+      "archetype": "T0_ground_base",
+      "layer": "L0",
+      "label": "无缝/全幅 90° 纯俯视 对天使用",
+      "assets": {
+        "default": "tiles/m11_ground_base.png"
+      },
+      "collider": {
+        "shape": "none"
+      }
+    },
+    {
+      "prefabId": "ground_base.m12.summer_coast_base",
+      "archetype": "T0_ground_base",
+      "layer": "L0",
+      "label": "无缝/全幅 90° 纯俯视 夏之镇数",
+      "assets": {
+        "default": "tiles/m12_ground_base.png"
+      },
+      "collider": {
+        "shape": "none"
+      }
+    },
+    {
+      "prefabId": "ground_base.m13.trisolaris_ruins_base",
+      "archetype": "T0_ground_base",
+      "layer": "L0",
+      "label": "无缝/全幅 90° 纯俯视 三体星手",
+      "assets": {
+        "default": "tiles/m13_ground_base.png"
+      },
+      "collider": {
+        "shape": "none"
+      }
+    },
+    {
+      "prefabId": "ground_base.m14.hikarizaka_campus",
+      "archetype": "T0_ground_base",
+      "layer": "L0",
+      "label": "无缝/全幅 90° 纯俯视 光坂高校",
+      "assets": {
+        "default": "tiles/m14_ground_base.png"
+      },
+      "collider": {
+        "shape": "none"
+      }
+    },
+    {
+      "prefabId": "ground_base.m15.moriya_grounds",
+      "archetype": "T0_ground_base",
+      "layer": "L0",
+      "label": "无缝/全幅 90° 纯俯视 守矢神社",
+      "assets": {
+        "default": "tiles/m15_ground_base.png"
+      },
+      "collider": {
+        "shape": "none"
+      }
+    },
+    {
+      "prefabId": "ground_base.m16.viridian_grounds",
+      "archetype": "T0_ground_base",
+      "layer": "L0",
+      "label": "无缝/全幅 90° 纯俯视 常磐森林",
+      "assets": {
+        "default": "tiles/m16_ground_base.png"
+      },
+      "collider": {
+        "shape": "none"
+      }
+    },
+    {
+      "prefabId": "ground_base.m17.tokiwadai_grounds",
+      "archetype": "T0_ground_base",
+      "layer": "L0",
+      "label": "无缝/全幅 90° 纯俯视 常磐台中",
+      "assets": {
+        "default": "tiles/m17_ground_base.png"
+      },
+      "collider": {
+        "shape": "none"
+      }
+    },
+    {
+      "prefabId": "ground_base.m18.autumn_grounds",
+      "archetype": "T0_ground_base",
+      "layer": "L0",
+      "label": "无缝/全幅 90° 纯俯视 秋之镇手",
+      "assets": {
+        "default": "tiles/m18_ground_base.png"
+      },
+      "collider": {
+        "shape": "none"
+      }
+    },
+    {
+      "prefabId": "ground_base.m19.pokecenter_shell",
+      "archetype": "T0_ground_base",
+      "layer": "L0",
+      "label": "无缝/全幅 90° 纯俯视 精灵中心",
+      "assets": {
+        "default": "tiles/m19_ground_base.png"
+      },
+      "collider": {
+        "shape": "none"
+      }
+    },
+    {
+      "prefabId": "ground_base.m20.spring_grounds",
+      "archetype": "T0_ground_base",
+      "layer": "L0",
+      "label": "无缝/全幅 90° 纯俯视 春之镇手",
+      "assets": {
+        "default": "tiles/m20_ground_base.png"
+      },
+      "collider": {
+        "shape": "none"
+      }
+    },
+    {
+      "prefabId": "ground_base.m21.gradius_grounds",
+      "archetype": "T0_ground_base",
+      "layer": "L0",
+      "label": "无缝/全幅 90° 纯俯视 圣G手绘",
+      "assets": {
+        "default": "tiles/m21_ground_base.png"
+      },
+      "collider": {
+        "shape": "none"
+      }
+    },
+    {
+      "prefabId": "landmark.m00.central_console",
+      "archetype": "M3_landmark_solid",
+      "layer": "L2",
+      "label": "北殿战场管理控制台",
+      "assets": {
+        "default": "props/landmark_m00_central_console.png"
+      },
+      "collider": {
+        "shape": "rect",
+        "heightClass": "high",
+        "w": 2.8,
+        "h": 2.2,
+        "blocksMove": true,
+        "blocksBullets": true,
+        "blocksVision": true,
+        "blocksBlast": true
+      }
+    },
+    {
+      "prefabId": "landmark.m00.rift_portal_pad",
+      "archetype": "M1_landmark_walkable",
+      "layer": "L2",
+      "label": "圆形符文时空传送阵底座",
+      "assets": {
+        "default": "props/landmark_m00_rift_portal_pad.png"
+      },
+      "collider": {
+        "shape": "none"
+      }
+    },
+    {
+      "prefabId": "landmark.m00.supply_terminal",
+      "archetype": "M2_landmark_interactive",
+      "layer": "L2",
+      "label": "幽青中枢补给终端",
+      "assets": {
+        "default": "props/landmark_m00_supply_terminal.png"
+      },
+      "collider": {
+        "shape": "rect",
+        "heightClass": "high",
+        "w": 2.0,
+        "h": 1.4,
+        "blocksMove": true,
+        "blocksBullets": true,
+        "blocksVision": true,
+        "blocksBlast": true
+      }
+    },
+    {
+      "prefabId": "landmark.m01.amplification_core",
+      "archetype": "M3_landmark_solid",
+      "layer": "L2",
+      "label": "基地全息增幅核心主控",
+      "assets": {
+        "default": "props/landmark_m01_amplification_core.png"
+      },
+      "collider": {
+        "shape": "rect",
+        "heightClass": "high",
+        "w": 2.8,
+        "h": 2.2,
+        "blocksMove": true,
+        "blocksBullets": true,
+        "blocksVision": true,
+        "blocksBlast": true
+      }
+    },
+    {
+      "prefabId": "landmark.m02.vending_machine",
+      "archetype": "M2_landmark_interactive",
+      "layer": "L2",
+      "label": "日式饮料贩卖机",
+      "assets": {
+        "default": "props/landmark_m02_vending_machine.png"
+      },
+      "collider": {
+        "shape": "rect",
+        "heightClass": "high",
+        "w": 2.0,
+        "h": 1.4,
+        "blocksMove": true,
+        "blocksBullets": true,
+        "blocksVision": true,
+        "blocksBlast": true
+      }
+    },
+    {
+      "prefabId": "landmark.m02.wrecked_bus",
+      "archetype": "M3_landmark_solid",
+      "layer": "L2",
+      "label": "事故旧旅行校车残骸",
+      "assets": {
+        "default": "props/landmark_m02_wrecked_bus.png"
+      },
+      "collider": {
+        "shape": "rect",
+        "heightClass": "high",
+        "w": 2.8,
+        "h": 2.2,
+        "blocksMove": true,
+        "blocksBullets": true,
+        "blocksVision": true,
+        "blocksBlast": true
+      }
+    },
+    {
+      "prefabId": "landmark.m04.space_rover",
+      "archetype": "M3_landmark_solid",
+      "layer": "L2",
+      "label": "1972 米灰淡赭六轮科考太空车",
+      "assets": {
+        "default": "props/landmark_m04_space_rover.png"
+      },
+      "collider": {
+        "shape": "rect",
+        "heightClass": "high",
+        "w": 2.8,
+        "h": 2.2,
+        "blocksMove": true,
+        "blocksBullets": true,
+        "blocksVision": true,
+        "blocksBlast": true
+      }
+    },
+    {
+      "prefabId": "landmark.m05.cipher_safe",
+      "archetype": "M2_landmark_interactive",
+      "layer": "L2",
+      "label": "转盘青屏加密保险箱 / 数据终端",
+      "assets": {
+        "default": "props/landmark_m05_cipher_safe.png"
+      },
+      "collider": {
+        "shape": "rect",
+        "heightClass": "high",
+        "w": 2.0,
+        "h": 1.4,
+        "blocksMove": true,
+        "blocksBullets": true,
+        "blocksVision": true,
+        "blocksBlast": true
+      }
+    },
+    {
+      "prefabId": "landmark.m05.magic_depot_box",
+      "archetype": "M3_landmark_solid",
+      "layer": "L2",
+      "label": "铆接黄铜钢制神奇寄放箱",
+      "assets": {
+        "default": "props/landmark_m05_magic_depot_box.png"
+      },
+      "collider": {
+        "shape": "rect",
+        "heightClass": "high",
+        "w": 2.8,
+        "h": 2.2,
+        "blocksMove": true,
+        "blocksBullets": true,
+        "blocksVision": true,
+        "blocksBlast": true
+      }
+    },
+    {
+      "prefabId": "landmark.m05.tactical_holo_ring",
+      "archetype": "M3_landmark_solid",
+      "layer": "L2",
+      "label": "圆形嵌入式冷青雷达地环",
+      "assets": {
+        "default": "props/landmark_m05_tactical_holo_ring.png"
+      },
+      "collider": {
+        "shape": "rect",
+        "heightClass": "high",
+        "w": 2.8,
+        "h": 2.2,
+        "blocksMove": true,
+        "blocksBullets": true,
+        "blocksVision": true,
+        "blocksBlast": true
+      }
+    },
+    {
+      "prefabId": "landmark.m06.dream_mosaic_plaza",
+      "archetype": "M3_landmark_solid",
+      "layer": "L2",
+      "label": "圆形向日葵弦月镶嵌地纹",
+      "assets": {
+        "default": "props/landmark_m06_dream_mosaic_plaza.png"
+      },
+      "collider": {
+        "shape": "rect",
+        "heightClass": "high",
+        "w": 2.8,
+        "h": 2.2,
+        "blocksMove": true,
+        "blocksBullets": true,
+        "blocksVision": true,
+        "blocksBlast": true
+      }
+    },
+    {
+      "prefabId": "landmark.m06.wrought_iron_gate",
+      "archetype": "M3_landmark_solid",
+      "layer": "L2",
+      "label": "西北门卫黑色雕花铁门顶架",
+      "assets": {
+        "default": "props/landmark_m06_wrought_iron_gate.png"
+      },
+      "collider": {
+        "shape": "rect",
+        "heightClass": "glass",
+        "w": 4.5,
+        "h": 0.9,
+        "blocksMove": true,
+        "blocksBullets": true,
+        "blocksVision": false,
+        "blocksBlast": true,
+        "toggleOnOpen": true
+      }
+    },
+    {
+      "prefabId": "landmark.m06.yuuka_parasol_seat",
+      "archetype": "M3_landmark_solid",
+      "layer": "L2",
+      "label": "幽香碎花蕾丝阳伞与铁艺茶座",
+      "assets": {
+        "default": "props/landmark_m06_yuuka_parasol_seat.png"
+      },
+      "collider": {
+        "shape": "rect",
+        "heightClass": "high",
+        "w": 2.8,
+        "h": 2.2,
+        "blocksMove": true,
+        "blocksBullets": true,
+        "blocksVision": true,
+        "blocksBlast": true
+      }
+    },
+    {
+      "prefabId": "landmark.m07.center_fountain_mosaic",
+      "archetype": "M3_landmark_solid",
+      "layer": "L2",
+      "label": "圆形古典茛苕花瓣喷泉镶嵌地纹",
+      "assets": {
+        "default": "props/landmark_m07_center_fountain_mosaic.png"
+      },
+      "collider": {
+        "shape": "circle",
+        "heightClass": "water_deep",
+        "w": 3.2,
+        "h": 3.2,
+        "blocksMove": true
+      }
+    },
+    {
+      "prefabId": "landmark.m07.clear_drinking_font",
+      "archetype": "M3_landmark_solid",
+      "layer": "L2",
+      "label": "八角亭古典清水直饮喷泉",
+      "assets": {
+        "default": "props/landmark_m07_clear_drinking_font.png"
+      },
+      "collider": {
+        "shape": "rect",
+        "heightClass": "high",
+        "w": 2.8,
+        "h": 2.2,
+        "blocksMove": true,
+        "blocksBullets": true,
+        "blocksVision": true,
+        "blocksBlast": true
+      }
+    },
+    {
+      "prefabId": "landmark.m08.chozuya_basin",
+      "archetype": "M3_landmark_solid",
+      "layer": "L2",
+      "label": "青苔花岗岩竹筒手水舍水钵",
+      "assets": {
+        "default": "props/landmark_m08_chozuya_basin.png"
+      },
+      "collider": {
+        "shape": "rect",
+        "heightClass": "high",
+        "w": 2.8,
+        "h": 2.2,
+        "blocksMove": true,
+        "blocksBullets": true,
+        "blocksVision": true,
+        "blocksBlast": true
+      }
+    },
+    {
+      "prefabId": "landmark.m08.saisen_box",
+      "archetype": "M3_landmark_solid",
+      "layer": "L2",
+      "label": "本殿格栅木制赛钱箱",
+      "assets": {
+        "default": "props/landmark_m08_saisen_box.png"
+      },
+      "collider": {
+        "shape": "rect",
+        "heightClass": "high",
+        "w": 2.8,
+        "h": 2.2,
+        "blocksMove": true,
+        "blocksBullets": true,
+        "blocksVision": true,
+        "blocksBlast": true
+      }
+    },
+    {
+      "prefabId": "landmark.m08.torii_gate",
+      "archetype": "M1_landmark_walkable",
+      "layer": "L2",
+      "label": "对称朱漆黑脊大鸟居顶梁笠木",
+      "assets": {
+        "default": "props/landmark_m08_torii_gate.png"
+      },
+      "collider": {
+        "shape": "none"
+      }
+    },
+    {
+      "prefabId": "landmark.m09.duel_grave_stele",
+      "archetype": "M3_landmark_solid",
+      "layer": "L2",
+      "label": "阶梯哥特方碑顶椎",
+      "assets": {
+        "default": "props/landmark_m09_duel_grave_stele.png"
+      },
+      "collider": {
+        "shape": "rect",
+        "heightClass": "low",
+        "w": 2.8,
+        "h": 2.2,
+        "blocksMove": true,
+        "blocksBullets": false,
+        "blocksVision": false,
+        "blocksBlast": false
+      }
+    },
+    {
+      "prefabId": "landmark.m10.crashed_polar_probe",
+      "archetype": "M3_landmark_solid",
+      "layer": "L2",
+      "label": "压扁失事钛金极地科考探测器残骸",
+      "assets": {
+        "default": "props/landmark_m10_crashed_polar_probe.png"
+      },
+      "collider": {
+        "shape": "rect",
+        "heightClass": "high",
+        "w": 2.8,
+        "h": 2.2,
+        "blocksMove": true,
+        "blocksBullets": true,
+        "blocksVision": true,
+        "blocksBlast": true
+      }
+    },
+    {
+      "prefabId": "landmark.m11.meal_ticket_machine",
+      "archetype": "M2_landmark_interactive",
+      "layer": "L2",
+      "label": "复古红光食堂餐券贩卖机顶盖",
+      "assets": {
+        "default": "props/landmark_m11_meal_ticket_machine.png"
+      },
+      "collider": {
+        "shape": "rect",
+        "heightClass": "high",
+        "w": 2.0,
+        "h": 1.4,
+        "blocksMove": true,
+        "blocksBullets": true,
+        "blocksVision": true,
+        "blocksBlast": true
+      }
+    },
+    {
+      "prefabId": "landmark.m11.principal_desk",
+      "archetype": "M3_landmark_solid",
+      "layer": "L2",
+      "label": "胡桃木校长作战办公桌",
+      "assets": {
+        "default": "props/landmark_m11_principal_desk.png"
+      },
+      "collider": {
+        "shape": "rect",
+        "heightClass": "high",
+        "w": 2.8,
+        "h": 2.2,
+        "blocksMove": true,
+        "blocksBullets": true,
+        "blocksVision": true,
+        "blocksBlast": true
+      }
+    },
+    {
+      "prefabId": "landmark.m12.peach_vending_machine",
+      "archetype": "M2_landmark_interactive",
+      "layer": "L2",
+      "label": "蓝白复古夏日果汁贩卖机顶盖",
+      "assets": {
+        "default": "props/landmark_m12_peach_vending_machine.png"
+      },
+      "collider": {
+        "shape": "rect",
+        "heightClass": "high",
+        "w": 2.0,
+        "h": 1.4,
+        "blocksMove": true,
+        "blocksBullets": true,
+        "blocksVision": true,
+        "blocksBlast": true
+      }
+    },
+    {
+      "prefabId": "landmark.m13.giant_pendulum_arc",
+      "archetype": "M3_landmark_solid",
+      "layer": "L2",
+      "label": "巨型黄铜钟摆弧槽遗迹地纹",
+      "assets": {
+        "default": "props/landmark_m13_giant_pendulum_arc.png"
+      },
+      "collider": {
+        "shape": "rect",
+        "heightClass": "high",
+        "w": 2.8,
+        "h": 2.2,
+        "blocksMove": true,
+        "blocksBullets": true,
+        "blocksVision": true,
+        "blocksBlast": true
+      }
+    },
+    {
+      "prefabId": "landmark.m13.ruined_radar_dish",
+      "archetype": "M3_landmark_solid",
+      "layer": "L2",
+      "label": "东南残破抛物面监听雷达盘",
+      "assets": {
+        "default": "props/landmark_m13_ruined_radar_dish.png"
+      },
+      "collider": {
+        "shape": "rect",
+        "heightClass": "high",
+        "w": 2.8,
+        "h": 2.2,
+        "blocksMove": true,
+        "blocksBullets": true,
+        "blocksVision": true,
+        "blocksBlast": true
+      }
+    },
+    {
+      "prefabId": "landmark.m14.shop_vending_bank",
+      "archetype": "M3_landmark_solid",
+      "layer": "L2",
+      "label": "复古红蓝白三联自动售货机商店组顶盖",
+      "assets": {
+        "default": "props/landmark_m14_shop_vending_bank.png"
+      },
+      "collider": {
+        "shape": "rect",
+        "heightClass": "high",
+        "w": 2.8,
+        "h": 2.2,
+        "blocksMove": true,
+        "blocksBullets": true,
+        "blocksVision": true,
+        "blocksBlast": true
+      }
+    },
+    {
+      "prefabId": "landmark.m15.frog_statue_altar",
+      "archetype": "M3_landmark_solid",
+      "layer": "L2",
+      "label": "南岸诹访子青苔石蛙方座",
+      "assets": {
+        "default": "props/landmark_m15_frog_statue_altar.png"
+      },
+      "collider": {
+        "shape": "rect",
+        "heightClass": "low",
+        "w": 2.8,
+        "h": 2.2,
+        "blocksMove": true,
+        "blocksBullets": false,
+        "blocksVision": false,
+        "blocksBlast": false
+      }
+    },
+    {
+      "prefabId": "landmark.m15.moriya_wind_altar",
+      "archetype": "M3_landmark_solid",
+      "layer": "L2",
+      "label": "守矢本殿紧凑素木木格赛钱箱",
+      "assets": {
+        "default": "props/landmark_m15_moriya_wind_altar.png"
+      },
+      "collider": {
+        "shape": "rect",
+        "heightClass": "low",
+        "w": 2.8,
+        "h": 2.2,
+        "blocksMove": true,
+        "blocksBullets": false,
+        "blocksVision": false,
+        "blocksBlast": false
+      }
+    },
+    {
+      "prefabId": "landmark.m15.snake_statue_altar",
+      "archetype": "M3_landmark_solid",
+      "layer": "L2",
+      "label": "北中神奈子盘蛇石像方座",
+      "assets": {
+        "default": "props/landmark_m15_snake_statue_altar.png"
+      },
+      "collider": {
+        "shape": "rect",
+        "heightClass": "low",
+        "w": 2.8,
+        "h": 2.2,
+        "blocksMove": true,
+        "blocksBullets": false,
+        "blocksVision": false,
+        "blocksBlast": false
+      }
+    },
+    {
+      "prefabId": "landmark.m16.viridian_glade_stump",
+      "archetype": "M3_landmark_solid",
+      "layer": "L2",
+      "label": "青苔古树桩与坂木半身像林隙遗座",
+      "assets": {
+        "default": "props/landmark_m16_viridian_glade_stump.png"
+      },
+      "collider": {
+        "shape": "rect",
+        "heightClass": "high",
+        "w": 2.8,
+        "h": 2.2,
+        "blocksMove": true,
+        "blocksBullets": true,
+        "blocksVision": true,
+        "blocksBlast": true
+      }
+    },
+    {
+      "prefabId": "landmark.m17.wind_turbine_base",
+      "archetype": "M3_landmark_solid",
+      "layer": "L2",
+      "label": "学园都市风力发电塔圆基座",
+      "assets": {
+        "default": "props/landmark_m17_wind_turbine_base.png"
+      },
+      "collider": {
+        "shape": "rect",
+        "heightClass": "high",
+        "w": 2.8,
+        "h": 2.2,
+        "blocksMove": true,
+        "blocksBullets": true,
+        "blocksVision": true,
+        "blocksBlast": true
+      }
+    },
+    {
+      "prefabId": "landmark.m18.autumn_postbox",
+      "archetype": "M3_landmark_solid",
+      "layer": "L2",
+      "label": "昭和复古圆筒红邮筒",
+      "assets": {
+        "default": "props/landmark_m18_autumn_postbox.png"
+      },
+      "collider": {
+        "shape": "rect",
+        "heightClass": "high",
+        "w": 2.8,
+        "h": 2.2,
+        "blocksMove": true,
+        "blocksBullets": true,
+        "blocksVision": true,
+        "blocksBlast": true
+      }
+    },
+    {
+      "prefabId": "landmark.m19.healing_machine_bay",
+      "archetype": "M3_landmark_solid",
+      "layer": "L2",
+      "label": "弧形珊瑚白 6 槽暖光自动恢复医疗台",
+      "assets": {
+        "default": "props/landmark_m19_healing_machine_bay.png"
+      },
+      "collider": {
+        "shape": "rect",
+        "heightClass": "high",
+        "w": 2.8,
+        "h": 2.2,
+        "blocksMove": true,
+        "blocksBullets": true,
+        "blocksVision": true,
+        "blocksBlast": true
+      }
+    },
+    {
+      "prefabId": "landmark.m19.pc_link_terminal",
+      "archetype": "M2_landmark_interactive",
+      "layer": "L2",
+      "label": "青光精灵中心医疗 PC 通讯终端",
+      "assets": {
+        "default": "props/landmark_m19_pc_link_terminal.png"
+      },
+      "collider": {
+        "shape": "rect",
+        "heightClass": "high",
+        "w": 2.0,
+        "h": 1.4,
+        "blocksMove": true,
+        "blocksBullets": true,
+        "blocksVision": true,
+        "blocksBlast": true
+      }
+    },
+    {
+      "prefabId": "landmark.m20.furukawa_brick_oven",
+      "archetype": "M3_landmark_solid",
+      "layer": "L2",
+      "label": "古河面包房贴墙红砖烤炉顶盖",
+      "assets": {
+        "default": "props/landmark_m20_furukawa_brick_oven.png"
+      },
+      "collider": {
+        "shape": "rect",
+        "heightClass": "high",
+        "w": 2.8,
+        "h": 2.2,
+        "blocksMove": true,
+        "blocksBullets": true,
+        "blocksVision": true,
+        "blocksBlast": true
+      }
+    },
+    {
+      "prefabId": "landmark.m20.spring_town_clock",
+      "archetype": "M3_landmark_solid",
+      "layer": "L2",
+      "label": "萧条小镇空白石制街角时钟基座顶帽",
+      "assets": {
+        "default": "props/landmark_m20_spring_town_clock.png"
+      },
+      "collider": {
+        "shape": "rect",
+        "heightClass": "high",
+        "w": 2.8,
+        "h": 2.2,
+        "blocksMove": true,
+        "blocksBullets": true,
+        "blocksVision": true,
+        "blocksBlast": true
+      }
+    },
+    {
+      "prefabId": "landmark.m21.central_helipad",
+      "archetype": "M3_landmark_solid",
+      "layer": "L2",
+      "label": "八角形战术停机坪同心起降环贴花",
+      "assets": {
+        "default": "props/landmark_m21_central_helipad.png"
+      },
+      "collider": {
+        "shape": "rect",
+        "heightClass": "low",
+        "w": 2.8,
+        "h": 2.2,
+        "blocksMove": true,
+        "blocksBullets": false,
+        "blocksVision": false,
+        "blocksBlast": false
+      }
+    },
+    {
+      "prefabId": "landmark.m22.origin_world_tree",
+      "archetype": "V3_canopy_occluder",
+      "layer": "L4",
+      "label": "正中央唯一巨木「初始之树」纯树冠层",
+      "assets": {
+        "default": "props/landmark_m22_origin_world_tree.png"
+      },
+      "collider": {
+        "shape": "circle",
+        "heightClass": "low",
+        "w": 0.8,
+        "h": 0.8,
+        "blocksMove": true
+      },
+      "canopyFade": true
+    },
+    {
+      "prefabId": "landmark.m23.scrap_airship_wreck",
+      "archetype": "M3_landmark_solid",
+      "layer": "L2",
+      "label": "精修半埋雪中的人偶废铁木骨小飞艇残骸",
+      "assets": {
+        "default": "props/landmark_m23_scrap_airship_wreck.png"
+      },
+      "collider": {
+        "shape": "rect",
+        "heightClass": "high",
+        "w": 2.8,
+        "h": 2.2,
+        "blocksMove": true,
+        "blocksBullets": true,
+        "blocksVision": true,
+        "blocksBlast": true
+      }
+    },
+    {
+      "prefabId": "landmark.m23.shattered_clock_dial",
+      "archetype": "M3_landmark_solid",
+      "layer": "L2",
+      "label": "半埋积雪的无刻度残破石质时空表盘遗迹",
+      "assets": {
+        "default": "props/landmark_m23_shattered_clock_dial.png"
+      },
+      "collider": {
+        "shape": "rect",
+        "heightClass": "high",
+        "w": 2.8,
+        "h": 2.2,
+        "blocksMove": true,
+        "blocksBullets": true,
+        "blocksVision": true,
+        "blocksBlast": true
+      }
+    },
+    {
+      "prefabId": "landmark.m24.eternal_gate_ring",
+      "archetype": "M1_landmark_walkable",
+      "layer": "L2",
+      "label": "破损新月石门中空圆环遗迹",
+      "assets": {
+        "default": "props/landmark_m24_eternal_gate_ring.png"
+      },
+      "collider": {
+        "shape": "none"
+      }
+    },
+    {
+      "prefabId": "landmark.m24.eternal_memory_desk",
+      "archetype": "M3_landmark_solid",
+      "layer": "L2",
+      "label": "碎石浮岛上的孤单白色课桌与金色丝带地",
+      "assets": {
+        "default": "props/landmark_m24_eternal_memory_desk.png"
+      },
+      "collider": {
+        "shape": "rect",
+        "heightClass": "high",
+        "w": 2.8,
+        "h": 2.2,
+        "blocksMove": true,
+        "blocksBullets": true,
+        "blocksVision": true,
+        "blocksBlast": true
+      }
+    },
+    {
+      "prefabId": "landmark.m25.holo_training_pad",
+      "archetype": "M1_landmark_walkable",
+      "layer": "L2",
+      "label": "中央平嵌圆形青紫同心环全息训练盘",
+      "assets": {
+        "default": "props/landmark_m25_holo_training_pad.png"
+      },
+      "collider": {
+        "shape": "none"
+      }
+    },
+    {
+      "prefabId": "landmark.m26.ancient_clash_crater",
+      "archetype": "M3_landmark_solid",
+      "layer": "L2",
+      "label": "中央浅凹古战陨坑与暗红残裂剑痕环",
+      "assets": {
+        "default": "props/landmark_m26_ancient_clash_crater.png"
+      },
+      "collider": {
+        "shape": "rect",
+        "heightClass": "high",
+        "w": 2.8,
+        "h": 2.2,
+        "blocksMove": true,
+        "blocksBullets": true,
+        "blocksVision": true,
+        "blocksBlast": true
+      }
+    },
+    {
+      "prefabId": "landmark.m27.jena_projector",
+      "archetype": "M3_landmark_solid",
+      "layer": "L2",
+      "label": "花菱天象馆双球哑铃状光学投影仪「耶拿",
+      "assets": {
+        "default": "props/landmark_m27_jena_projector.png"
+      },
+      "collider": {
+        "shape": "rect",
+        "heightClass": "high",
+        "w": 2.8,
+        "h": 2.2,
+        "blocksMove": true,
+        "blocksBullets": true,
+        "blocksVision": true,
+        "blocksBlast": true
+      }
+    },
+    {
+      "prefabId": "landmark.m27.powered_vending_bank",
+      "archetype": "M3_landmark_solid",
+      "layer": "L2",
+      "label": "黑暗角落泛暖青微光的复古自动售货机群",
+      "assets": {
+        "default": "props/landmark_m27_powered_vending_bank.png"
+      },
+      "collider": {
+        "shape": "rect",
+        "heightClass": "high",
+        "w": 2.8,
+        "h": 2.2,
+        "blocksMove": true,
+        "blocksBullets": true,
+        "blocksVision": true,
+        "blocksBlast": true
+      }
+    },
+    {
+      "prefabId": "landmark.m28.fargo_safebox_vault",
+      "archetype": "M3_landmark_solid",
+      "layer": "L2",
+      "label": "中央北缘弧形弹痕接待台与发青金微光「",
+      "assets": {
+        "default": "props/landmark_m28_fargo_safebox_vault.png"
+      },
+      "collider": {
+        "shape": "rect",
+        "heightClass": "high",
+        "w": 2.8,
+        "h": 2.2,
+        "blocksMove": true,
+        "blocksBullets": true,
+        "blocksVision": true,
+        "blocksBlast": true
+      }
+    },
+    {
+      "prefabId": "landmark.m29.kazamatsuri_stone_ring",
+      "archetype": "M1_landmark_walkable",
+      "layer": "L2",
+      "label": "中央平嵌中空青苔石环空地",
+      "assets": {
+        "default": "props/landmark_m29_kazamatsuri_stone_ring.png"
+      },
+      "collider": {
+        "shape": "none"
+      }
+    },
+    {
+      "prefabId": "landmark.m30.angel_mainframe_core",
+      "archetype": "M3_landmark_solid",
+      "layer": "L2",
+      "label": "北侧运转青绿微光格纳库超级计算机主控",
+      "assets": {
+        "default": "props/landmark_m30_angel_mainframe_core.png"
+      },
+      "collider": {
+        "shape": "rect",
+        "heightClass": "high",
+        "w": 2.8,
+        "h": 2.2,
+        "blocksMove": true,
+        "blocksBullets": true,
+        "blocksVision": true,
+        "blocksBlast": true
+      }
+    },
+    {
+      "prefabId": "landmark.m31.backyard_time_rift",
+      "archetype": "M3_landmark_solid",
+      "layer": "L2",
+      "label": "西南后院泛紫金微光的时空裂隙环与石灯",
+      "assets": {
+        "default": "props/landmark_m31_backyard_time_rift.png"
+      },
+      "collider": {
+        "shape": "rect",
+        "heightClass": "high",
+        "w": 2.8,
+        "h": 2.2,
+        "blocksMove": true,
+        "blocksBullets": true,
+        "blocksVision": true,
+        "blocksBlast": true
+      }
+    },
+    {
+      "prefabId": "landmark.m31.master_taiko_stage",
+      "archetype": "M3_landmark_solid",
+      "layer": "L2",
+      "label": "北楼测音厅桧木镶铜主台与大型牛皮祭典",
+      "assets": {
+        "default": "props/landmark_m31_master_taiko_stage.png"
+      },
+      "collider": {
+        "shape": "rect",
+        "heightClass": "low",
+        "w": 2.8,
+        "h": 2.2,
+        "blocksMove": true,
+        "blocksBullets": false,
+        "blocksVision": false,
+        "blocksBlast": false
+      }
+    },
+    {
+      "prefabId": "landmark.m31.taiko_mosaic_plaza",
+      "archetype": "M1_landmark_walkable",
+      "layer": "L2",
+      "label": "中央庭院平嵌朱红与青蓝同心圆鼓面马赛",
+      "assets": {
+        "default": "props/landmark_m31_taiko_mosaic_plaza.png"
+      },
+      "collider": {
+        "shape": "none"
+      }
+    },
+    {
+      "prefabId": "landmark.m32.breach_master_button",
+      "archetype": "M2_landmark_interactive",
+      "layer": "L2",
+      "label": "中央主控室曲线控制台与醒目「紧急收容",
+      "assets": {
+        "default": "props/landmark_m32_breach_master_button.png"
+      },
+      "collider": {
+        "shape": "rect",
+        "heightClass": "low",
+        "w": 2.0,
+        "h": 1.4,
+        "blocksMove": true,
+        "blocksBullets": false,
+        "blocksVision": false,
+        "blocksBlast": false
+      }
+    },
+    {
+      "prefabId": "landmark.m32.scp294_main_machine",
+      "archetype": "M2_landmark_interactive",
+      "layer": "L2",
+      "label": "主控室复古银灰咖啡贩卖机主机",
+      "assets": {
+        "default": "props/landmark_m32_scp294_main_machine.png"
+      },
+      "collider": {
+        "shape": "rect",
+        "heightClass": "high",
+        "w": 2.0,
+        "h": 1.4,
+        "blocksMove": true,
+        "blocksBullets": true,
+        "blocksVision": true,
+        "blocksBlast": true
+      }
+    },
+    {
+      "prefabId": "landmark.m33.kagari_phantom",
+      "archetype": "M2_landmark_interactive",
+      "layer": "L2",
+      "label": "小比例半透明白发黑裙红丝带虚影",
+      "assets": {
+        "default": "props/landmark_m33_kagari_phantom.png"
+      },
+      "collider": {
+        "shape": "none",
+        "heightClass": "",
+        "w": 0,
+        "h": 0,
+        "blocksMove": false,
+        "blocksBullets": false,
+        "blocksVision": false,
+        "blocksBlast": false
+      }
+    },
+    {
+      "prefabId": "landmark.m33.theory_of_life_scroll",
+      "archetype": "M1_landmark_walkable",
+      "layer": "L2",
+      "label": "深宝蓝半透明电路树『绘卷』",
+      "assets": {
+        "default": "props/landmark_m33_theory_of_life_scroll.png"
+      },
+      "collider": {
+        "shape": "none"
+      }
+    },
+    {
+      "prefabId": "landmark.m34.valhalla_central_shrine",
+      "archetype": "M2_landmark_interactive",
+      "layer": "L2",
+      "label": "中央平滑金边圆盘圣坛与紧凑蓝金星焰神",
+      "assets": {
+        "default": "props/landmark_m34_valhalla_central_shrine.png"
+      },
+      "collider": {
+        "shape": "rect",
+        "heightClass": "low",
+        "w": 2.0,
+        "h": 1.4,
+        "blocksMove": true,
+        "blocksBullets": false,
+        "blocksVision": false,
+        "blocksBlast": false
+      }
+    },
+    {
+      "prefabId": "pillar.m00.rift_obelisk",
+      "archetype": "W2_pillar_tall_solid",
+      "layer": "L1",
+      "label": "符文裂隙方尖碑柱",
+      "assets": {
+        "default": "props/pillar_m00_rift_obelisk.png"
+      },
+      "collider": {
+        "shape": "circle",
+        "heightClass": "high",
+        "w": 1.6,
+        "h": 1.6,
+        "blocksMove": true,
+        "blocksBullets": true,
+        "blocksVision": true,
+        "blocksBlast": true
+      }
+    },
+    {
+      "prefabId": "prop.m00.gas_canister",
+      "archetype": "I2_ground_forced_item",
+      "layer": "L2",
+      "label": "双联灰钢红带煤气罐地面直刷件",
+      "assets": {
+        "default": "props/prop_m00_gas_canister.png"
+      },
+      "collider": {
+        "shape": "none"
+      }
+    },
+    {
+      "prefabId": "prop.m00.shadow_bush",
+      "archetype": "S1_stealth_outdoor",
+      "layer": "L3",
+      "label": "暗青黑夜影潜行灌木丛",
+      "assets": {
+        "default": "props/prop_m00_shadow_bush.png"
+      },
+      "collider": {
+        "shape": "none"
+      },
+      "stealth": true
+    },
+    {
+      "prefabId": "prop.m00.turret_pad",
+      "archetype": "H2_defense_node",
+      "layer": "L2",
+      "label": "圆形防线炮台底座",
+      "assets": {
+        "default": "props/prop_m00_turret_pad.png"
+      },
+      "collider": {
+        "shape": "circle",
+        "heightClass": "low",
+        "w": 1.4,
+        "h": 1.4,
+        "blocksMove": true
+      }
+    },
+    {
+      "prefabId": "prop.m00.void_rubble_cover",
+      "archetype": "C1_cover_low",
+      "layer": "L1",
+      "label": "裂隙黑曜石碎石低矮掩体堆",
+      "assets": {
+        "default": "props/prop_m00_void_rubble_cover.png"
+      },
+      "collider": {
+        "shape": "rect",
+        "heightClass": "low",
+        "w": 1.8,
+        "h": 1.1,
+        "blocksMove": true
+      }
+    },
+    {
+      "prefabId": "prop.m01.alien_scrub_bush",
+      "archetype": "S1_stealth_outdoor",
+      "layer": "L3",
+      "label": "蓝翠异星潜行灌木",
+      "assets": {
+        "default": "props/prop_m01_alien_scrub_bush.png"
+      },
+      "collider": {
+        "shape": "none"
+      },
+      "stealth": true
+    },
+    {
+      "prefabId": "prop.m01.basalt_ridge_cover",
+      "archetype": "C1_cover_low",
+      "layer": "L1",
+      "label": "裂隙蓝灰异星碎岩簇低掩体",
+      "assets": {
+        "default": "props/prop_m01_basalt_ridge_cover.png"
+      },
+      "collider": {
+        "shape": "rect",
+        "heightClass": "low",
+        "w": 1.8,
+        "h": 1.1,
+        "blocksMove": true
+      }
+    },
+    {
+      "prefabId": "prop.m01.pulse_pylon",
+      "archetype": "H2_defense_node",
+      "layer": "L2",
+      "label": "脉冲电弧防御桩",
+      "assets": {
+        "default": "props/prop_m01_pulse_pylon.png"
+      },
+      "collider": {
+        "shape": "circle",
+        "heightClass": "low",
+        "w": 1.4,
+        "h": 1.4,
+        "blocksMove": true
+      }
+    },
+    {
+      "prefabId": "prop.m02.bleacher_bench",
+      "archetype": "C1_cover_low",
+      "layer": "L1",
+      "label": "棒球场/跑道木质看台长凳",
+      "assets": {
+        "default": "props/prop_m02_bleacher_bench.png"
+      },
+      "collider": {
+        "shape": "rect",
+        "heightClass": "low",
+        "w": 1.8,
+        "h": 1.1,
+        "blocksMove": true
+      }
+    },
+    {
+      "prefabId": "prop.m02.campus_hedge_bush",
+      "archetype": "S1_stealth_outdoor",
+      "layer": "L3",
+      "label": "暮色校园修剪灌木树篱",
+      "assets": {
+        "default": "props/prop_m02_campus_hedge_bush.png"
+      },
+      "collider": {
+        "shape": "none"
+      },
+      "stealth": true
+    },
+    {
+      "prefabId": "prop.m02.campus_tree_canopy",
+      "archetype": "V3_canopy_occluder",
+      "layer": "L4",
+      "label": "暮色秋叶校园树冠",
+      "assets": {
+        "default": "props/prop_m02_campus_tree_canopy.png"
+      },
+      "collider": {
+        "shape": "circle",
+        "heightClass": "low",
+        "w": 0.8,
+        "h": 0.8,
+        "blocksMove": true
+      },
+      "canopyFade": true
+    },
+    {
+      "prefabId": "prop.m02.chainlink_fence",
+      "archetype": "C1_cover_low",
+      "layer": "L1",
+      "label": "深绿棒球场铁丝网护栏段",
+      "assets": {
+        "default": "props/prop_m02_chainlink_fence.png"
+      },
+      "collider": {
+        "shape": "rect",
+        "heightClass": "low",
+        "w": 1.8,
+        "h": 1.1,
+        "blocksMove": true
+      }
+    },
+    {
+      "prefabId": "prop.m03.snow_bench_clean",
+      "archetype": "C1_cover_low",
+      "layer": "L1",
+      "label": "干净去白边积雪公园长凳",
+      "assets": {
+        "default": "props/prop_m03_snow_bench_clean.png"
+      },
+      "collider": {
+        "shape": "rect",
+        "heightClass": "low",
+        "w": 1.8,
+        "h": 1.1,
+        "blocksMove": true
+      }
+    },
+    {
+      "prefabId": "prop.m03.snowy_pine_bush",
+      "archetype": "S1_stealth_outdoor",
+      "layer": "L3",
+      "label": "覆雪松林潜行灌木",
+      "assets": {
+        "default": "props/prop_m03_snowy_pine_bush.png"
+      },
+      "collider": {
+        "shape": "none"
+      },
+      "stealth": true
+    },
+    {
+      "prefabId": "prop.m03.snowy_pine_tree",
+      "archetype": "V0_decal_non_solid",
+      "layer": "L0",
+      "label": "覆雪冷杉松树冠",
+      "assets": {
+        "default": "props/prop_m03_snowy_pine_tree.png"
+      },
+      "collider": {
+        "shape": "none"
+      }
+    },
+    {
+      "prefabId": "prop.m03.street_lantern_post",
+      "archetype": "C1_cover_low",
+      "layer": "L1",
+      "label": "铸铁路灯顶帽",
+      "assets": {
+        "default": "props/prop_m03_street_lantern_post.png"
+      },
+      "collider": {
+        "shape": "rect",
+        "heightClass": "low",
+        "w": 1.8,
+        "h": 1.1,
+        "blocksMove": true
+      }
+    },
+    {
+      "prefabId": "prop.m04.alien_kelp_bush",
+      "archetype": "S1_stealth_outdoor",
+      "layer": "L3",
+      "label": "雾青灰绿海藻苔藓潜行灌木",
+      "assets": {
+        "default": "props/prop_m04_alien_kelp_bush.png"
+      },
+      "collider": {
+        "shape": "none"
+      },
+      "stealth": true
+    },
+    {
+      "prefabId": "prop.m04.radar_dish_decor",
+      "archetype": "M3_landmark_solid",
+      "layer": "L2",
+      "label": "银灰抛物面气象雷达盘",
+      "assets": {
+        "default": "props/prop_m04_radar_dish_decor.png"
+      },
+      "collider": {
+        "shape": "rect",
+        "heightClass": "high",
+        "w": 2.8,
+        "h": 2.2,
+        "blocksMove": true,
+        "blocksBullets": true,
+        "blocksVision": true,
+        "blocksBlast": true
+      }
+    },
+    {
+      "prefabId": "prop.m04.symmetriad_spire",
+      "archetype": "C1_cover_low",
+      "layer": "L1",
+      "label": "低平湿润苔藓卵石礁簇",
+      "assets": {
+        "default": "props/prop_m04_symmetriad_spire.png"
+      },
+      "collider": {
+        "shape": "rect",
+        "heightClass": "low",
+        "w": 1.8,
+        "h": 1.1,
+        "blocksMove": true
+      }
+    },
+    {
+      "prefabId": "prop.m05.blast_door",
+      "archetype": "D1_door_device",
+      "layer": "L2",
+      "label": "双开电子滑动防爆门",
+      "assets": {
+        "closed": "props/prop_m05_blast_door_closed.png",
+        "open": "props/prop_m05_blast_door_open.png"
+      },
+      "collider": {
+        "shape": "rect",
+        "heightClass": "high",
+        "w": 3.2,
+        "h": 0.9,
+        "blocksMove": true,
+        "blocksBullets": true,
+        "blocksVision": true,
+        "blocksBlast": true,
+        "toggleOnOpen": true
+      }
+    },
+    {
+      "prefabId": "prop.m05.cable_rack_blind",
+      "archetype": "S2_stealth_indoor",
+      "layer": "L3",
+      "label": "室内悬挂遮光幕布 / 电缆帘",
+      "assets": {
+        "default": "props/prop_m05_cable_rack_blind.png"
+      },
+      "collider": {
+        "shape": "none"
+      },
+      "stealth": true
+    },
+    {
+      "prefabId": "prop.m05.ceiling_lamp_strip",
+      "archetype": "C1_cover_low",
+      "layer": "L1",
+      "label": "工业嵌入式走廊灯带",
+      "assets": {
+        "default": "props/prop_m05_ceiling_lamp_strip.png"
+      },
+      "collider": {
+        "shape": "rect",
+        "heightClass": "low",
+        "w": 1.8,
+        "h": 1.1,
+        "blocksMove": true
+      }
+    },
+    {
+      "prefabId": "prop.m05.darkroom_roof",
+      "archetype": "S1_stealth_outdoor",
+      "layer": "L3",
+      "label": "暗房顶层不透明钢板顶盖",
+      "assets": {
+        "default": "props/prop_m05_darkroom_roof.png"
+      },
+      "collider": {
+        "shape": "none"
+      },
+      "stealth": true
+    },
+    {
+      "prefabId": "prop.m05.defense_turret_node",
+      "archetype": "H2_defense_node",
+      "layer": "L2",
+      "label": "地面自动激光防御发射节点",
+      "assets": {
+        "default": "props/prop_m05_defense_turret_node.png"
+      },
+      "collider": {
+        "shape": "circle",
+        "heightClass": "low",
+        "w": 1.4,
+        "h": 1.4,
+        "blocksMove": true
+      }
+    },
+    {
+      "prefabId": "prop.m05.server_cover",
+      "archetype": "C1_cover_low",
+      "layer": "L1",
+      "label": "低矮服务器机柜掩体",
+      "assets": {
+        "default": "props/prop_m05_server_cover.png"
+      },
+      "collider": {
+        "shape": "rect",
+        "heightClass": "low",
+        "w": 1.8,
+        "h": 1.1,
+        "blocksMove": true
+      }
+    },
+    {
+      "prefabId": "prop.m06.mossy_garden_wall",
+      "archetype": "C1_cover_low",
+      "layer": "L1",
+      "label": "苔藓低矮石雕花园矮墙掩体",
+      "assets": {
+        "default": "props/prop_m06_mossy_garden_wall.png"
+      },
+      "collider": {
+        "shape": "rect",
+        "heightClass": "low",
+        "w": 1.8,
+        "h": 1.1,
+        "blocksMove": true
+      }
+    },
+    {
+      "prefabId": "prop.m06.sunflower_bush",
+      "archetype": "S1_stealth_outdoor",
+      "layer": "L3",
+      "label": "暮色月光高耸向日葵潜行花丛",
+      "assets": {
+        "default": "props/prop_m06_sunflower_bush.png"
+      },
+      "collider": {
+        "shape": "none"
+      },
+      "stealth": true
+    },
+    {
+      "prefabId": "prop.m06.youkai_ward_node",
+      "archetype": "H2_defense_node",
+      "layer": "L2",
+      "label": "紫红妖怪结界符阵防御节点",
+      "assets": {
+        "default": "props/prop_m06_youkai_ward_node.png"
+      },
+      "collider": {
+        "shape": "circle",
+        "heightClass": "low",
+        "w": 1.4,
+        "h": 1.4,
+        "blocksMove": true
+      }
+    },
+    {
+      "prefabId": "prop.m07.hidden_bust_corner",
+      "archetype": "I1_hidden_pickup",
+      "layer": "L2",
+      "label": "盲盒式迷你 PVC 半身手办",
+      "assets": {
+        "default": "props/prop_m07_hidden_bust_corner_v1.png",
+        "v2": "props/prop_m07_hidden_bust_corner_v2.png",
+        "v3": "props/prop_m07_hidden_bust_corner_v3.png"
+      },
+      "collider": {
+        "shape": "none"
+      }
+    },
+    {
+      "prefabId": "prop.m07.ice_patch_decor",
+      "archetype": "V0_decal_non_solid",
+      "layer": "L0",
+      "label": "东北⑨号冰霜浅滩薄冰覆盖贴图",
+      "assets": {
+        "default": "props/prop_m07_ice_patch_decor.png"
+      },
+      "collider": {
+        "shape": "none"
+      }
+    },
+    {
+      "prefabId": "prop.m07.park_bench_marble",
+      "archetype": "C1_cover_low",
+      "layer": "L1",
+      "label": "苔纹浅白大理石公园长凳",
+      "assets": {
+        "default": "props/prop_m07_park_bench_marble.png"
+      },
+      "collider": {
+        "shape": "rect",
+        "heightClass": "low",
+        "w": 1.8,
+        "h": 1.1,
+        "blocksMove": true
+      }
+    },
+    {
+      "prefabId": "prop.m07.park_hedge_bush",
+      "archetype": "S1_stealth_outdoor",
+      "layer": "L3",
+      "label": "修剪整齐的欧式黄杨树篱潜行灌木",
+      "assets": {
+        "default": "props/prop_m07_park_hedge_bush.png"
+      },
+      "collider": {
+        "shape": "none"
+      },
+      "stealth": true
+    },
+    {
+      "prefabId": "prop.m07.park_lamp_post",
+      "archetype": "V4_light_anchor",
+      "layer": "L3",
+      "label": "锻铁欧式庭院灯顶盖",
+      "assets": {
+        "default": "props/prop_m07_park_lamp_post.png"
+      },
+      "collider": {
+        "shape": "circle",
+        "heightClass": "low",
+        "w": 0.5,
+        "h": 0.5,
+        "blocksMove": true
+      },
+      "light": {
+        "color": "#ffd896",
+        "radiusM": 8.0,
+        "intensity": 0.5
+      }
+    },
+    {
+      "prefabId": "prop.m07.park_statue_decor",
+      "archetype": "W2_pillar_tall_solid",
+      "layer": "L1",
+      "label": "纯装饰欧式石雕像柱",
+      "assets": {
+        "default": "props/prop_m07_park_statue_decor.png"
+      },
+      "collider": {
+        "shape": "circle",
+        "heightClass": "high",
+        "w": 1.6,
+        "h": 1.6,
+        "blocksMove": true,
+        "blocksBullets": true,
+        "blocksVision": true,
+        "blocksBlast": true
+      }
+    },
+    {
+      "prefabId": "prop.m08.feather_petal_decal",
+      "archetype": "V0_decal_non_solid",
+      "layer": "L0",
+      "label": "散落白羽与淡樱花瓣贴花",
+      "assets": {
+        "default": "props/prop_m08_feather_petal_decal.png"
+      },
+      "collider": {
+        "shape": "none"
+      }
+    },
+    {
+      "prefabId": "prop.m08.sakura_canopy_decor",
+      "archetype": "V3_canopy_occluder",
+      "layer": "L4",
+      "label": "暮色樱树俯视花冠",
+      "assets": {
+        "default": "props/prop_m08_sakura_canopy_decor.png"
+      },
+      "collider": {
+        "shape": "circle",
+        "heightClass": "low",
+        "w": 0.8,
+        "h": 0.8,
+        "blocksMove": true
+      },
+      "canopyFade": true
+    },
+    {
+      "prefabId": "prop.m08.shrine_cedar_bush",
+      "archetype": "S1_stealth_outdoor",
+      "layer": "L3",
+      "label": "暮色古杉夏草潜行灌木",
+      "assets": {
+        "default": "props/prop_m08_shrine_cedar_bush.png"
+      },
+      "collider": {
+        "shape": "none"
+      },
+      "stealth": true
+    },
+    {
+      "prefabId": "prop.m08.stone_lantern",
+      "archetype": "C2_cover_low_lit",
+      "layer": "L1",
+      "label": "青苔石灯笼顶盖",
+      "assets": {
+        "default": "props/prop_m08_stone_lantern.png"
+      },
+      "collider": {
+        "shape": "circle",
+        "heightClass": "low",
+        "w": 1.3,
+        "h": 1.3,
+        "blocksMove": true
+      },
+      "light": {
+        "color": "#ffbc6b",
+        "radiusM": 7.5,
+        "intensity": 0.55,
+        "pulseSec": 4.0
+      }
+    },
+    {
+      "prefabId": "prop.m09.bone_pit_decal",
+      "archetype": "V0_decal_non_solid",
+      "layer": "L0",
+      "label": "东侧浅凹遗骸土坑贴花",
+      "assets": {
+        "default": "props/prop_m09_bone_pit_decal.png"
+      },
+      "collider": {
+        "shape": "none"
+      }
+    },
+    {
+      "prefabId": "prop.m09.dead_oak_tree",
+      "archetype": "C1_cover_low",
+      "layer": "L1",
+      "label": "枯死扭曲老树",
+      "assets": {
+        "default": "props/prop_m09_dead_oak_tree.png"
+      },
+      "collider": {
+        "shape": "rect",
+        "heightClass": "low",
+        "w": 1.8,
+        "h": 1.1,
+        "blocksMove": true
+      }
+    },
+    {
+      "prefabId": "prop.m09.gravestone_cover",
+      "archetype": "C1_cover_low",
+      "layer": "L1",
+      "label": "歪斜青苔墓碑顶面掩体",
+      "assets": {
+        "default": "props/prop_m09_gravestone_cover_v1.png",
+        "v2": "props/prop_m09_gravestone_cover_v2.png",
+        "v3": "props/prop_m09_gravestone_cover_v3.png"
+      },
+      "collider": {
+        "shape": "rect",
+        "heightClass": "low",
+        "w": 1.8,
+        "h": 1.1,
+        "blocksMove": true
+      }
+    },
+    {
+      "prefabId": "prop.m09.pitfall_rune_tile",
+      "archetype": "H1_trap_hazard",
+      "layer": "L2",
+      "label": "黑曜石紫纹落穴陷阱方砖",
+      "assets": {
+        "default": "props/prop_m09_pitfall_rune_tile.png"
+      },
+      "collider": {
+        "shape": "none"
+      }
+    },
+    {
+      "prefabId": "prop.m09.thorn_grave_bush",
+      "archetype": "S1_stealth_outdoor",
+      "layer": "L3",
+      "label": "干枯黑绿荆棘潜行灌木",
+      "assets": {
+        "default": "props/prop_m09_thorn_grave_bush.png"
+      },
+      "collider": {
+        "shape": "none"
+      },
+      "stealth": true
+    },
+    {
+      "prefabId": "prop.m09.tomb_candle_lantern",
+      "archetype": "V4_light_anchor",
+      "layer": "L3",
+      "label": "八角锻铁墓园幽光灯顶盖",
+      "assets": {
+        "default": "props/prop_m09_tomb_candle_lantern.png"
+      },
+      "collider": {
+        "shape": "circle",
+        "heightClass": "low",
+        "w": 0.5,
+        "h": 0.5,
+        "blocksMove": true
+      },
+      "light": {
+        "color": "#ffd896",
+        "radiusM": 8.0,
+        "intensity": 0.5
+      }
+    },
+    {
+      "prefabId": "prop.m10.basalt_ramp_scenery",
+      "archetype": "V0_decal_non_solid",
+      "layer": "L0",
+      "label": "单层浅阶玄武岩斜坡模块",
+      "assets": {
+        "default": "props/prop_m10_basalt_ramp_scenery.png"
+      },
+      "collider": {
+        "shape": "none"
+      }
+    },
+    {
+      "prefabId": "prop.m10.basalt_slab_cover",
+      "archetype": "C1_cover_low",
+      "layer": "L1",
+      "label": "单层矮崖边沿",
+      "assets": {
+        "default": "props/prop_m10_basalt_slab_cover.png"
+      },
+      "collider": {
+        "shape": "rect",
+        "heightClass": "low",
+        "w": 1.8,
+        "h": 1.1,
+        "blocksMove": true
+      }
+    },
+    {
+      "prefabId": "prop.m10.hull_bridge_scrap",
+      "archetype": "V0_decal_non_solid",
+      "layer": "L0",
+      "label": "残骸金属浮桥",
+      "assets": {
+        "default": "props/prop_m10_hull_bridge_scrap.png"
+      },
+      "collider": {
+        "shape": "none"
+      }
+    },
+    {
+      "prefabId": "prop.m10.methane_crystal_cluster",
+      "archetype": "V4_light_anchor",
+      "layer": "L3",
+      "label": "冰青甲烷结晶簇",
+      "assets": {
+        "default": "props/prop_m10_methane_crystal_cluster.png"
+      },
+      "collider": {
+        "shape": "circle",
+        "heightClass": "low",
+        "w": 0.5,
+        "h": 0.5,
+        "blocksMove": true
+      },
+      "light": {
+        "color": "#ffd896",
+        "radiusM": 8.0,
+        "intensity": 0.5
+      }
+    },
+    {
+      "prefabId": "prop.m10.pressure_lichen_bush",
+      "archetype": "S1_stealth_outdoor",
+      "layer": "L3",
+      "label": "紫青压扁异星地衣潜行灌木",
+      "assets": {
+        "default": "props/prop_m10_pressure_lichen_bush.png"
+      },
+      "collider": {
+        "shape": "none"
+      },
+      "stealth": true
+    },
+    {
+      "prefabId": "prop.m11.blackout_curtain_alcove",
+      "archetype": "S2_stealth_indoor",
+      "layer": "L3",
+      "label": "深色遮光幕布与滑轨暗格",
+      "assets": {
+        "default": "props/prop_m11_blackout_curtain_alcove.png"
+      },
+      "collider": {
+        "shape": "none"
+      },
+      "stealth": true
+    },
+    {
+      "prefabId": "prop.m11.booby_trap_plate",
+      "archetype": "H1_trap_hazard",
+      "layer": "L2",
+      "label": "黄红夸张压力踏板与弹簧铁锤轨道警示纹",
+      "assets": {
+        "default": "props/prop_m11_booby_trap_plate.png"
+      },
+      "collider": {
+        "shape": "none"
+      }
+    },
+    {
+      "prefabId": "prop.m11.ceiling_lamp_strip",
+      "archetype": "V4_light_anchor",
+      "layer": "L3",
+      "label": "双管荧光吸顶灯条",
+      "assets": {
+        "default": "props/prop_m11_ceiling_lamp_strip.png"
+      },
+      "collider": {
+        "shape": "none"
+      },
+      "light": {
+        "color": "#ffd896",
+        "radiusM": 8.0,
+        "intensity": 0.5
+      }
+    },
+    {
+      "prefabId": "prop.m11.leather_sofa_cover",
+      "archetype": "C1_cover_low",
+      "layer": "L1",
+      "label": "深棕黑拉扣真皮办公沙发",
+      "assets": {
+        "default": "props/prop_m11_leather_sofa_cover.png"
+      },
+      "collider": {
+        "shape": "rect",
+        "heightClass": "low",
+        "w": 1.8,
+        "h": 1.1,
+        "blocksMove": true
+      }
+    },
+    {
+      "prefabId": "prop.m12.coastal_pine_bush",
+      "archetype": "S1_stealth_outdoor",
+      "layer": "L3",
+      "label": "海岸防风黑松潜行灌木",
+      "assets": {
+        "default": "props/prop_m12_coastal_pine_bush.png"
+      },
+      "collider": {
+        "shape": "none"
+      },
+      "stealth": true
+    },
+    {
+      "prefabId": "prop.m12.seawall_embankment",
+      "archetype": "C1_cover_low",
+      "layer": "L1",
+      "label": "单层混凝土海堤顶梁",
+      "assets": {
+        "default": "props/prop_m12_seawall_embankment.png"
+      },
+      "collider": {
+        "shape": "rect",
+        "heightClass": "low",
+        "w": 1.8,
+        "h": 1.1,
+        "blocksMove": true
+      }
+    },
+    {
+      "prefabId": "prop.m12.seawall_stairs",
+      "archetype": "T0_ground_tile",
+      "layer": "L0",
+      "label": "单层海堤下滩五级混凝土石阶",
+      "assets": {
+        "default": "props/prop_m12_seawall_stairs.png"
+      },
+      "collider": {
+        "shape": "none"
+      }
+    },
+    {
+      "prefabId": "prop.m12.wooden_rowboat_decor",
+      "archetype": "C1_cover_low",
+      "layer": "L1",
+      "label": "南栈桥系泊风化木制小舟",
+      "assets": {
+        "default": "props/prop_m12_wooden_rowboat_decor.png"
+      },
+      "collider": {
+        "shape": "rect",
+        "heightClass": "low",
+        "w": 1.8,
+        "h": 1.1,
+        "blocksMove": true
+      }
+    },
+    {
+      "prefabId": "prop.m13.ash_ridge_bush",
+      "archetype": "S1_stealth_outdoor",
+      "layer": "L3",
+      "label": "金属灰晶碎屑潜行带",
+      "assets": {
+        "default": "props/prop_m13_ash_ridge_bush.png"
+      },
+      "collider": {
+        "shape": "none"
+      },
+      "stealth": true
+    },
+    {
+      "prefabId": "prop.m13.dehydrated_scrolls",
+      "archetype": "C1_cover_low",
+      "layer": "L1",
+      "label": "浅褐纤维脱水卷轴堆",
+      "assets": {
+        "default": "props/prop_m13_dehydrated_scrolls.png"
+      },
+      "collider": {
+        "shape": "rect",
+        "heightClass": "low",
+        "w": 1.8,
+        "h": 1.1,
+        "blocksMove": true
+      }
+    },
+    {
+      "prefabId": "prop.m13.deterrence_pedestal",
+      "archetype": "V4_light_anchor",
+      "layer": "L3",
+      "label": "执剑人威慑红钮黑石座",
+      "assets": {
+        "default": "props/prop_m13_deterrence_pedestal.png"
+      },
+      "collider": {
+        "shape": "circle",
+        "heightClass": "low",
+        "w": 0.5,
+        "h": 0.5,
+        "blocksMove": true
+      },
+      "light": {
+        "color": "#ffd896",
+        "radiusM": 8.0,
+        "intensity": 0.5
+      }
+    },
+    {
+      "prefabId": "prop.m13.droplet_pod_decor",
+      "archetype": "C1_cover_low",
+      "layer": "L1",
+      "label": "镜面银铬强相互作用水滴探测器",
+      "assets": {
+        "default": "props/prop_m13_droplet_pod_decor.png"
+      },
+      "collider": {
+        "shape": "rect",
+        "heightClass": "low",
+        "w": 1.8,
+        "h": 1.1,
+        "blocksMove": true
+      }
+    },
+    {
+      "prefabId": "prop.m13.obsidian_boulder_cluster",
+      "archetype": "C1_cover_low",
+      "layer": "L1",
+      "label": "黑曜岩焦土巨石露头与碎岩堆",
+      "assets": {
+        "default": "props/prop_m13_obsidian_boulder_cluster_v1.png",
+        "v2": "props/prop_m13_obsidian_boulder_cluster_v2.png"
+      },
+      "collider": {
+        "shape": "rect",
+        "heightClass": "low",
+        "w": 1.8,
+        "h": 1.1,
+        "blocksMove": true
+      }
+    },
+    {
+      "prefabId": "prop.m13.obsidian_stairs",
+      "archetype": "T0_ground_tile",
+      "layer": "L0",
+      "label": "单层黑曜石五级观测台台阶",
+      "assets": {
+        "default": "props/prop_m13_obsidian_stairs.png"
+      },
+      "collider": {
+        "shape": "none"
+      }
+    },
+    {
+      "prefabId": "prop.m13.plaza_monolith_pillar",
+      "archetype": "W2_pillar_tall_solid",
+      "layer": "L1",
+      "label": "中央广场北口黑曜石黄铜线刻方柱顶帽",
+      "assets": {
+        "default": "props/prop_m13_plaza_monolith_pillar.png"
+      },
+      "collider": {
+        "shape": "circle",
+        "heightClass": "high",
+        "w": 1.6,
+        "h": 1.6,
+        "blocksMove": true,
+        "blocksBullets": true,
+        "blocksVision": true,
+        "blocksBlast": true
+      }
+    },
+    {
+      "prefabId": "prop.m14.bicycle_rack_cover",
+      "archetype": "C1_cover_low",
+      "layer": "L1",
+      "label": "东南波纹板自行车棚顶盖",
+      "assets": {
+        "default": "props/prop_m14_bicycle_rack_cover.png"
+      },
+      "collider": {
+        "shape": "rect",
+        "heightClass": "low",
+        "w": 1.8,
+        "h": 1.1,
+        "blocksMove": true
+      }
+    },
+    {
+      "prefabId": "prop.m14.infirmary_bed_cover",
+      "archetype": "C1_cover_low",
+      "layer": "L1",
+      "label": "保健室白框薄荷被静养病床",
+      "assets": {
+        "default": "props/prop_m14_infirmary_bed_cover.png"
+      },
+      "collider": {
+        "shape": "rect",
+        "heightClass": "low",
+        "w": 1.8,
+        "h": 1.1,
+        "blocksMove": true
+      }
+    },
+    {
+      "prefabId": "prop.m14.sakura_canopy_decor",
+      "archetype": "V3_canopy_occluder",
+      "layer": "L4",
+      "label": "暮春樱花树俯视花冠",
+      "assets": {
+        "default": "props/prop_m14_sakura_canopy_decor.png"
+      },
+      "collider": {
+        "shape": "circle",
+        "heightClass": "low",
+        "w": 0.8,
+        "h": 0.8,
+        "blocksMove": true
+      },
+      "canopyFade": true
+    },
+    {
+      "prefabId": "prop.m14.sakura_hedge_bush",
+      "archetype": "S1_stealth_outdoor",
+      "layer": "L3",
+      "label": "落樱修剪灌木树篱潜行丛",
+      "assets": {
+        "default": "props/prop_m14_sakura_hedge_bush.png"
+      },
+      "collider": {
+        "shape": "none"
+      },
+      "stealth": true
+    },
+    {
+      "prefabId": "prop.m14.sakura_retaining_wall",
+      "archetype": "C1_cover_low",
+      "layer": "L1",
+      "label": "单层樱花坂道石砌挡土墙顶梁",
+      "assets": {
+        "default": "props/prop_m14_sakura_retaining_wall.png"
+      },
+      "collider": {
+        "shape": "rect",
+        "heightClass": "low",
+        "w": 1.8,
+        "h": 1.1,
+        "blocksMove": true
+      }
+    },
+    {
+      "prefabId": "prop.m14.sakura_stairs",
+      "archetype": "T0_ground_tile",
+      "layer": "L0",
+      "label": "单层混凝土樱花坂道六级侧阶",
+      "assets": {
+        "default": "props/prop_m14_sakura_stairs.png"
+      },
+      "collider": {
+        "shape": "none"
+      }
+    },
+    {
+      "prefabId": "prop.m14.student_desk_cover",
+      "archetype": "C1_cover_low",
+      "layer": "L1",
+      "label": "日式教室木质学生课桌椅",
+      "assets": {
+        "default": "props/prop_m14_student_desk_cover.png"
+      },
+      "collider": {
+        "shape": "rect",
+        "heightClass": "low",
+        "w": 1.8,
+        "h": 1.1,
+        "blocksMove": true
+      }
+    },
+    {
+      "prefabId": "prop.m15.cedar_canopy_decor",
+      "archetype": "V3_canopy_occluder",
+      "layer": "L4",
+      "label": "高山树冠 **种变体**",
+      "assets": {
+        "default": "props/prop_m15_cedar_canopy_decor.png",
+        "v2": "props/prop_m15_cedar_canopy_decor_v2.png",
+        "v3": "props/prop_m15_cedar_canopy_decor_v3.png",
+        "v4": "props/prop_m15_cedar_canopy_decor_v4.png"
+      },
+      "collider": {
+        "shape": "circle",
+        "heightClass": "low",
+        "w": 0.8,
+        "h": 0.8,
+        "blocksMove": true
+      },
+      "canopyFade": true
+    },
+    {
+      "prefabId": "prop.m15.mountain_cedar_bush",
+      "archetype": "S1_stealth_outdoor",
+      "layer": "L3",
+      "label": "深翠高山冷杉与山蕨潜行灌木",
+      "assets": {
+        "default": "props/prop_m15_mountain_cedar_bush.png"
+      },
+      "collider": {
+        "shape": "none"
+      },
+      "stealth": true
+    },
+    {
+      "prefabId": "prop.m15.onbashira_pillar",
+      "archetype": "W2_pillar_tall_solid",
+      "layer": "L1",
+      "label": "缠绕注连绳与纸垂的巨型御柱顶帽",
+      "assets": {
+        "default": "props/prop_m15_onbashira_pillar.png"
+      },
+      "collider": {
+        "shape": "circle",
+        "heightClass": "high",
+        "w": 1.6,
+        "h": 1.6,
+        "blocksMove": true,
+        "blocksBullets": true,
+        "blocksVision": true,
+        "blocksBlast": true
+      }
+    },
+    {
+      "prefabId": "prop.m15.shimenawa_banner",
+      "archetype": "V0_decal_non_solid",
+      "layer": "L0",
+      "label": "守矢本殿门楣注连绳、白纸垂与靛蓝神纹",
+      "assets": {
+        "default": "props/prop_m15_shimenawa_banner.png"
+      },
+      "collider": {
+        "shape": "none"
+      }
+    },
+    {
+      "prefabId": "prop.m15.shrine_terrace_ledge",
+      "archetype": "C1_cover_low",
+      "layer": "L1",
+      "label": "东岸神社单层青苔石砌挡土矮沿",
+      "assets": {
+        "default": "props/prop_m15_shrine_terrace_ledge.png"
+      },
+      "collider": {
+        "shape": "rect",
+        "heightClass": "low",
+        "w": 1.8,
+        "h": 1.1,
+        "blocksMove": true
+      }
+    },
+    {
+      "prefabId": "prop.m15.stone_lantern_cool",
+      "archetype": "V4_light_anchor",
+      "layer": "L3",
+      "label": "青苔花岗岩冷调石灯笼顶盖",
+      "assets": {
+        "default": "props/prop_m15_stone_lantern_cool.png"
+      },
+      "collider": {
+        "shape": "circle",
+        "heightClass": "low",
+        "w": 0.5,
+        "h": 0.5,
+        "blocksMove": true
+      },
+      "light": {
+        "color": "#ffd896",
+        "radiusM": 8.0,
+        "intensity": 0.5
+      }
+    },
+    {
+      "prefabId": "prop.m16.ancient_forest_tree",
+      "archetype": "V3_canopy_occluder",
+      "layer": "L4",
+      "label": "常磐森林树冠 **种变体**",
+      "assets": {
+        "default": "props/prop_m16_ancient_forest_tree.png",
+        "v2": "props/prop_m16_ancient_forest_tree_v2.png",
+        "v3": "props/prop_m16_ancient_forest_tree_v3.png",
+        "v4": "props/prop_m16_ancient_forest_tree_v4.png"
+      },
+      "collider": {
+        "shape": "circle",
+        "heightClass": "low",
+        "w": 0.8,
+        "h": 0.8,
+        "blocksMove": true
+      },
+      "canopyFade": true
+    },
+    {
+      "prefabId": "prop.m16.bear_trap",
+      "archetype": "H1_trap_hazard",
+      "layer": "L2",
+      "label": "暗铁锯齿捕兽器",
+      "assets": {
+        "default": "props/prop_m16_bear_trap.png"
+      },
+      "collider": {
+        "shape": "none"
+      }
+    },
+    {
+      "prefabId": "prop.m16.campfire_ring",
+      "archetype": "C2_cover_low_lit",
+      "layer": "L1",
+      "label": "东南护林营地石砌营火圈",
+      "assets": {
+        "default": "props/prop_m16_campfire_ring.png"
+      },
+      "collider": {
+        "shape": "circle",
+        "heightClass": "low",
+        "w": 1.3,
+        "h": 1.3,
+        "blocksMove": true
+      },
+      "light": {
+        "color": "#ffbc6b",
+        "radiusM": 7.5,
+        "intensity": 0.55,
+        "pulseSec": 4.0
+      }
+    },
+    {
+      "prefabId": "prop.m16.forest_boulder_decor",
+      "archetype": "C1_cover_low",
+      "layer": "L1",
+      "label": "青苔花岗岩林地石块掩体",
+      "assets": {
+        "default": "props/prop_m16_forest_boulder_decor.png"
+      },
+      "collider": {
+        "shape": "rect",
+        "heightClass": "low",
+        "w": 1.8,
+        "h": 1.1,
+        "blocksMove": true
+      }
+    },
+    {
+      "prefabId": "prop.m16.tall_grass_bush",
+      "archetype": "S1_stealth_outdoor",
+      "layer": "L3",
+      "label": "关都经典深翠高草丛伏击潜行带",
+      "assets": {
+        "default": "props/prop_m16_tall_grass_bush.png",
+        "v2": "props/prop_m16_tall_grass_bush_v2.png"
+      },
+      "collider": {
+        "shape": "none"
+      },
+      "stealth": true
+    },
+    {
+      "prefabId": "prop.m16.tree_trunk_core",
+      "archetype": "C1_cover_low",
+      "layer": "L1",
+      "label": "树木核心根桩",
+      "assets": {
+        "default": "props/prop_m16_tree_trunk_core.png"
+      },
+      "collider": {
+        "shape": "rect",
+        "heightClass": "low",
+        "w": 1.8,
+        "h": 1.1,
+        "blocksMove": true
+      }
+    },
+    {
+      "prefabId": "prop.m16.wooden_maze_fence",
+      "archetype": "C1_cover_low",
+      "layer": "L1",
+      "label": "西南高草迷宫低矮圆木护栏横段",
+      "assets": {
+        "default": "props/prop_m16_wooden_maze_fence.png"
+      },
+      "collider": {
+        "shape": "rect",
+        "heightClass": "low",
+        "w": 1.8,
+        "h": 1.1,
+        "blocksMove": true
+      }
+    },
+    {
+      "prefabId": "prop.m17.academy_defense_node",
+      "archetype": "H2_defense_node",
+      "layer": "L2",
+      "label": "银白自动防卫炮塔节点与红琥珀内嵌感应",
+      "assets": {
+        "default": "props/prop_m17_academy_defense_node.png"
+      },
+      "collider": {
+        "shape": "circle",
+        "heightClass": "low",
+        "w": 1.4,
+        "h": 1.4,
+        "blocksMove": true
+      }
+    },
+    {
+      "prefabId": "prop.m17.academy_hedge_bush",
+      "archetype": "S1_stealth_outdoor",
+      "layer": "L3",
+      "label": "学舍之园修剪黄杨与暗玫瑰潜行树篱",
+      "assets": {
+        "default": "props/prop_m17_academy_hedge_bush.png",
+        "v2": "props/prop_m17_academy_hedge_bush_v2.png"
+      },
+      "collider": {
+        "shape": "none"
+      },
+      "stealth": true
+    },
+    {
+      "prefabId": "prop.m17.academy_tree_canopy",
+      "archetype": "V3_canopy_occluder",
+      "layer": "L4",
+      "label": "学舍之园景观树冠 **种变体**",
+      "assets": {
+        "default": "props/prop_m17_academy_tree_canopy.png",
+        "v2": "props/prop_m17_academy_tree_canopy_v2.png",
+        "v3": "props/prop_m17_academy_tree_canopy_v3.png"
+      },
+      "collider": {
+        "shape": "circle",
+        "heightClass": "low",
+        "w": 0.8,
+        "h": 0.8,
+        "blocksMove": true
+      },
+      "canopyFade": true
+    },
+    {
+      "prefabId": "prop.m17.campus_bench",
+      "archetype": "C1_cover_low",
+      "layer": "L1",
+      "label": "钢架石青条木校园公园长凳",
+      "assets": {
+        "default": "props/prop_m17_campus_bench.png"
+      },
+      "collider": {
+        "shape": "rect",
+        "heightClass": "low",
+        "w": 1.8,
+        "h": 1.1,
+        "blocksMove": true
+      }
+    },
+    {
+      "prefabId": "prop.m17.dorm_desk_bed_decor",
+      "archetype": "C1_cover_low",
+      "layer": "L1",
+      "label": "女子宿舍浅橡木单人床与藏青床尾毯",
+      "assets": {
+        "default": "props/prop_m17_dorm_desk_bed_decor.png"
+      },
+      "collider": {
+        "shape": "rect",
+        "heightClass": "low",
+        "w": 1.8,
+        "h": 1.1,
+        "blocksMove": true
+      }
+    },
+    {
+      "prefabId": "prop.m17.wind_turbine_rotor",
+      "archetype": "V2_animated_overlay",
+      "layer": "L4",
+      "label": "独立 3 叶白色玻璃钢风机扇轮",
+      "assets": {
+        "default": "props/prop_m17_wind_turbine_rotor.png"
+      },
+      "collider": {
+        "shape": "none"
+      },
+      "animKind": "spin_rotor"
+    },
+    {
+      "prefabId": "prop.m18.autumn_maple_bush",
+      "archetype": "S1_stealth_outdoor",
+      "layer": "L3",
+      "label": "红枫与金黄银杏落叶潜行灌木丛",
+      "assets": {
+        "default": "props/prop_m18_autumn_maple_bush.png"
+      },
+      "collider": {
+        "shape": "none"
+      },
+      "stealth": true
+    },
+    {
+      "prefabId": "prop.m18.autumn_streetlamp_bench",
+      "archetype": "C1_cover_low",
+      "layer": "L1",
+      "label": "复古铁艺木质公园长凳",
+      "assets": {
+        "default": "props/prop_m18_autumn_streetlamp_bench.png"
+      },
+      "collider": {
+        "shape": "rect",
+        "heightClass": "low",
+        "w": 1.8,
+        "h": 1.1,
+        "blocksMove": true
+      }
+    },
+    {
+      "prefabId": "prop.m18.autumn_tree_canopy",
+      "archetype": "V3_canopy_occluder",
+      "layer": "L4",
+      "label": "秋日树冠 **种变体**",
+      "assets": {
+        "default": "props/prop_m18_autumn_tree_canopy.png",
+        "v2": "props/prop_m18_autumn_tree_canopy_v2.png",
+        "v3": "props/prop_m18_autumn_tree_canopy_v3.png"
+      },
+      "collider": {
+        "shape": "circle",
+        "heightClass": "low",
+        "w": 0.8,
+        "h": 0.8,
+        "blocksMove": true
+      },
+      "canopyFade": true
+    },
+    {
+      "prefabId": "prop.m18.retro_streetlamp",
+      "archetype": "V4_light_anchor",
+      "layer": "L3",
+      "label": "昭和铸铁八角路灯顶帽",
+      "assets": {
+        "default": "props/prop_m18_retro_streetlamp.png"
+      },
+      "collider": {
+        "shape": "circle",
+        "heightClass": "low",
+        "w": 0.5,
+        "h": 0.5,
+        "blocksMove": true
+      },
+      "light": {
+        "color": "#ffd896",
+        "radiusM": 8.0,
+        "intensity": 0.5
+      }
+    },
+    {
+      "prefabId": "prop.m19.auto_glass_door",
+      "archetype": "D1_door_device",
+      "layer": "L2",
+      "label": "冰青磨砂双扇自动玻璃滑门",
+      "assets": {
+        "default": "props/prop_m19_auto_glass_door.png"
+      },
+      "collider": {
+        "shape": "rect",
+        "heightClass": "glass",
+        "w": 3.2,
+        "h": 0.9,
+        "blocksMove": true,
+        "blocksBullets": true,
+        "blocksVision": false,
+        "blocksBlast": true,
+        "toggleOnOpen": true
+      }
+    },
+    {
+      "prefabId": "prop.m19.lobby_bench_counter",
+      "archetype": "C1_cover_low",
+      "layer": "L1",
+      "label": "珍珠白配药房接待台与更衣室长凳",
+      "assets": {
+        "default": "props/prop_m19_lobby_bench_counter.png"
+      },
+      "collider": {
+        "shape": "rect",
+        "heightClass": "low",
+        "w": 1.8,
+        "h": 1.1,
+        "blocksMove": true
+      }
+    },
+    {
+      "prefabId": "prop.m19.medical_crate_bin",
+      "archetype": "C1_cover_low",
+      "layer": "L1",
+      "label": "拉丝不锈钢医疗废液桶与小型补给箱",
+      "assets": {
+        "default": "props/prop_m19_medical_crate_bin.png"
+      },
+      "collider": {
+        "shape": "rect",
+        "heightClass": "low",
+        "w": 1.8,
+        "h": 1.1,
+        "blocksMove": true
+      }
+    },
+    {
+      "prefabId": "prop.m19.recovery_bed_cover",
+      "archetype": "C1_cover_low",
+      "layer": "L1",
+      "label": "医疗中心病床与手术台",
+      "assets": {
+        "default": "props/prop_m19_recovery_bed_cover.png",
+        "v2": "props/prop_m19_recovery_bed_cover_v2.png"
+      },
+      "collider": {
+        "shape": "rect",
+        "heightClass": "low",
+        "w": 1.8,
+        "h": 1.1,
+        "blocksMove": true
+      }
+    },
+    {
+      "prefabId": "prop.m19.ward_privacy_curtain",
+      "archetype": "S2_stealth_indoor",
+      "layer": "L3",
+      "label": "淡薄荷半透明病房滑轨隔离帘",
+      "assets": {
+        "default": "props/prop_m19_ward_privacy_curtain.png"
+      },
+      "collider": {
+        "shape": "none"
+      },
+      "stealth": true
+    },
+    {
+      "prefabId": "prop.m20.sandlot_backstop_fence",
+      "archetype": "C1_cover_low",
+      "layer": "L1",
+      "label": "锈蚀铁丝挡球网矮掩体顶帽",
+      "assets": {
+        "default": "props/prop_m20_sandlot_backstop_fence.png"
+      },
+      "collider": {
+        "shape": "rect",
+        "heightClass": "low",
+        "w": 1.8,
+        "h": 1.1,
+        "blocksMove": true
+      }
+    },
+    {
+      "prefabId": "prop.m20.spring_blossom_bush",
+      "archetype": "S1_stealth_outdoor",
+      "layer": "L3",
+      "label": "淡粉落樱与荒草春灌木潜行丛",
+      "assets": {
+        "default": "props/prop_m20_spring_blossom_bush.png"
+      },
+      "collider": {
+        "shape": "none"
+      },
+      "stealth": true
+    },
+    {
+      "prefabId": "prop.m20.spring_embankment_ledge",
+      "archetype": "C1_cover_low",
+      "layer": "L1",
+      "label": "东北单层青苔石砌樱花公园堤岸矮沿",
+      "assets": {
+        "default": "props/prop_m20_spring_embankment_ledge.png"
+      },
+      "collider": {
+        "shape": "rect",
+        "heightClass": "low",
+        "w": 1.8,
+        "h": 1.1,
+        "blocksMove": true
+      }
+    },
+    {
+      "prefabId": "prop.m20.spring_tree_canopy",
+      "archetype": "V3_canopy_occluder",
+      "layer": "L4",
+      "label": "淡春树冠 **种变体**",
+      "assets": {
+        "default": "props/prop_m20_spring_tree_canopy.png",
+        "v2": "props/prop_m20_spring_tree_canopy_v2.png",
+        "v3": "props/prop_m20_spring_tree_canopy_v3.png"
+      },
+      "collider": {
+        "shape": "circle",
+        "heightClass": "low",
+        "w": 0.8,
+        "h": 0.8,
+        "blocksMove": true
+      },
+      "canopyFade": true
+    },
+    {
+      "prefabId": "prop.m20.weathered_park_bench",
+      "archetype": "C1_cover_low",
+      "layer": "L1",
+      "label": "风化旧木公园与球场长凳",
+      "assets": {
+        "default": "props/prop_m20_weathered_park_bench.png"
+      },
+      "collider": {
+        "shape": "rect",
+        "heightClass": "low",
+        "w": 1.8,
+        "h": 1.1,
+        "blocksMove": true
+      }
+    },
+    {
+      "prefabId": "prop.m21.academy_tactical_hedge",
+      "archetype": "S1_stealth_outdoor",
+      "layer": "L3",
+      "label": "深翠修剪女校庭院暗巷潜行树篱",
+      "assets": {
+        "default": "props/prop_m21_academy_tactical_hedge.png"
+      },
+      "collider": {
+        "shape": "none"
+      },
+      "stealth": true
+    },
+    {
+      "prefabId": "prop.m21.academy_tree_canopy",
+      "archetype": "V3_canopy_occluder",
+      "layer": "L4",
+      "label": "军校庭院树冠 **种变体**",
+      "assets": {
+        "default": "props/prop_m21_academy_tree_canopy.png",
+        "v2": "props/prop_m21_academy_tree_canopy_v2.png"
+      },
+      "collider": {
+        "shape": "circle",
+        "heightClass": "low",
+        "w": 0.8,
+        "h": 0.8,
+        "blocksMove": true
+      },
+      "canopyFade": true
+    },
+    {
+      "prefabId": "prop.m21.angled_blast_barrier",
+      "archetype": "C1_cover_low",
+      "layer": "L1",
+      "label": "斜置混凝土防爆导流墙块",
+      "assets": {
+        "default": "props/prop_m21_angled_blast_barrier.png"
+      },
+      "collider": {
+        "shape": "rect",
+        "heightClass": "low",
+        "w": 1.8,
+        "h": 1.1,
+        "blocksMove": true
+      }
+    },
+    {
+      "prefabId": "prop.m21.cargo_container_cover",
+      "archetype": "C1_cover_low",
+      "layer": "L1",
+      "label": "军绿锈迹波纹钢制货运集装箱顶盖",
+      "assets": {
+        "default": "props/prop_m21_cargo_container_cover.png"
+      },
+      "collider": {
+        "shape": "rect",
+        "heightClass": "low",
+        "w": 1.8,
+        "h": 1.1,
+        "blocksMove": true
+      }
+    },
+    {
+      "prefabId": "prop.m21.defense_line_turret",
+      "archetype": "H2_defense_node",
+      "layer": "L2",
+      "label": "严格顶视红琥珀三阶自动防线炮塔底座",
+      "assets": {
+        "default": "props/prop_m21_defense_line_turret.png"
+      },
+      "collider": {
+        "shape": "circle",
+        "heightClass": "low",
+        "w": 1.4,
+        "h": 1.4,
+        "blocksMove": true
+      }
+    },
+    {
+      "prefabId": "prop.m22.ancient_root_cover",
+      "archetype": "C1_cover_low",
+      "layer": "L1",
+      "label": "青苔草坪矮石掩体",
+      "assets": {
+        "default": "props/prop_m22_ancient_root_cover.png"
+      },
+      "collider": {
+        "shape": "rect",
+        "heightClass": "low",
+        "w": 1.8,
+        "h": 1.1,
+        "blocksMove": true
+      }
+    },
+    {
+      "prefabId": "prop.m22.clover_meadow_bush",
+      "archetype": "S1_stealth_outdoor",
+      "layer": "L3",
+      "label": "高三叶草与野花潜行丛",
+      "assets": {
+        "default": "props/prop_m22_clover_meadow_bush.png",
+        "v2": "props/prop_m22_clover_meadow_bush_v2.png"
+      },
+      "collider": {
+        "shape": "none"
+      },
+      "stealth": true
+    },
+    {
+      "prefabId": "prop.m22.meadow_slope_ledge",
+      "archetype": "C1_cover_low",
+      "layer": "L1",
+      "label": "单层青苔草丘石砌矮坎",
+      "assets": {
+        "default": "props/prop_m22_meadow_slope_ledge.png"
+      },
+      "collider": {
+        "shape": "rect",
+        "heightClass": "low",
+        "w": 1.8,
+        "h": 1.1,
+        "blocksMove": true
+      }
+    },
+    {
+      "prefabId": "prop.m22.origin_trunk_roots",
+      "archetype": "V0_decal_non_solid",
+      "layer": "L0",
+      "label": "「初始之树」辐射盘根与紧凑实心树心基",
+      "assets": {
+        "default": "props/prop_m22_origin_trunk_roots.png"
+      },
+      "collider": {
+        "shape": "none"
+      }
+    },
+    {
+      "prefabId": "prop.m23.frost_drift_bush",
+      "archetype": "S1_stealth_outdoor",
+      "layer": "L3",
+      "label": "覆雪枯白芦苇与冰霜风雪灌木潜行丛",
+      "assets": {
+        "default": "props/prop_m23_frost_drift_bush.png",
+        "v2": "props/prop_m23_frost_drift_bush_v2.png"
+      },
+      "collider": {
+        "shape": "none"
+      },
+      "stealth": true
+    },
+    {
+      "prefabId": "prop.m23.rusted_scrap_cover",
+      "archetype": "C1_cover_low",
+      "layer": "L1",
+      "label": "半埋积雪锈蚀铁板与废弃齿轮掩体",
+      "assets": {
+        "default": "props/prop_m23_rusted_scrap_cover.png",
+        "v2": "props/prop_m23_rusted_scrap_cover_v2.png"
+      },
+      "collider": {
+        "shape": "rect",
+        "heightClass": "low",
+        "w": 1.8,
+        "h": 1.1,
+        "blocksMove": true
+      }
+    },
+    {
+      "prefabId": "prop.m23.snow_ridge_ledge",
+      "archetype": "C1_cover_low",
+      "layer": "L1",
+      "label": "蜿蜒单层风蚀冰雪雪脊矮坎",
+      "assets": {
+        "default": "props/prop_m23_snow_ridge_ledge.png",
+        "v2": "props/prop_m23_snow_ridge_ledge_v2.png"
+      },
+      "collider": {
+        "shape": "rect",
+        "heightClass": "low",
+        "w": 1.8,
+        "h": 1.1,
+        "blocksMove": true
+      }
+    },
+    {
+      "prefabId": "prop.m24.eternal_mist_veil",
+      "archetype": "S1_stealth_outdoor",
+      "layer": "L3",
+      "label": "银紫半透明梦境雾霭潜行云团",
+      "assets": {
+        "default": "props/prop_m24_eternal_mist_veil.png"
+      },
+      "collider": {
+        "shape": "none"
+      },
+      "stealth": true
+    },
+    {
+      "prefabId": "prop.m24.floating_doorframe_cover",
+      "archetype": "C1_cover_low",
+      "layer": "L1",
+      "label": "严格平躺中空白色旧木窗框残件掩体",
+      "assets": {
+        "default": "props/prop_m24_floating_doorframe_cover.png"
+      },
+      "collider": {
+        "shape": "rect",
+        "heightClass": "low",
+        "w": 1.8,
+        "h": 1.1,
+        "blocksMove": true
+      }
+    },
+    {
+      "prefabId": "prop.m24.memory_shard_cover",
+      "archetype": "C1_cover_low",
+      "layer": "L1",
+      "label": "漂浮洁白大理石记忆碎片与断柱帽掩体",
+      "assets": {
+        "default": "props/prop_m24_memory_shard_cover.png",
+        "v2": "props/prop_m24_memory_shard_cover_v2.png"
+      },
+      "collider": {
+        "shape": "rect",
+        "heightClass": "low",
+        "w": 1.8,
+        "h": 1.1,
+        "blocksMove": true
+      }
+    },
+    {
+      "prefabId": "prop.m25.campfire_hearth",
+      "archetype": "V1_decal_lit_non_solid",
+      "layer": "L0",
+      "label": "暖橙微光石圈林间营火堆",
+      "assets": {
+        "default": "props/prop_m25_campfire_hearth.png"
+      },
+      "collider": {
+        "shape": "none"
+      },
+      "light": {
+        "color": "#ffa854",
+        "radiusM": 6.5,
+        "intensity": 0.55,
+        "pulseSec": 3.5
+      }
+    },
+    {
+      "prefabId": "prop.m25.fairy_fern_bush",
+      "archetype": "S1_stealth_outdoor",
+      "layer": "L3",
+      "label": "暗翡翠薰衣草蕨类林间潜行灌木丛",
+      "assets": {
+        "default": "props/prop_m25_fairy_fern_bush.png",
+        "v2": "props/prop_m25_fairy_fern_bush_v2.png"
+      },
+      "collider": {
+        "shape": "none"
+      },
+      "stealth": true
+    },
+    {
+      "prefabId": "prop.m25.holo_emitter_pylon",
+      "archetype": "C1_cover_low",
+      "layer": "L1",
+      "label": "青蓝微光金属全息投影发射柱",
+      "assets": {
+        "default": "props/prop_m25_holo_emitter_pylon.png"
+      },
+      "collider": {
+        "shape": "rect",
+        "heightClass": "low",
+        "w": 1.8,
+        "h": 1.1,
+        "blocksMove": true
+      }
+    },
+    {
+      "prefabId": "prop.m25.training_dummy_cover",
+      "archetype": "C1_cover_low",
+      "layer": "L1",
+      "label": "十字底座练功木桩与低矮苔石掩体",
+      "assets": {
+        "default": "props/prop_m25_training_dummy_cover.png",
+        "v2": "props/prop_m25_training_dummy_cover_v2.png"
+      },
+      "collider": {
+        "shape": "rect",
+        "heightClass": "low",
+        "w": 1.8,
+        "h": 1.1,
+        "blocksMove": true
+      }
+    },
+    {
+      "prefabId": "prop.m26.blood_ash_whirl_bush",
+      "archetype": "S1_stealth_outdoor",
+      "layer": "L3",
+      "label": "暗赤尘雾旋风与阴影潜行带",
+      "assets": {
+        "default": "props/prop_m26_blood_ash_whirl_bush.png"
+      },
+      "collider": {
+        "shape": "none"
+      },
+      "stealth": true
+    },
+    {
+      "prefabId": "prop.m26.canyon_mesa_ledge",
+      "archetype": "C1_cover_low",
+      "layer": "L1",
+      "label": "单层风蚀焦褐峡谷岩坎与可通行碎石坡道",
+      "assets": {
+        "default": "props/prop_m26_canyon_mesa_ledge.png",
+        "v2": "props/prop_m26_canyon_mesa_ledge_v2.png"
+      },
+      "collider": {
+        "shape": "rect",
+        "heightClass": "low",
+        "w": 1.8,
+        "h": 1.1,
+        "blocksMove": true
+      }
+    },
+    {
+      "prefabId": "prop.m26.ruined_monolith_pillar",
+      "archetype": "W2_pillar_tall_solid",
+      "layer": "L1",
+      "label": "风化焦黑裂纹古战场玄武岩断碑柱",
+      "assets": {
+        "default": "props/prop_m26_ruined_monolith_pillar.png"
+      },
+      "collider": {
+        "shape": "circle",
+        "heightClass": "high",
+        "w": 1.6,
+        "h": 1.6,
+        "blocksMove": true,
+        "blocksBullets": true,
+        "blocksVision": true,
+        "blocksBlast": true
+      }
+    },
+    {
+      "prefabId": "prop.m26.rusted_keyblade_thicket",
+      "archetype": "C1_cover_low",
+      "layer": "L1",
+      "label": "密集斜插锈蚀残断巨型键刃低掩体丛",
+      "assets": {
+        "default": "props/prop_m26_rusted_keyblade_thicket.png"
+      },
+      "collider": {
+        "shape": "rect",
+        "heightClass": "low",
+        "w": 1.8,
+        "h": 1.1,
+        "blocksMove": true
+      }
+    },
+    {
+      "prefabId": "prop.m26.withered_dead_tree",
+      "archetype": "C1_cover_low",
+      "layer": "L1",
+      "label": "焦枯扭曲无叶荒原枯树与枯木树桩",
+      "assets": {
+        "default": "props/prop_m26_withered_dead_tree.png",
+        "v2": "props/prop_m26_withered_dead_tree_v2.png",
+        "v3": "props/prop_m26_withered_dead_tree_v3.png"
+      },
+      "collider": {
+        "shape": "rect",
+        "heightClass": "low",
+        "w": 1.8,
+        "h": 1.1,
+        "blocksMove": true
+      }
+    },
+    {
+      "prefabId": "prop.m27.collapsed_escalator",
+      "archetype": "C1_cover_low",
+      "layer": "L1",
+      "label": "停运锈蚀坍塌商场自动扶梯残骸",
+      "assets": {
+        "default": "props/prop_m27_collapsed_escalator.png"
+      },
+      "collider": {
+        "shape": "rect",
+        "heightClass": "low",
+        "w": 1.8,
+        "h": 1.1,
+        "blocksMove": true
+      }
+    },
+    {
+      "prefabId": "prop.m27.concrete_pillar_cover",
+      "archetype": "W2_pillar_tall_solid",
+      "layer": "L1",
+      "label": "商场中庭方形混凝土承重柱掩体",
+      "assets": {
+        "default": "props/prop_m27_concrete_pillar_cover.png"
+      },
+      "collider": {
+        "shape": "circle",
+        "heightClass": "high",
+        "w": 1.6,
+        "h": 1.6,
+        "blocksMove": true,
+        "blocksBullets": true,
+        "blocksVision": true,
+        "blocksBlast": true
+      }
+    },
+    {
+      "prefabId": "prop.m27.ruined_planter_rubble",
+      "archetype": "C1_cover_low",
+      "layer": "L1",
+      "label": "坍塌天花板碎块与锈蚀通风管道低掩体",
+      "assets": {
+        "default": "props/prop_m27_ruined_planter_rubble.png"
+      },
+      "collider": {
+        "shape": "rect",
+        "heightClass": "low",
+        "w": 1.8,
+        "h": 1.1,
+        "blocksMove": true
+      }
+    },
+    {
+      "prefabId": "prop.m27.shattered_display_counter",
+      "archetype": "C1_cover_low",
+      "layer": "L1",
+      "label": "倾倒碎裂玻璃百货展示柜低掩体",
+      "assets": {
+        "default": "props/prop_m27_shattered_display_counter.png"
+      },
+      "collider": {
+        "shape": "rect",
+        "heightClass": "low",
+        "w": 1.8,
+        "h": 1.1,
+        "blocksMove": true
+      }
+    },
+    {
+      "prefabId": "prop.m27.tattered_drape_curtain",
+      "archetype": "S2_stealth_indoor",
+      "layer": "L3",
+      "label": "破损天象馆深蓝丝绒幕布与试衣间暗帘",
+      "assets": {
+        "default": "props/prop_m27_tattered_drape_curtain.png"
+      },
+      "collider": {
+        "shape": "none"
+      },
+      "stealth": true
+    },
+    {
+      "prefabId": "prop.m27.theater_seat_row",
+      "archetype": "C1_cover_low",
+      "layer": "L1",
+      "label": "弧形废弃天象馆旧绒布座椅排低掩体",
+      "assets": {
+        "default": "props/prop_m27_theater_seat_row.png"
+      },
+      "collider": {
+        "shape": "rect",
+        "heightClass": "low",
+        "w": 1.8,
+        "h": 1.1,
+        "blocksMove": true
+      }
+    },
+    {
+      "prefabId": "prop.m28.cracked_data_pillar",
+      "archetype": "W2_pillar_tall_solid",
+      "layer": "L1",
+      "label": "龟裂发光幽蓝电路玻璃数据圆柱",
+      "assets": {
+        "default": "props/prop_m28_cracked_data_pillar.png"
+      },
+      "collider": {
+        "shape": "circle",
+        "heightClass": "high",
+        "w": 1.6,
+        "h": 1.6,
+        "blocksMove": true,
+        "blocksBullets": true,
+        "blocksVision": true,
+        "blocksBlast": true
+      }
+    },
+    {
+      "prefabId": "prop.m28.fallen_slab_cover",
+      "archetype": "C1_cover_low",
+      "layer": "L1",
+      "label": "倒塌灰白混凝土天花碎板与扭曲铁格栅低",
+      "assets": {
+        "default": "props/prop_m28_fallen_slab_cover.png"
+      },
+      "collider": {
+        "shape": "rect",
+        "heightClass": "low",
+        "w": 1.8,
+        "h": 1.1,
+        "blocksMove": true
+      }
+    },
+    {
+      "prefabId": "prop.m28.fargo_containment_curtain",
+      "archetype": "S2_stealth_indoor",
+      "layer": "L3",
+      "label": "破损半垂暗蓝防尘隔离塑帘与垂落线缆",
+      "assets": {
+        "default": "props/prop_m28_fargo_containment_curtain.png"
+      },
+      "collider": {
+        "shape": "none"
+      },
+      "stealth": true
+    },
+    {
+      "prefabId": "prop.m29.ancient_canopy_fern",
+      "archetype": "S1_stealth_outdoor",
+      "layer": "L3",
+      "label": "3 种林下潜行灌木",
+      "assets": {
+        "default": "props/prop_m29_ancient_canopy_fern.png",
+        "v2": "props/prop_m29_ancient_canopy_fern_v2.png",
+        "v3": "props/prop_m29_ancient_canopy_fern_v3.png"
+      },
+      "collider": {
+        "shape": "none"
+      },
+      "stealth": true
+    },
+    {
+      "prefabId": "prop.m29.gaia_moss_monolith",
+      "archetype": "W2_pillar_tall_solid",
+      "layer": "L1",
+      "label": "缠绕青藤的古石拱门/断碑与林间巨岩掩",
+      "assets": {
+        "default": "props/prop_m29_gaia_moss_monolith.png"
+      },
+      "collider": {
+        "shape": "circle",
+        "heightClass": "high",
+        "w": 1.6,
+        "h": 1.6,
+        "blocksMove": true,
+        "blocksBullets": true,
+        "blocksVision": true,
+        "blocksBlast": true
+      }
+    },
+    {
+      "prefabId": "prop.m30.deck_beacon_barrier",
+      "archetype": "C1_cover_low",
+      "layer": "L1",
+      "label": "翠绿穹顶甲板指示灯墩与低矮防撞钢栏低",
+      "assets": {
+        "default": "props/prop_m30_deck_beacon_barrier.png"
+      },
+      "collider": {
+        "shape": "rect",
+        "heightClass": "low",
+        "w": 1.8,
+        "h": 1.1,
+        "blocksMove": true
+      }
+    },
+    {
+      "prefabId": "prop.m30.hangar_strip_curtain",
+      "archetype": "S2_stealth_indoor",
+      "layer": "L3",
+      "label": "半透暗青工业防尘软门帘与维护遮尘布",
+      "assets": {
+        "default": "props/prop_m30_hangar_strip_curtain.png"
+      },
+      "collider": {
+        "shape": "none"
+      },
+      "stealth": true
+    },
+    {
+      "prefabId": "prop.m30.hangar_tactical_cover",
+      "archetype": "C1_cover_low",
+      "layer": "L1",
+      "label": "格纳库战术掩体组",
+      "assets": {},
+      "collider": {
+        "shape": "rect",
+        "heightClass": "low",
+        "w": 1.8,
+        "h": 1.1,
+        "blocksMove": true
+      }
+    },
+    {
+      "prefabId": "prop.m31.acoustic_baffle_curtain",
+      "archetype": "S2_stealth_indoor",
+      "layer": "L3",
+      "label": "顶视拉丝钢轨+波浪褶皱深炭蓝绒面隔音",
+      "assets": {
+        "default": "props/prop_m31_acoustic_baffle_curtain.png"
+      },
+      "collider": {
+        "shape": "none"
+      },
+      "stealth": true
+    },
+    {
+      "prefabId": "prop.m31.practice_taiko_cover",
+      "archetype": "C1_cover_low",
+      "layer": "L1",
+      "label": "架立式练习小太鼓低掩体",
+      "assets": {
+        "default": "props/prop_m31_practice_taiko_cover.png"
+      },
+      "collider": {
+        "shape": "rect",
+        "heightClass": "low",
+        "w": 1.8,
+        "h": 1.1,
+        "blocksMove": true
+      }
+    },
+    {
+      "prefabId": "prop.m31.trimmed_lab_hedge",
+      "archetype": "S1_stealth_outdoor",
+      "layer": "L3",
+      "label": "庭院室外修剪灌木篱",
+      "assets": {
+        "default": "props/prop_m31_trimmed_lab_hedge.png",
+        "v2": "props/prop_m31_trimmed_lab_hedge_v2.png"
+      },
+      "collider": {
+        "shape": "none"
+      },
+      "stealth": true
+    },
+    {
+      "prefabId": "prop.m32.bio_decon_curtain",
+      "archetype": "S2_stealth_indoor",
+      "layer": "L3",
+      "label": "透明底 90° 顶视拉丝钢轨+暗青半",
+      "assets": {
+        "default": "props/prop_m32_bio_decon_curtain.png"
+      },
+      "collider": {
+        "shape": "none"
+      },
+      "stealth": true
+    },
+    {
+      "prefabId": "prop.m32.breach_alarm_podium",
+      "archetype": "C1_cover_low",
+      "layer": "L1",
+      "label": "门外刷卡终端与红光警报灯柱",
+      "assets": {
+        "default": "props/prop_m32_breach_alarm_podium.png"
+      },
+      "collider": {
+        "shape": "rect",
+        "heightClass": "low",
+        "w": 1.8,
+        "h": 1.1,
+        "blocksMove": true
+      }
+    },
+    {
+      "prefabId": "prop.m32.floating_cloud_hidden",
+      "archetype": "I1_hidden_pickup",
+      "layer": "L2",
+      "label": "零特效零发光低对比哑光灰蓝 地面贴图",
+      "assets": {
+        "default": "props/prop_m32_floating_cloud_hidden.png"
+      },
+      "collider": {
+        "shape": "none"
+      }
+    },
+    {
+      "prefabId": "prop.m32.scp_blast_door",
+      "archetype": "D1_door_device",
+      "layer": "L2",
+      "label": "闭合/开启双态重型电子防爆滑动门",
+      "assets": {
+        "closed": "props/prop_m32_scp_blast_door_closed.png",
+        "open": "props/prop_m32_scp_blast_door_open.png"
+      },
+      "collider": {
+        "shape": "rect",
+        "heightClass": "high",
+        "w": 3.2,
+        "h": 0.9,
+        "blocksMove": true,
+        "blocksBullets": true,
+        "blocksVision": true,
+        "blocksBlast": true,
+        "toggleOnOpen": true
+      }
+    },
+    {
+      "prefabId": "prop.m33.tall_daisy_patch",
+      "archetype": "S1_stealth_outdoor",
+      "layer": "L3",
+      "label": "月下略高暗靛野花高草潜行暗洼",
+      "assets": {
+        "default": "props/prop_m33_tall_daisy_patch.png"
+      },
+      "collider": {
+        "shape": "none"
+      },
+      "stealth": true
+    },
+    {
+      "prefabId": "prop.m34.astral_veil_shroud",
+      "archetype": "S2_stealth_indoor",
+      "layer": "L3",
+      "label": "压平半透明金青星辉光幕潜行帷幕",
+      "assets": {
+        "default": "props/prop_m34_astral_veil_shroud.png"
+      },
+      "collider": {
+        "shape": "none"
+      },
+      "stealth": true
+    },
+    {
+      "prefabId": "prop.m34.fallen_hero_emblem",
+      "archetype": "V0_decal_non_solid",
+      "layer": "L0",
+      "label": "平嵌金属盾牌与月桂冠纪念地徽",
+      "assets": {
+        "default": "props/prop_m34_fallen_hero_emblem.png"
+      },
+      "collider": {
+        "shape": "none"
+      }
+    },
+    {
+      "prefabId": "prop.m34.glory_avenue_inlay",
+      "archetype": "V0_decal_non_solid",
+      "layer": "L0",
+      "label": "四向暖金冰青北欧结纹荣光大道平嵌地纹",
+      "assets": {
+        "default": "props/prop_m34_glory_avenue_inlay.png"
+      },
+      "collider": {
+        "shape": "none"
+      }
+    },
+    {
+      "prefabId": "prop.m34.glory_brazier_cover",
+      "archetype": "C2_cover_low_lit",
+      "layer": "L1",
+      "label": "低矮雕石镀金长明圣火盆座",
+      "assets": {
+        "default": "props/prop_m34_glory_brazier_cover.png"
+      },
+      "collider": {
+        "shape": "circle",
+        "heightClass": "low",
+        "w": 1.3,
+        "h": 1.3,
+        "blocksMove": true
+      },
+      "light": {
+        "color": "#88dcf8",
+        "radiusM": 7.5,
+        "intensity": 0.55,
+        "pulseSec": 4.0
+      }
+    },
+    {
+      "prefabId": "prop.m34.valhalla_pillar",
+      "archetype": "W2_pillar_tall_solid",
+      "layer": "L1",
+      "label": "独立镀金凹槽大理石巨柱",
+      "assets": {
+        "default": "props/prop_m34_valhalla_pillar.png"
+      },
+      "collider": {
+        "shape": "circle",
+        "heightClass": "high",
+        "w": 1.6,
+        "h": 1.6,
+        "blocksMove": true,
+        "blocksBullets": true,
+        "blocksVision": true,
+        "blocksBlast": true
+      }
+    },
+    {
+      "prefabId": "scenery.m01.alloy_plaza_pad",
+      "archetype": "V0_decal_non_solid",
+      "layer": "L0",
+      "label": "直径淡银合金共鸣广场底盘",
+      "assets": {
+        "default": "props/scenery_m01_alloy_plaza_pad.png"
+      },
+      "collider": {
+        "shape": "none"
+      }
+    },
+    {
+      "prefabId": "scenery.m01.metal_bridge_deck",
+      "archetype": "V0_decal_non_solid",
+      "layer": "L0",
+      "label": "斜向工业钢蓝桥板",
+      "assets": {
+        "default": "props/scenery_m01_metal_bridge_deck.png"
+      },
+      "collider": {
+        "shape": "none"
+      }
+    },
+    {
+      "prefabId": "scenery.m02.baseball_infield_pad",
+      "archetype": "V0_decal_non_solid",
+      "layer": "L0",
+      "label": "八角形棒球红土内场底盘",
+      "assets": {
+        "default": "props/scenery_m02_baseball_infield_pad.png"
+      },
+      "collider": {
+        "shape": "none"
+      }
+    },
+    {
+      "prefabId": "scenery.m03.cobble_plaza_pad",
+      "archetype": "V0_decal_non_solid",
+      "layer": "L0",
+      "label": "圆形同心积雪石板广场底盘",
+      "assets": {
+        "default": "props/scenery_m03_cobble_plaza_pad.png"
+      },
+      "collider": {
+        "shape": "none"
+      }
+    },
+    {
+      "prefabId": "scenery.m04.grating_bridge",
+      "archetype": "V0_decal_non_solid",
+      "layer": "L0",
+      "label": "银灰钢网窄栈桥",
+      "assets": {
+        "default": "props/scenery_m04_grating_bridge.png"
+      },
+      "collider": {
+        "shape": "none"
+      }
+    },
+    {
+      "prefabId": "scenery.m04.helipad_hub",
+      "archetype": "V0_decal_non_solid",
+      "layer": "L0",
+      "label": "直径冷银灰中央观测枢纽圆台",
+      "assets": {
+        "default": "props/scenery_m04_helipad_hub.png"
+      },
+      "collider": {
+        "shape": "none"
+      }
+    },
+    {
+      "prefabId": "scenery.m05.hazard_strip_floor",
+      "archetype": "V0_decal_non_solid",
+      "layer": "L0",
+      "label": "红黄黑斜纹走廊门槛警戒带",
+      "assets": {
+        "default": "props/scenery_m05_hazard_strip_floor.png"
+      },
+      "collider": {
+        "shape": "none"
+      }
+    },
+    {
+      "prefabId": "scenery.m06.crimson_runner_rug",
+      "archetype": "V0_decal_non_solid",
+      "layer": "L0",
+      "label": "绯红金边维多利亚走廊长毯",
+      "assets": {
+        "default": "props/scenery_m06_crimson_runner_rug.png"
+      },
+      "collider": {
+        "shape": "none"
+      }
+    },
+    {
+      "prefabId": "scenery.m11.principal_crimson_rug",
+      "archetype": "V0_decal_non_solid",
+      "layer": "L0",
+      "label": "校长室绯红金边织锦地毯",
+      "assets": {
+        "default": "props/scenery_m11_principal_crimson_rug.png"
+      },
+      "collider": {
+        "shape": "none"
+      }
+    },
+    {
+      "prefabId": "scenery.m12.wooden_pier_deck",
+      "archetype": "V0_decal_non_solid",
+      "layer": "L0",
+      "label": "跨海木栈桥纵向模块",
+      "assets": {
+        "default": "props/scenery_m12_wooden_pier_deck.png"
+      },
+      "collider": {
+        "shape": "none"
+      }
+    },
+    {
+      "prefabId": "scenery.m13.ash_pebble_patch",
+      "archetype": "V0_decal_non_solid",
+      "layer": "L0",
+      "label": "火山灰烟迹与碎黑曜石砾屑贴花",
+      "assets": {
+        "default": "props/scenery_m13_ash_pebble_patch.png"
+      },
+      "collider": {
+        "shape": "none"
+      }
+    },
+    {
+      "prefabId": "scenery.m13.dust_crack_decal",
+      "archetype": "V0_decal_non_solid",
+      "layer": "L0",
+      "label": "焦土浮尘与石面细裂纹风化贴花",
+      "assets": {
+        "default": "props/scenery_m13_dust_crack_decal.png"
+      },
+      "collider": {
+        "shape": "none"
+      }
+    },
+    {
+      "prefabId": "scenery.m14.petal_drift_decal",
+      "archetype": "V0_decal_non_solid",
+      "layer": "L0",
+      "label": "飘散暮粉落樱花瓣贴花",
+      "assets": {
+        "default": "props/scenery_m14_petal_drift_decal.png"
+      },
+      "collider": {
+        "shape": "none"
+      }
+    },
+    {
+      "prefabId": "scenery.m15.lake_wood_bridge",
+      "archetype": "V0_decal_non_solid",
+      "layer": "L0",
+      "label": "横跨风神之湖风化木栈桥",
+      "assets": {
+        "default": "props/scenery_m15_lake_wood_bridge.png"
+      },
+      "collider": {
+        "shape": "none"
+      }
+    },
+    {
+      "prefabId": "scenery.m15.moss_ground_decal",
+      "archetype": "V0_decal_non_solid",
+      "layer": "L0",
+      "label": "潮湿青苔碎石针叶地被贴花",
+      "assets": {
+        "default": "props/scenery_m15_moss_ground_decal.png"
+      },
+      "collider": {
+        "shape": "none"
+      }
+    },
+    {
+      "prefabId": "scenery.m15.wind_swirl_mosaic",
+      "archetype": "V0_decal_non_solid",
+      "layer": "L0",
+      "label": "中央风坪花岗岩螺旋风纹浮雕圆盘",
+      "assets": {
+        "default": "props/scenery_m15_wind_swirl_mosaic.png"
+      },
+      "collider": {
+        "shape": "none"
+      }
+    },
+    {
+      "prefabId": "scenery.m16.moss_leaf_decal",
+      "archetype": "V0_decal_non_solid",
+      "layer": "L0",
+      "label": "潮湿青苔落叶野花地被贴花",
+      "assets": {
+        "default": "props/scenery_m16_moss_leaf_decal.png"
+      },
+      "collider": {
+        "shape": "none"
+      }
+    },
+    {
+      "prefabId": "scenery.m17.plaza_em_ring_decal",
+      "archetype": "V0_decal_non_solid",
+      "layer": "L0",
+      "label": "八角广场银钢青槽电磁镶边环",
+      "assets": {
+        "default": "props/scenery_m17_plaza_em_ring_decal.png"
+      },
+      "collider": {
+        "shape": "none"
+      }
+    },
+    {
+      "prefabId": "scenery.m18.fallen_leaves_decal",
+      "archetype": "V0_decal_non_solid",
+      "layer": "L0",
+      "label": "零星飘落红枫银杏枯叶地被贴花",
+      "assets": {
+        "default": "props/scenery_m18_fallen_leaves_decal.png"
+      },
+      "collider": {
+        "shape": "none"
+      }
+    },
+    {
+      "prefabId": "scenery.m18.maple_plaza_emblem",
+      "archetype": "V0_decal_non_solid",
+      "layer": "L0",
+      "label": "中央十字路口黄铜石雕秋枫圆徽",
+      "assets": {
+        "default": "props/scenery_m18_maple_plaza_emblem.png"
+      },
+      "collider": {
+        "shape": "none"
+      }
+    },
+    {
+      "prefabId": "scenery.m19.pokeball_floor_emblem",
+      "archetype": "V0_decal_non_solid",
+      "layer": "L0",
+      "label": "中庭大厅平嵌珊瑚白红精灵球圆徽",
+      "assets": {
+        "default": "props/scenery_m19_pokeball_floor_emblem.png"
+      },
+      "collider": {
+        "shape": "none"
+      }
+    },
+    {
+      "prefabId": "scenery.m20.sakura_petal_decal",
+      "archetype": "V0_decal_non_solid",
+      "layer": "L0",
+      "label": "零星褪色淡粉落樱花瓣地被贴花",
+      "assets": {
+        "default": "props/scenery_m20_sakura_petal_decal.png"
+      },
+      "collider": {
+        "shape": "none"
+      }
+    },
+    {
+      "prefabId": "scenery.m21.tarmac_decal_patch",
+      "archetype": "V0_decal_non_solid",
+      "layer": "L0",
+      "label": "碎石裂纹与胎痕地被贴花",
+      "assets": {
+        "default": "props/scenery_m21_tarmac_decal_patch.png"
+      },
+      "collider": {
+        "shape": "none"
+      }
+    },
+    {
+      "prefabId": "scenery.m23.snow_drift_blanket",
+      "archetype": "V0_decal_non_solid",
+      "layer": "L0",
+      "label": "柔边羽化风蚀积雪覆盖贴花",
+      "assets": {
+        "default": "props/scenery_m23_snow_drift_blanket.png"
+      },
+      "collider": {
+        "shape": "none"
+      }
+    },
+    {
+      "prefabId": "scenery.m24.center_ripple_decal",
+      "archetype": "V0_decal_non_solid",
+      "layer": "L0",
+      "label": "中空银金螺旋镜面涟漪与星花贴花",
+      "assets": {
+        "default": "props/scenery_m24_center_ripple_decal.png"
+      },
+      "collider": {
+        "shape": "none"
+      }
+    },
+    {
+      "prefabId": "scenery.m24.star_rune_ring",
+      "archetype": "V0_decal_non_solid",
+      "layer": "L0",
+      "label": "中空冰青星轨符文环贴花",
+      "assets": {
+        "default": "props/scenery_m24_star_rune_ring.png"
+      },
+      "collider": {
+        "shape": "none"
+      }
+    },
+    {
+      "prefabId": "scenery.m25.cabin_props_cluster",
+      "archetype": "V0_decal_non_solid",
+      "layer": "L0",
+      "label": "正俯视木箱、铁箍橡木桶与盘绳杂物组",
+      "assets": {
+        "default": "props/scenery_m25_cabin_props_cluster.png"
+      },
+      "collider": {
+        "shape": "none"
+      }
+    },
+    {
+      "prefabId": "scenery.m25.fairy_canopy",
+      "archetype": "V3_canopy_occluder",
+      "layer": "L4",
+      "label": "3 种林地树冠层",
+      "assets": {
+        "default": "props/scenery_m25_fairy_canopy_v1.png",
+        "v2": "props/scenery_m25_fairy_canopy_v2.png",
+        "v3": "props/scenery_m25_fairy_canopy_v3.png"
+      },
+      "collider": {
+        "shape": "circle",
+        "heightClass": "low",
+        "w": 0.8,
+        "h": 0.8,
+        "blocksMove": true
+      },
+      "canopyFade": true
+    },
+    {
+      "prefabId": "scenery.m25.firewood_stack",
+      "archetype": "V0_decal_non_solid",
+      "layer": "L0",
+      "label": "绳束劈柴堆装饰",
+      "assets": {
+        "default": "props/scenery_m25_firewood_stack.png"
+      },
+      "collider": {
+        "shape": "none"
+      }
+    },
+    {
+      "prefabId": "scenery.m25.moss_rock_cluster",
+      "archetype": "V0_decal_non_solid",
+      "layer": "L0",
+      "label": "苔藓鹅卵石与碎砾小簇装饰",
+      "assets": {
+        "default": "props/scenery_m25_moss_rock_cluster.png"
+      },
+      "collider": {
+        "shape": "none"
+      }
+    },
+    {
+      "prefabId": "scenery.m25.stepping_stones",
+      "archetype": "V0_decal_non_solid",
+      "layer": "L0",
+      "label": "稀疏苔边青灰踏步石",
+      "assets": {
+        "default": "props/scenery_m25_stepping_stones.png"
+      },
+      "collider": {
+        "shape": "none"
+      }
+    },
+    {
+      "prefabId": "scenery.m25.tree_trunk_core",
+      "archetype": "T0_ground_tile",
+      "layer": "L0",
+      "label": "紧凑苔藓树根核",
+      "assets": {
+        "default": "props/scenery_m25_tree_trunk_core.png"
+      },
+      "collider": {
+        "shape": "none"
+      }
+    },
+    {
+      "prefabId": "scenery.m25.wildflower_cluster",
+      "archetype": "V0_decal_non_solid",
+      "layer": "L0",
+      "label": "可通行野花与粉紫蘑菇簇贴花",
+      "assets": {
+        "default": "props/scenery_m25_wildflower_cluster.png"
+      },
+      "collider": {
+        "shape": "none"
+      }
+    },
+    {
+      "prefabId": "scenery.m26.ancient_bones",
+      "archetype": "V0_decal_non_solid",
+      "layer": "L0",
+      "label": "半埋焦灰风化古战场骸骨残骸装饰",
+      "assets": {
+        "default": "props/scenery_m26_ancient_bones.png"
+      },
+      "collider": {
+        "shape": "none"
+      }
+    },
+    {
+      "prefabId": "scenery.m27.broken_glass_debris",
+      "archetype": "V0_decal_non_solid",
+      "layer": "L0",
+      "label": "碎玻璃渣与剥落灰泥碎片贴花",
+      "assets": {
+        "default": "props/scenery_m27_broken_glass_debris.png"
+      },
+      "collider": {
+        "shape": "none"
+      }
+    },
+    {
+      "prefabId": "scenery.m27.fallen_signage_decal",
+      "archetype": "V0_decal_non_solid",
+      "layer": "L0",
+      "label": "压扁潮湿纸箱、盘绕黑电缆与无字传单杂",
+      "assets": {
+        "default": "props/scenery_m27_fallen_signage_decal.png"
+      },
+      "collider": {
+        "shape": "none"
+      }
+    },
+    {
+      "prefabId": "scenery.m27.shallow_puddle_decal",
+      "archetype": "V0_decal_non_solid",
+      "layer": "L0",
+      "label": "漏雨浅水洼反光贴花",
+      "assets": {
+        "default": "props/scenery_m27_shallow_puddle_decal.png"
+      },
+      "collider": {
+        "shape": "none"
+      }
+    },
+    {
+      "prefabId": "scenery.m28.corner_bulkhead_bastion",
+      "archetype": "W1_wall_solid",
+      "layer": "L1",
+      "label": "厚重倒角蓝靛装甲舱壁转角墩帽",
+      "assets": {
+        "default": "props/scenery_m28_corner_bulkhead_bastion.png"
+      },
+      "collider": {
+        "shape": "rect",
+        "heightClass": "high",
+        "w": 2.4,
+        "h": 1.0,
+        "blocksMove": true,
+        "blocksBullets": true,
+        "blocksVision": true,
+        "blocksBlast": true
+      }
+    },
+    {
+      "prefabId": "scenery.m28.floor_grate_conduit",
+      "archetype": "V0_decal_non_solid",
+      "layer": "L0",
+      "label": "嵌入式工业钢格栅排水口与双股粗黑电缆",
+      "assets": {
+        "default": "props/scenery_m28_floor_grate_conduit.png"
+      },
+      "collider": {
+        "shape": "none"
+      }
+    },
+    {
+      "prefabId": "scenery.m28.lab_console_bank",
+      "archetype": "V0_decal_non_solid",
+      "layer": "L0",
+      "label": "装甲研究监控控制台桌",
+      "assets": {
+        "default": "props/scenery_m28_lab_console_bank.png"
+      },
+      "collider": {
+        "shape": "none"
+      }
+    },
+    {
+      "prefabId": "scenery.m29.forest_canopy",
+      "archetype": "V3_canopy_occluder",
+      "layer": "L4",
+      "label": "4 种差异化林地树冠",
+      "assets": {
+        "default": "props/scenery_m29_forest_canopy_v1.png",
+        "v2": "props/scenery_m29_forest_canopy_v2.png",
+        "v3": "props/scenery_m29_forest_canopy_v3.png",
+        "v4": "props/scenery_m29_forest_canopy_v4.png"
+      },
+      "collider": {
+        "shape": "circle",
+        "heightClass": "low",
+        "w": 0.8,
+        "h": 0.8,
+        "blocksMove": true
+      },
+      "canopyFade": true
+    },
+    {
+      "prefabId": "scenery.m29.forest_understory_patch",
+      "archetype": "V0_decal_non_solid",
+      "layer": "L0",
+      "label": "林下三叶草/蘑菇/落叶稀疏贴花",
+      "assets": {
+        "default": "props/scenery_m29_forest_understory_patch.png"
+      },
+      "collider": {
+        "shape": "none"
+      }
+    },
+    {
+      "prefabId": "scenery.m29.greenhouse_planter_bed",
+      "archetype": "V0_decal_non_solid",
+      "layer": "L0",
+      "label": "温室高架木质花圃床",
+      "assets": {
+        "default": "props/scenery_m29_greenhouse_planter_bed.png"
+      },
+      "collider": {
+        "shape": "none"
+      }
+    },
+    {
+      "prefabId": "scenery.m29.tree_trunk_core",
+      "archetype": "T0_ground_tile",
+      "layer": "L0",
+      "label": "紧凑苔藓树根核",
+      "assets": {
+        "default": "props/scenery_m29_tree_trunk_core.png"
+      },
+      "collider": {
+        "shape": "none"
+      }
+    },
+    {
+      "prefabId": "scenery.m30.exhaust_fan_bastion",
+      "archetype": "W1_wall_solid",
+      "layer": "L1",
+      "label": "四角重型 8 叶涡轮散热风机墩帽",
+      "assets": {
+        "default": "props/scenery_m30_exhaust_fan_bastion.png"
+      },
+      "collider": {
+        "shape": "rect",
+        "heightClass": "high",
+        "w": 2.4,
+        "h": 1.0,
+        "blocksMove": true,
+        "blocksBullets": true,
+        "blocksVision": true,
+        "blocksBlast": true
+      }
+    },
+    {
+      "prefabId": "tile.m00.void_obsidian",
+      "archetype": "T0_ground_tile",
+      "layer": "L0",
+      "label": "无缝 90° 纯俯视黑曜石裂隙石板",
+      "assets": {
+        "default": "tiles/m00_void_obsidian.png"
+      },
+      "collider": {
+        "shape": "none"
+      }
+    },
+    {
+      "prefabId": "tile.m01.pale_basalt_wave",
+      "archetype": "T0_ground_tile",
+      "layer": "L0",
+      "label": "无缝 90° 纯俯视蓝白波动岩地",
+      "assets": {
+        "default": "tiles/m01_pale_basalt_wave.png"
+      },
+      "collider": {
+        "shape": "none"
+      }
+    },
+    {
+      "prefabId": "tile.m02.baseball_clay",
+      "archetype": "T0_ground_tile",
+      "layer": "L0",
+      "label": "无缝 90° 纯俯视棒球场红土砂地",
+      "assets": {
+        "default": "tiles/m02_baseball_clay.png"
+      },
+      "collider": {
+        "shape": "none"
+      }
+    },
+    {
+      "prefabId": "tile.m02.campus_asphalt_grass",
+      "archetype": "T0_ground_tile",
+      "layer": "L0",
+      "label": "无缝 90° 纯俯视暮色校园柏油与草",
+      "assets": {
+        "default": "tiles/m02_campus_asphalt_grass.png"
+      },
+      "collider": {
+        "shape": "none"
+      }
+    },
+    {
+      "prefabId": "tile.m03.packed_snow_road",
+      "archetype": "T0_ground_tile",
+      "layer": "L0",
+      "label": "无缝 90° 纯俯视压实雪路与街巷过",
+      "assets": {
+        "default": "tiles/m03_packed_snow_road.png"
+      },
+      "collider": {
+        "shape": "none"
+      }
+    },
+    {
+      "prefabId": "tile.m03.snow_cobblestone",
+      "archetype": "T0_ground_tile",
+      "layer": "L0",
+      "label": "无缝 90° 纯俯视积雪石板广场地砖",
+      "assets": {
+        "default": "tiles/m03_snow_cobblestone.png"
+      },
+      "collider": {
+        "shape": "none"
+      }
+    },
+    {
+      "prefabId": "tile.m04.colloidal_ocean",
+      "archetype": "T1_water_wadeable",
+      "layer": "L0",
+      "label": "无缝 90° 纯俯视 电影色调胶体海",
+      "assets": {
+        "default": "tiles/m04_colloidal_ocean.png"
+      },
+      "collider": {
+        "shape": "rect",
+        "heightClass": "water_wadeable",
+        "w": 1.0,
+        "h": 1.0,
+        "moveSpeedMult": 0.6,
+        "visionMult": 0.68
+      },
+      "animKind": "water_scroll"
+    },
+    {
+      "prefabId": "tile.m04.solaris_shoal",
+      "archetype": "T0_ground_tile",
+      "layer": "L0",
+      "label": "无缝 90° 纯俯视 极低平湿润灰褐",
+      "assets": {
+        "default": "tiles/m04_solaris_shoal.png"
+      },
+      "collider": {
+        "shape": "none"
+      }
+    },
+    {
+      "prefabId": "tile.m05.bunker_concrete",
+      "archetype": "T0_ground_tile",
+      "layer": "L0",
+      "label": "无缝 90° 纯俯视潮湿锈迹防爆混凝",
+      "assets": {
+        "default": "tiles/m05_bunker_concrete.png"
+      },
+      "collider": {
+        "shape": "none"
+      }
+    },
+    {
+      "prefabId": "tile.m06.manor_garden_grass",
+      "archetype": "T0_ground_tile",
+      "layer": "L0",
+      "label": "无缝 90° 纯俯视暮色月光花园草地",
+      "assets": {
+        "default": "tiles/m06_manor_garden_grass.png"
+      },
+      "collider": {
+        "shape": "none"
+      }
+    },
+    {
+      "prefabId": "tile.m07.clear_pool_water",
+      "archetype": "T2_water_deep_barrier",
+      "layer": "L0",
+      "label": "无缝 90° 纯俯视深宝蓝青瓷深水池",
+      "assets": {
+        "default": "tiles/m07_clear_pool_water.png"
+      },
+      "collider": {
+        "shape": "rect",
+        "heightClass": "water_deep",
+        "w": 1.0,
+        "h": 1.0,
+        "blocksMove": true
+      },
+      "animKind": "water_scroll"
+    },
+    {
+      "prefabId": "tile.m07.park_limestone",
+      "archetype": "T0_ground_tile",
+      "layer": "L0",
+      "label": "无缝 90° 纯俯视欧式浅石灰岩公园",
+      "assets": {
+        "default": "tiles/m07_park_limestone.png"
+      },
+      "collider": {
+        "shape": "none"
+      }
+    },
+    {
+      "prefabId": "tile.m08.koi_pond_water",
+      "archetype": "T1_water_wadeable",
+      "layer": "L0",
+      "label": "无缝 90° 纯俯视清澈翡翠锦鲤池水",
+      "assets": {
+        "default": "tiles/m08_koi_pond_water.png"
+      },
+      "collider": {
+        "shape": "rect",
+        "heightClass": "water_wadeable",
+        "w": 1.0,
+        "h": 1.0,
+        "moveSpeedMult": 0.6,
+        "visionMult": 0.68
+      },
+      "animKind": "water_scroll"
+    },
+    {
+      "prefabId": "tile.m08.shrine_moss_stone",
+      "archetype": "T0_ground_tile",
+      "layer": "L0",
+      "label": "无缝 90° 纯俯视暮色青苔神社石板",
+      "assets": {
+        "default": "tiles/m08_shrine_moss_stone.png"
+      },
+      "collider": {
+        "shape": "none"
+      }
+    },
+    {
+      "prefabId": "tile.m09.graveyard_mud_slate",
+      "archetype": "T0_ground_tile",
+      "layer": "L0",
+      "label": "无缝 90° 纯俯视冷月泥土与碎石苔",
+      "assets": {
+        "default": "tiles/m09_graveyard_mud_slate.png"
+      },
+      "collider": {
+        "shape": "none"
+      }
+    },
+    {
+      "prefabId": "tile.m10.mesklin_basalt",
+      "archetype": "T0_ground_tile",
+      "layer": "L0",
+      "label": "无缝 90° 纯俯视暗黑褐层状重玄武",
+      "assets": {
+        "default": "tiles/m10_mesklin_basalt.png"
+      },
+      "collider": {
+        "shape": "none"
+      }
+    },
+    {
+      "prefabId": "tile.m10.methane_river",
+      "archetype": "T1_water_wadeable",
+      "layer": "L0",
+      "label": "无缝 90° 纯俯视苍青虹彩液态甲烷",
+      "assets": {
+        "default": "tiles/m10_methane_river.png"
+      },
+      "collider": {
+        "shape": "rect",
+        "heightClass": "water_wadeable",
+        "w": 1.0,
+        "h": 1.0,
+        "moveSpeedMult": 0.6,
+        "visionMult": 0.68
+      },
+      "animKind": "water_scroll"
+    },
+    {
+      "prefabId": "tile.m11.school_corridor_tile",
+      "archetype": "T0_ground_tile",
+      "layer": "L0",
+      "label": "无缝 90° 纯俯视日式高校水磨石主",
+      "assets": {
+        "default": "tiles/m11_school_corridor_tile.png"
+      },
+      "collider": {
+        "shape": "none"
+      }
+    },
+    {
+      "prefabId": "tile.m12.coastal_town_road",
+      "archetype": "T0_ground_tile",
+      "layer": "L0",
+      "label": "无缝 90° 纯俯视海边渔村柏油路地",
+      "assets": {
+        "default": "tiles/m12_coastal_town_road.png"
+      },
+      "collider": {
+        "shape": "none"
+      }
+    },
+    {
+      "prefabId": "tile.m12.summer_beach_sand",
+      "archetype": "T0_ground_tile",
+      "layer": "L0",
+      "label": "无缝 90° 纯俯视阳光金色沙滩波纹",
+      "assets": {
+        "default": "tiles/m12_summer_beach_sand.png"
+      },
+      "collider": {
+        "shape": "none"
+      }
+    },
+    {
+      "prefabId": "tile.m12.summer_sea_shallows",
+      "archetype": "T1_water_wadeable",
+      "layer": "L0",
+      "label": "无缝 90° 纯俯视澄澈翡翠夏日浅海",
+      "assets": {
+        "default": "tiles/m12_summer_sea_shallows.png"
+      },
+      "collider": {
+        "shape": "rect",
+        "heightClass": "water_wadeable",
+        "w": 1.0,
+        "h": 1.0,
+        "moveSpeedMult": 0.6,
+        "visionMult": 0.68
+      },
+      "animKind": "water_scroll"
+    },
+    {
+      "prefabId": "tile.m12.village_grass_stone",
+      "archetype": "T0_ground_tile",
+      "layer": "L0",
+      "label": "无缝 90° 纯俯视海滨村落庭院草地",
+      "assets": {
+        "default": "tiles/m12_village_grass_stone.png"
+      },
+      "collider": {
+        "shape": "none"
+      }
+    },
+    {
+      "prefabId": "tile.m13.rehydration_water",
+      "archetype": "T1_water_wadeable",
+      "layer": "L0",
+      "label": "无缝 90° 纯俯视苍青浸泡池水波地",
+      "assets": {
+        "default": "tiles/m13_rehydration_water.png"
+      },
+      "collider": {
+        "shape": "rect",
+        "heightClass": "water_wadeable",
+        "w": 1.0,
+        "h": 1.0,
+        "moveSpeedMult": 0.6,
+        "visionMult": 0.68
+      },
+      "animKind": "water_scroll"
+    },
+    {
+      "prefabId": "tile.m13.scorched_obsidian",
+      "archetype": "T0_ground_tile",
+      "layer": "L0",
+      "label": "无缝 90° 纯俯视炙烤黑曜岩与铁锈",
+      "assets": {
+        "default": "tiles/m13_scorched_obsidian.png"
+      },
+      "collider": {
+        "shape": "none"
+      }
+    },
+    {
+      "prefabId": "tile.m14.sakura_campus_stone",
+      "archetype": "T0_ground_tile",
+      "layer": "L0",
+      "label": "无缝 90° 纯俯视暮春落樱校园石板",
+      "assets": {
+        "default": "tiles/m14_sakura_campus_stone.png"
+      },
+      "collider": {
+        "shape": "none"
+      }
+    },
+    {
+      "prefabId": "tile.m15.mountain_cedar_moss",
+      "archetype": "T0_ground_tile",
+      "layer": "L0",
+      "label": "无缝 90° 纯俯视妖怪之山青苔杉林",
+      "assets": {
+        "default": "tiles/m15_mountain_cedar_moss.png"
+      },
+      "collider": {
+        "shape": "none"
+      }
+    },
+    {
+      "prefabId": "tile.m15.wind_lake_water",
+      "archetype": "T1_water_wadeable",
+      "layer": "L0",
+      "label": "无缝 90° 纯俯视风神之湖澄澈碧青",
+      "assets": {
+        "default": "tiles/m15_wind_lake_water.png"
+      },
+      "collider": {
+        "shape": "rect",
+        "heightClass": "water_wadeable",
+        "w": 1.0,
+        "h": 1.0,
+        "moveSpeedMult": 0.6,
+        "visionMult": 0.68
+      },
+      "animKind": "water_scroll"
+    },
+    {
+      "prefabId": "tile.m16.viridian_forest_floor",
+      "archetype": "T0_ground_tile",
+      "layer": "L0",
+      "label": "无缝 90° 纯俯视常磐森林青苔林地",
+      "assets": {
+        "default": "tiles/m16_viridian_forest_floor.png"
+      },
+      "collider": {
+        "shape": "none"
+      }
+    },
+    {
+      "prefabId": "tile.m17.academy_white_paving",
+      "archetype": "T0_ground_tile",
+      "layer": "L0",
+      "label": "无缝 90° 纯俯视学园都市银白石板",
+      "assets": {
+        "default": "tiles/m17_academy_white_paving.png"
+      },
+      "collider": {
+        "shape": "none"
+      }
+    },
+    {
+      "prefabId": "tile.m18.autumn_brick_street",
+      "archetype": "T0_ground_tile",
+      "layer": "L0",
+      "label": "无缝 90° 纯俯视暮秋落叶石砖商店",
+      "assets": {
+        "default": "tiles/m18_autumn_brick_street.png"
+      },
+      "collider": {
+        "shape": "none"
+      }
+    },
+    {
+      "prefabId": "tile.m19.pokecenter_lobby_tile",
+      "archetype": "T0_ground_tile",
+      "layer": "L0",
+      "label": "无缝 90° 纯俯视精灵中心珍珠白大",
+      "assets": {
+        "default": "tiles/m19_pokecenter_lobby_tile.png"
+      },
+      "collider": {
+        "shape": "none"
+      }
+    },
+    {
+      "prefabId": "tile.m20.faded_spring_street",
+      "archetype": "T0_ground_tile",
+      "layer": "L0",
+      "label": "无缝 90° 纯俯视衰败褪色裂纹春樱",
+      "assets": {
+        "default": "tiles/m20_faded_spring_street.png"
+      },
+      "collider": {
+        "shape": "none"
+      }
+    },
+    {
+      "prefabId": "tile.m21.tarmac_academy_apron",
+      "archetype": "T0_ground_tile",
+      "layer": "L0",
+      "label": "无缝 90° 纯俯视深钢灰战术停机坪",
+      "assets": {
+        "default": "tiles/m21_tarmac_academy_apron.png"
+      },
+      "collider": {
+        "shape": "none"
+      }
+    },
+    {
+      "prefabId": "tile.m22.emerald_meadow_grass",
+      "archetype": "T0_ground_tile",
+      "layer": "L0",
+      "label": "无缝 90° 纯俯视暮色翡翠三叶草与",
+      "assets": {
+        "default": "tiles/m22_emerald_meadow_grass.png"
+      },
+      "collider": {
+        "shape": "none"
+      }
+    },
+    {
+      "prefabId": "tile.m23.desolate_snowfield",
+      "archetype": "T0_ground_tile",
+      "layer": "L0",
+      "label": "无缝 90° 纯俯视冷月暮蓝荒芜雪原",
+      "assets": {
+        "default": "tiles/m23_desolate_snowfield.png"
+      },
+      "collider": {
+        "shape": "none"
+      }
+    },
+    {
+      "prefabId": "tile.m24.eternal_sky_mirror",
+      "archetype": "T0_ground_tile",
+      "layer": "L0",
+      "label": "无缝 90° 纯俯视灰蓝-暮青星云倒",
+      "assets": {
+        "default": "tiles/m24_eternal_sky_mirror.png"
+      },
+      "collider": {
+        "shape": "none"
+      }
+    },
+    {
+      "prefabId": "tile.m25.fairy_glade_meadow",
+      "archetype": "T0_ground_tile",
+      "layer": "L0",
+      "label": "无缝 90° 纯俯视暮色翡翠野花与萤",
+      "assets": {
+        "default": "tiles/m25_fairy_glade_meadow.png"
+      },
+      "collider": {
+        "shape": "none"
+      }
+    },
+    {
+      "prefabId": "tile.m26.ochre_wasteland_dust",
+      "archetype": "T0_ground_tile",
+      "layer": "L0",
+      "label": "无缝 90° 纯俯视深焦褐炭灰龟裂荒",
+      "assets": {
+        "default": "tiles/m26_ochre_wasteland_dust.png"
+      },
+      "collider": {
+        "shape": "none"
+      }
+    },
+    {
+      "prefabId": "tile.m27.ruined_mall_terrazzo",
+      "archetype": "T0_ground_tile",
+      "layer": "L0",
+      "label": "无缝 90° 纯俯视停电废弃百货潮湿",
+      "assets": {
+        "default": "tiles/m27_ruined_mall_terrazzo.png"
+      },
+      "collider": {
+        "shape": "none"
+      }
+    },
+    {
+      "prefabId": "tile.m28.fargo_ruined_floor",
+      "archetype": "T0_ground_tile",
+      "layer": "L0",
+      "label": "无缝 90° 纯俯视暗钢蓝环氧废墟实",
+      "assets": {
+        "default": "tiles/m28_fargo_ruined_floor.png"
+      },
+      "collider": {
+        "shape": "none"
+      },
+      "animKind": "m28_conduit_pulse_25s"
+    },
+    {
+      "prefabId": "tile.m29.forest_brook_water",
+      "archetype": "T1_water_wadeable",
+      "layer": "L0",
+      "label": "无缝 90° 纯俯视半透翠青林间浅溪",
+      "assets": {
+        "default": "tiles/m29_forest_brook_water.png"
+      },
+      "collider": {
+        "shape": "rect",
+        "heightClass": "water_wadeable",
+        "w": 1.0,
+        "h": 1.0,
+        "moveSpeedMult": 0.6,
+        "visionMult": 0.68
+      },
+      "animKind": "water_scroll"
+    },
+    {
+      "prefabId": "tile.m29.kazamatsuri_moss_floor",
+      "archetype": "T0_ground_tile",
+      "layer": "L0",
+      "label": "无缝 90° 纯俯视暮雾翡翠苔原落叶",
+      "assets": {
+        "default": "tiles/m29_kazamatsuri_moss_floor.png"
+      },
+      "collider": {
+        "shape": "none"
+      }
+    },
+    {
+      "prefabId": "tile.m30.hangar_steel_grating",
+      "archetype": "T0_ground_tile",
+      "layer": "L0",
+      "label": "无缝 90° 纯俯视暗钢冲孔格栅机库",
+      "assets": {
+        "default": "tiles/m30_hangar_steel_grating.png"
+      },
+      "collider": {
+        "shape": "none"
+      }
+    },
+    {
+      "prefabId": "tile.m30.outer_hull_plate",
+      "archetype": "T0_ground_tile",
+      "layer": "L0",
+      "label": "无缝 90° 纯俯视暗炭灰实心重装甲",
+      "assets": {
+        "default": "tiles/m30_outer_hull_plate.png"
+      },
+      "collider": {
+        "shape": "none"
+      }
+    },
+    {
+      "prefabId": "tile.m31.courtyard_stone_paving",
+      "archetype": "T0_ground_tile",
+      "layer": "L0",
+      "label": "无缝 90° 纯俯视日式研究所花岗岩",
+      "assets": {
+        "default": "tiles/m31_courtyard_stone_paving.png"
+      },
+      "collider": {
+        "shape": "none"
+      }
+    },
+    {
+      "prefabId": "tile.m31.institute_lawn_paving",
+      "archetype": "T0_ground_tile",
+      "layer": "L0",
+      "label": "无缝 90° 纯俯视暮色修剪绿草坪地",
+      "assets": {
+        "default": "tiles/m31_institute_lawn_paving.png"
+      },
+      "collider": {
+        "shape": "none"
+      }
+    },
+    {
+      "prefabId": "tile.m32.scp_sterile_corridor",
+      "archetype": "T0_ground_tile",
+      "layer": "L0",
+      "label": "无缝 90° 纯俯视冷灰白无菌走廊瓷",
+      "assets": {
+        "default": "tiles/m32_scp_sterile_corridor.png"
+      },
+      "collider": {
+        "shape": "none"
+      }
+    },
+    {
+      "prefabId": "tile.m33.white_daisy_sea",
+      "archetype": "T0_ground_tile",
+      "layer": "L0",
+      "label": "无缝 90° 纯俯视冷银月光暗靛草底",
+      "assets": {
+        "default": "tiles/m33_white_daisy_sea.png"
+      },
+      "collider": {
+        "shape": "none"
+      }
+    },
+    {
+      "prefabId": "tile.m34.valhalla_marble_plaza",
+      "archetype": "T0_ground_tile",
+      "layer": "L0",
+      "label": "无缝 90° 纯俯视英灵殿平滑冷银石",
+      "assets": {
+        "default": "tiles/m34_valhalla_marble_plaza.png"
+      },
+      "collider": {
+        "shape": "none"
+      }
+    },
+    {
+      "prefabId": "wall.m00.nexus_monolith",
+      "archetype": "W1_wall_solid",
+      "layer": "L1",
+      "label": "玄石主殿墙体",
+      "assets": {
+        "default": "props/wall_m00_nexus_monolith.png"
+      },
+      "collider": {
+        "shape": "rect",
+        "heightClass": "high",
+        "w": 2.4,
+        "h": 1.0,
+        "blocksMove": true,
+        "blocksBullets": true,
+        "blocksVision": true,
+        "blocksBlast": true
+      }
+    },
+    {
+      "prefabId": "wall.m01.foundation_hull",
+      "archetype": "W1_wall_solid",
+      "layer": "L1",
+      "label": "银白蓝边弧形设施墙",
+      "assets": {
+        "default": "props/wall_m01_foundation_hull.png"
+      },
+      "collider": {
+        "shape": "rect",
+        "heightClass": "high",
+        "w": 2.4,
+        "h": 1.0,
+        "blocksMove": true,
+        "blocksBullets": true,
+        "blocksVision": true,
+        "blocksBlast": true
+      }
+    },
+    {
+      "prefabId": "wall.m01.ruin_stone_outpost",
+      "archetype": "W1_wall_solid",
+      "layer": "L1",
+      "label": "东南外哨塔残破浅灰石墙段",
+      "assets": {
+        "default": "props/wall_m01_ruin_stone_outpost.png"
+      },
+      "collider": {
+        "shape": "rect",
+        "heightClass": "high",
+        "w": 2.4,
+        "h": 1.0,
+        "blocksMove": true,
+        "blocksBullets": true,
+        "blocksVision": true,
+        "blocksBlast": true
+      }
+    },
+    {
+      "prefabId": "wall.m02.school_concrete",
+      "archetype": "W1_wall_solid",
+      "layer": "L1",
+      "label": "旧校舍混凝土窗墙",
+      "assets": {
+        "default": "props/wall_m02_school_concrete.png"
+      },
+      "collider": {
+        "shape": "rect",
+        "heightClass": "high",
+        "w": 2.4,
+        "h": 1.0,
+        "blocksMove": true,
+        "blocksBullets": true,
+        "blocksVision": true,
+        "blocksBlast": true
+      }
+    },
+    {
+      "prefabId": "wall.m03.timber_brick_snow",
+      "archetype": "W1_wall_solid",
+      "layer": "L1",
+      "label": "积雪俄式原木砖石墙体",
+      "assets": {
+        "default": "props/wall_m03_timber_brick_snow.png"
+      },
+      "collider": {
+        "shape": "rect",
+        "heightClass": "high",
+        "w": 2.4,
+        "h": 1.0,
+        "blocksMove": true,
+        "blocksBullets": true,
+        "blocksVision": true,
+        "blocksBlast": true
+      }
+    },
+    {
+      "prefabId": "wall.m04.research_module",
+      "archetype": "W1_wall_solid",
+      "layer": "L1",
+      "label": "冷银灰拉丝铝舱壁与淡赭边条",
+      "assets": {
+        "default": "props/wall_m04_research_module.png"
+      },
+      "collider": {
+        "shape": "rect",
+        "heightClass": "high",
+        "w": 2.4,
+        "h": 1.0,
+        "blocksMove": true,
+        "blocksBullets": true,
+        "blocksVision": true,
+        "blocksBlast": true
+      }
+    },
+    {
+      "prefabId": "wall.m05.command_bulkhead",
+      "archetype": "W1_wall_solid",
+      "layer": "L1",
+      "label": "加厚冷灰钢防爆舱壁墙体",
+      "assets": {
+        "default": "props/wall_m05_command_bulkhead.png"
+      },
+      "collider": {
+        "shape": "rect",
+        "heightClass": "high",
+        "w": 2.4,
+        "h": 1.0,
+        "blocksMove": true,
+        "blocksBullets": true,
+        "blocksVision": true,
+        "blocksBlast": true
+      }
+    },
+    {
+      "prefabId": "wall.m06.manor_victorian",
+      "archetype": "W1_wall_solid",
+      "layer": "L1",
+      "label": "象牙石雕维多利亚公馆墙体",
+      "assets": {
+        "default": "props/wall_m06_manor_victorian.png"
+      },
+      "collider": {
+        "shape": "rect",
+        "heightClass": "high",
+        "w": 2.4,
+        "h": 1.0,
+        "blocksMove": true,
+        "blocksBullets": true,
+        "blocksVision": true,
+        "blocksBlast": true
+      }
+    },
+    {
+      "prefabId": "wall.m07.colonnade_stone",
+      "archetype": "W1_wall_solid",
+      "layer": "L1",
+      "label": "古典浅石灰岩实心墙顶压帽",
+      "assets": {
+        "default": "props/wall_m07_colonnade_stone.png"
+      },
+      "collider": {
+        "shape": "rect",
+        "heightClass": "high",
+        "w": 2.4,
+        "h": 1.0,
+        "blocksMove": true,
+        "blocksBullets": true,
+        "blocksVision": true,
+        "blocksBlast": true
+      }
+    },
+    {
+      "prefabId": "wall.m08.shrine_timber",
+      "archetype": "W1_wall_solid",
+      "layer": "L1",
+      "label": "风化朱红与铁瓦脊神社实心墙顶压帽",
+      "assets": {
+        "default": "props/wall_m08_shrine_timber.png"
+      },
+      "collider": {
+        "shape": "rect",
+        "heightClass": "high",
+        "w": 2.4,
+        "h": 1.0,
+        "blocksMove": true,
+        "blocksBullets": true,
+        "blocksVision": true,
+        "blocksBlast": true
+      }
+    },
+    {
+      "prefabId": "wall.m09.iron_fence_ruin",
+      "archetype": "W1_wall_solid",
+      "layer": "L1",
+      "label": "断续锈蚀铁栏与残破石垣顶面压帽",
+      "assets": {
+        "default": "props/wall_m09_iron_fence_ruin.png"
+      },
+      "collider": {
+        "shape": "rect",
+        "heightClass": "high",
+        "w": 2.4,
+        "h": 1.0,
+        "blocksMove": true,
+        "blocksBullets": true,
+        "blocksVision": true,
+        "blocksBlast": true
+      }
+    },
+    {
+      "prefabId": "wall.m11.school_office_wall",
+      "archetype": "W1_wall_solid",
+      "layer": "L1",
+      "label": "日式校园办公楼对称内隔墙顶帽",
+      "assets": {
+        "default": "props/wall_m11_school_office_wall.png"
+      },
+      "collider": {
+        "shape": "rect",
+        "heightClass": "high",
+        "w": 2.4,
+        "h": 1.0,
+        "blocksMove": true,
+        "blocksBullets": true,
+        "blocksVision": true,
+        "blocksBlast": true
+      }
+    },
+    {
+      "prefabId": "wall.m12.coastal_house_wall",
+      "archetype": "W1_wall_solid",
+      "layer": "L1",
+      "label": "海滨木屋对称顶帽墙体",
+      "assets": {
+        "default": "props/wall_m12_coastal_house_wall.png"
+      },
+      "collider": {
+        "shape": "rect",
+        "heightClass": "high",
+        "w": 2.4,
+        "h": 1.0,
+        "blocksMove": true,
+        "blocksBullets": true,
+        "blocksVision": true,
+        "blocksBlast": true
+      }
+    },
+    {
+      "prefabId": "wall.m13.trisolaran_monolith",
+      "archetype": "W1_wall_solid",
+      "layer": "L1",
+      "label": "粗野主义棱角黑石壁对称顶帽",
+      "assets": {
+        "default": "props/wall_m13_trisolaran_monolith.png"
+      },
+      "collider": {
+        "shape": "rect",
+        "heightClass": "high",
+        "w": 2.4,
+        "h": 1.0,
+        "blocksMove": true,
+        "blocksBullets": true,
+        "blocksVision": true,
+        "blocksBlast": true
+      }
+    },
+    {
+      "prefabId": "wall.m14.hikarizaka_school_wall",
+      "archetype": "W1_wall_solid",
+      "layer": "L1",
+      "label": "暮色白灰校舍对称顶帽墙体",
+      "assets": {
+        "default": "props/wall_m14_hikarizaka_school_wall.png"
+      },
+      "collider": {
+        "shape": "rect",
+        "heightClass": "high",
+        "w": 2.4,
+        "h": 1.0,
+        "blocksMove": true,
+        "blocksBullets": true,
+        "blocksVision": true,
+        "blocksBlast": true
+      }
+    },
+    {
+      "prefabId": "wall.m15.moriya_timber_wall",
+      "archetype": "W1_wall_solid",
+      "layer": "L1",
+      "label": "守矢神社素木石基对称顶帽墙体",
+      "assets": {
+        "default": "props/wall_m15_moriya_timber_wall.png"
+      },
+      "collider": {
+        "shape": "rect",
+        "heightClass": "high",
+        "w": 2.4,
+        "h": 1.0,
+        "blocksMove": true,
+        "blocksBullets": true,
+        "blocksVision": true,
+        "blocksBlast": true
+      }
+    },
+    {
+      "prefabId": "wall.m16.ranger_log_wall",
+      "archetype": "W1_wall_solid",
+      "layer": "L1",
+      "label": "原木拼接护林小屋墙体顶帽",
+      "assets": {
+        "default": "props/wall_m16_ranger_log_wall.png"
+      },
+      "collider": {
+        "shape": "rect",
+        "heightClass": "high",
+        "w": 2.4,
+        "h": 1.0,
+        "blocksMove": true,
+        "blocksBullets": true,
+        "blocksVision": true,
+        "blocksBlast": true
+      }
+    },
+    {
+      "prefabId": "wall.m17.tokiwadai_modern_wall",
+      "archetype": "W1_wall_solid",
+      "layer": "L1",
+      "label": "银白未来派学园混凝土与玻璃隔墙顶帽",
+      "assets": {
+        "default": "props/wall_m17_tokiwadai_modern_wall.png"
+      },
+      "collider": {
+        "shape": "rect",
+        "heightClass": "high",
+        "w": 2.4,
+        "h": 1.0,
+        "blocksMove": true,
+        "blocksBullets": true,
+        "blocksVision": true,
+        "blocksBlast": true
+      }
+    },
+    {
+      "prefabId": "wall.m18.showa_storefront_wall",
+      "archetype": "W1_wall_solid",
+      "layer": "L1",
+      "label": "昭和木框灰泥商店街店铺隔墙顶帽",
+      "assets": {
+        "default": "props/wall_m18_showa_storefront_wall.png"
+      },
+      "collider": {
+        "shape": "rect",
+        "heightClass": "high",
+        "w": 2.4,
+        "h": 1.0,
+        "blocksMove": true,
+        "blocksBullets": true,
+        "blocksVision": true,
+        "blocksBlast": true
+      }
+    },
+    {
+      "prefabId": "wall.m19.pokecenter_coral_wall",
+      "archetype": "W1_wall_solid",
+      "layer": "L1",
+      "label": "白珊瑚红饰边医疗中心隔墙顶帽",
+      "assets": {
+        "default": "props/wall_m19_pokecenter_coral_wall.png"
+      },
+      "collider": {
+        "shape": "rect",
+        "heightClass": "high",
+        "w": 2.4,
+        "h": 1.0,
+        "blocksMove": true,
+        "blocksBullets": true,
+        "blocksVision": true,
+        "blocksBlast": true
+      }
+    },
+    {
+      "prefabId": "wall.m20.weathered_town_wall",
+      "archetype": "W1_wall_solid",
+      "layer": "L1",
+      "label": "风化灰绿与褪色灰泥老镇商铺墙体顶帽",
+      "assets": {
+        "default": "props/wall_m20_weathered_town_wall.png"
+      },
+      "collider": {
+        "shape": "rect",
+        "heightClass": "high",
+        "w": 2.4,
+        "h": 1.0,
+        "blocksMove": true,
+        "blocksBullets": true,
+        "blocksVision": true,
+        "blocksBlast": true
+      }
+    },
+    {
+      "prefabId": "wall.m21.gradius_brick_steel_wall",
+      "archetype": "W1_wall_solid",
+      "layer": "L1",
+      "label": "酒红砖象牙石贵族女校与钢甲地堡混合墙",
+      "assets": {
+        "default": "props/wall_m21_gradius_brick_steel_wall.png"
+      },
+      "collider": {
+        "shape": "rect",
+        "heightClass": "high",
+        "w": 2.4,
+        "h": 1.0,
+        "blocksMove": true,
+        "blocksBullets": true,
+        "blocksVision": true,
+        "blocksBlast": true
+      }
+    },
+    {
+      "prefabId": "wall.m25.fairy_cottage_wall",
+      "archetype": "W1_wall_solid",
+      "layer": "L1",
+      "label": "木石混建妖精小屋无顶剖面墙体与门廊",
+      "assets": {
+        "default": "props/wall_m25_fairy_cottage_wall.png"
+      },
+      "collider": {
+        "shape": "rect",
+        "heightClass": "high",
+        "w": 2.4,
+        "h": 1.0,
+        "blocksMove": true,
+        "blocksBullets": true,
+        "blocksVision": true,
+        "blocksBlast": true
+      }
+    },
+    {
+      "prefabId": "wall.m27.ruined_mall_wall",
+      "archetype": "W1_wall_solid",
+      "layer": "L1",
+      "label": "停电废弃商厦无顶剖面水泥隔墙与碎裂橱",
+      "assets": {
+        "default": "props/wall_m27_ruined_mall_wall.png"
+      },
+      "collider": {
+        "shape": "rect",
+        "heightClass": "high",
+        "w": 2.4,
+        "h": 1.0,
+        "blocksMove": true,
+        "blocksBullets": true,
+        "blocksVision": true,
+        "blocksBlast": true
+      }
+    },
+    {
+      "prefabId": "wall.m28.fargo_striped_bulkhead",
+      "archetype": "W1_wall_solid",
+      "layer": "L1",
+      "label": "加厚蓝靛横纹装甲实验室无顶剖面舱壁墙",
+      "assets": {
+        "default": "props/wall_m28_fargo_striped_bulkhead.png"
+      },
+      "collider": {
+        "shape": "rect",
+        "heightClass": "high",
+        "w": 2.4,
+        "h": 1.0,
+        "blocksMove": true,
+        "blocksBullets": true,
+        "blocksVision": true,
+        "blocksBlast": true
+      }
+    },
+    {
+      "prefabId": "wall.m29.greenhouse_frame_wall",
+      "archetype": "W1_wall_solid",
+      "layer": "L1",
+      "label": "藤蔓攀附的加厚木框石基植物温室无顶剖",
+      "assets": {
+        "default": "props/wall_m29_greenhouse_frame_wall.png"
+      },
+      "collider": {
+        "shape": "rect",
+        "heightClass": "high",
+        "w": 2.4,
+        "h": 1.0,
+        "blocksMove": true,
+        "blocksBullets": true,
+        "blocksVision": true,
+        "blocksBlast": true
+      }
+    },
+    {
+      "prefabId": "wall.m30.hangar_fan_bulkhead",
+      "archetype": "W1_wall_solid",
+      "layer": "L1",
+      "label": "加厚瓦楞集装箱式钢制机库装甲隔墙",
+      "assets": {
+        "default": "props/wall_m30_hangar_fan_bulkhead.png"
+      },
+      "collider": {
+        "shape": "rect",
+        "heightClass": "high",
+        "w": 2.4,
+        "h": 1.0,
+        "blocksMove": true,
+        "blocksBullets": true,
+        "blocksVision": true,
+        "blocksBlast": true
+      }
+    },
+    {
+      "prefabId": "wall.m31.wadamachi_white_wall",
+      "archetype": "W1_wall_solid",
+      "layer": "L1",
+      "label": "透明底 90° 对称厚重白石肩+暗酒",
+      "assets": {
+        "default": "props/wall_m31_wadamachi_white_wall.png"
+      },
+      "collider": {
+        "shape": "rect",
+        "heightClass": "high",
+        "w": 2.4,
+        "h": 1.0,
+        "blocksMove": true,
+        "blocksBullets": true,
+        "blocksVision": true,
+        "blocksBlast": true
+      }
+    },
+    {
+      "prefabId": "wall.m32.scp_containment_wall",
+      "archetype": "W1_wall_solid",
+      "layer": "L1",
+      "label": "透明底 90° 对称厚重白钢暗青防爆",
+      "assets": {
+        "default": "props/wall_m32_scp_containment_wall.png"
+      },
+      "collider": {
+        "shape": "rect",
+        "heightClass": "high",
+        "w": 2.4,
+        "h": 1.0,
+        "blocksMove": true,
+        "blocksBullets": true,
+        "blocksVision": true,
+        "blocksBlast": true
+      }
+    },
+    {
+      "prefabId": "wall_corner.m00.nexus_monolith",
+      "archetype": "W1_wall_solid",
+      "layer": "L1",
+      "label": "黑曜石直墙转角/柱头盖缝块",
+      "assets": {
+        "default": "props/wall_corner_m00_nexus_monolith.png"
+      },
+      "collider": {
+        "shape": "rect",
+        "heightClass": "high",
+        "w": 2.4,
+        "h": 1.0,
+        "blocksMove": true,
+        "blocksBullets": true,
+        "blocksVision": true,
+        "blocksBlast": true
+      }
+    },
+    {
+      "prefabId": "wall_corner.m01.foundation_hull",
+      "archetype": "W1_wall_solid",
+      "layer": "L1",
+      "label": "银白蓝边科幻直墙转角/柱头盖缝块",
+      "assets": {
+        "default": "props/wall_corner_m01_foundation_hull.png"
+      },
+      "collider": {
+        "shape": "rect",
+        "heightClass": "high",
+        "w": 2.4,
+        "h": 1.0,
+        "blocksMove": true,
+        "blocksBullets": true,
+        "blocksVision": true,
+        "blocksBlast": true
+      }
+    },
+    {
+      "prefabId": "wall_corner.m02.school_concrete",
+      "archetype": "W1_wall_solid",
+      "layer": "L1",
+      "label": "旧校舍混凝土直墙转角/柱头盖缝块",
+      "assets": {
+        "default": "props/wall_corner_m02_school_concrete.png"
+      },
+      "collider": {
+        "shape": "rect",
+        "heightClass": "high",
+        "w": 2.4,
+        "h": 1.0,
+        "blocksMove": true,
+        "blocksBullets": true,
+        "blocksVision": true,
+        "blocksBlast": true
+      }
+    },
+    {
+      "prefabId": "wall_corner.m03.timber_brick_snow",
+      "archetype": "W1_wall_solid",
+      "layer": "L1",
+      "label": "积雪砖木直墙转角/柱头盖缝块",
+      "assets": {
+        "default": "props/wall_corner_m03_timber_brick_snow.png"
+      },
+      "collider": {
+        "shape": "rect",
+        "heightClass": "high",
+        "w": 2.4,
+        "h": 1.0,
+        "blocksMove": true,
+        "blocksBullets": true,
+        "blocksVision": true,
+        "blocksBlast": true
+      }
+    },
+    {
+      "prefabId": "wall_corner.m04.research_module",
+      "archetype": "W1_wall_solid",
+      "layer": "L1",
+      "label": "银灰淡赭舱壁转角压帽",
+      "assets": {
+        "default": "props/wall_corner_m04_research_module.png"
+      },
+      "collider": {
+        "shape": "rect",
+        "heightClass": "high",
+        "w": 2.4,
+        "h": 1.0,
+        "blocksMove": true,
+        "blocksBullets": true,
+        "blocksVision": true,
+        "blocksBlast": true
+      }
+    },
+    {
+      "prefabId": "wall_corner.m05.command_bulkhead",
+      "archetype": "W1_wall_solid",
+      "layer": "L1",
+      "label": "重型钢混舱壁转角压帽",
+      "assets": {
+        "default": "props/wall_corner_m05_command_bulkhead.png"
+      },
+      "collider": {
+        "shape": "rect",
+        "heightClass": "high",
+        "w": 2.4,
+        "h": 1.0,
+        "blocksMove": true,
+        "blocksBullets": true,
+        "blocksVision": true,
+        "blocksBlast": true
+      }
+    },
+    {
+      "prefabId": "wall_corner.m06.manor_victorian",
+      "archetype": "W1_wall_solid",
+      "layer": "L1",
+      "label": "象牙绯红雕花石墙转角压帽",
+      "assets": {
+        "default": "props/wall_corner_m06_manor_victorian.png"
+      },
+      "collider": {
+        "shape": "rect",
+        "heightClass": "high",
+        "w": 2.4,
+        "h": 1.0,
+        "blocksMove": true,
+        "blocksBullets": true,
+        "blocksVision": true,
+        "blocksBlast": true
+      }
+    },
+    {
+      "prefabId": "wall_corner.m07.colonnade_stone",
+      "archetype": "W1_wall_solid",
+      "layer": "L1",
+      "label": "古典浅石灰岩墙角方帽",
+      "assets": {
+        "default": "props/wall_corner_m07_colonnade_stone.png"
+      },
+      "collider": {
+        "shape": "rect",
+        "heightClass": "high",
+        "w": 2.4,
+        "h": 1.0,
+        "blocksMove": true,
+        "blocksBullets": true,
+        "blocksVision": true,
+        "blocksBlast": true
+      }
+    },
+    {
+      "prefabId": "wall_corner.m08.shrine_timber",
+      "archetype": "W1_wall_solid",
+      "layer": "L1",
+      "label": "朱红铁瓦神社墙角方帽",
+      "assets": {
+        "default": "props/wall_corner_m08_shrine_timber.png"
+      },
+      "collider": {
+        "shape": "rect",
+        "heightClass": "high",
+        "w": 2.4,
+        "h": 1.0,
+        "blocksMove": true,
+        "blocksBullets": true,
+        "blocksVision": true,
+        "blocksBlast": true
+      }
+    },
+    {
+      "prefabId": "wall_corner.m09.iron_fence_ruin",
+      "archetype": "W1_wall_solid",
+      "layer": "L1",
+      "label": "青苔铁饰墓墙转角方帽",
+      "assets": {
+        "default": "props/wall_corner_m09_iron_fence_ruin.png"
+      },
+      "collider": {
+        "shape": "rect",
+        "heightClass": "high",
+        "w": 2.4,
+        "h": 1.0,
+        "blocksMove": true,
+        "blocksBullets": true,
+        "blocksVision": true,
+        "blocksBlast": true
+      }
+    },
+    {
+      "prefabId": "wall_corner.m11.school_office_wall",
+      "archetype": "W1_wall_solid",
+      "layer": "L1",
+      "label": "校园办公楼转角方帽",
+      "assets": {
+        "default": "props/wall_corner_m11_school_office_wall.png"
+      },
+      "collider": {
+        "shape": "rect",
+        "heightClass": "high",
+        "w": 2.4,
+        "h": 1.0,
+        "blocksMove": true,
+        "blocksBullets": true,
+        "blocksVision": true,
+        "blocksBlast": true
+      }
+    },
+    {
+      "prefabId": "wall_corner.m12.coastal_house_wall",
+      "archetype": "W1_wall_solid",
+      "layer": "L1",
+      "label": "海滨木屋转角方帽",
+      "assets": {
+        "default": "props/wall_corner_m12_coastal_house_wall.png"
+      },
+      "collider": {
+        "shape": "rect",
+        "heightClass": "high",
+        "w": 2.4,
+        "h": 1.0,
+        "blocksMove": true,
+        "blocksBullets": true,
+        "blocksVision": true,
+        "blocksBlast": true
+      }
+    },
+    {
+      "prefabId": "wall_corner.m13.trisolaran_monolith",
+      "archetype": "W1_wall_solid",
+      "layer": "L1",
+      "label": "黑曜石壁转角方帽",
+      "assets": {
+        "default": "props/wall_corner_m13_trisolaran_monolith.png"
+      },
+      "collider": {
+        "shape": "rect",
+        "heightClass": "high",
+        "w": 2.4,
+        "h": 1.0,
+        "blocksMove": true,
+        "blocksBullets": true,
+        "blocksVision": true,
+        "blocksBlast": true
+      }
+    },
+    {
+      "prefabId": "wall_corner.m14.hikarizaka_school_wall",
+      "archetype": "W1_wall_solid",
+      "layer": "L1",
+      "label": "校舍墙体转角方帽",
+      "assets": {
+        "default": "props/wall_corner_m14_hikarizaka_school_wall.png"
+      },
+      "collider": {
+        "shape": "rect",
+        "heightClass": "high",
+        "w": 2.4,
+        "h": 1.0,
+        "blocksMove": true,
+        "blocksBullets": true,
+        "blocksVision": true,
+        "blocksBlast": true
+      }
+    },
+    {
+      "prefabId": "wall_corner.m15.moriya_timber_wall",
+      "archetype": "W1_wall_solid",
+      "layer": "L1",
+      "label": "守矢素木石基转角方帽",
+      "assets": {
+        "default": "props/wall_corner_m15_moriya_timber_wall.png"
+      },
+      "collider": {
+        "shape": "rect",
+        "heightClass": "high",
+        "w": 2.4,
+        "h": 1.0,
+        "blocksMove": true,
+        "blocksBullets": true,
+        "blocksVision": true,
+        "blocksBlast": true
+      }
+    },
+    {
+      "prefabId": "wall_corner.m16.ranger_log_wall",
+      "archetype": "W1_wall_solid",
+      "layer": "L1",
+      "label": "护林原木十字榫接转角方帽",
+      "assets": {
+        "default": "props/wall_corner_m16_ranger_log_wall.png"
+      },
+      "collider": {
+        "shape": "rect",
+        "heightClass": "high",
+        "w": 2.4,
+        "h": 1.0,
+        "blocksMove": true,
+        "blocksBullets": true,
+        "blocksVision": true,
+        "blocksBlast": true
+      }
+    },
+    {
+      "prefabId": "wall_corner.m17.tokiwadai_modern_wall",
+      "archetype": "W1_wall_solid",
+      "layer": "L1",
+      "label": "银白未来派学园混凝土转角方帽",
+      "assets": {
+        "default": "props/wall_corner_m17_tokiwadai_modern_wall.png"
+      },
+      "collider": {
+        "shape": "rect",
+        "heightClass": "high",
+        "w": 2.4,
+        "h": 1.0,
+        "blocksMove": true,
+        "blocksBullets": true,
+        "blocksVision": true,
+        "blocksBlast": true
+      }
+    },
+    {
+      "prefabId": "wall_corner.m18.showa_storefront_wall",
+      "archetype": "W1_wall_solid",
+      "layer": "L1",
+      "label": "昭和暗杉木灰泥转角方帽",
+      "assets": {
+        "default": "props/wall_corner_m18_showa_storefront_wall.png"
+      },
+      "collider": {
+        "shape": "rect",
+        "heightClass": "high",
+        "w": 2.4,
+        "h": 1.0,
+        "blocksMove": true,
+        "blocksBullets": true,
+        "blocksVision": true,
+        "blocksBlast": true
+      }
+    },
+    {
+      "prefabId": "wall_corner.m19.pokecenter_coral_wall",
+      "archetype": "W1_wall_solid",
+      "layer": "L1",
+      "label": "珊瑚红白医疗隔墙转角方帽",
+      "assets": {
+        "default": "props/wall_corner_m19_pokecenter_coral_wall.png"
+      },
+      "collider": {
+        "shape": "rect",
+        "heightClass": "high",
+        "w": 2.4,
+        "h": 1.0,
+        "blocksMove": true,
+        "blocksBullets": true,
+        "blocksVision": true,
+        "blocksBlast": true
+      }
+    },
+    {
+      "prefabId": "wall_corner.m20.weathered_town_wall",
+      "archetype": "W1_wall_solid",
+      "layer": "L1",
+      "label": "风化灰绿灰泥转角方帽",
+      "assets": {
+        "default": "props/wall_corner_m20_weathered_town_wall.png"
+      },
+      "collider": {
+        "shape": "rect",
+        "heightClass": "high",
+        "w": 2.4,
+        "h": 1.0,
+        "blocksMove": true,
+        "blocksBullets": true,
+        "blocksVision": true,
+        "blocksBlast": true
+      }
+    },
+    {
+      "prefabId": "wall_corner.m21.gradius_brick_steel_wall",
+      "archetype": "W1_wall_solid",
+      "layer": "L1",
+      "label": "红砖象牙石钢甲转角方帽",
+      "assets": {
+        "default": "props/wall_corner_m21_gradius_brick_steel_wall.png"
+      },
+      "collider": {
+        "shape": "rect",
+        "heightClass": "high",
+        "w": 2.4,
+        "h": 1.0,
+        "blocksMove": true,
+        "blocksBullets": true,
+        "blocksVision": true,
+        "blocksBlast": true
+      }
+    },
+    {
+      "prefabId": "tile.m30.bay_amber_melee",
+      "archetype": "T0_interior_floor",
+      "layer": "L0",
+      "parentKey": "floor.m30.bay_decks",
+      "assets": {
+        "default": "tiles/m30_bay_amber_melee.png"
+      },
+      "collider": {
+        "shape": "none"
+      }
+    },
+    {
+      "prefabId": "tile.m30.bay_blue_armor",
+      "archetype": "T0_interior_floor",
+      "layer": "L0",
+      "parentKey": "floor.m30.bay_decks",
+      "assets": {
+        "default": "tiles/m30_bay_blue_armor.png"
+      },
+      "collider": {
+        "shape": "none"
+      }
+    },
+    {
+      "prefabId": "tile.m30.bay_cyan_ranged",
+      "archetype": "T0_interior_floor",
+      "layer": "L0",
+      "parentKey": "floor.m30.bay_decks",
+      "assets": {
+        "default": "tiles/m30_bay_cyan_ranged.png"
+      },
+      "collider": {
+        "shape": "none"
+      }
+    },
+    {
+      "prefabId": "tile.m30.bay_orange_fuel",
+      "archetype": "T0_interior_floor",
+      "layer": "L0",
+      "parentKey": "floor.m30.bay_decks",
+      "assets": {
+        "default": "tiles/m30_bay_orange_fuel.png"
+      },
+      "collider": {
+        "shape": "none"
+      }
+    },
+    {
+      "prefabId": "tile.m30.bay_violet_special",
+      "archetype": "T0_interior_floor",
+      "layer": "L0",
+      "parentKey": "floor.m30.bay_decks",
+      "assets": {
+        "default": "tiles/m30_bay_violet_special.png"
+      },
+      "collider": {
+        "shape": "none"
+      }
+    },
+    {
+      "prefabId": "tile.m32.cell_ne_concrete",
+      "archetype": "T0_interior_floor",
+      "layer": "L0",
+      "parentKey": "floor.m32.containment_cell_floor",
+      "assets": {
+        "default": "tiles/m32_cell_ne_concrete_tile.png"
+      },
+      "collider": {
+        "shape": "none"
+      }
+    },
+    {
+      "prefabId": "tile.m32.cell_nw_acid",
+      "archetype": "T0_interior_floor",
+      "layer": "L0",
+      "parentKey": "floor.m32.containment_cell_floor",
+      "assets": {
+        "default": "tiles/m32_cell_nw_acid_tile.png"
+      },
+      "collider": {
+        "shape": "none"
+      }
+    },
+    {
+      "prefabId": "tile.m32.cell_se_white",
+      "archetype": "T0_interior_floor",
+      "layer": "L0",
+      "parentKey": "floor.m32.containment_cell_floor",
+      "assets": {
+        "default": "tiles/m32_cell_se_white_tile.png"
+      },
+      "collider": {
+        "shape": "none"
+      }
+    },
+    {
+      "prefabId": "tile.m32.cell_sw_slate",
+      "archetype": "T0_interior_floor",
+      "layer": "L0",
+      "parentKey": "floor.m32.containment_cell_floor",
+      "assets": {
+        "default": "tiles/m32_cell_sw_slate_tile.png"
+      },
+      "collider": {
+        "shape": "none"
+      }
+    },
+    {
+      "prefabId": "tile.m32.control_room",
+      "archetype": "T0_interior_floor",
+      "layer": "L0",
+      "parentKey": "floor.m32.containment_cell_floor",
+      "assets": {
+        "default": "tiles/m32_control_room_tile.png"
+      },
+      "collider": {
+        "shape": "none"
+      }
+    },
+    {
+      "prefabId": "wall.m31.corner_pilaster",
+      "archetype": "W1_wall_solid",
+      "layer": "L1",
+      "parentKey": "wall.m31.wadamachi_white_wall",
+      "assets": {
+        "default": "props/wall_m31_corner_pilaster.png"
+      },
+      "collider": {
+        "shape": "rect",
+        "heightClass": "high",
+        "w": 1.4,
+        "h": 1.4,
+        "blocksMove": true,
+        "blocksBullets": true,
+        "blocksVision": true,
+        "blocksBlast": true
+      }
+    },
+    {
+      "prefabId": "wall.m32.corner_bastion",
+      "archetype": "W1_wall_solid",
+      "layer": "L1",
+      "parentKey": "wall.m32.scp_containment_wall",
+      "assets": {
+        "default": "props/wall_m32_corner_bastion.png"
+      },
+      "collider": {
+        "shape": "rect",
+        "heightClass": "high",
+        "w": 1.4,
+        "h": 1.4,
+        "blocksMove": true,
+        "blocksBullets": true,
+        "blocksVision": true,
+        "blocksBlast": true
+      }
+    },
+    {
+      "prefabId": "prop.m30.ammo_pallet_cover",
+      "archetype": "C1_cover_low",
+      "layer": "L1",
+      "parentKey": "prop.m30.hangar_tactical_cover",
+      "assets": {
+        "default": "props/prop_m30_ammo_pallet_cover.png"
+      },
+      "collider": {
+        "shape": "rect",
+        "heightClass": "low",
+        "w": 1.8,
+        "h": 1.3,
+        "blocksMove": true
+      }
+    },
+    {
+      "prefabId": "prop.m30.blast_shield_wall",
+      "archetype": "C1_cover_low",
+      "layer": "L1",
+      "parentKey": "prop.m30.hangar_tactical_cover",
+      "assets": {
+        "default": "props/prop_m30_blast_shield_wall.png"
+      },
+      "collider": {
+        "shape": "rect",
+        "heightClass": "low",
+        "w": 2.4,
+        "h": 0.9,
+        "blocksMove": true
+      }
+    },
+    {
+      "prefabId": "prop.m32.cover_pillar",
+      "archetype": "W2_pillar_tall_solid",
+      "layer": "L1",
+      "parentKey": "prop.m32.breach_alarm_podium",
+      "assets": {
+        "default": "props/prop_m32_cover_pillar.png"
+      },
+      "collider": {
+        "shape": "rect",
+        "heightClass": "high",
+        "w": 1.6,
+        "h": 1.6,
+        "blocksMove": true,
+        "blocksBullets": true,
+        "blocksVision": true,
+        "blocksBlast": true
+      }
+    },
+    {
+      "prefabId": "prop.m32.stone_coffin_dais",
+      "archetype": "C1_cover_low",
+      "layer": "L1",
+      "parentKey": "prop.m32.breach_alarm_podium",
+      "assets": {
+        "default": "props/prop_m32_stone_coffin_dais.png"
+      },
+      "collider": {
+        "shape": "rect",
+        "heightClass": "low",
+        "w": 2.8,
+        "h": 1.5,
+        "blocksMove": true
+      }
+    },
+    {
+      "prefabId": "prop.m32.acid_grate_pit",
+      "archetype": "T2_water_deep_barrier",
+      "layer": "L0",
+      "parentKey": "prop.m32.breach_alarm_podium",
+      "assets": {
+        "default": "props/prop_m32_acid_grate_pit.png"
+      },
+      "collider": {
+        "shape": "circle",
+        "heightClass": "water_deep",
+        "w": 4.2,
+        "h": 4.2,
+        "blocksMove": true
+      }
+    },
+    {
+      "prefabId": "prop.m32.drain_grate_strip",
+      "archetype": "V0_decal_non_solid",
+      "layer": "L0",
+      "parentKey": "tile.m32.scp_sterile_corridor",
+      "assets": {
+        "default": "props/prop_m32_drain_grate_strip.png"
+      },
+      "collider": {
+        "shape": "none"
+      }
+    },
+    {
+      "prefabId": "prop.m32.hazard_ring_decal",
+      "archetype": "V0_decal_non_solid",
+      "layer": "L0",
+      "parentKey": "prop.m32.breach_alarm_podium",
+      "assets": {
+        "default": "props/prop_m32_hazard_ring_decal.png"
+      },
+      "collider": {
+        "shape": "none"
+      }
+    },
+    {
+      "prefabId": "landmark.m31.drum_pavilion_deck",
+      "archetype": "V0_decal_non_solid",
+      "layer": "L0",
+      "parentKey": "landmark.m31.master_taiko_stage",
+      "assets": {
+        "default": "props/landmark_m31_drum_pavilion_deck.png"
+      },
+      "collider": {
+        "shape": "none"
+      }
+    }
+  ]
+}

@@ -1,0 +1,19 @@
+{
+  "atomId": "prop.m14.hedge_v1",
+  "name": "樱坂绿篱1",
+  "category": "tree",
+  "worldW": 5.2,
+  "worldH": 3.2,
+  "visual": {
+    "asset": "/assets/props/prop_m14_sakura_hedge_bush.png",
+    "layer": "L3",
+    "pxPerM": 64
+  },
+  "physics": {
+    "shape": "none"
+  },
+  "lighting": {
+    "blocksVision": false,
+    "castsShadow": false
+  }
+}

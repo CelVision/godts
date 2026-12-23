@@ -1,0 +1,20 @@
+{
+  "buildingId": "bld.m07.corner_pavilion",
+  "name": "石柱斜角廊亭",
+  "worldW": 22.0,
+  "worldH": 20.0,
+  "rooms": [
+    {
+      "id": "main",
+      "roomId": "room.m07.corner_pavilion_main",
+      "x": 0.0,
+      "y": 0.0,
+      "rotDeg": 0
+    }
+  ],
+  "buildingSkin": {
+    "enabled": true,
+    "asset": "/assets/building_skins/bld_m07_corner_pavilion.png",
+    "iouScore": 0.8952
+  }
+}

@@ -1,0 +1,25 @@
+{
+  "atomId": "prop.m08.saisen",
+  "name": "赛钱箱",
+  "category": "cover",
+  "worldW": 4.6,
+  "worldH": 3.0,
+  "visual": {
+    "asset": "/assets/devices/landmark_m08_saisen_box.png",
+    "layer": "L2",
+    "pxPerM": 64
+  },
+  "physics": {
+    "shape": "rect",
+    "heightClass": "low",
+    "blocksMove": true,
+    "blocksBullets": false,
+    "blocksBlast": false,
+    "w": 3.68,
+    "h": 2.4
+  },
+  "lighting": {
+    "blocksVision": false,
+    "castsShadow": false
+  }
+}

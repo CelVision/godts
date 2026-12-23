@@ -1,0 +1,25 @@
+{
+  "atomId": "prop.m02.bleacher",
+  "name": "操场看台长凳",
+  "category": "cover",
+  "worldW": 7.2,
+  "worldH": 2.0,
+  "visual": {
+    "asset": "/assets/props/prop_m02_bleacher_bench.png",
+    "layer": "L2",
+    "pxPerM": 64
+  },
+  "physics": {
+    "shape": "rect",
+    "heightClass": "low",
+    "blocksMove": true,
+    "blocksBullets": false,
+    "blocksBlast": false,
+    "w": 6.12,
+    "h": 1.7
+  },
+  "lighting": {
+    "blocksVision": false,
+    "castsShadow": false
+  }
+}

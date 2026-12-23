@@ -1,0 +1,19 @@
+{
+  "atomId": "prop.m08.cedar_canopy_v1",
+  "name": "雪松树冠1",
+  "category": "tree",
+  "worldW": 10.6,
+  "worldH": 10.6,
+  "visual": {
+    "asset": "/assets/props/prop_m08_cedar_canopy_v1.png",
+    "layer": "L4",
+    "pxPerM": 64
+  },
+  "physics": {
+    "shape": "none"
+  },
+  "lighting": {
+    "blocksVision": false,
+    "castsShadow": false
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "buildingId": "bld.m30.ne_bay",
+  "name": "远程武器整备舱",
+  "worldW": 20.0,
+  "worldH": 17.5,
+  "rooms": [
+    {
+      "id": "main",
+      "roomId": "room.m30.ne_bay_main",
+      "x": 0.0,
+      "y": 0.0,
+      "rotDeg": 0
+    }
+  ]
+}

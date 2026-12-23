@@ -1,0 +1,19 @@
+{
+  "atomId": "prop.m07.lamp",
+  "name": "公园路灯",
+  "category": "lamp",
+  "worldW": 2.0,
+  "worldH": 2.0,
+  "visual": {
+    "asset": "/assets/props/prop_m07_park_lamp_post.png",
+    "layer": "L2",
+    "pxPerM": 64
+  },
+  "physics": {
+    "shape": "none"
+  },
+  "lighting": {
+    "blocksVision": false,
+    "castsShadow": false
+  }
+}

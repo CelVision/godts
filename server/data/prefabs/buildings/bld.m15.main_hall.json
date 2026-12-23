@@ -1,0 +1,15 @@
+{
+  "buildingId": "bld.m15.main_hall",
+  "name": "守矢主拜殿",
+  "worldW": 26.0,
+  "worldH": 19.0,
+  "rooms": [
+    {
+      "id": "main",
+      "roomId": "room.m15.main_hall_main",
+      "x": 0.0,
+      "y": 0.0,
+      "rotDeg": 0
+    }
+  ]
+}

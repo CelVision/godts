@@ -1,0 +1,19 @@
+{
+  "atomId": "tile.m10.hull_bridge_s",
+  "name": "残骸栈桥(南)",
+  "category": "tile",
+  "worldW": 16.5,
+  "worldH": 5.2,
+  "visual": {
+    "asset": "/assets/walls/prop_m10_hull_bridge_scrap.png",
+    "layer": "L0",
+    "pxPerM": 32
+  },
+  "physics": {
+    "shape": "none"
+  },
+  "lighting": {
+    "blocksVision": false,
+    "castsShadow": false
+  }
+}

@@ -1,21 +1,126 @@
 {
+  "schemaVersion": 2,
   "templateId": "m05_command",
   "slotId": 5,
   "branchId": 0,
   "name": "指挥中心",
   "description": "海风的腥味表明这幢建筑似乎是从某个岛屿上移动过来的。\n自动防御系统还在忠实地工作着，看来需要随时保持警惕。\n这里似乎有一个能够寄放物品的神奇箱子……",
-  "tag": "growth",
   "bg": "5",
   "thumbnail": "location/5.jpg",
   "biomeId": "scifi_facility",
   "isIndoor": true,
   "weatherExposure": 0.22,
+  "baseFloor": {
+    "asset": "/assets/terrains/m05_ground_base.png",
+    "tileMeters": 90,
+    "isFullMap": true
+  },
+  "buildings": [
+    {
+      "id": "bld_center_oct",
+      "buildingId": "bld.m05.central_octagon",
+      "x": 24.0,
+      "y": 24.0,
+      "rotDeg": 0
+    },
+    {
+      "id": "bld_nw_dr",
+      "buildingId": "bld.m05.corner_darkroom",
+      "x": 2.0,
+      "y": 2.0,
+      "rotDeg": 0
+    },
+    {
+      "id": "bld_ne_dr",
+      "buildingId": "bld.m05.corner_darkroom",
+      "x": 66.0,
+      "y": 2.0,
+      "rotDeg": 90
+    },
+    {
+      "id": "bld_se_dr",
+      "buildingId": "bld.m05.corner_darkroom",
+      "x": 66.0,
+      "y": 66.0,
+      "rotDeg": 180
+    },
+    {
+      "id": "bld_sw_dr",
+      "buildingId": "bld.m05.corner_darkroom",
+      "x": 2.0,
+      "y": 66.0,
+      "rotDeg": 270
+    }
+  ],
+  "outdoorEntities": [
+    {
+      "id": "holo_center",
+      "atomId": "tile.m05.holo_ring",
+      "x": 45.0,
+      "y": 45.0
+    },
+    {
+      "id": "cipher_vis",
+      "atomId": "device.m05.cipher_safe",
+      "x": 75.5,
+      "y": 11.5
+    },
+    {
+      "id": "turret_w_vis",
+      "atomId": "device.m05.turret_node",
+      "x": 34.0,
+      "y": 45.0
+    },
+    {
+      "id": "turret_e_vis",
+      "atomId": "device.m05.turret_node",
+      "x": 56.0,
+      "y": 45.0
+    },
+    {
+      "id": "srv_nw",
+      "atomId": "prop.m05.server_cover",
+      "x": 16.0,
+      "y": 7.5
+    },
+    {
+      "id": "srv_sw",
+      "atomId": "prop.m05.server_cover",
+      "x": 16.0,
+      "y": 82.5
+    },
+    {
+      "id": "srv_ne",
+      "atomId": "prop.m05.server_cover",
+      "x": 74.0,
+      "y": 7.5
+    },
+    {
+      "id": "srv_se",
+      "atomId": "prop.m05.server_cover",
+      "x": 74.0,
+      "y": 82.5
+    }
+  ],
+  "zoneRegions": [
+    {
+      "id": "tp_holo_safe",
+      "shape": "circle",
+      "cx": 45.0,
+      "cy": 45.0,
+      "r": 10.0,
+      "tags": [
+        "player_tp_safe",
+        "no_trap_spawn"
+      ]
+    }
+  ],
   "spatial": {
     "width": 90,
     "height": 90,
     "landmarks": [
       {
-        "name": "指挥中心中心",
+        "name": "战术全息中枢",
         "kind": "zone_center",
         "x": 45,
         "y": 45
@@ -23,297 +128,77 @@
     ],
     "chestPoints": [
       {
-        "x": 22,
-        "y": 22
+        "x": 9.5,
+        "y": 12.5
       },
       {
-        "x": 68,
-        "y": 68
+        "x": 80.5,
+        "y": 77.5
+      },
+      {
+        "x": 9.5,
+        "y": 77.5
       }
     ],
-    "obstacles": [
-      {
-        "id": "m5_bay_nw_n",
-        "kind": "wall",
-        "style": "scifi_bulkhead",
-        "x": 77.9,
-        "y": 11,
-        "w": 1.1,
-        "h": 16
-      },
-      {
-        "id": "m5_bay_nw_sw",
-        "kind": "wall",
-        "style": "scifi_bulkhead",
-        "x": 65,
-        "y": 11,
-        "w": 1.1,
-        "h": 6.1
-      },
-      {
-        "id": "m5_bay_nw_se",
-        "kind": "wall",
-        "style": "scifi_bulkhead",
-        "x": 65,
-        "y": 20.9,
-        "w": 1.1,
-        "h": 6.1
-      },
-      {
-        "id": "m5_bay_nw_w",
-        "kind": "wall",
-        "style": "scifi_bulkhead",
-        "x": 66.1,
-        "y": 10.999999999999996,
-        "w": 11.8,
-        "h": 1.1
-      },
-      {
-        "id": "m5_bay_nw_en",
-        "kind": "wall",
-        "style": "scifi_bulkhead",
-        "x": 73.9,
-        "y": 25.9,
-        "w": 4,
-        "h": 1.1
-      },
-      {
-        "id": "m5_bay_nw_es",
-        "kind": "wall",
-        "style": "scifi_bulkhead",
-        "x": 66.1,
-        "y": 25.9,
-        "w": 4,
-        "h": 1.1
-      },
-      {
-        "id": "m5_bay_nw_c1",
-        "kind": "cover",
-        "style": "scifi_unit",
-        "x": 71.6,
-        "y": 15,
-        "w": 2.4,
-        "h": 3
-      },
-      {
-        "id": "m5_bay_se_nw",
-        "kind": "wall",
-        "style": "scifi_bulkhead",
-        "x": 25.900000000000002,
-        "y": 63,
-        "w": 1.1,
-        "h": 6.1
-      },
-      {
-        "id": "m5_bay_se_ne",
-        "kind": "wall",
-        "style": "scifi_bulkhead",
-        "x": 25.900000000000002,
-        "y": 72.9,
-        "w": 1.1,
-        "h": 6.1
-      },
-      {
-        "id": "m5_bay_se_s",
-        "kind": "wall",
-        "style": "scifi_bulkhead",
-        "x": 12.999999999999996,
-        "y": 63,
-        "w": 1.1,
-        "h": 16
-      },
-      {
-        "id": "m5_bay_se_wn",
-        "kind": "wall",
-        "style": "scifi_bulkhead",
-        "x": 21.900000000000006,
-        "y": 63,
-        "w": 4,
-        "h": 1.1
-      },
-      {
-        "id": "m5_bay_se_ws",
-        "kind": "wall",
-        "style": "scifi_bulkhead",
-        "x": 14.099999999999994,
-        "y": 63,
-        "w": 4,
-        "h": 1.1
-      },
-      {
-        "id": "m5_bay_se_e",
-        "kind": "wall",
-        "style": "scifi_bulkhead",
-        "x": 14.1,
-        "y": 77.9,
-        "w": 11.8,
-        "h": 1.1
-      },
-      {
-        "id": "m5_bay_se_c1",
-        "kind": "cover",
-        "style": "scifi_unit",
-        "x": 18.599999999999998,
-        "y": 71,
-        "w": 2.4,
-        "h": 3
-      },
-      {
-        "id": "m5_ne_bulk_h",
-        "kind": "wall",
-        "style": "scifi_bulkhead",
-        "x": 74.9,
-        "y": 62,
-        "w": 1.1,
-        "h": 13
-      },
-      {
-        "id": "m5_ne_bulk_v",
-        "kind": "wall",
-        "style": "scifi_bulkhead",
-        "x": 64.9,
-        "y": 74,
-        "w": 10,
-        "h": 1.1
-      },
-      {
-        "id": "m5_ne_rack",
-        "kind": "cover",
-        "style": "scifi_unit",
-        "x": 67.4,
-        "y": 65,
-        "w": 2.6,
-        "h": 3.2
-      },
-      {
-        "id": "m5_sw_bulk_h",
-        "kind": "wall",
-        "style": "scifi_bulkhead",
-        "x": 14.900000000000002,
-        "y": 14,
-        "w": 1.1,
-        "h": 13
-      },
-      {
-        "id": "m5_sw_bulk_v",
-        "kind": "wall",
-        "style": "scifi_bulkhead",
-        "x": 16,
-        "y": 14,
-        "w": 11,
-        "h": 1.1
-      },
-      {
-        "id": "m5_sw_rack",
-        "kind": "cover",
-        "style": "scifi_unit",
-        "x": 21.400000000000002,
-        "y": 21,
-        "w": 2.6,
-        "h": 3.2
-      }
-    ],
-    "bushes": [
-      {
-        "id": "m5_bush_n",
-        "kind": "bush",
-        "x": 72.80000000000001,
-        "y": 42,
-        "w": 4.2,
-        "h": 6
-      },
-      {
-        "id": "m5_bush_s",
-        "kind": "bush",
-        "x": 13.000000000000009,
-        "y": 42,
-        "w": 4.2,
-        "h": 6
-      },
-      {
-        "id": "m5_bush_w",
-        "kind": "bush",
-        "x": 41.5,
-        "y": 12.000000000000002,
-        "w": 6,
-        "h": 4.2
-      },
-      {
-        "id": "m5_bush_e",
-        "kind": "bush",
-        "x": 41.5,
-        "y": 73.8,
-        "w": 6,
-        "h": 4.2
-      },
-      {
-        "id": "m5_bush_mid1",
-        "kind": "bush",
-        "x": 56.8,
-        "y": 29,
-        "w": 4.2,
-        "h": 4.2
-      },
-      {
-        "id": "m5_bush_mid2",
-        "kind": "bush",
-        "x": 28.799999999999997,
-        "y": 57,
-        "w": 4.2,
-        "h": 4.2
-      }
-    ],
-    "scenery": [
-      {
-        "id": "m5_corr_ns",
-        "kind": "floor_metal",
-        "style": "corridor",
-        "x": 6,
-        "y": 41,
-        "w": 78,
-        "h": 8
-      },
-      {
-        "id": "m5_corr_ew",
-        "kind": "floor_metal",
-        "style": "corridor",
-        "x": 41,
-        "y": 6,
-        "w": 8,
-        "h": 78
-      },
-      {
-        "id": "m5_helipad",
-        "kind": "helipad",
-        "style": "tech",
-        "label": "战术起降坪",
-        "x": 36,
-        "y": 36,
-        "w": 18,
-        "h": 18
-      },
-      {
-        "id": "m5_bay_nw_floor",
-        "kind": "floor_metal",
-        "style": "lab",
-        "label": "控制舱室",
-        "x": 65,
-        "y": 11,
-        "w": 14,
-        "h": 16
-      },
-      {
-        "id": "m5_bay_se_floor",
-        "kind": "floor_metal",
-        "style": "containment",
-        "label": "收容区段",
-        "x": 13,
-        "y": 63,
-        "w": 14,
-        "h": 16
-      }
-    ]
+    "obstacles": [],
+    "bushes": [],
+    "scenery": []
   },
+  "devices": [
+    {
+      "id": "m05_cipher",
+      "deviceKind": "landmark_m05_cipher_safe",
+      "prefabId": "landmark.m05.cipher_safe",
+      "x": 73.1,
+      "y": 9.1,
+      "w": 4.8,
+      "h": 4.8,
+      "interactRadiusM": 3.5
+    },
+    {
+      "id": "m05_turret_w",
+      "deviceKind": "prop_m05_defense_turret_node",
+      "prefabId": "prop.m05.defense_turret_node",
+      "x": 32.6,
+      "y": 43.6,
+      "w": 2.8,
+      "h": 2.8,
+      "interactRadiusM": 2.5
+    },
+    {
+      "id": "m05_turret_e",
+      "deviceKind": "prop_m05_defense_turret_node",
+      "prefabId": "prop.m05.defense_turret_node",
+      "x": 54.6,
+      "y": 43.6,
+      "w": 2.8,
+      "h": 2.8,
+      "interactRadiusM": 2.5
+    }
+  ],
+  "containers": [
+    {
+      "instanceId": "m05_ctr_1",
+      "containerId": "m05_ammo_case",
+      "x": 9.5,
+      "y": 12.5,
+      "capacityOverride": 6
+    },
+    {
+      "instanceId": "m05_ctr_2",
+      "containerId": "m05_ration_cabinet",
+      "x": 80.5,
+      "y": 77.5,
+      "capacityOverride": 6
+    },
+    {
+      "instanceId": "m05_ctr_3",
+      "containerId": "m05_tech_rack",
+      "x": 9.5,
+      "y": 77.5,
+      "capacityOverride": 6
+    }
+  ],
   "itemSpawns": [
     {
       "areaStage": 99,
@@ -427,5 +312,6 @@
         "templateId": "trp_to_65b851dd"
       }
     }
-  ]
+  ],
+  "npcSpawns": {}
 }

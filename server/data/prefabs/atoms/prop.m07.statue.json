@@ -1,0 +1,25 @@
+{
+  "atomId": "prop.m07.statue",
+  "name": "公园雕像",
+  "category": "cover",
+  "worldW": 3.4,
+  "worldH": 3.4,
+  "visual": {
+    "asset": "/assets/props/prop_m07_park_statue_decor.png",
+    "layer": "L2",
+    "pxPerM": 64
+  },
+  "physics": {
+    "shape": "rect",
+    "heightClass": "high",
+    "blocksMove": true,
+    "blocksBullets": true,
+    "blocksBlast": true,
+    "w": 2.2,
+    "h": 2.2
+  },
+  "lighting": {
+    "blocksVision": true,
+    "castsShadow": true
+  }
+}

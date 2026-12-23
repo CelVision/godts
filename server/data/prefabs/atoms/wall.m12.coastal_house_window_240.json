@@ -1,0 +1,30 @@
+{
+  "atomId": "wall.m12.coastal_house_window_240",
+  "name": "海滨木屋窗墙(2.4m)",
+  "category": "window",
+  "worldW": 2.4,
+  "worldH": 0.6,
+  "visual": {
+    "asset": "/assets/walls/wall_m12_coastal_house_window_240cm.png",
+    "layer": "L2",
+    "pxPerM": 64
+  },
+  "physics": {
+    "shape": "rect",
+    "heightClass": "glass",
+    "blocksMove": true,
+    "blocksBullets": false,
+    "blocksBlast": true,
+    "w": 2.4,
+    "h": 0.6
+  },
+  "lighting": {
+    "blocksVision": false,
+    "castsShadow": false,
+    "opacity": 0.25
+  },
+  "zones": [
+    "no_loot_spawn",
+    "no_trap_spawn"
+  ]
+}

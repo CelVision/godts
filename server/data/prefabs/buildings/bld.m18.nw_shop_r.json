@@ -1,0 +1,15 @@
+{
+  "buildingId": "bld.m18.nw_shop_r",
+  "name": "陶器铺",
+  "worldW": 13.5,
+  "worldH": 21.5,
+  "rooms": [
+    {
+      "id": "main",
+      "roomId": "room.m18.nw_shop_r_main",
+      "x": 0.0,
+      "y": 0.0,
+      "rotDeg": 0
+    }
+  ]
+}

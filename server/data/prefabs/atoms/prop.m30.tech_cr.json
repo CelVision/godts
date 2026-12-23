@@ -1,0 +1,25 @@
+{
+  "atomId": "prop.m30.tech_cr",
+  "name": "装甲航空箱掩体",
+  "category": "cover",
+  "worldW": 5.4,
+  "worldH": 4.0,
+  "visual": {
+    "asset": "/assets/props/prop_m30_tactical_tech_crate.png",
+    "layer": "L2",
+    "pxPerM": 64
+  },
+  "physics": {
+    "shape": "rect",
+    "heightClass": "low",
+    "blocksMove": true,
+    "blocksBullets": false,
+    "blocksBlast": false,
+    "w": 4.6,
+    "h": 3.2
+  },
+  "lighting": {
+    "blocksVision": false,
+    "castsShadow": false
+  }
+}

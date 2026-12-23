@@ -1,0 +1,303 @@
+{
+  "templateId": "m23_fantasy_world",
+  "slotId": 23,
+  "items": [
+    {
+      "url": "/assets/tiles/prop_m23_snow_ridge_curve.png",
+      "layer": "floor",
+      "cx": 46.5,
+      "cy": 24.5,
+      "w": 24.0,
+      "h": 10.2,
+      "rotDeg": 338.0
+    },
+    {
+      "url": "/assets/tiles/prop_m23_snow_ridge_curve.png",
+      "layer": "floor",
+      "cx": 22.0,
+      "cy": 64.0,
+      "w": 24.0,
+      "h": 10.2,
+      "rotDeg": 32.0
+    },
+    {
+      "url": "/assets/tiles/scenery_m23_snow_drift_blanket.png",
+      "layer": "floor",
+      "cx": 66.5,
+      "cy": 66.5,
+      "w": 14.0,
+      "h": 12.0,
+      "rotDeg": 342.0
+    },
+    {
+      "url": "/assets/tiles/scenery_m23_snow_drift_blanket.png",
+      "layer": "floor",
+      "cx": 24.0,
+      "cy": 26.5,
+      "w": 14.0,
+      "h": 12.0,
+      "rotDeg": 15.0
+    },
+    {
+      "url": "/assets/tiles/prop_m23_snow_ridge_curve.png",
+      "layer": "floor",
+      "cx": 74.0,
+      "cy": 44.0,
+      "w": 24.0,
+      "h": 10.2,
+      "rotDeg": 40.0
+    },
+    {
+      "url": "/assets/tiles/scenery_m23_snow_drift_blanket.png",
+      "layer": "floor",
+      "cx": 45.0,
+      "cy": 54.0,
+      "w": 14.0,
+      "h": 12.0,
+      "rotDeg": 352.0
+    },
+    {
+      "url": "/assets/tiles/landmark_m23_shattered_clock_dial.png",
+      "layer": "floor",
+      "cx": 22.5,
+      "cy": 21.5,
+      "w": 25.0,
+      "h": 25.0,
+      "rotDeg": 0.0
+    },
+    {
+      "url": "/assets/props/prop_m23_snow_clock_gears.png",
+      "layer": "prop",
+      "cx": 38.0,
+      "cy": 14.5,
+      "w": 8.8,
+      "h": 7.8,
+      "rotDeg": 24.0
+    },
+    {
+      "url": "/assets/props/prop_m23_snow_clock_gears.png",
+      "layer": "prop",
+      "cx": 75.5,
+      "cy": 38.5,
+      "w": 8.8,
+      "h": 7.8,
+      "rotDeg": 345.0
+    },
+    {
+      "url": "/assets/props/landmark_m23_scrap_airship_wreck.png",
+      "layer": "prop",
+      "cx": 66.0,
+      "cy": 61.5,
+      "w": 31.0,
+      "h": 27.5,
+      "rotDeg": 0.0
+    },
+    {
+      "url": "/assets/props/prop_m23_snow_hull_plate.png",
+      "layer": "prop",
+      "cx": 22.5,
+      "cy": 54.0,
+      "w": 9.6,
+      "h": 7.6,
+      "rotDeg": 348.0
+    },
+    {
+      "url": "/assets/props/prop_m23_snow_hull_plate.png",
+      "layer": "prop",
+      "cx": 42.0,
+      "cy": 75.5,
+      "w": 9.6,
+      "h": 7.6,
+      "rotDeg": 18.0
+    },
+    {
+      "url": "/assets/props/prop_m23_rusted_scrap_cover.png",
+      "layer": "prop",
+      "cx": 14.5,
+      "cy": 76.5,
+      "w": 6.6,
+      "h": 5.8,
+      "rotDeg": 0.0
+    },
+    {
+      "url": "/assets/props/prop_m23_rusted_scrap_cover_v2.png",
+      "layer": "prop",
+      "cx": 44.5,
+      "cy": 10.5,
+      "w": 6.2,
+      "h": 5.4,
+      "rotDeg": 25.0
+    },
+    {
+      "url": "/assets/props/prop_m23_light_orb_shrine.png",
+      "layer": "prop",
+      "cx": 71.5,
+      "cy": 18.5,
+      "w": 6.8,
+      "h": 6.8,
+      "rotDeg": 0.0
+    },
+    {
+      "url": "/assets/props/prop_m23_light_orb_shrine.png",
+      "layer": "prop",
+      "cx": 12.5,
+      "cy": 44.5,
+      "w": 6.8,
+      "h": 6.8,
+      "rotDeg": 0.0
+    },
+    {
+      "url": "/assets/props/prop_m23_light_orb_shrine.png",
+      "layer": "prop",
+      "cx": 73.5,
+      "cy": 79.0,
+      "w": 6.8,
+      "h": 6.8,
+      "rotDeg": 0.0
+    },
+    {
+      "url": "/assets/props/prop_m23_frost_drift_bush.png",
+      "layer": "bush",
+      "cx": 9.5,
+      "cy": 12.0,
+      "w": 5.2,
+      "h": 4.8,
+      "rotDeg": 0.0
+    },
+    {
+      "url": "/assets/props/prop_m23_frost_drift_bush_v2.png",
+      "layer": "bush",
+      "cx": 54.0,
+      "cy": 12.0,
+      "w": 4.8,
+      "h": 3.8,
+      "rotDeg": 39.0
+    },
+    {
+      "url": "/assets/props/prop_m23_frost_drift_bush.png",
+      "layer": "bush",
+      "cx": 63.0,
+      "cy": 26.5,
+      "w": 5.2,
+      "h": 4.8,
+      "rotDeg": 78.0
+    },
+    {
+      "url": "/assets/props/prop_m23_frost_drift_bush_v2.png",
+      "layer": "bush",
+      "cx": 81.0,
+      "cy": 14.5,
+      "w": 4.8,
+      "h": 3.8,
+      "rotDeg": 117.0
+    },
+    {
+      "url": "/assets/props/prop_m23_frost_drift_bush.png",
+      "layer": "bush",
+      "cx": 80.5,
+      "cy": 29.0,
+      "w": 5.2,
+      "h": 4.8,
+      "rotDeg": 156.0
+    },
+    {
+      "url": "/assets/props/prop_m23_frost_drift_bush_v2.png",
+      "layer": "bush",
+      "cx": 78.5,
+      "cy": 49.0,
+      "w": 4.8,
+      "h": 3.8,
+      "rotDeg": 195.0
+    },
+    {
+      "url": "/assets/props/prop_m23_frost_drift_bush.png",
+      "layer": "bush",
+      "cx": 9.5,
+      "cy": 31.5,
+      "w": 5.2,
+      "h": 4.8,
+      "rotDeg": 234.0
+    },
+    {
+      "url": "/assets/props/prop_m23_frost_drift_bush_v2.png",
+      "layer": "bush",
+      "cx": 10.5,
+      "cy": 58.0,
+      "w": 4.8,
+      "h": 3.8,
+      "rotDeg": 273.0
+    },
+    {
+      "url": "/assets/props/prop_m23_frost_drift_bush.png",
+      "layer": "bush",
+      "cx": 31.5,
+      "cy": 43.0,
+      "w": 5.2,
+      "h": 4.8,
+      "rotDeg": 312.0
+    },
+    {
+      "url": "/assets/props/prop_m23_frost_drift_bush_v2.png",
+      "layer": "bush",
+      "cx": 53.5,
+      "cy": 41.0,
+      "w": 4.8,
+      "h": 3.8,
+      "rotDeg": 351.0
+    },
+    {
+      "url": "/assets/props/prop_m23_frost_drift_bush.png",
+      "layer": "bush",
+      "cx": 31.5,
+      "cy": 67.0,
+      "w": 5.2,
+      "h": 4.8,
+      "rotDeg": 30.0
+    },
+    {
+      "url": "/assets/props/prop_m23_frost_drift_bush_v2.png",
+      "layer": "bush",
+      "cx": 55.5,
+      "cy": 78.5,
+      "w": 4.8,
+      "h": 3.8,
+      "rotDeg": 69.0
+    },
+    {
+      "url": "/assets/props/prop_m23_frost_drift_bush.png",
+      "layer": "bush",
+      "cx": 27.5,
+      "cy": 79.5,
+      "w": 5.2,
+      "h": 4.8,
+      "rotDeg": 108.0
+    },
+    {
+      "url": "/assets/props/prop_m23_frost_drift_bush_v2.png",
+      "layer": "bush",
+      "cx": 12.0,
+      "cy": 68.0,
+      "w": 4.8,
+      "h": 3.8,
+      "rotDeg": 147.0
+    },
+    {
+      "url": "/assets/props/prop_m23_frost_drift_bush.png",
+      "layer": "bush",
+      "cx": 49.5,
+      "cy": 62.5,
+      "w": 5.2,
+      "h": 4.8,
+      "rotDeg": 186.0
+    },
+    {
+      "url": "/assets/props/prop_m23_frost_drift_bush_v2.png",
+      "layer": "bush",
+      "cx": 65.0,
+      "cy": 41.5,
+      "w": 4.8,
+      "h": 3.8,
+      "rotDeg": 225.0
+    }
+  ]
+}

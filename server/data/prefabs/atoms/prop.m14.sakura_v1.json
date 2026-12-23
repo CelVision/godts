@@ -1,0 +1,19 @@
+{
+  "atomId": "prop.m14.sakura_v1",
+  "name": "光坂樱树高冠1",
+  "category": "tree",
+  "worldW": 10.6,
+  "worldH": 10.6,
+  "visual": {
+    "asset": "/assets/props/prop_m14_sakura_canopy_decor.png",
+    "layer": "L4",
+    "pxPerM": 64
+  },
+  "physics": {
+    "shape": "none"
+  },
+  "lighting": {
+    "blocksVision": false,
+    "castsShadow": false
+  }
+}

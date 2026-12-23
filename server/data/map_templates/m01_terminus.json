@@ -1,21 +1,191 @@
 {
+  "schemaVersion": 2,
   "templateId": "m01_terminus",
   "slotId": 1,
   "branchId": 0,
   "name": "端点",
   "description": "蓝白色的大地上仿佛有种令人心悸的波动在回荡。\n还是快离开吧。",
-  "tag": "growth",
   "bg": "1",
   "thumbnail": "location/1.jpg",
   "biomeId": "moonless",
   "isIndoor": true,
   "weatherExposure": 0.22,
+  "baseFloor": {
+    "asset": "/assets/terrains/m01_ground_base.png",
+    "tileMeters": 90,
+    "isFullMap": true
+  },
+  "buildings": [
+    {
+      "id": "bld_nw_lab",
+      "buildingId": "bld.m01.corner_lab",
+      "x": 6.0,
+      "y": 6.0,
+      "rotDeg": 0
+    },
+    {
+      "id": "bld_ne_sub",
+      "buildingId": "bld.m01.ne_substation",
+      "x": 66.0,
+      "y": 7.0,
+      "rotDeg": 0
+    },
+    {
+      "id": "bld_sw_holo",
+      "buildingId": "bld.m01.corner_lab",
+      "x": 6.0,
+      "y": 66.0,
+      "rotDeg": 270
+    },
+    {
+      "id": "bld_se_ruin",
+      "buildingId": "bld.m01.se_ruin_outpost",
+      "x": 64.0,
+      "y": 66.0,
+      "rotDeg": 0
+    }
+  ],
+  "outdoorEntities": [
+    {
+      "id": "lab_nw_floor",
+      "atomId": "tile.m01.corner_lab_floor",
+      "x": 16.0,
+      "y": 15.0,
+      "rotDeg": 0
+    },
+    {
+      "id": "lab_sw_floor",
+      "atomId": "tile.m01.corner_lab_floor",
+      "x": 16.0,
+      "y": 75.0,
+      "rotDeg": 270
+    },
+    {
+      "id": "plaza_center",
+      "atomId": "tile.m01.alloy_plaza_pad",
+      "x": 45.0,
+      "y": 45.0
+    },
+    {
+      "id": "sub_floor",
+      "atomId": "tile.m01.substation_floor",
+      "x": 74.4,
+      "y": 14.2
+    },
+    {
+      "id": "bridge_nw",
+      "atomId": "tile.m01.metal_bridge",
+      "x": 30.0,
+      "y": 30.0,
+      "rotDeg": 45
+    },
+    {
+      "id": "bridge_ne",
+      "atomId": "tile.m01.metal_bridge",
+      "x": 60.0,
+      "y": 30.0,
+      "rotDeg": -45
+    },
+    {
+      "id": "bridge_sw",
+      "atomId": "tile.m01.metal_bridge",
+      "x": 30.0,
+      "y": 60.0,
+      "rotDeg": -45
+    },
+    {
+      "id": "bridge_se",
+      "atomId": "tile.m01.metal_bridge",
+      "x": 60.0,
+      "y": 60.0,
+      "rotDeg": 45
+    },
+    {
+      "id": "core_center",
+      "atomId": "device.m01.amplification_core",
+      "x": 45.0,
+      "y": 45.0
+    },
+    {
+      "id": "pylon_w_vis",
+      "atomId": "device.m01.pulse_pylon",
+      "x": 32.1,
+      "y": 44.9
+    },
+    {
+      "id": "pylon_e_vis",
+      "atomId": "device.m01.pulse_pylon",
+      "x": 57.9,
+      "y": 44.9
+    },
+    {
+      "id": "ridge_n",
+      "atomId": "prop.m01.basalt_ridge",
+      "x": 45.0,
+      "y": 24.5
+    },
+    {
+      "id": "ridge_s",
+      "atomId": "prop.m01.basalt_ridge",
+      "x": 45.0,
+      "y": 65.5
+    },
+    {
+      "id": "bush_1",
+      "atomId": "prop.m01.alien_bush_v1",
+      "x": 32.5,
+      "y": 11.5
+    },
+    {
+      "id": "bush_2",
+      "atomId": "prop.m01.alien_bush_v2",
+      "x": 57.5,
+      "y": 11.5
+    },
+    {
+      "id": "bush_3",
+      "atomId": "prop.m01.alien_bush_v3",
+      "x": 11.0,
+      "y": 36.0
+    },
+    {
+      "id": "bush_4",
+      "atomId": "prop.m01.alien_bush_v1",
+      "x": 79.0,
+      "y": 36.0
+    },
+    {
+      "id": "bush_5",
+      "atomId": "prop.m01.alien_bush_v2",
+      "x": 11.0,
+      "y": 54.0
+    },
+    {
+      "id": "bush_6",
+      "atomId": "prop.m01.alien_bush_v3",
+      "x": 79.0,
+      "y": 54.0
+    }
+  ],
+  "zoneRegions": [
+    {
+      "id": "tp_core_safe",
+      "shape": "circle",
+      "cx": 45.0,
+      "cy": 45.0,
+      "r": 10.0,
+      "tags": [
+        "player_tp_safe",
+        "no_trap_spawn"
+      ]
+    }
+  ],
   "spatial": {
     "width": 90,
     "height": 90,
     "landmarks": [
       {
-        "name": "端点中心",
+        "name": "心灵放大核心",
         "kind": "zone_center",
         "x": 45,
         "y": 45
@@ -23,261 +193,78 @@
     ],
     "chestPoints": [
       {
-        "x": 22,
-        "y": 22
+        "x": 13.5,
+        "y": 13.0
       },
       {
-        "x": 68,
-        "y": 68
+        "x": 74.4,
+        "y": 14.5
+      },
+      {
+        "x": 13.5,
+        "y": 75.5
+      },
+      {
+        "x": 75.0,
+        "y": 76.0
       }
     ],
-    "obstacles": [
-      {
-        "id": "m1_bunk_nw_n",
-        "kind": "wall",
-        "style": "moonless_wall",
-        "x": 77,
-        "y": 12,
-        "w": 1,
-        "h": 14
-      },
-      {
-        "id": "m1_bunk_nw_sw",
-        "kind": "wall",
-        "style": "moonless_wall",
-        "x": 65,
-        "y": 12,
-        "w": 1,
-        "h": 5.1
-      },
-      {
-        "id": "m1_bunk_nw_se",
-        "kind": "wall",
-        "style": "moonless_wall",
-        "x": 65,
-        "y": 20.9,
-        "w": 1,
-        "h": 5.1
-      },
-      {
-        "id": "m1_bunk_nw_w",
-        "kind": "wall",
-        "style": "moonless_wall",
-        "x": 66,
-        "y": 12,
-        "w": 11,
-        "h": 1
-      },
-      {
-        "id": "m1_bunk_nw_en",
-        "kind": "wall",
-        "style": "moonless_wall",
-        "x": 73.4,
-        "y": 25,
-        "w": 3.6,
-        "h": 1
-      },
-      {
-        "id": "m1_bunk_nw_es",
-        "kind": "wall",
-        "style": "moonless_wall",
-        "x": 66,
-        "y": 25,
-        "w": 3.6,
-        "h": 1
-      },
-      {
-        "id": "m1_bunk_se_nw",
-        "kind": "wall",
-        "style": "moonless_wall",
-        "x": 24,
-        "y": 64,
-        "w": 1,
-        "h": 5.1
-      },
-      {
-        "id": "m1_bunk_se_ne",
-        "kind": "wall",
-        "style": "moonless_wall",
-        "x": 24,
-        "y": 72.9,
-        "w": 1,
-        "h": 5.1
-      },
-      {
-        "id": "m1_bunk_se_s",
-        "kind": "wall",
-        "style": "moonless_wall",
-        "x": 12,
-        "y": 64,
-        "w": 1,
-        "h": 14
-      },
-      {
-        "id": "m1_bunk_se_wn",
-        "kind": "wall",
-        "style": "moonless_wall",
-        "x": 20.400000000000002,
-        "y": 64,
-        "w": 3.6,
-        "h": 1
-      },
-      {
-        "id": "m1_bunk_se_ws",
-        "kind": "wall",
-        "style": "moonless_wall",
-        "x": 12.999999999999996,
-        "y": 64,
-        "w": 3.6,
-        "h": 1
-      },
-      {
-        "id": "m1_bunk_se_e",
-        "kind": "wall",
-        "style": "moonless_wall",
-        "x": 13,
-        "y": 77,
-        "w": 11,
-        "h": 1
-      },
-      {
-        "id": "m1_pil_ne1",
-        "kind": "pillar",
-        "style": "moonless_wall",
-        "x": 68.6,
-        "y": 66,
-        "w": 3.4,
-        "h": 3.4
-      },
-      {
-        "id": "m1_pil_ne2",
-        "kind": "cover",
-        "style": "moonless_wall",
-        "x": 62.2,
-        "y": 73,
-        "w": 2.8,
-        "h": 3.2
-      },
-      {
-        "id": "m1_pil_sw1",
-        "kind": "pillar",
-        "style": "moonless_wall",
-        "x": 20.599999999999998,
-        "y": 18,
-        "w": 3.4,
-        "h": 3.4
-      },
-      {
-        "id": "m1_pil_sw2",
-        "kind": "cover",
-        "style": "moonless_wall",
-        "x": 14.199999999999994,
-        "y": 25,
-        "w": 2.8,
-        "h": 3.2
-      }
-    ],
-    "bushes": [
-      {
-        "id": "m1_bush_n",
-        "kind": "bush",
-        "x": 73.5,
-        "y": 42,
-        "w": 4.5,
-        "h": 6
-      },
-      {
-        "id": "m1_bush_s",
-        "kind": "bush",
-        "x": 12,
-        "y": 42,
-        "w": 4.5,
-        "h": 6
-      },
-      {
-        "id": "m1_bush_w",
-        "kind": "bush",
-        "x": 41.25,
-        "y": 12,
-        "w": 6,
-        "h": 4.5
-      },
-      {
-        "id": "m1_bush_e",
-        "kind": "bush",
-        "x": 41.25,
-        "y": 73.5,
-        "w": 6,
-        "h": 4.5
-      },
-      {
-        "id": "m1_bush_ne",
-        "kind": "bush",
-        "x": 69.6,
-        "y": 58,
-        "w": 4.4,
-        "h": 4.8
-      },
-      {
-        "id": "m1_bush_sw",
-        "kind": "bush",
-        "x": 17.599999999999998,
-        "y": 27,
-        "w": 4.4,
-        "h": 4.8
-      }
-    ],
-    "scenery": [
-      {
-        "id": "m1_runic_arena",
-        "kind": "runic_circle",
-        "style": "moonless",
-        "label": "无月核心阵",
-        "x": 35,
-        "y": 35,
-        "w": 20,
-        "h": 20
-      },
-      {
-        "id": "m1_axis_ns",
-        "kind": "floor_stone",
-        "style": "moonless",
-        "x": 8,
-        "y": 42.5,
-        "w": 74,
-        "h": 5
-      },
-      {
-        "id": "m1_axis_ew",
-        "kind": "floor_stone",
-        "style": "moonless",
-        "x": 42.5,
-        "y": 8,
-        "w": 5,
-        "h": 74
-      },
-      {
-        "id": "m1_bunk_nw_floor",
-        "kind": "floor_stone",
-        "style": "moonless",
-        "label": "黑曜哨所",
-        "x": 65,
-        "y": 12,
-        "w": 13,
-        "h": 14
-      },
-      {
-        "id": "m1_bunk_se_floor",
-        "kind": "floor_stone",
-        "style": "moonless",
-        "label": "黑曜禁库",
-        "x": 12,
-        "y": 64,
-        "w": 13,
-        "h": 14
-      }
-    ]
+    "obstacles": [],
+    "bushes": [],
+    "scenery": []
   },
+  "devices": [
+    {
+      "id": "m01_pylon_w",
+      "deviceKind": "prop_m01_pulse_pylon",
+      "prefabId": "prop.m01.pulse_pylon",
+      "x": 30.7,
+      "y": 43.5,
+      "w": 2.8,
+      "h": 2.8,
+      "interactRadiusM": 2.6
+    },
+    {
+      "id": "m01_pylon_e",
+      "deviceKind": "prop_m01_pulse_pylon",
+      "prefabId": "prop.m01.pulse_pylon",
+      "x": 56.5,
+      "y": 43.5,
+      "w": 2.8,
+      "h": 2.8,
+      "interactRadiusM": 2.6
+    }
+  ],
+  "containers": [
+    {
+      "instanceId": "m01_ctr_1",
+      "containerId": "m01_dormant_pod",
+      "x": 13.5,
+      "y": 13.0,
+      "capacityOverride": 5
+    },
+    {
+      "instanceId": "m01_ctr_2",
+      "containerId": "m01_mental_med_cabinet",
+      "x": 74.4,
+      "y": 14.5,
+      "capacityOverride": 5
+    },
+    {
+      "instanceId": "m01_ctr_3",
+      "containerId": "m01_pulse_ammo_crate",
+      "x": 13.5,
+      "y": 75.5,
+      "capacityOverride": 5
+    },
+    {
+      "instanceId": "m01_ctr_4",
+      "containerId": "m01_tech_cabinet",
+      "x": 75.0,
+      "y": 76.0,
+      "capacityOverride": 5
+    }
+  ],
   "itemSpawns": [
     {
       "areaStage": 0,
@@ -409,5 +396,6 @@
         "templateId": "acc_a_f2a25934"
       }
     }
-  ]
+  ],
+  "npcSpawns": {}
 }

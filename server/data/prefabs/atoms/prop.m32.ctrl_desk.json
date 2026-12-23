@@ -1,0 +1,25 @@
+{
+  "atomId": "prop.m32.ctrl_desk",
+  "name": "副控台终端",
+  "category": "cover",
+  "worldW": 6.8,
+  "worldH": 2.8,
+  "visual": {
+    "asset": "/assets/props/prop_m32_control_desk_console.png",
+    "layer": "L2",
+    "pxPerM": 64
+  },
+  "physics": {
+    "shape": "rect",
+    "heightClass": "low",
+    "blocksMove": true,
+    "blocksBullets": false,
+    "blocksBlast": false,
+    "w": 5.6,
+    "h": 2.0
+  },
+  "lighting": {
+    "blocksVision": false,
+    "castsShadow": false
+  }
+}

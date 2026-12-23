@@ -1,0 +1,25 @@
+{
+  "atomId": "prop.m13.pendulum",
+  "name": "巨型单摆弧轨",
+  "category": "cover",
+  "worldW": 24.0,
+  "worldH": 9.5,
+  "visual": {
+    "asset": "/assets/devices/landmark_m13_giant_pendulum_arc.png",
+    "layer": "L2",
+    "pxPerM": 64
+  },
+  "physics": {
+    "shape": "rect",
+    "heightClass": "low",
+    "blocksMove": true,
+    "blocksBullets": false,
+    "blocksBlast": false,
+    "w": 20.0,
+    "h": 3.0
+  },
+  "lighting": {
+    "blocksVision": false,
+    "castsShadow": false
+  }
+}

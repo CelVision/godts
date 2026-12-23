@@ -1,0 +1,25 @@
+{
+  "atomId": "prop.m30.shield",
+  "name": "防爆挡板掩体",
+  "category": "cover",
+  "worldW": 7.8,
+  "worldH": 2.2,
+  "visual": {
+    "asset": "/assets/walls/prop_m30_blast_shield_wall.png",
+    "layer": "L2",
+    "pxPerM": 64
+  },
+  "physics": {
+    "shape": "rect",
+    "heightClass": "low",
+    "blocksMove": true,
+    "blocksBullets": false,
+    "blocksBlast": false,
+    "w": 7.0,
+    "h": 1.6
+  },
+  "lighting": {
+    "blocksVision": false,
+    "castsShadow": false
+  }
+}

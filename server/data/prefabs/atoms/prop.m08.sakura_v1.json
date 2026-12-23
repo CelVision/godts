@@ -1,0 +1,19 @@
+{
+  "atomId": "prop.m08.sakura_v1",
+  "name": "神社樱树1",
+  "category": "tree",
+  "worldW": 10.5,
+  "worldH": 10.5,
+  "visual": {
+    "asset": "/assets/props/prop_m08_sakura_canopy_v1.png",
+    "layer": "L3",
+    "pxPerM": 64
+  },
+  "physics": {
+    "shape": "none"
+  },
+  "lighting": {
+    "blocksVision": false,
+    "castsShadow": false
+  }
+}

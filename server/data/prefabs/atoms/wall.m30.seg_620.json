@@ -1,0 +1,30 @@
+{
+  "atomId": "wall.m30.seg_620",
+  "name": "m30墙段(6.20m)",
+  "category": "wall",
+  "worldW": 6.2,
+  "worldH": 1.5,
+  "visual": {
+    "asset": "/assets/walls/wall_m30_hangar_fan_bulkhead.png",
+    "layer": "L2",
+    "pxPerM": 64
+  },
+  "physics": {
+    "shape": "rect",
+    "heightClass": "high",
+    "blocksMove": true,
+    "blocksBullets": true,
+    "blocksBlast": true,
+    "w": 6.2,
+    "h": 1.5
+  },
+  "lighting": {
+    "blocksVision": true,
+    "castsShadow": true,
+    "opacity": 1.0
+  },
+  "zones": [
+    "no_loot_spawn",
+    "no_trap_spawn"
+  ]
+}

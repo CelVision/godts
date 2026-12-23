@@ -1,0 +1,25 @@
+{
+  "atomId": "prop.m06.garden_wall",
+  "name": "苔藓花园矮墙",
+  "category": "cover",
+  "worldW": 7.2,
+  "worldH": 1.4,
+  "visual": {
+    "asset": "/assets/walls/prop_m06_mossy_garden_wall.png",
+    "layer": "L2",
+    "pxPerM": 64
+  },
+  "physics": {
+    "shape": "rect",
+    "heightClass": "low",
+    "blocksMove": true,
+    "blocksBullets": false,
+    "blocksBlast": false,
+    "w": 5.76,
+    "h": 1.12
+  },
+  "lighting": {
+    "blocksVision": false,
+    "castsShadow": false
+  }
+}

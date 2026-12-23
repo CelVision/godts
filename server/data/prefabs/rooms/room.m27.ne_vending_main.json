@@ -1,0 +1,90 @@
+{
+  "roomId": "room.m27.ne_vending_main",
+  "name": "自动贩卖机回廊",
+  "gridW": 22.0,
+  "gridH": 18.0,
+  "parts": [
+    {
+      "id": "c_nw",
+      "atomId": "wall.m27.corner_140",
+      "x": 0.7,
+      "y": 0.7,
+      "rotDeg": 0
+    },
+    {
+      "id": "c_ne",
+      "atomId": "wall.m27.corner_140",
+      "x": 21.3,
+      "y": 0.7,
+      "rotDeg": 90
+    },
+    {
+      "id": "c_se",
+      "atomId": "wall.m27.corner_140",
+      "x": 21.3,
+      "y": 17.3,
+      "rotDeg": 180
+    },
+    {
+      "id": "c_sw",
+      "atomId": "wall.m27.corner_140",
+      "x": 0.7,
+      "y": 17.3,
+      "rotDeg": 270
+    },
+    {
+      "id": "w_n_0",
+      "atomId": "wall.m27.seg_1920",
+      "x": 11.0,
+      "y": 0.7,
+      "rotDeg": 0
+    },
+    {
+      "id": "w_s_0",
+      "atomId": "wall.m27.seg_760",
+      "x": 5.2,
+      "y": 17.3,
+      "rotDeg": 0
+    },
+    {
+      "id": "door_s_1",
+      "atomId": "device.m19.auto_glass_door",
+      "x": 11.0,
+      "y": 17.3,
+      "rotDeg": 0
+    },
+    {
+      "id": "w_s_2",
+      "atomId": "wall.m27.seg_760",
+      "x": 16.8,
+      "y": 17.3,
+      "rotDeg": 0
+    },
+    {
+      "id": "w_w_0",
+      "atomId": "wall.m27.seg_1520",
+      "x": 0.7,
+      "y": 9.0,
+      "rotDeg": 90
+    },
+    {
+      "id": "w_e_0",
+      "atomId": "wall.m27.seg_1520",
+      "x": 21.3,
+      "y": 9.0,
+      "rotDeg": 90
+    }
+  ],
+  "interiorZone": {
+    "id": "inside",
+    "shape": "rect",
+    "x": 1.4,
+    "y": 1.4,
+    "w": 19.2,
+    "h": 15.2,
+    "tags": [
+      "indoor_shelter",
+      "full_lit_interior"
+    ]
+  }
+}

@@ -1,0 +1,25 @@
+{
+  "atomId": "prop.m18.living_set",
+  "name": "昭和复古起居组",
+  "category": "furniture",
+  "worldW": 8.2,
+  "worldH": 7.2,
+  "visual": {
+    "asset": "/assets/props/prop_m18_retro_living_set.png",
+    "layer": "L2",
+    "pxPerM": 64
+  },
+  "physics": {
+    "shape": "rect",
+    "heightClass": "low",
+    "blocksMove": true,
+    "blocksBullets": false,
+    "blocksBlast": false,
+    "w": 7.0,
+    "h": 6.0
+  },
+  "lighting": {
+    "blocksVision": false,
+    "castsShadow": false
+  }
+}

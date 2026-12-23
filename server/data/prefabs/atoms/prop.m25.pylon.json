@@ -1,0 +1,25 @@
+{
+  "atomId": "prop.m25.pylon",
+  "name": "全息投影信标",
+  "category": "cover",
+  "worldW": 2.8,
+  "worldH": 2.8,
+  "visual": {
+    "asset": "/assets/devices/prop_m25_holo_emitter_pylon.png",
+    "layer": "L2",
+    "pxPerM": 64
+  },
+  "physics": {
+    "shape": "rect",
+    "heightClass": "low",
+    "blocksMove": true,
+    "blocksBullets": false,
+    "blocksBlast": false,
+    "w": 1.8,
+    "h": 1.8
+  },
+  "lighting": {
+    "blocksVision": false,
+    "castsShadow": false
+  }
+}

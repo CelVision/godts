@@ -1,0 +1,19 @@
+{
+  "atomId": "tile.m17.em_ring",
+  "name": "广场电磁光环",
+  "category": "tile",
+  "worldW": 31.0,
+  "worldH": 31.0,
+  "visual": {
+    "asset": "/assets/tiles/scenery_m17_plaza_em_ring_decal.png",
+    "layer": "L0",
+    "pxPerM": 32
+  },
+  "physics": {
+    "shape": "none"
+  },
+  "lighting": {
+    "blocksVision": false,
+    "castsShadow": false
+  }
+}

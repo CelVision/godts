@@ -1,0 +1,30 @@
+{
+  "atomId": "wall.m27.seg_1320",
+  "name": "m27墙段(13.20m)",
+  "category": "wall",
+  "worldW": 13.2,
+  "worldH": 1.5,
+  "visual": {
+    "asset": "/assets/walls/wall_m27_ruined_mall_wall.png",
+    "layer": "L2",
+    "pxPerM": 64
+  },
+  "physics": {
+    "shape": "rect",
+    "heightClass": "high",
+    "blocksMove": true,
+    "blocksBullets": true,
+    "blocksBlast": true,
+    "w": 13.2,
+    "h": 1.5
+  },
+  "lighting": {
+    "blocksVision": true,
+    "castsShadow": true,
+    "opacity": 1.0
+  },
+  "zones": [
+    "no_loot_spawn",
+    "no_trap_spawn"
+  ]
+}

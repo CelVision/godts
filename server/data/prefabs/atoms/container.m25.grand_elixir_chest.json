@@ -1,0 +1,29 @@
+{
+  "atomId": "container.m25.grand_elixir_chest",
+  "name": "圣药宝箱",
+  "category": "container",
+  "worldW": 1.3,
+  "worldH": 1.0,
+  "visual": {
+    "asset": "/assets/containers/container_m25_grand_elixir_chest.png",
+    "layer": "L2",
+    "pxPerM": 64
+  },
+  "physics": {
+    "shape": "rect",
+    "heightClass": "low",
+    "blocksMove": true,
+    "blocksBullets": false,
+    "blocksBlast": false,
+    "w": 1.3,
+    "h": 1.0
+  },
+  "lighting": {
+    "blocksVision": false,
+    "castsShadow": false,
+    "opacity": 0.0
+  },
+  "zones": [
+    "no_trap_spawn"
+  ]
+}

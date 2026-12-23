@@ -1,4 +1,5 @@
 {
+  "schemaVersion": 2,
   "templateId": "m31_wadamachi_lab",
   "slotId": 31,
   "branchId": 0,
@@ -10,310 +11,320 @@
   "biomeId": "scifi_facility",
   "isIndoor": true,
   "weatherExposure": 0.22,
+  "baseFloor": {
+    "asset": "/assets/terrains/m31_institute_lawn_paving.png",
+    "tileMeters": 15,
+    "isFullMap": false
+  },
+  "buildings": [
+    {
+      "id": "bld_hall",
+      "buildingId": "bld.m31.north_hall",
+      "x": 13.4,
+      "y": 6.5,
+      "rotDeg": 0
+    }
+  ],
+  "outdoorEntities": [
+    {
+      "id": "walk_ns",
+      "atomId": "tile.m31.walk_ns",
+      "x": 45.0,
+      "y": 45.0
+    },
+    {
+      "id": "walk_ew",
+      "atomId": "tile.m31.walk_ew",
+      "x": 45.0,
+      "y": 45.0
+    },
+    {
+      "id": "courtyard",
+      "atomId": "tile.m31.courtyard",
+      "x": 45.0,
+      "y": 45.8
+    },
+    {
+      "id": "hall_wood",
+      "atomId": "tile.m31.hall_wood",
+      "x": 45.0,
+      "y": 15.65
+    },
+    {
+      "id": "mosaic",
+      "atomId": "tile.m31.taiko_mosaic",
+      "x": 45.0,
+      "y": 45.0
+    },
+    {
+      "id": "rift",
+      "atomId": "tile.m31.time_rift",
+      "x": 18.8,
+      "y": 67.3
+    },
+    {
+      "id": "pav_deck",
+      "atomId": "tile.m31.pavilion_deck",
+      "x": 70.5,
+      "y": 67.5
+    },
+    {
+      "id": "master_tk",
+      "atomId": "tile.m31.master_taiko",
+      "x": 45.0,
+      "y": 14.5
+    },
+    {
+      "id": "tk_nw",
+      "atomId": "prop.m31.practice_taiko",
+      "x": 30.0,
+      "y": 36.0
+    },
+    {
+      "id": "tk_ne",
+      "atomId": "prop.m31.practice_taiko",
+      "x": 60.0,
+      "y": 36.0
+    },
+    {
+      "id": "tk_sw",
+      "atomId": "prop.m31.practice_taiko",
+      "x": 30.0,
+      "y": 54.0
+    },
+    {
+      "id": "tk_se",
+      "atomId": "prop.m31.practice_taiko",
+      "x": 60.0,
+      "y": 54.0
+    },
+    {
+      "id": "br_w1",
+      "atomId": "prop.m31.bachi_rack",
+      "x": 20.5,
+      "y": 20.0
+    },
+    {
+      "id": "br_e1",
+      "atomId": "prop.m31.bachi_rack",
+      "x": 69.5,
+      "y": 20.0
+    },
+    {
+      "id": "br_cw",
+      "atomId": "prop.m31.bachi_rack",
+      "x": 20.5,
+      "y": 30.5
+    },
+    {
+      "id": "br_ce",
+      "atomId": "prop.m31.bachi_rack",
+      "x": 69.5,
+      "y": 30.5
+    },
+    {
+      "id": "br_sw",
+      "atomId": "prop.m31.bachi_rack",
+      "x": 31.5,
+      "y": 66.0
+    },
+    {
+      "id": "br_se",
+      "atomId": "prop.m31.bachi_rack",
+      "x": 58.5,
+      "y": 66.0
+    },
+    {
+      "id": "curt_w",
+      "atomId": "prop.m31.curtain",
+      "x": 23.5,
+      "y": 10.9
+    },
+    {
+      "id": "curt_e",
+      "atomId": "prop.m31.curtain",
+      "x": 66.5,
+      "y": 10.9
+    },
+    {
+      "id": "hg_wn",
+      "atomId": "prop.m31.hedge_v",
+      "x": 11.4,
+      "y": 33.0
+    },
+    {
+      "id": "hg_en",
+      "atomId": "prop.m31.hedge_v",
+      "x": 78.6,
+      "y": 33.0
+    },
+    {
+      "id": "hg_ws",
+      "atomId": "prop.m31.hedge_v",
+      "x": 11.4,
+      "y": 57.0
+    },
+    {
+      "id": "hg_es",
+      "atomId": "prop.m31.hedge_v",
+      "x": 78.6,
+      "y": 57.0
+    },
+    {
+      "id": "hg_sn",
+      "atomId": "prop.m31.hedge_h",
+      "x": 22.0,
+      "y": 26.8
+    },
+    {
+      "id": "hg_se",
+      "atomId": "prop.m31.hedge_h",
+      "x": 68.0,
+      "y": 26.8
+    },
+    {
+      "id": "pav_roof",
+      "atomId": "prop.m31.pavilion_roof",
+      "x": 70.5,
+      "y": 67.5
+    },
+    {
+      "id": "tr_1",
+      "atomId": "prop.m31.tree",
+      "x": 7.5,
+      "y": 12.5
+    },
+    {
+      "id": "tr_2",
+      "atomId": "prop.m31.tree",
+      "x": 82.5,
+      "y": 12.5,
+      "rotDeg": 24
+    },
+    {
+      "id": "tr_3",
+      "atomId": "prop.m31.tree",
+      "x": 7.2,
+      "y": 79.0,
+      "rotDeg": -18
+    },
+    {
+      "id": "tr_4",
+      "atomId": "prop.m31.tree",
+      "x": 82.8,
+      "y": 79.0,
+      "rotDeg": 32
+    },
+    {
+      "id": "tr_5",
+      "atomId": "prop.m31.tree",
+      "x": 31.0,
+      "y": 81.5,
+      "rotDeg": 14
+    },
+    {
+      "id": "tr_6",
+      "atomId": "prop.m31.tree",
+      "x": 59.0,
+      "y": 81.5,
+      "rotDeg": -22
+    }
+  ],
+  "zoneRegions": [
+    {
+      "id": "tp_plaza_safe",
+      "shape": "circle",
+      "cx": 45.0,
+      "cy": 45.0,
+      "r": 8.0,
+      "tags": [
+        "player_tp_safe",
+        "no_trap_spawn"
+      ]
+    }
+  ],
   "spatial": {
     "width": 90,
     "height": 90,
     "landmarks": [
       {
-        "name": "和田町研究所中心",
+        "name": "太鼓马赛克中央广场",
         "kind": "zone_center",
         "x": 45,
         "y": 45
+      },
+      {
+        "name": "北馆测音大厅",
+        "kind": "main_hall",
+        "x": 45,
+        "y": 15.5
+      },
+      {
+        "name": "西南后院时空裂隙",
+        "kind": "time_rift",
+        "x": 18.8,
+        "y": 67.3
+      },
+      {
+        "name": "东南敞顶鼓亭",
+        "kind": "drum_pavilion",
+        "x": 70.5,
+        "y": 67.5
       }
     ],
     "chestPoints": [
       {
-        "x": 22,
-        "y": 22
+        "x": 51.3,
+        "y": 15.1
       },
       {
-        "x": 68,
-        "y": 68
+        "x": 70.5,
+        "y": 67.5
+      },
+      {
+        "x": 20.7,
+        "y": 33.8
+      },
+      {
+        "x": 69.3,
+        "y": 33.8
       }
     ],
-    "obstacles": [
-      {
-        "id": "m31_bay_nw_n",
-        "kind": "wall",
-        "style": "scifi_bulkhead",
-        "x": 10.999999999999996,
-        "y": 63,
-        "w": 1.1,
-        "h": 16
-      },
-      {
-        "id": "m31_bay_nw_sw",
-        "kind": "wall",
-        "style": "scifi_bulkhead",
-        "x": 23.9,
-        "y": 72.9,
-        "w": 1.1,
-        "h": 6.1
-      },
-      {
-        "id": "m31_bay_nw_se",
-        "kind": "wall",
-        "style": "scifi_bulkhead",
-        "x": 23.9,
-        "y": 63,
-        "w": 1.1,
-        "h": 6.1
-      },
-      {
-        "id": "m31_bay_nw_w",
-        "kind": "wall",
-        "style": "scifi_bulkhead",
-        "x": 12.1,
-        "y": 77.9,
-        "w": 11.8,
-        "h": 1.1
-      },
-      {
-        "id": "m31_bay_nw_en",
-        "kind": "wall",
-        "style": "scifi_bulkhead",
-        "x": 12.100000000000001,
-        "y": 63,
-        "w": 4,
-        "h": 1.1
-      },
-      {
-        "id": "m31_bay_nw_es",
-        "kind": "wall",
-        "style": "scifi_bulkhead",
-        "x": 19.9,
-        "y": 63,
-        "w": 4,
-        "h": 1.1
-      },
-      {
-        "id": "m31_bay_nw_c1",
-        "kind": "cover",
-        "style": "scifi_unit",
-        "x": 16,
-        "y": 72,
-        "w": 2.4,
-        "h": 3
-      },
-      {
-        "id": "m31_bay_se_nw",
-        "kind": "wall",
-        "style": "scifi_bulkhead",
-        "x": 63,
-        "y": 20.900000000000002,
-        "w": 1.1,
-        "h": 6.1
-      },
-      {
-        "id": "m31_bay_se_ne",
-        "kind": "wall",
-        "style": "scifi_bulkhead",
-        "x": 63,
-        "y": 10.999999999999996,
-        "w": 1.1,
-        "h": 6.1
-      },
-      {
-        "id": "m31_bay_se_s",
-        "kind": "wall",
-        "style": "scifi_bulkhead",
-        "x": 75.9,
-        "y": 11,
-        "w": 1.1,
-        "h": 16
-      },
-      {
-        "id": "m31_bay_se_wn",
-        "kind": "wall",
-        "style": "scifi_bulkhead",
-        "x": 64.1,
-        "y": 25.900000000000002,
-        "w": 4,
-        "h": 1.1
-      },
-      {
-        "id": "m31_bay_se_ws",
-        "kind": "wall",
-        "style": "scifi_bulkhead",
-        "x": 71.9,
-        "y": 25.900000000000002,
-        "w": 4,
-        "h": 1.1
-      },
-      {
-        "id": "m31_bay_se_e",
-        "kind": "wall",
-        "style": "scifi_bulkhead",
-        "x": 64.1,
-        "y": 10.999999999999996,
-        "w": 11.8,
-        "h": 1.1
-      },
-      {
-        "id": "m31_bay_se_c1",
-        "kind": "cover",
-        "style": "scifi_unit",
-        "x": 69,
-        "y": 16,
-        "w": 2.4,
-        "h": 3
-      },
-      {
-        "id": "m31_ne_bulk_h",
-        "kind": "wall",
-        "style": "scifi_bulkhead",
-        "x": 14,
-        "y": 15,
-        "w": 1.1,
-        "h": 13
-      },
-      {
-        "id": "m31_ne_bulk_v",
-        "kind": "wall",
-        "style": "scifi_bulkhead",
-        "x": 15.100000000000001,
-        "y": 14.900000000000002,
-        "w": 10,
-        "h": 1.1
-      },
-      {
-        "id": "m31_ne_rack",
-        "kind": "cover",
-        "style": "scifi_unit",
-        "x": 20,
-        "y": 21.800000000000004,
-        "w": 2.6,
-        "h": 3.2
-      },
-      {
-        "id": "m31_sw_bulk_h",
-        "kind": "wall",
-        "style": "scifi_bulkhead",
-        "x": 74,
-        "y": 63,
-        "w": 1.1,
-        "h": 13
-      },
-      {
-        "id": "m31_sw_bulk_v",
-        "kind": "wall",
-        "style": "scifi_bulkhead",
-        "x": 63,
-        "y": 74.9,
-        "w": 11,
-        "h": 1.1
-      },
-      {
-        "id": "m31_sw_rack",
-        "kind": "cover",
-        "style": "scifi_unit",
-        "x": 66,
-        "y": 65.80000000000001,
-        "w": 2.6,
-        "h": 3.2
-      }
-    ],
-    "bushes": [
-      {
-        "id": "m31_bush_n",
-        "kind": "bush",
-        "x": 13.000000000000002,
-        "y": 42,
-        "w": 4.2,
-        "h": 6
-      },
-      {
-        "id": "m31_bush_s",
-        "kind": "bush",
-        "x": 72.8,
-        "y": 42,
-        "w": 4.2,
-        "h": 6
-      },
-      {
-        "id": "m31_bush_w",
-        "kind": "bush",
-        "x": 42.5,
-        "y": 73.80000000000001,
-        "w": 6,
-        "h": 4.2
-      },
-      {
-        "id": "m31_bush_e",
-        "kind": "bush",
-        "x": 42.5,
-        "y": 12.000000000000009,
-        "w": 6,
-        "h": 4.2
-      },
-      {
-        "id": "m31_bush_mid1",
-        "kind": "bush",
-        "x": 29,
-        "y": 56.8,
-        "w": 4.2,
-        "h": 4.2
-      },
-      {
-        "id": "m31_bush_mid2",
-        "kind": "bush",
-        "x": 57,
-        "y": 28.799999999999997,
-        "w": 4.2,
-        "h": 4.2
-      }
-    ],
-    "scenery": [
-      {
-        "id": "m31_corr_ns",
-        "kind": "floor_metal",
-        "style": "corridor",
-        "x": 6,
-        "y": 41,
-        "w": 78,
-        "h": 8
-      },
-      {
-        "id": "m31_corr_ew",
-        "kind": "floor_metal",
-        "style": "corridor",
-        "x": 41,
-        "y": 6,
-        "w": 8,
-        "h": 78
-      },
-      {
-        "id": "m31_helipad",
-        "kind": "helipad",
-        "style": "tech",
-        "label": "战术起降坪",
-        "x": 36,
-        "y": 36,
-        "w": 18,
-        "h": 18
-      },
-      {
-        "id": "m31_bay_nw_floor",
-        "kind": "floor_metal",
-        "style": "lab",
-        "label": "控制舱室",
-        "x": 11,
-        "y": 63,
-        "w": 14,
-        "h": 16
-      },
-      {
-        "id": "m31_bay_se_floor",
-        "kind": "floor_metal",
-        "style": "containment",
-        "label": "收容区段",
-        "x": 63,
-        "y": 11,
-        "w": 14,
-        "h": 16
-      }
-    ]
+    "obstacles": [],
+    "bushes": [],
+    "scenery": []
   },
+  "devices": [],
+  "containers": [
+    {
+      "instanceId": "m31_ctr_1",
+      "containerId": "m31_kuroto_bachi_cabinet",
+      "x": 22.0,
+      "y": 16.0,
+      "capacityOverride": 4
+    },
+    {
+      "instanceId": "m31_ctr_2",
+      "containerId": "m31_master_bachi_case",
+      "x": 51.3,
+      "y": 15.1,
+      "capacityOverride": 4
+    },
+    {
+      "instanceId": "m31_ctr_3",
+      "containerId": "m31_normal_bachi_rack",
+      "x": 67.0,
+      "y": 16.0,
+      "capacityOverride": 4
+    },
+    {
+      "instanceId": "m31_ctr_4",
+      "containerId": "m31_master_bachi_case",
+      "x": 70.5,
+      "y": 67.5,
+      "capacityOverride": 4
+    }
+  ],
   "itemSpawns": [
     {
       "areaStage": 0,
@@ -339,5 +350,6 @@
         "templateId": "wep_wp_7242bd82"
       }
     }
-  ]
+  ],
+  "npcSpawns": {}
 }

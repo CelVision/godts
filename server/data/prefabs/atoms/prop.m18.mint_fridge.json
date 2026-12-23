@@ -1,0 +1,25 @@
+{
+  "atomId": "prop.m18.mint_fridge",
+  "name": "薄荷绿冰箱防尘柜",
+  "category": "furniture",
+  "worldW": 6.8,
+  "worldH": 5.0,
+  "visual": {
+    "asset": "/assets/props/prop_m18_mint_fridge_draped.png",
+    "layer": "L2",
+    "pxPerM": 64
+  },
+  "physics": {
+    "shape": "rect",
+    "heightClass": "high",
+    "blocksMove": true,
+    "blocksBullets": true,
+    "blocksBlast": true,
+    "w": 5.6,
+    "h": 3.8
+  },
+  "lighting": {
+    "blocksVision": true,
+    "castsShadow": true
+  }
+}

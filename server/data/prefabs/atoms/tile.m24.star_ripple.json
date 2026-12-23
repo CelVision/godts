@@ -1,0 +1,19 @@
+{
+  "atomId": "tile.m24.star_ripple",
+  "name": "水镜星芒波纹",
+  "category": "tile",
+  "worldW": 12.0,
+  "worldH": 12.0,
+  "visual": {
+    "asset": "/assets/tiles/prop_m24_star_ripple_decal.png",
+    "layer": "L0",
+    "pxPerM": 32
+  },
+  "physics": {
+    "shape": "none"
+  },
+  "lighting": {
+    "blocksVision": false,
+    "castsShadow": false
+  }
+}

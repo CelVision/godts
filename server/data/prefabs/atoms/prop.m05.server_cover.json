@@ -1,0 +1,25 @@
+{
+  "atomId": "prop.m05.server_cover",
+  "name": "服务器机柜掩体",
+  "category": "cover",
+  "worldW": 3.8,
+  "worldH": 2.2,
+  "visual": {
+    "asset": "/assets/props/prop_m05_server_cover.png",
+    "layer": "L2",
+    "pxPerM": 64
+  },
+  "physics": {
+    "shape": "rect",
+    "heightClass": "high",
+    "blocksMove": true,
+    "blocksBullets": true,
+    "blocksBlast": true,
+    "w": 3.23,
+    "h": 1.87
+  },
+  "lighting": {
+    "blocksVision": true,
+    "castsShadow": true
+  }
+}

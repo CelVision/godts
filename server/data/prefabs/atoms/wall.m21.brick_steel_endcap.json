@@ -1,0 +1,30 @@
+{
+  "atomId": "wall.m21.brick_steel_endcap",
+  "name": "圣Gradius砖钢端柱",
+  "category": "wall",
+  "worldW": 0.8,
+  "worldH": 0.8,
+  "visual": {
+    "asset": "/assets/walls/wall_m21_brick_steel_endcap.png",
+    "layer": "L2",
+    "pxPerM": 64
+  },
+  "physics": {
+    "shape": "rect",
+    "heightClass": "high",
+    "blocksMove": true,
+    "blocksBullets": true,
+    "blocksBlast": true,
+    "w": 0.8,
+    "h": 0.8
+  },
+  "lighting": {
+    "blocksVision": true,
+    "castsShadow": true,
+    "opacity": 1.0
+  },
+  "zones": [
+    "no_loot_spawn",
+    "no_trap_spawn"
+  ]
+}

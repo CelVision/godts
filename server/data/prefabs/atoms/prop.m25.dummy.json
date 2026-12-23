@@ -1,0 +1,25 @@
+{
+  "atomId": "prop.m25.dummy",
+  "name": "训练木人桩",
+  "category": "cover",
+  "worldW": 3.6,
+  "worldH": 3.6,
+  "visual": {
+    "asset": "/assets/props/prop_m25_training_dummy_cover.png",
+    "layer": "L2",
+    "pxPerM": 64
+  },
+  "physics": {
+    "shape": "rect",
+    "heightClass": "low",
+    "blocksMove": true,
+    "blocksBullets": false,
+    "blocksBlast": false,
+    "w": 1.8,
+    "h": 1.8
+  },
+  "lighting": {
+    "blocksVision": false,
+    "castsShadow": false
+  }
+}

@@ -1,0 +1,25 @@
+{
+  "atomId": "prop.m19.shelf_dec",
+  "name": "状态药剂架",
+  "category": "furniture",
+  "worldW": 6.8,
+  "worldH": 2.4,
+  "visual": {
+    "asset": "/assets/containers/container_m19_ailment_shelf.png",
+    "layer": "L2",
+    "pxPerM": 64
+  },
+  "physics": {
+    "shape": "rect",
+    "heightClass": "low",
+    "blocksMove": true,
+    "blocksBullets": false,
+    "blocksBlast": false,
+    "w": 5.8,
+    "h": 1.8
+  },
+  "lighting": {
+    "blocksVision": false,
+    "castsShadow": false
+  }
+}

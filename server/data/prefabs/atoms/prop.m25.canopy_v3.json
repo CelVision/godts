@@ -1,0 +1,19 @@
+{
+  "atomId": "prop.m25.canopy_v3",
+  "name": "驿站林冠3",
+  "category": "tree",
+  "worldW": 7.2,
+  "worldH": 7.2,
+  "visual": {
+    "asset": "/assets/props/scenery_m25_fairy_canopy_v3.png",
+    "layer": "L4",
+    "pxPerM": 64
+  },
+  "physics": {
+    "shape": "none"
+  },
+  "lighting": {
+    "blocksVision": false,
+    "castsShadow": false
+  }
+}

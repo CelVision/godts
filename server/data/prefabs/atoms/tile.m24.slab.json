@@ -1,0 +1,19 @@
+{
+  "atomId": "tile.m24.slab",
+  "name": "悬浮大理石浮岛",
+  "category": "tile",
+  "worldW": 11.8,
+  "worldH": 8.2,
+  "visual": {
+    "asset": "/assets/tiles/prop_m24_mirror_slab_island.png",
+    "layer": "L0",
+    "pxPerM": 32
+  },
+  "physics": {
+    "shape": "none"
+  },
+  "lighting": {
+    "blocksVision": false,
+    "castsShadow": false
+  }
+}

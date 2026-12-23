@@ -1,0 +1,19 @@
+{
+  "atomId": "prop.m07.hidden_bust_v3",
+  "name": "隐藏手办半身像3",
+  "category": "furniture",
+  "worldW": 1.15,
+  "worldH": 1.15,
+  "visual": {
+    "asset": "/assets/props/prop_m07_hidden_bust_corner_v3.png",
+    "layer": "L2",
+    "pxPerM": 64
+  },
+  "physics": {
+    "shape": "none"
+  },
+  "lighting": {
+    "blocksVision": false,
+    "castsShadow": false
+  }
+}

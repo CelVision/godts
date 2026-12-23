@@ -1,0 +1,25 @@
+{
+  "atomId": "prop.m19.wait_bench",
+  "name": "更衣室长凳",
+  "category": "furniture",
+  "worldW": 7.2,
+  "worldH": 2.5,
+  "visual": {
+    "asset": "/assets/props/prop_m19_waiting_bench.png",
+    "layer": "L2",
+    "pxPerM": 64
+  },
+  "physics": {
+    "shape": "rect",
+    "heightClass": "low",
+    "blocksMove": true,
+    "blocksBullets": false,
+    "blocksBlast": false,
+    "w": 6.2,
+    "h": 1.8
+  },
+  "lighting": {
+    "blocksVision": false,
+    "castsShadow": false
+  }
+}

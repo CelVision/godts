@@ -1,0 +1,19 @@
+{
+  "atomId": "tile.m07.ice_patch",
+  "name": "冰斑装饰",
+  "category": "tile",
+  "worldW": 15.5,
+  "worldH": 15.5,
+  "visual": {
+    "asset": "/assets/tiles/prop_m07_ice_patch_decor.png",
+    "layer": "L0",
+    "pxPerM": 32
+  },
+  "physics": {
+    "shape": "none"
+  },
+  "lighting": {
+    "blocksVision": false,
+    "castsShadow": false
+  }
+}

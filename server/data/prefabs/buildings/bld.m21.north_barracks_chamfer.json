@@ -1,0 +1,21 @@
+{
+  "buildingId": "bld.m21.north_barracks_chamfer",
+  "name": "圣Gradius斜角建筑(north_barracks)",
+  "worldW": 16.8,
+  "worldH": 10.4,
+  "rooms": [
+    {
+      "id": "main",
+      "roomId": "room.m21.north_barracks_shell",
+      "x": 0.0,
+      "y": 0.0,
+      "rotDeg": 0
+    }
+  ],
+  "buildingSkin": {
+    "enabled": true,
+    "asset": "/assets/building_skins/bld_m21_north_barracks_chamfer.png",
+    "iouScore": 0.9222
+  },
+  "notes": "A1 空心整墙边框实验达标入库 (pre-mask aligned IoU)"
+}

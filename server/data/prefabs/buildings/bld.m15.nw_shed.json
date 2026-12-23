@@ -1,0 +1,15 @@
+{
+  "buildingId": "bld.m15.nw_shed",
+  "name": "湖畔宝库",
+  "worldW": 12.0,
+  "worldH": 8.8,
+  "rooms": [
+    {
+      "id": "main",
+      "roomId": "room.m15.nw_shed_main",
+      "x": 0.0,
+      "y": 0.0,
+      "rotDeg": 0
+    }
+  ]
+}

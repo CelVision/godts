@@ -1,0 +1,30 @@
+{
+  "atomId": "wall.m05.seg_367",
+  "name": "m05墙段(3.67m)",
+  "category": "wall",
+  "worldW": 3.674,
+  "worldH": 1.4,
+  "visual": {
+    "asset": "/assets/walls/wall_m05_command_bulkhead.png",
+    "layer": "L2",
+    "pxPerM": 64
+  },
+  "physics": {
+    "shape": "rect",
+    "heightClass": "high",
+    "blocksMove": true,
+    "blocksBullets": true,
+    "blocksBlast": true,
+    "w": 3.674,
+    "h": 1.4
+  },
+  "lighting": {
+    "blocksVision": true,
+    "castsShadow": true,
+    "opacity": 1.0
+  },
+  "zones": [
+    "no_loot_spawn",
+    "no_trap_spawn"
+  ]
+}

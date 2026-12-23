@@ -1,0 +1,25 @@
+{
+  "atomId": "prop.m31.practice_taiko",
+  "name": "练习太鼓掩体",
+  "category": "cover",
+  "worldW": 4.2,
+  "worldH": 3.6,
+  "visual": {
+    "asset": "/assets/props/prop_m31_practice_taiko_cover.png",
+    "layer": "L2",
+    "pxPerM": 64
+  },
+  "physics": {
+    "shape": "rect",
+    "heightClass": "low",
+    "blocksMove": true,
+    "blocksBullets": false,
+    "blocksBlast": false,
+    "w": 3.6,
+    "h": 3.0
+  },
+  "lighting": {
+    "blocksVision": false,
+    "castsShadow": false
+  }
+}

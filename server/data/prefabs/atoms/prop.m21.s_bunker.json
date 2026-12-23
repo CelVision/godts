@@ -1,0 +1,25 @@
+{
+  "atomId": "prop.m21.s_bunker",
+  "name": "南翼装甲地堡",
+  "category": "cover",
+  "worldW": 12.2,
+  "worldH": 8.2,
+  "visual": {
+    "asset": "/assets/props/prop_m21_south_bunker_roof.png",
+    "layer": "L2",
+    "pxPerM": 64
+  },
+  "physics": {
+    "shape": "rect",
+    "heightClass": "high",
+    "blocksMove": true,
+    "blocksBullets": true,
+    "blocksBlast": true,
+    "w": 10.4,
+    "h": 6.6
+  },
+  "lighting": {
+    "blocksVision": true,
+    "castsShadow": true
+  }
+}

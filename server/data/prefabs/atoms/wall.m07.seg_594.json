@@ -1,0 +1,30 @@
+{
+  "atomId": "wall.m07.seg_594",
+  "name": "m07墙段(5.94m)",
+  "category": "wall",
+  "worldW": 5.94,
+  "worldH": 1.2,
+  "visual": {
+    "asset": "/assets/walls/wall_m07_colonnade_stone.png",
+    "layer": "L2",
+    "pxPerM": 64
+  },
+  "physics": {
+    "shape": "rect",
+    "heightClass": "high",
+    "blocksMove": true,
+    "blocksBullets": true,
+    "blocksBlast": true,
+    "w": 5.94,
+    "h": 1.2
+  },
+  "lighting": {
+    "blocksVision": true,
+    "castsShadow": true,
+    "opacity": 1.0
+  },
+  "zones": [
+    "no_loot_spawn",
+    "no_trap_spawn"
+  ]
+}

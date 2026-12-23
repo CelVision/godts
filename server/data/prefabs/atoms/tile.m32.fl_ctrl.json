@@ -1,0 +1,19 @@
+{
+  "atomId": "tile.m32.fl_ctrl",
+  "name": "中央八角主控地坪",
+  "category": "tile",
+  "worldW": 18.6,
+  "worldH": 18.6,
+  "visual": {
+    "asset": "/assets/tiles/floor_m32_control_octagon.png",
+    "layer": "L0",
+    "pxPerM": 32
+  },
+  "physics": {
+    "shape": "none"
+  },
+  "lighting": {
+    "blocksVision": false,
+    "castsShadow": false
+  }
+}

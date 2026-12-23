@@ -1,10 +1,10 @@
 {
+  "schemaVersion": 2,
   "templateId": "m11_anti_angel_hq",
   "slotId": 11,
   "branchId": 0,
   "name": "对天使用作战本部",
   "description": "充满了各种夸张的陷阱的房间，似乎是某所高校的校长室。\n在这里，似乎不管受到怎样的伤害也会很快回复。",
-  "tag": "equip",
   "bg": "11",
   "thumbnail": "location/11.jpg",
   "biomeId": "school_urban",
@@ -12,6 +12,257 @@
   "weatherExposure": 0.22,
   "events": [
     "hammer"
+  ],
+  "baseFloor": {
+    "asset": "/assets/terrains/m11_ground_base.png",
+    "tileMeters": 90,
+    "isFullMap": true
+  },
+  "buildings": [
+    {
+      "id": "bld_nw",
+      "buildingId": "bld.m11.nw_briefing",
+      "x": 1.1,
+      "y": 1.1,
+      "rotDeg": 0
+    },
+    {
+      "id": "bld_ne",
+      "buildingId": "bld.m11.ne_guild",
+      "x": 51.3,
+      "y": 1.1,
+      "rotDeg": 0
+    },
+    {
+      "id": "bld_ctr",
+      "buildingId": "bld.m11.center_office",
+      "x": 28.7,
+      "y": 29.7,
+      "rotDeg": 0
+    },
+    {
+      "id": "bld_sw",
+      "buildingId": "bld.m11.sw_classroom",
+      "x": 1.1,
+      "y": 63.5,
+      "rotDeg": 0
+    },
+    {
+      "id": "bld_se",
+      "buildingId": "bld.m11.se_warroom",
+      "x": 51.3,
+      "y": 63.5,
+      "rotDeg": 0
+    }
+  ],
+  "outdoorEntities": [
+    {
+      "id": "rug_ctr",
+      "atomId": "tile.m11.crimson_rug",
+      "x": 45.0,
+      "y": 46.8
+    },
+    {
+      "id": "p_desk",
+      "atomId": "prop.m11.principal_desk",
+      "x": 45.0,
+      "y": 35.8
+    },
+    {
+      "id": "sofa_w",
+      "atomId": "prop.m11.sofa",
+      "x": 38.8,
+      "y": 47.0,
+      "rotDeg": 90
+    },
+    {
+      "id": "sofa_e",
+      "atomId": "prop.m11.sofa",
+      "x": 51.2,
+      "y": 47.0,
+      "rotDeg": -90
+    },
+    {
+      "id": "coffee_c",
+      "atomId": "prop.m11.coffee_tbl",
+      "x": 45.0,
+      "y": 47.0
+    },
+    {
+      "id": "brief_nw",
+      "atomId": "prop.m11.briefing_tbl",
+      "x": 19.5,
+      "y": 11.2
+    },
+    {
+      "id": "crates_nw",
+      "atomId": "prop.m11.crates",
+      "x": 8.0,
+      "y": 20.5
+    },
+    {
+      "id": "anvil_1",
+      "atomId": "prop.m11.anvil_pad",
+      "x": 63.5,
+      "y": 13.0
+    },
+    {
+      "id": "anvil_2",
+      "atomId": "prop.m11.anvil_pad",
+      "x": 76.5,
+      "y": 13.0
+    },
+    {
+      "id": "crates_ne",
+      "atomId": "prop.m11.crates",
+      "x": 83.2,
+      "y": 20.0,
+      "rotDeg": 90
+    },
+    {
+      "id": "crates_sw1",
+      "atomId": "prop.m11.crates",
+      "x": 10.5,
+      "y": 75.5
+    },
+    {
+      "id": "crates_sw2",
+      "atomId": "prop.m11.crates",
+      "x": 27.5,
+      "y": 78.5
+    },
+    {
+      "id": "map_se",
+      "atomId": "prop.m11.map_tbl",
+      "x": 69.5,
+      "y": 76.0,
+      "rotDeg": -6
+    },
+    {
+      "id": "crates_se",
+      "atomId": "prop.m11.crates",
+      "x": 82.0,
+      "y": 69.5
+    },
+    {
+      "id": "crates_e",
+      "atomId": "prop.m11.crates",
+      "x": 83.5,
+      "y": 57.5
+    },
+    {
+      "id": "curt_w1",
+      "atomId": "prop.m11.curtain",
+      "x": 14.5,
+      "y": 28.4
+    },
+    {
+      "id": "curt_w2",
+      "atomId": "prop.m11.curtain",
+      "x": 14.5,
+      "y": 61.6
+    },
+    {
+      "id": "curt_e1",
+      "atomId": "prop.m11.curtain",
+      "x": 76.5,
+      "y": 28.4
+    },
+    {
+      "id": "per_w_n",
+      "atomId": "wall.m11.seg_960",
+      "x": 0.65,
+      "y": 31.3,
+      "rotDeg": 90
+    },
+    {
+      "id": "per_w_s",
+      "atomId": "wall.m11.seg_960",
+      "x": 0.65,
+      "y": 58.6,
+      "rotDeg": 90
+    },
+    {
+      "id": "per_e_n",
+      "atomId": "wall.m11.seg_960",
+      "x": 89.35,
+      "y": 31.3,
+      "rotDeg": 90
+    },
+    {
+      "id": "per_e_s",
+      "atomId": "wall.m11.seg_960",
+      "x": 89.35,
+      "y": 58.6,
+      "rotDeg": 90
+    },
+    {
+      "id": "per_w_cn",
+      "atomId": "wall.m11.rect_corner",
+      "x": 0.65,
+      "y": 36.1
+    },
+    {
+      "id": "per_w_cs",
+      "atomId": "wall.m11.rect_corner",
+      "x": 0.65,
+      "y": 53.8
+    },
+    {
+      "id": "per_e_cn",
+      "atomId": "wall.m11.rect_corner",
+      "x": 89.35,
+      "y": 36.1
+    },
+    {
+      "id": "per_e_cs",
+      "atomId": "wall.m11.rect_corner",
+      "x": 89.35,
+      "y": 53.8
+    },
+    {
+      "id": "ticket_vis",
+      "atomId": "device.m11.ticket",
+      "x": 6.86,
+      "y": 30.23
+    },
+    {
+      "id": "trap_w_vis",
+      "atomId": "device.m11.trap_plate",
+      "x": 24.8,
+      "y": 44.7
+    },
+    {
+      "id": "trap_e_vis",
+      "atomId": "device.m11.trap_plate",
+      "x": 65.2,
+      "y": 44.7
+    },
+    {
+      "id": "trap_n_vis",
+      "atomId": "device.m11.trap_plate",
+      "x": 45.0,
+      "y": 25.0
+    },
+    {
+      "id": "trap_s_vis",
+      "atomId": "device.m11.trap_plate",
+      "x": 45.0,
+      "y": 63.0
+    }
+  ],
+  "zoneRegions": [
+    {
+      "id": "tp_corridor_safe",
+      "shape": "circle",
+      "cx": 45.0,
+      "cy": 16.0,
+      "r": 5.0,
+      "tags": [
+        "player_tp_safe",
+        "no_trap_spawn"
+      ]
+    }
   ],
   "spatial": {
     "width": 90,
@@ -26,315 +277,110 @@
     ],
     "chestPoints": [
       {
-        "x": 22,
-        "y": 22
+        "x": 10.0,
+        "y": 10.0
       },
       {
-        "x": 68,
-        "y": 68
+        "x": 57.5,
+        "y": 9.5
+      },
+      {
+        "x": 16.0,
+        "y": 71.0
+      },
+      {
+        "x": 74.0,
+        "y": 70.0
+      },
+      {
+        "x": 31.0,
+        "y": 20.5
+      },
+      {
+        "x": 60.0,
+        "y": 20.5
       }
     ],
-    "obstacles": [
-      {
-        "id": "m11_nw_hall_n",
-        "kind": "wall",
-        "style": "urban_wall",
-        "x": 11,
-        "y": 63,
-        "w": 1,
-        "h": 16
-      },
-      {
-        "id": "m11_nw_hall_sw",
-        "kind": "wall",
-        "style": "urban_wall",
-        "x": 23,
-        "y": 72.80000000000001,
-        "w": 1,
-        "h": 6.2
-      },
-      {
-        "id": "m11_nw_hall_se",
-        "kind": "wall",
-        "style": "urban_wall",
-        "x": 23,
-        "y": 62.99999999999999,
-        "w": 1,
-        "h": 6.2
-      },
-      {
-        "id": "m11_nw_hall_w",
-        "kind": "wall",
-        "style": "urban_wall",
-        "x": 12,
-        "y": 78,
-        "w": 11,
-        "h": 1
-      },
-      {
-        "id": "m11_nw_hall_en",
-        "kind": "wall",
-        "style": "urban_wall",
-        "x": 12.000000000000002,
-        "y": 63,
-        "w": 3.7,
-        "h": 1
-      },
-      {
-        "id": "m11_nw_hall_es",
-        "kind": "wall",
-        "style": "urban_wall",
-        "x": 19.3,
-        "y": 63,
-        "w": 3.7,
-        "h": 1
-      },
-      {
-        "id": "m11_nw_desk1",
-        "kind": "cover",
-        "style": "school_desk",
-        "x": 14.999999999999998,
-        "y": 73.19999999999999,
-        "w": 1.8,
-        "h": 2.8
-      },
-      {
-        "id": "m11_nw_desk2",
-        "kind": "cover",
-        "style": "school_desk",
-        "x": 14.999999999999998,
-        "y": 66.19999999999999,
-        "w": 1.8,
-        "h": 2.8
-      },
-      {
-        "id": "m11_se_annex_nw",
-        "kind": "wall",
-        "style": "urban_wall",
-        "x": 64,
-        "y": 21.300000000000004,
-        "w": 1,
-        "h": 5.7
-      },
-      {
-        "id": "m11_se_annex_ne",
-        "kind": "wall",
-        "style": "urban_wall",
-        "x": 64,
-        "y": 12.000000000000009,
-        "w": 1,
-        "h": 5.7
-      },
-      {
-        "id": "m11_se_annex_s",
-        "kind": "wall",
-        "style": "urban_wall",
-        "x": 76,
-        "y": 12,
-        "w": 1,
-        "h": 15
-      },
-      {
-        "id": "m11_se_annex_wn",
-        "kind": "wall",
-        "style": "urban_wall",
-        "x": 65,
-        "y": 26,
-        "w": 3.7,
-        "h": 1
-      },
-      {
-        "id": "m11_se_annex_ws",
-        "kind": "wall",
-        "style": "urban_wall",
-        "x": 72.3,
-        "y": 26,
-        "w": 3.7,
-        "h": 1
-      },
-      {
-        "id": "m11_se_annex_e",
-        "kind": "wall",
-        "style": "urban_wall",
-        "x": 65,
-        "y": 12,
-        "w": 11,
-        "h": 1
-      },
-      {
-        "id": "m11_se_desk1",
-        "kind": "cover",
-        "style": "school_desk",
-        "x": 67.5,
-        "y": 21.199999999999996,
-        "w": 1.8,
-        "h": 2.8
-      },
-      {
-        "id": "m11_se_desk2",
-        "kind": "cover",
-        "style": "school_desk",
-        "x": 72.5,
-        "y": 15.199999999999994,
-        "w": 1.8,
-        "h": 2.8
-      },
-      {
-        "id": "m11_ne_cover1",
-        "kind": "cover",
-        "style": "school_desk",
-        "x": 25,
-        "y": 22.599999999999998,
-        "w": 2.4,
-        "h": 3.4
-      },
-      {
-        "id": "m11_ne_cover2",
-        "kind": "cover",
-        "style": "school_desk",
-        "x": 13.999999999999998,
-        "y": 14.199999999999994,
-        "w": 2.8,
-        "h": 2.8
-      },
-      {
-        "id": "m11_sw_wall1",
-        "kind": "wall",
-        "style": "urban_wall",
-        "x": 65,
-        "y": 66,
-        "w": 1.1,
-        "h": 10
-      },
-      {
-        "id": "m11_sw_wall2",
-        "kind": "wall",
-        "style": "urban_wall",
-        "x": 66.1,
-        "y": 74.9,
-        "w": 8.5,
-        "h": 1.1
-      },
-      {
-        "id": "m11_sw_bench",
-        "kind": "cover",
-        "style": "school_desk",
-        "x": 71,
-        "y": 66,
-        "w": 2,
-        "h": 3
-      }
-    ],
-    "bushes": [
-      {
-        "id": "m11_bush_n",
-        "kind": "bush",
-        "x": 12,
-        "y": 42,
-        "w": 4.5,
-        "h": 6
-      },
-      {
-        "id": "m11_bush_s",
-        "kind": "bush",
-        "x": 73.5,
-        "y": 42,
-        "w": 4.5,
-        "h": 6
-      },
-      {
-        "id": "m11_bush_w",
-        "kind": "bush",
-        "x": 42.5,
-        "y": 73.5,
-        "w": 6,
-        "h": 4.5
-      },
-      {
-        "id": "m11_bush_e",
-        "kind": "bush",
-        "x": 42.5,
-        "y": 12,
-        "w": 6,
-        "h": 4.5
-      },
-      {
-        "id": "m11_bush_ne",
-        "kind": "bush",
-        "x": 16,
-        "y": 28.5,
-        "w": 4.5,
-        "h": 4.5
-      },
-      {
-        "id": "m11_bush_sw",
-        "kind": "bush",
-        "x": 70,
-        "y": 57,
-        "w": 4.2,
-        "h": 5
-      }
-    ],
-    "scenery": [
-      {
-        "id": "m11_road_ns",
-        "kind": "road",
-        "style": "asphalt",
-        "x": 4,
-        "y": 41,
-        "w": 82,
-        "h": 8
-      },
-      {
-        "id": "m11_road_ew",
-        "kind": "road",
-        "style": "asphalt",
-        "x": 41,
-        "y": 4,
-        "w": 8,
-        "h": 82
-      },
-      {
-        "id": "m11_plaza",
-        "kind": "plaza",
-        "style": "urban",
-        "label": "中庭广场",
-        "x": 35,
-        "y": 35,
-        "w": 20,
-        "h": 20
-      },
-      {
-        "id": "m11_nw_hall_floor",
-        "kind": "floor_tile",
-        "style": "urban",
-        "label": "教学楼",
-        "x": 11,
-        "y": 63,
-        "w": 13,
-        "h": 16
-      },
-      {
-        "id": "m11_se_annex_floor",
-        "kind": "floor_wood",
-        "style": "urban",
-        "label": "社团活动室",
-        "x": 64,
-        "y": 12,
-        "w": 13,
-        "h": 15
-      },
-      {
-        "id": "m11_ne_garden",
-        "kind": "flower_bed",
-        "style": "urban",
-        "x": 13,
-        "y": 13,
-        "w": 10,
-        "h": 14
-      }
-    ]
+    "obstacles": [],
+    "bushes": [],
+    "scenery": []
   },
+  "devices": [
+    {
+      "id": "m11_ticket",
+      "deviceKind": "landmark_m11_meal_ticket_machine",
+      "prefabId": "landmark.m11.meal_ticket_machine",
+      "x": 4.86,
+      "y": 28.23,
+      "w": 4.0,
+      "h": 4.0,
+      "interactRadiusM": 3.0
+    },
+    {
+      "id": "m11_trap_w",
+      "deviceKind": "prop_m11_booby_trap_plate",
+      "prefabId": "prop.m11.booby_trap_plate",
+      "x": 23.5,
+      "y": 43.4,
+      "w": 2.6,
+      "h": 2.6,
+      "interactRadiusM": 2.2
+    },
+    {
+      "id": "m11_trap_e",
+      "deviceKind": "prop_m11_booby_trap_plate",
+      "prefabId": "prop.m11.booby_trap_plate",
+      "x": 63.9,
+      "y": 43.4,
+      "w": 2.6,
+      "h": 2.6,
+      "interactRadiusM": 2.2
+    }
+  ],
+  "containers": [
+    {
+      "instanceId": "m11_ctr_1",
+      "containerId": "m11_distortion_vault",
+      "x": 10.0,
+      "y": 10.0,
+      "capacityOverride": 6
+    },
+    {
+      "instanceId": "m11_ctr_2",
+      "containerId": "m11_guild_workbench",
+      "x": 57.5,
+      "y": 9.5,
+      "capacityOverride": 6
+    },
+    {
+      "instanceId": "m11_ctr_3",
+      "containerId": "m11_mapo_warmer",
+      "x": 16.0,
+      "y": 71.0,
+      "capacityOverride": 6
+    },
+    {
+      "instanceId": "m11_ctr_4",
+      "containerId": "m11_sss_ammo_crate",
+      "x": 74.0,
+      "y": 70.0,
+      "capacityOverride": 6
+    },
+    {
+      "instanceId": "m11_ctr_5",
+      "containerId": "m11_sss_chair_rack",
+      "x": 31.0,
+      "y": 20.5,
+      "capacityOverride": 5
+    },
+    {
+      "instanceId": "m11_ctr_6",
+      "containerId": "m11_sss_gun_case",
+      "x": 60.0,
+      "y": 20.5,
+      "capacityOverride": 5
+    }
+  ],
   "itemSpawns": [
     {
       "areaStage": 0,
@@ -608,5 +654,6 @@
         "templateId": "con_pb_4660ac2b"
       }
     }
-  ]
+  ],
+  "npcSpawns": {}
 }

@@ -1,0 +1,27 @@
+{
+  "atomId": "device.m00.supply_terminal",
+  "name": "补给终端机",
+  "category": "device",
+  "worldW": 4.8,
+  "worldH": 5.2,
+  "visual": {
+    "asset": "/assets/devices/landmark_m00_supply_terminal.png",
+    "layer": "L2",
+    "pxPerM": 64
+  },
+  "physics": {
+    "shape": "none",
+    "blocksMove": false,
+    "blocksBullets": false,
+    "blocksBlast": false
+  },
+  "lighting": {
+    "blocksVision": false,
+    "castsShadow": false,
+    "lightRadiusM": 4.0,
+    "lightColor": "#38e8ff"
+  },
+  "zones": [
+    "no_trap_spawn"
+  ]
+}

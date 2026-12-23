@@ -1,0 +1,90 @@
+{
+  "roomId": "room.m25.ne_lodge_main",
+  "name": "妖精木屋(东北)",
+  "gridW": 18.0,
+  "gridH": 13.0,
+  "parts": [
+    {
+      "id": "c_nw",
+      "atomId": "wall.m25.corner_100",
+      "x": 0.5,
+      "y": 0.5,
+      "rotDeg": 0
+    },
+    {
+      "id": "c_ne",
+      "atomId": "wall.m25.corner_100",
+      "x": 17.5,
+      "y": 0.5,
+      "rotDeg": 90
+    },
+    {
+      "id": "c_se",
+      "atomId": "wall.m25.corner_100",
+      "x": 17.5,
+      "y": 12.5,
+      "rotDeg": 180
+    },
+    {
+      "id": "c_sw",
+      "atomId": "wall.m25.corner_100",
+      "x": 0.5,
+      "y": 12.5,
+      "rotDeg": 270
+    },
+    {
+      "id": "w_n_0",
+      "atomId": "wall.m25.seg_1600",
+      "x": 9.0,
+      "y": 0.5,
+      "rotDeg": 0
+    },
+    {
+      "id": "w_s_0",
+      "atomId": "wall.m25.seg_680",
+      "x": 4.4,
+      "y": 12.5,
+      "rotDeg": 0
+    },
+    {
+      "id": "door_s_1",
+      "atomId": "device.m25.fairy_cottage_door",
+      "x": 9.0,
+      "y": 12.5,
+      "rotDeg": 0
+    },
+    {
+      "id": "w_s_2",
+      "atomId": "wall.m25.seg_680",
+      "x": 13.6,
+      "y": 12.5,
+      "rotDeg": 0
+    },
+    {
+      "id": "w_w_0",
+      "atomId": "wall.m25.seg_1100",
+      "x": 0.5,
+      "y": 6.5,
+      "rotDeg": 90
+    },
+    {
+      "id": "w_e_0",
+      "atomId": "wall.m25.seg_1100",
+      "x": 17.5,
+      "y": 6.5,
+      "rotDeg": 90
+    }
+  ],
+  "interiorZone": {
+    "id": "inside",
+    "shape": "rect",
+    "x": 1.0,
+    "y": 1.0,
+    "w": 16.0,
+    "h": 11.0,
+    "tags": [
+      "indoor_shelter",
+      "full_lit_interior"
+    ]
+  }
+}

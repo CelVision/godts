@@ -1,0 +1,30 @@
+{
+  "atomId": "wall.m00.diag_monolith_barrier",
+  "name": "斜角黑曜石防爆护盾(6.4x2.0m)",
+  "category": "wall",
+  "worldW": 6.4,
+  "worldH": 2.0,
+  "visual": {
+    "asset": "/assets/walls/wall_m00_diag_monolith_barrier.png",
+    "layer": "L2",
+    "pxPerM": 64
+  },
+  "physics": {
+    "shape": "rect",
+    "heightClass": "high",
+    "blocksMove": true,
+    "blocksBullets": true,
+    "blocksBlast": true,
+    "w": 6.2,
+    "h": 1.8
+  },
+  "lighting": {
+    "blocksVision": true,
+    "castsShadow": true,
+    "opacity": 1.0
+  },
+  "zones": [
+    "no_loot_spawn",
+    "no_trap_spawn"
+  ]
+}

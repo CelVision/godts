@@ -1,0 +1,30 @@
+{
+  "atomId": "wall.m02.seg_1280",
+  "name": "m02墙段(12.80m)",
+  "category": "wall",
+  "worldW": 12.8,
+  "worldH": 1.2,
+  "visual": {
+    "asset": "/assets/walls/wall_m02_school_concrete.png",
+    "layer": "L2",
+    "pxPerM": 64
+  },
+  "physics": {
+    "shape": "rect",
+    "heightClass": "high",
+    "blocksMove": true,
+    "blocksBullets": true,
+    "blocksBlast": true,
+    "w": 12.8,
+    "h": 1.2
+  },
+  "lighting": {
+    "blocksVision": true,
+    "castsShadow": true,
+    "opacity": 1.0
+  },
+  "zones": [
+    "no_loot_spawn",
+    "no_trap_spawn"
+  ]
+}

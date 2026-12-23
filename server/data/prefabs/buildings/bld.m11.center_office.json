@@ -1,0 +1,15 @@
+{
+  "buildingId": "bld.m11.center_office",
+  "name": "中央校长室",
+  "worldW": 32.6,
+  "worldH": 30.0,
+  "rooms": [
+    {
+      "id": "main",
+      "roomId": "room.m11.center_office_main",
+      "x": 0.0,
+      "y": 0.0,
+      "rotDeg": 0
+    }
+  ]
+}

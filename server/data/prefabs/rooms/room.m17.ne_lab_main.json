@@ -1,0 +1,101 @@
+{
+  "roomId": "room.m17.ne_lab_main",
+  "name": "超能力实验室主室",
+  "gridW": 29.0,
+  "gridH": 27.0,
+  "parts": [
+    {
+      "id": "w_00",
+      "atomId": "wall.m17.seg_2760",
+      "x": 14.5,
+      "y": 0.7,
+      "rotDeg": 0.0
+    },
+    {
+      "id": "w_01",
+      "atomId": "wall.m17.seg_2560",
+      "x": 28.3,
+      "y": 13.5,
+      "rotDeg": 90.0
+    },
+    {
+      "id": "w_02",
+      "atomId": "wall.m17.seg_776",
+      "x": 24.42,
+      "y": 26.3,
+      "rotDeg": 180.0
+    },
+    {
+      "id": "w_03",
+      "atomId": "wall.m17.seg_704",
+      "x": 13.82,
+      "y": 26.3,
+      "rotDeg": 180.0
+    },
+    {
+      "id": "w_04",
+      "atomId": "wall.m17.seg_1358",
+      "x": 5.5,
+      "y": 21.5,
+      "rotDeg": -135.0
+    },
+    {
+      "id": "w_05",
+      "atomId": "wall.m17.seg_640",
+      "x": 0.7,
+      "y": 13.5,
+      "rotDeg": -90.0
+    },
+    {
+      "id": "w_06",
+      "atomId": "wall.m17.seg_640",
+      "x": 0.7,
+      "y": 3.9,
+      "rotDeg": -90.0
+    },
+    {
+      "id": "door_s",
+      "atomId": "device.m17.academy_door",
+      "x": 18.94,
+      "y": 26.3,
+      "rotDeg": 180.0
+    },
+    {
+      "id": "door_w",
+      "atomId": "device.m17.academy_door",
+      "x": 0.7,
+      "y": 8.7,
+      "rotDeg": -90.0
+    }
+  ],
+  "interiorZone": {
+    "id": "inside",
+    "shape": "polygon",
+    "points": [
+      {
+        "x": 0.7,
+        "y": 0.7
+      },
+      {
+        "x": 28.3,
+        "y": 0.7
+      },
+      {
+        "x": 28.3,
+        "y": 26.3
+      },
+      {
+        "x": 10.3,
+        "y": 26.3
+      },
+      {
+        "x": 0.7,
+        "y": 16.7
+      }
+    ],
+    "tags": [
+      "indoor_shelter",
+      "full_lit_interior"
+    ]
+  }
+}

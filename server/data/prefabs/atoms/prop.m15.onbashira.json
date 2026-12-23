@@ -1,0 +1,25 @@
+{
+  "atomId": "prop.m15.onbashira",
+  "name": "御柱巨木",
+  "category": "cover",
+  "worldW": 4.4,
+  "worldH": 4.4,
+  "visual": {
+    "asset": "/assets/props/prop_m15_onbashira_pillar.png",
+    "layer": "L2",
+    "pxPerM": 64
+  },
+  "physics": {
+    "shape": "rect",
+    "heightClass": "high",
+    "blocksMove": true,
+    "blocksBullets": true,
+    "blocksBlast": true,
+    "w": 2.8,
+    "h": 2.8
+  },
+  "lighting": {
+    "blocksVision": true,
+    "castsShadow": true
+  }
+}

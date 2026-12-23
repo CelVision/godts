@@ -1,0 +1,10 @@
+{
+  "setpieceId": "shrine_lantern_pair",
+  "name": "神社石灯笼对",
+  "width": 8,
+  "height": 2,
+  "obstacles": [
+    { "id": "lan_w", "kind": "pillar", "style": "stone", "x": 0, "y": 0, "w": 1.6, "h": 1.6 },
+    { "id": "lan_e", "kind": "pillar", "style": "stone", "x": 6.4, "y": 0, "w": 1.6, "h": 1.6 }
+  ]
+}

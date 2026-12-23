@@ -1,0 +1,15 @@
+{
+  "buildingId": "bld.m16.se_cabin",
+  "name": "护林员木屋(东南)",
+  "worldW": 19.0,
+  "worldH": 14.0,
+  "rooms": [
+    {
+      "id": "main",
+      "roomId": "room.m16.se_cabin_main",
+      "x": 0.0,
+      "y": 0.0,
+      "rotDeg": 0
+    }
+  ]
+}

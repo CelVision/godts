@@ -1,0 +1,15 @@
+{
+  "buildingId": "bld.m17.sw_office",
+  "name": "学园保安室",
+  "worldW": 25.0,
+  "worldH": 14.5,
+  "rooms": [
+    {
+      "id": "main",
+      "roomId": "room.m17.sw_office_main",
+      "x": 0.0,
+      "y": 0.0,
+      "rotDeg": 0
+    }
+  ]
+}

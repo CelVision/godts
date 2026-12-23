@@ -1,0 +1,15 @@
+{
+  "buildingId": "bld.m20.nw_shed",
+  "name": "古河侧屋",
+  "worldW": 13.0,
+  "worldH": 21.0,
+  "rooms": [
+    {
+      "id": "main",
+      "roomId": "room.m20.nw_shed_main",
+      "x": 0.0,
+      "y": 0.0,
+      "rotDeg": 0
+    }
+  ]
+}

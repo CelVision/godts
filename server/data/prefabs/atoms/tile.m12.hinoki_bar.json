@@ -1,0 +1,19 @@
+{
+  "atomId": "tile.m12.hinoki_bar",
+  "name": "酒吧木地板",
+  "category": "tile",
+  "worldW": 17.6,
+  "worldH": 13.1,
+  "visual": {
+    "asset": "/assets/tiles/floor_m08_shrine_hinoki.png",
+    "layer": "L0",
+    "pxPerM": 32
+  },
+  "physics": {
+    "shape": "none"
+  },
+  "lighting": {
+    "blocksVision": false,
+    "castsShadow": false
+  }
+}

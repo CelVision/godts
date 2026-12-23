@@ -1,0 +1,19 @@
+{
+  "atomId": "prop.m34.veil",
+  "name": "星辉火幕",
+  "category": "cover",
+  "worldW": 9.6,
+  "worldH": 7.6,
+  "visual": {
+    "asset": "/assets/props/prop_m34_astral_flame_veil.png",
+    "layer": "L3",
+    "pxPerM": 64
+  },
+  "physics": {
+    "shape": "none"
+  },
+  "lighting": {
+    "blocksVision": false,
+    "castsShadow": false
+  }
+}

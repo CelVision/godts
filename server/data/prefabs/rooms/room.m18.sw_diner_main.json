@@ -1,0 +1,164 @@
+{
+  "roomId": "room.m18.sw_diner_main",
+  "name": "牛奶食堂与茶屋主室",
+  "gridW": 31.0,
+  "gridH": 20.0,
+  "parts": [
+    {
+      "id": "cv_00",
+      "atomId": "wall.m18.corner_130",
+      "x": 0.7,
+      "y": 0.7,
+      "rotDeg": 0
+    },
+    {
+      "id": "cv_01",
+      "atomId": "wall.m18.corner_130",
+      "x": 21.0,
+      "y": 0.7,
+      "rotDeg": 0
+    },
+    {
+      "id": "cv_02",
+      "atomId": "wall.m18.corner_130",
+      "x": 30.3,
+      "y": 10.0,
+      "rotDeg": 0
+    },
+    {
+      "id": "cv_03",
+      "atomId": "wall.m18.corner_130",
+      "x": 30.3,
+      "y": 19.3,
+      "rotDeg": 0
+    },
+    {
+      "id": "cv_04",
+      "atomId": "wall.m18.corner_130",
+      "x": 0.7,
+      "y": 19.3,
+      "rotDeg": 0
+    },
+    {
+      "id": "w_00",
+      "atomId": "wall.m18.seg_1443",
+      "x": 7.917,
+      "y": 0.7,
+      "rotDeg": 0.0
+    },
+    {
+      "id": "w_01",
+      "atomId": "wall.m18.seg_307",
+      "x": 19.467,
+      "y": 0.7,
+      "rotDeg": 0.0
+    },
+    {
+      "id": "w_02",
+      "atomId": "wall.m18.seg_1315",
+      "x": 25.65,
+      "y": 5.35,
+      "rotDeg": 45.0
+    },
+    {
+      "id": "w_03",
+      "atomId": "wall.m18.seg_930",
+      "x": 30.3,
+      "y": 14.65,
+      "rotDeg": 90.0
+    },
+    {
+      "id": "w_04",
+      "atomId": "wall.m18.seg_886",
+      "x": 25.87,
+      "y": 19.3,
+      "rotDeg": 180.0
+    },
+    {
+      "id": "w_05",
+      "atomId": "wall.m18.seg_950",
+      "x": 13.691,
+      "y": 19.3,
+      "rotDeg": 180.0
+    },
+    {
+      "id": "w_06",
+      "atomId": "wall.m18.seg_524",
+      "x": 3.321,
+      "y": 19.3,
+      "rotDeg": 180.0
+    },
+    {
+      "id": "w_07",
+      "atomId": "wall.m18.seg_1860",
+      "x": 0.7,
+      "y": 10.0,
+      "rotDeg": -90.0
+    },
+    {
+      "id": "w_08",
+      "atomId": "wall.m18.seg_1189",
+      "x": 12.0,
+      "y": 6.646,
+      "rotDeg": 90.0
+    },
+    {
+      "id": "w_09",
+      "atomId": "wall.m18.seg_371",
+      "x": 12.0,
+      "y": 17.446,
+      "rotDeg": 90.0
+    },
+    {
+      "id": "door_n",
+      "atomId": "device.m18.showa_door",
+      "x": 16.534,
+      "y": 0.7,
+      "rotDeg": 0.0
+    },
+    {
+      "id": "door_s_e",
+      "atomId": "device.m18.showa_door",
+      "x": 19.94,
+      "y": 19.3,
+      "rotDeg": 180.0
+    },
+    {
+      "id": "door_s_w",
+      "atomId": "device.m18.showa_door",
+      "x": 7.441,
+      "y": 19.3,
+      "rotDeg": 180.0
+    }
+  ],
+  "interiorZone": {
+    "id": "inside",
+    "shape": "polygon",
+    "points": [
+      {
+        "x": 0.7,
+        "y": 0.7
+      },
+      {
+        "x": 21.0,
+        "y": 0.7
+      },
+      {
+        "x": 30.3,
+        "y": 10.0
+      },
+      {
+        "x": 30.3,
+        "y": 19.3
+      },
+      {
+        "x": 0.7,
+        "y": 19.3
+      }
+    ],
+    "tags": [
+      "indoor_shelter",
+      "full_lit_interior"
+    ]
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "atomId": "tile.m26.crater",
+  "name": "远古决战巨坑",
+  "category": "tile",
+  "worldW": 30.0,
+  "worldH": 30.0,
+  "visual": {
+    "asset": "/assets/tiles/landmark_m26_ancient_clash_crater.png",
+    "layer": "L0",
+    "pxPerM": 32
+  },
+  "physics": {
+    "shape": "none"
+  },
+  "lighting": {
+    "blocksVision": false,
+    "castsShadow": false
+  }
+}

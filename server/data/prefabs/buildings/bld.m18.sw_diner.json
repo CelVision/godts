@@ -1,0 +1,16 @@
+{
+  "buildingId": "bld.m18.sw_diner",
+  "name": "牛奶食堂与茶屋",
+  "worldW": 31.0,
+  "worldH": 20.0,
+  "rooms": [
+    {
+      "id": "main",
+      "roomId": "room.m18.sw_diner_main",
+      "x": 0.0,
+      "y": 0.0,
+      "rotDeg": 0
+    }
+  ],
+  "notes": "A1 skin未过门禁(iou=0.804)，回退L1模块化墙"
+}

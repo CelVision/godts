@@ -1,0 +1,81 @@
+{
+  "roomId": "room.m32.cell_nesw_main",
+  "name": "SCP收容舱(NE/SW)主室",
+  "gridW": 34.3,
+  "gridH": 34.3,
+  "parts": [
+    {
+      "id": "w_00",
+      "atomId": "wall.m32.seg_3200x230",
+      "x": 17.15,
+      "y": 1.15,
+      "rotDeg": 0.0
+    },
+    {
+      "id": "w_01",
+      "atomId": "wall.m32.seg_3200x230",
+      "x": 33.15,
+      "y": 17.15,
+      "rotDeg": 90.0
+    },
+    {
+      "id": "w_02",
+      "atomId": "wall.m32.seg_2645x230",
+      "x": 19.925,
+      "y": 33.15,
+      "rotDeg": 180.0
+    },
+    {
+      "id": "w_03",
+      "atomId": "wall.m32.seg_785x230",
+      "x": 3.925,
+      "y": 30.375,
+      "rotDeg": -135.0
+    },
+    {
+      "id": "w_04",
+      "atomId": "wall.m32.seg_420x230",
+      "x": 1.15,
+      "y": 25.5,
+      "rotDeg": -90.0
+    },
+    {
+      "id": "w_05",
+      "atomId": "wall.m32.seg_1375x230",
+      "x": 1.15,
+      "y": 8.025,
+      "rotDeg": -90.0
+    }
+  ],
+  "interiorZone": {
+    "id": "inside",
+    "shape": "polygon",
+    "points": [
+      {
+        "x": 1.15,
+        "y": 1.15
+      },
+      {
+        "x": 33.15,
+        "y": 1.15
+      },
+      {
+        "x": 33.15,
+        "y": 33.15
+      },
+      {
+        "x": 6.7,
+        "y": 33.15
+      },
+      {
+        "x": 1.15,
+        "y": 27.6
+      }
+    ],
+    "tags": [
+      "no_trap_spawn",
+      "no_player_tp",
+      "indoor_shelter"
+    ]
+  }
+}

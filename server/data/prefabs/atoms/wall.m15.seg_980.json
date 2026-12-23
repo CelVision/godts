@@ -1,0 +1,30 @@
+{
+  "atomId": "wall.m15.seg_980",
+  "name": "m15墙段(9.80m)",
+  "category": "wall",
+  "worldW": 9.8,
+  "worldH": 1.1,
+  "visual": {
+    "asset": "/assets/walls/wall_m15_moriya_timber_wall.png",
+    "layer": "L2",
+    "pxPerM": 64
+  },
+  "physics": {
+    "shape": "rect",
+    "heightClass": "high",
+    "blocksMove": true,
+    "blocksBullets": true,
+    "blocksBlast": true,
+    "w": 9.8,
+    "h": 1.1
+  },
+  "lighting": {
+    "blocksVision": true,
+    "castsShadow": true,
+    "opacity": 1.0
+  },
+  "zones": [
+    "no_loot_spawn",
+    "no_trap_spawn"
+  ]
+}

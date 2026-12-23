@@ -1,0 +1,25 @@
+{
+  "atomId": "prop.m09.fence",
+  "name": "锈蚀墓园铁栅",
+  "category": "wall",
+  "worldW": 8.4,
+  "worldH": 1.1,
+  "visual": {
+    "asset": "/assets/walls/wall_m09_iron_fence_ruin.png",
+    "layer": "L2",
+    "pxPerM": 64
+  },
+  "physics": {
+    "shape": "rect",
+    "heightClass": "low",
+    "blocksMove": true,
+    "blocksBullets": false,
+    "blocksBlast": false,
+    "w": 6.72,
+    "h": 0.88
+  },
+  "lighting": {
+    "blocksVision": false,
+    "castsShadow": false
+  }
+}

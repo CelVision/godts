@@ -1,0 +1,15 @@
+{
+  "buildingId": "bld.m11.sw_classroom",
+  "name": "西南战术教室",
+  "worldW": 37.6,
+  "worldH": 25.4,
+  "rooms": [
+    {
+      "id": "main",
+      "roomId": "room.m11.sw_classroom_main",
+      "x": 0.0,
+      "y": 0.0,
+      "rotDeg": 0
+    }
+  ]
+}

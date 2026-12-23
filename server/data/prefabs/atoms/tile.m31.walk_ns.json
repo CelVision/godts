@@ -1,0 +1,19 @@
+{
+  "atomId": "tile.m31.walk_ns",
+  "name": "南北干道",
+  "category": "tile",
+  "worldW": 8.8,
+  "worldH": 90.0,
+  "visual": {
+    "asset": "/assets/tiles/floor_m31_walk_ns.png",
+    "layer": "L0",
+    "pxPerM": 32
+  },
+  "physics": {
+    "shape": "none"
+  },
+  "lighting": {
+    "blocksVision": false,
+    "castsShadow": false
+  }
+}

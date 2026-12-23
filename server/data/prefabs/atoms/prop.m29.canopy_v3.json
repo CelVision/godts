@@ -1,0 +1,19 @@
+{
+  "atomId": "prop.m29.canopy_v3",
+  "name": "风祭森林冠3",
+  "category": "tree",
+  "worldW": 9.2,
+  "worldH": 9.2,
+  "visual": {
+    "asset": "/assets/props/scenery_m29_forest_canopy_v3.png",
+    "layer": "L4",
+    "pxPerM": 64
+  },
+  "physics": {
+    "shape": "none"
+  },
+  "lighting": {
+    "blocksVision": false,
+    "castsShadow": false
+  }
+}

@@ -1,0 +1,25 @@
+{
+  "atomId": "prop.m27.projector",
+  "name": "耶拿天象仪",
+  "category": "cover",
+  "worldW": 9.6,
+  "worldH": 9.6,
+  "visual": {
+    "asset": "/assets/devices/landmark_m27_jena_projector.png",
+    "layer": "L2",
+    "pxPerM": 64
+  },
+  "physics": {
+    "shape": "rect",
+    "heightClass": "high",
+    "blocksMove": true,
+    "blocksBullets": true,
+    "blocksBlast": true,
+    "w": 5.6,
+    "h": 5.6
+  },
+  "lighting": {
+    "blocksVision": true,
+    "castsShadow": true
+  }
+}

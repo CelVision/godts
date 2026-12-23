@@ -1,0 +1,19 @@
+{
+  "atomId": "prop.m12.rowboat",
+  "name": "系泊木舟",
+  "category": "cover",
+  "worldW": 6.4,
+  "worldH": 9.8,
+  "visual": {
+    "asset": "/assets/props/prop_m12_wooden_rowboat_decor.png",
+    "layer": "L2",
+    "pxPerM": 64
+  },
+  "physics": {
+    "shape": "none"
+  },
+  "lighting": {
+    "blocksVision": false,
+    "castsShadow": false
+  }
+}

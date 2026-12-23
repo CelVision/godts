@@ -1,0 +1,438 @@
+{
+  "templateId": "m05_command",
+  "slotId": 5,
+  "items": [
+    {
+      "url": "/assets/devices/landmark_m05_tactical_holo_ring.png",
+      "layer": "floor",
+      "cx": 45.0,
+      "cy": 45.0,
+      "w": 22.0,
+      "h": 22.0,
+      "rotDeg": 0.0
+    },
+    {
+      "url": "/assets/walls/wall_m05_command_bulkhead.png",
+      "layer": "prop",
+      "cx": 39.9,
+      "cy": 24.8,
+      "w": 6.6,
+      "h": 1.6,
+      "rotDeg": 0.0
+    },
+    {
+      "url": "/assets/walls/wall_m05_command_bulkhead.png",
+      "layer": "prop",
+      "cx": 50.1,
+      "cy": 24.8,
+      "w": 6.6,
+      "h": 1.6,
+      "rotDeg": 0.0
+    },
+    {
+      "url": "/assets/walls/wall_m05_command_bulkhead.png",
+      "layer": "prop",
+      "cx": 55.714,
+      "cy": 27.114,
+      "w": 6.544,
+      "h": 1.6,
+      "rotDeg": 45.0
+    },
+    {
+      "url": "/assets/walls/wall_m05_command_bulkhead.png",
+      "layer": "prop",
+      "cx": 62.886,
+      "cy": 34.286,
+      "w": 6.544,
+      "h": 1.6,
+      "rotDeg": 45.0
+    },
+    {
+      "url": "/assets/walls/wall_m05_command_bulkhead.png",
+      "layer": "prop",
+      "cx": 65.2,
+      "cy": 39.9,
+      "w": 6.6,
+      "h": 1.6,
+      "rotDeg": 90.0
+    },
+    {
+      "url": "/assets/walls/wall_m05_command_bulkhead.png",
+      "layer": "prop",
+      "cx": 65.2,
+      "cy": 50.1,
+      "w": 6.6,
+      "h": 1.6,
+      "rotDeg": 90.0
+    },
+    {
+      "url": "/assets/walls/wall_m05_command_bulkhead.png",
+      "layer": "prop",
+      "cx": 62.886,
+      "cy": 55.714,
+      "w": 6.544,
+      "h": 1.6,
+      "rotDeg": 135.0
+    },
+    {
+      "url": "/assets/walls/wall_m05_command_bulkhead.png",
+      "layer": "prop",
+      "cx": 55.714,
+      "cy": 62.886,
+      "w": 6.544,
+      "h": 1.6,
+      "rotDeg": 135.0
+    },
+    {
+      "url": "/assets/walls/wall_m05_command_bulkhead.png",
+      "layer": "prop",
+      "cx": 50.1,
+      "cy": 65.2,
+      "w": 6.6,
+      "h": 1.6,
+      "rotDeg": 180.0
+    },
+    {
+      "url": "/assets/walls/wall_m05_command_bulkhead.png",
+      "layer": "prop",
+      "cx": 39.9,
+      "cy": 65.2,
+      "w": 6.6,
+      "h": 1.6,
+      "rotDeg": 180.0
+    },
+    {
+      "url": "/assets/walls/wall_m05_command_bulkhead.png",
+      "layer": "prop",
+      "cx": 34.286,
+      "cy": 62.886,
+      "w": 6.544,
+      "h": 1.6,
+      "rotDeg": 225.0
+    },
+    {
+      "url": "/assets/walls/wall_m05_command_bulkhead.png",
+      "layer": "prop",
+      "cx": 27.114,
+      "cy": 55.714,
+      "w": 6.544,
+      "h": 1.6,
+      "rotDeg": 225.0
+    },
+    {
+      "url": "/assets/walls/wall_m05_command_bulkhead.png",
+      "layer": "prop",
+      "cx": 24.8,
+      "cy": 50.1,
+      "w": 6.6,
+      "h": 1.6,
+      "rotDeg": 270.0
+    },
+    {
+      "url": "/assets/walls/wall_m05_command_bulkhead.png",
+      "layer": "prop",
+      "cx": 24.8,
+      "cy": 39.9,
+      "w": 6.6,
+      "h": 1.6,
+      "rotDeg": 270.0
+    },
+    {
+      "url": "/assets/walls/wall_m05_command_bulkhead.png",
+      "layer": "prop",
+      "cx": 27.114,
+      "cy": 34.286,
+      "w": 6.544,
+      "h": 1.6,
+      "rotDeg": 315.0
+    },
+    {
+      "url": "/assets/walls/wall_m05_command_bulkhead.png",
+      "layer": "prop",
+      "cx": 34.286,
+      "cy": 27.114,
+      "w": 6.544,
+      "h": 1.6,
+      "rotDeg": 315.0
+    },
+    {
+      "url": "/assets/devices/prop_m05_blast_door_closed.png",
+      "layer": "door",
+      "cx": 45.0,
+      "cy": 24.8,
+      "w": 3.4,
+      "h": 1.4,
+      "rotDeg": 0.0
+    },
+    {
+      "url": "/assets/devices/prop_m05_blast_door_closed.png",
+      "layer": "door",
+      "cx": 59.3,
+      "cy": 30.7,
+      "w": 3.4,
+      "h": 1.4,
+      "rotDeg": 45.0
+    },
+    {
+      "url": "/assets/devices/prop_m05_blast_door_closed.png",
+      "layer": "door",
+      "cx": 65.2,
+      "cy": 45.0,
+      "w": 3.4,
+      "h": 1.4,
+      "rotDeg": 90.0
+    },
+    {
+      "url": "/assets/devices/prop_m05_blast_door_closed.png",
+      "layer": "door",
+      "cx": 59.3,
+      "cy": 59.3,
+      "w": 3.4,
+      "h": 1.4,
+      "rotDeg": 135.0
+    },
+    {
+      "url": "/assets/devices/prop_m05_blast_door_closed.png",
+      "layer": "door",
+      "cx": 45.0,
+      "cy": 65.2,
+      "w": 3.4,
+      "h": 1.4,
+      "rotDeg": 180.0
+    },
+    {
+      "url": "/assets/devices/prop_m05_blast_door_closed.png",
+      "layer": "door",
+      "cx": 30.7,
+      "cy": 59.3,
+      "w": 3.4,
+      "h": 1.4,
+      "rotDeg": 225.0
+    },
+    {
+      "url": "/assets/devices/prop_m05_blast_door_closed.png",
+      "layer": "door",
+      "cx": 24.8,
+      "cy": 45.0,
+      "w": 3.4,
+      "h": 1.4,
+      "rotDeg": 270.0
+    },
+    {
+      "url": "/assets/devices/prop_m05_blast_door_closed.png",
+      "layer": "door",
+      "cx": 30.7,
+      "cy": 30.7,
+      "w": 3.4,
+      "h": 1.4,
+      "rotDeg": 315.0
+    },
+    {
+      "url": "/assets/building_skins/bld_m05_corner_darkroom.png",
+      "layer": "prop",
+      "cx": 13.0,
+      "cy": 13.0,
+      "w": 22.0,
+      "h": 22.0,
+      "rotDeg": 0.0
+    },
+    {
+      "url": "/assets/devices/prop_m05_blast_door_closed.png",
+      "layer": "door",
+      "cx": 23.2,
+      "cy": 9.84,
+      "w": 3.4,
+      "h": 1.4,
+      "rotDeg": 90.0
+    },
+    {
+      "url": "/assets/devices/prop_m05_blast_door_closed.png",
+      "layer": "door",
+      "cx": 19.4,
+      "cy": 19.4,
+      "w": 3.4,
+      "h": 1.4,
+      "rotDeg": 135.0
+    },
+    {
+      "url": "/assets/devices/prop_m05_blast_door_closed.png",
+      "layer": "door",
+      "cx": 9.84,
+      "cy": 23.2,
+      "w": 3.4,
+      "h": 1.4,
+      "rotDeg": 180.0
+    },
+    {
+      "url": "/assets/building_skins/bld_m05_corner_darkroom.png",
+      "layer": "prop",
+      "cx": 77.0,
+      "cy": 13.0,
+      "w": 22.0,
+      "h": 22.0,
+      "rotDeg": 90.0
+    },
+    {
+      "url": "/assets/devices/prop_m05_blast_door_closed.png",
+      "layer": "door",
+      "cx": 80.16,
+      "cy": 23.2,
+      "w": 3.4,
+      "h": 1.4,
+      "rotDeg": 180.0
+    },
+    {
+      "url": "/assets/devices/prop_m05_blast_door_closed.png",
+      "layer": "door",
+      "cx": 70.6,
+      "cy": 19.4,
+      "w": 3.4,
+      "h": 1.4,
+      "rotDeg": 225.0
+    },
+    {
+      "url": "/assets/devices/prop_m05_blast_door_closed.png",
+      "layer": "door",
+      "cx": 66.8,
+      "cy": 9.84,
+      "w": 3.4,
+      "h": 1.4,
+      "rotDeg": 270.0
+    },
+    {
+      "url": "/assets/building_skins/bld_m05_corner_darkroom.png",
+      "layer": "prop",
+      "cx": 77.0,
+      "cy": 77.0,
+      "w": 22.0,
+      "h": 22.0,
+      "rotDeg": 180.0
+    },
+    {
+      "url": "/assets/devices/prop_m05_blast_door_closed.png",
+      "layer": "door",
+      "cx": 66.8,
+      "cy": 80.16,
+      "w": 3.4,
+      "h": 1.4,
+      "rotDeg": 270.0
+    },
+    {
+      "url": "/assets/devices/prop_m05_blast_door_closed.png",
+      "layer": "door",
+      "cx": 70.6,
+      "cy": 70.6,
+      "w": 3.4,
+      "h": 1.4,
+      "rotDeg": 315.0
+    },
+    {
+      "url": "/assets/devices/prop_m05_blast_door_closed.png",
+      "layer": "door",
+      "cx": 80.16,
+      "cy": 66.8,
+      "w": 3.4,
+      "h": 1.4,
+      "rotDeg": 0.0
+    },
+    {
+      "url": "/assets/building_skins/bld_m05_corner_darkroom.png",
+      "layer": "prop",
+      "cx": 13.0,
+      "cy": 77.0,
+      "w": 22.0,
+      "h": 22.0,
+      "rotDeg": 270.0
+    },
+    {
+      "url": "/assets/devices/prop_m05_blast_door_closed.png",
+      "layer": "door",
+      "cx": 9.84,
+      "cy": 66.8,
+      "w": 3.4,
+      "h": 1.4,
+      "rotDeg": 0.0
+    },
+    {
+      "url": "/assets/devices/prop_m05_blast_door_closed.png",
+      "layer": "door",
+      "cx": 19.4,
+      "cy": 70.6,
+      "w": 3.4,
+      "h": 1.4,
+      "rotDeg": 45.0
+    },
+    {
+      "url": "/assets/devices/prop_m05_blast_door_closed.png",
+      "layer": "door",
+      "cx": 23.2,
+      "cy": 80.16,
+      "w": 3.4,
+      "h": 1.4,
+      "rotDeg": 90.0
+    },
+    {
+      "url": "/assets/devices/landmark_m05_cipher_safe.png",
+      "layer": "prop",
+      "cx": 75.5,
+      "cy": 11.5,
+      "w": 4.8,
+      "h": 4.8,
+      "rotDeg": 0.0
+    },
+    {
+      "url": "/assets/devices/prop_m05_defense_turret_node.png",
+      "layer": "prop",
+      "cx": 34.0,
+      "cy": 45.0,
+      "w": 2.8,
+      "h": 2.8,
+      "rotDeg": 0.0
+    },
+    {
+      "url": "/assets/devices/prop_m05_defense_turret_node.png",
+      "layer": "prop",
+      "cx": 56.0,
+      "cy": 45.0,
+      "w": 2.8,
+      "h": 2.8,
+      "rotDeg": 0.0
+    },
+    {
+      "url": "/assets/props/prop_m05_server_cover.png",
+      "layer": "prop",
+      "cx": 16.0,
+      "cy": 7.5,
+      "w": 3.8,
+      "h": 2.2,
+      "rotDeg": 0.0
+    },
+    {
+      "url": "/assets/props/prop_m05_server_cover.png",
+      "layer": "prop",
+      "cx": 16.0,
+      "cy": 82.5,
+      "w": 3.8,
+      "h": 2.2,
+      "rotDeg": 0.0
+    },
+    {
+      "url": "/assets/props/prop_m05_server_cover.png",
+      "layer": "prop",
+      "cx": 74.0,
+      "cy": 7.5,
+      "w": 3.8,
+      "h": 2.2,
+      "rotDeg": 0.0
+    },
+    {
+      "url": "/assets/props/prop_m05_server_cover.png",
+      "layer": "prop",
+      "cx": 74.0,
+      "cy": 82.5,
+      "w": 3.8,
+      "h": 2.2,
+      "rotDeg": 0.0
+    }
+  ]
+}

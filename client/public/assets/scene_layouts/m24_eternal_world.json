@@ -1,0 +1,258 @@
+{
+  "templateId": "m24_eternal_world",
+  "slotId": 24,
+  "items": [
+    {
+      "url": "/assets/tiles/scenery_m24_center_ripple_decal.png",
+      "layer": "floor",
+      "cx": 45.0,
+      "cy": 45.0,
+      "w": 34.0,
+      "h": 34.0,
+      "rotDeg": 0.0
+    },
+    {
+      "url": "/assets/tiles/scenery_m24_star_rune_ring.png",
+      "layer": "floor",
+      "cx": 45.0,
+      "cy": 45.0,
+      "w": 24.0,
+      "h": 24.0,
+      "rotDeg": 0.0
+    },
+    {
+      "url": "/assets/tiles/prop_m24_star_ripple_decal.png",
+      "layer": "floor",
+      "cx": 16.0,
+      "cy": 14.0,
+      "w": 12.0,
+      "h": 12.0,
+      "rotDeg": 0.0
+    },
+    {
+      "url": "/assets/tiles/prop_m24_star_ripple_decal.png",
+      "layer": "floor",
+      "cx": 46.5,
+      "cy": 11.5,
+      "w": 12.0,
+      "h": 12.0,
+      "rotDeg": 0.0
+    },
+    {
+      "url": "/assets/tiles/prop_m24_star_ripple_decal.png",
+      "layer": "floor",
+      "cx": 68.5,
+      "cy": 41.5,
+      "w": 12.0,
+      "h": 12.0,
+      "rotDeg": 0.0
+    },
+    {
+      "url": "/assets/tiles/prop_m24_star_ripple_decal.png",
+      "layer": "floor",
+      "cx": 20.5,
+      "cy": 62.0,
+      "w": 12.0,
+      "h": 12.0,
+      "rotDeg": 0.0
+    },
+    {
+      "url": "/assets/tiles/prop_m24_star_ripple_decal.png",
+      "layer": "floor",
+      "cx": 48.0,
+      "cy": 78.5,
+      "w": 12.0,
+      "h": 12.0,
+      "rotDeg": 0.0
+    },
+    {
+      "url": "/assets/tiles/prop_m24_star_ripple_decal.png",
+      "layer": "floor",
+      "cx": 66.5,
+      "cy": 76.0,
+      "w": 12.0,
+      "h": 12.0,
+      "rotDeg": 0.0
+    },
+    {
+      "url": "/assets/tiles/prop_m24_mirror_slab_island.png",
+      "layer": "floor",
+      "cx": 22.5,
+      "cy": 21.5,
+      "w": 11.8,
+      "h": 8.2,
+      "rotDeg": 0.0
+    },
+    {
+      "url": "/assets/tiles/prop_m24_mirror_slab_island.png",
+      "layer": "floor",
+      "cx": 38.0,
+      "cy": 8.5,
+      "w": 11.8,
+      "h": 8.2,
+      "rotDeg": 12.0
+    },
+    {
+      "url": "/assets/tiles/prop_m24_mirror_slab_island.png",
+      "layer": "floor",
+      "cx": 12.5,
+      "cy": 28.0,
+      "w": 11.8,
+      "h": 8.2,
+      "rotDeg": 342.0
+    },
+    {
+      "url": "/assets/tiles/prop_m24_mirror_slab_island.png",
+      "layer": "floor",
+      "cx": 74.5,
+      "cy": 54.0,
+      "w": 11.8,
+      "h": 8.2,
+      "rotDeg": 16.0
+    },
+    {
+      "url": "/assets/tiles/prop_m24_mirror_slab_island.png",
+      "layer": "floor",
+      "cx": 48.0,
+      "cy": 78.5,
+      "w": 11.8,
+      "h": 8.2,
+      "rotDeg": 352.0
+    },
+    {
+      "url": "/assets/tiles/prop_m24_mirror_slab_island.png",
+      "layer": "floor",
+      "cx": 69.0,
+      "cy": 67.5,
+      "w": 11.8,
+      "h": 8.2,
+      "rotDeg": 22.0
+    },
+    {
+      "url": "/assets/props/landmark_m24_eternal_memory_desk.png",
+      "layer": "prop",
+      "cx": 69.0,
+      "cy": 21.5,
+      "w": 22.0,
+      "h": 14.8,
+      "rotDeg": 0.0
+    },
+    {
+      "url": "/assets/props/landmark_m24_eternal_gate_ring.png",
+      "layer": "prop",
+      "cx": 20.5,
+      "cy": 62.0,
+      "w": 21.0,
+      "h": 19.4,
+      "rotDeg": 0.0
+    },
+    {
+      "url": "/assets/props/prop_m24_floating_window_frame.png",
+      "layer": "prop",
+      "cx": 12.0,
+      "cy": 38.5,
+      "w": 7.8,
+      "h": 10.0,
+      "rotDeg": 348.0
+    },
+    {
+      "url": "/assets/props/prop_m24_floating_window_frame.png",
+      "layer": "prop",
+      "cx": 80.5,
+      "cy": 40.5,
+      "w": 7.8,
+      "h": 10.0,
+      "rotDeg": 10.0
+    },
+    {
+      "url": "/assets/props/prop_m24_floating_window_frame.png",
+      "layer": "prop",
+      "cx": 75.0,
+      "cy": 72.0,
+      "w": 7.8,
+      "h": 10.0,
+      "rotDeg": 352.0
+    },
+    {
+      "url": "/assets/props/prop_m24_floating_doorframe_cover.png",
+      "layer": "prop",
+      "cx": 32.5,
+      "cy": 72.5,
+      "w": 6.2,
+      "h": 7.8,
+      "rotDeg": 15.0
+    },
+    {
+      "url": "/assets/props/prop_m24_memory_shard_cover.png",
+      "layer": "prop",
+      "cx": 31.0,
+      "cy": 28.5,
+      "w": 5.8,
+      "h": 4.8,
+      "rotDeg": 0.0
+    },
+    {
+      "url": "/assets/props/prop_m24_memory_shard_cover_v2.png",
+      "layer": "prop",
+      "cx": 58.0,
+      "cy": 58.0,
+      "w": 4.8,
+      "h": 5.2,
+      "rotDeg": 25.0
+    },
+    {
+      "url": "/assets/props/prop_m24_memory_shard_cover.png",
+      "layer": "prop",
+      "cx": 81.0,
+      "cy": 14.0,
+      "w": 5.8,
+      "h": 4.8,
+      "rotDeg": 340.0
+    },
+    {
+      "url": "/assets/props/prop_m24_memory_shard_cover_v2.png",
+      "layer": "prop",
+      "cx": 11.5,
+      "cy": 78.0,
+      "w": 4.8,
+      "h": 5.2,
+      "rotDeg": 18.0
+    },
+    {
+      "url": "/assets/props/prop_m24_eternal_mist_veil.png",
+      "layer": "bush",
+      "cx": 25.0,
+      "cy": 12.0,
+      "w": 9.0,
+      "h": 5.8,
+      "rotDeg": 0.0
+    },
+    {
+      "url": "/assets/props/prop_m24_eternal_mist_veil.png",
+      "layer": "bush",
+      "cx": 76.0,
+      "cy": 34.0,
+      "w": 9.0,
+      "h": 5.8,
+      "rotDeg": 22.0
+    },
+    {
+      "url": "/assets/props/prop_m24_eternal_mist_veil.png",
+      "layer": "bush",
+      "cx": 14.5,
+      "cy": 50.0,
+      "w": 9.0,
+      "h": 5.8,
+      "rotDeg": 345.0
+    },
+    {
+      "url": "/assets/props/prop_m24_eternal_mist_veil.png",
+      "layer": "bush",
+      "cx": 58.5,
+      "cy": 74.5,
+      "w": 9.0,
+      "h": 5.8,
+      "rotDeg": 12.0
+    }
+  ]
+}

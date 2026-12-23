@@ -1,0 +1,19 @@
+{
+  "atomId": "prop.m24.mist",
+  "name": "永恒星雾帷幕",
+  "category": "tree",
+  "worldW": 9.0,
+  "worldH": 5.8,
+  "visual": {
+    "asset": "/assets/props/prop_m24_eternal_mist_veil.png",
+    "layer": "L3",
+    "pxPerM": 64
+  },
+  "physics": {
+    "shape": "none"
+  },
+  "lighting": {
+    "blocksVision": false,
+    "castsShadow": false
+  }
+}

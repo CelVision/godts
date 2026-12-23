@@ -1,0 +1,19 @@
+{
+  "atomId": "prop.m21.tree_v1",
+  "name": "学园乔木1",
+  "category": "tree",
+  "worldW": 6.6,
+  "worldH": 6.6,
+  "visual": {
+    "asset": "/assets/props/prop_m21_academy_tree_canopy.png",
+    "layer": "L4",
+    "pxPerM": 64
+  },
+  "physics": {
+    "shape": "none"
+  },
+  "lighting": {
+    "blocksVision": false,
+    "castsShadow": false
+  }
+}

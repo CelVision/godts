@@ -1,0 +1,15 @@
+{
+  "buildingId": "bld.m27.ne_vending",
+  "name": "自动贩卖机回廊",
+  "worldW": 22.0,
+  "worldH": 18.0,
+  "rooms": [
+    {
+      "id": "main",
+      "roomId": "room.m27.ne_vending_main",
+      "x": 0.0,
+      "y": 0.0,
+      "rotDeg": 0
+    }
+  ]
+}

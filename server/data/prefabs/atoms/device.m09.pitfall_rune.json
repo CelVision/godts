@@ -1,0 +1,19 @@
+{
+  "atomId": "device.m09.pitfall_rune",
+  "name": "符文陷阱砖",
+  "category": "device",
+  "worldW": 2.8,
+  "worldH": 2.8,
+  "visual": {
+    "asset": "/assets/devices/prop_m09_pitfall_rune_tile.png",
+    "layer": "L2",
+    "pxPerM": 64
+  },
+  "physics": {
+    "shape": "none"
+  },
+  "lighting": {
+    "blocksVision": false,
+    "castsShadow": false
+  }
+}

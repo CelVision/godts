@@ -1,0 +1,25 @@
+{
+  "atomId": "prop.m28.reactor",
+  "name": "青能反应柱",
+  "category": "cover",
+  "worldW": 5.8,
+  "worldH": 5.8,
+  "visual": {
+    "asset": "/assets/props/prop_m28_cyan_reactor_column.png",
+    "layer": "L2",
+    "pxPerM": 64
+  },
+  "physics": {
+    "shape": "rect",
+    "heightClass": "high",
+    "blocksMove": true,
+    "blocksBullets": true,
+    "blocksBlast": true,
+    "w": 3.6,
+    "h": 3.6
+  },
+  "lighting": {
+    "blocksVision": true,
+    "castsShadow": true
+  }
+}

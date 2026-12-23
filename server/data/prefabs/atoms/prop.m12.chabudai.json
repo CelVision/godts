@@ -1,0 +1,25 @@
+{
+  "atomId": "prop.m12.chabudai",
+  "name": "矮脚茶几坐垫",
+  "category": "furniture",
+  "worldW": 4.8,
+  "worldH": 4.8,
+  "visual": {
+    "asset": "/assets/props/prop_m12_chabudai_tatami_set.png",
+    "layer": "L2",
+    "pxPerM": 64
+  },
+  "physics": {
+    "shape": "rect",
+    "heightClass": "low",
+    "blocksMove": true,
+    "blocksBullets": false,
+    "blocksBlast": false,
+    "w": 3.2,
+    "h": 3.2
+  },
+  "lighting": {
+    "blocksVision": false,
+    "castsShadow": false
+  }
+}

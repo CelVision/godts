@@ -1,0 +1,25 @@
+{
+  "atomId": "prop.m19.cabinet_dec",
+  "name": "冷藏药品柜",
+  "category": "furniture",
+  "worldW": 9.6,
+  "worldH": 3.2,
+  "visual": {
+    "asset": "/assets/containers/container_m19_medicine_cabinet.png",
+    "layer": "L2",
+    "pxPerM": 64
+  },
+  "physics": {
+    "shape": "rect",
+    "heightClass": "high",
+    "blocksMove": true,
+    "blocksBullets": true,
+    "blocksBlast": true,
+    "w": 8.6,
+    "h": 2.4
+  },
+  "lighting": {
+    "blocksVision": true,
+    "castsShadow": true
+  }
+}

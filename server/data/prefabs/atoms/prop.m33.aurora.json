@@ -1,0 +1,19 @@
+{
+  "atomId": "prop.m33.aurora",
+  "name": "极光流光",
+  "category": "furniture",
+  "worldW": 10.5,
+  "worldH": 10.5,
+  "visual": {
+    "asset": "/assets/props/prop_m33_aurora_energy_wisp.png",
+    "layer": "L2",
+    "pxPerM": 64
+  },
+  "physics": {
+    "shape": "none"
+  },
+  "lighting": {
+    "blocksVision": false,
+    "castsShadow": false
+  }
+}

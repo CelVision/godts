@@ -1,0 +1,19 @@
+{
+  "atomId": "tile.m01.substation_floor",
+  "name": "变电站格栅地板",
+  "category": "tile",
+  "worldW": 14.4,
+  "worldH": 12.0,
+  "visual": {
+    "asset": "/assets/tiles/floor_patch_m01_grating_substation_edged.png",
+    "layer": "L0",
+    "pxPerM": 32
+  },
+  "physics": {
+    "shape": "none"
+  },
+  "lighting": {
+    "blocksVision": false,
+    "castsShadow": false
+  }
+}

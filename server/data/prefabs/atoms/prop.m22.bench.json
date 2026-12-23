@@ -1,0 +1,25 @@
+{
+  "atomId": "prop.m22.bench",
+  "name": "青苔石长凳",
+  "category": "furniture",
+  "worldW": 4.8,
+  "worldH": 2.2,
+  "visual": {
+    "asset": "/assets/props/prop_m22_stone_bench.png",
+    "layer": "L2",
+    "pxPerM": 64
+  },
+  "physics": {
+    "shape": "rect",
+    "heightClass": "low",
+    "blocksMove": true,
+    "blocksBullets": false,
+    "blocksBlast": false,
+    "w": 4.0,
+    "h": 1.6
+  },
+  "lighting": {
+    "blocksVision": false,
+    "castsShadow": false
+  }
+}

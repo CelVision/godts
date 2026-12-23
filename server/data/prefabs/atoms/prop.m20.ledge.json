@@ -1,0 +1,25 @@
+{
+  "atomId": "prop.m20.ledge",
+  "name": "樱丘石护坡",
+  "category": "cover",
+  "worldW": 9.0,
+  "worldH": 1.4,
+  "visual": {
+    "asset": "/assets/walls/prop_m20_spring_embankment_ledge.png",
+    "layer": "L2",
+    "pxPerM": 64
+  },
+  "physics": {
+    "shape": "rect",
+    "heightClass": "low",
+    "blocksMove": true,
+    "blocksBullets": false,
+    "blocksBlast": false,
+    "w": 8.4,
+    "h": 1.1
+  },
+  "lighting": {
+    "blocksVision": false,
+    "castsShadow": false
+  }
+}

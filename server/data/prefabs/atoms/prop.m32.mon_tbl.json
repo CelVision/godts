@@ -1,0 +1,25 @@
+{
+  "atomId": "prop.m32.mon_tbl",
+  "name": "观测监控桌",
+  "category": "cover",
+  "worldW": 4.6,
+  "worldH": 3.0,
+  "visual": {
+    "asset": "/assets/props/prop_m32_lab_monitor_table.png",
+    "layer": "L2",
+    "pxPerM": 64
+  },
+  "physics": {
+    "shape": "rect",
+    "heightClass": "low",
+    "blocksMove": true,
+    "blocksBullets": false,
+    "blocksBlast": false,
+    "w": 3.8,
+    "h": 2.4
+  },
+  "lighting": {
+    "blocksVision": false,
+    "castsShadow": false
+  }
+}

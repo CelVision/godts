@@ -1,0 +1,19 @@
+{
+  "atomId": "tile.m15.moss",
+  "name": "苔藓地贴花",
+  "category": "tile",
+  "worldW": 7.8,
+  "worldH": 7.8,
+  "visual": {
+    "asset": "/assets/tiles/scenery_m15_moss_ground_decal.png",
+    "layer": "L0",
+    "pxPerM": 32
+  },
+  "physics": {
+    "shape": "none"
+  },
+  "lighting": {
+    "blocksVision": false,
+    "castsShadow": false
+  }
+}

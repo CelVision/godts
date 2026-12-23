@@ -1,0 +1,25 @@
+{
+  "atomId": "prop.m27.bookshelf",
+  "name": "旧书店书架",
+  "category": "furniture",
+  "worldW": 7.8,
+  "worldH": 3.6,
+  "visual": {
+    "asset": "/assets/props/prop_m27_mall_bookshelf_cover.png",
+    "layer": "L2",
+    "pxPerM": 64
+  },
+  "physics": {
+    "shape": "rect",
+    "heightClass": "high",
+    "blocksMove": true,
+    "blocksBullets": true,
+    "blocksBlast": true,
+    "w": 6.8,
+    "h": 2.8
+  },
+  "lighting": {
+    "blocksVision": true,
+    "castsShadow": true
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "atomId": "tile.m12.pier_s",
+  "name": "南木栈桥",
+  "category": "tile",
+  "worldW": 6.8,
+  "worldH": 16.0,
+  "visual": {
+    "asset": "/assets/tiles/scenery_m12_wooden_pier_deck.png",
+    "layer": "L0",
+    "pxPerM": 32
+  },
+  "physics": {
+    "shape": "none"
+  },
+  "lighting": {
+    "blocksVision": false,
+    "castsShadow": false
+  }
+}

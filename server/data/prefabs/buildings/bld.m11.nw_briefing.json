@@ -1,0 +1,15 @@
+{
+  "buildingId": "bld.m11.nw_briefing",
+  "name": "西北会议室",
+  "worldW": 37.6,
+  "worldH": 25.4,
+  "rooms": [
+    {
+      "id": "main",
+      "roomId": "room.m11.nw_briefing_main",
+      "x": 0.0,
+      "y": 0.0,
+      "rotDeg": 0
+    }
+  ]
+}

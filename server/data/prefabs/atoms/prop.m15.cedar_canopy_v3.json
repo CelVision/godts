@@ -1,0 +1,19 @@
+{
+  "atomId": "prop.m15.cedar_canopy_v3",
+  "name": "高山雪松冠3",
+  "category": "tree",
+  "worldW": 10.2,
+  "worldH": 10.2,
+  "visual": {
+    "asset": "/assets/props/prop_m15_cedar_canopy_decor_v3.png",
+    "layer": "L4",
+    "pxPerM": 64
+  },
+  "physics": {
+    "shape": "none"
+  },
+  "lighting": {
+    "blocksVision": false,
+    "castsShadow": false
+  }
+}

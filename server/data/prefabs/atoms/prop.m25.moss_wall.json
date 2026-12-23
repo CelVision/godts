@@ -1,0 +1,25 @@
+{
+  "atomId": "prop.m25.moss_wall",
+  "name": "苔石矮墙掩体",
+  "category": "cover",
+  "worldW": 8.0,
+  "worldH": 2.2,
+  "visual": {
+    "asset": "/assets/walls/prop_m25_moss_stone_wall.png",
+    "layer": "L2",
+    "pxPerM": 64
+  },
+  "physics": {
+    "shape": "rect",
+    "heightClass": "low",
+    "blocksMove": true,
+    "blocksBullets": false,
+    "blocksBlast": false,
+    "w": 7.2,
+    "h": 1.6
+  },
+  "lighting": {
+    "blocksVision": false,
+    "castsShadow": false
+  }
+}

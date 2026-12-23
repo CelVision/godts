@@ -1,0 +1,19 @@
+{
+  "atomId": "tile.m25.floor_sw",
+  "name": "木屋橡木地板(SW)",
+  "category": "tile",
+  "worldW": 13.6,
+  "worldH": 11.1,
+  "visual": {
+    "asset": "/assets/tiles/m25_cottage_oak_plank.png",
+    "layer": "L0",
+    "pxPerM": 32
+  },
+  "physics": {
+    "shape": "none"
+  },
+  "lighting": {
+    "blocksVision": false,
+    "castsShadow": false
+  }
+}

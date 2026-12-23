@@ -1,0 +1,19 @@
+{
+  "atomId": "prop.m07.hedge_v1",
+  "name": "公园绿篱1",
+  "category": "tree",
+  "worldW": 5.4,
+  "worldH": 3.0,
+  "visual": {
+    "asset": "/assets/props/prop_m07_park_hedge_bush_v1.png",
+    "layer": "L3",
+    "pxPerM": 64
+  },
+  "physics": {
+    "shape": "none"
+  },
+  "lighting": {
+    "blocksVision": false,
+    "castsShadow": false
+  }
+}

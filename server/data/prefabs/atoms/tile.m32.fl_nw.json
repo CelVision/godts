@@ -1,0 +1,19 @@
+{
+  "atomId": "tile.m32.fl_nw",
+  "name": "682收容舱酸地坪",
+  "category": "tile",
+  "worldW": 34.3,
+  "worldH": 34.3,
+  "visual": {
+    "asset": "/assets/tiles/floor_m32_cell_nw_chamfer.png",
+    "layer": "L0",
+    "pxPerM": 32
+  },
+  "physics": {
+    "shape": "none"
+  },
+  "lighting": {
+    "blocksVision": false,
+    "castsShadow": false
+  }
+}

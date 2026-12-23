@@ -1,0 +1,25 @@
+{
+  "atomId": "prop.m21.weapon_pod_dec",
+  "name": "武器补给舱",
+  "category": "furniture",
+  "worldW": 5.2,
+  "worldH": 3.2,
+  "visual": {
+    "asset": "/assets/containers/container_m21_angel_weapon_pod.png",
+    "layer": "L2",
+    "pxPerM": 64
+  },
+  "physics": {
+    "shape": "rect",
+    "heightClass": "low",
+    "blocksMove": true,
+    "blocksBullets": false,
+    "blocksBlast": false,
+    "w": 4.4,
+    "h": 2.4
+  },
+  "lighting": {
+    "blocksVision": false,
+    "castsShadow": false
+  }
+}

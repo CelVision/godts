@@ -1,0 +1,25 @@
+{
+  "atomId": "prop.m02.fence",
+  "name": "铁丝球场护网",
+  "category": "window",
+  "worldW": 8.0,
+  "worldH": 0.8,
+  "visual": {
+    "asset": "/assets/walls/prop_m02_chainlink_fence.png",
+    "layer": "L2",
+    "pxPerM": 64
+  },
+  "physics": {
+    "shape": "rect",
+    "heightClass": "low",
+    "blocksMove": true,
+    "blocksBullets": false,
+    "blocksBlast": false,
+    "w": 6.8,
+    "h": 0.68
+  },
+  "lighting": {
+    "blocksVision": false,
+    "castsShadow": false
+  }
+}

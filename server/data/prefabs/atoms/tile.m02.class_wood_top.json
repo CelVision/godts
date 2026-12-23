@@ -1,0 +1,19 @@
+{
+  "atomId": "tile.m02.class_wood_top",
+  "name": "教室木地板A",
+  "category": "tile",
+  "worldW": 23.6,
+  "worldH": 8.8,
+  "visual": {
+    "asset": "/assets/tiles/floor_patch_m02_classroom_wood_edged.png",
+    "layer": "L0",
+    "pxPerM": 32
+  },
+  "physics": {
+    "shape": "none"
+  },
+  "lighting": {
+    "blocksVision": false,
+    "castsShadow": false
+  }
+}

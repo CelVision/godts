@@ -1,0 +1,19 @@
+{
+  "atomId": "device.m05.turret_node",
+  "name": "自动防御炮台",
+  "category": "device",
+  "worldW": 2.8,
+  "worldH": 2.8,
+  "visual": {
+    "asset": "/assets/devices/prop_m05_defense_turret_node.png",
+    "layer": "L2",
+    "pxPerM": 64
+  },
+  "physics": {
+    "shape": "none"
+  },
+  "lighting": {
+    "blocksVision": false,
+    "castsShadow": false
+  }
+}

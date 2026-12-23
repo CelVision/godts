@@ -1,0 +1,21 @@
+{
+  "buildingId": "bld.m21.sw_dorm_chamfer",
+  "name": "圣Gradius斜角建筑(sw_dorm)",
+  "worldW": 16.8,
+  "worldH": 12.0,
+  "rooms": [
+    {
+      "id": "main",
+      "roomId": "room.m21.sw_dorm_shell",
+      "x": 0.0,
+      "y": 0.0,
+      "rotDeg": 0
+    }
+  ],
+  "buildingSkin": {
+    "enabled": true,
+    "asset": "/assets/building_skins/bld_m21_sw_dorm_chamfer.png",
+    "iouScore": 0.8551
+  },
+  "notes": "A1 空心整墙边框实验达标入库 (pre-mask aligned IoU)"
+}

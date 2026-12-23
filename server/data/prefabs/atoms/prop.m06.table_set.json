@@ -1,0 +1,25 @@
+{
+  "atomId": "prop.m06.table_set",
+  "name": "洋馆红绒餐桌组",
+  "category": "furniture",
+  "worldW": 5.0,
+  "worldH": 3.0,
+  "visual": {
+    "asset": "/assets/props/prop_m06_manor_table_set.png",
+    "layer": "L2",
+    "pxPerM": 64
+  },
+  "physics": {
+    "shape": "rect",
+    "heightClass": "low",
+    "blocksMove": true,
+    "blocksBullets": false,
+    "blocksBlast": false,
+    "w": 4.2,
+    "h": 2.2
+  },
+  "lighting": {
+    "blocksVision": false,
+    "castsShadow": false
+  }
+}

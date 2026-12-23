@@ -1,0 +1,25 @@
+{
+  "atomId": "prop.m09.candle_altar",
+  "name": "金色烛台祭坛",
+  "category": "lamp",
+  "worldW": 3.6,
+  "worldH": 3.6,
+  "visual": {
+    "asset": "/assets/props/prop_m09_candle_altar_decor.png",
+    "layer": "L2",
+    "pxPerM": 64
+  },
+  "physics": {
+    "shape": "rect",
+    "heightClass": "low",
+    "blocksMove": true,
+    "blocksBullets": false,
+    "blocksBlast": false,
+    "w": 2.6,
+    "h": 2.6
+  },
+  "lighting": {
+    "blocksVision": false,
+    "castsShadow": false
+  }
+}

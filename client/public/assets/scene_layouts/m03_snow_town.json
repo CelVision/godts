@@ -1,0 +1,357 @@
+{
+  "templateId": "m03_snow_town",
+  "slotId": 3,
+  "items": [
+    {
+      "url": "/assets/tiles/floor_m03_chamfer_shop.png",
+      "layer": "floor",
+      "cx": 18.0,
+      "cy": 18.0,
+      "w": 18.6,
+      "h": 18.6,
+      "rotDeg": 0.0
+    },
+    {
+      "url": "/assets/tiles/floor_patch_m03_timber_shop_edged.png",
+      "layer": "floor",
+      "cx": 72.0,
+      "cy": 16.8,
+      "w": 17.2,
+      "h": 14.8,
+      "rotDeg": 0.0
+    },
+    {
+      "url": "/assets/tiles/floor_m03_chamfer_shop.png",
+      "layer": "floor",
+      "cx": 18.0,
+      "cy": 72.0,
+      "w": 18.6,
+      "h": 18.6,
+      "rotDeg": 270.0
+    },
+    {
+      "url": "/assets/tiles/floor_m03_chamfer_shop.png",
+      "layer": "floor",
+      "cx": 72.0,
+      "cy": 72.0,
+      "w": 18.6,
+      "h": 18.6,
+      "rotDeg": 180.0
+    },
+    {
+      "url": "/assets/building_skins/bld_m03_chamfer_shop.png",
+      "layer": "prop",
+      "cx": 18.0,
+      "cy": 18.0,
+      "w": 20.0,
+      "h": 20.0,
+      "rotDeg": 0.0
+    },
+    {
+      "url": "/assets/devices/door_m03_timber_door_closed.png",
+      "layer": "door",
+      "cx": 24.0,
+      "cy": 24.0,
+      "w": 2.4,
+      "h": 0.8,
+      "rotDeg": 135.0
+    },
+    {
+      "url": "/assets/walls/wall_corner_m03_timber_brick_snow.png",
+      "layer": "prop",
+      "cx": 62.7,
+      "cy": 8.7,
+      "w": 1.4,
+      "h": 1.4,
+      "rotDeg": 0.0
+    },
+    {
+      "url": "/assets/walls/wall_corner_m03_timber_brick_snow.png",
+      "layer": "prop",
+      "cx": 81.3,
+      "cy": 8.7,
+      "w": 1.4,
+      "h": 1.4,
+      "rotDeg": 90.0
+    },
+    {
+      "url": "/assets/walls/wall_corner_m03_timber_brick_snow.png",
+      "layer": "prop",
+      "cx": 81.3,
+      "cy": 24.9,
+      "w": 1.4,
+      "h": 1.4,
+      "rotDeg": 180.0
+    },
+    {
+      "url": "/assets/walls/wall_corner_m03_timber_brick_snow.png",
+      "layer": "prop",
+      "cx": 62.7,
+      "cy": 24.9,
+      "w": 1.4,
+      "h": 1.4,
+      "rotDeg": 270.0
+    },
+    {
+      "url": "/assets/walls/wall_m03_timber_brick_snow.png",
+      "layer": "prop",
+      "cx": 72.0,
+      "cy": 8.7,
+      "w": 17.2,
+      "h": 1.4,
+      "rotDeg": 0.0
+    },
+    {
+      "url": "/assets/walls/wall_m03_timber_brick_snow.png",
+      "layer": "prop",
+      "cx": 66.9,
+      "cy": 24.9,
+      "w": 7.0,
+      "h": 1.4,
+      "rotDeg": 0.0
+    },
+    {
+      "url": "/assets/walls/wall_m03_timber_brick_snow.png",
+      "layer": "prop",
+      "cx": 77.1,
+      "cy": 24.9,
+      "w": 7.0,
+      "h": 1.4,
+      "rotDeg": 0.0
+    },
+    {
+      "url": "/assets/devices/door_m03_timber_door_closed.png",
+      "layer": "door",
+      "cx": 72.0,
+      "cy": 24.9,
+      "w": 2.4,
+      "h": 0.8,
+      "rotDeg": 0.0
+    },
+    {
+      "url": "/assets/walls/wall_m03_timber_brick_snow.png",
+      "layer": "prop",
+      "cx": 62.7,
+      "cy": 16.8,
+      "w": 14.8,
+      "h": 1.4,
+      "rotDeg": 90.0
+    },
+    {
+      "url": "/assets/walls/wall_m03_timber_brick_snow.png",
+      "layer": "prop",
+      "cx": 81.3,
+      "cy": 16.8,
+      "w": 14.8,
+      "h": 1.4,
+      "rotDeg": 90.0
+    },
+    {
+      "url": "/assets/building_skins/bld_m03_chamfer_shop.png",
+      "layer": "prop",
+      "cx": 18.0,
+      "cy": 72.0,
+      "w": 20.0,
+      "h": 20.0,
+      "rotDeg": 270.0
+    },
+    {
+      "url": "/assets/devices/door_m03_timber_door_closed.png",
+      "layer": "door",
+      "cx": 24.0,
+      "cy": 66.0,
+      "w": 2.4,
+      "h": 0.8,
+      "rotDeg": 45.0
+    },
+    {
+      "url": "/assets/building_skins/bld_m03_chamfer_shop.png",
+      "layer": "prop",
+      "cx": 72.0,
+      "cy": 72.0,
+      "w": 20.0,
+      "h": 20.0,
+      "rotDeg": 180.0
+    },
+    {
+      "url": "/assets/devices/door_m03_timber_door_closed.png",
+      "layer": "door",
+      "cx": 66.0,
+      "cy": 66.0,
+      "w": 2.4,
+      "h": 0.8,
+      "rotDeg": 315.0
+    },
+    {
+      "url": "/assets/props/prop_m03_snow_bench_clean.png",
+      "layer": "prop",
+      "cx": 72.0,
+      "cy": 54.0,
+      "w": 5.2,
+      "h": 2.2,
+      "rotDeg": 0.0
+    },
+    {
+      "url": "/assets/props/prop_m03_snow_bench_clean.png",
+      "layer": "prop",
+      "cx": 18.0,
+      "cy": 54.0,
+      "w": 5.2,
+      "h": 2.2,
+      "rotDeg": 0.0
+    },
+    {
+      "url": "/assets/props/prop_m03_street_lantern_post.png",
+      "layer": "prop",
+      "cx": 36.5,
+      "cy": 31.5,
+      "w": 1.8,
+      "h": 1.8,
+      "rotDeg": 0.0
+    },
+    {
+      "url": "/assets/props/prop_m03_street_lantern_post.png",
+      "layer": "prop",
+      "cx": 53.5,
+      "cy": 31.5,
+      "w": 1.8,
+      "h": 1.8,
+      "rotDeg": 0.0
+    },
+    {
+      "url": "/assets/props/prop_m03_street_lantern_post.png",
+      "layer": "prop",
+      "cx": 36.5,
+      "cy": 58.5,
+      "w": 1.8,
+      "h": 1.8,
+      "rotDeg": 0.0
+    },
+    {
+      "url": "/assets/props/prop_m03_street_lantern_post.png",
+      "layer": "prop",
+      "cx": 53.5,
+      "cy": 58.5,
+      "w": 1.8,
+      "h": 1.8,
+      "rotDeg": 0.0
+    },
+    {
+      "url": "/assets/props/prop_m03_street_lantern_post.png",
+      "layer": "prop",
+      "cx": 31.5,
+      "cy": 36.5,
+      "w": 1.8,
+      "h": 1.8,
+      "rotDeg": 0.0
+    },
+    {
+      "url": "/assets/props/prop_m03_street_lantern_post.png",
+      "layer": "prop",
+      "cx": 58.5,
+      "cy": 36.5,
+      "w": 1.8,
+      "h": 1.8,
+      "rotDeg": 0.0
+    },
+    {
+      "url": "/assets/props/prop_m03_street_lantern_post.png",
+      "layer": "prop",
+      "cx": 31.5,
+      "cy": 53.5,
+      "w": 1.8,
+      "h": 1.8,
+      "rotDeg": 0.0
+    },
+    {
+      "url": "/assets/props/prop_m03_street_lantern_post.png",
+      "layer": "prop",
+      "cx": 58.5,
+      "cy": 53.5,
+      "w": 1.8,
+      "h": 1.8,
+      "rotDeg": 0.0
+    },
+    {
+      "url": "/assets/props/prop_m03_snowy_pine_tree_v1.png",
+      "layer": "bush",
+      "cx": 5.0,
+      "cy": 5.0,
+      "w": 8.0,
+      "h": 8.0,
+      "rotDeg": 0.0
+    },
+    {
+      "url": "/assets/props/prop_m03_snowy_pine_tree_v2.png",
+      "layer": "bush",
+      "cx": 85.0,
+      "cy": 5.5,
+      "w": 8.0,
+      "h": 8.0,
+      "rotDeg": 0.0
+    },
+    {
+      "url": "/assets/props/prop_m03_snowy_pine_tree_v3.png",
+      "layer": "bush",
+      "cx": 84.5,
+      "cy": 29.0,
+      "w": 8.0,
+      "h": 8.0,
+      "rotDeg": 0.0
+    },
+    {
+      "url": "/assets/props/prop_m03_snowy_pine_tree_v1.png",
+      "layer": "bush",
+      "cx": 5.0,
+      "cy": 85.0,
+      "w": 8.0,
+      "h": 8.0,
+      "rotDeg": 0.0
+    },
+    {
+      "url": "/assets/props/prop_m03_snowy_pine_tree_v2.png",
+      "layer": "bush",
+      "cx": 84.5,
+      "cy": 85.0,
+      "w": 8.0,
+      "h": 8.0,
+      "rotDeg": 0.0
+    },
+    {
+      "url": "/assets/props/prop_m03_snowy_pine_bush.png",
+      "layer": "bush",
+      "cx": 28.0,
+      "cy": 7.5,
+      "w": 4.6,
+      "h": 4.0,
+      "rotDeg": 0.0
+    },
+    {
+      "url": "/assets/props/prop_m03_snowy_pine_bush.png",
+      "layer": "bush",
+      "cx": 59.0,
+      "cy": 32.0,
+      "w": 4.6,
+      "h": 4.0,
+      "rotDeg": 0.0
+    },
+    {
+      "url": "/assets/props/prop_m03_snowy_pine_bush.png",
+      "layer": "bush",
+      "cx": 6.5,
+      "cy": 34.0,
+      "w": 4.6,
+      "h": 4.0,
+      "rotDeg": 0.0
+    },
+    {
+      "url": "/assets/props/prop_m03_snowy_pine_bush.png",
+      "layer": "bush",
+      "cx": 84.0,
+      "cy": 58.0,
+      "w": 4.6,
+      "h": 4.0,
+      "rotDeg": 0.0
+    }
+  ]
+}

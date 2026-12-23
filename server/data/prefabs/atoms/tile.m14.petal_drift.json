@@ -1,0 +1,19 @@
+{
+  "atomId": "tile.m14.petal_drift",
+  "name": "落樱花瓣贴花",
+  "category": "tile",
+  "worldW": 7.8,
+  "worldH": 7.8,
+  "visual": {
+    "asset": "/assets/tiles/scenery_m14_petal_drift_decal.png",
+    "layer": "L0",
+    "pxPerM": 32
+  },
+  "physics": {
+    "shape": "none"
+  },
+  "lighting": {
+    "blocksVision": false,
+    "castsShadow": false
+  }
+}

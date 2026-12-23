@@ -1,0 +1,25 @@
+{
+  "atomId": "prop.m20.backstop",
+  "name": "棒球铁丝护网",
+  "category": "cover",
+  "worldW": 8.4,
+  "worldH": 1.35,
+  "visual": {
+    "asset": "/assets/props/prop_m20_sandlot_backstop_fence.png",
+    "layer": "L2",
+    "pxPerM": 64
+  },
+  "physics": {
+    "shape": "rect",
+    "heightClass": "low",
+    "blocksMove": true,
+    "blocksBullets": false,
+    "blocksBlast": false,
+    "w": 7.6,
+    "h": 1.0
+  },
+  "lighting": {
+    "blocksVision": false,
+    "castsShadow": false
+  }
+}

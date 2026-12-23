@@ -1,0 +1,528 @@
+{
+  "version": "dts2d-devices-v1",
+  "devices": [
+    {
+      "deviceId": "prop_m05_blast_door",
+      "prefabId": "prop.m05.blast_door",
+      "deviceKind": "door_blast",
+      "label": "电子防爆滑动门",
+      "verb": "开关",
+      "defaultState": "closed",
+      "groupTag": "",
+      "interactRadiusM": 2.4,
+      "cooldownS": 0.6,
+      "assets": {
+        "closed": "props/prop_m05_blast_door_closed.png",
+        "open": "props/prop_m05_blast_door_open.png"
+      },
+      "collider": {
+        "shape": "rect",
+        "heightClass": "high",
+        "w": 3.2,
+        "h": 0.9,
+        "blocksMove": true,
+        "blocksBullets": true,
+        "blocksVision": true,
+        "blocksBlast": true,
+        "toggleOnOpen": true
+      },
+      "notes": "Rule #15 闭合/开启双态"
+    },
+    {
+      "deviceId": "prop_m32_scp_blast_door",
+      "prefabId": "prop.m32.scp_blast_door",
+      "deviceKind": "door_blast",
+      "label": "SCP收容防爆门",
+      "verb": "开关",
+      "defaultState": "closed",
+      "groupTag": "m32_containment",
+      "interactRadiusM": 2.4,
+      "cooldownS": 0.6,
+      "assets": {
+        "closed": "props/prop_m32_scp_blast_door_closed.png",
+        "open": "props/prop_m32_scp_blast_door_open.png"
+      },
+      "collider": {
+        "shape": "rect",
+        "heightClass": "high",
+        "w": 3.4,
+        "h": 0.9,
+        "blocksMove": true,
+        "blocksBullets": true,
+        "blocksVision": true,
+        "blocksBlast": true,
+        "toggleOnOpen": true
+      },
+      "notes": "Rule #15 + 中控大红按钮一键全开"
+    },
+    {
+      "deviceId": "landmark_m06_wrought_iron_gate",
+      "prefabId": "landmark.m06.wrought_iron_gate",
+      "deviceKind": "door_iron",
+      "label": "雕花铁门",
+      "verb": "开关",
+      "defaultState": "closed",
+      "groupTag": "",
+      "interactRadiusM": 2.4,
+      "cooldownS": 0.6,
+      "assets": {
+        "default": "props/landmark_m06_wrought_iron_gate.png"
+      },
+      "collider": {
+        "shape": "rect",
+        "heightClass": "glass",
+        "w": 4.5,
+        "h": 0.9,
+        "blocksMove": true,
+        "blocksBullets": true,
+        "blocksVision": false,
+        "blocksBlast": true,
+        "toggleOnOpen": true
+      },
+      "notes": "用户指定暂时设为可开关；铁栅栏透视"
+    },
+    {
+      "deviceId": "prop_m19_auto_glass_door",
+      "prefabId": "prop.m19.auto_glass_door",
+      "deviceKind": "door_glass",
+      "label": "自动玻璃滑门",
+      "verb": "开关",
+      "defaultState": "closed",
+      "groupTag": "",
+      "interactRadiusM": 2.4,
+      "cooldownS": 0.6,
+      "assets": {
+        "default": "props/prop_m19_auto_glass_door.png"
+      },
+      "collider": {
+        "shape": "rect",
+        "heightClass": "glass",
+        "w": 3.2,
+        "h": 0.6,
+        "blocksMove": true,
+        "blocksBullets": true,
+        "blocksVision": false,
+        "blocksBlast": true,
+        "toggleOnOpen": true
+      },
+      "notes": "用户指定暂时设为可开关；玻璃门透视；单图平移开启"
+    },
+    {
+      "deviceId": "landmark_m00_supply_terminal",
+      "prefabId": "landmark.m00.supply_terminal",
+      "deviceKind": "landmark_terminal",
+      "label": "中枢补给终端",
+      "verb": "交互",
+      "defaultState": "idle",
+      "groupTag": "",
+      "interactRadiusM": 2.4,
+      "cooldownS": 1.0,
+      "assets": {
+        "default": "props/landmark_m00_supply_terminal.png"
+      },
+      "collider": {
+        "shape": "rect",
+        "heightClass": "high",
+        "w": 1.8,
+        "h": 1.4,
+        "blocksMove": true,
+        "blocksBullets": true,
+        "blocksVision": true,
+        "blocksBlast": true
+      }
+    },
+    {
+      "deviceId": "landmark_m02_vending_machine",
+      "prefabId": "landmark.m02.vending_machine",
+      "deviceKind": "landmark_vending",
+      "label": "饮料贩卖机",
+      "verb": "购买",
+      "defaultState": "idle",
+      "groupTag": "",
+      "interactRadiusM": 2.4,
+      "cooldownS": 1.0,
+      "assets": {
+        "default": "props/landmark_m02_vending_machine.png"
+      },
+      "collider": {
+        "shape": "rect",
+        "heightClass": "high",
+        "w": 1.4,
+        "h": 1.1,
+        "blocksMove": true,
+        "blocksBullets": true,
+        "blocksVision": true,
+        "blocksBlast": true
+      }
+    },
+    {
+      "deviceId": "landmark_m05_cipher_safe",
+      "prefabId": "landmark.m05.cipher_safe",
+      "deviceKind": "landmark_terminal",
+      "label": "加密保险箱终端",
+      "verb": "解密",
+      "defaultState": "idle",
+      "groupTag": "",
+      "interactRadiusM": 2.4,
+      "cooldownS": 1.0,
+      "assets": {
+        "default": "props/landmark_m05_cipher_safe.png"
+      },
+      "collider": {
+        "shape": "rect",
+        "heightClass": "high",
+        "w": 1.6,
+        "h": 1.2,
+        "blocksMove": true,
+        "blocksBullets": true,
+        "blocksVision": true,
+        "blocksBlast": true
+      }
+    },
+    {
+      "deviceId": "landmark_m11_meal_ticket_machine",
+      "prefabId": "landmark.m11.meal_ticket_machine",
+      "deviceKind": "landmark_vending",
+      "label": "食堂餐券贩卖机",
+      "verb": "购买",
+      "defaultState": "idle",
+      "groupTag": "",
+      "interactRadiusM": 2.4,
+      "cooldownS": 1.0,
+      "assets": {
+        "default": "props/landmark_m11_meal_ticket_machine.png"
+      },
+      "collider": {
+        "shape": "rect",
+        "heightClass": "high",
+        "w": 1.4,
+        "h": 1.1,
+        "blocksMove": true,
+        "blocksBullets": true,
+        "blocksVision": true,
+        "blocksBlast": true
+      }
+    },
+    {
+      "deviceId": "landmark_m12_peach_vending_machine",
+      "prefabId": "landmark.m12.peach_vending_machine",
+      "deviceKind": "landmark_vending",
+      "label": "夏日果汁贩卖机",
+      "verb": "购买",
+      "defaultState": "idle",
+      "groupTag": "",
+      "interactRadiusM": 2.4,
+      "cooldownS": 1.0,
+      "assets": {
+        "default": "props/landmark_m12_peach_vending_machine.png"
+      },
+      "collider": {
+        "shape": "rect",
+        "heightClass": "high",
+        "w": 1.4,
+        "h": 1.1,
+        "blocksMove": true,
+        "blocksBullets": true,
+        "blocksVision": true,
+        "blocksBlast": true
+      }
+    },
+    {
+      "deviceId": "landmark_m19_pc_link_terminal",
+      "prefabId": "landmark.m19.pc_link_terminal",
+      "deviceKind": "landmark_terminal",
+      "label": "医疗PC通讯终端",
+      "verb": "接入",
+      "defaultState": "idle",
+      "groupTag": "",
+      "interactRadiusM": 2.4,
+      "cooldownS": 1.0,
+      "assets": {
+        "default": "props/landmark_m19_pc_link_terminal.png"
+      },
+      "collider": {
+        "shape": "rect",
+        "heightClass": "high",
+        "w": 1.6,
+        "h": 1.2,
+        "blocksMove": true,
+        "blocksBullets": true,
+        "blocksVision": true,
+        "blocksBlast": true
+      }
+    },
+    {
+      "deviceId": "landmark_m32_breach_master_button",
+      "prefabId": "landmark.m32.breach_master_button",
+      "deviceKind": "landmark_button",
+      "label": "收容全开大红按钮",
+      "verb": "按下",
+      "defaultState": "idle",
+      "groupTag": "m32_containment",
+      "interactRadiusM": 2.4,
+      "cooldownS": 1.0,
+      "assets": {
+        "default": "props/landmark_m32_breach_master_button.png"
+      },
+      "collider": {
+        "shape": "rect",
+        "heightClass": "low",
+        "w": 3.4,
+        "h": 1.5,
+        "blocksMove": true,
+        "blocksBullets": false,
+        "blocksVision": false,
+        "blocksBlast": false
+      }
+    },
+    {
+      "deviceId": "landmark_m32_scp294_main_machine",
+      "prefabId": "landmark.m32.scp294_main_machine",
+      "deviceKind": "landmark_vending",
+      "label": "SCP-294咖啡贩卖机",
+      "verb": "输入",
+      "defaultState": "idle",
+      "groupTag": "",
+      "interactRadiusM": 2.4,
+      "cooldownS": 1.0,
+      "assets": {
+        "default": "props/landmark_m32_scp294_main_machine.png"
+      },
+      "collider": {
+        "shape": "rect",
+        "heightClass": "high",
+        "w": 1.3,
+        "h": 1.0,
+        "blocksMove": true,
+        "blocksBullets": true,
+        "blocksVision": true,
+        "blocksBlast": true
+      }
+    },
+    {
+      "deviceId": "landmark_m33_kagari_phantom",
+      "prefabId": "landmark.m33.kagari_phantom",
+      "deviceKind": "landmark_event",
+      "label": "篝的虚影",
+      "verb": "凝视",
+      "defaultState": "idle",
+      "groupTag": "",
+      "interactRadiusM": 2.4,
+      "cooldownS": 1.0,
+      "assets": {
+        "default": "props/landmark_m33_kagari_phantom.png"
+      },
+      "collider": {
+        "shape": "none",
+        "heightClass": "",
+        "w": 0,
+        "h": 0,
+        "blocksMove": false,
+        "blocksBullets": false,
+        "blocksVision": false,
+        "blocksBlast": false
+      }
+    },
+    {
+      "deviceId": "landmark_m34_valhalla_central_shrine",
+      "prefabId": "landmark.m34.valhalla_central_shrine",
+      "deviceKind": "landmark_event",
+      "label": "英灵殿中央圣坛",
+      "verb": "祈愿",
+      "defaultState": "idle",
+      "groupTag": "",
+      "interactRadiusM": 2.4,
+      "cooldownS": 1.0,
+      "assets": {
+        "default": "props/landmark_m34_valhalla_central_shrine.png"
+      },
+      "collider": {
+        "shape": "rect",
+        "heightClass": "low",
+        "w": 2.8,
+        "h": 2.8,
+        "blocksMove": true,
+        "blocksBullets": false,
+        "blocksVision": false,
+        "blocksBlast": false
+      }
+    },
+    {
+      "deviceId": "prop_m09_pitfall_rune_tile",
+      "prefabId": "prop.m09.pitfall_rune_tile",
+      "deviceKind": "trap_hazard",
+      "label": "黑曜石紫纹落穴陷阱方砖",
+      "verb": "拆除",
+      "defaultState": "armed",
+      "interactRadiusM": 1.5,
+      "assets": {
+        "default": "props/prop_m09_pitfall_rune_tile.png"
+      },
+      "collider": {
+        "shape": "none"
+      }
+    },
+    {
+      "deviceId": "prop_m11_booby_trap_plate",
+      "prefabId": "prop.m11.booby_trap_plate",
+      "deviceKind": "trap_hazard",
+      "label": "黄红夸张压力踏板与弹簧铁锤轨道警示纹",
+      "verb": "拆除",
+      "defaultState": "armed",
+      "interactRadiusM": 1.5,
+      "assets": {
+        "default": "props/prop_m11_booby_trap_plate.png"
+      },
+      "collider": {
+        "shape": "none"
+      }
+    },
+    {
+      "deviceId": "prop_m16_bear_trap",
+      "prefabId": "prop.m16.bear_trap",
+      "deviceKind": "trap_hazard",
+      "label": "暗铁锯齿捕兽器",
+      "verb": "拆除",
+      "defaultState": "armed",
+      "interactRadiusM": 1.5,
+      "assets": {
+        "default": "props/prop_m16_bear_trap.png"
+      },
+      "collider": {
+        "shape": "none"
+      }
+    },
+    {
+      "deviceId": "prop_m00_turret_pad",
+      "prefabId": "prop.m00.turret_pad",
+      "deviceKind": "defense_node",
+      "label": "圆形防线炮台底座",
+      "verb": "检视",
+      "defaultState": "active",
+      "interactRadiusM": 2.0,
+      "assets": {
+        "default": "props/prop_m00_turret_pad.png"
+      },
+      "collider": {
+        "shape": "circle",
+        "heightClass": "low",
+        "w": 1.4,
+        "h": 1.4,
+        "blocksMove": true,
+        "blocksBullets": false,
+        "blocksVision": false,
+        "blocksBlast": false
+      }
+    },
+    {
+      "deviceId": "prop_m01_pulse_pylon",
+      "prefabId": "prop.m01.pulse_pylon",
+      "deviceKind": "defense_node",
+      "label": "脉冲电弧防御桩",
+      "verb": "检视",
+      "defaultState": "active",
+      "interactRadiusM": 2.0,
+      "assets": {
+        "default": "props/prop_m01_pulse_pylon.png"
+      },
+      "collider": {
+        "shape": "circle",
+        "heightClass": "low",
+        "w": 1.4,
+        "h": 1.4,
+        "blocksMove": true,
+        "blocksBullets": false,
+        "blocksVision": false,
+        "blocksBlast": false
+      }
+    },
+    {
+      "deviceId": "prop_m05_defense_turret_node",
+      "prefabId": "prop.m05.defense_turret_node",
+      "deviceKind": "defense_node",
+      "label": "地面自动激光防御发射节点",
+      "verb": "检视",
+      "defaultState": "active",
+      "interactRadiusM": 2.0,
+      "assets": {
+        "default": "props/prop_m05_defense_turret_node.png"
+      },
+      "collider": {
+        "shape": "circle",
+        "heightClass": "low",
+        "w": 1.4,
+        "h": 1.4,
+        "blocksMove": true,
+        "blocksBullets": false,
+        "blocksVision": false,
+        "blocksBlast": false
+      }
+    },
+    {
+      "deviceId": "prop_m06_youkai_ward_node",
+      "prefabId": "prop.m06.youkai_ward_node",
+      "deviceKind": "defense_node",
+      "label": "紫红妖怪结界符阵防御节点",
+      "verb": "检视",
+      "defaultState": "active",
+      "interactRadiusM": 2.0,
+      "assets": {
+        "default": "props/prop_m06_youkai_ward_node.png"
+      },
+      "collider": {
+        "shape": "circle",
+        "heightClass": "low",
+        "w": 1.4,
+        "h": 1.4,
+        "blocksMove": true,
+        "blocksBullets": false,
+        "blocksVision": false,
+        "blocksBlast": false
+      }
+    },
+    {
+      "deviceId": "prop_m17_academy_defense_node",
+      "prefabId": "prop.m17.academy_defense_node",
+      "deviceKind": "defense_node",
+      "label": "银白自动防卫炮塔节点与红琥珀内嵌感应",
+      "verb": "检视",
+      "defaultState": "active",
+      "interactRadiusM": 2.0,
+      "assets": {
+        "default": "props/prop_m17_academy_defense_node.png"
+      },
+      "collider": {
+        "shape": "circle",
+        "heightClass": "low",
+        "w": 1.4,
+        "h": 1.4,
+        "blocksMove": true,
+        "blocksBullets": false,
+        "blocksVision": false,
+        "blocksBlast": false
+      }
+    },
+    {
+      "deviceId": "prop_m21_defense_line_turret",
+      "prefabId": "prop.m21.defense_line_turret",
+      "deviceKind": "defense_node",
+      "label": "严格顶视红琥珀三阶自动防线炮塔底座",
+      "verb": "检视",
+      "defaultState": "active",
+      "interactRadiusM": 2.0,
+      "assets": {
+        "default": "props/prop_m21_defense_line_turret.png"
+      },
+      "collider": {
+        "shape": "circle",
+        "heightClass": "low",
+        "w": 1.4,
+        "h": 1.4,
+        "blocksMove": true,
+        "blocksBullets": false,
+        "blocksVision": false,
+        "blocksBlast": false
+      }
+    }
+  ]
+}

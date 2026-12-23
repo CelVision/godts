@@ -1,0 +1,90 @@
+{
+  "roomId": "room.m20.nw_shed_main",
+  "name": "古河侧屋",
+  "gridW": 13.0,
+  "gridH": 21.0,
+  "parts": [
+    {
+      "id": "c_nw",
+      "atomId": "wall.m20.corner_125",
+      "x": 0.625,
+      "y": 0.625,
+      "rotDeg": 0
+    },
+    {
+      "id": "c_ne",
+      "atomId": "wall.m20.corner_125",
+      "x": 12.375,
+      "y": 0.625,
+      "rotDeg": 90
+    },
+    {
+      "id": "c_se",
+      "atomId": "wall.m20.corner_125",
+      "x": 12.375,
+      "y": 20.375,
+      "rotDeg": 180
+    },
+    {
+      "id": "c_sw",
+      "atomId": "wall.m20.corner_125",
+      "x": 0.625,
+      "y": 20.375,
+      "rotDeg": 270
+    },
+    {
+      "id": "w_n_0",
+      "atomId": "wall.m20.seg_1050",
+      "x": 6.5,
+      "y": 0.625,
+      "rotDeg": 0
+    },
+    {
+      "id": "w_s_0",
+      "atomId": "wall.m20.seg_365",
+      "x": 3.075,
+      "y": 20.375,
+      "rotDeg": 0
+    },
+    {
+      "id": "door_s_1",
+      "atomId": "device.m20.town_door",
+      "x": 6.5,
+      "y": 20.375,
+      "rotDeg": 0
+    },
+    {
+      "id": "w_s_2",
+      "atomId": "wall.m20.seg_365",
+      "x": 9.925,
+      "y": 20.375,
+      "rotDeg": 0
+    },
+    {
+      "id": "w_w_0",
+      "atomId": "wall.m20.seg_1850",
+      "x": 0.625,
+      "y": 10.5,
+      "rotDeg": 90
+    },
+    {
+      "id": "w_e_0",
+      "atomId": "wall.m20.seg_1850",
+      "x": 12.375,
+      "y": 10.5,
+      "rotDeg": 90
+    }
+  ],
+  "interiorZone": {
+    "id": "inside",
+    "shape": "rect",
+    "x": 1.25,
+    "y": 1.25,
+    "w": 10.5,
+    "h": 18.5,
+    "tags": [
+      "indoor_shelter",
+      "full_lit_interior"
+    ]
+  }
+}

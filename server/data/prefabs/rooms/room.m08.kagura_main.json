@@ -1,0 +1,68 @@
+{
+  "roomId": "room.m08.kagura_main",
+  "name": "东南神乐殿",
+  "gridW": 16.8,
+  "gridH": 14.8,
+  "parts": [
+    {
+      "id": "c_nw",
+      "atomId": "wall.m08.rect_corner",
+      "x": 0.6,
+      "y": 0.6,
+      "rotDeg": 0
+    },
+    {
+      "id": "c_ne",
+      "atomId": "wall.m08.rect_corner",
+      "x": 16.2,
+      "y": 0.6,
+      "rotDeg": 90
+    },
+    {
+      "id": "c_se",
+      "atomId": "wall.m08.rect_corner",
+      "x": 16.2,
+      "y": 14.200000000000001,
+      "rotDeg": 180
+    },
+    {
+      "id": "c_sw",
+      "atomId": "wall.m08.rect_corner",
+      "x": 0.6,
+      "y": 14.200000000000001,
+      "rotDeg": 270
+    },
+    {
+      "id": "w_n",
+      "atomId": "wall.m08.seg_1440",
+      "x": 8.4,
+      "y": 0.6,
+      "rotDeg": 0
+    },
+    {
+      "id": "w_w",
+      "atomId": "wall.m08.seg_1240",
+      "x": 0.6,
+      "y": 7.4,
+      "rotDeg": 90
+    },
+    {
+      "id": "w_e",
+      "atomId": "wall.m08.seg_1240",
+      "x": 16.2,
+      "y": 7.4,
+      "rotDeg": 90
+    }
+  ],
+  "interiorZone": {
+    "id": "inside",
+    "shape": "rect",
+    "x": 1.2,
+    "y": 1.2,
+    "w": 14.4,
+    "h": 12.4,
+    "tags": [
+      "indoor_shelter"
+    ]
+  }
+}

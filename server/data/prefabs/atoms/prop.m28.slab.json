@@ -1,0 +1,25 @@
+{
+  "atomId": "prop.m28.slab",
+  "name": "坍落混凝土板",
+  "category": "cover",
+  "worldW": 7.6,
+  "worldH": 4.6,
+  "visual": {
+    "asset": "/assets/props/prop_m28_fallen_slab_cover.png",
+    "layer": "L2",
+    "pxPerM": 64
+  },
+  "physics": {
+    "shape": "rect",
+    "heightClass": "low",
+    "blocksMove": true,
+    "blocksBullets": false,
+    "blocksBlast": false,
+    "w": 6.2,
+    "h": 3.4
+  },
+  "lighting": {
+    "blocksVision": false,
+    "castsShadow": false
+  }
+}

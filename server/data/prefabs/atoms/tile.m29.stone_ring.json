@@ -1,0 +1,19 @@
+{
+  "atomId": "tile.m29.stone_ring",
+  "name": "古石阵环",
+  "category": "tile",
+  "worldW": 30.0,
+  "worldH": 30.0,
+  "visual": {
+    "asset": "/assets/tiles/landmark_m29_kazamatsuri_stone_ring.png",
+    "layer": "L0",
+    "pxPerM": 32
+  },
+  "physics": {
+    "shape": "none"
+  },
+  "lighting": {
+    "blocksVision": false,
+    "castsShadow": false
+  }
+}

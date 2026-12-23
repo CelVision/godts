@@ -1,0 +1,25 @@
+{
+  "atomId": "prop.m07.urn_planter",
+  "name": "大理石花瓮",
+  "category": "furniture",
+  "worldW": 2.6,
+  "worldH": 2.6,
+  "visual": {
+    "asset": "/assets/props/prop_m07_marble_urn_planter.png",
+    "layer": "L2",
+    "pxPerM": 64
+  },
+  "physics": {
+    "shape": "rect",
+    "heightClass": "low",
+    "blocksMove": true,
+    "blocksBullets": false,
+    "blocksBlast": false,
+    "w": 2.0,
+    "h": 2.0
+  },
+  "lighting": {
+    "blocksVision": false,
+    "castsShadow": false
+  }
+}

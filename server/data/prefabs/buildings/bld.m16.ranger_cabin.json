@@ -1,0 +1,16 @@
+{
+  "buildingId": "bld.m16.ranger_cabin",
+  "name": "常磐森林护林员木屋",
+  "worldW": 8.8,
+  "worldH": 6.4,
+  "rooms": [
+    {
+      "id": "main",
+      "roomId": "room.m16.ranger_cabin_88x64",
+      "x": 0.0,
+      "y": 0.0,
+      "rotDeg": 0
+    }
+  ],
+  "notes": "单间L3封装试点，南侧2.4m木门"
+}

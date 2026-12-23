@@ -1,0 +1,19 @@
+{
+  "atomId": "tile.m15.wind_mosaic",
+  "name": "风神漩涡石坪",
+  "category": "tile",
+  "worldW": 16.5,
+  "worldH": 16.5,
+  "visual": {
+    "asset": "/assets/tiles/scenery_m15_wind_swirl_mosaic.png",
+    "layer": "L0",
+    "pxPerM": 32
+  },
+  "physics": {
+    "shape": "none"
+  },
+  "lighting": {
+    "blocksVision": false,
+    "castsShadow": false
+  }
+}

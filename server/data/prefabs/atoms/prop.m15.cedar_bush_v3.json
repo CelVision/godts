@@ -1,0 +1,19 @@
+{
+  "atomId": "prop.m15.cedar_bush_v3",
+  "name": "雪松灌木3",
+  "category": "tree",
+  "worldW": 5.6,
+  "worldH": 5.2,
+  "visual": {
+    "asset": "/assets/props/prop_m15_mountain_cedar_bush_v3.png",
+    "layer": "L3",
+    "pxPerM": 64
+  },
+  "physics": {
+    "shape": "none"
+  },
+  "lighting": {
+    "blocksVision": false,
+    "castsShadow": false
+  }
+}

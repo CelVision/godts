@@ -1,0 +1,19 @@
+{
+  "atomId": "prop.m03.lantern",
+  "name": "雪镇暖光街灯",
+  "category": "lamp",
+  "worldW": 1.8,
+  "worldH": 1.8,
+  "visual": {
+    "asset": "/assets/props/prop_m03_street_lantern_post.png",
+    "layer": "L2",
+    "pxPerM": 64
+  },
+  "physics": {
+    "shape": "none"
+  },
+  "lighting": {
+    "blocksVision": false,
+    "castsShadow": false
+  }
+}

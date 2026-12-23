@@ -1,0 +1,25 @@
+{
+  "atomId": "prop.m19.surg_table",
+  "name": "不锈钢手术台",
+  "category": "furniture",
+  "worldW": 11.6,
+  "worldH": 6.4,
+  "visual": {
+    "asset": "/assets/props/prop_m19_surgical_table.png",
+    "layer": "L2",
+    "pxPerM": 64
+  },
+  "physics": {
+    "shape": "rect",
+    "heightClass": "low",
+    "blocksMove": true,
+    "blocksBullets": false,
+    "blocksBlast": false,
+    "w": 9.8,
+    "h": 4.8
+  },
+  "lighting": {
+    "blocksVision": false,
+    "castsShadow": false
+  }
+}

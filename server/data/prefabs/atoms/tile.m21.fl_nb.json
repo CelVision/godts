@@ -1,0 +1,19 @@
+{
+  "atomId": "tile.m21.fl_nb",
+  "name": "北兵营地板",
+  "category": "tile",
+  "worldW": 24.36,
+  "worldH": 15.08,
+  "visual": {
+    "asset": "/assets/tiles/floor_m21_north_barracks.png",
+    "layer": "L0",
+    "pxPerM": 32
+  },
+  "physics": {
+    "shape": "none"
+  },
+  "lighting": {
+    "blocksVision": false,
+    "castsShadow": false
+  }
+}

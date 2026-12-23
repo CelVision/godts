@@ -1,0 +1,19 @@
+{
+  "atomId": "prop.m33.daisy_bush",
+  "name": "高耸雏菊花丛",
+  "category": "cover",
+  "worldW": 9.6,
+  "worldH": 7.6,
+  "visual": {
+    "asset": "/assets/props/prop_m33_tall_daisy_patch.png",
+    "layer": "L3",
+    "pxPerM": 64
+  },
+  "physics": {
+    "shape": "none"
+  },
+  "lighting": {
+    "blocksVision": false,
+    "castsShadow": false
+  }
+}

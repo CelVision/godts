@@ -1,0 +1,19 @@
+{
+  "atomId": "tile.m21.fl_nwb",
+  "name": "西北堡地板",
+  "category": "tile",
+  "worldW": 11.4,
+  "worldH": 11.4,
+  "visual": {
+    "asset": "/assets/tiles/floor_m21_hangar_steel_deck.png",
+    "layer": "L0",
+    "pxPerM": 32
+  },
+  "physics": {
+    "shape": "none"
+  },
+  "lighting": {
+    "blocksVision": false,
+    "castsShadow": false
+  }
+}

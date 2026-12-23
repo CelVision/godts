@@ -1,0 +1,19 @@
+{
+  "atomId": "prop.m26.skull",
+  "name": "巨兽骸骨",
+  "category": "furniture",
+  "worldW": 7.8,
+  "worldH": 5.8,
+  "visual": {
+    "asset": "/assets/props/prop_m26_giant_skull_bones.png",
+    "layer": "L2",
+    "pxPerM": 64
+  },
+  "physics": {
+    "shape": "none"
+  },
+  "lighting": {
+    "blocksVision": false,
+    "castsShadow": false
+  }
+}

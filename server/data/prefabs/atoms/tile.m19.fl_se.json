@@ -1,0 +1,19 @@
+{
+  "atomId": "tile.m19.fl_se",
+  "name": "东南病房地板",
+  "category": "tile",
+  "worldW": 36.5,
+  "worldH": 35.5,
+  "visual": {
+    "asset": "/assets/tiles/floor_m19_se_wing.png",
+    "layer": "L0",
+    "pxPerM": 32
+  },
+  "physics": {
+    "shape": "none"
+  },
+  "lighting": {
+    "blocksVision": false,
+    "castsShadow": false
+  }
+}

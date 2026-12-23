@@ -1,0 +1,19 @@
+{
+  "atomId": "device.m11.ticket",
+  "name": "餐券贩卖机",
+  "category": "device",
+  "worldW": 4.0,
+  "worldH": 4.0,
+  "visual": {
+    "asset": "/assets/devices/landmark_m11_meal_ticket_machine.png",
+    "layer": "L2",
+    "pxPerM": 64
+  },
+  "physics": {
+    "shape": "none"
+  },
+  "lighting": {
+    "blocksVision": false,
+    "castsShadow": false
+  }
+}

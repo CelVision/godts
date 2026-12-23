@@ -1,0 +1,573 @@
+{
+  "templateId": "m09_graveyard",
+  "slotId": 9,
+  "items": [
+    {
+      "url": "/assets/tiles/prop_m09_bone_pit_decal.png",
+      "layer": "floor",
+      "cx": 68.5,
+      "cy": 46.5,
+      "w": 14.5,
+      "h": 9.5,
+      "rotDeg": 22.0
+    },
+    {
+      "url": "/assets/tiles/prop_m09_scattered_bones_decal.png",
+      "layer": "floor",
+      "cx": 58.0,
+      "cy": 43.0,
+      "w": 5.2,
+      "h": 4.0,
+      "rotDeg": 345.0
+    },
+    {
+      "url": "/assets/tiles/prop_m09_scattered_bones_decal.png",
+      "layer": "floor",
+      "cx": 72.5,
+      "cy": 54.0,
+      "w": 5.2,
+      "h": 4.0,
+      "rotDeg": 35.0
+    },
+    {
+      "url": "/assets/tiles/prop_m09_scattered_bones_decal.png",
+      "layer": "floor",
+      "cx": 45.0,
+      "cy": 38.5,
+      "w": 5.2,
+      "h": 4.0,
+      "rotDeg": 8.0
+    },
+    {
+      "url": "/assets/devices/landmark_m09_duel_grave_stele.png",
+      "layer": "prop",
+      "cx": 15.5,
+      "cy": 38.5,
+      "w": 6.2,
+      "h": 6.2,
+      "rotDeg": 0.0
+    },
+    {
+      "url": "/assets/devices/prop_m09_pitfall_rune_tile.png",
+      "layer": "prop",
+      "cx": 32.4,
+      "cy": 32.4,
+      "w": 2.8,
+      "h": 2.8,
+      "rotDeg": 0.0
+    },
+    {
+      "url": "/assets/devices/prop_m09_pitfall_rune_tile.png",
+      "layer": "prop",
+      "cx": 57.6,
+      "cy": 57.6,
+      "w": 2.8,
+      "h": 2.8,
+      "rotDeg": 0.0
+    },
+    {
+      "url": "/assets/props/prop_m09_stone_sarcophagus_decor.png",
+      "layer": "prop",
+      "cx": 48.0,
+      "cy": 21.0,
+      "w": 5.2,
+      "h": 2.8,
+      "rotDeg": 32.0
+    },
+    {
+      "url": "/assets/props/prop_m09_stone_sarcophagus_decor.png",
+      "layer": "prop",
+      "cx": 57.5,
+      "cy": 34.5,
+      "w": 5.2,
+      "h": 2.8,
+      "rotDeg": 332.0
+    },
+    {
+      "url": "/assets/props/prop_m09_stone_sarcophagus_decor.png",
+      "layer": "prop",
+      "cx": 23.0,
+      "cy": 45.5,
+      "w": 5.2,
+      "h": 2.8,
+      "rotDeg": 25.0
+    },
+    {
+      "url": "/assets/props/prop_m09_stone_sarcophagus_decor.png",
+      "layer": "prop",
+      "cx": 35.5,
+      "cy": 70.5,
+      "w": 5.2,
+      "h": 2.8,
+      "rotDeg": 325.0
+    },
+    {
+      "url": "/assets/props/prop_m09_stone_sarcophagus_decor.png",
+      "layer": "prop",
+      "cx": 67.5,
+      "cy": 65.0,
+      "w": 5.2,
+      "h": 2.8,
+      "rotDeg": 28.0
+    },
+    {
+      "url": "/assets/props/prop_m09_stone_sarcophagus_decor.png",
+      "layer": "prop",
+      "cx": 76.0,
+      "cy": 27.5,
+      "w": 5.2,
+      "h": 2.8,
+      "rotDeg": 35.0
+    },
+    {
+      "url": "/assets/walls/prop_m09_ruined_stone_wall.png",
+      "layer": "prop",
+      "cx": 19.5,
+      "cy": 72.0,
+      "w": 7.0,
+      "h": 1.75,
+      "rotDeg": 18.0
+    },
+    {
+      "url": "/assets/walls/prop_m09_ruined_stone_wall.png",
+      "layer": "prop",
+      "cx": 26.5,
+      "cy": 75.5,
+      "w": 7.0,
+      "h": 1.75,
+      "rotDeg": 32.0
+    },
+    {
+      "url": "/assets/walls/prop_m09_ruined_stone_wall.png",
+      "layer": "prop",
+      "cx": 63.0,
+      "cy": 29.0,
+      "w": 7.0,
+      "h": 1.75,
+      "rotDeg": 330.0
+    },
+    {
+      "url": "/assets/walls/prop_m09_ruined_stone_wall.png",
+      "layer": "prop",
+      "cx": 33.0,
+      "cy": 14.5,
+      "w": 7.0,
+      "h": 1.75,
+      "rotDeg": 8.0
+    },
+    {
+      "url": "/assets/walls/prop_m09_ruined_stone_wall.png",
+      "layer": "prop",
+      "cx": 74.0,
+      "cy": 73.5,
+      "w": 7.0,
+      "h": 1.75,
+      "rotDeg": 338.0
+    },
+    {
+      "url": "/assets/walls/wall_m09_iron_fence_ruin.png",
+      "layer": "prop",
+      "cx": 13.5,
+      "cy": 66.5,
+      "w": 8.4,
+      "h": 1.1,
+      "rotDeg": 15.0
+    },
+    {
+      "url": "/assets/walls/wall_m09_iron_fence_ruin.png",
+      "layer": "prop",
+      "cx": 69.5,
+      "cy": 20.5,
+      "w": 8.4,
+      "h": 1.1,
+      "rotDeg": 25.0
+    },
+    {
+      "url": "/assets/walls/wall_m09_iron_fence_ruin.png",
+      "layer": "prop",
+      "cx": 80.5,
+      "cy": 46.5,
+      "w": 8.4,
+      "h": 1.1,
+      "rotDeg": 82.0
+    },
+    {
+      "url": "/assets/props/prop_m09_gravestone_cover_v1.png",
+      "layer": "prop",
+      "cx": 52.5,
+      "cy": 13.0,
+      "w": 3.0,
+      "h": 2.4,
+      "rotDeg": 344.0
+    },
+    {
+      "url": "/assets/props/prop_m09_gravestone_cover_v2.png",
+      "layer": "prop",
+      "cx": 56.2,
+      "cy": 14.8,
+      "w": 2.4,
+      "h": 2.0,
+      "rotDeg": 12.0
+    },
+    {
+      "url": "/assets/props/prop_m09_gravestone_cover_v2.png",
+      "layer": "prop",
+      "cx": 38.5,
+      "cy": 24.5,
+      "w": 3.0,
+      "h": 2.4,
+      "rotDeg": 22.0
+    },
+    {
+      "url": "/assets/props/prop_m09_gravestone_cover_v3.png",
+      "layer": "prop",
+      "cx": 42.2,
+      "cy": 26.8,
+      "w": 2.4,
+      "h": 2.0,
+      "rotDeg": 342.0
+    },
+    {
+      "url": "/assets/props/prop_m09_gravestone_cover_v3.png",
+      "layer": "prop",
+      "cx": 28.5,
+      "cy": 58.0,
+      "w": 3.0,
+      "h": 2.4,
+      "rotDeg": 15.0
+    },
+    {
+      "url": "/assets/props/prop_m09_gravestone_cover_v1.png",
+      "layer": "prop",
+      "cx": 32.0,
+      "cy": 59.5,
+      "w": 2.4,
+      "h": 2.0,
+      "rotDeg": 338.0
+    },
+    {
+      "url": "/assets/props/prop_m09_gravestone_cover_v1.png",
+      "layer": "prop",
+      "cx": 50.0,
+      "cy": 68.0,
+      "w": 3.0,
+      "h": 2.4,
+      "rotDeg": 346.0
+    },
+    {
+      "url": "/assets/props/prop_m09_gravestone_cover_v2.png",
+      "layer": "prop",
+      "cx": 53.5,
+      "cy": 66.2,
+      "w": 2.4,
+      "h": 2.0,
+      "rotDeg": 20.0
+    },
+    {
+      "url": "/assets/props/prop_m09_gravestone_cover_v2.png",
+      "layer": "prop",
+      "cx": 62.5,
+      "cy": 58.5,
+      "w": 3.0,
+      "h": 2.4,
+      "rotDeg": 335.0
+    },
+    {
+      "url": "/assets/props/prop_m09_gravestone_cover_v3.png",
+      "layer": "prop",
+      "cx": 66.0,
+      "cy": 55.5,
+      "w": 2.4,
+      "h": 2.0,
+      "rotDeg": 18.0
+    },
+    {
+      "url": "/assets/props/prop_m09_gravestone_cover_v3.png",
+      "layer": "prop",
+      "cx": 76.5,
+      "cy": 37.5,
+      "w": 3.0,
+      "h": 2.4,
+      "rotDeg": 28.0
+    },
+    {
+      "url": "/assets/props/prop_m09_gravestone_cover_v1.png",
+      "layer": "prop",
+      "cx": 72.8,
+      "cy": 39.2,
+      "w": 2.4,
+      "h": 2.0,
+      "rotDeg": 348.0
+    },
+    {
+      "url": "/assets/props/prop_m09_gravestone_cover_v2.png",
+      "layer": "prop",
+      "cx": 21.5,
+      "cy": 28.5,
+      "w": 2.4,
+      "h": 2.0,
+      "rotDeg": 16.0
+    },
+    {
+      "url": "/assets/props/prop_m09_gravestone_cover_v3.png",
+      "layer": "prop",
+      "cx": 45.0,
+      "cy": 79.0,
+      "w": 2.4,
+      "h": 2.0,
+      "rotDeg": 350.0
+    },
+    {
+      "url": "/assets/props/prop_m09_candle_altar_decor.png",
+      "layer": "prop",
+      "cx": 27.5,
+      "cy": 12.0,
+      "w": 3.6,
+      "h": 3.6,
+      "rotDeg": 0.0
+    },
+    {
+      "url": "/assets/props/prop_m09_candle_altar_decor.png",
+      "layer": "prop",
+      "cx": 68.5,
+      "cy": 14.5,
+      "w": 3.6,
+      "h": 3.6,
+      "rotDeg": 0.0
+    },
+    {
+      "url": "/assets/props/prop_m09_candle_altar_decor.png",
+      "layer": "prop",
+      "cx": 28.5,
+      "cy": 63.5,
+      "w": 3.6,
+      "h": 3.6,
+      "rotDeg": 0.0
+    },
+    {
+      "url": "/assets/props/prop_m09_candle_altar_decor.png",
+      "layer": "prop",
+      "cx": 71.0,
+      "cy": 61.5,
+      "w": 3.6,
+      "h": 3.6,
+      "rotDeg": 0.0
+    },
+    {
+      "url": "/assets/props/prop_m09_tomb_candle_lantern.png",
+      "layer": "prop",
+      "cx": 11.5,
+      "cy": 20.0,
+      "w": 2.6,
+      "h": 2.6,
+      "rotDeg": 0.0
+    },
+    {
+      "url": "/assets/props/prop_m09_tomb_candle_lantern.png",
+      "layer": "prop",
+      "cx": 11.5,
+      "cy": 43.0,
+      "w": 2.6,
+      "h": 2.6,
+      "rotDeg": 0.0
+    },
+    {
+      "url": "/assets/props/prop_m09_tomb_candle_lantern.png",
+      "layer": "prop",
+      "cx": 79.0,
+      "cy": 22.0,
+      "w": 2.6,
+      "h": 2.6,
+      "rotDeg": 0.0
+    },
+    {
+      "url": "/assets/props/prop_m09_tomb_candle_lantern.png",
+      "layer": "prop",
+      "cx": 79.5,
+      "cy": 54.0,
+      "w": 2.6,
+      "h": 2.6,
+      "rotDeg": 0.0
+    },
+    {
+      "url": "/assets/props/prop_m09_tomb_candle_lantern.png",
+      "layer": "prop",
+      "cx": 12.0,
+      "cy": 72.5,
+      "w": 2.6,
+      "h": 2.6,
+      "rotDeg": 0.0
+    },
+    {
+      "url": "/assets/props/prop_m09_tomb_candle_lantern.png",
+      "layer": "prop",
+      "cx": 60.5,
+      "cy": 79.0,
+      "w": 2.6,
+      "h": 2.6,
+      "rotDeg": 0.0
+    },
+    {
+      "url": "/assets/props/prop_m09_thorn_grave_bush_v1.png",
+      "layer": "bush",
+      "cx": 9.5,
+      "cy": 50.5,
+      "w": 5.4,
+      "h": 4.8,
+      "rotDeg": 0.0
+    },
+    {
+      "url": "/assets/props/prop_m09_thorn_grave_bush_v2.png",
+      "layer": "bush",
+      "cx": 17.5,
+      "cy": 55.5,
+      "w": 5.4,
+      "h": 4.8,
+      "rotDeg": 25.0
+    },
+    {
+      "url": "/assets/props/prop_m09_thorn_grave_bush_v3.png",
+      "layer": "bush",
+      "cx": 79.5,
+      "cy": 33.5,
+      "w": 5.4,
+      "h": 4.8,
+      "rotDeg": 342.0
+    },
+    {
+      "url": "/assets/props/prop_m09_thorn_grave_bush_v1.png",
+      "layer": "bush",
+      "cx": 42.0,
+      "cy": 75.5,
+      "w": 5.4,
+      "h": 4.8,
+      "rotDeg": 15.0
+    },
+    {
+      "url": "/assets/props/prop_m09_thorn_grave_bush_v2.png",
+      "layer": "bush",
+      "cx": 58.0,
+      "cy": 75.0,
+      "w": 5.4,
+      "h": 4.8,
+      "rotDeg": 338.0
+    },
+    {
+      "url": "/assets/props/prop_m09_thorn_grave_bush_v3.png",
+      "layer": "bush",
+      "cx": 41.5,
+      "cy": 11.0,
+      "w": 5.4,
+      "h": 4.8,
+      "rotDeg": 30.0
+    },
+    {
+      "url": "/assets/props/prop_m09_thorn_grave_bush_v1.png",
+      "layer": "bush",
+      "cx": 60.5,
+      "cy": 22.5,
+      "w": 5.4,
+      "h": 4.8,
+      "rotDeg": 346.0
+    },
+    {
+      "url": "/assets/props/prop_m09_thorn_grave_bush_v2.png",
+      "layer": "bush",
+      "cx": 8.5,
+      "cy": 31.0,
+      "w": 5.4,
+      "h": 4.8,
+      "rotDeg": 20.0
+    },
+    {
+      "url": "/assets/props/prop_m09_thorn_grave_bush_v3.png",
+      "layer": "bush",
+      "cx": 78.5,
+      "cy": 64.0,
+      "w": 5.4,
+      "h": 4.8,
+      "rotDeg": 332.0
+    },
+    {
+      "url": "/assets/props/prop_m09_thorn_grave_bush_v1.png",
+      "layer": "bush",
+      "cx": 31.0,
+      "cy": 46.5,
+      "w": 5.4,
+      "h": 4.8,
+      "rotDeg": 12.0
+    },
+    {
+      "url": "/assets/props/prop_m09_dead_oak_tree_v1.png",
+      "layer": "canopy",
+      "cx": 34.5,
+      "cy": 10.5,
+      "w": 11.4,
+      "h": 11.4,
+      "rotDeg": 12.0
+    },
+    {
+      "url": "/assets/props/prop_m09_dead_oak_tree_v2.png",
+      "layer": "canopy",
+      "cx": 78.5,
+      "cy": 11.5,
+      "w": 11.4,
+      "h": 11.4,
+      "rotDeg": 335.0
+    },
+    {
+      "url": "/assets/props/prop_m09_dead_oak_tree_v3.png",
+      "layer": "canopy",
+      "cx": 10.5,
+      "cy": 79.0,
+      "w": 11.4,
+      "h": 11.4,
+      "rotDeg": 35.0
+    },
+    {
+      "url": "/assets/props/prop_m09_dead_oak_tree_v1.png",
+      "layer": "canopy",
+      "cx": 78.5,
+      "cy": 79.0,
+      "w": 11.4,
+      "h": 11.4,
+      "rotDeg": 342.0
+    },
+    {
+      "url": "/assets/props/prop_m09_dead_oak_tree_v2.png",
+      "layer": "canopy",
+      "cx": 9.5,
+      "cy": 58.0,
+      "w": 11.4,
+      "h": 11.4,
+      "rotDeg": 50.0
+    },
+    {
+      "url": "/assets/props/prop_m09_dead_oak_tree_v3.png",
+      "layer": "canopy",
+      "cx": 80.5,
+      "cy": 43.0,
+      "w": 11.4,
+      "h": 11.4,
+      "rotDeg": 320.0
+    },
+    {
+      "url": "/assets/props/prop_m09_dead_oak_tree_v1.png",
+      "layer": "canopy",
+      "cx": 9.0,
+      "cy": 15.0,
+      "w": 11.4,
+      "h": 11.4,
+      "rotDeg": 22.0
+    },
+    {
+      "url": "/assets/props/prop_m09_dead_oak_tree_v2.png",
+      "layer": "canopy",
+      "cx": 58.0,
+      "cy": 8.5,
+      "w": 11.4,
+      "h": 11.4,
+      "rotDeg": 348.0
+    }
+  ]
+}

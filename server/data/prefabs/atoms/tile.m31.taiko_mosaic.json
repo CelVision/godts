@@ -1,0 +1,19 @@
+{
+  "atomId": "tile.m31.taiko_mosaic",
+  "name": "太鼓同心圆马赛克",
+  "category": "tile",
+  "worldW": 21.5,
+  "worldH": 21.5,
+  "visual": {
+    "asset": "/assets/tiles/prop_m31_taiko_mosaic_concentric.png",
+    "layer": "L0",
+    "pxPerM": 32
+  },
+  "physics": {
+    "shape": "none"
+  },
+  "lighting": {
+    "blocksVision": false,
+    "castsShadow": false
+  }
+}

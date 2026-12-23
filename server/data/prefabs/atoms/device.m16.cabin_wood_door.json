@@ -1,0 +1,31 @@
+{
+  "atomId": "device.m16.cabin_wood_door",
+  "name": "原木双开木门",
+  "category": "door",
+  "worldW": 2.4,
+  "worldH": 0.8,
+  "visual": {
+    "asset": "/assets/devices/door_m16_cabin_wood_door_closed.png",
+    "openAsset": "/assets/devices/door_m16_cabin_wood_door_open.png",
+    "layer": "L2",
+    "pxPerM": 64
+  },
+  "physics": {
+    "shape": "rect",
+    "heightClass": "high",
+    "blocksMove": true,
+    "blocksBullets": true,
+    "blocksBlast": true,
+    "w": 2.4,
+    "h": 0.8
+  },
+  "lighting": {
+    "blocksVision": true,
+    "castsShadow": true,
+    "opacity": 1.0
+  },
+  "zones": [
+    "no_loot_spawn",
+    "no_trap_spawn"
+  ]
+}

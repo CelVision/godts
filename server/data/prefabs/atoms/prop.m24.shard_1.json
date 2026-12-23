@@ -1,0 +1,25 @@
+{
+  "atomId": "prop.m24.shard_1",
+  "name": "记忆晶石1",
+  "category": "cover",
+  "worldW": 5.8,
+  "worldH": 4.8,
+  "visual": {
+    "asset": "/assets/props/prop_m24_memory_shard_cover.png",
+    "layer": "L2",
+    "pxPerM": 64
+  },
+  "physics": {
+    "shape": "rect",
+    "heightClass": "low",
+    "blocksMove": true,
+    "blocksBullets": false,
+    "blocksBlast": false,
+    "w": 4.0,
+    "h": 3.2
+  },
+  "lighting": {
+    "blocksVision": false,
+    "castsShadow": false
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "atomId": "tile.m29.understory",
+  "name": "林下苔草垫",
+  "category": "tile",
+  "worldW": 9.2,
+  "worldH": 9.2,
+  "visual": {
+    "asset": "/assets/tiles/scenery_m29_forest_understory_patch.png",
+    "layer": "L0",
+    "pxPerM": 32
+  },
+  "physics": {
+    "shape": "none"
+  },
+  "lighting": {
+    "blocksVision": false,
+    "castsShadow": false
+  }
+}

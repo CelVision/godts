@@ -1,0 +1,19 @@
+{
+  "atomId": "prop.m11.curtain",
+  "name": "遮光帘隔断",
+  "category": "furniture",
+  "worldW": 5.6,
+  "worldH": 1.8,
+  "visual": {
+    "asset": "/assets/props/prop_m11_blackout_curtain_alcove.png",
+    "layer": "L2",
+    "pxPerM": 64
+  },
+  "physics": {
+    "shape": "none"
+  },
+  "lighting": {
+    "blocksVision": false,
+    "castsShadow": false
+  }
+}

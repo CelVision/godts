@@ -1,0 +1,100 @@
+{
+  "roomId": "room.m12.general_shop_main",
+  "name": "海边杂货铺",
+  "gridW": 12.6,
+  "gridH": 13.6,
+  "parts": [
+    {
+      "id": "c_nw",
+      "atomId": "wall.m12.rect_corner",
+      "x": 0.6,
+      "y": 0.6,
+      "rotDeg": 0
+    },
+    {
+      "id": "c_ne",
+      "atomId": "wall.m12.rect_corner",
+      "x": 12.0,
+      "y": 0.6,
+      "rotDeg": 90
+    },
+    {
+      "id": "c_se",
+      "atomId": "wall.m12.rect_corner",
+      "x": 12.0,
+      "y": 13.0,
+      "rotDeg": 180
+    },
+    {
+      "id": "c_sw",
+      "atomId": "wall.m12.rect_corner",
+      "x": 0.6,
+      "y": 13.0,
+      "rotDeg": 270
+    },
+    {
+      "id": "w_n_0",
+      "atomId": "wall.m12.seg_1020",
+      "x": 6.3,
+      "y": 0.6,
+      "rotDeg": 0
+    },
+    {
+      "id": "w_s_0",
+      "atomId": "wall.m12.seg_290",
+      "x": 2.65,
+      "y": 13.0,
+      "rotDeg": 0
+    },
+    {
+      "id": "d_s_1",
+      "atomId": "device.m12.sliding_shoji_door",
+      "x": 6.3,
+      "y": 13.0,
+      "rotDeg": 0
+    },
+    {
+      "id": "w_s_2",
+      "atomId": "wall.m12.seg_290",
+      "x": 9.95,
+      "y": 13.0,
+      "rotDeg": 0
+    },
+    {
+      "id": "w_w_0",
+      "atomId": "wall.m12.seg_1120",
+      "x": 0.6,
+      "y": 6.8,
+      "rotDeg": 90
+    },
+    {
+      "id": "w_e_0",
+      "atomId": "wall.m12.seg_1120",
+      "x": 12.0,
+      "y": 6.8,
+      "rotDeg": 90
+    }
+  ],
+  "doorSlots": [
+    {
+      "id": "ds_s_1",
+      "x": 6.3,
+      "y": 13.0,
+      "w": 4.4,
+      "h": 1.2,
+      "defaultDevice": "device.m12.sliding_shoji_door"
+    }
+  ],
+  "interiorZone": {
+    "id": "inside",
+    "shape": "rect",
+    "x": 1.2,
+    "y": 1.2,
+    "w": 10.2,
+    "h": 11.2,
+    "tags": [
+      "indoor_shelter",
+      "full_lit_interior"
+    ]
+  }
+}

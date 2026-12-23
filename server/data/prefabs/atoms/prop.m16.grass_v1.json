@@ -1,0 +1,19 @@
+{
+  "atomId": "prop.m16.grass_v1",
+  "name": "高草丛1",
+  "category": "tree",
+  "worldW": 5.8,
+  "worldH": 5.4,
+  "visual": {
+    "asset": "/assets/props/prop_m16_tall_grass_bush.png",
+    "layer": "L3",
+    "pxPerM": 64
+  },
+  "physics": {
+    "shape": "none"
+  },
+  "lighting": {
+    "blocksVision": false,
+    "castsShadow": false
+  }
+}

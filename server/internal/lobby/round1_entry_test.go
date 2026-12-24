@@ -103,6 +103,7 @@ func TestNormalQuickModeIsolationAndEntryPreRollFlow(t *testing.T) {
 		t.Fatalf("ws dial failed: %v", err)
 	}
 	defer c1.CloseNow()
+	c1.SetReadLimit(testSnapshotLimit)
 
 	// Verify welcome includes roomMode=standard and initial snapshot places actor in an open non-0 map with ClubID=0
 	var snap protocol.WorldSnapshot

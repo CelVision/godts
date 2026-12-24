@@ -1,0 +1,26 @@
+{
+  "atomId": "wall.m01.rock-south-2",
+  "name": "端点外沿岩群 south-2",
+  "category": "wall",
+  "worldW": 19.951171875,
+  "worldH": 5.712890625,
+  "visual": {
+    "asset": "/assets/props/m01/rock-south-2.png",
+    "layer": "L2",
+    "pxPerM": 11.377777777777778
+  },
+  "physics": {
+    "shape": "rect",
+    "heightClass": "high",
+    "blocksMove": true,
+    "blocksBullets": true,
+    "blocksBlast": true,
+    "w": 19.951171875,
+    "h": 5.712890625
+  },
+  "lighting": {
+    "blocksVision": true,
+    "castsShadow": true,
+    "opacity": 1
+  }
+}

@@ -2,6 +2,7 @@ import { Assets, Container, Graphics, Sprite, Texture, TilingSprite } from 'pixi
 import type { BiomeId, SpriteRegistry } from '../assets';
 import type { WorldSnapshot } from '../types';
 import { TEMPLATE_BUSH_TEXTURE, TEMPLATE_CURTAIN_TEXTURE } from './bushAssetMap';
+import { bushContains } from './bushMask';
 import { ObjectPool, SpritePool, type PoolStats } from './objectPool';
 import { TEMPLATE_WALL_TEXTURE } from './wallAssetMap';
 import {
@@ -503,7 +504,7 @@ export class StaticWorldPass {
         }
       }
       const tex = bespokeTex ?? (b.h > b.w ? (reg.grassBushPatchV ?? reg.grassBushPatch) : (reg.grassBushPatch ?? reg.grassBushPatchV)) ?? Texture.EMPTY;
-      const selfInside = selfX >= b.x && selfX <= b.x + b.w && selfY >= b.y && selfY <= b.y + b.h;
+      const selfInside = bushContains(b, selfX, selfY);
       this.syncSprite(this.bushes, this.bushPool, this.activeBushes, b.id, tex, sx, sy, bw, bh, true, selfInside ? 0.42 : 0.94);
     }
     this.pruneSprites(this.bushes, this.bushPool, this.activeBushes);

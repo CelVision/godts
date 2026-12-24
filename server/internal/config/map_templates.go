@@ -72,6 +72,8 @@ type TemplatePoolEntry struct {
 // MapTemplate is a completely self-contained independent MapPrefab stored at
 // server/data/map_templates/<templateId>.json. Runtime loading never falls back to another template.
 type MapTemplate struct {
+	Baked            BakedColliders           `json:"-"`
+	BushMasks        map[string]*BushMask     `json:"-"`
 	SchemaVersion    int                      `json:"schemaVersion,omitempty"`
 	TemplateID       string                   `json:"templateId"`
 	SlotID           int                      `json:"slotId"`
@@ -149,6 +151,24 @@ func ValidateMapTemplate(t *MapTemplate) error {
 			return fmt.Errorf("map template %q %s %q out of [0,90] bounds: x=%v y=%v w=%v h=%v", tid, group, id, x, y, w, h)
 		}
 		return nil
+	}
+	for _, list := range [][]RectObstacle{t.Spatial.Obstacles, t.Spatial.TerrainZones} {
+		for _, ob := range list {
+			if len(ob.Points) == 0 {
+				continue
+			}
+			if err := checkRect("outline", ob.ID, ob.X, ob.Y, ob.W, ob.H); err != nil {
+				return err
+			}
+			if !validColliderOutline(ob.Points) {
+				return fmt.Errorf("map template %q invalid convex outline %q", tid, ob.ID)
+			}
+			for _, pt := range ob.Points {
+				if pt.X < ob.X-1e-8 || pt.Y < ob.Y-1e-8 || pt.X > ob.X+ob.W+1e-8 || pt.Y > ob.Y+ob.H+1e-8 {
+					return fmt.Errorf("map template %q point outside bounds of %q", tid, ob.ID)
+				}
+			}
+		}
 	}
 	for _, o := range t.Spatial.Obstacles {
 		if err := checkRect("obstacle", o.ID, o.X, o.Y, o.W, o.H); err != nil {
@@ -240,6 +260,12 @@ func loadMapTemplates(dataDir string, gd *GameData) error {
 		}
 		if _, dup := gd.MapTemplatesByID[tmpl.TemplateID]; dup {
 			return fmt.Errorf("duplicate map templateId %q", tmpl.TemplateID)
+		}
+		if err := tmpl.loadColliders(dataDir); err != nil {
+			return fmt.Errorf("load map colliders: %w", err)
+		}
+		if err := tmpl.loadBushMasks(dataDir); err != nil {
+			return fmt.Errorf("load bush masks: %w", err)
 		}
 		if err := ValidateMapTemplate(&tmpl); err != nil {
 			return err

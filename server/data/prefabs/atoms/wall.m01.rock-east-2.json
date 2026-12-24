@@ -1,0 +1,26 @@
+{
+  "atomId": "wall.m01.rock-east-2",
+  "name": "端点外沿岩群 east-2",
+  "category": "wall",
+  "worldW": 6.328125,
+  "worldH": 16.5234375,
+  "visual": {
+    "asset": "/assets/props/m01/rock-east-2.png",
+    "layer": "L2",
+    "pxPerM": 11.377777777777778
+  },
+  "physics": {
+    "shape": "rect",
+    "heightClass": "high",
+    "blocksMove": true,
+    "blocksBullets": true,
+    "blocksBlast": true,
+    "w": 6.328125,
+    "h": 16.5234375
+  },
+  "lighting": {
+    "blocksVision": true,
+    "castsShadow": true,
+    "opacity": 1
+  }
+}

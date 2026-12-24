@@ -1,0 +1,19 @@
+{
+  "atomId": "tile.m21.bay_pad",
+  "name": "停放舱地面定位角",
+  "category": "tile",
+  "worldW": 4.6,
+  "worldH": 8.55,
+  "visual": {
+    "asset": "/assets/tiles/tile_m21_bay_pad.png",
+    "layer": "L0",
+    "pxPerM": 45.22
+  },
+  "physics": {
+    "shape": "none"
+  },
+  "lighting": {
+    "blocksVision": false,
+    "castsShadow": false
+  }
+}

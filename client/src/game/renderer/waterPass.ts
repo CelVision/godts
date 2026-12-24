@@ -1,5 +1,6 @@
 import { Assets, Container, Graphics, Texture, TilingSprite } from 'pixi.js';
 import type { ActorView, ObstacleView, WorldSnapshot } from '../types';
+import { obstacleContains } from '../obstacleGeometry';
 import { MAP_SIZE, wrapDelta } from './math';
 
 const WATER_TILE_BY_STYLE: Record<string, string> = {
@@ -61,6 +62,7 @@ export class WaterPass {
   private readonly fxGfx = new Graphics();
   private readonly texCache = new Map<string, Texture | 'loading' | null>();
   private readonly zoneSprites = new Map<string, TilingSprite>();
+  private readonly zoneMasks = new Map<string, { shape: Graphics; zone: ObstacleView }>();
   private readonly activeZoneIds = new Set<string>();
   private readonly actorTracks = new Map<number, ActorTrack>();
   private readonly ripples: WaterRipple[] = Array.from({ length: MAX_RIPPLES }, () => ({
@@ -137,16 +139,56 @@ export class WaterPass {
     for (let i = 0; i < this.zones.length; i++) {
       const z = this.zones[i];
       if (z.kind !== 'water_wadeable') continue;
-      if (wx >= z.x && wx <= z.x + z.w && wy >= z.y && wy <= z.y + z.h) {
+      if (obstacleContains(wx, wy, z)) {
         return true;
       }
     }
     return false;
   }
 
+  private traceZone(g: Graphics, z: ObstacleView, x: number, y: number, w: number, h: number, scale: number): Graphics {
+    if (!z.points) return g.rect(x, y, w, h);
+    for (let i = 0; i < z.points.length; ++i) {
+      const px = x + (z.points[i].x - z.x) * scale;
+      const py = y + (z.points[i].y - z.y) * scale;
+      if (i === 0) g.moveTo(px, py);
+      else g.lineTo(px, py);
+    }
+    return g.closePath();
+  }
+
+  // Reuse a mask in local meters while the camera pans or zooms.
+  private syncMask(sp: TilingSprite, z: ObstacleView, sx: number, sy: number, ppm: number): void {
+    let mask = this.zoneMasks.get(z.id);
+    if (mask && mask.zone !== z) {
+      sp.mask = null;
+      mask.shape.destroy();
+      this.zoneMasks.delete(z.id);
+      mask = undefined;
+    }
+    if (!z.points) {
+      if (sp.parent !== this.tileLayer) this.tileLayer.addChild(sp);
+      return;
+    }
+    if (!mask) {
+      // The cutout in a tiled floor can be smaller than the opening in its rim.
+      // A masked surface can safely sit above the floor and below props.
+      this.fxLayer.addChildAt(sp, 0);
+      const shape = this.traceZone(new Graphics(), z, 0, 0, z.w, z.h, 1).fill(0xffffff);
+      this.fxLayer.addChild(shape);
+      sp.mask = shape;
+      mask = { shape, zone: z };
+      this.zoneMasks.set(z.id, mask);
+    }
+    mask.shape.position.set(sx, sy);
+    mask.shape.scale.set(ppm);
+  }
+
   private clearAll(): void {
     for (const sp of this.zoneSprites.values()) sp.destroy();
     this.zoneSprites.clear();
+    for (const mask of this.zoneMasks.values()) mask.shape.destroy();
+    this.zoneMasks.clear();
     this.actorTracks.clear();
     for (let i = 0; i < MAX_RIPPLES; i++) this.ripples[i].active = false;
     for (let i = 0; i < MAX_DROPLETS; i++) this.droplets[i].active = false;
@@ -244,11 +286,12 @@ export class WaterPass {
           sp.tileScale.set(scale, scale);
           sp.tilePosition.set(driftX, driftY);
           sp.alpha = isDeep ? 0.96 : 0.86;
+          if (tz.points || this.zoneMasks.has(tz.id)) this.syncMask(sp, tz, sx, sy, ppm);
         } else {
-          this.fxGfx.rect(sx, sy, sw, sh).fill({ color: isDeep ? 0x0c4a6e : 0x0e7490, alpha: isDeep ? 0.9 : 0.65 });
+          this.traceZone(this.fxGfx, tz, sx, sy, sw, sh, ppm).fill({ color: isDeep ? 0x0c4a6e : 0x0e7490, alpha: isDeep ? 0.9 : 0.65 });
         }
         // Only draw shoreline indicator border on non-baked tile maps (m22..m34).
-        this.fxGfx.rect(sx, sy, sw, sh).stroke({
+        this.traceZone(this.fxGfx, tz, sx, sy, sw, sh, ppm).stroke({
           color: isDeep ? 0x38bdf8 : 0x99f6e4,
           width: isDeep ? 2.0 : 1.3,
           alpha: 0.25 + 0.12 * Math.sin(nowSec * 2.1 + i),
@@ -260,6 +303,8 @@ export class WaterPass {
       if (!this.activeZoneIds.has(id)) {
         sp.destroy();
         this.zoneSprites.delete(id);
+        this.zoneMasks.get(id)?.shape.destroy();
+        this.zoneMasks.delete(id);
       }
     }
 

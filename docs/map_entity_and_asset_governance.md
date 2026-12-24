@@ -28,6 +28,8 @@
 
 ## 二、六项长期开发与美术铁律
 
+35 张主地图的静态障碍已接入[贴图碰撞烘焙与逐像素验收](../server/cmd/bake-colliders/README.md)。更换贴图、尺寸或摆放后，请重新生成并核对 `prefabs/colliders/<templateId>.json`。未通过形状验收的部件保留原判定。动态门与容器各自处理，M32 酸池按透明内孔单独取样。
+
 ### 铁律 1：唯一真相源（Single Source of Truth）
 - **永久废除**“离线 Python 脚本定义布局坐标、服务端 `map_templates/*.json` 另写一套、前端再旁路读一份 `scene_layouts/*.json`”的多轨制。
 - 地图唯一权威源是 `server/data/prefabs/{atoms,rooms,buildings}/` + `server/data/map_templates/*.json`。

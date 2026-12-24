@@ -1,5 +1,6 @@
 import { Graphics, Sprite, Texture } from 'pixi.js';
-import type { ActorView, ObstacleView, WorldSnapshot } from '../types';
+import type { ActorView, WorldSnapshot } from '../types';
+import { drawWallShadows, FogWalls } from './fogShadows';
 import { clientSegmentBlockedByWall, MAP_SIZE, wrapCoord, wrapDelta } from './math';
 
 export class FogPass {
@@ -25,11 +26,7 @@ export class FogPass {
   private fogLastSelfX = -9999;
   private fogLastSelfY = -9999;
   private fogLastMapId = -1;
-  private fogLastObstacleCount = -1;
-  private fogWalls: ObstacleView[] = [];
-  private fogWallsMapId = -1;
-  private fogWallsRef: ObstacleView[] | null = null;
-  private fogWallsLen = -1;
+  private readonly fogWalls = new FogWalls();
 
   init(dpr = 1): void {
     const safeDpr = Math.min(2, Math.max(1, dpr));
@@ -162,17 +159,8 @@ export class FogPass {
     this.fogGfx.clear();
     this.wallCapGfx.clear();
 
-    const obstacles = snap.obstacles ?? [];
-    if (
-      this.fogWallsMapId !== snap.mapId ||
-      this.fogWallsRef !== obstacles ||
-      this.fogWallsLen !== obstacles.length
-    ) {
-      this.fogWallsMapId = snap.mapId;
-      this.fogWallsRef = obstacles;
-      this.fogWallsLen = obstacles.length;
-      this.fogWalls = obstacles.filter((o) => o.kind === 'wall' || o.kind === 'pillar');
-    }
+    const wallsChanged = this.fogWalls.sync(snap);
+    const walls = this.fogWalls.list;
 
     const visionM = visionMOverride ?? self.enemyVisionM;
     const sectorBonusM = sectorBonusMOverride ?? self.sectorBonusM;
@@ -228,9 +216,9 @@ export class FogPass {
       }
 
       let hasNearWalls = false;
-      if (this.fogWalls.length > 0) {
+      if (walls.length > 0) {
         const wallCheckR = extent / ppm + 8.0;
-        for (const ob of this.fogWalls) {
+        for (const ob of walls) {
           const ocx = wrapDelta(ob.x + ob.w * 0.5 - selfX, MAP_SIZE);
           const ocy = wrapDelta(ob.y + ob.h * 0.5 - selfY, MAP_SIZE);
           if (Math.hypot(ocx, ocy) <= wallCheckR + Math.max(ob.w, ob.h)) {
@@ -242,7 +230,7 @@ export class FogPass {
       const needsRedraw =
         maskDirty ||
         this.fogLastMapId !== snap.mapId ||
-        this.fogLastObstacleCount !== obstacles.length ||
+        wallsChanged ||
         (moveDist > 0.035 && (hasNearWalls || scopeR > 0)) ||
         (hasSector && yawDiff > 0.015) ||
         Math.abs(scopeR - this.fogLastScopeR) > 0.5 ||
@@ -266,7 +254,7 @@ export class FogPass {
           if (scopeR > 0) {
             const aimWX = wrapCoord(selfX + scopeRelX / ppm, MAP_SIZE);
             const aimWY = wrapCoord(selfY + scopeRelY / ppm, MAP_SIZE);
-            if (!clientSegmentBlockedByWall(obstacles, selfX, selfY, aimWX, aimWY)) {
+            if (!clientSegmentBlockedByWall(walls, selfX, selfY, aimWX, aimWY)) {
               const fx = (scopeRelX + extent) * scale;
               const fy = (scopeRelY + extent) * scale;
               const sr = scopeR * scale;
@@ -285,78 +273,7 @@ export class FogPass {
             }
           }
 
-          // Real-time 2D ray shadow volumes cast by solid walls and pillars.
-          // Paint white at normalized alpha 1.0 so overlapping faces clamp at 1.0 and
-          // fogSprite.tint + alpha blend the whole mask uniformly to fogMaxAlpha (0.90).
-          if (hasNearWalls) {
-            const maxRangeM = extent / ppm + 4.0;
-            const projDist = size * 1.6;
-            ctx.save();
-            ctx.globalCompositeOperation = 'source-over';
-            ctx.fillStyle = 'rgba(255, 255, 255, 1.0)';
-            for (const ob of this.fogWalls) {
-              const ocx = wrapDelta(ob.x + ob.w * 0.5 - selfX, MAP_SIZE);
-              const ocy = wrapDelta(ob.y + ob.h * 0.5 - selfY, MAP_SIZE);
-              if (Math.hypot(ocx, ocy) > maxRangeM + Math.max(ob.w, ob.h)) continue;
-              if (ob.kind === 'pillar') {
-                const ccx = half + ocx * ppm * scale;
-                const ccy = half + ocy * ppm * scale;
-                const cr = Math.min(ob.w, ob.h) * 0.46 * ppm * scale;
-                const dx = ccx - half;
-                const dy = ccy - half;
-                const dist = Math.hypot(dx, dy);
-                if (dist > cr + 1) {
-                  const ux = dx / dist;
-                  const uy = dy / dist;
-                  const tx = -uy * cr;
-                  const ty = ux * cr;
-                  const ax = ccx + tx;
-                  const ay = ccy + ty;
-                  const bx = ccx - tx;
-                  const by = ccy - ty;
-                  const la = Math.hypot(ax - half, ay - half) || 1;
-                  const lb = Math.hypot(bx - half, by - half) || 1;
-                  ctx.beginPath();
-                  ctx.moveTo(ax, ay);
-                  ctx.lineTo(half + ((ax - half) / la) * projDist, half + ((ay - half) / la) * projDist);
-                  ctx.lineTo(half + ((bx - half) / lb) * projDist, half + ((by - half) / lb) * projDist);
-                  ctx.lineTo(bx, by);
-                  ctx.arc(ccx, ccy, cr, Math.atan2(by - ccy, bx - ccx), Math.atan2(ay - ccy, ax - ccx), false);
-                  ctx.closePath();
-                  ctx.fill();
-                }
-                continue;
-              }
-
-              const px0 = half + (ocx - ob.w * 0.5) * ppm * scale;
-              const px1 = half + (ocx + ob.w * 0.5) * ppm * scale;
-              const py0 = half + (ocy - ob.h * 0.5) * ppm * scale;
-              const py1 = half + (ocy + ob.h * 0.5) * ppm * scale;
-              if (half > px0 && half < px1 && half > py0 && half < py1) continue;
-
-              const extrudeQuad = (ax: number, ay: number, bx: number, by: number) => {
-                const dax = ax - half;
-                const day = ay - half;
-                const dbx = bx - half;
-                const dby = by - half;
-                const la = Math.hypot(dax, day) || 1;
-                const lb = Math.hypot(dbx, dby) || 1;
-                ctx.beginPath();
-                ctx.moveTo(ax, ay);
-                ctx.lineTo(bx, by);
-                ctx.lineTo(half + (dbx / lb) * projDist, half + (dby / lb) * projDist);
-                ctx.lineTo(half + (dax / la) * projDist, half + (day / la) * projDist);
-                ctx.closePath();
-                ctx.fill();
-              };
-
-              if (half > px0) extrudeQuad(px0, py0, px0, py1);
-              if (half < px1) extrudeQuad(px1, py0, px1, py1);
-              if (half > py0) extrudeQuad(px0, py0, px1, py0);
-              if (half < py1) extrudeQuad(px0, py1, px1, py1);
-            }
-            ctx.restore();
-          }
+          if (hasNearWalls) drawWallShadows(ctx, walls, selfX, selfY, size, ppm * scale);
 
           this.fogTex.source.update();
         }
@@ -367,13 +284,12 @@ export class FogPass {
         this.fogLastSelfX = selfX;
         this.fogLastSelfY = selfY;
         this.fogLastMapId = snap.mapId;
-        this.fogLastObstacleCount = obstacles.length;
       }
 
       // Draw structural wireframe roof caps only on legacy fallback maps without exact artwork.
       if (!skipWallCaps) {
         const capRangeM = extent / ppm + 2.0;
-        for (const ob of this.fogWalls) {
+        for (const ob of walls) {
           const ocx = wrapDelta(ob.x + ob.w * 0.5 - selfX, MAP_SIZE);
           const ocy = wrapDelta(ob.y + ob.h * 0.5 - selfY, MAP_SIZE);
           if (Math.hypot(ocx, ocy) > capRangeM + Math.max(ob.w, ob.h)) continue;
@@ -381,7 +297,7 @@ export class FogPass {
           const oh = ob.h * ppm;
           const sx = toScreenX(ob.x + ob.w * 0.5) - ow * 0.5;
           const sy = toScreenY(ob.y + ob.h * 0.5) - oh * 0.5;
-          if (ob.style === 'baked_wall') {
+          if (ob.style === 'baked_wall' || ob.kind === 'door_closed') {
             continue;
           }
           if (ob.kind === 'pillar') {

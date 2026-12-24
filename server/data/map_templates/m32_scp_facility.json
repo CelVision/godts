@@ -12,7 +12,8 @@
   "isIndoor": true,
   "weatherExposure": 0.0,
   "flags": [
-    "deepzone"
+    "deepzone",
+    "polygon_colliders"
   ],
   "baseFloor": {
     "asset": "/assets/terrains/m32_scp_sterile_corridor.png",
@@ -300,21 +301,6 @@
         "player_tp_safe",
         "no_trap_spawn"
       ]
-    },
-    {
-      "id": "m32_acid_pit_zone",
-      "shape": "rect",
-      "x": 13.0,
-      "y": 13.0,
-      "w": 12.0,
-      "h": 12.0,
-      "tags": [
-        "water_deep",
-        "no_loot_spawn",
-        "no_trap_spawn",
-        "npc_forbidden",
-        "no_player_tp"
-      ]
     }
   ],
   "spatial": {
@@ -357,10 +343,68 @@
         "id": "m32_acid_pit",
         "kind": "water_deep",
         "style": "pool",
-        "x": 13.0,
-        "y": 13.0,
-        "w": 12.0,
-        "h": 12.0
+        "x": 13.6054,
+        "y": 13.3,
+        "w": 10.7892,
+        "h": 11.3661,
+        "points": [
+          {
+            "x": 13.6054,
+            "y": 15.5393
+          },
+          {
+            "x": 15.7429,
+            "y": 13.3679
+          },
+          {
+            "x": 15.9804,
+            "y": 13.3
+          },
+          {
+            "x": 22.0196,
+            "y": 13.3
+          },
+          {
+            "x": 22.2911,
+            "y": 13.4018
+          },
+          {
+            "x": 24.2929,
+            "y": 15.3696
+          },
+          {
+            "x": 24.3946,
+            "y": 15.6071
+          },
+          {
+            "x": 24.3946,
+            "y": 22.325
+          },
+          {
+            "x": 24.3268,
+            "y": 22.5286
+          },
+          {
+            "x": 22.2911,
+            "y": 24.5643
+          },
+          {
+            "x": 21.9857,
+            "y": 24.6661
+          },
+          {
+            "x": 16.0143,
+            "y": 24.6661
+          },
+          {
+            "x": 15.7429,
+            "y": 24.5982
+          },
+          {
+            "x": 13.6054,
+            "y": 22.4268
+          }
+        ]
       }
     ],
     "chestPoints": [

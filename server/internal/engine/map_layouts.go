@@ -2,7 +2,6 @@ package engine
 
 import (
 	"fmt"
-	"math"
 
 	"dts2d/internal/config"
 )
@@ -142,10 +141,7 @@ func addBuildingRoom(
 
 func pointClearOfObstaclesList(obs []config.RectObstacle, x, y, r float64) bool {
 	for _, ob := range obs {
-		nx := math.Max(ob.X, math.Min(x, ob.X+ob.W))
-		ny := math.Max(ob.Y, math.Min(y, ob.Y+ob.H))
-		dx, dy := x-nx, y-ny
-		if dx*dx+dy*dy < r*r {
+		if diskHitsObstacle(x, y, r, ob) {
 			return false
 		}
 	}

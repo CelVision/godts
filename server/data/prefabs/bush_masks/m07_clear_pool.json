@@ -1,0 +1,62 @@
+{
+  "hedge_01": {
+    "cols": 68,
+    "rows": 38,
+    "bits": "AAAAAAAAAAAAwKNBlEEwPgDA////////PwD/////////D/j/////////gf////////8f/P/////////B/////////3/+/////////+f/////////f/7/////////5/////////9//v/////////n/////////3/+/////////+f/////////f/7/////////5/////////9//v/////////n/////////3/+/////////+f/////////f/7/////////5/////////9//v/////////n/////////3/+/////////+f/////////f/7/////////5/////////9//v/////////H/////////3/8/////////4P/////////H/D/////////AP7///////8HgP/////9/wcAAAAAAAAAAAA="
+  },
+  "hedge_02": {
+    "cols": 68,
+    "rows": 38,
+    "bits": "AAAAAAAAAAAAgBCCuDFADAAA/f//////DwD+////////B+D///////9/AP////////8P+P////////+B/////////x/8/////////8H/////////P/7/////////5/////////9//v/////////n/////////3/+/////////+f/////////f/7/////////5/////////9//v/////////j/////////3/+/////////+f/////////f/7/////////5/////////9//P/////////H/////////3/8/////////8f/////////P/7/////////w/////////8//P////////+D/////////x/4/////////wH/////////D+D///////9/APj///////8BAO89P/+//AMAAAAAAAAAAAA="
+  },
+  "hedge_03": {
+    "cols": 77,
+    "rows": 61,
+    "bits": "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAEAAAAAAAAAQP8AAAAAAAAAAPx/AAAAAAAAAMj/HwAAAAAAAID//wMAAAAAAAD4//8BAAAAAADx//8/AAAAAID7////HwAAAID5/////wEAAAD//////38AAADw//////8PAADw////////AwCA////////fwAA+P///////w8AgP////////8BAPz///////8/AMD/////////BwD8/////////wCA/////////x8A+P////////8DAP////////9/AOD/////////DwD8/////////wPA/////////x8A+P////////8DAP////////9/AOD/////////BwD8/////////wAA/////////wcA4P///////z8AAPz///////8BAID///////8/AADg////////AAAA/P//////AQAAAP//////GwAAAMD/////DwAAAAD4////zwAAAAAA/v///wAAAAAAwP//RxAAAAAAAPD/fwAAAAAAAAD+/wMAAAAAAAAA/h8AAAAAAAAAgP8BAAAAAAAAAMAgAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"
+  },
+  "hedge_04": {
+    "cols": 68,
+    "rows": 38,
+    "bits": "AAAAAAAAAAAAwKNBlEEwPgDA////////PwD/////////D/j/////////gf////////8f/P/////////B/////////3/+/////////+f/////////f/7/////////5/////////9//v/////////n/////////3/+/////////+f/////////f/7/////////5/////////9//v/////////n/////////3/+/////////+f/////////f/7/////////5/////////9//v/////////n/////////3/+/////////+f/////////f/7/////////5/////////9//v/////////H/////////3/8/////////4P/////////H/D/////////AP7///////8HgP/////9/wcAAAAAAAAAAAA="
+  },
+  "hedge_05": {
+    "cols": 68,
+    "rows": 38,
+    "bits": "AAAAAAAAAAAAgBCCuDFADAAA/f//////DwD+////////B+D///////9/AP////////8P+P////////+B/////////x/8/////////8H/////////P/7/////////5/////////9//v/////////n/////////3/+/////////+f/////////f/7/////////5/////////9//v/////////j/////////3/+/////////+f/////////f/7/////////5/////////9//P/////////H/////////3/8/////////8f/////////P/7/////////w/////////8//P////////+D/////////x/4/////////wH/////////D+D///////9/APj///////8BAO89P/+//AMAAAAAAAAAAAA="
+  },
+  "hedge_06": {
+    "cols": 68,
+    "rows": 38,
+    "bits": "AAAAAAAAAAAAAFwYAAAAAAAA9P8bAAAAAAD4//8zAAAAAID///8HAAAAAPz///8HAAAA4P/////H8wAA/////////wPw////////P4D/////////B/z/////////wf////////8f/P/////////B/////////x/+/////////+H/////////P/7/////////5/////////9//v/////////n/////////3/8/////////8P/////////f/z/////////x/////////9/+P////////+D/////////x/8/////////wH/////////H+D/////////AP7///////8P4P////////8A+P///////w8A/I//////PwAAA/D/////AQAAAPD///8PAAAAAITz/38AAAAAAACUHwAAAAAAAAAAAAA="
+  },
+  "hedge_07": {
+    "cols": 38,
+    "rows": 68,
+    "bits": "AAAAAADg//8/APj//x/A////D/j///8H/v///8P/////8P///z/8////D//////n//////n///9//v///5//////5//////x////f/z///8f/////+f/////+f///3/8////H//////H//////H///9//P///5//////x//////w////f/z///8f/////8f/////+f///3/+////H//////H//////n///9//P///5//////x//////x////f/z///+f/////8f/////8f///3/8////H//////H//////n///9//v///x//////5//////x////f/z///8f/////+f/////+f///3/+////n//////H//////H///9//P///x//////g//////g////H/D///8D8P//fwDw//8HAAAAAAA="
+  },
+  "hedge_08": {
+    "cols": 38,
+    "rows": 68,
+    "bits": "AAAAAAAA//4BAOD//wcA////B+D///8D/v///4H///9/4P///z/8////D//////D//////H///9//v///5//////x//////x////f/z///+f/////8f/////8P///z/8////H//////D//////H///9//P///x//////5//////5////f/z///8f/////8f/////+f///3/+////H//////n//////n///9//v///w//////w//////x////f/7///8f/////8f/////8f///3/8////D//////j//////H///9//P///x//////x//////4////f/z///8f/////8f/////8f///z/+////H/////+H//////H///9/+P///w/+////gf///3+A////D8D///8BwP//HwDA/w8BAAAAAAA="
+  },
+  "hedge_09": {
+    "cols": 38,
+    "rows": 68,
+    "bits": "AAAAAAAAwDsAAAD4HwAA8P8/AAD8//8AgP//PwD4//8fAP7//w+A////B+D///8D+P///wD+//8/wP///w/w////A/z///8A////f4D///8f4P///wf8////Af///3/A////H/D///8D+P///wD+//9/gP///w/w////B/z///8A////P8D///8H+P///wH+////gP///z/g////D/z///+B////f+D///8f8P///wf8////g////3/w////H/z///8D/v///8D///8/+P///w/+////Af///z/A////D/D///8D/P///4H///9/wP///x/4////B/7///+B////f8D///8/8P///w/4////Af///3+A////D+D///8D+P///wD4//8fAPz//wcA/v8/AAD+/wcAAP8/AQAA/AAAAAAAAAA="
+  },
+  "hedge_10": {
+    "cols": 38,
+    "rows": 68,
+    "bits": "AAAAAADg//8/APj//x/A////D/j///8H/v///8P/////8P///z/8////D//////n//////n///9//v///5//////5//////x////f/z///8f/////+f/////+f///3/8////H//////H//////H///9//P///5//////x//////w////f/z///8f/////8f/////+f///3/+////H//////H//////n///9//P///5//////x//////x////f/z///+f/////8f/////8f///3/8////H//////H//////n///9//v///x//////5//////x////f/z///8f/////+f/////+f///3/+////n//////H//////H///9//P///x//////g//////g////H/D///8D8P//fwDw//8HAAAAAAA="
+  },
+  "hedge_11": {
+    "cols": 75,
+    "rows": 75,
+    "bits": "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAXAAAAAAAAAAD/AAAAAAAAAAD4PwAAAAAAAADw/wcAAAAAAADA/38AAAAAAAAA//8HAAAAAAAA/P9/AAAAAAAA+P//AwAAAAAAwP//PwAAAAAAAP///wcAAAAAAPz///8AAAAAAOD///8HAAAAAMD///9/AAAAAAD/////BwAAAAD+////PwAAAADw/////wMAAACA/////z8AAACA//////8BAAAA/P////8fAAAA8P//////AAAA4P//////BwAAAP//////PwAAAPz//////wEAAOD//////w8AAMD//////z8AAAD///////8BAAD4//////8HAAD4//////8fAADA////////AAAA////////AwAA+P//////DwAA+P//////HwAAwP//////fwAAAP///////wEAAPz//////wcAAPD//////z8AAID//////38AAAD+//////8DAAD4//////8HAADA//////8/AAAA////////AAAA8P//////AQAAwP//////BwAAAPz/////PwAAAOD//////wAAAAD//////wEAAADw/////wcAAACA/////z8AAAAA/P////8AAAAAwP////8BAAAAAPz///8PAAAAAMD///8fAAAAAAD8//9/AAAAAADg////AwAAAAAA/P//DwAAAAAAgP//HwAAAAAAAPz/fwAAAAAAAMD//wMAAAAAAAD4/wcAAAAAAACA/x8AAAAAAAAA+P8AAAAAAAAAwP8BAAAAAAAAAPADAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA="
+  },
+  "hedge_12": {
+    "cols": 78,
+    "rows": 65,
+    "bits": "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABwAAAAAAAAAAMAPAAAAAAAAAAD4fwAAAAAAAADA/38AAAAAAAAA/P8/AAAAAAAAAP//HwAAAAAAAOD//38AAAAAAAD8//8fAAAAAACA////DwAAAAAA4P///w8AAAAAAPj///8DAAAAAAD/////AwAAAADA/////wMAAAAA+P////8AAAAAAP7///9/AAAAAID/////PwAAAADw/////z8AAAAA/P////8PAAAAgP//////BwAAAMD//////wcAAADg//////8DAAAA/P//////BwAAAP///////wcAAMD///////8DAADg////////BwAA+P///////wMAAPj///////8BAAD8////////AAAA/////////wAAgP///////38AAAD///////8fAAAA////////BwAAAPz//////wEAAAD+//////8AAACA//////8/AAAAwP//////DwAAAMD//////wEAAADw/////38AAAAA+P////8fAAAAAPD/////BwAAAADw/////wEAAAAA/P///z8AAAAAAPz///8HAAAAAAD8////AQAAAAAA/v//PwAAAAAAAP///w8AAAAAAAD///8AAAAAAAAA//8fAAAAAAAAwP//AwAAAAAAAID/fwAAAAAAAADA/w8AAAAAAAAAAH4BAAAAAAAAAAACAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=="
+  }
+}

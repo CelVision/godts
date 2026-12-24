@@ -30,7 +30,7 @@
       "atomId": "tile.m22.altar_sakura",
       "x": 75.5,
       "y": 45.0,
-      "rotDeg": 90
+      "rotDeg": -90
     },
     {
       "id": "alt_s",
@@ -44,7 +44,7 @@
       "atomId": "tile.m22.altar_maple",
       "x": 14.5,
       "y": 45.0,
-      "rotDeg": 270
+      "rotDeg": 90
     },
     {
       "id": "bk_n",
@@ -63,8 +63,8 @@
     {
       "id": "bk_s",
       "atomId": "tile.m22.blanket",
-      "x": 38.8,
-      "y": 71.2,
+      "x": 39.9,
+      "y": 72.6,
       "rotDeg": 28
     },
     {
@@ -91,8 +91,8 @@
     {
       "id": "bn_s",
       "atomId": "prop.m22.bench",
-      "x": 50.5,
-      "y": 77.5,
+      "x": 49.9,
+      "y": 76.4,
       "rotDeg": 90
     },
     {
@@ -330,7 +330,7 @@
         "y": 56.5
       },
       {
-        "x": 51.5,
+        "x": 52.4,
         "y": 75.5
       },
       {
@@ -368,8 +368,8 @@
     {
       "instanceId": "m22_ctr_4",
       "containerId": "m22_picnic_basket",
-      "x": 51.5,
-      "y": 75.5,
+      "x": 39.9,
+      "y": 72.6,
       "capacityOverride": 4
     },
     {

@@ -2,6 +2,7 @@ import { Container, Graphics, Text, TextStyle } from 'pixi.js';
 import type { WorldSnapshot } from '../types';
 import type { ExactSceneItem } from './exactScenePass';
 import { MAP_SIZE } from './math';
+import { bushSpans } from './bushMask';
 
 export interface InspectOverlayOptions {
   showPhysicsOverlay: boolean;
@@ -38,6 +39,7 @@ function drawDashedPolygon(
 
 function zoneRegionStyle(tags?: string[]): { fill: number; stroke: number; dashed: boolean; short: string } {
   const t = new Set(tags ?? []);
+  if (t.has('void')) return { fill: 0x6d28d9, stroke: 0xc4b5fd, dashed: false, short: '禁行' };
   if (t.has('water_deep')) return { fill: 0x1d4ed8, stroke: 0x60a5fa, dashed: false, short: '深水/禁TP' };
   if (t.has('water_wadeable')) return { fill: 0x06b6d4, stroke: 0x22d3ee, dashed: false, short: '浅水/禁TP' };
   if (t.has('no_player_tp')) return { fill: 0xe11d48, stroke: 0xfb7185, dashed: true, short: '禁TP' };
@@ -167,20 +169,34 @@ export function drawInspectOverlay(
   }
 
   if (opts.showPhysicsOverlay) {
-    // Water / terrain zones
+    // Water and dry, impassable terrain
     for (const tz of snap.terrainZones ?? []) {
+      const isVoid = tz.kind === 'void';
       const isDeep = tz.kind === 'water_deep';
+      const fill = isVoid ? 0x6d28d9 : isDeep ? 0x1d4ed8 : 0x06b6d4;
+      const stroke = isVoid ? 0xc4b5fd : isDeep ? 0x60a5fa : 0x22d3ee;
       const x = toScreenX(tz.x);
       const y = toScreenY(tz.y);
       const w = tz.w * ppm;
       const h = tz.h * ppm;
-      gfx.rect(x, y, w, h).fill({ color: isDeep ? 0x1d4ed8 : 0x06b6d4, alpha: isDeep ? 0.22 : 0.15 });
-      gfx.rect(x, y, w, h).stroke({ color: isDeep ? 0x60a5fa : 0x22d3ee, width: 1.8, alpha: 0.85 });
-      if (opts.showLabels) addLabel(labelLayer, labelStyle, `${tz.kind}`, x + w * 0.5, y + 10, 0x7dd3fc);
+      const shape = tz.points ? gfx.poly(tz.points.flatMap(p => [toScreenX(p.x), toScreenY(p.y)])) : gfx.rect(x, y, w, h);
+      shape.fill({ color: fill, alpha: isVoid || isDeep ? 0.22 : 0.15 })
+        .stroke({ color: stroke, width: 1.8, alpha: 0.85 });
+      if (opts.showLabels) addLabel(labelLayer, labelStyle, isVoid ? '禁行' : `${tz.kind}`, x + w * 0.5, y + 10, stroke);
     }
 
     // Bushes & canopies
     for (const bu of snap.bushes ?? []) {
+      if (bu.bushMask) {
+        const spans = bushSpans(bu.bushMask);
+        const dx = bu.w * ppm / bu.bushMask.cols, dy = bu.h * ppm / bu.bushMask.rows;
+        const x = toScreenX(bu.x), y = toScreenY(bu.y);
+        for (let i = 0; i < spans.length; i += 3) {
+          gfx.rect(x + spans[i] * dx, y + spans[i+1] * dy, spans[i+2] * dx, dy);
+        }
+        gfx.fill({ color: 0x84cc16, alpha: 0.38 });
+        continue;
+      }
       drawDashedRect(gfx, toScreenX(bu.x), toScreenY(bu.y), bu.w * ppm, bu.h * ppm, 0x84cc16, 1.3, 0.85, 4);
     }
     for (const sc of snap.scenery ?? []) {
@@ -195,7 +211,11 @@ export function drawInspectOverlay(
       const y = toScreenY(ob.y);
       const w = ob.w * ppm;
       const h = ob.h * ppm;
-      if (ob.kind === 'wall') {
+      if (ob.points) {
+        const color = ob.kind === 'pillar' ? 0xfacc15 : ob.kind === 'wall' ? 0xef4444 : 0xf97316;
+        gfx.poly(ob.points.flatMap(p => [toScreenX(p.x), toScreenY(p.y)]))
+          .fill({ color, alpha: 0.2 }).stroke({ color, width: 2, alpha: 0.95 });
+      } else if (ob.kind === 'wall') {
         if (ob.style === 'baked_wall') {
           gfx.rect(x, y, w, h).fill({ color: 0xf43f5e, alpha: 0.16 });
           drawDashedRect(gfx, x, y, w, h, 0xfb7185, 2.0, 0.95, 5);
@@ -218,7 +238,8 @@ export function drawInspectOverlay(
       const y = toScreenY(dr.y);
       const w = Math.max(4, dr.w * ppm);
       const h = Math.max(4, dr.h * ppm);
-      gfx.rect(x, y, w, h).fill({ color: 0x06b6d4, alpha: 0.34 }).stroke({ color: 0x22d3ee, width: 2.4, alpha: 1.0 });
+      const shape = dr.points ? gfx.poly(dr.points.flatMap(p => [toScreenX(p.x), toScreenY(p.y)])) : gfx.rect(x, y, w, h);
+      shape.fill({ color: 0x06b6d4, alpha: 0.34 }).stroke({ color: 0x22d3ee, width: 2.4, alpha: 1.0 });
       if (opts.showLabels) addLabel(labelLayer, labelStyle, `D:${dr.id}`, x + w * 0.5, y - 5, 0x67e8f9);
     }
 

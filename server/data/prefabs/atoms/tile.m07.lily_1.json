@@ -1,0 +1,19 @@
+{
+  "atomId": "tile.m07.lily_1",
+  "name": "水畔睡莲 1",
+  "category": "tile",
+  "worldW": 5.4,
+  "worldH": 2.7,
+  "visual": {
+    "asset": "/assets/tiles/tile_m07_lily_1.png",
+    "layer": "L0",
+    "pxPerM": 32.96
+  },
+  "physics": {
+    "shape": "none"
+  },
+  "lighting": {
+    "blocksVision": false,
+    "castsShadow": false
+  }
+}

@@ -50,7 +50,7 @@ func TestMapTemplatesIntegrity(t *testing.T) {
 	}
 
 	m07 := gd.MapTemplatesByID["m07_clear_pool"]
-	if m07 == nil || m07.SchemaVersion != 2 || len(m07.Buildings) != 3 || len(m07.OutdoorEntities) == 0 || len(m07.Spatial.TerrainZones) != 4 || len(m07.Containers) != 4 {
+	if m07 == nil || m07.SchemaVersion != 2 || len(m07.Buildings) != 3 || len(m07.OutdoorEntities) == 0 || len(m07.Spatial.TerrainZones) != 25 || len(m07.Containers) != 4 {
 		t.Fatalf("m07_clear_pool v2 4-quadrant pool layout mismatch: %+v", m07)
 	}
 	m32b1 := gd.MapTemplatesByID["m32_level_0"]
@@ -105,6 +105,15 @@ func TestValidateMapTemplateRejectsInvalidDefinitions(t *testing.T) {
 		{"bad_spatial_size", func(t *MapTemplate) { t.Spatial.Width = 60 }},
 		{"obstacle_zero_w", func(t *MapTemplate) {
 			t.Spatial.Obstacles = []RectObstacle{{ID: "o1", Kind: "wall", X: 10, Y: 10, W: 0, H: 4}}
+		}},
+		{"terrain_outside_bounds", func(t *MapTemplate) {
+			t.Spatial.TerrainZones = []RectObstacle{{ID: "pit", W: 2, H: 2, Points: []Vec2{{0, 0}, {3, 0}, {0, 1}}}}
+		}},
+		{"concave_collider", func(t *MapTemplate) {
+			t.Spatial.Obstacles = []RectObstacle{{ID: "wall", W: 2, H: 2, Points: []Vec2{{0, 0}, {2, 0}, {1, 1}, {2, 2}, {0, 2}}}}
+		}},
+		{"reversed_collider", func(t *MapTemplate) {
+			t.Spatial.Obstacles = []RectObstacle{{ID: "wall", W: 2, H: 2, Points: []Vec2{{0, 0}, {0, 2}, {2, 0}}}}
 		}},
 		{"obstacle_oob", func(t *MapTemplate) {
 			t.Spatial.Obstacles = []RectObstacle{{ID: "o1", Kind: "wall", X: 88, Y: 10, W: 5, H: 4}}

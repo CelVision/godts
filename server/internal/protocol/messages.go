@@ -474,6 +474,8 @@ type RadarReportView struct {
 }
 
 type ChestView struct {
+	VisualW        float64       `json:"visualW,omitempty"`
+	VisualH        float64       `json:"visualH,omitempty"`
 	ID             uint64        `json:"id"`
 	Tier           string        `json:"tier"` // "large" | "small" (legacy fallback)
 	ContainerID    string        `json:"containerId,omitempty"`
@@ -500,19 +502,20 @@ type ChestView struct {
 }
 
 type DoorView struct {
-	ID         string  `json:"id"`
-	DeviceID   string  `json:"deviceId,omitempty"`
-	PrefabID   string  `json:"prefabId,omitempty"`
-	DeviceKind string  `json:"deviceKind"` // "door_blast" | "door_iron" | "door_glass"
-	Label      string  `json:"label,omitempty"`
-	GroupTag   string  `json:"groupTag,omitempty"`
-	X          float64 `json:"x"`
-	Y          float64 `json:"y"`
-	W          float64 `json:"w"`
-	H          float64 `json:"h"`
-	Open       bool    `json:"open"`
-	Locked     bool    `json:"locked,omitempty"`
-	UnlockKey  string  `json:"unlockKey,omitempty"`
+	Points     []config.Vec2 `json:"points,omitempty"`
+	ID         string        `json:"id"`
+	DeviceID   string        `json:"deviceId,omitempty"`
+	PrefabID   string        `json:"prefabId,omitempty"`
+	DeviceKind string        `json:"deviceKind"` // "door_blast" | "door_iron" | "door_glass"
+	Label      string        `json:"label,omitempty"`
+	GroupTag   string        `json:"groupTag,omitempty"`
+	X          float64       `json:"x"`
+	Y          float64       `json:"y"`
+	W          float64       `json:"w"`
+	H          float64       `json:"h"`
+	Open       bool          `json:"open"`
+	Locked     bool          `json:"locked,omitempty"`
+	UnlockKey  string        `json:"unlockKey,omitempty"`
 }
 
 type DeviceView struct {
@@ -532,13 +535,17 @@ type DeviceView struct {
 }
 
 type ObstacleView struct {
-	ID    string  `json:"id"`
-	Kind  string  `json:"kind,omitempty"`
-	Style string  `json:"style,omitempty"`
-	X     float64 `json:"x"`
-	Y     float64 `json:"y"`
-	W     float64 `json:"w"`
-	H     float64 `json:"h"`
+	ID           string           `json:"id"`
+	Kind         string           `json:"kind,omitempty"` // terrainZones: water_wadeable, water_deep, or void (dry, impassable).
+	Style        string           `json:"style,omitempty"`
+	X            float64          `json:"x"`
+	Y            float64          `json:"y"`
+	W            float64          `json:"w"`
+	H            float64          `json:"h"`
+	Points       []config.Vec2    `json:"points,omitempty"`       // Convex world-space outline, clockwise in screen coordinates. X/Y/W/H remain the bounds.
+	VisionPoints *[]config.Vec2   `json:"visionPoints,omitempty"` // Omitted: use physics. Empty: no shadow. Otherwise: independent world-space polygon.
+	BushMask     *config.BushMask `json:"bushMask,omitempty"`
+	ShadowGroup  string           `json:"shadowGroup,omitempty"`
 }
 
 type SceneryView struct {

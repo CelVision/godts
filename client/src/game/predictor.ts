@@ -1,4 +1,5 @@
-import type { ActorView, ChestView, ObstacleView, WorldSnapshot } from './types';
+import { diskHitsObstacle, obstacleContains } from './obstacleGeometry';
+import type { ActorView, ChestView, DoorView, ObstacleView, WorldSnapshot } from './types';
 
 const MAP_SIZE = 90.0;
 const ACTOR_RADIUS = 0.45;
@@ -50,43 +51,27 @@ function terrainSpeedMultAt(x: number, y: number, terrainZones?: ObstacleView[])
   for (let i = 0; i < terrainZones.length; i++) {
     const tz = terrainZones[i];
     if (tz.w <= 0 || tz.h <= 0) continue;
-    if (x >= tz.x && x <= tz.x + tz.w && y >= tz.y && y <= tz.y + tz.h) {
+    if (obstacleContains(x, y, tz)) {
       return tz.kind === 'water_wadeable' ? WATER_WADE_SPEED_MULT : 1.0;
     }
   }
   return 1.0;
 }
 
-function circleHitsObstacle(cx: number, cy: number, r: number, obstacles: ObstacleView[], chests?: ChestView[], terrainZones?: ObstacleView[]): boolean {
-  const r2 = r * r;
+function diskHitsWrapped(cx: number, cy: number, r: number, ob: ObstacleView, correction?: { x: number; y: number }): boolean {
+  const ox = ob.x + ob.w * 0.5;
+  const oy = ob.y + ob.h * 0.5;
+  return diskHitsObstacle(ox + wrapDelta(cx - ox), oy + wrapDelta(cy - oy), r, ob, correction);
+}
+
+// Return a blocking outline for sliding, true for plain rectangles, false for open space.
+function circleHitsObstacle(cx: number, cy: number, r: number, obstacles: ObstacleView[], chests?: ChestView[], terrainZones?: ObstacleView[], doors?: DoorView[]): boolean | ObstacleView {
   for (const ob of obstacles) {
-    const ox = ob.x + ob.w * 0.5;
-    const oy = ob.y + ob.h * 0.5;
-    const rx = ox + wrapDelta(cx - ox);
-    const ry = oy + wrapDelta(cy - oy);
-    const nearX = Math.max(ob.x, Math.min(rx, ob.x + ob.w));
-    const nearY = Math.max(ob.y, Math.min(ry, ob.y + ob.h));
-    const dx = rx - nearX;
-    const dy = ry - nearY;
-    if (dx * dx + dy * dy < r2) {
-      return true;
-    }
+    if (diskHitsWrapped(cx, cy, r, ob)) return ob.points ? ob : true;
   }
-  if (terrainZones) {
-    for (let i = 0; i < terrainZones.length; i++) {
-      const tz = terrainZones[i];
-      if (tz.kind !== 'water_deep' || tz.w <= 0 || tz.h <= 0) continue;
-      const ox = tz.x + tz.w * 0.5;
-      const oy = tz.y + tz.h * 0.5;
-      const rx = ox + wrapDelta(cx - ox);
-      const ry = oy + wrapDelta(cy - oy);
-      const nearX = Math.max(tz.x, Math.min(rx, tz.x + tz.w));
-      const nearY = Math.max(tz.y, Math.min(ry, tz.y + tz.h));
-      const dx = rx - nearX;
-      const dy = ry - nearY;
-      if (dx * dx + dy * dy < r2) {
-        return true;
-      }
+  if (doors) {
+    for (const dr of doors) {
+      if (!dr.open && diskHitsWrapped(cx, cy, r, dr)) return dr.points ? dr : true;
     }
   }
   if (chests) {
@@ -101,12 +86,27 @@ function circleHitsObstacle(cx: number, cy: number, r: number, obstacles: Obstac
       const nearY = Math.max(ch.y - hh, Math.min(ry, ch.y + hh));
       const dx = rx - nearX;
       const dy = ry - nearY;
-      if (dx * dx + dy * dy < r2) {
+      if (dx * dx + dy * dy < r * r) {
         return true;
       }
     }
   }
+  if (terrainZones) {
+    for (const tz of terrainZones) {
+      if ((tz.kind === 'water_deep' || tz.kind === 'void') && tz.w > 0 && tz.h > 0 && diskHitsWrapped(cx, cy, r, tz)) {
+        return tz.points ? tz : true;
+      }
+    }
+  }
   return false;
+}
+
+function slideAlongOutline(ob: ObstacleView, x: number, y: number, obstacles: ObstacleView[], chests?: ChestView[], terrainZones?: ObstacleView[], doors?: DoorView[]) {
+  const correction = { x: 0, y: 0 };
+  diskHitsWrapped(x, y, ACTOR_RADIUS, ob, correction);
+  const nx = wrapCoord(x + correction.x);
+  const ny = wrapCoord(y + correction.y);
+  return circleHitsObstacle(nx, ny, ACTOR_RADIUS, obstacles, chests, terrainZones, doors) ? null : { x: nx, y: ny };
 }
 
 function stepPhysics(
@@ -118,6 +118,7 @@ function stepPhysics(
   obstacles: ObstacleView[],
   chests?: ChestView[],
   terrainZones?: ObstacleView[],
+  doors?: DoorView[],
 ): { x: number; y: number } {
   const mag = Math.hypot(moveX, moveY);
   if (mag < 1e-6 || speedMps <= 0) {
@@ -130,14 +131,19 @@ function stepPhysics(
 
   if (dx !== 0) {
     const tryX = wrapCoord(nextX + dx);
-    if (!circleHitsObstacle(tryX, nextY, ACTOR_RADIUS, obstacles, chests, terrainZones)) {
+    const hit = circleHitsObstacle(tryX, nextY, ACTOR_RADIUS, obstacles, chests, terrainZones, doors);
+    if (typeof hit === 'object') {
+      const slide = slideAlongOutline(hit, tryX, nextY + dy, obstacles, chests, terrainZones, doors);
+      if (slide) return slide;
+    }
+    if (!hit) {
       nextX = tryX;
-    } else if (!circleHitsObstacle(nextX, nextY, ACTOR_RADIUS, obstacles, chests, terrainZones)) {
+    } else if (!circleHitsObstacle(nextX, nextY, ACTOR_RADIUS, obstacles, chests, terrainZones, doors)) {
       let lo = 0;
       let hi = 1;
       for (let i = 0; i < 5; i++) {
         const mid = (lo + hi) * 0.5;
-        if (!circleHitsObstacle(wrapCoord(nextX + dx * mid), nextY, ACTOR_RADIUS, obstacles, chests, terrainZones)) {
+        if (!circleHitsObstacle(wrapCoord(nextX + dx * mid), nextY, ACTOR_RADIUS, obstacles, chests, terrainZones, doors)) {
           lo = mid;
         } else {
           hi = mid;
@@ -148,14 +154,19 @@ function stepPhysics(
   }
   if (dy !== 0) {
     const tryY = wrapCoord(nextY + dy);
-    if (!circleHitsObstacle(nextX, tryY, ACTOR_RADIUS, obstacles, chests, terrainZones)) {
+    const hit = circleHitsObstacle(nextX, tryY, ACTOR_RADIUS, obstacles, chests, terrainZones, doors);
+    if (typeof hit === 'object') {
+      const slide = slideAlongOutline(hit, nextX, tryY, obstacles, chests, terrainZones, doors);
+      if (slide) return slide;
+    }
+    if (!hit) {
       nextY = tryY;
-    } else if (!circleHitsObstacle(nextX, nextY, ACTOR_RADIUS, obstacles, chests, terrainZones)) {
+    } else if (!circleHitsObstacle(nextX, nextY, ACTOR_RADIUS, obstacles, chests, terrainZones, doors)) {
       let lo = 0;
       let hi = 1;
       for (let i = 0; i < 5; i++) {
         const mid = (lo + hi) * 0.5;
-        if (!circleHitsObstacle(nextX, wrapCoord(nextY + dy * mid), ACTOR_RADIUS, obstacles, chests, terrainZones)) {
+        if (!circleHitsObstacle(nextX, wrapCoord(nextY + dy * mid), ACTOR_RADIUS, obstacles, chests, terrainZones, doors)) {
           lo = mid;
         } else {
           hi = mid;
@@ -308,7 +319,7 @@ export class ClientPredictor {
       entry.phaseWindupPct,
       entry.speedMps,
     ) * terrainSpeedMultAt(this.predX, this.predY, snap.terrainZones);
-    const next = stepPhysics(this.predX, this.predY, moveX, moveY, spd, snap.obstacles ?? [], snap.chests, snap.terrainZones);
+    const next = stepPhysics(this.predX, this.predY, moveX, moveY, spd, snap.obstacles ?? [], snap.chests, snap.terrainZones, snap.doors);
     this.predX = next.x;
     this.predY = next.y;
   }
@@ -365,6 +376,7 @@ export class ClientPredictor {
     const authSpeedMps = authSelf.speedMps ?? 0;
     const obstacles = snap.obstacles ?? [];
     const chests = snap.chests;
+    const doors = snap.doors;
     const terrainZones = snap.terrainZones;
     for (const p of this.pending) {
       if (!p.canPredictMove) continue;
@@ -382,7 +394,7 @@ export class ClientPredictor {
         authPhaseWindupPct,
         authSpeedMps,
       ) * terrainSpeedMultAt(rx, ry, terrainZones);
-      const next = stepPhysics(rx, ry, p.moveX, p.moveY, spd, obstacles, chests, terrainZones);
+      const next = stepPhysics(rx, ry, p.moveX, p.moveY, spd, obstacles, chests, terrainZones, doors);
       rx = next.x;
       ry = next.y;
       if (remFireSlow > 0) remFireSlow = Math.max(0, remFireSlow - FIXED_DT);

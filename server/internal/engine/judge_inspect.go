@@ -35,10 +35,6 @@ type InspectAuditReport struct {
 	Issues       []InspectAuditIssue `json:"issues"`
 }
 
-func inspectPointInRect(px, py float64, ob config.RectObstacle) bool {
-	return px >= ob.X && px <= ob.X+ob.W && py >= ob.Y && py <= ob.Y+ob.H
-}
-
 func inspectRectOutOfBounds(ob config.RectObstacle) bool {
 	const eps = 0.05
 	return ob.W <= 0 || ob.H <= 0 || ob.X < -eps || ob.Y < -eps || ob.X+ob.W > MapSize+eps || ob.Y+ob.H > MapSize+eps
@@ -133,18 +129,22 @@ func JudgeZoneInspectAudit(z *MapZone, tmpl *config.MapTemplate) InspectAuditRep
 				Y:        ch.Y,
 			})
 		}
-		if pointInNoSpawnTerrain(z, ch.X, ch.Y) {
+		if tz, ok := terrainZoneAt(z, ch.X, ch.Y); ok && JudgeTerrainBlocksSpawn(tz.Kind) {
+			code, area := "chest_in_water", "水体"
+			if tz.Kind == "void" {
+				code, area = "chest_in_void", "镂空禁行区"
+			}
 			rep.Issues = append(rep.Issues, InspectAuditIssue{
 				Severity: "error",
-				Code:     "chest_in_water",
+				Code:     code,
 				EntityID: fmt.Sprintf("chest_%d", ch.ID),
-				Message:  fmt.Sprintf("容器「%s」中心落入水体", chestDisplayLabel(ch)),
+				Message:  fmt.Sprintf("容器「%s」中心落入%s", chestDisplayLabel(ch), area),
 				X:        ch.X,
 				Y:        ch.Y,
 			})
 		}
 		for _, w := range solidWalls {
-			if inspectPointInRect(ch.X, ch.Y, w) {
+			if obstacleContains(ch.X, ch.Y, w) {
 				rep.Issues = append(rep.Issues, InspectAuditIssue{
 					Severity: "error",
 					Code:     "container_in_wall",
@@ -203,7 +203,7 @@ func JudgeZoneInspectAudit(z *MapZone, tmpl *config.MapTemplate) InspectAuditRep
 			})
 		}
 		for _, w := range solidWalls {
-			if inspectPointInRect(cx, cy, w) {
+			if obstacleContains(cx, cy, w) {
 				rep.Issues = append(rep.Issues, InspectAuditIssue{
 					Severity: "error",
 					Code:     "device_in_wall",
@@ -225,12 +225,16 @@ func JudgeZoneInspectAudit(z *MapZone, tmpl *config.MapTemplate) InspectAuditRep
 		if JudgeGroundItemIsHidden(gi.Tier) {
 			rep.HiddenItems++
 		}
-		if pointInNoSpawnTerrain(z, gi.X, gi.Y) {
+		if tz, ok := terrainZoneAt(z, gi.X, gi.Y); ok && JudgeTerrainBlocksSpawn(tz.Kind) {
+			code, area := "item_in_water", "水体"
+			if tz.Kind == "void" {
+				code, area = "item_in_void", "镂空禁行区"
+			}
 			rep.Issues = append(rep.Issues, InspectAuditIssue{
 				Severity: "error",
-				Code:     "item_in_water",
+				Code:     code,
 				EntityID: fmt.Sprintf("item_%d", gi.ID),
-				Message:  fmt.Sprintf("地面物品「%s」落入水体", gi.Item.Name),
+				Message:  fmt.Sprintf("地面物品「%s」落入%s", gi.Item.Name, area),
 				X:        gi.X,
 				Y:        gi.Y,
 			})

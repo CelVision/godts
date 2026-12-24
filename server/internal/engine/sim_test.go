@@ -1043,6 +1043,11 @@ func TestEngineMatchStateAndForcedEnd(t *testing.T) {
 	var nearestChest protocol.ChestView
 	bestD := 1e9
 	for _, ch := range snapBeforeQ.Chests {
+		// The nearest physical prop can be a stage-locked cache (e.g. M23).
+		// This check walks to and loots a container available at match start.
+		if ch.Locked || engine.JudgeContainerDormant(ch.Dormant, ch.UnlockStage, snapBeforeQ.RestrictStage) {
+			continue
+		}
 		dx := engine.WrapDelta(ch.X-pqCopy.X, engine.MapSize)
 		dy := engine.WrapDelta(ch.Y-pqCopy.Y, engine.MapSize)
 		if d := dx*dx + dy*dy; d < bestD {
@@ -1051,14 +1056,23 @@ func TestEngineMatchStateAndForcedEnd(t *testing.T) {
 		}
 	}
 	if nearestChest.ID == 0 {
-		t.Fatalf("expected at least one chest in quick mode zone %d", pqCopy.MapID)
+		t.Fatalf("expected an unlocked, active chest in quick mode zone %d", pqCopy.MapID)
 	}
+	// M14's shaved-ice counter is south of a solid retaining wall.
+	// Approach around its east end instead of steering through the wall.
+	detour := snapBeforeQ.TemplateID == "m14_hikarizaka" && nearestChest.ContainerID == "m14_shaved_ice_counter" && pqCopy.Y < 65
 	for tick := 1; tick <= 420; tick++ {
 		cur, _ := wQ.GetActorCopy(pQ)
 		dx := engine.WrapDelta(nearestChest.X-cur.X, engine.MapSize)
 		dy := engine.WrapDelta(nearestChest.Y-cur.Y, engine.MapSize)
+		if detour {
+			detour = math.Hypot(33-cur.X, 69-cur.Y) >= .15
+			if detour {
+				dx, dy = 33-cur.X, 69-cur.Y
+			}
+		}
 		dist := math.Hypot(dx, dy)
-		if dist <= 1.2 {
+		if !detour && dist <= 1.2 {
 			wQ.SetInput(pQ, protocol.InputFrame{})
 			break
 		}

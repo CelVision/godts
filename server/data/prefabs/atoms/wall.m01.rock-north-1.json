@@ -1,0 +1,26 @@
+{
+  "atomId": "wall.m01.rock-north-1",
+  "name": "端点外沿岩群 north-1",
+  "category": "wall",
+  "worldW": 17.40234375,
+  "worldH": 6.064453125,
+  "visual": {
+    "asset": "/assets/props/m01/rock-north-1.png",
+    "layer": "L2",
+    "pxPerM": 11.377777777777778
+  },
+  "physics": {
+    "shape": "rect",
+    "heightClass": "high",
+    "blocksMove": true,
+    "blocksBullets": true,
+    "blocksBlast": true,
+    "w": 17.40234375,
+    "h": 6.064453125
+  },
+  "lighting": {
+    "blocksVision": true,
+    "castsShadow": true,
+    "opacity": 1
+  }
+}

@@ -2,6 +2,7 @@ package engine
 
 import (
 	"math"
+	"math/rand"
 	"testing"
 
 	"dts2d/internal/config"
@@ -223,6 +224,9 @@ func TestPhase6WPSubclassesAndWKSubclasses(t *testing.T) {
 	aG := spawnDummyActorP6(wG, "gauntlet", 1, 20, 20, 5000)
 	setEquippedWeaponP6(wG, aG, equipCatalogItemP6(t, gd, "☆电击器☆", "WP"))
 	bG := spawnDummyActorP6(wG, "dummyG", 2, 20.9, 20, 10000)
+	// Compare tap and charge with the same damage roll. Map-dependent
+	// spawn retries consume a variable number of random draws.
+	wG.rng = rand.New(rand.NewSource(1))
 	startX := aG.X
 	wG.SetInput(aG.ID, protocol.InputFrame{AimYaw: 0, ActionBit: protocol.ActionAttack})
 	wG.Step(1)
@@ -244,6 +248,7 @@ func TestPhase6WPSubclassesAndWKSubclasses(t *testing.T) {
 		t.Fatalf("expected wp_gauntlet full charge, charging=%v elapsed=%v", aG.IsAtkCharging, aG.AtkChargeElapsed)
 	}
 	wG.SetInput(aG.ID, protocol.InputFrame{AimYaw: 0, ActionBit: 0})
+	wG.rng = rand.New(rand.NewSource(1))
 	wG.Step(51)
 	dashDmg := 10000 - bG.HP
 	if aG.X-beforeX < 1.2 || dashDmg <= tapDmg {

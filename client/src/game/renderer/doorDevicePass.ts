@@ -82,6 +82,10 @@ const DOOR_ASSET_PATHS: Record<string, { closed: string; open?: string }> = {
     closed: '/assets/devices/door_m25_fairy_cottage_door_closed.png',
     open: '/assets/devices/door_m25_fairy_cottage_door_open.png',
   },
+  'device.m05.blast_door': {
+    closed: '/assets/devices/prop_m05_blast_door_closed.png',
+    open: '/assets/devices/prop_m05_blast_door_open.png',
+  },
   'prop.m05.blast_door': {
     closed: '/assets/props/prop_m05_blast_door_closed.png',
     open: '/assets/props/prop_m05_blast_door_open.png',
@@ -255,10 +259,11 @@ export class DoorDevicePass {
         entry.sprite.texture = tex;
         entry.sprite.visible = true;
         entry.sprite.position.set(cx + ox, cy + oy);
-        const lw = horiz ? pw : ph;
-        const lh = horiz ? ph : pw;
+        const p = dr.points;
+        const lw = p ? Math.hypot(p[1].x - p[0].x, p[1].y - p[0].y) * ppm : horiz ? pw : ph;
+        const lh = p ? Math.hypot(p[2].x - p[1].x, p[2].y - p[1].y) * ppm : horiz ? ph : pw;
         entry.sprite.scale.set(lw / Math.max(1, tex.width), lh / Math.max(1, tex.height));
-        entry.sprite.rotation = horiz ? 0 : Math.PI * 0.5;
+        entry.sprite.rotation = p ? Math.atan2(p[1].y - p[0].y, p[1].x - p[0].x) : horiz ? 0 : Math.PI * 0.5;
         entry.sprite.alpha = dr.open && !hasOpenTex ? 0.62 : 1.0;
         setTintIfChanged(entry.sprite, 0xffffff);
       } else {

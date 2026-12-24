@@ -1,0 +1,26 @@
+{
+  "atomId": "wall.m01.rock-se",
+  "name": "端点外沿岩群 se",
+  "category": "wall",
+  "worldW": 13.447265625,
+  "worldH": 15.380859375,
+  "visual": {
+    "asset": "/assets/props/m01/rock-se.png",
+    "layer": "L2",
+    "pxPerM": 11.377777777777778
+  },
+  "physics": {
+    "shape": "rect",
+    "heightClass": "high",
+    "blocksMove": true,
+    "blocksBullets": true,
+    "blocksBlast": true,
+    "w": 13.447265625,
+    "h": 15.380859375
+  },
+  "lighting": {
+    "blocksVision": true,
+    "castsShadow": true,
+    "opacity": 1
+  }
+}

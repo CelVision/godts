@@ -1,8 +1,8 @@
 {
   "buildingId": "bld.m05.corner_darkroom",
   "name": "拐角暗房战备室",
-  "worldW": 22.0,
-  "worldH": 22.0,
+  "worldW": 24.4,
+  "worldH": 24.4,
   "rooms": [
     {
       "id": "main",

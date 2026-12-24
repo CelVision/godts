@@ -144,7 +144,7 @@
       "cy": 11.7,
       "w": 1.1,
       "h": 1.1,
-      "rotDeg": 90.0
+      "rotDeg": 270.0
     },
     {
       "url": "/assets/walls/wall_corner_m15_moriya_timber_wall.png",
@@ -162,7 +162,7 @@
       "cy": 29.3,
       "w": 1.1,
       "h": 1.1,
-      "rotDeg": 270.0
+      "rotDeg": 90.0
     },
     {
       "url": "/assets/walls/wall_m15_moriya_timber_wall.png",
@@ -198,7 +198,7 @@
       "cy": 20.5,
       "w": 16.2,
       "h": 1.4,
-      "rotDeg": 90.0
+      "rotDeg": 270.0
     },
     {
       "url": "/assets/walls/wall_m15_moriya_timber_wall.png",
@@ -207,7 +207,7 @@
       "cy": 20.5,
       "w": 16.2,
       "h": 1.4,
-      "rotDeg": 90.0
+      "rotDeg": 270.0
     },
     {
       "url": "/assets/walls/wall_corner_m15_moriya_timber_wall.png",
@@ -225,7 +225,7 @@
       "cy": 51.55,
       "w": 1.1,
       "h": 1.1,
-      "rotDeg": 90.0
+      "rotDeg": 270.0
     },
     {
       "url": "/assets/walls/wall_corner_m15_moriya_timber_wall.png",
@@ -243,7 +243,7 @@
       "cy": 59.45,
       "w": 1.1,
       "h": 1.1,
-      "rotDeg": 270.0
+      "rotDeg": 90.0
     },
     {
       "url": "/assets/walls/wall_m15_moriya_timber_wall.png",
@@ -279,7 +279,7 @@
       "cy": 55.5,
       "w": 6.8,
       "h": 1.1,
-      "rotDeg": 90.0
+      "rotDeg": 270.0
     },
     {
       "url": "/assets/walls/wall_m15_moriya_timber_wall.png",
@@ -288,7 +288,7 @@
       "cy": 55.5,
       "w": 6.8,
       "h": 1.1,
-      "rotDeg": 90.0
+      "rotDeg": 270.0
     },
     {
       "url": "/assets/walls/wall_corner_m15_moriya_timber_wall.png",
@@ -306,7 +306,7 @@
       "cy": 7.55,
       "w": 1.1,
       "h": 1.1,
-      "rotDeg": 90.0
+      "rotDeg": 270.0
     },
     {
       "url": "/assets/walls/wall_corner_m15_moriya_timber_wall.png",
@@ -324,7 +324,7 @@
       "cy": 15.25,
       "w": 1.1,
       "h": 1.1,
-      "rotDeg": 270.0
+      "rotDeg": 90.0
     },
     {
       "url": "/assets/walls/wall_m15_moriya_timber_wall.png",
@@ -360,7 +360,7 @@
       "cy": 11.4,
       "w": 6.6,
       "h": 1.1,
-      "rotDeg": 90.0
+      "rotDeg": 270.0
     },
     {
       "url": "/assets/walls/wall_m15_moriya_timber_wall.png",
@@ -369,7 +369,7 @@
       "cy": 11.4,
       "w": 6.6,
       "h": 1.1,
-      "rotDeg": 90.0
+      "rotDeg": 270.0
     },
     {
       "url": "/assets/props/prop_m15_shimenawa_banner.png",

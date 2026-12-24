@@ -99,7 +99,7 @@
       "cy": 13.125,
       "w": 1.25,
       "h": 1.25,
-      "rotDeg": 90.0
+      "rotDeg": 270.0
     },
     {
       "url": "/assets/walls/wall_corner_m20_weathered_town_wall.png",
@@ -117,7 +117,7 @@
       "cy": 32.875,
       "w": 1.25,
       "h": 1.25,
-      "rotDeg": 270.0
+      "rotDeg": 90.0
     },
     {
       "url": "/assets/walls/wall_m20_weathered_town_wall.png",
@@ -162,7 +162,7 @@
       "cy": 23.0,
       "w": 18.5,
       "h": 1.25,
-      "rotDeg": 90.0
+      "rotDeg": 270.0
     },
     {
       "url": "/assets/walls/wall_m20_weathered_town_wall.png",
@@ -171,7 +171,7 @@
       "cy": 23.0,
       "w": 18.5,
       "h": 1.25,
-      "rotDeg": 90.0
+      "rotDeg": 270.0
     },
     {
       "url": "/assets/walls/wall_corner_m20_weathered_town_wall.png",
@@ -189,7 +189,7 @@
       "cy": 8.125,
       "w": 1.25,
       "h": 1.25,
-      "rotDeg": 90.0
+      "rotDeg": 270.0
     },
     {
       "url": "/assets/walls/wall_corner_m20_weathered_town_wall.png",
@@ -207,7 +207,7 @@
       "cy": 32.875,
       "w": 1.25,
       "h": 1.25,
-      "rotDeg": 270.0
+      "rotDeg": 90.0
     },
     {
       "url": "/assets/walls/wall_m20_weathered_town_wall.png",
@@ -252,7 +252,7 @@
       "cy": 20.5,
       "w": 23.5,
       "h": 1.25,
-      "rotDeg": 90.0
+      "rotDeg": 270.0
     },
     {
       "url": "/assets/walls/wall_m20_weathered_town_wall.png",
@@ -261,7 +261,7 @@
       "cy": 20.5,
       "w": 23.5,
       "h": 1.25,
-      "rotDeg": 90.0
+      "rotDeg": 270.0
     },
     {
       "url": "/assets/walls/wall_corner_m20_weathered_town_wall.png",
@@ -279,7 +279,7 @@
       "cy": 52.625,
       "w": 1.25,
       "h": 1.25,
-      "rotDeg": 90.0
+      "rotDeg": 270.0
     },
     {
       "url": "/assets/walls/wall_corner_m20_weathered_town_wall.png",
@@ -297,7 +297,7 @@
       "cy": 73.375,
       "w": 1.25,
       "h": 1.25,
-      "rotDeg": 270.0
+      "rotDeg": 90.0
     },
     {
       "url": "/assets/walls/wall_m20_weathered_town_wall.png",
@@ -342,7 +342,7 @@
       "cy": 63.0,
       "w": 19.5,
       "h": 1.25,
-      "rotDeg": 90.0
+      "rotDeg": 270.0
     },
     {
       "url": "/assets/walls/wall_m20_weathered_town_wall.png",
@@ -351,7 +351,7 @@
       "cy": 63.0,
       "w": 19.5,
       "h": 1.25,
-      "rotDeg": 90.0
+      "rotDeg": 270.0
     },
     {
       "url": "/assets/devices/landmark_m20_furukawa_brick_oven.png",
@@ -486,7 +486,7 @@
       "cy": 54.7,
       "w": 8.4,
       "h": 1.35,
-      "rotDeg": 45.0
+      "rotDeg": 315.0
     },
     {
       "url": "/assets/props/prop_m20_sandlot_backstop_fence.png",
@@ -510,7 +510,7 @@
       "url": "/assets/props/prop_m20_bakery_counter.png",
       "layer": "prop",
       "cx": 71.0,
-      "cy": 55.8,
+      "cy": 55.2,
       "w": 10.8,
       "h": 3.6,
       "rotDeg": 0.0
@@ -519,7 +519,7 @@
       "url": "/assets/containers/container_m20_dango_shelf.png",
       "layer": "prop",
       "cx": 74.0,
-      "cy": 60.8,
+      "cy": 60.15,
       "w": 7.8,
       "h": 3.6,
       "rotDeg": 0.0
@@ -528,7 +528,7 @@
       "url": "/assets/containers/container_m20_dango_shelf.png",
       "layer": "prop",
       "cx": 74.0,
-      "cy": 65.2,
+      "cy": 65.0,
       "w": 7.8,
       "h": 3.6,
       "rotDeg": 0.0
@@ -537,7 +537,7 @@
       "url": "/assets/containers/container_m20_dango_shelf.png",
       "layer": "prop",
       "cx": 74.0,
-      "cy": 69.5,
+      "cy": 69.85,
       "w": 7.8,
       "h": 3.6,
       "rotDeg": 0.0

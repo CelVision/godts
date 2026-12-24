@@ -24,6 +24,28 @@ func TestJudgeHazardsAndMapEventsPure(t *testing.T) {
 	}
 }
 
+func TestArrivalHazardRange(t *testing.T) {
+	devices := []*DeviceRuntime{
+		{DeviceKind: "defense_node", X: 54.6, Y: 30.8, W: 2.4, H: 2.4},
+		{DeviceKind: "trap_hazard", X: 0, Y: 40, W: 1, H: 1},
+	}
+	for _, tc := range []struct {
+		mapID int
+		x, y  float64
+		want  bool
+	}{
+		{21, 54.42, 36.13, true},
+		{21, 55.8, 36.5, true},
+		{21, 55.8, 36.51, false},
+		{0, 55.8, 32, false},
+		{0, 89.5, 40.5, true},
+	} {
+		if got := JudgeArrivalInHazard(tc.mapID, devices, tc.x, tc.y); got != tc.want {
+			t.Errorf("map %d (%g,%g) hazard=%t", tc.mapID, tc.x, tc.y, got)
+		}
+	}
+}
+
 func TestHazardDevicesAndMapEventsLive(t *testing.T) {
 	gd, err := config.LoadAll("../../data")
 	if err != nil {

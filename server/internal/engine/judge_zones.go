@@ -36,6 +36,10 @@ func JudgePointInZoneRegion(px, py float64, zr config.ZoneRegion) bool {
 		dy := py - zr.CY
 		return dx*dx+dy*dy <= zr.R*zr.R
 	case "polygon":
+		// Mirrored terrain uses the same inclusive collision edge as movement.
+		if zr.W > 0 && zr.H > 0 && (JudgeRegionHasTag(zr, "water_deep") || JudgeRegionHasTag(zr, "water_wadeable") || JudgeRegionHasTag(zr, "void")) {
+			return obstacleContains(px, py, config.RectObstacle{X: zr.X, Y: zr.Y, W: zr.W, H: zr.H, Points: zr.Points})
+		}
 		return JudgePointInPolygon(px, py, zr.Points)
 	default:
 		return false
@@ -65,15 +69,13 @@ func JudgePointHasZoneTag(regions []config.ZoneRegion, px, py float64, tag strin
 // JudgePointInWaterRegion reports whether (px, py) falls inside any water_deep or water_wadeable region.
 func JudgePointInWaterRegion(regions []config.ZoneRegion, px, py float64) (deep, wadeable bool) {
 	for i := range regions {
-		if !JudgePointInZoneRegion(px, py, regions[i]) {
+		isDeep := JudgeRegionHasTag(regions[i], "water_deep")
+		isWadeable := JudgeRegionHasTag(regions[i], "water_wadeable")
+		if (!isDeep && !isWadeable) || !JudgePointInZoneRegion(px, py, regions[i]) {
 			continue
 		}
-		if JudgeRegionHasTag(regions[i], "water_deep") {
-			deep = true
-		}
-		if JudgeRegionHasTag(regions[i], "water_wadeable") {
-			wadeable = true
-		}
+		deep = deep || isDeep
+		wadeable = wadeable || isWadeable
 	}
 	return deep, wadeable
 }

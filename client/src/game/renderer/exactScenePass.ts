@@ -1,6 +1,7 @@
 import { Assets, Container, Rectangle, Sprite, Texture } from 'pixi.js';
 import { loadSceneLayout } from '../configCache';
-import type { ActorView, WorldSnapshot } from '../types';
+import type { ActorView, ObstacleView, WorldSnapshot } from '../types';
+import { bushContains } from './bushMask';
 import { MAP_SIZE, wrapDelta } from './math';
 
 export interface ExactSceneItem {
@@ -22,6 +23,7 @@ export interface ExactSceneManifest {
 }
 
 interface PlacedNode {
+  bush?: ObstacleView;
   item: ExactSceneItem;
   sprite: Sprite;
   alpha: number;
@@ -50,6 +52,7 @@ export class ExactScenePass {
   private readonly manifests = new Map<string, ExactSceneManifest | 'loading' | null>();
   private readonly renderedBasenames = new Set<string>();
   private nodes: PlacedNode[] = [];
+  private boundBushes?: ObstacleView[];
   private activeTemplateId = '';
 
   private getBaseTexture(url: string): Texture | null {
@@ -107,6 +110,7 @@ export class ExactScenePass {
       this.nodes[i].sprite.destroy();
     }
     this.nodes = [];
+    this.boundBushes = undefined;
     this.renderedBasenames.clear();
   }
 
@@ -200,6 +204,15 @@ export class ExactScenePass {
       if (loaded) this.rebuildNodes(loaded);
     }
 
+    if (snap.bushes !== this.boundBushes) {
+      this.boundBushes = snap.bushes;
+      for (const node of this.nodes) {
+        if (node.item.layer !== 'bush') continue;
+        node.bush = snap.bushes?.find(b =>
+          Math.abs(b.x + b.w * 0.5 - node.item.cx) <= 0.001 &&
+          Math.abs(b.y + b.h * 0.5 - node.item.cy) <= 0.001);
+      }
+    }
     const cullMargin = Math.max(128, ppm * 4.0);
     const fadeLerp = Math.min(1, Math.max(0.08, dtSec * 8.0));
 
@@ -232,9 +245,11 @@ export class ExactScenePass {
       n.sprite.rotation = -(it.rotDeg * Math.PI) / 180;
 
       if (it.layer === 'canopy' || it.layer === 'bush') {
-        const rx = it.w * 0.5 + (it.layer === 'canopy' ? 0.85 : 0.2);
-        const ry = it.h * 0.5 + (it.layer === 'canopy' ? 0.85 : 0.2);
-        let overlapped = Math.abs(wrapDelta(selfX - it.cx, MAP_SIZE)) <= rx && Math.abs(wrapDelta(selfY - it.cy, MAP_SIZE)) <= ry;
+        const rx = it.w * 0.5 + 0.85;
+        const ry = it.h * 0.5 + 0.85;
+        let overlapped = it.layer === 'bush'
+          ? !!n.bush && bushContains(n.bush, selfX, selfY)
+          : Math.abs(wrapDelta(selfX - it.cx, MAP_SIZE)) <= rx && Math.abs(wrapDelta(selfY - it.cy, MAP_SIZE)) <= ry;
         if (!overlapped && it.layer === 'canopy') {
           for (let j = 0; j < actors.length; j++) {
             const a = actors[j];

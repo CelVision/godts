@@ -99,7 +99,7 @@
       "cy": 11.25,
       "w": 1.5,
       "h": 1.5,
-      "rotDeg": 90.0
+      "rotDeg": 270.0
     },
     {
       "url": "/assets/walls/scenery_m30_exhaust_fan_bastion.png",
@@ -117,7 +117,7 @@
       "cy": 27.25,
       "w": 1.5,
       "h": 1.5,
-      "rotDeg": 270.0
+      "rotDeg": 90.0
     },
     {
       "url": "/assets/walls/wall_m30_hangar_fan_bulkhead.png",
@@ -162,7 +162,7 @@
       "cy": 19.25,
       "w": 14.5,
       "h": 1.5,
-      "rotDeg": 90.0
+      "rotDeg": 270.0
     },
     {
       "url": "/assets/walls/wall_m30_hangar_fan_bulkhead.png",
@@ -171,7 +171,7 @@
       "cy": 19.25,
       "w": 14.5,
       "h": 1.5,
-      "rotDeg": 90.0
+      "rotDeg": 270.0
     },
     {
       "url": "/assets/walls/scenery_m30_exhaust_fan_bastion.png",
@@ -189,7 +189,7 @@
       "cy": 11.25,
       "w": 1.5,
       "h": 1.5,
-      "rotDeg": 90.0
+      "rotDeg": 270.0
     },
     {
       "url": "/assets/walls/scenery_m30_exhaust_fan_bastion.png",
@@ -207,7 +207,7 @@
       "cy": 27.25,
       "w": 1.5,
       "h": 1.5,
-      "rotDeg": 270.0
+      "rotDeg": 90.0
     },
     {
       "url": "/assets/walls/wall_m30_hangar_fan_bulkhead.png",
@@ -252,7 +252,7 @@
       "cy": 19.25,
       "w": 14.5,
       "h": 1.5,
-      "rotDeg": 90.0
+      "rotDeg": 270.0
     },
     {
       "url": "/assets/walls/wall_m30_hangar_fan_bulkhead.png",
@@ -261,7 +261,7 @@
       "cy": 19.25,
       "w": 14.5,
       "h": 1.5,
-      "rotDeg": 90.0
+      "rotDeg": 270.0
     },
     {
       "url": "/assets/walls/scenery_m30_exhaust_fan_bastion.png",
@@ -279,7 +279,7 @@
       "cy": 62.75,
       "w": 1.5,
       "h": 1.5,
-      "rotDeg": 90.0
+      "rotDeg": 270.0
     },
     {
       "url": "/assets/walls/scenery_m30_exhaust_fan_bastion.png",
@@ -297,7 +297,7 @@
       "cy": 78.75,
       "w": 1.5,
       "h": 1.5,
-      "rotDeg": 270.0
+      "rotDeg": 90.0
     },
     {
       "url": "/assets/walls/wall_m30_hangar_fan_bulkhead.png",
@@ -342,7 +342,7 @@
       "cy": 70.75,
       "w": 14.5,
       "h": 1.5,
-      "rotDeg": 90.0
+      "rotDeg": 270.0
     },
     {
       "url": "/assets/walls/wall_m30_hangar_fan_bulkhead.png",
@@ -351,7 +351,7 @@
       "cy": 70.75,
       "w": 14.5,
       "h": 1.5,
-      "rotDeg": 90.0
+      "rotDeg": 270.0
     },
     {
       "url": "/assets/walls/scenery_m30_exhaust_fan_bastion.png",
@@ -369,7 +369,7 @@
       "cy": 62.75,
       "w": 1.5,
       "h": 1.5,
-      "rotDeg": 90.0
+      "rotDeg": 270.0
     },
     {
       "url": "/assets/walls/scenery_m30_exhaust_fan_bastion.png",
@@ -387,7 +387,7 @@
       "cy": 78.75,
       "w": 1.5,
       "h": 1.5,
-      "rotDeg": 270.0
+      "rotDeg": 90.0
     },
     {
       "url": "/assets/walls/wall_m30_hangar_fan_bulkhead.png",
@@ -432,7 +432,7 @@
       "cy": 70.75,
       "w": 14.5,
       "h": 1.5,
-      "rotDeg": 90.0
+      "rotDeg": 270.0
     },
     {
       "url": "/assets/walls/wall_m30_hangar_fan_bulkhead.png",
@@ -441,7 +441,7 @@
       "cy": 70.75,
       "w": 14.5,
       "h": 1.5,
-      "rotDeg": 90.0
+      "rotDeg": 270.0
     },
     {
       "url": "/assets/walls/scenery_m30_exhaust_fan_bastion.png",

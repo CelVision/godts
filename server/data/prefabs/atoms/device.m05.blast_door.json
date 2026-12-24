@@ -2,8 +2,8 @@
   "atomId": "device.m05.blast_door",
   "name": "指挥中心防爆门",
   "category": "door",
-  "worldW": 3.4,
-  "worldH": 1.4,
+  "worldW": 3.77091,
+  "worldH": 1.55273,
   "visual": {
     "asset": "/assets/devices/prop_m05_blast_door_closed.png",
     "openAsset": "/assets/devices/prop_m05_blast_door_open.png",
@@ -16,8 +16,8 @@
     "blocksMove": true,
     "blocksBullets": true,
     "blocksBlast": true,
-    "w": 3.4,
-    "h": 1.4
+    "w": 3.77091,
+    "h": 1.55273
   },
   "lighting": {
     "blocksVision": true,
@@ -27,5 +27,11 @@
   "zones": [
     "no_loot_spawn",
     "no_trap_spawn"
-  ]
+  ],
+  "device": {
+    "deviceKind": "door_blast",
+    "label": "指挥中心防爆门",
+    "verb": "开启",
+    "interactRadiusM": 2.6
+  }
 }

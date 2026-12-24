@@ -332,11 +332,13 @@
         "solid": true,
         "heightClass": "high",
         "blocksVision": true,
-        "w": 1.6,
-        "h": 1.2,
+        "w": 3.37,
+        "h": 2.37,
         "offsetX": 0,
         "offsetY": 0
-      }
+      },
+      "visualW": 3.4,
+      "visualH": 2.4
     },
     {
       "containerId": "m00_nexus_vault",
@@ -382,11 +384,13 @@
         "solid": true,
         "heightClass": "high",
         "blocksVision": true,
-        "w": 1.6,
-        "h": 1.2,
+        "w": 1.5,
+        "h": 3.52,
         "offsetX": 0,
         "offsetY": 0
-      }
+      },
+      "visualW": 4.0,
+      "visualH": 4.0
     },
     {
       "containerId": "m01_mental_med_cabinet",
@@ -407,11 +411,13 @@
         "solid": true,
         "heightClass": "high",
         "blocksVision": true,
-        "w": 1.7,
-        "h": 1.1,
+        "w": 2.99,
+        "h": 1.95,
         "offsetX": 0,
         "offsetY": 0
-      }
+      },
+      "visualW": 3.4,
+      "visualH": 3.4
     },
     {
       "containerId": "m01_pulse_ammo_crate",
@@ -457,11 +463,13 @@
         "solid": true,
         "heightClass": "high",
         "blocksVision": true,
-        "w": 1.7,
-        "h": 1.1,
+        "w": 2.08,
+        "h": 3.34,
         "offsetX": 0,
         "offsetY": 0
-      }
+      },
+      "visualW": 3.8,
+      "visualH": 3.8
     },
     {
       "containerId": "m02_baseball_crate",
@@ -507,11 +515,13 @@
         "solid": true,
         "heightClass": "low",
         "blocksVision": false,
-        "w": 2.0,
-        "h": 1.1,
+        "w": 3.68,
+        "h": 2.38,
         "offsetX": 0,
         "offsetY": 0
-      }
+      },
+      "visualW": 4.2,
+      "visualH": 4.2
     },
     {
       "containerId": "m02_school_locker",
@@ -532,11 +542,13 @@
         "solid": true,
         "heightClass": "high",
         "blocksVision": true,
-        "w": 1.6,
-        "h": 1.2,
+        "w": 3.34,
+        "h": 1.78,
         "offsetX": 0,
         "offsetY": 0
-      }
+      },
+      "visualW": 3.8,
+      "visualH": 3.8
     },
     {
       "containerId": "m02_trophy_vault",
@@ -557,11 +569,13 @@
         "solid": true,
         "heightClass": "low",
         "blocksVision": false,
-        "w": 1.6,
-        "h": 1.2,
+        "w": 3.16,
+        "h": 1.77,
         "offsetX": 0,
         "offsetY": 0
-      }
+      },
+      "visualW": 3.6,
+      "visualH": 3.6
     },
     {
       "containerId": "m03_craft_chest",
@@ -607,11 +621,13 @@
         "solid": true,
         "heightClass": "low",
         "blocksVision": false,
-        "w": 1.5,
-        "h": 1.1,
+        "w": 3.16,
+        "h": 1.94,
         "offsetX": 0,
         "offsetY": 0
-      }
+      },
+      "visualW": 3.6,
+      "visualH": 3.6
     },
     {
       "containerId": "m03_taiyaki_stall",
@@ -632,11 +648,13 @@
         "solid": true,
         "heightClass": "low",
         "blocksVision": false,
-        "w": 2.4,
-        "h": 1.3,
+        "w": 3.95,
+        "h": 3.78,
         "offsetX": 0,
         "offsetY": 0
-      }
+      },
+      "visualW": 4.4,
+      "visualH": 4.4
     },
     {
       "containerId": "m03_tavern_crate",
@@ -682,11 +700,13 @@
         "solid": true,
         "heightClass": "low",
         "blocksVision": false,
-        "w": 1.6,
-        "h": 1.2,
+        "w": 3.08,
+        "h": 2.19,
         "offsetX": 0,
         "offsetY": 0
-      }
+      },
+      "visualW": 3.5,
+      "visualH": 3.5
     },
     {
       "containerId": "m03_weather_kiosk",
@@ -707,11 +727,13 @@
         "solid": true,
         "heightClass": "high",
         "blocksVision": true,
-        "w": 2.4,
-        "h": 1.3,
+        "w": 3.85,
+        "h": 3.85,
         "offsetX": 0,
         "offsetY": 0
-      }
+      },
+      "visualW": 4.4,
+      "visualH": 4.4
     },
     {
       "containerId": "m04_eva_locker",
@@ -732,11 +754,13 @@
         "solid": true,
         "heightClass": "low",
         "blocksVision": false,
-        "w": 1.6,
-        "h": 1.2,
+        "w": 3.08,
+        "h": 1.67,
         "offsetX": 0,
         "offsetY": 0
-      }
+      },
+      "visualW": 3.5,
+      "visualH": 3.5
     },
     {
       "containerId": "m04_hazard_case",
@@ -882,11 +906,13 @@
         "solid": true,
         "heightClass": "low",
         "blocksVision": false,
-        "w": 1.5,
-        "h": 1.1,
+        "w": 3.16,
+        "h": 2.0,
         "offsetX": 0,
         "offsetY": 0
-      }
+      },
+      "visualW": 3.6,
+      "visualH": 3.6
     },
     {
       "containerId": "m05_tech_rack",
@@ -907,11 +933,13 @@
         "solid": true,
         "heightClass": "low",
         "blocksVision": false,
-        "w": 2.0,
-        "h": 1.1,
+        "w": 3.87,
+        "h": 2.89,
         "offsetX": 0,
         "offsetY": 0
-      }
+      },
+      "visualW": 4.4,
+      "visualH": 4.4
     },
     {
       "containerId": "m06_moonlight_basin",
@@ -957,11 +985,13 @@
         "solid": true,
         "heightClass": "low",
         "blocksVision": false,
-        "w": 2.0,
-        "h": 1.1,
+        "w": 4.04,
+        "h": 1.83,
         "offsetX": 0,
         "offsetY": 0
-      }
+      },
+      "visualW": 4.6,
+      "visualH": 4.6
     },
     {
       "containerId": "m06_spell_desk",
@@ -982,11 +1012,13 @@
         "solid": true,
         "heightClass": "low",
         "blocksVision": false,
-        "w": 2.0,
-        "h": 1.1,
+        "w": 3.5,
+        "h": 2.22,
         "offsetX": 0,
         "offsetY": 0
-      }
+      },
+      "visualW": 4.0,
+      "visualH": 4.0
     },
     {
       "containerId": "m06_sunflower_planter",
@@ -1182,11 +1214,13 @@
         "solid": true,
         "heightClass": "low",
         "blocksVision": false,
-        "w": 1.2,
-        "h": 0.9,
+        "w": 2.99,
+        "h": 2.19,
         "offsetX": 0,
         "offsetY": 0
-      }
+      },
+      "visualW": 3.4,
+      "visualH": 3.4
     },
     {
       "containerId": "m08_talisman_stand",
@@ -1207,11 +1241,13 @@
         "solid": true,
         "heightClass": "low",
         "blocksVision": false,
-        "w": 1.5,
-        "h": 1.1,
+        "w": 3.34,
+        "h": 1.63,
         "offsetX": 0,
         "offsetY": 0
-      }
+      },
+      "visualW": 3.8,
+      "visualH": 3.8
     },
     {
       "containerId": "m08_vestment_chest",
@@ -1282,11 +1318,13 @@
         "solid": true,
         "heightClass": "low",
         "blocksVision": false,
-        "w": 2.0,
-        "h": 1.1,
+        "w": 7.03,
+        "h": 3.06,
         "offsetX": 0,
         "offsetY": 0
-      }
+      },
+      "visualW": 8.0,
+      "visualH": 8.0
     },
     {
       "containerId": "m09_grave_coffin",
@@ -1307,11 +1345,13 @@
         "solid": true,
         "heightClass": "low",
         "blocksVision": false,
-        "w": 2.0,
-        "h": 1.1,
+        "w": 6.15,
+        "h": 2.9,
         "offsetX": 0,
         "offsetY": 0
-      }
+      },
+      "visualW": 7.0,
+      "visualH": 7.0
     },
     {
       "containerId": "m09_tomb_trap_cache",
@@ -1357,11 +1397,13 @@
         "solid": true,
         "heightClass": "low",
         "blocksVision": false,
-        "w": 2.0,
-        "h": 1.1,
+        "w": 3.15,
+        "h": 2.59,
         "offsetX": 0,
         "offsetY": 0
-      }
+      },
+      "visualW": 3.6,
+      "visualH": 3.6
     },
     {
       "containerId": "m10_optics_pod",
@@ -1457,11 +1499,13 @@
         "solid": true,
         "heightClass": "low",
         "blocksVision": false,
-        "w": 2.0,
-        "h": 1.1,
+        "w": 3.5,
+        "h": 1.86,
         "offsetX": 0,
         "offsetY": 0
-      }
+      },
+      "visualW": 4.0,
+      "visualH": 4.0
     },
     {
       "containerId": "m11_distortion_vault",
@@ -1482,11 +1526,13 @@
         "solid": true,
         "heightClass": "high",
         "blocksVision": true,
-        "w": 1.6,
-        "h": 1.2,
+        "w": 3.15,
+        "h": 1.8,
         "offsetX": 0,
         "offsetY": 0
-      }
+      },
+      "visualW": 3.6,
+      "visualH": 3.6
     },
     {
       "containerId": "m11_guild_workbench",
@@ -1507,11 +1553,13 @@
         "solid": true,
         "heightClass": "low",
         "blocksVision": false,
-        "w": 2.0,
-        "h": 1.1,
+        "w": 4.04,
+        "h": 2.16,
         "offsetX": 0,
         "offsetY": 0
-      }
+      },
+      "visualW": 4.6,
+      "visualH": 4.6
     },
     {
       "containerId": "m11_mapo_warmer",
@@ -1532,11 +1580,13 @@
         "solid": true,
         "heightClass": "low",
         "blocksVision": false,
-        "w": 1.5,
-        "h": 1.1,
+        "w": 3.69,
+        "h": 1.58,
         "offsetX": 0,
         "offsetY": 0
-      }
+      },
+      "visualW": 4.2,
+      "visualH": 4.2
     },
     {
       "containerId": "m11_sss_ammo_crate",
@@ -1582,11 +1632,13 @@
         "solid": true,
         "heightClass": "low",
         "blocksVision": false,
-        "w": 2.0,
-        "h": 1.1,
+        "w": 3.69,
+        "h": 1.9,
         "offsetX": 0,
         "offsetY": 0
-      }
+      },
+      "visualW": 4.2,
+      "visualH": 4.2
     },
     {
       "containerId": "m11_sss_gun_case",
@@ -1682,11 +1734,13 @@
         "solid": true,
         "heightClass": "high",
         "blocksVision": true,
-        "w": 1.7,
-        "h": 1.1,
+        "w": 3.43,
+        "h": 2.07,
         "offsetX": 0,
         "offsetY": 0
-      }
+      },
+      "visualW": 3.9,
+      "visualH": 3.9
     },
     {
       "containerId": "m12_kitchen_shelf",
@@ -1707,11 +1761,13 @@
         "solid": true,
         "heightClass": "high",
         "blocksVision": true,
-        "w": 1.7,
-        "h": 1.1,
+        "w": 3.43,
+        "h": 1.87,
         "offsetX": 0,
         "offsetY": 0
-      }
+      },
+      "visualW": 3.9,
+      "visualH": 3.9
     },
     {
       "containerId": "m12_seaside_bar_rack",
@@ -1732,11 +1788,13 @@
         "solid": true,
         "heightClass": "low",
         "blocksVision": false,
-        "w": 2.0,
-        "h": 1.1,
+        "w": 6.48,
+        "h": 3.18,
         "offsetX": 0,
         "offsetY": 0
-      }
+      },
+      "visualW": 7.4,
+      "visualH": 7.4
     },
     {
       "containerId": "m13_cosmic_vault",
@@ -1757,11 +1815,13 @@
         "solid": true,
         "heightClass": "high",
         "blocksVision": true,
-        "w": 1.6,
-        "h": 1.2,
+        "w": 3.34,
+        "h": 1.81,
         "offsetX": 0,
         "offsetY": 0
-      }
+      },
+      "visualW": 3.8,
+      "visualH": 3.8
     },
     {
       "containerId": "m13_pendulum_rack",
@@ -1782,11 +1842,13 @@
         "solid": true,
         "heightClass": "low",
         "blocksVision": false,
-        "w": 2.0,
-        "h": 1.1,
+        "w": 3.5,
+        "h": 2.12,
         "offsetX": 0,
         "offsetY": 0
-      }
+      },
+      "visualW": 4.0,
+      "visualH": 4.0
     },
     {
       "containerId": "m13_rehydration_cistern",
@@ -1882,11 +1944,13 @@
         "solid": true,
         "heightClass": "low",
         "blocksVision": false,
-        "w": 1.6,
-        "h": 1.2,
+        "w": 3.32,
+        "h": 2.02,
         "offsetX": 0,
         "offsetY": 0
-      }
+      },
+      "visualW": 3.8,
+      "visualH": 3.8
     },
     {
       "containerId": "m14_drama_club_rack",
@@ -1907,11 +1971,13 @@
         "solid": true,
         "heightClass": "low",
         "blocksVision": false,
-        "w": 2.0,
-        "h": 1.1,
+        "w": 3.34,
+        "h": 2.21,
         "offsetX": 0,
         "offsetY": 0
-      }
+      },
+      "visualW": 3.8,
+      "visualH": 3.8
     },
     {
       "containerId": "m14_infirmary_cabinet",
@@ -1932,11 +1998,13 @@
         "solid": true,
         "heightClass": "high",
         "blocksVision": true,
-        "w": 1.7,
-        "h": 1.1,
+        "w": 3.32,
+        "h": 1.89,
         "offsetX": 0,
         "offsetY": 0
-      }
+      },
+      "visualW": 3.8,
+      "visualH": 3.8
     },
     {
       "containerId": "m14_science_lab_bench",
@@ -1957,11 +2025,13 @@
         "solid": true,
         "heightClass": "low",
         "blocksVision": false,
-        "w": 2.0,
-        "h": 1.1,
+        "w": 4.31,
+        "h": 1.84,
         "offsetX": 0,
         "offsetY": 0
-      }
+      },
+      "visualW": 4.8,
+      "visualH": 4.8
     },
     {
       "containerId": "m14_shaved_ice_counter",
@@ -1982,11 +2052,13 @@
         "solid": true,
         "heightClass": "low",
         "blocksVision": false,
-        "w": 1.5,
-        "h": 1.1,
+        "w": 4.73,
+        "h": 2.91,
         "offsetX": 0,
         "offsetY": 0
-      }
+      },
+      "visualW": 5.4,
+      "visualH": 5.4
     },
     {
       "containerId": "m14_sports_locker",
@@ -2007,11 +2079,13 @@
         "solid": true,
         "heightClass": "high",
         "blocksVision": true,
-        "w": 1.6,
-        "h": 1.2,
+        "w": 3.34,
+        "h": 1.72,
         "offsetX": 0,
         "offsetY": 0
-      }
+      },
+      "visualW": 3.8,
+      "visualH": 3.8
     },
     {
       "containerId": "m15_faith_reliquary",
@@ -2057,11 +2131,13 @@
         "solid": true,
         "heightClass": "high",
         "blocksVision": true,
-        "w": 1.6,
-        "h": 1.2,
+        "w": 3.94,
+        "h": 3.52,
         "offsetX": 0,
         "offsetY": 0
-      }
+      },
+      "visualW": 4.5,
+      "visualH": 4.5
     },
     {
       "containerId": "m15_moriya_omikuji_rack",
@@ -2082,11 +2158,13 @@
         "solid": true,
         "heightClass": "low",
         "blocksVision": false,
-        "w": 2.0,
-        "h": 1.1,
+        "w": 3.52,
+        "h": 2.03,
         "offsetX": 0,
         "offsetY": 0
-      }
+      },
+      "visualW": 4.0,
+      "visualH": 4.0
     },
     {
       "containerId": "m15_onbashira_talisman_box",
@@ -2307,11 +2385,13 @@
         "solid": true,
         "heightClass": "high",
         "blocksVision": true,
-        "w": 1.7,
-        "h": 1.1,
+        "w": 1.97,
+        "h": 3.15,
         "offsetX": 0,
         "offsetY": 0
-      }
+      },
+      "visualW": 3.6,
+      "visualH": 3.6
     },
     {
       "containerId": "m17_dorm_wardrobe",
@@ -2332,11 +2412,13 @@
         "solid": true,
         "heightClass": "high",
         "blocksVision": true,
-        "w": 1.6,
-        "h": 1.2,
+        "w": 3.85,
+        "h": 3.64,
         "offsetX": 0,
         "offsetY": 0
-      }
+      },
+      "visualW": 4.4,
+      "visualH": 4.4
     },
     {
       "containerId": "m17_esper_audio_terminal",
@@ -2357,11 +2439,13 @@
         "solid": true,
         "heightClass": "low",
         "blocksVision": false,
-        "w": 1.5,
-        "h": 1.1,
+        "w": 3.87,
+        "h": 2.13,
         "offsetX": 0,
         "offsetY": 0
-      }
+      },
+      "visualW": 4.4,
+      "visualH": 4.4
     },
     {
       "containerId": "m17_hv_coil_rack",
@@ -2382,11 +2466,13 @@
         "solid": true,
         "heightClass": "low",
         "blocksVision": false,
-        "w": 2.0,
-        "h": 1.1,
+        "w": 3.45,
+        "h": 3.5,
         "offsetX": 0,
         "offsetY": 0
-      }
+      },
+      "visualW": 4.0,
+      "visualH": 4.0
     },
     {
       "containerId": "m17_maintenance_locker",
@@ -2407,11 +2493,13 @@
         "solid": true,
         "heightClass": "high",
         "blocksVision": true,
-        "w": 1.6,
-        "h": 1.2,
+        "w": 3.0,
+        "h": 2.23,
         "offsetX": 0,
         "offsetY": 0
-      }
+      },
+      "visualW": 3.4,
+      "visualH": 3.4
     },
     {
       "containerId": "m18_cutlery_counter",
@@ -2432,11 +2520,13 @@
         "solid": true,
         "heightClass": "low",
         "blocksVision": false,
-        "w": 1.5,
-        "h": 1.1,
+        "w": 7.52,
+        "h": 3.7,
         "offsetX": 0,
         "offsetY": 0
-      }
+      },
+      "visualW": 8.6,
+      "visualH": 8.6
     },
     {
       "containerId": "m18_furniture_showroom",
@@ -2457,11 +2547,13 @@
         "solid": true,
         "heightClass": "high",
         "blocksVision": true,
-        "w": 2.8,
-        "h": 2.2,
+        "w": 4.57,
+        "h": 4.35,
         "offsetX": 0,
         "offsetY": 0
-      }
+      },
+      "visualW": 5.2,
+      "visualH": 5.2
     },
     {
       "containerId": "m18_milk_diner_cooler",
@@ -2482,11 +2574,13 @@
         "solid": true,
         "heightClass": "high",
         "blocksVision": true,
-        "w": 1.7,
-        "h": 1.1,
+        "w": 5.6,
+        "h": 3.3,
         "offsetX": 0,
         "offsetY": 0
-      }
+      },
+      "visualW": 6.4,
+      "visualH": 6.4
     },
     {
       "containerId": "m18_tableware_shelf",
@@ -2507,11 +2601,13 @@
         "solid": true,
         "heightClass": "high",
         "blocksVision": true,
-        "w": 2.0,
-        "h": 1.1,
+        "w": 3.43,
+        "h": 2.65,
         "offsetX": 0,
         "offsetY": 0
-      }
+      },
+      "visualW": 3.9,
+      "visualH": 3.9
     },
     {
       "containerId": "m18_teahouse_counter",
@@ -2532,11 +2628,13 @@
         "solid": true,
         "heightClass": "low",
         "blocksVision": false,
-        "w": 1.5,
-        "h": 1.1,
+        "w": 5.42,
+        "h": 3.66,
         "offsetX": 0,
         "offsetY": 0
-      }
+      },
+      "visualW": 6.2,
+      "visualH": 6.2
     },
     {
       "containerId": "m19_ailment_shelf",
@@ -2557,11 +2655,13 @@
         "solid": true,
         "heightClass": "high",
         "blocksVision": true,
-        "w": 1.7,
-        "h": 1.1,
+        "w": 4.11,
+        "h": 0.88,
         "offsetX": 0,
         "offsetY": 0
-      }
+      },
+      "visualW": 4.6,
+      "visualH": 4.6
     },
     {
       "containerId": "m19_biohazard_cooler",
@@ -2582,11 +2682,13 @@
         "solid": true,
         "heightClass": "high",
         "blocksVision": true,
-        "w": 1.7,
-        "h": 1.1,
+        "w": 3.66,
+        "h": 2.75,
         "offsetX": 0,
         "offsetY": 0
-      }
+      },
+      "visualW": 3.8,
+      "visualH": 3.53
     },
     {
       "containerId": "m19_medicine_cabinet",
@@ -2607,11 +2709,13 @@
         "solid": true,
         "heightClass": "high",
         "blocksVision": true,
-        "w": 1.7,
-        "h": 1.1,
+        "w": 8.62,
+        "h": 2.77,
         "offsetX": 0,
         "offsetY": 0
-      }
+      },
+      "visualW": 9.6,
+      "visualH": 9.6
     },
     {
       "containerId": "m19_nurse_locker",
@@ -2632,11 +2736,13 @@
         "solid": true,
         "heightClass": "high",
         "blocksVision": true,
-        "w": 1.6,
-        "h": 1.2,
+        "w": 3.59,
+        "h": 1.25,
         "offsetX": 0,
         "offsetY": 0
-      }
+      },
+      "visualW": 4.0,
+      "visualH": 4.0
     },
     {
       "containerId": "m19_surgical_cart",
@@ -2657,11 +2763,13 @@
         "solid": true,
         "heightClass": "low",
         "blocksVision": false,
-        "w": 2.0,
-        "h": 1.1,
+        "w": 4.02,
+        "h": 3.63,
         "offsetX": 0,
         "offsetY": 0
-      }
+      },
+      "visualW": 4.6,
+      "visualH": 4.6
     },
     {
       "containerId": "m20_bakery_display",
@@ -2682,11 +2790,13 @@
         "solid": true,
         "heightClass": "low",
         "blocksVision": false,
-        "w": 1.5,
-        "h": 1.1,
+        "w": 3.95,
+        "h": 2.37,
         "offsetX": 0,
         "offsetY": 0
-      }
+      },
+      "visualW": 4.4,
+      "visualH": 4.4
     },
     {
       "containerId": "m20_dango_shelf",
@@ -2707,11 +2817,13 @@
         "solid": true,
         "heightClass": "high",
         "blocksVision": true,
-        "w": 1.7,
-        "h": 1.1,
+        "w": 4.04,
+        "h": 2.5,
         "offsetX": 0,
         "offsetY": 0
-      }
+      },
+      "visualW": 4.5,
+      "visualH": 4.5
     },
     {
       "containerId": "m20_town_shed_crate",
@@ -2757,11 +2869,13 @@
         "solid": true,
         "heightClass": "high",
         "blocksVision": true,
-        "w": 1.6,
-        "h": 1.2,
+        "w": 3.23,
+        "h": 1.83,
         "offsetX": 0,
         "offsetY": 0
-      }
+      },
+      "visualW": 3.6,
+      "visualH": 3.6
     },
     {
       "containerId": "m21_ammo_pallet",
@@ -2807,11 +2921,13 @@
         "solid": true,
         "heightClass": "high",
         "blocksVision": true,
-        "w": 1.6,
-        "h": 1.2,
+        "w": 3.32,
+        "h": 2.11,
         "offsetX": 0,
         "offsetY": 0
-      }
+      },
+      "visualW": 3.7,
+      "visualH": 3.7
     },
     {
       "containerId": "m21_pilot_wardrobe",
@@ -2832,11 +2948,13 @@
         "solid": true,
         "heightClass": "high",
         "blocksVision": true,
-        "w": 1.6,
-        "h": 1.2,
+        "w": 3.94,
+        "h": 2.25,
         "offsetX": 0,
         "offsetY": 0
-      }
+      },
+      "visualW": 4.5,
+      "visualH": 4.5
     },
     {
       "containerId": "m21_underground_hatch_vault",
@@ -3407,11 +3525,13 @@
         "solid": true,
         "heightClass": "high",
         "blocksVision": true,
-        "w": 1.7,
-        "h": 1.1,
+        "w": 3.95,
+        "h": 1.44,
         "offsetX": 0,
         "offsetY": 0
-      }
+      },
+      "visualW": 4.4,
+      "visualH": 4.4
     },
     {
       "containerId": "m27_war_salvage_locker",
@@ -3432,11 +3552,13 @@
         "solid": true,
         "heightClass": "high",
         "blocksVision": true,
-        "w": 1.6,
-        "h": 1.2,
+        "w": 3.32,
+        "h": 2.27,
         "offsetX": 0,
         "offsetY": 0
-      }
+      },
+      "visualW": 3.8,
+      "visualH": 3.8
     },
     {
       "containerId": "m28_blast_mine_locker",
@@ -3457,11 +3579,13 @@
         "solid": true,
         "heightClass": "high",
         "blocksVision": true,
-        "w": 1.6,
-        "h": 1.2,
+        "w": 3.34,
+        "h": 2.18,
         "offsetX": 0,
         "offsetY": 0
-      }
+      },
+      "visualW": 3.8,
+      "visualH": 3.8
     },
     {
       "containerId": "m28_detonator_case",
@@ -3582,11 +3706,13 @@
         "solid": true,
         "heightClass": "high",
         "blocksVision": true,
-        "w": 2.0,
-        "h": 1.1,
+        "w": 3.59,
+        "h": 1.75,
         "offsetX": 0,
         "offsetY": 0
-      }
+      },
+      "visualW": 4.0,
+      "visualH": 4.0
     },
     {
       "containerId": "m28_shock_restraint_locker",
@@ -3607,11 +3733,13 @@
         "solid": true,
         "heightClass": "high",
         "blocksVision": true,
-        "w": 1.6,
-        "h": 1.2,
+        "w": 3.35,
+        "h": 2.91,
         "offsetX": 0,
         "offsetY": 0
-      }
+      },
+      "visualW": 3.8,
+      "visualH": 3.8
     },
     {
       "containerId": "m29_hollow_log_nest",
@@ -3782,11 +3910,13 @@
         "solid": true,
         "heightClass": "high",
         "blocksVision": true,
-        "w": 1.6,
-        "h": 1.2,
+        "w": 3.15,
+        "h": 2.32,
         "offsetX": 0,
         "offsetY": 0
-      }
+      },
+      "visualW": 3.6,
+      "visualH": 3.6
     },
     {
       "containerId": "m30_fuel_drum_rack",
@@ -3807,11 +3937,13 @@
         "solid": true,
         "heightClass": "low",
         "blocksVision": false,
-        "w": 2.0,
-        "h": 1.1,
+        "w": 3.5,
+        "h": 3.52,
         "offsetX": 0,
         "offsetY": 0
-      }
+      },
+      "visualW": 4.0,
+      "visualH": 4.0
     },
     {
       "containerId": "m30_hangar_parts_crate",
@@ -3882,11 +4014,13 @@
         "solid": true,
         "heightClass": "high",
         "blocksVision": true,
-        "w": 1.6,
-        "h": 1.2,
+        "w": 3.15,
+        "h": 2.64,
         "offsetX": 0,
         "offsetY": 0
-      }
+      },
+      "visualW": 3.6,
+      "visualH": 3.6
     },
     {
       "containerId": "m30_proto_weapon_rack",
@@ -3907,11 +4041,13 @@
         "solid": true,
         "heightClass": "high",
         "blocksVision": true,
-        "w": 2.0,
-        "h": 1.1,
+        "w": 3.52,
+        "h": 3.02,
         "offsetX": 0,
         "offsetY": 0
-      }
+      },
+      "visualW": 4.0,
+      "visualH": 4.0
     },
     {
       "containerId": "m30_water_dispenser_unit",
@@ -3932,11 +4068,13 @@
         "solid": true,
         "heightClass": "high",
         "blocksVision": true,
-        "w": 1.7,
-        "h": 1.1,
+        "w": 2.35,
+        "h": 3.06,
         "offsetX": 0,
         "offsetY": 0
-      }
+      },
+      "visualW": 3.5,
+      "visualH": 3.5
     },
     {
       "containerId": "m31_kuroto_bachi_cabinet",
@@ -3957,11 +4095,13 @@
         "solid": true,
         "heightClass": "low",
         "blocksVision": false,
-        "w": 1.5,
-        "h": 1.1,
+        "w": 3.34,
+        "h": 2.61,
         "offsetX": 0,
         "offsetY": 0
-      }
+      },
+      "visualW": 3.8,
+      "visualH": 3.8
     },
     {
       "containerId": "m31_master_bachi_case",
@@ -4007,11 +4147,13 @@
         "solid": true,
         "heightClass": "low",
         "blocksVision": false,
-        "w": 2.0,
-        "h": 1.1,
+        "w": 3.34,
+        "h": 2.94,
         "offsetX": 0,
         "offsetY": 0
-      }
+      },
+      "visualW": 3.8,
+      "visualH": 3.8
     },
     {
       "containerId": "m32_scp294_dispenser_bar",
@@ -4032,11 +4174,13 @@
         "solid": true,
         "heightClass": "low",
         "blocksVision": false,
-        "w": 2.0,
-        "h": 1.1,
+        "w": 3.69,
+        "h": 2.59,
         "offsetX": 0,
         "offsetY": 0
-      }
+      },
+      "visualW": 4.2,
+      "visualH": 4.2
     },
     {
       "containerId": "m32_scp_cell_vault_locker",
@@ -4057,11 +4201,13 @@
         "solid": true,
         "heightClass": "high",
         "blocksVision": true,
-        "w": 1.6,
-        "h": 1.2,
+        "w": 3.16,
+        "h": 2.8,
         "offsetX": 0,
         "offsetY": 0
-      }
+      },
+      "visualW": 3.6,
+      "visualH": 3.6
     },
     {
       "containerId": "m33_aurora_ribbon_relic",
@@ -4321,11 +4467,13 @@
         "solid": true,
         "heightClass": "low",
         "blocksVision": false,
-        "w": 2.4,
-        "h": 1.3,
+        "w": 4.46,
+        "h": 3.55,
         "offsetX": 0,
         "offsetY": 0
-      }
+      },
+      "visualW": 4.5,
+      "visualH": 3.59
     }
   ]
 }

@@ -269,6 +269,8 @@ export interface ChestView {
   solid?: boolean;
   colliderW?: number;
   colliderH?: number;
+  visualW?: number;
+  visualH?: number;
   x: number;
   y: number;
   opened: boolean;
@@ -288,6 +290,7 @@ export interface CorpseView {
 }
 
 export interface DoorView {
+  points?: Array<{ x: number; y: number }>;
   id: string;
   deviceId?: string;
   prefabId?: string;
@@ -321,6 +324,13 @@ export interface DeviceView {
 
 export interface ObstacleView {
   id: string;
+  points?: Array<{ x: number; y: number }>;
+  /** Missing follows physics, [] is transparent, other polygons have their own world bounds. */
+  visionPoints?: Array<{ x: number; y: number }>;
+  /** Continuous sprite surface. Only its own projected shadow excludes this footprint. */
+  shadowGroup?: string;
+  bushMask?: { cols: number; rows: number; bits: string };
+  /** In terrainZones, 'void' blocks movement and spawns without water effects or shadows. */
   kind?: string;
   style?: string;
   x: number;

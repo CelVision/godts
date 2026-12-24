@@ -1,0 +1,50 @@
+{
+  "roomId": "room.m05.perimeter_gate",
+  "name": "指挥中心环面入口",
+  "gridW": 39.2,
+  "gridH": 3.9,
+  "parts": [
+    {
+      "id": "left_outer",
+      "atomId": "wall.m05.seg_700",
+      "x": 3.35,
+      "y": 3,
+      "rotDeg": 0
+    },
+    {
+      "id": "left_inner",
+      "atomId": "wall.m05.seg_700",
+      "x": 10.25,
+      "y": 3,
+      "rotDeg": 0
+    },
+    {
+      "id": "left_return",
+      "atomId": "wall.m05.seg_390",
+      "x": 13.0,
+      "y": 1.95,
+      "rotDeg": 90
+    },
+    {
+      "id": "right_outer",
+      "atomId": "wall.m05.seg_700",
+      "x": 35.85,
+      "y": 3,
+      "rotDeg": 0
+    },
+    {
+      "id": "right_inner",
+      "atomId": "wall.m05.seg_700",
+      "x": 28.95,
+      "y": 3,
+      "rotDeg": 0
+    },
+    {
+      "id": "right_return",
+      "atomId": "wall.m05.seg_390",
+      "x": 26.2,
+      "y": 1.95,
+      "rotDeg": 90
+    }
+  ]
+}

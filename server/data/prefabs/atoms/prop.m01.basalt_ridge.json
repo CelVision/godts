@@ -2,10 +2,10 @@
   "atomId": "prop.m01.basalt_ridge",
   "name": "玄武岩低矮掩体",
   "category": "cover",
-  "worldW": 6.4,
-  "worldH": 3.2,
+  "worldW": 7.0,
+  "worldH": 3.25,
   "visual": {
-    "asset": "/assets/props/prop_m01_basalt_ridge_cover_v1.png",
+    "asset": "/assets/props/m01/basalt-ridge.png",
     "layer": "L2",
     "pxPerM": 64
   },
@@ -15,8 +15,8 @@
     "blocksMove": true,
     "blocksBullets": false,
     "blocksBlast": false,
-    "w": 5.44,
-    "h": 2.72
+    "w": 6.5,
+    "h": 2.75
   },
   "lighting": {
     "blocksVision": false,

@@ -1,0 +1,52 @@
+{
+  "fn_1": {
+    "cols": 65,
+    "rows": 65,
+    "bits": "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAgAMAAAAAAAAABwAAAAAAAIAPAAAAAABwwB8AAAAAAOCDPwQAAAAAwM9/DwAAAACA3/8/AQAA4A///38PAACAf////08AAAD+////vx8AAP7/////PwAA/P////8fAAD8/////x8AAPD/////PwAA4P////8/AADA/////38AAAD+/////xgAgP//////PQCA//////8/AAD8//////8AAPz/////fwAA/v//////AAD///////8DAP///////ycA////////fwD+////////A4D///////8DAP///////wOA////////BwD7//////8BAP7//////wcA+P//////DwDw//////8/AID///////8AgP///////wEA/v////9/AAD+//////8AAPz//////wEA/P//////BwD8//////8fAPD//////w8A8P//////HwBg+v////9/AADA/////38AAMD/////XwAAgP////8/AAAA//////8AAAD6////ZwAAAPD//v8DAAAA4P/x/w8AAACA2OP/BwAAAACQ4f8fAAAAAACAnzwAAAAAAAAv+AAAAAAAAB4AAQAAAAAADAAAAAAAAAAIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=="
+  },
+  "fn_10": {
+    "cols": 58,
+    "rows": 55,
+    "bits": "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAwAAAAAAABwAQAAAAAAuAcAAAAAAMA/AAAAAAAAfwAAFAAAAP4BCDgAAID8N3DgDwAA92/Q4T8AAJz/7cd/AABz/78ffwAA/vn//f85APD////7zwBAv////z8PAPj/////dQDA//////cBAN7/////AQB8/////wcA9v////9/ADj//////wPg+f////8HgP//////PwD8//////8B8P/////vAeD/////fwHg//////8HgP//////PwD+//////8A/P//////A/j//////wmAn//////DAAb/////HwMY//////8CAPz/////DwD4/////38A8P//////Acz//3/+/wPwrf97/f8BgL////3/BwA/8/nh/w8AYMzngf//AICBj4H//wcAAD/A//8PAABggP//eQAAgAD+7wcAAAAAnHcHAAAAAAAfGAAAAAAAXCAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"
+  },
+  "fn_2": {
+    "cols": 63,
+    "rows": 63,
+    "bits": "AAAAAAAAAAAAAABAAAAAAAAAAHIAAAAAAAAAPwAAAAAAAIDfAwAAAAAA4P8BAAAAADDx/4MYAAAA+Pn/xwcAAAD8///nAwAAAv////MHAADD/////wEAwI3/////BgD4x/////8DAPz7/////wcA/v//////AYD//////38A4P//////PwDA//////8/AOD//////wcAgP//////EwDQ/////z8MgP3/////vz7w////////H/D///////8H8P///////wPg////////D/j///////8H/P///////4H/////////gP///////3+A////////D+D///////8H+P///////wf+////////A////////z8A9///////PwD4//////8fAPn//////wvA/f//////GeD///////8P8P///////wfw////////Af7//////3+A/////////4D///////9/AP7//////w+A////////B8D//////38DwP//////PwDg/f////8/ADCe/////x8AAO7/////AQAA8v///98AAAD4////DwAAAP7///8HAAAAP/f/zwEAAACc/f8PAAAAAAb8vwcAAAAAAN/fAwAAAACAb44BAAAAAMAHAgAAAAAAYAAAAAAAAAAAAAAAAAA="
+  },
+  "fn_3": {
+    "cols": 60,
+    "rows": 53,
+    "bits": "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAACABwAAAAAAAPgAAAAAAAC8HwAAAAA/wP8DAAAA8Af8fwAAAAB/8P//AQAA8O///x8AAPD/////AQD4/////z8AgP//////BwDw/////z8AgP//////HwD4//////8DwP//////HwDg//////8DgP//////fwD8//////8PwP///////wH8//////8fgP//////PwD8//////8H4P//////LwD///////8A+P//////D4D///////8AgP//////fwD4//////8DwP//////HwD8//////8DwP///////wD8//////8PAP7/////fwDA//////8BAPz/////BwDA/////38AAPz/////BwCA//////8AAHD/////DwAA8////30AAACf/f8fBgAA4AH/9wAAAAAEAG8GAAAAAABgQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA="
+  },
+  "fn_4": {
+    "cols": 63,
+    "rows": 63,
+    "bits": "AAAAAAAAAAAAAABAAAAAAAAAAHIAAAAAAAAAPwAAAAAAAIDfAwAAAAAA4P8BAAAAADDx/4MYAAAA+Pn/xwcAAAD8///nAwAAAv////MHAADD/////wEAwI3/////BgD4x/////8DAPz7/////wcA/v//////AYD//////38A4P//////PwDA//////8/AOD//////wcAgP//////EwDQ/////z8MgP3/////vz7w////////H/D///////8H8P///////wPg////////D/j///////8H/P///////4H/////////gP///////3+A////////D+D///////8H+P///////wf+////////A////////z8A9///////PwD4//////8fAPn//////wvA/f//////GeD///////8P8P///////wfw////////Af7//////3+A/////////4D///////9/AP7//////w+A////////B8D//////38DwP//////PwDg/f////8/ADCe/////x8AAO7/////AQAA8v///98AAAD4////DwAAAP7///8HAAAAP/f/zwEAAACc/f8PAAAAAAb8vwcAAAAAAN/fAwAAAACAb44BAAAAAMAHAgAAAAAAYAAAAAAAAAAAAAAAAAA="
+  },
+  "fn_5": {
+    "cols": 58,
+    "rows": 55,
+    "bits": "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAwAAAAAAABwAQAAAAAAuAcAAAAAAMA/AAAAAAAAfwAAFAAAAP4BCDgAAID8N3DgDwAA92/Q4T8AAJz/7cd/AABz/78ffwAA/vn//f85APD////7zwBAv////z8PAPj/////dQDA//////cBAN7/////AQB8/////wcA9v////9/ADj//////wPg+f////8HgP//////PwD8//////8B8P/////vAeD/////fwHg//////8HgP//////PwD+//////8A/P//////A/j//////wmAn//////DAAb/////HwMY//////8CAPz/////DwD4/////38A8P//////Acz//3/+/wPwrf97/f8BgL////3/BwA/8/nh/w8AYMzngf//AICBj4H//wcAAD/A//8PAABggP//eQAAgAD+7wcAAAAAnHcHAAAAAAAfGAAAAAAAXCAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"
+  },
+  "fn_6": {
+    "cols": 63,
+    "rows": 63,
+    "bits": "AAAAAAAAAAAAAABAAAAAAAAAAHIAAAAAAAAAPwAAAAAAAIDfAwAAAAAA4P8BAAAAADDx/4MYAAAA+Pn/xwcAAAD8///nAwAAAv////MHAADD/////wEAwI3/////BgD4x/////8DAPz7/////wcA/v//////AYD//////38A4P//////PwDA//////8/AOD//////wcAgP//////EwDQ/////z8MgP3/////vz7w////////H/D///////8H8P///////wPg////////D/j///////8H/P///////4H/////////gP///////3+A////////D+D///////8H+P///////wf+////////A////////z8A9///////PwD4//////8fAPn//////wvA/f//////GeD///////8P8P///////wfw////////Af7//////3+A/////////4D///////9/AP7//////w+A////////B8D//////38DwP//////PwDg/f////8/ADCe/////x8AAO7/////AQAA8v///98AAAD4////DwAAAP7///8HAAAAP/f/zwEAAACc/f8PAAAAAAb8vwcAAAAAAN/fAwAAAACAb44BAAAAAMAHAgAAAAAAYAAAAAAAAAAAAAAAAAA="
+  },
+  "fn_7": {
+    "cols": 65,
+    "rows": 65,
+    "bits": "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAgAMAAAAAAAAABwAAAAAAAIAPAAAAAABwwB8AAAAAAOCDPwQAAAAAwM9/DwAAAACA3/8/AQAA4A///38PAACAf////08AAAD+////vx8AAP7/////PwAA/P////8fAAD8/////x8AAPD/////PwAA4P////8/AADA/////38AAAD+/////xgAgP//////PQCA//////8/AAD8//////8AAPz/////fwAA/v//////AAD///////8DAP///////ycA////////fwD+////////A4D///////8DAP///////wOA////////BwD7//////8BAP7//////wcA+P//////DwDw//////8/AID///////8AgP///////wEA/v////9/AAD+//////8AAPz//////wEA/P//////BwD8//////8fAPD//////w8A8P//////HwBg+v////9/AADA/////38AAMD/////XwAAgP////8/AAAA//////8AAAD6////ZwAAAPD//v8DAAAA4P/x/w8AAACA2OP/BwAAAACQ4f8fAAAAAACAnzwAAAAAAAAv+AAAAAAAAB4AAQAAAAAADAAAAAAAAAAIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=="
+  },
+  "fn_8": {
+    "cols": 60,
+    "rows": 53,
+    "bits": "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAACABwAAAAAAAPgAAAAAAAC8HwAAAAA/wP8DAAAA8Af8fwAAAAB/8P//AQAA8O///x8AAPD/////AQD4/////z8AgP//////BwDw/////z8AgP//////HwD4//////8DwP//////HwDg//////8DgP//////fwD8//////8PwP///////wH8//////8fgP//////PwD8//////8H4P//////LwD///////8A+P//////D4D///////8AgP//////fwD4//////8DwP//////HwD8//////8DwP///////wD8//////8PAP7/////fwDA//////8BAPz/////BwDA/////38AAPz/////BwCA//////8AAHD/////DwAA8////30AAACf/f8fBgAA4AH/9wAAAAAEAG8GAAAAAABgQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA="
+  },
+  "fn_9": {
+    "cols": 63,
+    "rows": 63,
+    "bits": "AAAAAAAAAAAAAABAAAAAAAAAAHIAAAAAAAAAPwAAAAAAAIDfAwAAAAAA4P8BAAAAADDx/4MYAAAA+Pn/xwcAAAD8///nAwAAAv////MHAADD/////wEAwI3/////BgD4x/////8DAPz7/////wcA/v//////AYD//////38A4P//////PwDA//////8/AOD//////wcAgP//////EwDQ/////z8MgP3/////vz7w////////H/D///////8H8P///////wPg////////D/j///////8H/P///////4H/////////gP///////3+A////////D+D///////8H+P///////wf+////////A////////z8A9///////PwD4//////8fAPn//////wvA/f//////GeD///////8P8P///////wfw////////Af7//////3+A/////////4D///////9/AP7//////w+A////////B8D//////38DwP//////PwDg/f////8/ADCe/////x8AAO7/////AQAA8v///98AAAD4////DwAAAP7///8HAAAAP/f/zwEAAACc/f8PAAAAAAb8vwcAAAAAAN/fAwAAAACAb44BAAAAAMAHAgAAAAAAYAAAAAAAAAAAAAAAAAA="
+  }
+}

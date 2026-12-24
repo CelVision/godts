@@ -48,6 +48,51 @@
       "rotDeg": 342.0
     },
     {
+      "url": "/assets/tiles/tile_m07_lily_1.png",
+      "layer": "floor",
+      "cx": 34.9,
+      "cy": 25.2,
+      "w": 5.4,
+      "h": 2.7,
+      "rotDeg": 12
+    },
+    {
+      "url": "/assets/tiles/tile_m07_lily_1.png",
+      "layer": "floor",
+      "cx": 56.3,
+      "cy": 64.8,
+      "w": 5.4,
+      "h": 2.7,
+      "rotDeg": 205
+    },
+    {
+      "url": "/assets/tiles/tile_m07_lily_2.png",
+      "layer": "floor",
+      "cx": 25.6,
+      "cy": 55.4,
+      "w": 4.2,
+      "h": 3.4,
+      "rotDeg": 105
+    },
+    {
+      "url": "/assets/tiles/tile_m07_lily_2.png",
+      "layer": "floor",
+      "cx": 63.8,
+      "cy": 34.7,
+      "w": 4.2,
+      "h": 3.4,
+      "rotDeg": 292
+    },
+    {
+      "url": "/assets/tiles/tile_m07_lily_2.png",
+      "layer": "floor",
+      "cx": 32.6,
+      "cy": 27.9,
+      "w": 4.2,
+      "h": 3.4,
+      "rotDeg": 181
+    },
+    {
       "url": "/assets/building_skins/bld_m07_corner_pavilion.png",
       "layer": "prop",
       "cx": 15.5,

@@ -20,6 +20,7 @@ func TestJudgeObstacleCollisionMatrix(t *testing.T) {
 		{"cover", true, false, false, false},
 		{"low_cover", true, false, false, false},
 		{"water_deep", true, false, false, false},
+		{"void", true, false, false, false},
 		{"water_wadeable", false, false, false, false},
 		{"door_closed", true, true, true, true},
 		{"door_open", false, false, false, false},

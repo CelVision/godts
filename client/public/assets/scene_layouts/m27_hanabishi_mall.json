@@ -90,7 +90,7 @@
       "cy": 7.7,
       "w": 1.4,
       "h": 1.4,
-      "rotDeg": 90.0
+      "rotDeg": 270.0
     },
     {
       "url": "/assets/walls/wall_m27_ruined_mall_corner.png",
@@ -108,7 +108,7 @@
       "cy": 24.3,
       "w": 1.4,
       "h": 1.4,
-      "rotDeg": 270.0
+      "rotDeg": 90.0
     },
     {
       "url": "/assets/walls/wall_m27_ruined_mall_wall.png",
@@ -153,7 +153,7 @@
       "cy": 16.0,
       "w": 15.2,
       "h": 1.4,
-      "rotDeg": 90.0
+      "rotDeg": 270.0
     },
     {
       "url": "/assets/walls/wall_m27_ruined_mall_wall.png",
@@ -162,7 +162,7 @@
       "cy": 16.0,
       "w": 15.2,
       "h": 1.4,
-      "rotDeg": 90.0
+      "rotDeg": 270.0
     },
     {
       "url": "/assets/walls/wall_m27_ruined_mall_corner.png",
@@ -180,7 +180,7 @@
       "cy": 66.2,
       "w": 1.4,
       "h": 1.4,
-      "rotDeg": 90.0
+      "rotDeg": 270.0
     },
     {
       "url": "/assets/walls/wall_m27_ruined_mall_corner.png",
@@ -198,7 +198,7 @@
       "cy": 81.8,
       "w": 1.4,
       "h": 1.4,
-      "rotDeg": 270.0
+      "rotDeg": 90.0
     },
     {
       "url": "/assets/walls/wall_m27_ruined_mall_wall.png",
@@ -234,7 +234,7 @@
       "cy": 74.0,
       "w": 14.2,
       "h": 1.4,
-      "rotDeg": 90.0
+      "rotDeg": 270.0
     },
     {
       "url": "/assets/walls/wall_m27_ruined_mall_wall.png",
@@ -243,7 +243,7 @@
       "cy": 69.45,
       "w": 5.1,
       "h": 1.4,
-      "rotDeg": 90.0
+      "rotDeg": 270.0
     },
     {
       "url": "/assets/walls/wall_m27_ruined_mall_wall.png",
@@ -252,7 +252,7 @@
       "cy": 78.55,
       "w": 5.1,
       "h": 1.4,
-      "rotDeg": 90.0
+      "rotDeg": 270.0
     },
     {
       "url": "/assets/building_skins/bld_m27_se_wing_skin.png",
@@ -285,9 +285,9 @@
       "url": "/assets/props/prop_m27_curved_theater_seats.png",
       "layer": "prop",
       "cx": 19.5,
-      "cy": 12.2,
-      "w": 16.5,
-      "h": 7.8,
+      "cy": 13.25,
+      "w": 14.0,
+      "h": 6.6,
       "rotDeg": 0.0
     },
     {
@@ -447,7 +447,7 @@
       "url": "/assets/props/prop_m27_ruined_planter_rubble.png",
       "layer": "prop",
       "cx": 78.5,
-      "cy": 28.0,
+      "cy": 29.25,
       "w": 5.8,
       "h": 4.8,
       "rotDeg": 0.0

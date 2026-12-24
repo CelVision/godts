@@ -1,0 +1,19 @@
+{
+  "atomId": "tile.m21.bay_guide",
+  "name": "机库入口导向线",
+  "category": "tile",
+  "worldW": 4.0,
+  "worldH": 9.6,
+  "visual": {
+    "asset": "/assets/tiles/tile_m21_bay_guide.png",
+    "layer": "L0",
+    "pxPerM": 40.0
+  },
+  "physics": {
+    "shape": "none"
+  },
+  "lighting": {
+    "blocksVision": false,
+    "castsShadow": false
+  }
+}

@@ -1,0 +1,26 @@
+{
+  "atomId": "wall.m01.rock-ne",
+  "name": "端点外沿岩群 ne",
+  "category": "wall",
+  "worldW": 15.908203125,
+  "worldH": 13.447265625,
+  "visual": {
+    "asset": "/assets/props/m01/rock-ne.png",
+    "layer": "L2",
+    "pxPerM": 11.377777777777778
+  },
+  "physics": {
+    "shape": "rect",
+    "heightClass": "high",
+    "blocksMove": true,
+    "blocksBullets": true,
+    "blocksBlast": true,
+    "w": 15.908203125,
+    "h": 13.447265625
+  },
+  "lighting": {
+    "blocksVision": true,
+    "castsShadow": true,
+    "opacity": 1
+  }
+}

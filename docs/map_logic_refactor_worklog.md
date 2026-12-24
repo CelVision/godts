@@ -5,6 +5,30 @@
 
 ---
 
+## #42 碰撞、墙体遮光与场景复查
+
+[GitHub 验收留言](https://github.com/CelVision/godts/issues/42#issuecomment-8041555433)记录了关闭时的基线。先在 M32 检查柱子、斜墙和酸池，在 M09 复验后再覆盖 35 张主地图。首次烘焙通过 1,336 / 1,365 个静态实例。试玩暴露了建筑接缝漏光，随后把物理凸块和连续遮光轮廓分开。原有 1,920 个建筑物理块归并成 576 个遮光段，双侧抽查 36,864 个墙后采样点，全部不透光。
+
+### 关闭后的三项复查
+
+1. **互动家具**。原渲染器用碰撞矩形长边乘 1.15 作为正方形贴图边长，搜索也只量到中心。对照摆放稿、透明留白和房间净空，在 `server/data/containers.json` 为 74 种家具指定显示宽高，覆盖 86 个实例。以贴图主体的外接矩形作为固定占地。比如 M12 酒吧台架为 6.48 × 3.18 米，M17 衣柜为 3.85 × 3.64 米，M09 石棺为 6.15 × 2.90 米。双态容器沿用关闭时的占地，打开的盖子不扩张碰撞。提示、读条、物品可见性与拾取共用最近点和视线检查。普通补给箱保留中心距离。移除 M18 和 M19 四处重叠的静态摆设后，静态实例数变为 1,361，自动通过 1,332，29 个保留原判定。
+2. **草丛与帘幕**。对 32 张有隐蔽区的地图生成 275 份位图，按贴图旋转和透明度判定人物中心。修正 M31 至 M34 的绘制图层，排除 M08 鸟居和 M12 装饰船。客户端淡出、雷达与巡检共用位图。详见[烘焙工具](../server/cmd/bake-colliders/README.md)。
+3. **指挥中心**。保留 M05 地面贴图和八角房型，以地图中心为原点将八门半径从 20.2 米调整到 17.6 米。四角暗房边长从 22 米调整到 24.4 米，贴合地面金属边界。同步房间区域、门禁、密码箱、机柜、物资点和场景清单。斜门传递四个顶点，关闭时按门扇遮挡，打开时保持道路畅通。
+
+### 复验
+
+- `go run -C server ./cmd/bake-colliders -all -check` 校验静态轮廓和隐蔽位图。更换草丛图片或调整旋转后须重新烘焙。家具大小由目录配置，更换素材时单独校准可见边界。
+- `go test -C server -count=1 ./internal/engine -run 'TestScene|TestBakedDoorClearance|TestWallVision'` 检查跨边界隐蔽、家具交互、隔墙中断、106 个门洞和 M05 中央闭门时的 720 条径向视线。M18 茶摊和 M21 武装柜曾阻碍开门通行，已重新摆放并通过复测。
+- `node --test client/tests/*.test.mjs` 与 `powershell -ExecutionPolicy Bypass -File .\scripts\verify.ps1` 通过。另用 Chrome 加载全图检查快照与客户端渲染模块，逐一核对 86 个家具显示尺寸、275 处掩体内外透明度和 M05 的 20 扇门。该项为离线渲染检查，不覆盖多人实战。
+
+### 指挥中心底图复核
+
+- 按 `m05_ground_base.png` 核对通路。四边各有一处环面入口，中央大厅只接东西两座横桥和四座斜桥。四角暗房仍可进入，房内物资、密码箱和机柜保持原位。大厅正北、正南原有的两扇门直对深坑，已改成连续舱壁。当前 M05 共 18 扇门，其中中央 6 扇。
+- `bld.m05.perimeter` 在四个方向复用 `room.m05.perimeter_gate`，补齐暗房至出口的外墙和入口两侧短墙。每个入口净宽约 11.6 米。墙体通过预制体逐级展开，服务端碰撞由贴图重新烘焙，M05 的 78 个静态实例全部通过，共 122 块。
+- `m05_command.json` 以 14 个凸多边形覆盖六处深坑及其边沿，以 8 条矩形封闭墙外夹层。地形类型 `void` 禁止移动、出生、传送、NPC、物品和陷阱刷新，允许视线和射击通过。客户端补齐静态地形跨帧缓存，切换地图时清空，预测、巡检和雷达使用同一轮廓。
+- `TestSceneM05Perimeter` 以 5 厘米间距检查四边跨界与墙体遮挡，另以角色移动穿过各出口。`TestSceneM05BridgesAndPits` 覆盖桥面、暗房、坑沿和跨坑射线。35 张主图的 104 个门洞检查、全图烘焙校验、客户端 6 项测试和统一验证通过。
+- 本地 8080 服务返回的 18 扇门与巡检快照逐一对齐。全开门后，以 0.45 米角色半径在 540 × 540 网格上对比客户端与服务端碰撞函数，291,600 个采样点的判定全部一致，174,264 个可站立点全部连通。另用客户端预测器走过四个跨界口和六座桥。以上为离线采样及本地服务检查，未覆盖多人实战。
+
 ## 总进度快照
 
 | 阶段 | 范围 | 状态 | 关键证据 / 锚点 |
@@ -128,3 +152,13 @@
   - 刷点与传送加固：[`world_geo_spawn.go`](../server/internal/engine/world_geo_spawn.go) 新增 `samplePointInSafeRegions`，`findSafeSpawn` 与 `findSafeTeleportSpawn` 优先采 `player_tp_safe` 并全路径拦截水域/`no_player_tp`/障碍/陷阱；[`area_restriction.go`](../server/internal/engine/area_restriction.go) 禁区紧急撤离人类玩家改走 `findSafeTeleportSpawn`；[`spawns.go`](../server/internal/engine/spawns.go) `FindOpenActorSpawn` 排除水域与 `npc_forbidden`，`findSafeSmallChestPos` 改用 `JudgeSmallChestBlockedByZone`，`findSafeTrapSpawn` 兜底循环补齐水域与 `no_trap_spawn` 检查；[`hidden_loot.go`](../server/internal/engine/hidden_loot.go) 补齐 `JudgeSpawnBlockedByZone`；新增 [`spawn_safety_test.go`](../server/internal/engine/spawn_safety_test.go) 覆盖 35/35 图（`m32` 200 次传送 0 次落入 4 舱/酸池）。
   - 开发者工坊与巡检对齐：新增 `GET /api/dev/prefabs`（`DevPrefabsResponse`）及 `DevTemplateSummary.{buildings,outdoorEntities}`，[`inspect_zone.go`](../server/internal/engine/inspect_zone.go) 在全照亮巡检快照下发 `zoneRegions`（零增加 30Hz 局内负载）；升级 [`inspectOverlay.ts`](../client/src/game/renderer/inspectOverlay.ts)、[`DevMapInspect.vue`](../client/src/admin/dev/DevMapInspect.vue)（新增「语义区域」图层开关与图例）、[`workshopCanvas.ts`](../client/src/admin/dev/workshopCanvas.ts) 与 [`DevMapWorkshopV2.vue`](../client/src/admin/dev/DevMapWorkshopV2.vue)（支持多边形语义区、`no_player_tp` 勾选、L3 `buildings` 轮廓与 L4 `outdoorEntities` 散件展示）；同步更新 [`dts2d_api_catalog.md`](./dts2d_api_catalog.md) 与 [`map_entity_and_asset_governance.md`](./map_entity_and_asset_governance.md)。
   - 测试清理与全量门禁：修复 5 处旧版 v1 遗留断言（`map_templates_test.go`、`flagship_templates_test.go`、`combat_test.go`×2、`phase6_weapons_test.go`、`radar_drag_stage_test.go`）；执行 `scripts/verify.ps1` **全部 11 道门禁绿灯通过（`ALL VERIFICATION GATES PASSED`）**，包含完整 `go test -count=1 ./...`、`go build -o bin/dts2d-server.exe ./cmd/server`、`npm --prefix client run build`（`index-DApu0tpn.js` / `admin-B9XKUqvA.js`）及 `eslint src`；已重启新版 `:8080` / `127.0.0.1:9090`（保留 `server/dts2d.db`）。
+
+## 主图通行、地形和岩群光照复核
+
+- 按 M00 至 M34 主分支重建工坊快照，7 个备用分支未改。M07 以四瓣池岸取代四个深水方框，M21 东南机库装饰舱沿西墙和北墙排布。两图各恢复两个交互点。M18、M20、M27 调整货架与座位，M17 调整风机房箱堆，M11、M19 补上外框墙背。M05 仍仅允许四边中段跨界，M28 保留开放外廊，M32 四扇门仍分别隔离舱室。
+- M04、M07、M08、M10、M12、M13、M15、M29 的涉水与深水区域和禁刷、禁传送共用地形数据。M10 调整南北河口底图，M10、M12、M15、M29 的桥板及踏石按干路处理。保留 M09 浅坑和 M26 陨坑通行。
+- M01 四边岩群拆成 12 张独立贴图和 41 块实体。跨界连续的岩面分成五组，客户端投影只排除本组岩面。两处低岩脊沿用生成样图，四座金属桥对准中央圆盘。M06 调整棋盘廊朝向和长度。M07 睡莲取自现有锦鲤贴图，M21 两处斜口导向线和停放位标线均为地面装饰。
+- [烘焙器](../server/cmd/bake-colliders/README.md) 支持和贴图同尺寸的实体透明层。本轮补 22 张，覆盖斜网、课桌、黑曜石、雪橇、树干、四季台低坎、飞艇、雪脊、残骸、悬浮框、键刃簇、商场墙角与森林拱门。全图 1,415 个静态实例均烘焙成功，共 5,690 个凸块。M11、M19 的 16 条直墙背另用明确的矩形静态障碍。
+- M21 旧出生点 (54.42, 36.13) 位于自动炮塔触发半径内。出生和传送候选现在主动避开固定伤害装置，M00 休眠炮塔例外。捕兽夹补帧测试单独固定随机序列，快速模式开箱测试会排除上锁与未到阶段的容器，未改命中率或解锁时机。
+- 验收覆盖 35 张主图，104 扇门全开，每图按 0.125 米间距、0.45 米角色半径采样。环面八邻域检查 18,144,000 个站位，未发现孤立可站点。184/184 件静态容器在主区有满足视线和距离的交互点。四邻域复核亦为 184/184，8 个采样点仅通过对角接入。静态网格不模拟多人、技能和动态刷新。北口 (45, 7) 对照采用客户端画布投影，另测石后、闭门和独立岩群。
+- 复测命令为 `go run -C server ./cmd/bake-colliders -all -check`、`go test -C server ./internal/engine -run 'TestMapShorelines|TestMapFootprintWitnesses|TestMapContainerApproaches|TestTerminusRockShadows|TestArrivalHazardRange'`、`node --test client/tests/fogShadows.test.mjs client/tests/sceneFootprints.test.mjs` 和 `powershell -ExecutionPolicy Bypass -File .\scripts\verify.ps1`。全量门禁通过。客户端构建保留分包体积提示。

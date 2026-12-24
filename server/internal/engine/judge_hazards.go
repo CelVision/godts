@@ -1,5 +1,24 @@
 package engine
 
+// JudgeArrivalInHazard excludes fixed trap plates and defense nodes from
+// player arrivals. A cooldown or a closed door can end just after arrival.
+func JudgeArrivalInHazard(mapID int, devices []*DeviceRuntime, x, y float64) bool {
+	for _, dev := range devices {
+		if dev == nil || (dev.DeviceKind == "defense_node" && mapID == 0) {
+			continue
+		}
+		spec := JudgeHazardDeviceEffect(dev.DeviceID, dev.DeviceKind)
+		if !spec.Active {
+			continue
+		}
+		cx, cy := deviceCenter(dev)
+		if TorusDistSq(x, y, cx, cy, MapSize) <= spec.TriggerRadiusM*spec.TriggerRadiusM {
+			return true
+		}
+	}
+	return false
+}
+
 // HazardEffectSpec describes the pure runtime effect of a trap_hazard or defense_node device.
 type HazardEffectSpec struct {
 	Active         bool

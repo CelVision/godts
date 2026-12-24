@@ -187,7 +187,7 @@
       "atomId": "prop.m20.backstop",
       "x": 32.0,
       "y": 54.7,
-      "rotDeg": 45
+      "rotDeg": -45
     },
     {
       "id": "bs_e",
@@ -212,25 +212,25 @@
       "id": "dg_cnt",
       "atomId": "prop.m20.bakery_cnt",
       "x": 71.0,
-      "y": 55.8
+      "y": 55.2
     },
     {
       "id": "dg_r1",
       "atomId": "prop.m20.dango_rack",
       "x": 74.0,
-      "y": 60.8
+      "y": 60.15
     },
     {
       "id": "dg_r2",
       "atomId": "prop.m20.dango_rack",
       "x": 74.0,
-      "y": 65.2
+      "y": 65.0
     },
     {
       "id": "dg_r3",
       "atomId": "prop.m20.dango_rack",
       "x": 74.0,
-      "y": 69.5
+      "y": 69.85
     },
     {
       "id": "clock",
@@ -402,8 +402,8 @@
     ],
     "chestPoints": [
       {
-        "x": 23.0,
-        "y": 24.5
+        "x": 23.8,
+        "y": 24.7
       },
       {
         "x": 65.5,
@@ -427,8 +427,8 @@
     {
       "instanceId": "m20_ctr_1",
       "containerId": "m20_bakery_display",
-      "x": 23.0,
-      "y": 24.5,
+      "x": 23.8,
+      "y": 24.7,
       "capacityOverride": 4
     },
     {

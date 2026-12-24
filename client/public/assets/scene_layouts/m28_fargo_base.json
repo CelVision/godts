@@ -81,7 +81,7 @@
       "cy": 18.0,
       "w": 26.0,
       "h": 24.0,
-      "rotDeg": 90.0
+      "rotDeg": 270.0
     },
     {
       "url": "/assets/devices/prop_m05_blast_door_closed.png",
@@ -135,7 +135,7 @@
       "cy": 72.0,
       "w": 26.0,
       "h": 24.0,
-      "rotDeg": 270.0
+      "rotDeg": 90.0
     },
     {
       "url": "/assets/devices/prop_m05_blast_door_closed.png",

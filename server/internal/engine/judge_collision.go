@@ -32,6 +32,9 @@ func JudgeObstacleBlocksBullets(ob config.RectObstacle) bool {
 // JudgeObstacleBlocksVision reports whether an obstacle blocks line-of-sight and fog-of-war visibility.
 // Glass doors, iron bar gates, low covers, and water pools remain transparent to sightlines.
 func JudgeObstacleBlocksVision(ob config.RectObstacle) bool {
+	if ob.VisionPoints != nil {
+		return len(*ob.VisionPoints) >= 3
+	}
 	if ob.W <= 0 || ob.H <= 0 {
 		return false
 	}
@@ -41,6 +44,18 @@ func JudgeObstacleBlocksVision(ob config.RectObstacle) bool {
 	default:
 		return false
 	}
+}
+
+// JudgeVisionOutline returns an independent broad phase for the entire wall.
+// A merged span can extend far beyond the bounds of its first physical piece.
+func JudgeVisionOutline(ob config.RectObstacle) config.RectObstacle {
+	if ob.VisionPoints == nil {
+		return ob
+	}
+	points := *ob.VisionPoints
+	wall := config.ShellColliderBoundingRect(config.ShellColliderDef{ID: ob.ID, Shape: "polygon", Points: points})
+	wall.Points = points
+	return wall
 }
 
 // JudgeObstacleBlocksBlast reports whether an obstacle shields actors against blast waves.

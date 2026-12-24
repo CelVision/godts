@@ -27,7 +27,8 @@
 
 <script setup lang="ts">
 import { computed, ref } from 'vue';
-import type { WorldSnapshot } from '../game/types';
+import type { ObstacleView, WorldSnapshot } from '../game/types';
+import { bushSpans } from '../game/renderer/bushMask';
 
 const MAP_SIZE = 90;
 
@@ -138,17 +139,42 @@ function draw(snap: WorldSnapshot, selfX: number, selfY: number, nowMs: number):
   for (const bu of snap.bushes ?? []) {
     const dx = wrapDelta(bu.x + bu.w * 0.5 - selfX);
     const dy = wrapDelta(bu.y + bu.h * 0.5 - selfY);
-    ctx.fillRect(cx + (dx - bu.w * 0.5) * scale, cy + (dy - bu.h * 0.5) * scale, bu.w * scale, bu.h * scale);
+    const x = cx + (dx - bu.w * 0.5) * scale, y = cy + (dy - bu.h * 0.5) * scale;
+    if (bu.bushMask) {
+      const spans = bushSpans(bu.bushMask);
+      const sx = bu.w * scale / bu.bushMask.cols, sy = bu.h * scale / bu.bushMask.rows;
+      ctx.beginPath();
+      for (let i = 0; i < spans.length; i += 3) {
+        ctx.rect(x + spans[i] * sx, y + spans[i+1] * sy, spans[i+2] * sx, sy);
+      }
+      ctx.fill();
+    } else {
+      ctx.fillRect(x, y, bu.w * scale, bu.h * scale);
+    }
   }
 
-  // Obstacles (architectural walls & covers)
-  for (const ob of snap.obstacles ?? []) {
+  // Dry gaps use the same wrapped polygon coordinates as solid obstacles.
+  function fillFootprint(ctx: CanvasRenderingContext2D, ob: ObstacleView) {
     const dx = wrapDelta(ob.x + ob.w * 0.5 - selfX);
     const dy = wrapDelta(ob.y + ob.h * 0.5 - selfY);
     const rx = cx + (dx - ob.w * 0.5) * scale;
     const ry = cy + (dy - ob.h * 0.5) * scale;
+    if (ob.points) {
+      ctx.beginPath();
+      for (const p of ob.points) ctx.lineTo(rx + (p.x - ob.x) * scale, ry + (p.y - ob.y) * scale);
+      ctx.closePath();
+      ctx.fill();
+    } else {
+      ctx.fillRect(rx, ry, Math.max(1.5, ob.w * scale), Math.max(1.5, ob.h * scale));
+    }
+  }
+  ctx.fillStyle = 'rgba(129, 112, 222, 0.42)';
+  for (const tz of snap.terrainZones ?? []) {
+    if (tz.kind === 'void') fillFootprint(ctx, tz);
+  }
+  for (const ob of snap.obstacles ?? []) {
     ctx.fillStyle = ob.kind === 'wall' ? 'rgba(203, 213, 225, 0.72)' : 'rgba(100, 116, 139, 0.55)';
-    ctx.fillRect(rx, ry, Math.max(1.5, ob.w * scale), Math.max(1.5, ob.h * scale));
+    fillFootprint(ctx, ob);
   }
 
   // Concentric radar rings & crosshair lines

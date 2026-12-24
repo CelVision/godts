@@ -81,7 +81,7 @@
       "cy": 10.2,
       "w": 1.4,
       "h": 1.4,
-      "rotDeg": 90.0
+      "rotDeg": 270.0
     },
     {
       "url": "/assets/walls/wall_corner_m13_trisolaran_monolith.png",
@@ -99,7 +99,7 @@
       "cy": 26.3,
       "w": 1.4,
       "h": 1.4,
-      "rotDeg": 270.0
+      "rotDeg": 90.0
     },
     {
       "url": "/assets/walls/wall_m13_trisolaran_monolith.png",
@@ -135,7 +135,7 @@
       "cy": 18.25,
       "w": 14.7,
       "h": 1.4,
-      "rotDeg": 90.0
+      "rotDeg": 270.0
     },
     {
       "url": "/assets/walls/wall_m13_trisolaran_monolith.png",
@@ -144,7 +144,7 @@
       "cy": 18.25,
       "w": 14.7,
       "h": 1.4,
-      "rotDeg": 90.0
+      "rotDeg": 270.0
     },
     {
       "url": "/assets/devices/landmark_m13_giant_pendulum_arc.png",

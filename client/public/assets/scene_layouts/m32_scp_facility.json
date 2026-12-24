@@ -283,7 +283,7 @@
     },
     {
       "url": "/assets/props/prop_m32_bio_decon_curtain.png",
-      "layer": "prop",
+      "layer": "bush",
       "cx": 32.6,
       "cy": 21.75,
       "w": 1.8,
@@ -292,7 +292,7 @@
     },
     {
       "url": "/assets/props/prop_m32_bio_decon_curtain.png",
-      "layer": "prop",
+      "layer": "bush",
       "cx": 57.4,
       "cy": 21.75,
       "w": 1.8,
@@ -301,7 +301,7 @@
     },
     {
       "url": "/assets/props/prop_m32_bio_decon_curtain.png",
-      "layer": "prop",
+      "layer": "bush",
       "cx": 32.6,
       "cy": 68.25,
       "w": 1.8,
@@ -310,7 +310,7 @@
     },
     {
       "url": "/assets/props/prop_m32_bio_decon_curtain.png",
-      "layer": "prop",
+      "layer": "bush",
       "cx": 57.4,
       "cy": 68.25,
       "w": 1.8,

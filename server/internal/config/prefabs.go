@@ -32,6 +32,7 @@ var ValidAtomCategories = map[string]bool{
 	"lamp":      true,
 	"tree":      true,
 	"cover":     true,
+	"pillar":    true,
 	"device":    true,
 }
 
@@ -76,6 +77,7 @@ type AtomDef struct {
 	Visual   AtomVisualSpec   `json:"visual"`
 	Physics  AtomPhysicsSpec  `json:"physics"`
 	Lighting AtomLightingSpec `json:"lighting"`
+	Device   *DeviceDef       `json:"device,omitempty"`
 	Zones    []string         `json:"zones,omitempty"`
 }
 
@@ -152,12 +154,13 @@ type BuildingPlacement struct {
 
 // OutdoorEntityPlacement stamps a standalone outdoor L1 atom into an L4 MapTemplate.
 type OutdoorEntityPlacement struct {
-	ID     string   `json:"id"`
-	AtomID string   `json:"atomId"`
-	X      float64  `json:"x"`
-	Y      float64  `json:"y"`
-	RotDeg float64  `json:"rotDeg,omitempty"`
-	Tags   []string `json:"tags,omitempty"`
+	ID          string   `json:"id"`
+	ShadowGroup string   `json:"shadowGroup,omitempty"`
+	AtomID      string   `json:"atomId"`
+	X           float64  `json:"x"`
+	Y           float64  `json:"y"`
+	RotDeg      float64  `json:"rotDeg,omitempty"`
+	Tags        []string `json:"tags,omitempty"`
 }
 
 // PrefabCatalog stores validated L1-L3 prefab definitions indexed by ID.
@@ -252,8 +255,8 @@ func ValidateAtomDef(a *AtomDef) error {
 			return fmt.Errorf("atom %q circle physics requires positive r", a.AtomID)
 		}
 	case "polygon":
-		if len(a.Physics.Points) < 3 {
-			return fmt.Errorf("atom %q polygon physics requires >= 3 points", a.AtomID)
+		if !validColliderOutline(a.Physics.Points) {
+			return fmt.Errorf("atom %q polygon must be convex and clockwise in screen coordinates", a.AtomID)
 		}
 	default:
 		return fmt.Errorf("atom %q invalid physics shape %q", a.AtomID, a.Physics.Shape)
@@ -464,7 +467,17 @@ func ExpandBuilding(cat *PrefabCatalog, placementID, buildingID string, worldX, 
 		})
 		if atom.Category == "door" {
 			ew, eh := rotateAABBExtents(atom.WorldW, atom.WorldH, totalRot)
+			var points []Vec2
+			if math.Abs(math.Remainder(totalRot, 90)) > .001 {
+				hw, hh := atom.WorldW*.5, atom.WorldH*.5
+				points = []Vec2{{-hw, -hh}, {hw, -hh}, {hw, hh}, {-hw, hh}}
+				for i, p := range points {
+					dx, dy := rotateVecCW(p.X, p.Y, totalRot)
+					points[i] = Vec2{X: wx + dx, Y: wy + dy}
+				}
+			}
 			out.Doors = append(out.Doors, ShellDoorSlot{
+				Points:        points,
 				ID:            pathID,
 				X:             wx - ew*0.5,
 				Y:             wy - eh*0.5,
@@ -482,6 +495,7 @@ func ExpandBuilding(cat *PrefabCatalog, placementID, buildingID string, worldX, 
 		col := ShellColliderDef{
 			ID:            pathID,
 			Shape:         atom.Physics.Shape,
+			IsPillar:      atom.Category == "pillar",
 			HeightClass:   atom.Physics.HeightClass,
 			BlocksMove:    atom.Physics.BlocksMove,
 			BlocksBullets: atom.Physics.BlocksBullets,
@@ -625,7 +639,8 @@ func ExpandOutdoorEntity(cat *PrefabCatalog, oe OutdoorEntityPlacement) (*ShellC
 		// Tall overhead canopies (Rule #17) fade smoothly when overlapped instead of acting as stealth grass bushes.
 		return nil, nil, vp, nil
 	}
-	if atom.Category == "tree" || (atom.Category == "cover" && !atom.Physics.BlocksMove) {
+	// L2 also contains passable decorations such as the torii and rowboat.
+	if atom.Category == "tree" || (atom.Category == "cover" && atom.Visual.Layer == "L3" && !atom.Physics.BlocksMove) {
 		ew, eh := rotateAABBExtents(atom.WorldW, atom.WorldH, oe.RotDeg)
 		return nil, &RectObstacle{
 			ID:    oe.ID,
@@ -643,6 +658,7 @@ func ExpandOutdoorEntity(cat *PrefabCatalog, oe OutdoorEntityPlacement) (*ShellC
 	col := &ShellColliderDef{
 		ID:            oe.ID,
 		Shape:         atom.Physics.Shape,
+		IsPillar:      atom.Category == "pillar",
 		HeightClass:   atom.Physics.HeightClass,
 		BlocksMove:    atom.Physics.BlocksMove,
 		BlocksBullets: atom.Physics.BlocksBullets,

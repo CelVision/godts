@@ -18,7 +18,7 @@
       "cy": 17.0,
       "w": 22.0,
       "h": 22.0,
-      "rotDeg": 90.0
+      "rotDeg": 270.0
     },
     {
       "url": "/assets/tiles/floor_m06_corner_wing.png",
@@ -36,32 +36,14 @@
       "cy": 73.0,
       "w": 22.0,
       "h": 22.0,
-      "rotDeg": 270.0
+      "rotDeg": 90.0
     },
     {
       "url": "/assets/tiles/floor_m06_corridor_strip.png",
       "layer": "floor",
       "cx": 30.5,
       "cy": 30.5,
-      "w": 16.5,
-      "h": 5.6,
-      "rotDeg": 45.0
-    },
-    {
-      "url": "/assets/tiles/floor_m06_corridor_strip.png",
-      "layer": "floor",
-      "cx": 59.5,
-      "cy": 30.5,
-      "w": 16.5,
-      "h": 5.6,
-      "rotDeg": 315.0
-    },
-    {
-      "url": "/assets/tiles/floor_m06_corridor_strip.png",
-      "layer": "floor",
-      "cx": 30.5,
-      "cy": 59.5,
-      "w": 16.5,
+      "w": 18.5,
       "h": 5.6,
       "rotDeg": 315.0
     },
@@ -69,10 +51,28 @@
       "url": "/assets/tiles/floor_m06_corridor_strip.png",
       "layer": "floor",
       "cx": 59.5,
-      "cy": 59.5,
-      "w": 16.5,
+      "cy": 30.5,
+      "w": 18.5,
       "h": 5.6,
       "rotDeg": 45.0
+    },
+    {
+      "url": "/assets/tiles/floor_m06_corridor_strip.png",
+      "layer": "floor",
+      "cx": 30.5,
+      "cy": 59.5,
+      "w": 18.5,
+      "h": 5.6,
+      "rotDeg": 45.0
+    },
+    {
+      "url": "/assets/tiles/floor_m06_corridor_strip.png",
+      "layer": "floor",
+      "cx": 59.5,
+      "cy": 59.5,
+      "w": 18.5,
+      "h": 5.6,
+      "rotDeg": 315.0
     },
     {
       "url": "/assets/tiles/landmark_m06_dream_mosaic_plaza.png",
@@ -117,7 +117,7 @@
       "cy": 17.0,
       "w": 22.0,
       "h": 22.0,
-      "rotDeg": 90.0
+      "rotDeg": 270.0
     },
     {
       "url": "/assets/building_skins/bld_m06_corner_wing.png",
@@ -135,7 +135,7 @@
       "cy": 73.0,
       "w": 22.0,
       "h": 22.0,
-      "rotDeg": 270.0
+      "rotDeg": 90.0
     },
     {
       "url": "/assets/props/prop_m06_manor_table_set.png",

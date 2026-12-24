@@ -16,7 +16,7 @@ func obstacleBlocksBlast(ob config.RectObstacle) bool {
 }
 
 // segmentHitRectDistTorus tests the directed torus segment (x1,y1) -> (x1+dx, y1+dy)
-// over parameter t in [tMin, tMax] against axis-aligned rectangle ob using slab intersection,
+// over parameter t in [tMin, tMax] against the bounds, then the optional polygon,
 // returning the entry parameter t and whether an intersection occurred.
 func segmentHitRectDistTorus(x1, y1, dx, dy float64, ob config.RectObstacle, tMin, tMax float64) (float64, bool) {
 	if ob.W <= 0 || ob.H <= 0 {
@@ -77,11 +77,14 @@ func segmentHitRectDistTorus(x1, y1, dx, dy float64, ob config.RectObstacle, tMi
 	if tMin > tMax {
 		return 0, false
 	}
+	if len(ob.Points) >= 3 {
+		return clipPolygonRay(ob.X+halfW-cx, ob.Y+halfH-cy, dx, dy, ob.Points, tMin, tMax)
+	}
 	return tMin, true
 }
 
 // segmentHitsRectTorus tests the directed torus segment (x1,y1) -> (x1+dx, y1+dy)
-// over parameter t in [tMin, tMax] against axis-aligned rectangle ob using slab intersection.
+// over parameter t in [tMin, tMax] against the obstacle outline.
 func segmentHitsRectTorus(x1, y1, dx, dy float64, ob config.RectObstacle, tMin, tMax float64) bool {
 	_, ok := segmentHitRectDistTorus(x1, y1, dx, dy, ob, tMin, tMax)
 	return ok
@@ -154,7 +157,8 @@ func chestBlockedByVisionWall(z *MapZone, x1, y1 float64, ch *Chest) bool {
 	if ch == nil {
 		return true
 	}
-	return segmentBlockedByVisionWallExcept(z, x1, y1, ch.X, ch.Y, "ctr_"+strconv.FormatUint(ch.ID, 10))
+	dx, dy := chestContactDelta(x1, y1, ch)
+	return segmentBlockedByVisionWallExcept(z, x1, y1, x1+dx, y1+dy, "ctr_"+strconv.FormatUint(ch.ID, 10))
 }
 
 func segmentBlockedByBlastWall(z *MapZone, x1, y1, x2, y2 float64) bool {

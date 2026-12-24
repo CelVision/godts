@@ -10,7 +10,13 @@
     "pxPerM": 32
   },
   "physics": {
-    "shape": "none"
+    "shape": "rect",
+    "heightClass": "low",
+    "blocksMove": true,
+    "blocksBullets": false,
+    "blocksBlast": false,
+    "w": 24.0,
+    "h": 10.2
   },
   "lighting": {
     "blocksVision": false,

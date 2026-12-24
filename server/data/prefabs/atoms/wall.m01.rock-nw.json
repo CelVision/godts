@@ -1,0 +1,26 @@
+{
+  "atomId": "wall.m01.rock-nw",
+  "name": "端点外沿岩群 nw",
+  "category": "wall",
+  "worldW": 15.732421875,
+  "worldH": 15.8203125,
+  "visual": {
+    "asset": "/assets/props/m01/rock-nw.png",
+    "layer": "L2",
+    "pxPerM": 11.377777777777778
+  },
+  "physics": {
+    "shape": "rect",
+    "heightClass": "high",
+    "blocksMove": true,
+    "blocksBullets": true,
+    "blocksBlast": true,
+    "w": 15.732421875,
+    "h": 15.8203125
+  },
+  "lighting": {
+    "blocksVision": true,
+    "castsShadow": true,
+    "opacity": 1
+  }
+}

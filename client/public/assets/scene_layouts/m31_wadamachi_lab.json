@@ -175,7 +175,7 @@
     },
     {
       "url": "/assets/props/prop_m31_acoustic_baffle_curtain.png",
-      "layer": "prop",
+      "layer": "bush",
       "cx": 23.5,
       "cy": 10.9,
       "w": 8.0,
@@ -184,7 +184,7 @@
     },
     {
       "url": "/assets/props/prop_m31_acoustic_baffle_curtain.png",
-      "layer": "prop",
+      "layer": "bush",
       "cx": 66.5,
       "cy": 10.9,
       "w": 8.0,
@@ -193,7 +193,7 @@
     },
     {
       "url": "/assets/props/prop_m31_trimmed_lab_hedge.png",
-      "layer": "prop",
+      "layer": "bush",
       "cx": 11.4,
       "cy": 33.0,
       "w": 2.8,
@@ -202,7 +202,7 @@
     },
     {
       "url": "/assets/props/prop_m31_trimmed_lab_hedge.png",
-      "layer": "prop",
+      "layer": "bush",
       "cx": 78.6,
       "cy": 33.0,
       "w": 2.8,
@@ -211,7 +211,7 @@
     },
     {
       "url": "/assets/props/prop_m31_trimmed_lab_hedge.png",
-      "layer": "prop",
+      "layer": "bush",
       "cx": 11.4,
       "cy": 57.0,
       "w": 2.8,
@@ -220,7 +220,7 @@
     },
     {
       "url": "/assets/props/prop_m31_trimmed_lab_hedge.png",
-      "layer": "prop",
+      "layer": "bush",
       "cx": 78.6,
       "cy": 57.0,
       "w": 2.8,
@@ -229,7 +229,7 @@
     },
     {
       "url": "/assets/props/prop_m31_courtyard_stone_hedge.png",
-      "layer": "prop",
+      "layer": "bush",
       "cx": 22.0,
       "cy": 26.8,
       "w": 6.4,
@@ -238,7 +238,7 @@
     },
     {
       "url": "/assets/props/prop_m31_courtyard_stone_hedge.png",
-      "layer": "prop",
+      "layer": "bush",
       "cx": 68.0,
       "cy": 26.8,
       "w": 6.4,

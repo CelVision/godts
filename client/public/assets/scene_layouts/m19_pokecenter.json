@@ -90,7 +90,7 @@
       "cy": 21.0,
       "w": 38.8,
       "h": 1.4,
-      "rotDeg": 90.0
+      "rotDeg": 270.0
     },
     {
       "url": "/assets/walls/wall_m19_pokecenter_coral_wall.png",
@@ -99,7 +99,7 @@
       "cy": 67.5,
       "w": 41.8,
       "h": 1.4,
-      "rotDeg": 90.0
+      "rotDeg": 270.0
     },
     {
       "url": "/assets/walls/wall_m19_pokecenter_coral_wall.png",
@@ -108,7 +108,7 @@
       "cy": 21.0,
       "w": 38.8,
       "h": 1.4,
-      "rotDeg": 90.0
+      "rotDeg": 270.0
     },
     {
       "url": "/assets/walls/wall_m19_pokecenter_coral_wall.png",
@@ -117,7 +117,7 @@
       "cy": 67.5,
       "w": 41.8,
       "h": 1.4,
-      "rotDeg": 90.0
+      "rotDeg": 270.0
     },
     {
       "url": "/assets/devices/door_m19_auto_glass_door_closed.png",
@@ -216,7 +216,7 @@
       "cy": 8.18,
       "w": 9.96,
       "h": 1.4,
-      "rotDeg": 90.0
+      "rotDeg": 270.0
     },
     {
       "url": "/assets/walls/wall_m19_pokecenter_coral_wall.png",
@@ -225,7 +225,7 @@
       "cy": 18.38,
       "w": 3.24,
       "h": 1.4,
-      "rotDeg": 90.0
+      "rotDeg": 270.0
     },
     {
       "url": "/assets/walls/wall_m19_pokecenter_coral_wall.png",
@@ -234,7 +234,7 @@
       "cy": 24.15,
       "w": 11.738,
       "h": 1.4,
-      "rotDeg": 135.0
+      "rotDeg": 225.0
     },
     {
       "url": "/assets/walls/wall_m19_pokecenter_coral_wall.png",
@@ -261,7 +261,7 @@
       "cy": 15.75,
       "w": 25.1,
       "h": 1.4,
-      "rotDeg": 270.0
+      "rotDeg": 90.0
     },
     {
       "url": "/assets/walls/wall_m19_pokecenter_coral_wall.png",
@@ -270,7 +270,7 @@
       "cy": 11.386,
       "w": 16.372,
       "h": 1.4,
-      "rotDeg": 90.0
+      "rotDeg": 270.0
     },
     {
       "url": "/assets/walls/wall_m19_pokecenter_coral_wall.png",
@@ -279,7 +279,7 @@
       "cy": 25.636,
       "w": 5.328,
       "h": 1.4,
-      "rotDeg": 90.0
+      "rotDeg": 270.0
     },
     {
       "url": "/assets/devices/door_m19_auto_glass_door_closed.png",
@@ -387,7 +387,7 @@
       "cy": 56.85,
       "w": 11.738,
       "h": 1.4,
-      "rotDeg": 45.0
+      "rotDeg": 315.0
     },
     {
       "url": "/assets/walls/wall_m19_pokecenter_coral_wall.png",
@@ -396,7 +396,7 @@
       "cy": 66.192,
       "w": 10.384,
       "h": 1.4,
-      "rotDeg": 90.0
+      "rotDeg": 270.0
     },
     {
       "url": "/assets/walls/wall_m19_pokecenter_coral_wall.png",
@@ -405,7 +405,7 @@
       "cy": 81.092,
       "w": 11.416,
       "h": 1.4,
-      "rotDeg": 90.0
+      "rotDeg": 270.0
     },
     {
       "url": "/assets/walls/wall_m19_pokecenter_coral_wall.png",
@@ -423,7 +423,7 @@
       "cy": 69.75,
       "w": 34.1,
       "h": 1.4,
-      "rotDeg": 270.0
+      "rotDeg": 90.0
     },
     {
       "url": "/assets/devices/door_m19_auto_glass_door_closed.png",
@@ -543,15 +543,6 @@
       "rotDeg": 0.0
     },
     {
-      "url": "/assets/containers/container_m19_medicine_cabinet.png",
-      "layer": "prop",
-      "cx": 73.2,
-      "cy": 6.8,
-      "w": 9.6,
-      "h": 3.2,
-      "rotDeg": 0.0
-    },
-    {
       "url": "/assets/containers/container_m19_ailment_shelf.png",
       "layer": "prop",
       "cx": 82.0,
@@ -591,7 +582,7 @@
       "url": "/assets/containers/container_m19_medicine_cabinet.png",
       "layer": "prop",
       "cx": 19.8,
-      "cy": 56.2,
+      "cy": 56.4,
       "w": 9.6,
       "h": 3.2,
       "rotDeg": 0.0
@@ -603,15 +594,6 @@
       "cy": 70.5,
       "w": 11.6,
       "h": 6.4,
-      "rotDeg": 0.0
-    },
-    {
-      "url": "/assets/containers/container_m19_surgical_cart.png",
-      "layer": "prop",
-      "cx": 12.2,
-      "cy": 80.5,
-      "w": 5.6,
-      "h": 3.8,
       "rotDeg": 0.0
     },
     {

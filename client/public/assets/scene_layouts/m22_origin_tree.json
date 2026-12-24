@@ -18,7 +18,7 @@
       "cy": 45.0,
       "w": 18.0,
       "h": 18.0,
-      "rotDeg": 90.0
+      "rotDeg": 270.0
     },
     {
       "url": "/assets/containers/container_m22_season_doll_monument_v2.png",
@@ -36,7 +36,7 @@
       "cy": 45.0,
       "w": 18.0,
       "h": 18.0,
-      "rotDeg": 270.0
+      "rotDeg": 90.0
     },
     {
       "url": "/assets/tiles/prop_m22_picnic_blanket.png",
@@ -59,8 +59,8 @@
     {
       "url": "/assets/tiles/prop_m22_picnic_blanket.png",
       "layer": "floor",
-      "cx": 38.8,
-      "cy": 71.2,
+      "cx": 39.9,
+      "cy": 72.6,
       "w": 5.2,
       "h": 5.2,
       "rotDeg": 28.0
@@ -95,8 +95,8 @@
     {
       "url": "/assets/props/prop_m22_stone_bench.png",
       "layer": "prop",
-      "cx": 50.5,
-      "cy": 77.5,
+      "cx": 49.9,
+      "cy": 76.4,
       "w": 4.8,
       "h": 2.2,
       "rotDeg": 90.0

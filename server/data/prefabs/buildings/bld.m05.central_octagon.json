@@ -1,8 +1,8 @@
 {
   "buildingId": "bld.m05.central_octagon",
   "name": "八角中控主环",
-  "worldW": 42.0,
-  "worldH": 42.0,
+  "worldW": 36.8,
+  "worldH": 36.8,
   "rooms": [
     {
       "id": "main",

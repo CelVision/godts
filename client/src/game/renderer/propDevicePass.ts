@@ -191,14 +191,32 @@ export class PropDevicePass {
 
       entry.sprite.visible = Boolean(chestTex);
       entry.sprite.position.set(sx, sy);
-      entry.sprite.width = size;
-      entry.sprite.height = size;
+      const furniture = !!(ch.visualW && ch.visualH && ch.colliderW && ch.colliderH);
+      entry.sprite.width = furniture ? ch.visualW! * ppm : size;
+      entry.sprite.height = furniture ? ch.visualH! * ppm : size;
       entry.sprite.alpha = depleted ? 0.28 : isDormant ? 0.42 : 1.0;
       const baseTint = realContainerTex ? 0xffffff : (chestPart?.tint ?? (isLarge ? 0xffe49e : 0xa5f3fc));
       setTintIfChanged(entry.sprite, depleted || isDormant ? 0x64748b : baseTint);
 
       const boxR = size * 0.62;
-      if (isDormant) {
+      if (furniture) {
+        const w = ch.colliderW! * ppm, h = ch.colliderH! * ppm;
+        const left = sx - w * 0.5, top = sy - h * 0.5;
+        if (isNear && showDebugRings) {
+          const reach = 2.6 * ppm;
+          this.propGroundGfx.roundRect(left - reach, top - reach, w + 2 * reach, h + 2 * reach, reach)
+            .stroke({ color: 0x98fb98, width: 1.2, alpha: 0.35 });
+        }
+        if (!depleted) {
+          const color = isDormant ? 0x64748b : isLocked ? 0xf87171 : ch.opened ? 0x98fb98 : isNear ? 0x5eead4 : 0x38bdf8;
+          this.propGroundGfx.roundRect(left - 3, top - 3, w + 6, h + 6, 5)
+            .stroke({ color, width: isNear ? 2.2 : 1.1, alpha: isNear ? 0.9 : 0.45 });
+          if (progress > 0 && !ch.opened) {
+            this.propGroundGfx.rect(left, top - 7, w, 4).fill(0x1e293b);
+            this.propGroundGfx.rect(left, top - 7, w * Math.min(1, progress), 4).fill(0xfacc15);
+          }
+        }
+      } else if (isDormant) {
         this.propGroundGfx.circle(sx, sy, boxR + 2).stroke({ color: 0x64748b, width: 1.4, alpha: isNear ? 0.85 : 0.45 });
       } else if (progress > 0 && !ch.opened) {
         this.propGroundGfx.circle(sx, sy, boxR + 5).stroke({ color: 0x1e293b, width: 3.0, alpha: 0.75 });
@@ -223,7 +241,7 @@ export class PropDevicePass {
         this.propGroundGfx.circle(sx, sy, boxR + 2).stroke({ color: 0x98fb98, width: 1.4, alpha: 0.65 });
       }
 
-      entry.badge.position.set(sx, sy - size * 0.56 - 2);
+      entry.badge.position.set(sx, sy - (furniture ? ch.colliderH! * ppm * 0.5 + 9 : size * 0.56 + 2));
       if (depleted) {
         entry.badge.visible = false;
       } else if (progress > 0 && !ch.opened) {

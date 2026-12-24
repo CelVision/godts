@@ -1,9 +1,9 @@
 {
   "atomId": "wall.m05.seg_367",
-  "name": "m05墙段(3.67m)",
+  "name": "指挥中心墙段（4.07 米）",
   "category": "wall",
-  "worldW": 3.674,
-  "worldH": 1.4,
+  "worldW": 4.0748,
+  "worldH": 1.55273,
   "visual": {
     "asset": "/assets/walls/wall_m05_command_bulkhead.png",
     "layer": "L2",
@@ -15,8 +15,8 @@
     "blocksMove": true,
     "blocksBullets": true,
     "blocksBlast": true,
-    "w": 3.674,
-    "h": 1.4
+    "w": 4.0748,
+    "h": 1.55273
   },
   "lighting": {
     "blocksVision": true,

@@ -66,6 +66,8 @@ func (c *ContainerCollider) EffectiveBlocksBlast() bool {
 
 // ContainerPrefab declares a reusable loot container archetype stored in server/data/containers.json.
 type ContainerPrefab struct {
+	VisualW         float64            `json:"visualW,omitempty"`
+	VisualH         float64            `json:"visualH,omitempty"`
 	ContainerID     string             `json:"containerId"`
 	Label           string             `json:"label"`
 	Verb            string             `json:"verb,omitempty"`
@@ -195,6 +197,11 @@ func ValidateContainerPrefab(c *ContainerPrefab) error {
 	}
 	if math.IsNaN(c.NoiseRadiusM) || math.IsInf(c.NoiseRadiusM, 0) || c.NoiseRadiusM < 0 {
 		return fmt.Errorf("container prefab %q invalid noiseRadiusM %v", id, c.NoiseRadiusM)
+	}
+	if c.VisualW != 0 || c.VisualH != 0 {
+		if c.VisualW <= 0 || c.VisualH <= 0 || c.Collider == nil || !c.Collider.Solid || c.Collider.W > c.VisualW || c.Collider.H > c.VisualH {
+			return fmt.Errorf("container prefab %q invalid visual size or footprint", id)
+		}
 	}
 	if c.Collider != nil {
 		if !ValidHeightClass(c.Collider.HeightClass) {

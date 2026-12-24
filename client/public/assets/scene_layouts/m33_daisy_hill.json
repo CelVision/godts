@@ -49,7 +49,7 @@
     },
     {
       "url": "/assets/props/prop_m33_tall_daisy_patch.png",
-      "layer": "prop",
+      "layer": "bush",
       "cx": 16.0,
       "cy": 43.5,
       "w": 9.6,
@@ -58,7 +58,7 @@
     },
     {
       "url": "/assets/props/prop_m33_tall_daisy_patch.png",
-      "layer": "prop",
+      "layer": "bush",
       "cx": 74.0,
       "cy": 43.5,
       "w": 9.6,
@@ -67,7 +67,7 @@
     },
     {
       "url": "/assets/props/prop_m33_tall_daisy_patch.png",
-      "layer": "prop",
+      "layer": "bush",
       "cx": 45.0,
       "cy": 16.5,
       "w": 9.6,
@@ -76,7 +76,7 @@
     },
     {
       "url": "/assets/props/prop_m33_tall_daisy_patch.png",
-      "layer": "prop",
+      "layer": "bush",
       "cx": 45.0,
       "cy": 73.5,
       "w": 9.6,

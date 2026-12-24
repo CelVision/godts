@@ -99,7 +99,7 @@
       "cy": 10.5,
       "w": 1.0,
       "h": 1.0,
-      "rotDeg": 90.0
+      "rotDeg": 270.0
     },
     {
       "url": "/assets/walls/wall_m25_fairy_cottage_corner.png",
@@ -117,7 +117,7 @@
       "cy": 22.5,
       "w": 1.0,
       "h": 1.0,
-      "rotDeg": 270.0
+      "rotDeg": 90.0
     },
     {
       "url": "/assets/walls/wall_m25_fairy_cottage_240cm.png",
@@ -162,7 +162,7 @@
       "cy": 16.5,
       "w": 11.0,
       "h": 1.0,
-      "rotDeg": 90.0
+      "rotDeg": 270.0
     },
     {
       "url": "/assets/walls/wall_m25_fairy_cottage_240cm.png",
@@ -171,7 +171,7 @@
       "cy": 16.5,
       "w": 11.0,
       "h": 1.0,
-      "rotDeg": 90.0
+      "rotDeg": 270.0
     },
     {
       "url": "/assets/walls/wall_m25_fairy_cottage_corner.png",
@@ -189,7 +189,7 @@
       "cy": 10.5,
       "w": 1.0,
       "h": 1.0,
-      "rotDeg": 90.0
+      "rotDeg": 270.0
     },
     {
       "url": "/assets/walls/wall_m25_fairy_cottage_corner.png",
@@ -207,7 +207,7 @@
       "cy": 22.5,
       "w": 1.0,
       "h": 1.0,
-      "rotDeg": 270.0
+      "rotDeg": 90.0
     },
     {
       "url": "/assets/walls/wall_m25_fairy_cottage_240cm.png",
@@ -252,7 +252,7 @@
       "cy": 16.5,
       "w": 11.0,
       "h": 1.0,
-      "rotDeg": 90.0
+      "rotDeg": 270.0
     },
     {
       "url": "/assets/walls/wall_m25_fairy_cottage_240cm.png",
@@ -261,7 +261,7 @@
       "cy": 16.5,
       "w": 11.0,
       "h": 1.0,
-      "rotDeg": 90.0
+      "rotDeg": 270.0
     },
     {
       "url": "/assets/walls/wall_m25_fairy_cottage_corner.png",
@@ -279,7 +279,7 @@
       "cy": 60.5,
       "w": 1.0,
       "h": 1.0,
-      "rotDeg": 90.0
+      "rotDeg": 270.0
     },
     {
       "url": "/assets/walls/wall_m25_fairy_cottage_corner.png",
@@ -297,7 +297,7 @@
       "cy": 72.0,
       "w": 1.0,
       "h": 1.0,
-      "rotDeg": 270.0
+      "rotDeg": 90.0
     },
     {
       "url": "/assets/walls/wall_m25_fairy_cottage_240cm.png",
@@ -342,7 +342,7 @@
       "cy": 66.25,
       "w": 10.5,
       "h": 1.0,
-      "rotDeg": 90.0
+      "rotDeg": 270.0
     },
     {
       "url": "/assets/walls/wall_m25_fairy_cottage_240cm.png",
@@ -351,7 +351,7 @@
       "cy": 66.25,
       "w": 10.5,
       "h": 1.0,
-      "rotDeg": 90.0
+      "rotDeg": 270.0
     },
     {
       "url": "/assets/walls/wall_m25_fairy_cottage_corner.png",
@@ -369,7 +369,7 @@
       "cy": 61.5,
       "w": 1.0,
       "h": 1.0,
-      "rotDeg": 90.0
+      "rotDeg": 270.0
     },
     {
       "url": "/assets/walls/wall_m25_fairy_cottage_corner.png",
@@ -387,7 +387,7 @@
       "cy": 73.0,
       "w": 1.0,
       "h": 1.0,
-      "rotDeg": 270.0
+      "rotDeg": 90.0
     },
     {
       "url": "/assets/walls/wall_m25_fairy_cottage_240cm.png",
@@ -432,7 +432,7 @@
       "cy": 67.25,
       "w": 10.5,
       "h": 1.0,
-      "rotDeg": 90.0
+      "rotDeg": 270.0
     },
     {
       "url": "/assets/walls/wall_m25_fairy_cottage_240cm.png",
@@ -441,7 +441,7 @@
       "cy": 67.25,
       "w": 10.5,
       "h": 1.0,
-      "rotDeg": 90.0
+      "rotDeg": 270.0
     },
     {
       "url": "/assets/devices/prop_m25_holo_emitter_pylon.png",

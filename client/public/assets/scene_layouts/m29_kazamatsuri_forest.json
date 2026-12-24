@@ -135,7 +135,7 @@
       "cy": 8.575,
       "w": 1.15,
       "h": 1.15,
-      "rotDeg": 90.0
+      "rotDeg": 270.0
     },
     {
       "url": "/assets/walls/wall_m29_greenhouse_frame_corner.png",
@@ -153,7 +153,7 @@
       "cy": 21.925,
       "w": 1.15,
       "h": 1.15,
-      "rotDeg": 270.0
+      "rotDeg": 90.0
     },
     {
       "url": "/assets/walls/wall_m29_greenhouse_frame_wall.png",
@@ -189,7 +189,7 @@
       "cy": 15.25,
       "w": 12.2,
       "h": 1.15,
-      "rotDeg": 90.0
+      "rotDeg": 270.0
     },
     {
       "url": "/assets/walls/wall_m29_greenhouse_frame_wall.png",
@@ -198,7 +198,7 @@
       "cy": 15.25,
       "w": 12.2,
       "h": 1.15,
-      "rotDeg": 90.0
+      "rotDeg": 270.0
     },
     {
       "url": "/assets/props/prop_m29_ruined_stone_arch.png",

@@ -1,0 +1,26 @@
+{
+  "atomId": "wall.m01.rock-west-2",
+  "name": "端点外沿岩群 west-2",
+  "category": "wall",
+  "worldW": 7.03125,
+  "worldH": 18.28125,
+  "visual": {
+    "asset": "/assets/props/m01/rock-west-2.png",
+    "layer": "L2",
+    "pxPerM": 11.377777777777778
+  },
+  "physics": {
+    "shape": "rect",
+    "heightClass": "high",
+    "blocksMove": true,
+    "blocksBullets": true,
+    "blocksBlast": true,
+    "w": 7.03125,
+    "h": 18.28125
+  },
+  "lighting": {
+    "blocksVision": true,
+    "castsShadow": true,
+    "opacity": 1
+  }
+}

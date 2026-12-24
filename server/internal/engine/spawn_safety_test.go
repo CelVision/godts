@@ -53,6 +53,9 @@ func TestSpawnSafetyAcrossAll35Maps(t *testing.T) {
 		}
 		for i := 0; i < tpTrials; i++ {
 			x, y := w.findSafeTeleportSpawn(z)
+			if JudgeArrivalInHazard(z.Meta.ID, z.Devices, x, y) {
+				t.Fatalf("%s TP trial %d landed inside a fixed hazard at (%.2f,%.2f)", tid, i, x, y)
+			}
 			if circleHitsAnyObstacle(z, x, y, ActorRadius) {
 				t.Fatalf("%s TP trial %d landed inside obstacle at (%.2f,%.2f)", tid, i, x, y)
 			}

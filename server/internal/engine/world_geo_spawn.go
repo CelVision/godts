@@ -58,10 +58,13 @@ func resolveObstacleOverlap(z *MapZone, cx, cy, r float64) (float64, float64) {
 			if !JudgeObstacleBlocksMove(ob) {
 				continue
 			}
-			ox := ob.X + ob.W*0.5
-			oy := ob.Y + ob.H*0.5
-			rx := ox + WrapDelta(cx-ox, MapSize)
-			ry := oy + WrapDelta(cy-oy, MapSize)
+			rx, ry := obstacleLocalPoint(cx, cy, ob)
+			if len(ob.Points) >= 3 {
+				if px, py, hit := polygonPush(rx, ry, r, ob.Points); hit {
+					cx, cy = WrapCoord(cx+px, MapSize), WrapCoord(cy+py, MapSize)
+				}
+				continue
+			}
 			closestX := math.Max(ob.X, math.Min(rx, ob.X+ob.W))
 			closestY := math.Max(ob.Y, math.Min(ry, ob.Y+ob.H))
 			dx := rx - closestX
@@ -120,8 +123,10 @@ func (w *SimWorld) moveActorWithSlide(z *MapZone, a *Actor, dx, dy float64) {
 	a.X, a.Y = resolveObstacleOverlap(z, a.X, a.Y, r)
 	if dx != 0 {
 		nx := WrapCoord(a.X+dx, MapSize)
-		if !circleHitsAnyObstacle(z, nx, a.Y, r) {
+		if ob := firstMoveBlocker(z, nx, a.Y, r); ob == nil {
 			a.X = nx
+		} else if slideAlongOutline(z, a, ob, nx, a.Y+dy, r) {
+			return
 		} else {
 			lo, hi := 0.0, 1.0
 			for i := 0; i < 5; i++ {
@@ -140,8 +145,10 @@ func (w *SimWorld) moveActorWithSlide(z *MapZone, a *Actor, dx, dy float64) {
 	}
 	if dy != 0 {
 		ny := WrapCoord(a.Y+dy, MapSize)
-		if !circleHitsAnyObstacle(z, a.X, ny, r) {
+		if ob := firstMoveBlocker(z, a.X, ny, r); ob == nil {
 			a.Y = ny
+		} else if slideAlongOutline(z, a, ob, a.X, ny, r) {
+			return
 		} else {
 			lo, hi := 0.0, 1.0
 			for i := 0; i < 5; i++ {
@@ -227,6 +234,9 @@ func (w *SimWorld) findSafeSpawn(z *MapZone) (float64, float64) {
 		return MapCenter, MapCenter
 	}
 	isTrapClear := func(x, y float64) bool {
+		if JudgeArrivalInHazard(z.Meta.ID, z.Devices, x, y) {
+			return false
+		}
 		for _, tr := range z.Traps {
 			if TorusDistSq(x, y, tr.X, tr.Y, MapSize) < 2.5*2.5 {
 				return false
@@ -304,6 +314,9 @@ func (w *SimWorld) findSafeTeleportSpawn(z *MapZone) (float64, float64) {
 		return MapCenter, MapCenter
 	}
 	isClear := func(x, y float64) bool {
+		if JudgeArrivalInHazard(z.Meta.ID, z.Devices, x, y) {
+			return false
+		}
 		if circleHitsAnyObstacle(z, x, y, ActorRadius+0.4) || pointNearNoSpawnTerrain(z, x, y, 0.8) || JudgePlayerTPForbidden(z.ZoneRegions, x, y) {
 			return false
 		}
@@ -374,62 +387,20 @@ func (w *SimWorld) findSafeTeleportSpawn(z *MapZone) (float64, float64) {
 	return w.findSafeSpawn(z)
 }
 
-func circleHitsRectList(list []config.RectObstacle, cx, cy, r float64) bool {
-	r2 := r * r
-	for _, ob := range list {
-		if !JudgeObstacleBlocksMove(ob) {
-			continue
-		}
-		ox := ob.X + ob.W*0.5
-		oy := ob.Y + ob.H*0.5
-		rx := ox + WrapDelta(cx-ox, MapSize)
-		ry := oy + WrapDelta(cy-oy, MapSize)
-		closestX := math.Max(ob.X, math.Min(rx, ob.X+ob.W))
-		closestY := math.Max(ob.Y, math.Min(ry, ob.Y+ob.H))
-		dx := rx - closestX
-		dy := ry - closestY
-		if dx*dx+dy*dy < r2 {
-			return true
-		}
-	}
-	return false
-}
-
-func circleHitsAnyObstacle(z *MapZone, cx, cy, r float64) bool {
-	if z == nil {
+// Project the intended step onto a slanted face. At a second obstacle keep
+// the original per-axis bisection so corners and narrow passages stay solid.
+func slideAlongOutline(z *MapZone, a *Actor, ob *config.RectObstacle, x, y, r float64) bool {
+	if len(ob.Points) < 3 {
 		return false
 	}
-	return circleHitsRectList(z.Obstacles, cx, cy, r) ||
-		circleHitsRectList(z.ContainerColliders, cx, cy, r) ||
-		circleHitsRectList(z.DoorColliders, cx, cy, r) ||
-		circleHitsRectList(z.TerrainZones, cx, cy, r)
-}
-
-func pointInsideObstacle(z *MapZone, px, py float64) bool {
-	if z == nil {
+	rx, ry := obstacleLocalPoint(x, y, *ob)
+	px, py, _ := polygonPush(rx, ry, r, ob.Points)
+	x, y = WrapCoord(x+px, MapSize), WrapCoord(y+py, MapSize)
+	if circleHitsAnyObstacle(z, x, y, r) {
 		return false
 	}
-	for _, ob := range z.Obstacles {
-		if JudgeObstacleBlocksMove(ob) && px >= ob.X && px <= ob.X+ob.W && py >= ob.Y && py <= ob.Y+ob.H {
-			return true
-		}
-	}
-	for _, ob := range z.ContainerColliders {
-		if JudgeObstacleBlocksMove(ob) && px >= ob.X && px <= ob.X+ob.W && py >= ob.Y && py <= ob.Y+ob.H {
-			return true
-		}
-	}
-	for _, ob := range z.DoorColliders {
-		if JudgeObstacleBlocksMove(ob) && px >= ob.X && px <= ob.X+ob.W && py >= ob.Y && py <= ob.Y+ob.H {
-			return true
-		}
-	}
-	for _, ob := range z.TerrainZones {
-		if JudgeObstacleBlocksMove(ob) && px >= ob.X && px <= ob.X+ob.W && py >= ob.Y && py <= ob.Y+ob.H {
-			return true
-		}
-	}
-	return false
+	a.X, a.Y = x, y
+	return true
 }
 
 func (w *SimWorld) decayFX(z *MapZone) {

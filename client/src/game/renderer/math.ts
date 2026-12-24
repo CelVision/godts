@@ -1,3 +1,4 @@
+import { rayHitsOutline, visionObstacle } from '../obstacleGeometry';
 import type { ActorView, ObstacleView } from '../types';
 
 export const MAP_SIZE = 90.0;
@@ -58,9 +59,9 @@ export function clientSegmentBlockedByWall(obstacles: ObstacleView[], x1: number
   const dx = wrapDelta(x2 - x1, MAP_SIZE);
   const dy = wrapDelta(y2 - y1, MAP_SIZE);
   if (dx * dx + dy * dy < 1e-6) return false;
-  for (const ob of obstacles) {
-    if (ob.kind !== 'wall' && ob.kind !== 'pillar') continue;
-    if (ob.w <= 0 || ob.h <= 0) continue;
+  for (const obstacle of obstacles) {
+    const ob = visionObstacle(obstacle);
+    if (!ob || ob.w <= 0 || ob.h <= 0) continue;
     const cx = wrapDelta(ob.x + ob.w * 0.5 - x1, MAP_SIZE);
     const cy = wrapDelta(ob.y + ob.h * 0.5 - y1, MAP_SIZE);
     const rx0 = cx - ob.w * 0.5;
@@ -91,6 +92,8 @@ export function clientSegmentBlockedByWall(obstacles: ObstacleView[], x1: number
       if (ty1 < tMax) tMax = ty1;
       if (tMin > tMax) continue;
     }
+    if (ob.points && ob.points.length >= 3 &&
+        !rayHitsOutline(ob.x + ob.w * 0.5 - cx, ob.y + ob.h * 0.5 - cy, dx, dy, ob.points, tMin, tMax)) continue;
     if (tMin <= tMax) return true;
   }
   return false;

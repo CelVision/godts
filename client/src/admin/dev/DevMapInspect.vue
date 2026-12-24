@@ -102,7 +102,7 @@
             <div>墙体: {{ detail.audit.walls }} (烘焙 {{ detail.audit.bakedWalls }})</div>
             <div>掩体/柱/树: {{ detail.audit.covers }}/{{ detail.audit.pillars }}/{{ detail.audit.trees }}</div>
             <div>草丛/林冠: {{ detail.audit.bushes }}/{{ detail.audit.canopies }}</div>
-            <div>水域地形: {{ detail.audit.terrainZones }}</div>
+            <div>地形区域: {{ detail.audit.terrainZones }}</div>
             <div>容器/门/设备: {{ detail.audit.containers }}/{{ detail.audit.doors }}/{{ detail.audit.devices }}</div>
             <div>地面/隐藏/NPC: {{ detail.audit.groundItems }}/{{ detail.audit.hiddenItems }}/{{ detail.audit.npcs }}</div>
           </div>

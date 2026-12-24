@@ -202,7 +202,7 @@ func segmentBlockedByMoveObstacle(z *MapZone, sx, sy, dirX, dirY, dist float64) 
 		}
 	}
 	for _, ob := range z.TerrainZones {
-		if ob.Kind == "water_deep" && segmentHitsRectTorus(sx, sy, dx, dy, ob, 0.001, 0.999) {
+		if JudgeObstacleBlocksMove(ob) && segmentHitsRectTorus(sx, sy, dx, dy, ob, 0.001, 0.999) {
 			return true
 		}
 	}

@@ -71,6 +71,7 @@ export class GameNetClient {
   private sessionToken = '';
   private cachedStaticMapId = -1;
   private cachedObstacles: ObstacleView[] = [];
+  private cachedTerrainZones: ObstacleView[] = [];
   private cachedBushes: ObstacleView[] = [];
   private cachedScenery: SceneryView[] = [];
   private cachedMaps: MapListEntry[] = [];
@@ -79,6 +80,7 @@ export class GameNetClient {
   private resetSnapshotCaches(): void {
     this.cachedStaticMapId = -1;
     this.cachedObstacles = [];
+    this.cachedTerrainZones = [];
     this.cachedBushes = [];
     this.cachedScenery = [];
     this.cachedMaps = [];
@@ -182,10 +184,12 @@ export class GameNetClient {
           if (snap.staticIncluded || snap.obstacles !== undefined) {
             this.cachedStaticMapId = snap.mapId;
             this.cachedObstacles = snap.obstacles ?? [];
+            this.cachedTerrainZones = snap.terrainZones ?? [];
             this.cachedBushes = snap.bushes ?? [];
             this.cachedScenery = snap.scenery ?? [];
           } else if (snap.mapId === this.cachedStaticMapId) {
             snap.obstacles = this.cachedObstacles;
+            snap.terrainZones = this.cachedTerrainZones;
             snap.bushes = this.cachedBushes;
             snap.scenery = this.cachedScenery;
           }

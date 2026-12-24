@@ -1,0 +1,36 @@
+{
+  "buildingId": "bld.m05.perimeter",
+  "name": "指挥中心四向外墙",
+  "worldW": 90,
+  "worldH": 90,
+  "rooms": [
+    {
+      "id": "north",
+      "roomId": "room.m05.perimeter_gate",
+      "x": 25.4,
+      "y": 0,
+      "rotDeg": 0
+    },
+    {
+      "id": "east",
+      "roomId": "room.m05.perimeter_gate",
+      "x": 86.1,
+      "y": 25.4,
+      "rotDeg": 90
+    },
+    {
+      "id": "south",
+      "roomId": "room.m05.perimeter_gate",
+      "x": 25.4,
+      "y": 86.1,
+      "rotDeg": 180
+    },
+    {
+      "id": "west",
+      "roomId": "room.m05.perimeter_gate",
+      "x": 0,
+      "y": 25.4,
+      "rotDeg": 270
+    }
+  ]
+}

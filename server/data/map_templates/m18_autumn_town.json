@@ -114,22 +114,16 @@
       "rotDeg": -25
     },
     {
-      "id": "nwl_c1",
-      "atomId": "prop.m18.cutlery_dec",
-      "x": 14.25,
-      "y": 11.8
-    },
-    {
       "id": "nwl_s1",
       "atomId": "prop.m18.shelf_dec",
-      "x": 11.5,
+      "x": 11.0,
       "y": 19.2,
       "rotDeg": 90
     },
     {
       "id": "nwl_s2",
       "atomId": "prop.m18.shelf_dec",
-      "x": 17.0,
+      "x": 17.35,
       "y": 19.2,
       "rotDeg": 90
     },
@@ -137,21 +131,21 @@
       "id": "nwr_s1",
       "atomId": "prop.m18.shelf_dec",
       "x": 28.2,
-      "y": 15.8,
+      "y": 17.1,
       "rotDeg": 90
     },
     {
       "id": "nwr_s2",
       "atomId": "prop.m18.shelf_dec",
       "x": 34.2,
-      "y": 15.8,
+      "y": 17.1,
       "rotDeg": 90
     },
     {
       "id": "nwr_t1",
       "atomId": "prop.m18.cafe_table",
       "x": 31.25,
-      "y": 21.8
+      "y": 22.5
     },
     {
       "id": "cf_bar",
@@ -208,13 +202,6 @@
       "y": 65.5
     },
     {
-      "id": "sw_cool",
-      "atomId": "prop.m18.cooler_dec",
-      "x": 12.6,
-      "y": 59.8,
-      "rotDeg": 90
-    },
-    {
       "id": "sw_t1",
       "atomId": "prop.m18.cafe_table",
       "x": 15.2,
@@ -224,13 +211,13 @@
       "id": "sw_pot",
       "atomId": "prop.m18.pottery_stall",
       "x": 16.5,
-      "y": 76.8
+      "y": 77.1
     },
     {
       "id": "sw_pot2",
       "atomId": "prop.m18.pottery_stall",
       "x": 28.5,
-      "y": 76.8
+      "y": 77.1
     },
     {
       "id": "se_liv",
@@ -434,24 +421,24 @@
     ],
     "chestPoints": [
       {
-        "x": 14.2,
-        "y": 13.0
+        "x": 14.25,
+        "y": 11.8
       },
       {
         "x": 69.5,
         "y": 65.5
       },
       {
-        "x": 12.5,
-        "y": 60.5
+        "x": 14.0,
+        "y": 59.8
       },
       {
         "x": 31.2,
-        "y": 13.5
+        "y": 11.1
       },
       {
-        "x": 13.5,
-        "y": 67.5
+        "x": 11.5,
+        "y": 63.95
       }
     ],
     "obstacles": [],
@@ -463,8 +450,8 @@
     {
       "instanceId": "m18_ctr_1",
       "containerId": "m18_cutlery_counter",
-      "x": 14.2,
-      "y": 13.0,
+      "x": 14.25,
+      "y": 11.8,
       "capacityOverride": 4
     },
     {
@@ -478,22 +465,22 @@
     {
       "instanceId": "m18_ctr_3",
       "containerId": "m18_milk_diner_cooler",
-      "x": 12.5,
-      "y": 60.5,
+      "x": 14.0,
+      "y": 59.8,
       "capacityOverride": 6
     },
     {
       "instanceId": "m18_ctr_4",
       "containerId": "m18_tableware_shelf",
       "x": 31.2,
-      "y": 13.5,
+      "y": 11.1,
       "capacityOverride": 6
     },
     {
       "instanceId": "m18_ctr_5",
       "containerId": "m18_teahouse_counter",
-      "x": 13.5,
-      "y": 67.5,
+      "x": 11.5,
+      "y": 63.95,
       "capacityOverride": 4
     }
   ],

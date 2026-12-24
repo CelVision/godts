@@ -10,13 +10,37 @@
     "pxPerM": 64
   },
   "physics": {
-    "shape": "rect",
+    "shape": "polygon",
     "heightClass": "high",
     "blocksMove": true,
     "blocksBullets": true,
     "blocksBlast": true,
-    "w": 7.849,
-    "h": 2.3
+    "points": [
+      {
+        "x": -5.0453,
+        "y": 1.5193
+      },
+      {
+        "x": -5.0923,
+        "y": -0.4584
+      },
+      {
+        "x": -4.133,
+        "y": -1.4177
+      },
+      {
+        "x": 4.1331,
+        "y": -1.4177
+      },
+      {
+        "x": 5.0923,
+        "y": -0.4584
+      },
+      {
+        "x": 5.0453,
+        "y": 1.5193
+      }
+    ]
   },
   "lighting": {
     "blocksVision": true,

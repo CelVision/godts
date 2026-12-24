@@ -324,34 +324,6 @@
         "player_tp_safe",
         "no_trap_spawn"
       ]
-    },
-    {
-      "id": "m12_sea_n_zone",
-      "shape": "rect",
-      "x": 0,
-      "y": 0,
-      "w": 90,
-      "h": 11.4,
-      "tags": [
-        "water_wadeable",
-        "no_loot_spawn",
-        "no_trap_spawn",
-        "no_player_tp"
-      ]
-    },
-    {
-      "id": "m12_sea_s_zone",
-      "shape": "rect",
-      "x": 0,
-      "y": 78.2,
-      "w": 90,
-      "h": 11.8,
-      "tags": [
-        "water_wadeable",
-        "no_loot_spawn",
-        "no_trap_spawn",
-        "no_player_tp"
-      ]
     }
   ],
   "spatial": {
@@ -384,24 +356,14 @@
       }
     ],
     "terrainZones": [
-      {
-        "id": "m12_sea_n",
-        "kind": "water_wadeable",
-        "style": "summer_sea",
-        "x": 0,
-        "y": 0,
-        "w": 90,
-        "h": 11.4
-      },
-      {
-        "id": "m12_sea_s",
-        "kind": "water_wadeable",
-        "style": "summer_sea",
-        "x": 0,
-        "y": 78.2,
-        "w": 90,
-        "h": 11.8
-      }
+      {"id":"m12_sea_00","kind":"water_wadeable","style":"summer_sea","x":31.772,"y":0,"w":10.378,"h":10.02,"points":[{"x":42.15,"y":0},{"x":42.15,"y":9.932},{"x":31.772,"y":10.02}]},
+      {"id":"m12_sea_01","kind":"water_wadeable","style":"summer_sea","x":0,"y":0,"w":42.15,"h":11.338,"points":[{"x":0,"y":10.55},{"x":0,"y":0},{"x":42.15,"y":0},{"x":31.772,"y":10.02},{"x":11.118,"y":11.338},{"x":2.241,"y":11.074}]},
+      {"id":"m12_sea_02","kind":"water_wadeable","style":"summer_sea","x":47.85,"y":0,"w":14.596,"h":9.844,"points":[{"x":62.446,"y":9.053},{"x":47.85,"y":9.844},{"x":47.85,"y":0}]},
+      {"id":"m12_sea_03","kind":"water_wadeable","style":"summer_sea","x":47.85,"y":0,"w":42.15,"h":9.053,"points":[{"x":47.85,"y":0},{"x":90,"y":0},{"x":71.235,"y":8.965},{"x":62.446,"y":9.053}]},
+      {"id":"m12_sea_04","kind":"water_wadeable","style":"summer_sea","x":71.235,"y":0,"w":18.765,"h":10.723,"points":[{"x":71.235,"y":8.965},{"x":90,"y":0},{"x":90,"y":10.55},{"x":89.604,"y":10.723}]},
+      {"id":"m12_sea_05","kind":"water_wadeable","style":"summer_sea","x":47.85,"y":78.486,"w":42.15,"h":11.514,"points":[{"x":47.85,"y":79.673},{"x":57.173,"y":78.486},{"x":89.604,"y":78.662},{"x":90,"y":78.84},{"x":90,"y":90},{"x":47.85,"y":90}]},
+      {"id":"m12_sea_06","kind":"water_wadeable","style":"summer_sea","x":31.157,"y":80.068,"w":10.993,"h":9.932,"points":[{"x":31.157,"y":80.068},{"x":42.15,"y":80.156},{"x":42.15,"y":90}]},
+      {"id":"m12_sea_07","kind":"water_wadeable","style":"summer_sea","x":0,"y":78.838,"w":42.15,"h":11.162,"points":[{"x":42.15,"y":90},{"x":0,"y":90},{"x":0,"y":78.84},{"x":14.458,"y":78.838},{"x":31.157,"y":80.068}]}
     ],
     "chestPoints": [
       {
@@ -417,8 +379,8 @@
         "y": 22.0
       },
       {
-        "x": 65.2,
-        "y": 30.2
+        "x": 60.0,
+        "y": 30.1
       },
       {
         "x": 68.9,
@@ -494,8 +456,8 @@
     {
       "instanceId": "m12_ctr_bar_2",
       "containerId": "m12_seaside_bar_rack",
-      "x": 65.2,
-      "y": 30.2,
+      "x": 60.0,
+      "y": 30.1,
       "capacityOverride": 4
     },
     {

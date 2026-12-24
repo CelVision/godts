@@ -27,7 +27,7 @@ func JudgeTerrainZoneVisionMult(kind string) float64 {
 
 // JudgeTerrainBlocksSpawn reports whether items, chests, or actors may spawn inside a terrain zone.
 func JudgeTerrainBlocksSpawn(kind string) bool {
-	return kind == "water_wadeable" || kind == "water_deep"
+	return kind == "water_wadeable" || kind == "water_deep" || kind == "void"
 }
 
 func terrainZoneAt(z *MapZone, x, y float64) (config.RectObstacle, bool) {
@@ -38,7 +38,7 @@ func terrainZoneAt(z *MapZone, x, y float64) (config.RectObstacle, bool) {
 		if tz.W <= 0 || tz.H <= 0 {
 			continue
 		}
-		if x >= tz.X && x <= tz.X+tz.W && y >= tz.Y && y <= tz.Y+tz.H {
+		if obstacleContains(x, y, tz) {
 			return tz, true
 		}
 	}
@@ -88,6 +88,16 @@ func pointNearNoSpawnTerrain(z *MapZone, x, y, pad float64) bool {
 	}
 	if pad <= 0 || z == nil || len(z.TerrainZones) == 0 {
 		return false
+	}
+	// Compass samples alone miss the diagonal shoreline near a chamfer.
+	for _, tz := range z.TerrainZones {
+		if len(tz.Points) < 3 || !JudgeTerrainBlocksSpawn(tz.Kind) {
+			continue
+		}
+		rx, ry := obstacleLocalPoint(x, y, tz)
+		if diskHitsObstacle(rx, ry, pad, tz) {
+			return true
+		}
 	}
 	return pointInNoSpawnTerrain(z, WrapCoord(x+pad, MapSize), y) ||
 		pointInNoSpawnTerrain(z, WrapCoord(x-pad, MapSize), y) ||

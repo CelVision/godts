@@ -52,6 +52,7 @@ type RoofSpec struct {
 
 // ShellColliderDef defines one local-space wall/obstacle collider supporting rect, circle, and polygon (e.g. 45° walls).
 type ShellColliderDef struct {
+	IsPillar      bool    `json:"-"` // Retain pillar semantics for non-circular silhouettes.
 	ID            string  `json:"id"`
 	Shape         string  `json:"shape"` // "rect" | "circle" | "polygon"
 	X             float64 `json:"x,omitempty"`
@@ -72,6 +73,7 @@ type ShellColliderDef struct {
 
 // ShellDoorSlot defines a doorway socket in a RoomShellDef's local meter coordinates.
 type ShellDoorSlot struct {
+	Points        []Vec2  `json:"-"`
 	ID            string  `json:"id"`
 	X             float64 `json:"x"`
 	Y             float64 `json:"y"`
@@ -246,6 +248,9 @@ func ValidateRoomShell(sh *RoomShellDef) error {
 		if err := validateShapeGeometry(fmt.Sprintf("room shell %s collider %s", id, c.ID), c.Shape, c.X, c.Y, c.W, c.H, c.CX, c.CY, c.R, c.Points); err != nil {
 			return err
 		}
+		if c.Shape == "polygon" && !validColliderOutline(c.Points) {
+			return fmt.Errorf("room shell %q collider %q must be convex and clockwise in screen coordinates", id, c.ID)
+		}
 		if !ValidHeightClass(c.HeightClass) {
 			return fmt.Errorf("room shell %q collider %q invalid heightClass %q", id, c.ID, c.HeightClass)
 		}
@@ -406,7 +411,7 @@ func ShellColliderBoundingRect(c ShellColliderDef) RectObstacle {
 	kind := "wall"
 	if c.HeightClass == "low" {
 		kind = "cover"
-	} else if c.Shape == "circle" {
+	} else if c.Shape == "circle" || c.IsPillar {
 		kind = "pillar"
 	}
 	var x0, y0, x1, y1 float64
@@ -438,7 +443,7 @@ func ShellColliderBoundingRect(c ShellColliderDef) RectObstacle {
 	style := "room_shell_wall"
 	if c.HeightClass == "low" {
 		style = "room_shell_cover"
-	} else if c.Shape == "circle" {
+	} else if kind == "pillar" {
 		style = "room_shell_pillar"
 	}
 	return RectObstacle{

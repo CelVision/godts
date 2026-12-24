@@ -344,6 +344,7 @@ func (w *SimWorld) buildSnapshotLocked(tickNum, viewerID uint64, nextMapIDs []in
 		}
 		isDormant := JudgeContainerDormant(ch.Dormant, ch.UnlockStage, w.Match.RestrictStage)
 		cv := protocol.ChestView{
+			VisualW: ch.VisualW, VisualH: ch.VisualH,
 			ID:             ch.ID,
 			Tier:           tier,
 			ContainerID:    ch.ContainerID,
@@ -369,7 +370,7 @@ func (w *SimWorld) buildSnapshotLocked(tickNum, viewerID uint64, nextMapIDs []in
 			cv.ColliderW = ch.Collider.W
 			cv.ColliderH = ch.Collider.H
 		}
-		d2 := TorusDistSq(viewer.X, viewer.Y, ch.X, ch.Y, MapSize)
+		d2 := chestDistanceSq(viewer.X, viewer.Y, ch)
 		if !isDormant && ch.Opened && d2 <= ChestOpenRadius*ChestOpenRadius && len(ch.Items) > 0 {
 			for ii, it := range ch.Items {
 				cv.Items = append(cv.Items, w.buildBagItemView(ii, it))
@@ -400,6 +401,7 @@ func (w *SimWorld) buildSnapshotLocked(tickNum, viewerID uint64, nextMapIDs []in
 			continue
 		}
 		snap.Doors = append(snap.Doors, protocol.DoorView{
+			Points:     dr.Points,
 			ID:         dr.ID,
 			DeviceID:   dr.DeviceID,
 			PrefabID:   dr.PrefabID,
@@ -485,24 +487,7 @@ func (w *SimWorld) buildSnapshotLocked(tickNum, viewerID uint64, nextMapIDs []in
 	_ = z.visionWalls()
 	if cursor == nil || !cursor.Initialized || cursor.MapID != z.Meta.ID || cursor.MapGeoVer != z.GeoVersion {
 		snap.StaticIncluded = true
-		snap.Obstacles = make([]protocol.ObstacleView, 0, len(z.Obstacles))
-		for _, ob := range z.Obstacles {
-			snap.Obstacles = append(snap.Obstacles, protocol.ObstacleView{ID: ob.ID, Kind: ob.Kind, Style: ob.Style, X: ob.X, Y: ob.Y, W: ob.W, H: ob.H})
-		}
-		snap.Bushes = make([]protocol.ObstacleView, 0, len(z.Bushes))
-		for _, bu := range z.Bushes {
-			snap.Bushes = append(snap.Bushes, protocol.ObstacleView{ID: bu.ID, Kind: bu.Kind, Style: bu.Style, X: bu.X, Y: bu.Y, W: bu.W, H: bu.H})
-		}
-		snap.Scenery = make([]protocol.SceneryView, 0, len(z.Scenery))
-		for _, sc := range z.Scenery {
-			snap.Scenery = append(snap.Scenery, protocol.SceneryView{ID: sc.ID, Kind: sc.Kind, Style: sc.Style, Label: sc.Label, X: sc.X, Y: sc.Y, W: sc.W, H: sc.H})
-		}
-		if len(z.TerrainZones) > 0 {
-			snap.TerrainZones = make([]protocol.ObstacleView, 0, len(z.TerrainZones))
-			for _, tz := range z.TerrainZones {
-				snap.TerrainZones = append(snap.TerrainZones, protocol.ObstacleView{ID: tz.ID, Kind: tz.Kind, Style: tz.Style, X: tz.X, Y: tz.Y, W: tz.W, H: tz.H})
-			}
-		}
+		appendStaticGeometry(&snap, z)
 		if cursor != nil {
 			cursor.MapID = z.Meta.ID
 			cursor.MapGeoVer = z.GeoVersion

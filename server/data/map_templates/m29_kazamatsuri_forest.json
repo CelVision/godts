@@ -286,20 +286,6 @@
         "player_tp_safe",
         "no_trap_spawn"
       ]
-    },
-    {
-      "id": "west_brook_z",
-      "shape": "rect",
-      "x": 20.5,
-      "y": 0.0,
-      "w": 8.8,
-      "h": 90.0,
-      "tags": [
-        "water_wadeable",
-        "no_loot_spawn",
-        "no_trap_spawn",
-        "no_player_tp"
-      ]
     }
   ],
   "spatial": {
@@ -315,13 +301,31 @@
     ],
     "terrainZones": [
       {
-        "id": "m29_west_brook",
+        "id": "m29_west_brook_00",
         "kind": "water_wadeable",
         "style": "brook",
-        "x": 20.5,
+        "x": 20.3,
         "y": 0,
-        "w": 8.8,
-        "h": 90
+        "w": 9.2,
+        "h": 25.55
+      },
+      {
+        "id": "m29_west_brook_01",
+        "kind": "water_wadeable",
+        "style": "brook",
+        "x": 20.3,
+        "y": 28.45,
+        "w": 9.2,
+        "h": 35.6
+      },
+      {
+        "id": "m29_west_brook_02",
+        "kind": "water_wadeable",
+        "style": "brook",
+        "x": 20.3,
+        "y": 66.95,
+        "w": 9.2,
+        "h": 23.05
       }
     ],
     "chestPoints": [

@@ -57,20 +57,23 @@ func TestJudgeZoneInspectAudit(t *testing.T) {
 			},
 			TerrainZones: []config.RectObstacle{
 				{ID: "sea", Kind: "water_deep", X: 0, Y: 70, W: 90, H: 20},
+				{ID: "pit", Kind: "void", X: 35, Y: 40, W: 12, H: 10},
 			},
 			Chests: []*Chest{
 				{ID: 1, Label: "水里箱", PrefabID: "prop.chest_small", X: 20, Y: 80},
 				{ID: 2, Label: "墙里箱", X: 15, Y: 12},
+				{ID: 3, Label: "坑里箱", X: 40, Y: 42},
 			},
 			Devices: []*DeviceRuntime{
 				{ID: "dv_wall", Label: "墙里终端", PrefabID: "landmark.m00.supply_terminal", X: 12, Y: 11, W: 2, H: 2},
 			},
 			Items: map[uint64]*GroundItem{
 				1: {ID: 1, X: 30, Y: 75, Item: config.ItemSpec{Name: "湿道具"}},
+				2: {ID: 2, X: 42, Y: 42, Item: config.ItemSpec{Name: "坑中道具"}},
 			},
 		}
 		rep := JudgeZoneInspectAudit(z, nil)
-		for _, want := range []string{"out_of_bounds", "chest_in_water", "container_in_wall", "missing_prefab", "device_in_wall", "item_in_water"} {
+		for _, want := range []string{"out_of_bounds", "chest_in_water", "container_in_wall", "missing_prefab", "device_in_wall", "item_in_water", "chest_in_void", "item_in_void"} {
 			if !hasCode(rep, want) {
 				t.Errorf("expected issue code %q in %+v", want, rep.Issues)
 			}

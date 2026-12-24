@@ -1,13 +1,35 @@
 package engine
 
-import "math"
+import (
+	"math"
+
+	"dts2d/internal/config"
+)
+
+// The mask is already rotated into the world bounds. All leaves of a single
+// placement share one hiding zone, even across the torus seam.
+func bushContains(b *config.RectObstacle, x, y float64) bool {
+	dx := WrapDelta(x-(b.X+b.W*.5), MapSize) + b.W*.5
+	dy := WrapDelta(y-(b.Y+b.H*.5), MapSize) + b.H*.5
+	if dx < 0 || dx > b.W || dy < 0 || dy > b.H {
+		return false
+	}
+	m := b.BushMask
+	if m == nil {
+		return true
+	}
+	col := min(int(dx*float64(m.Cols)/b.W), m.Cols-1)
+	row := min(int(dy*float64(m.Rows)/b.H), m.Rows-1)
+	i := row*m.Cols + col
+	return m.Bits[i/8]&(1<<uint(i%8)) != 0
+}
 
 func bushIndexAt(z *MapZone, x, y float64) int {
 	if z == nil {
 		return -1
 	}
-	for i, b := range z.Bushes {
-		if x >= b.X && x <= b.X+b.W && y >= b.Y && y <= b.Y+b.H {
+	for i := range z.Bushes {
+		if bushContains(&z.Bushes[i], x, y) {
 			return i
 		}
 	}
@@ -82,8 +104,7 @@ func (w *SimWorld) isHiddenFrom(target, viewer *Actor, d2 float64) bool {
 	if z != nil {
 		if target.BushRevealLeft <= 0 {
 			tb := bushIndexAt(z, target.X, target.Y)
-			vb := bushIndexAt(z, viewer.X, viewer.Y)
-			if tb >= 0 && tb != vb {
+			if tb >= 0 && !bushContains(&z.Bushes[tb], viewer.X, viewer.Y) {
 				return true
 			}
 		}

@@ -214,6 +214,9 @@ func TestP0E04WallSlideClampingAndTrapCatchup(t *testing.T) {
 	catchIn := protocol.InputFrame{MoveX: 1}
 	a.LastInput = catchIn
 	w.mu.Lock()
+	// Exercise a live hit, independent of random draws during map placement.
+	// The first two rolls for this seed pass the dud and evasion checks.
+	w.rng.Seed(1)
 	w.stepCatchupMoveLocked(a, catchIn)
 	w.mu.Unlock()
 	if len(z.Traps) != 0 || a.HP >= 1000 {

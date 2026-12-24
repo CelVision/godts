@@ -324,20 +324,6 @@
         "player_tp_safe",
         "no_trap_spawn"
       ]
-    },
-    {
-      "id": "rehyd_pool_z",
-      "shape": "rect",
-      "x": 62.5,
-      "y": 14.5,
-      "w": 13.5,
-      "h": 11.5,
-      "tags": [
-        "water_wadeable",
-        "no_loot_spawn",
-        "no_trap_spawn",
-        "no_player_tp"
-      ]
     }
   ],
   "spatial": {
@@ -352,15 +338,7 @@
       }
     ],
     "terrainZones": [
-      {
-        "id": "m13_rehydration_pool",
-        "kind": "water_wadeable",
-        "style": "rehydration",
-        "x": 62.5,
-        "y": 14.5,
-        "w": 13.5,
-        "h": 11.5
-      }
+      {"id":"m13_rehydration_pool_00","kind":"water_wadeable","style":"rehydration","x":60.73,"y":15.91,"w":15.21,"h":8.61,"points":[{"x":60.73,"y":15.91},{"x":75.94,"y":15.91},{"x":75.94,"y":24.52},{"x":60.73,"y":24.52}]}
     ],
     "chestPoints": [
       {

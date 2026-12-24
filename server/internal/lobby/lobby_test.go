@@ -214,8 +214,13 @@ func TestAuthMultiRoomRBACAndMatchSettlement(t *testing.T) {
 	}
 }
 
+// The first server snapshot carries the entire scene's static polygons.
+// Keep a bounded read limit for test clients, independent of inbound commands.
+const testSnapshotLimit = 256 << 10
+
 func readWelcomeMsg(ctx context.Context, t *testing.T, conn *websocket.Conn) (actorID uint64, sessionToken string, resumed bool) {
 	t.Helper()
+	conn.SetReadLimit(testSnapshotLimit)
 	for i := 0; i < 8; i++ {
 		_, data, err := conn.Read(ctx)
 		if err != nil {

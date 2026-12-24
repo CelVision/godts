@@ -2,8 +2,8 @@
   "atomId": "prop.m27.seats",
   "name": "天象弧形座椅",
   "category": "furniture",
-  "worldW": 16.5,
-  "worldH": 7.8,
+  "worldW": 14.0,
+  "worldH": 6.6,
   "visual": {
     "asset": "/assets/props/prop_m27_curved_theater_seats.png",
     "layer": "L2",
@@ -16,7 +16,7 @@
     "blocksBullets": false,
     "blocksBlast": false,
     "w": 14.0,
-    "h": 5.2
+    "h": 6.6
   },
   "lighting": {
     "blocksVision": false,

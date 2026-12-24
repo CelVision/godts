@@ -19,6 +19,7 @@ func TestJudgeTerrainZoneRules(t *testing.T) {
 	}{
 		{"water_wadeable", WaterWadeMoveSpeedMult, WaterWadeVisionMult, true, false, false, false},
 		{"water_deep", 1.0, 1.0, true, true, false, false},
+		{"void", 1.0, 1.0, true, true, false, false},
 		{"grass", 1.0, 1.0, false, true, false, false},
 	}
 	for _, tc := range cases {

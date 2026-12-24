@@ -289,21 +289,6 @@ type MapItemSpawn struct {
 	Item      ItemSpec `json:"item"`
 }
 
-type Vec2 struct {
-	X float64 `json:"x"`
-	Y float64 `json:"y"`
-}
-
-type RectObstacle struct {
-	ID    string  `json:"id"`
-	Kind  string  `json:"kind"` // "wall" | "cover" | "pillar" | "tree" | "fountain" | "bush"
-	Style string  `json:"style,omitempty"`
-	X     float64 `json:"x"`
-	Y     float64 `json:"y"`
-	W     float64 `json:"w"`
-	H     float64 `json:"h"`
-}
-
 type SceneryProp struct {
 	ID    string  `json:"id"`
 	Kind  string  `json:"kind"` // "road" | "plaza" | "floor_wood" | "floor_tile" | "floor_metal" | "floor_stone" | "floor_shrine" | "water_pond" | "flower_bed" | "torii_gate" | "runic_circle" | "helipad" | "snow_plaza" | "ruin_pad"

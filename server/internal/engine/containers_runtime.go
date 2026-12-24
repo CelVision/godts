@@ -28,6 +28,7 @@ func (w *SimWorld) newChestFromPrefabLocked(containerID, fallbackTier string, x,
 			ch.Label = pref.Label
 			ch.Verb = pref.Verb
 			ch.PrefabID = pref.PrefabID
+			ch.VisualW, ch.VisualH = pref.VisualW, pref.VisualH
 			ch.InteractScript = pref.InteractScript
 			ch.SPCost = pref.SPCost
 			ch.Capacity = pref.DefaultCapacity
@@ -226,7 +227,7 @@ func (w *SimWorld) tryInteractContainerLocked(a *Actor, z *MapZone) (bool, *Ches
 		if ch.Opened || chestBlockedByVisionWall(z, a.X, a.Y, ch) {
 			continue
 		}
-		d2 := TorusDistSq(a.X, a.Y, ch.X, ch.Y, MapSize)
+		d2 := chestDistanceSq(a.X, a.Y, ch)
 		if JudgeContainerDormant(ch.Dormant, ch.UnlockStage, w.Match.RestrictStage) {
 			if d2 <= bestDormantD2 {
 				bestDormantD2 = d2
@@ -353,7 +354,7 @@ func (w *SimWorld) tickContainerChannelLocked(a *Actor) {
 		return
 	}
 	if TorusDistSq(a.X, a.Y, a.ChannelStartX, a.ChannelStartY, MapSize) > 0.45*0.45 ||
-		TorusDistSq(a.X, a.Y, target.X, target.Y, MapSize) > ChestOpenRadius*ChestOpenRadius {
+		chestDistanceSq(a.X, a.Y, target) > ChestOpenRadius*ChestOpenRadius || chestBlockedByVisionWall(z, a.X, a.Y, target) {
 		w.cancelContainerChannelLocked(a, fmt.Sprintf("移动离开范围，取消开启「%s」。", label))
 		return
 	}

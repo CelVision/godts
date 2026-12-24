@@ -257,30 +257,31 @@ type GroundItem struct {
 }
 
 type Chest struct {
-	ID             uint64
-	InstanceID     string
-	ContainerID    string
-	Tier           string // "large" | "small" (legacy fallback)
-	Label          string
-	Verb           string
-	PrefabID       string
-	InteractScript string // "instant_free" | "instant_sp" | "channel_noisy" | "locked_key"
-	SPCost         int
-	Capacity       int
-	SearchSec      float64
-	NoiseRadiusM   float64
-	Locked         bool
-	UnlockKey      string
-	Dormant        bool
-	UnlockStage    int
-	Restockable    bool
-	PoolRef        string
-	PoolTags       []string
-	Scope          string // "exclusive" | "global_random"
-	Collider       *config.ContainerCollider
-	X, Y           float64
-	Opened         bool
-	Items          []config.ItemSpec
+	VisualW, VisualH float64
+	ID               uint64
+	InstanceID       string
+	ContainerID      string
+	Tier             string // "large" | "small" (legacy fallback)
+	Label            string
+	Verb             string
+	PrefabID         string
+	InteractScript   string // "instant_free" | "instant_sp" | "channel_noisy" | "locked_key"
+	SPCost           int
+	Capacity         int
+	SearchSec        float64
+	NoiseRadiusM     float64
+	Locked           bool
+	UnlockKey        string
+	Dormant          bool
+	UnlockStage      int
+	Restockable      bool
+	PoolRef          string
+	PoolTags         []string
+	Scope            string // "exclusive" | "global_random"
+	Collider         *config.ContainerCollider
+	X, Y             float64
+	Opened           bool
+	Items            []config.ItemSpec
 }
 
 type Corpse struct {
@@ -408,6 +409,7 @@ type SoundPing struct {
 
 // DoorRuntime tracks a live switchable blast, iron, or glass door inside a MapZone.
 type DoorRuntime struct {
+	Points          []config.Vec2
 	ID              string
 	DeviceID        string
 	PrefabID        string
@@ -492,7 +494,7 @@ func (z *MapZone) RebuildStaticCaches() {
 	blWalls := z.BlastWalls[:0]
 	appendIfBlock := func(ob config.RectObstacle) {
 		if JudgeObstacleBlocksVision(ob) {
-			vWalls = append(vWalls, ob)
+			vWalls = append(vWalls, JudgeVisionOutline(ob))
 		}
 		if JudgeObstacleBlocksBullets(ob) {
 			bWalls = append(bWalls, ob)
@@ -530,12 +532,13 @@ func (z *MapZone) RebuildStaticCaches() {
 			continue
 		}
 		ob := config.RectObstacle{
-			ID:   "door_" + dr.ID,
-			Kind: JudgeDoorObstacleKind(dr.DeviceKind, dr.Open),
-			X:    dr.X,
-			Y:    dr.Y,
-			W:    dr.W,
-			H:    dr.H,
+			ID:     "door_" + dr.ID,
+			Points: dr.Points,
+			Kind:   JudgeDoorObstacleKind(dr.DeviceKind, dr.Open),
+			X:      dr.X,
+			Y:      dr.Y,
+			W:      dr.W,
+			H:      dr.H,
 		}
 		doorColls = append(doorColls, ob)
 		appendIfBlock(ob)

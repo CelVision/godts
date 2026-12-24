@@ -54,7 +54,7 @@
       "cy": 7.65,
       "w": 1.3,
       "h": 1.3,
-      "rotDeg": 90.0
+      "rotDeg": 270.0
     },
     {
       "url": "/assets/walls/wall_corner_m17_tokiwadai_modern_wall.png",
@@ -72,7 +72,7 @@
       "cy": 27.35,
       "w": 1.3,
       "h": 1.3,
-      "rotDeg": 270.0
+      "rotDeg": 90.0
     },
     {
       "url": "/assets/walls/wall_m17_tokiwadai_modern_wall.png",
@@ -117,7 +117,7 @@
       "cy": 17.5,
       "w": 18.4,
       "h": 1.3,
-      "rotDeg": 90.0
+      "rotDeg": 270.0
     },
     {
       "url": "/assets/walls/wall_m17_tokiwadai_modern_wall.png",
@@ -126,7 +126,7 @@
       "cy": 12.6,
       "w": 8.6,
       "h": 1.3,
-      "rotDeg": 90.0
+      "rotDeg": 270.0
     },
     {
       "url": "/assets/devices/door_m17_academy_door_closed.png",
@@ -144,7 +144,7 @@
       "cy": 23.4,
       "w": 6.6,
       "h": 1.3,
-      "rotDeg": 90.0
+      "rotDeg": 270.0
     },
     {
       "url": "/assets/building_skins/bld_m17_ne_lab_skin.png",
@@ -189,7 +189,7 @@
       "cy": 65.15,
       "w": 1.3,
       "h": 1.3,
-      "rotDeg": 90.0
+      "rotDeg": 270.0
     },
     {
       "url": "/assets/walls/wall_corner_m17_tokiwadai_modern_wall.png",
@@ -207,7 +207,7 @@
       "cy": 78.35,
       "w": 1.3,
       "h": 1.3,
-      "rotDeg": 270.0
+      "rotDeg": 90.0
     },
     {
       "url": "/assets/walls/wall_m17_tokiwadai_modern_wall.png",
@@ -270,7 +270,7 @@
       "cy": 71.75,
       "w": 11.9,
       "h": 1.3,
-      "rotDeg": 90.0
+      "rotDeg": 270.0
     },
     {
       "url": "/assets/walls/wall_m17_tokiwadai_modern_wall.png",
@@ -279,7 +279,7 @@
       "cy": 71.75,
       "w": 11.9,
       "h": 1.3,
-      "rotDeg": 90.0
+      "rotDeg": 270.0
     },
     {
       "url": "/assets/building_skins/bld_m17_se_turbine_skin.png",
@@ -491,7 +491,7 @@
     {
       "url": "/assets/props/prop_m17_crate_stack.png",
       "layer": "prop",
-      "cx": 79.0,
+      "cx": 78.25,
       "cy": 66.5,
       "w": 4.4,
       "h": 5.6,

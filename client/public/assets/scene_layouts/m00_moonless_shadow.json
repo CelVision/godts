@@ -36,7 +36,7 @@
       "cy": 1.8,
       "w": 2.0,
       "h": 2.0,
-      "rotDeg": 90.0
+      "rotDeg": 270.0
     },
     {
       "url": "/assets/walls/wall_m00_nexus_monolith_corner.png",
@@ -54,7 +54,7 @@
       "cy": 20.6,
       "w": 2.0,
       "h": 2.0,
-      "rotDeg": 270.0
+      "rotDeg": 90.0
     },
     {
       "url": "/assets/walls/wall_m00_nexus_monolith_240cm.png",
@@ -261,7 +261,7 @@
       "cy": 4.0,
       "w": 2.4,
       "h": 2.0,
-      "rotDeg": 90.0
+      "rotDeg": 270.0
     },
     {
       "url": "/assets/walls/wall_m00_nexus_monolith_240cm.png",
@@ -270,7 +270,7 @@
       "cy": 4.0,
       "w": 2.4,
       "h": 2.0,
-      "rotDeg": 90.0
+      "rotDeg": 270.0
     },
     {
       "url": "/assets/walls/wall_m00_nexus_monolith_240cm.png",
@@ -279,7 +279,7 @@
       "cy": 6.4,
       "w": 2.4,
       "h": 2.0,
-      "rotDeg": 90.0
+      "rotDeg": 270.0
     },
     {
       "url": "/assets/walls/wall_m00_nexus_monolith_240cm.png",
@@ -288,7 +288,7 @@
       "cy": 6.4,
       "w": 2.4,
       "h": 2.0,
-      "rotDeg": 90.0
+      "rotDeg": 270.0
     },
     {
       "url": "/assets/walls/wall_m00_nexus_monolith_240cm.png",
@@ -297,7 +297,7 @@
       "cy": 8.8,
       "w": 2.4,
       "h": 2.0,
-      "rotDeg": 90.0
+      "rotDeg": 270.0
     },
     {
       "url": "/assets/walls/wall_m00_nexus_monolith_240cm.png",
@@ -306,7 +306,7 @@
       "cy": 8.8,
       "w": 2.4,
       "h": 2.0,
-      "rotDeg": 90.0
+      "rotDeg": 270.0
     },
     {
       "url": "/assets/walls/wall_m00_nexus_monolith_240cm.png",
@@ -315,7 +315,7 @@
       "cy": 11.2,
       "w": 2.4,
       "h": 2.0,
-      "rotDeg": 90.0
+      "rotDeg": 270.0
     },
     {
       "url": "/assets/walls/wall_m00_nexus_monolith_240cm.png",
@@ -324,7 +324,7 @@
       "cy": 11.2,
       "w": 2.4,
       "h": 2.0,
-      "rotDeg": 90.0
+      "rotDeg": 270.0
     },
     {
       "url": "/assets/walls/wall_m00_nexus_monolith_240cm.png",
@@ -333,7 +333,7 @@
       "cy": 13.6,
       "w": 2.4,
       "h": 2.0,
-      "rotDeg": 90.0
+      "rotDeg": 270.0
     },
     {
       "url": "/assets/walls/wall_m00_nexus_monolith_240cm.png",
@@ -342,7 +342,7 @@
       "cy": 13.6,
       "w": 2.4,
       "h": 2.0,
-      "rotDeg": 90.0
+      "rotDeg": 270.0
     },
     {
       "url": "/assets/walls/wall_m00_nexus_monolith_240cm.png",
@@ -351,7 +351,7 @@
       "cy": 16.0,
       "w": 2.4,
       "h": 2.0,
-      "rotDeg": 90.0
+      "rotDeg": 270.0
     },
     {
       "url": "/assets/walls/wall_m00_nexus_monolith_240cm.png",
@@ -360,7 +360,7 @@
       "cy": 16.0,
       "w": 2.4,
       "h": 2.0,
-      "rotDeg": 90.0
+      "rotDeg": 270.0
     },
     {
       "url": "/assets/walls/wall_m00_nexus_monolith_240cm.png",
@@ -369,7 +369,7 @@
       "cy": 18.4,
       "w": 2.4,
       "h": 2.0,
-      "rotDeg": 90.0
+      "rotDeg": 270.0
     },
     {
       "url": "/assets/walls/wall_m00_nexus_monolith_240cm.png",
@@ -378,7 +378,7 @@
       "cy": 18.4,
       "w": 2.4,
       "h": 2.0,
-      "rotDeg": 90.0
+      "rotDeg": 270.0
     },
     {
       "url": "/assets/devices/landmark_m00_central_console.png",
@@ -396,7 +396,7 @@
       "cy": 35.6,
       "w": 2.0,
       "h": 2.0,
-      "rotDeg": 90.0
+      "rotDeg": 270.0
     },
     {
       "url": "/assets/walls/wall_m00_nexus_monolith_corner.png",
@@ -432,7 +432,7 @@
       "cy": 37.8,
       "w": 2.4,
       "h": 2.0,
-      "rotDeg": 90.0
+      "rotDeg": 270.0
     },
     {
       "url": "/assets/walls/wall_m00_nexus_monolith_240cm.png",
@@ -441,7 +441,7 @@
       "cy": 40.2,
       "w": 2.4,
       "h": 2.0,
-      "rotDeg": 90.0
+      "rotDeg": 270.0
     },
     {
       "url": "/assets/walls/wall_m00_nexus_monolith_240cm.png",
@@ -450,7 +450,7 @@
       "cy": 42.6,
       "w": 2.4,
       "h": 2.0,
-      "rotDeg": 90.0
+      "rotDeg": 270.0
     },
     {
       "url": "/assets/walls/wall_m00_nexus_monolith_240cm.png",
@@ -459,7 +459,7 @@
       "cy": 45.0,
       "w": 2.4,
       "h": 2.0,
-      "rotDeg": 90.0
+      "rotDeg": 270.0
     },
     {
       "url": "/assets/walls/wall_m00_nexus_monolith_240cm.png",
@@ -468,7 +468,7 @@
       "cy": 47.4,
       "w": 2.4,
       "h": 2.0,
-      "rotDeg": 90.0
+      "rotDeg": 270.0
     },
     {
       "url": "/assets/walls/wall_m00_nexus_monolith_240cm.png",
@@ -477,7 +477,7 @@
       "cy": 49.8,
       "w": 2.4,
       "h": 2.0,
-      "rotDeg": 90.0
+      "rotDeg": 270.0
     },
     {
       "url": "/assets/walls/wall_m00_nexus_monolith_240cm.png",
@@ -486,7 +486,7 @@
       "cy": 52.2,
       "w": 2.4,
       "h": 2.0,
-      "rotDeg": 90.0
+      "rotDeg": 270.0
     },
     {
       "url": "/assets/walls/wall_m00_nexus_monolith_corner.png",
@@ -495,7 +495,7 @@
       "cy": 54.4,
       "w": 2.0,
       "h": 2.0,
-      "rotDeg": 270.0
+      "rotDeg": 90.0
     },
     {
       "url": "/assets/walls/wall_m00_nexus_monolith_corner.png",
@@ -531,7 +531,7 @@
       "cy": 52.2,
       "w": 2.4,
       "h": 2.0,
-      "rotDeg": 270.0
+      "rotDeg": 90.0
     },
     {
       "url": "/assets/walls/wall_m00_nexus_monolith_240cm.png",
@@ -540,7 +540,7 @@
       "cy": 49.8,
       "w": 2.4,
       "h": 2.0,
-      "rotDeg": 270.0
+      "rotDeg": 90.0
     },
     {
       "url": "/assets/walls/wall_m00_nexus_monolith_240cm.png",
@@ -549,7 +549,7 @@
       "cy": 47.4,
       "w": 2.4,
       "h": 2.0,
-      "rotDeg": 270.0
+      "rotDeg": 90.0
     },
     {
       "url": "/assets/walls/wall_m00_nexus_monolith_240cm.png",
@@ -558,7 +558,7 @@
       "cy": 45.0,
       "w": 2.4,
       "h": 2.0,
-      "rotDeg": 270.0
+      "rotDeg": 90.0
     },
     {
       "url": "/assets/walls/wall_m00_nexus_monolith_240cm.png",
@@ -567,7 +567,7 @@
       "cy": 42.6,
       "w": 2.4,
       "h": 2.0,
-      "rotDeg": 270.0
+      "rotDeg": 90.0
     },
     {
       "url": "/assets/walls/wall_m00_nexus_monolith_240cm.png",
@@ -576,7 +576,7 @@
       "cy": 40.2,
       "w": 2.4,
       "h": 2.0,
-      "rotDeg": 270.0
+      "rotDeg": 90.0
     },
     {
       "url": "/assets/walls/wall_m00_nexus_monolith_240cm.png",
@@ -585,7 +585,7 @@
       "cy": 37.8,
       "w": 2.4,
       "h": 2.0,
-      "rotDeg": 270.0
+      "rotDeg": 90.0
     },
     {
       "url": "/assets/walls/wall_m00_diag_monolith_barrier.png",

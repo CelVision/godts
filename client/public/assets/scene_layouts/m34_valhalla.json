@@ -211,7 +211,7 @@
     },
     {
       "url": "/assets/props/prop_m34_astral_flame_veil.png",
-      "layer": "prop",
+      "layer": "bush",
       "cx": 13.5,
       "cy": 12.5,
       "w": 9.6,
@@ -220,7 +220,7 @@
     },
     {
       "url": "/assets/props/prop_m34_astral_flame_veil.png",
-      "layer": "prop",
+      "layer": "bush",
       "cx": 76.5,
       "cy": 12.5,
       "w": 9.6,
@@ -229,7 +229,7 @@
     },
     {
       "url": "/assets/props/prop_m34_astral_flame_veil.png",
-      "layer": "prop",
+      "layer": "bush",
       "cx": 13.5,
       "cy": 77.5,
       "w": 9.6,
@@ -238,7 +238,7 @@
     },
     {
       "url": "/assets/props/prop_m34_astral_flame_veil.png",
-      "layer": "prop",
+      "layer": "bush",
       "cx": 76.5,
       "cy": 77.5,
       "w": 9.6,

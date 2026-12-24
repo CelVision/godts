@@ -63,7 +63,7 @@
       "cy": 71.36,
       "w": 19.72,
       "h": 19.72,
-      "rotDeg": 270.0
+      "rotDeg": 90.0
     },
     {
       "url": "/assets/tiles/floor_m21_hangar_steel_deck.png",
@@ -84,6 +84,51 @@
       "rotDeg": 0.0
     },
     {
+      "url": "/assets/tiles/tile_m21_bay_guide.png",
+      "layer": "floor",
+      "cx": 69.85,
+      "cy": 19.19,
+      "w": 4.0,
+      "h": 9.6,
+      "rotDeg": 315.0
+    },
+    {
+      "url": "/assets/tiles/tile_m21_bay_guide.png",
+      "layer": "floor",
+      "cx": 78.35,
+      "cy": 75.59,
+      "w": 4.0,
+      "h": 9.6,
+      "rotDeg": 45.0
+    },
+    {
+      "url": "/assets/tiles/tile_m21_bay_pad.png",
+      "layer": "floor",
+      "cx": 67.5,
+      "cy": 71,
+      "w": 4.6,
+      "h": 8.55,
+      "rotDeg": 0
+    },
+    {
+      "url": "/assets/tiles/tile_m21_bay_pad.png",
+      "layer": "floor",
+      "cx": 74.35,
+      "cy": 64.35,
+      "w": 4.6,
+      "h": 8.55,
+      "rotDeg": 90
+    },
+    {
+      "url": "/assets/tiles/tile_m21_bay_pad.png",
+      "layer": "floor",
+      "cx": 79,
+      "cy": 15.5,
+      "w": 4.6,
+      "h": 8.55,
+      "rotDeg": 45.0
+    },
+    {
       "url": "/assets/walls/wall_m21_brick_steel_corner.png",
       "layer": "prop",
       "cx": 7.075,
@@ -99,7 +144,7 @@
       "cy": 6.075,
       "w": 1.15,
       "h": 1.15,
-      "rotDeg": 90.0
+      "rotDeg": 270.0
     },
     {
       "url": "/assets/walls/wall_m21_brick_steel_corner.png",
@@ -117,7 +162,7 @@
       "cy": 18.425,
       "w": 1.15,
       "h": 1.15,
-      "rotDeg": 270.0
+      "rotDeg": 90.0
     },
     {
       "url": "/assets/walls/wall_m21_brick_steel_240cm.png",
@@ -162,7 +207,7 @@
       "cy": 12.25,
       "w": 11.2,
       "h": 1.15,
-      "rotDeg": 90.0
+      "rotDeg": 270.0
     },
     {
       "url": "/assets/walls/wall_m21_brick_steel_240cm.png",
@@ -171,7 +216,7 @@
       "cy": 12.25,
       "w": 11.2,
       "h": 1.15,
-      "rotDeg": 90.0
+      "rotDeg": 270.0
     },
     {
       "url": "/assets/building_skins/bld_m21_north_barracks_chamfer.png",
@@ -234,7 +279,7 @@
       "cy": 34.075,
       "w": 1.15,
       "h": 1.15,
-      "rotDeg": 90.0
+      "rotDeg": 270.0
     },
     {
       "url": "/assets/walls/wall_m21_brick_steel_corner.png",
@@ -252,7 +297,7 @@
       "cy": 44.925,
       "w": 1.15,
       "h": 1.15,
-      "rotDeg": 270.0
+      "rotDeg": 90.0
     },
     {
       "url": "/assets/walls/wall_m21_brick_steel_240cm.png",
@@ -297,7 +342,7 @@
       "cy": 39.5,
       "w": 9.7,
       "h": 1.15,
-      "rotDeg": 90.0
+      "rotDeg": 270.0
     },
     {
       "url": "/assets/walls/wall_m21_brick_steel_240cm.png",
@@ -306,7 +351,7 @@
       "cy": 39.5,
       "w": 9.7,
       "h": 1.15,
-      "rotDeg": 90.0
+      "rotDeg": 270.0
     },
     {
       "url": "/assets/building_skins/bld_m21_sw_dorm_chamfer.png",
@@ -342,13 +387,13 @@
       "cy": 71.36,
       "w": 19.72,
       "h": 19.72,
-      "rotDeg": 270.0
+      "rotDeg": 90.0
     },
     {
       "url": "/assets/props/prop_m21_barracks_bunk_table.png",
       "layer": "prop",
       "cx": 35.4,
-      "cy": 11.8,
+      "cy": 12.45,
       "w": 7.0,
       "h": 4.8,
       "rotDeg": 0.0
@@ -383,20 +428,20 @@
     {
       "url": "/assets/containers/container_m21_valkyrie_drop_pod_dormant.png",
       "layer": "prop",
-      "cx": 74.0,
-      "cy": 76.5,
+      "cx": 67.5,
+      "cy": 71.0,
       "w": 3.2,
       "h": 7.6,
-      "rotDeg": 315.0
+      "rotDeg": 0.0
     },
     {
       "url": "/assets/containers/container_m21_valkyrie_drop_pod_dormant.png",
       "layer": "prop",
-      "cx": 79.2,
-      "cy": 71.0,
+      "cx": 74.35,
+      "cy": 64.35,
       "w": 3.2,
       "h": 7.6,
-      "rotDeg": 315.0
+      "rotDeg": 90.0
     },
     {
       "url": "/assets/props/prop_m21_command_console.png",

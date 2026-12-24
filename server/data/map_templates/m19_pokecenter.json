@@ -140,12 +140,6 @@
       "y": 6.8
     },
     {
-      "id": "ne_cab2",
-      "atomId": "prop.m19.cabinet_dec",
-      "x": 73.2,
-      "y": 6.8
-    },
-    {
       "id": "ne_shf",
       "atomId": "prop.m19.shelf_dec",
       "x": 82.0,
@@ -174,19 +168,13 @@
       "id": "sw_cab",
       "atomId": "prop.m19.cabinet_dec",
       "x": 19.8,
-      "y": 56.2
+      "y": 56.4
     },
     {
       "id": "sw_tbl",
       "atomId": "prop.m19.surg_table",
       "x": 20.5,
       "y": 70.5
-    },
-    {
-      "id": "sw_crt1",
-      "atomId": "prop.m19.cart_dec",
-      "x": 12.2,
-      "y": 80.5
     },
     {
       "id": "sw_crt2",
@@ -343,19 +331,84 @@
         "y": 16.0
       },
       {
-        "x": 69.5,
-        "y": 8.5
+        "x": 73.2,
+        "y": 6.8
       },
       {
         "x": 81.2,
         "y": 61.5
       },
       {
-        "x": 14.0,
-        "y": 81.5
+        "x": 12.2,
+        "y": 80.5
       }
     ],
-    "obstacles": [],
+    "obstacles": [
+      {
+        "id": "back_nw",
+        "kind": "wall",
+        "x": 0,
+        "y": 0,
+        "w": 41.9,
+        "h": 2.15
+      },
+      {
+        "id": "back_sw",
+        "kind": "wall",
+        "x": 0,
+        "y": 87.85,
+        "w": 41.9,
+        "h": 2.15
+      },
+      {
+        "id": "back_ne",
+        "kind": "wall",
+        "x": 48.1,
+        "y": 0,
+        "w": 41.9,
+        "h": 2.15
+      },
+      {
+        "id": "back_se",
+        "kind": "wall",
+        "x": 48.1,
+        "y": 87.85,
+        "w": 41.9,
+        "h": 2.15
+      },
+      {
+        "id": "back_wn",
+        "kind": "wall",
+        "x": 0,
+        "y": 2.15,
+        "w": 2.15,
+        "h": 38.25
+      },
+      {
+        "id": "back_en",
+        "kind": "wall",
+        "x": 87.85,
+        "y": 2.15,
+        "w": 2.15,
+        "h": 38.25
+      },
+      {
+        "id": "back_ws",
+        "kind": "wall",
+        "x": 0,
+        "y": 46.6,
+        "w": 2.15,
+        "h": 41.25
+      },
+      {
+        "id": "back_es",
+        "kind": "wall",
+        "x": 87.85,
+        "y": 46.6,
+        "w": 2.15,
+        "h": 41.25
+      }
+    ],
     "bushes": [],
     "scenery": []
   },
@@ -389,8 +442,8 @@
     {
       "instanceId": "m19_ctr_3",
       "containerId": "m19_medicine_cabinet",
-      "x": 69.5,
-      "y": 8.5,
+      "x": 73.2,
+      "y": 6.8,
       "capacityOverride": 6
     },
     {
@@ -403,8 +456,8 @@
     {
       "instanceId": "m19_ctr_5",
       "containerId": "m19_surgical_cart",
-      "x": 14.0,
-      "y": 81.5,
+      "x": 12.2,
+      "y": 80.5,
       "capacityOverride": 4
     }
   ],

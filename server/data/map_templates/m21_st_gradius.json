@@ -124,7 +124,7 @@
       "id": "nb_tbl",
       "atomId": "prop.m21.bunk_table",
       "x": 35.4,
-      "y": 11.8
+      "y": 12.45
     },
     {
       "id": "nb_pod",
@@ -149,16 +149,16 @@
     {
       "id": "se_v1",
       "atomId": "prop.m21.valkyrie_dec",
-      "x": 74.0,
-      "y": 76.5,
-      "rotDeg": -45
+      "x": 67.5,
+      "y": 71.0,
+      "rotDeg": 0
     },
     {
       "id": "se_v2",
       "atomId": "prop.m21.valkyrie_dec",
-      "x": 79.2,
-      "y": 71.0,
-      "rotDeg": -45
+      "x": 74.35,
+      "y": 64.35,
+      "rotDeg": 90
     },
     {
       "id": "eo_con",
@@ -462,6 +462,41 @@
       "x": 59.5,
       "y": 4.6,
       "rotDeg": -12
+    },
+    {
+      "id": "bay_guide_1",
+      "atomId": "tile.m21.bay_guide",
+      "x": 69.85,
+      "y": 19.19,
+      "rotDeg": -45
+    },
+    {
+      "id": "bay_guide_2",
+      "atomId": "tile.m21.bay_guide",
+      "x": 78.35,
+      "y": 75.59,
+      "rotDeg": 45
+    },
+    {
+      "id": "bay_pad_1",
+      "atomId": "tile.m21.bay_pad",
+      "x": 67.5,
+      "y": 71,
+      "rotDeg": 0
+    },
+    {
+      "id": "bay_pad_2",
+      "atomId": "tile.m21.bay_pad",
+      "x": 74.35,
+      "y": 64.35,
+      "rotDeg": 90
+    },
+    {
+      "id": "bay_pad_3",
+      "atomId": "tile.m21.bay_pad",
+      "x": 79,
+      "y": 15.5,
+      "rotDeg": 45
     }
   ],
   "zoneRegions": [
@@ -502,8 +537,8 @@
         "y": 73.5
       },
       {
-        "x": 75.5,
-        "y": 15.0
+        "x": 75.1,
+        "y": 15.4
       },
       {
         "x": 74.5,
@@ -518,8 +553,8 @@
         "y": 63.5
       },
       {
-        "x": 48.0,
-        "y": 8.6
+        "x": 50.15,
+        "y": 9.5
       },
       {
         "x": 77.0,
@@ -542,11 +577,11 @@
         "y": 21.5
       },
       {
-        "x": 35.5,
+        "x": 36.0,
         "y": 54.0
       },
       {
-        "x": 54.5,
+        "x": 54.0,
         "y": 54.0
       }
     ],
@@ -624,8 +659,8 @@
     {
       "instanceId": "m21_drop_1",
       "containerId": "m21_valkyrie_drop_pod",
-      "x": 75.5,
-      "y": 15.0,
+      "x": 75.1,
+      "y": 15.4,
       "capacityOverride": 6,
       "unlockStage": 2
     },
@@ -654,8 +689,8 @@
     {
       "instanceId": "m21_pod_1",
       "containerId": "m21_angel_weapon_pod",
-      "x": 48.0,
-      "y": 8.6,
+      "x": 50.15,
+      "y": 9.5,
       "capacityOverride": 6
     },
     {
@@ -696,14 +731,14 @@
     {
       "instanceId": "m21_ammo_3",
       "containerId": "m21_ammo_pallet",
-      "x": 35.5,
+      "x": 36.0,
       "y": 54.0,
       "capacityOverride": 4
     },
     {
       "instanceId": "m21_ammo_4",
       "containerId": "m21_ammo_pallet",
-      "x": 54.5,
+      "x": 54.0,
       "y": 54.0,
       "capacityOverride": 4
     }

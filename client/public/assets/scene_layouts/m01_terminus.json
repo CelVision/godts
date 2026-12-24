@@ -18,7 +18,7 @@
       "cy": 75.0,
       "w": 20.0,
       "h": 18.0,
-      "rotDeg": 270.0
+      "rotDeg": 90.0
     },
     {
       "url": "/assets/tiles/scenery_m01_alloy_plaza_pad.png",
@@ -41,38 +41,146 @@
     {
       "url": "/assets/tiles/scenery_m01_metal_bridge_deck.png",
       "layer": "floor",
-      "cx": 30.0,
-      "cy": 30.0,
-      "w": 20.0,
+      "cx": 29.65,
+      "cy": 28.25,
+      "w": 20.8,
+      "h": 5.7,
+      "rotDeg": 312.6
+    },
+    {
+      "url": "/assets/tiles/scenery_m01_metal_bridge_deck.png",
+      "layer": "floor",
+      "cx": 60.85,
+      "cy": 29.15,
+      "w": 20.8,
       "h": 5.7,
       "rotDeg": 45.0
     },
     {
       "url": "/assets/tiles/scenery_m01_metal_bridge_deck.png",
       "layer": "floor",
-      "cx": 60.0,
-      "cy": 30.0,
-      "w": 20.0,
-      "h": 5.7,
-      "rotDeg": 315.0
-    },
-    {
-      "url": "/assets/tiles/scenery_m01_metal_bridge_deck.png",
-      "layer": "floor",
-      "cx": 30.0,
-      "cy": 60.0,
-      "w": 20.0,
-      "h": 5.7,
-      "rotDeg": 315.0
-    },
-    {
-      "url": "/assets/tiles/scenery_m01_metal_bridge_deck.png",
-      "layer": "floor",
-      "cx": 60.0,
-      "cy": 60.0,
-      "w": 20.0,
+      "cx": 28.94,
+      "cy": 61.06,
+      "w": 20.8,
       "h": 5.7,
       "rotDeg": 45.0
+    },
+    {
+      "url": "/assets/tiles/scenery_m01_metal_bridge_deck.png",
+      "layer": "floor",
+      "cx": 61.0,
+      "cy": 61.0,
+      "w": 20.8,
+      "h": 5.7,
+      "rotDeg": 315.0
+    },
+    {
+      "url": "/assets/props/m01/rock-nw.png",
+      "layer": "prop",
+      "cx": 7.8662109375,
+      "cy": 7.91015625,
+      "w": 15.732421875,
+      "h": 15.8203125,
+      "rotDeg": 0
+    },
+    {
+      "url": "/assets/props/m01/rock-north-1.png",
+      "layer": "prop",
+      "cx": 31.640625,
+      "cy": 3.0322265625,
+      "w": 17.40234375,
+      "h": 6.064453125,
+      "rotDeg": 0
+    },
+    {
+      "url": "/assets/props/m01/rock-north-2.png",
+      "layer": "prop",
+      "cx": 60.0732421875,
+      "cy": 2.8564453125,
+      "w": 19.072265625,
+      "h": 5.712890625,
+      "rotDeg": 0
+    },
+    {
+      "url": "/assets/props/m01/rock-ne.png",
+      "layer": "prop",
+      "cx": 82.0458984375,
+      "cy": 6.7236328125,
+      "w": 15.908203125,
+      "h": 13.447265625,
+      "rotDeg": 0
+    },
+    {
+      "url": "/assets/props/m01/rock-east-1.png",
+      "layer": "prop",
+      "cx": 87.1435546875,
+      "cy": 30.9375,
+      "w": 5.712890625,
+      "h": 17.9296875,
+      "rotDeg": 0
+    },
+    {
+      "url": "/assets/props/m01/rock-east-2.png",
+      "layer": "prop",
+      "cx": 86.8359375,
+      "cy": 57.83203125,
+      "w": 6.328125,
+      "h": 16.5234375,
+      "rotDeg": 0
+    },
+    {
+      "url": "/assets/props/m01/rock-se.png",
+      "layer": "prop",
+      "cx": 83.2763671875,
+      "cy": 82.3095703125,
+      "w": 13.447265625,
+      "h": 15.380859375,
+      "rotDeg": 0
+    },
+    {
+      "url": "/assets/props/m01/rock-south-1.png",
+      "layer": "prop",
+      "cx": 58.7109375,
+      "cy": 87.099609375,
+      "w": 17.2265625,
+      "h": 5.80078125,
+      "rotDeg": 0
+    },
+    {
+      "url": "/assets/props/m01/rock-south-2.png",
+      "layer": "prop",
+      "cx": 30.8056640625,
+      "cy": 87.1435546875,
+      "w": 19.951171875,
+      "h": 5.712890625,
+      "rotDeg": 0
+    },
+    {
+      "url": "/assets/props/m01/rock-sw.png",
+      "layer": "prop",
+      "cx": 8.349609375,
+      "cy": 82.7490234375,
+      "w": 16.69921875,
+      "h": 14.501953125,
+      "rotDeg": 0
+    },
+    {
+      "url": "/assets/props/m01/rock-west-1.png",
+      "layer": "prop",
+      "cx": 3.515625,
+      "cy": 58.0078125,
+      "w": 7.03125,
+      "h": 17.05078125,
+      "rotDeg": 0
+    },
+    {
+      "url": "/assets/props/m01/rock-west-2.png",
+      "layer": "prop",
+      "cx": 3.515625,
+      "cy": 31.025390625,
+      "w": 7.03125,
+      "h": 18.28125,
+      "rotDeg": 0
     },
     {
       "url": "/assets/building_skins/bld_m01_corner_lab.png",
@@ -108,7 +216,7 @@
       "cy": 7.6,
       "w": 1.2,
       "h": 1.2,
-      "rotDeg": 90.0
+      "rotDeg": 270.0
     },
     {
       "url": "/assets/walls/wall_corner_m01_foundation_hull.png",
@@ -126,7 +234,7 @@
       "cy": 20.8,
       "w": 1.2,
       "h": 1.2,
-      "rotDeg": 270.0
+      "rotDeg": 90.0
     },
     {
       "url": "/assets/walls/wall_m01_foundation_hull.png",
@@ -171,7 +279,7 @@
       "cy": 14.2,
       "w": 12.0,
       "h": 1.2,
-      "rotDeg": 90.0
+      "rotDeg": 270.0
     },
     {
       "url": "/assets/walls/wall_m01_foundation_hull.png",
@@ -180,7 +288,7 @@
       "cy": 14.2,
       "w": 12.0,
       "h": 1.2,
-      "rotDeg": 90.0
+      "rotDeg": 270.0
     },
     {
       "url": "/assets/building_skins/bld_m01_corner_lab.png",
@@ -189,7 +297,7 @@
       "cy": 75.0,
       "w": 20.0,
       "h": 18.0,
-      "rotDeg": 270.0
+      "rotDeg": 90.0
     },
     {
       "url": "/assets/devices/door_m01_airlock_closed.png",
@@ -237,21 +345,21 @@
       "rotDeg": 0.0
     },
     {
-      "url": "/assets/props/prop_m01_basalt_ridge_cover_v1.png",
+      "url": "/assets/props/m01/basalt-ridge.png",
       "layer": "prop",
       "cx": 45.0,
       "cy": 24.5,
-      "w": 6.4,
-      "h": 3.2,
+      "w": 7.0,
+      "h": 3.25,
       "rotDeg": 0.0
     },
     {
-      "url": "/assets/props/prop_m01_basalt_ridge_cover_v1.png",
+      "url": "/assets/props/m01/basalt-ridge.png",
       "layer": "prop",
       "cx": 45.0,
       "cy": 65.5,
-      "w": 6.4,
-      "h": 3.2,
+      "w": 7.0,
+      "h": 3.25,
       "rotDeg": 0.0
     },
     {

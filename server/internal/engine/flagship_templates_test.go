@@ -1,6 +1,8 @@
 package engine
 
 import (
+	"math"
+	"strings"
 	"testing"
 
 	"dts2d/internal/config"
@@ -18,14 +20,14 @@ func TestWaterTemplatesTerrainZonesAndCanopies(t *testing.T) {
 		wantZones  int
 		wantCanopy int
 	}{
-		{"m04_solaris", "water_wadeable", 4, 0},
-		{"m07_clear_pool", "water_deep", 4, 0},
-		{"m08_shiraho_shrine", "water_wadeable", 1, 4},
-		{"m10_mesklin", "water_wadeable", 1, 0},
-		{"m12_summer_town", "water_wadeable", 2, 8},
+		{"m04_solaris", "water_wadeable", 32, 0},
+		{"m07_clear_pool", "water_deep", 25, 0},
+		{"m08_shiraho_shrine", "water_wadeable", 18, 4},
+		{"m10_mesklin", "water_wadeable", 15, 0},
+		{"m12_summer_town", "water_wadeable", 8, 8},
 		{"m13_trisolaris", "water_wadeable", 1, 0},
-		{"m15_moriya_shrine", "water_wadeable", 1, 3},
-		{"m29_kazamatsuri_forest", "water_wadeable", 1, 6},
+		{"m15_moriya_shrine", "water_wadeable", 35, 3},
+		{"m29_kazamatsuri_forest", "water_wadeable", 3, 6},
 	}
 
 	for _, tc := range cases {
@@ -176,9 +178,42 @@ func TestFlagshipTemplatesLiveWorldContracts(t *testing.T) {
 	if z31 == nil || z31.Meta.TemplateID != "m31_wadamachi_lab" {
 		t.Fatalf("expected slot 31 to load m31_wadamachi_lab, got %v", z31)
 	}
+	// Check the six authored 3 m wall runs and the physical cross-section
+	// through the center of each. One source pixel spans about 6.2 cm.
 	thickWalls := 0
-	for _, ob := range z31.Obstacles {
-		if ob.Kind == "wall" && (ob.W == 3.0 || ob.H == 3.0) {
+	for _, bp := range gd.MapTemplatesByID[z31.Meta.TemplateID].Buildings {
+		ex, err := config.ExpandBuilding(gd.Prefabs, bp.ID, bp.BuildingID, bp.X, bp.Y, bp.RotDeg)
+		if err != nil {
+			t.Fatal(err)
+		}
+		for _, v := range ex.VisualParts {
+			if v.H != 3 || gd.Prefabs.Atoms[v.AtomID].Category != "wall" {
+				continue
+			}
+			sn, cs := math.Sincos(v.RotDeg * math.Pi / 180)
+			// The texture may offset the centerline. Measure the contiguous
+			// blocked run on either side, with two pixels of edge tolerance.
+			thickness := 0.0
+			for _, sign := range []float64{-1, 1} {
+				for step := 0; step < 200; step++ {
+					d := sign * (float64(step) + .5) * .01
+					covered := false
+					for _, ob := range z31.Obstacles {
+						base, _, _ := strings.Cut(ob.ID, "#")
+						if base == v.PathID && ob.Kind == "wall" && obstacleContains(v.X-sn*d, v.Y+cs*d, ob) {
+							covered = true
+							break
+						}
+					}
+					if !covered {
+						break
+					}
+					thickness += .01
+				}
+			}
+			if math.Abs(thickness-3) > .125 {
+				t.Fatalf("m31 %s physical thickness %.2f m", v.PathID, thickness)
+			}
 			thickWalls++
 		}
 	}
@@ -199,7 +234,16 @@ func TestFlagshipTemplatesLiveWorldContracts(t *testing.T) {
 			len(z34.ChestAnchors), len(z34.Chests))
 	}
 	walls, pillars, braziers := 0, 0, 0
+	seen := map[string]string{}
 	for _, ob := range z34.Obstacles {
+		base, _, _ := strings.Cut(ob.ID, "#")
+		if kind, ok := seen[base]; ok {
+			if kind != ob.Kind {
+				t.Fatalf("inconsistent collider kind for %s", base)
+			}
+			continue
+		}
+		seen[base] = ob.Kind
 		switch ob.Kind {
 		case "wall":
 			walls++

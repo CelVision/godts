@@ -2,7 +2,7 @@
   "atomId": "tile.m06.corridor_strip",
   "name": "洋馆斜向棋盘格走廊",
   "category": "tile",
-  "worldW": 16.5,
+  "worldW": 18.5,
   "worldH": 5.6,
   "visual": {
     "asset": "/assets/tiles/floor_m06_corridor_strip.png",

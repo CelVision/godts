@@ -75,30 +75,30 @@
     {
       "id": "bridge_nw",
       "atomId": "tile.m01.metal_bridge",
-      "x": 30.0,
-      "y": 30.0,
-      "rotDeg": 45
+      "x": 29.65,
+      "y": 28.25,
+      "rotDeg": -47.4
     },
     {
       "id": "bridge_ne",
       "atomId": "tile.m01.metal_bridge",
-      "x": 60.0,
-      "y": 30.0,
-      "rotDeg": -45
+      "x": 60.85,
+      "y": 29.15,
+      "rotDeg": 45
     },
     {
       "id": "bridge_sw",
       "atomId": "tile.m01.metal_bridge",
-      "x": 30.0,
-      "y": 60.0,
-      "rotDeg": -45
+      "x": 28.94,
+      "y": 61.06,
+      "rotDeg": 45
     },
     {
       "id": "bridge_se",
       "atomId": "tile.m01.metal_bridge",
-      "x": 60.0,
-      "y": 60.0,
-      "rotDeg": 45
+      "x": 61.0,
+      "y": 61.0,
+      "rotDeg": -45
     },
     {
       "id": "core_center",
@@ -165,6 +165,102 @@
       "atomId": "prop.m01.alien_bush_v3",
       "x": 79.0,
       "y": 54.0
+    },
+    {
+      "id": "rock-nw",
+      "atomId": "wall.m01.rock-nw",
+      "x": 7.8662109375,
+      "y": 7.91015625,
+      "rotDeg": 0,
+      "shadowGroup": "ridge-corner"
+    },
+    {
+      "id": "rock-north-1",
+      "atomId": "wall.m01.rock-north-1",
+      "x": 31.640625,
+      "y": 3.0322265625,
+      "rotDeg": 0,
+      "shadowGroup": "ridge-ns-left"
+    },
+    {
+      "id": "rock-north-2",
+      "atomId": "wall.m01.rock-north-2",
+      "x": 60.0732421875,
+      "y": 2.8564453125,
+      "rotDeg": 0,
+      "shadowGroup": "ridge-ns-right"
+    },
+    {
+      "id": "rock-ne",
+      "atomId": "wall.m01.rock-ne",
+      "x": 82.0458984375,
+      "y": 6.7236328125,
+      "rotDeg": 0,
+      "shadowGroup": "ridge-corner"
+    },
+    {
+      "id": "rock-east-1",
+      "atomId": "wall.m01.rock-east-1",
+      "x": 87.1435546875,
+      "y": 30.9375,
+      "rotDeg": 0,
+      "shadowGroup": "ridge-ew-top"
+    },
+    {
+      "id": "rock-east-2",
+      "atomId": "wall.m01.rock-east-2",
+      "x": 86.8359375,
+      "y": 57.83203125,
+      "rotDeg": 0,
+      "shadowGroup": "ridge-ew-bottom"
+    },
+    {
+      "id": "rock-se",
+      "atomId": "wall.m01.rock-se",
+      "x": 83.2763671875,
+      "y": 82.3095703125,
+      "rotDeg": 0,
+      "shadowGroup": "ridge-corner"
+    },
+    {
+      "id": "rock-south-1",
+      "atomId": "wall.m01.rock-south-1",
+      "x": 58.7109375,
+      "y": 87.099609375,
+      "rotDeg": 0,
+      "shadowGroup": "ridge-ns-right"
+    },
+    {
+      "id": "rock-south-2",
+      "atomId": "wall.m01.rock-south-2",
+      "x": 30.8056640625,
+      "y": 87.1435546875,
+      "rotDeg": 0,
+      "shadowGroup": "ridge-ns-left"
+    },
+    {
+      "id": "rock-sw",
+      "atomId": "wall.m01.rock-sw",
+      "x": 8.349609375,
+      "y": 82.7490234375,
+      "rotDeg": 0,
+      "shadowGroup": "ridge-corner"
+    },
+    {
+      "id": "rock-west-1",
+      "atomId": "wall.m01.rock-west-1",
+      "x": 3.515625,
+      "y": 58.0078125,
+      "rotDeg": 0,
+      "shadowGroup": "ridge-ew-bottom"
+    },
+    {
+      "id": "rock-west-2",
+      "atomId": "wall.m01.rock-west-2",
+      "x": 3.515625,
+      "y": 31.025390625,
+      "rotDeg": 0,
+      "shadowGroup": "ridge-ew-top"
     }
   ],
   "zoneRegions": [

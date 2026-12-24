@@ -27,7 +27,7 @@
       "cy": 1.75,
       "w": 1.3,
       "h": 1.3,
-      "rotDeg": 90.0
+      "rotDeg": 270.0
     },
     {
       "url": "/assets/walls/wall_corner_m11_school_office_wall.png",
@@ -45,7 +45,7 @@
       "cy": 25.85,
       "w": 1.3,
       "h": 1.3,
-      "rotDeg": 270.0
+      "rotDeg": 90.0
     },
     {
       "url": "/assets/walls/wall_m11_school_office_wall.png",
@@ -90,7 +90,7 @@
       "cy": 13.8,
       "w": 22.8,
       "h": 1.3,
-      "rotDeg": 90.0
+      "rotDeg": 270.0
     },
     {
       "url": "/assets/walls/wall_m11_school_office_wall.png",
@@ -99,7 +99,7 @@
       "cy": 7.1,
       "w": 9.4,
       "h": 1.3,
-      "rotDeg": 90.0
+      "rotDeg": 270.0
     },
     {
       "url": "/assets/walls/wall_m11_school_office_wall.png",
@@ -108,7 +108,7 @@
       "cy": 20.8,
       "w": 8.8,
       "h": 1.3,
-      "rotDeg": 90.0
+      "rotDeg": 270.0
     },
     {
       "url": "/assets/walls/wall_corner_m11_school_office_wall.png",
@@ -126,7 +126,7 @@
       "cy": 1.75,
       "w": 1.3,
       "h": 1.3,
-      "rotDeg": 90.0
+      "rotDeg": 270.0
     },
     {
       "url": "/assets/walls/wall_corner_m11_school_office_wall.png",
@@ -144,7 +144,7 @@
       "cy": 25.85,
       "w": 1.3,
       "h": 1.3,
-      "rotDeg": 270.0
+      "rotDeg": 90.0
     },
     {
       "url": "/assets/walls/wall_m11_school_office_wall.png",
@@ -189,7 +189,7 @@
       "cy": 7.1,
       "w": 9.4,
       "h": 1.3,
-      "rotDeg": 90.0
+      "rotDeg": 270.0
     },
     {
       "url": "/assets/walls/wall_m11_school_office_wall.png",
@@ -198,7 +198,7 @@
       "cy": 20.8,
       "w": 8.8,
       "h": 1.3,
-      "rotDeg": 90.0
+      "rotDeg": 270.0
     },
     {
       "url": "/assets/walls/wall_m11_school_office_wall.png",
@@ -207,7 +207,7 @@
       "cy": 13.8,
       "w": 22.8,
       "h": 1.3,
-      "rotDeg": 90.0
+      "rotDeg": 270.0
     },
     {
       "url": "/assets/walls/wall_corner_m11_school_office_wall.png",
@@ -225,7 +225,7 @@
       "cy": 30.35,
       "w": 1.3,
       "h": 1.3,
-      "rotDeg": 90.0
+      "rotDeg": 270.0
     },
     {
       "url": "/assets/walls/wall_corner_m11_school_office_wall.png",
@@ -243,7 +243,7 @@
       "cy": 59.05,
       "w": 1.3,
       "h": 1.3,
-      "rotDeg": 270.0
+      "rotDeg": 90.0
     },
     {
       "url": "/assets/walls/wall_m11_school_office_wall.png",
@@ -279,7 +279,7 @@
       "cy": 36.7,
       "w": 11.4,
       "h": 1.3,
-      "rotDeg": 90.0
+      "rotDeg": 270.0
     },
     {
       "url": "/assets/devices/door_m11_office_door_closed.png",
@@ -297,7 +297,7 @@
       "cy": 52.7,
       "w": 11.4,
       "h": 1.3,
-      "rotDeg": 90.0
+      "rotDeg": 270.0
     },
     {
       "url": "/assets/walls/wall_m11_school_office_wall.png",
@@ -306,7 +306,7 @@
       "cy": 36.7,
       "w": 11.4,
       "h": 1.3,
-      "rotDeg": 90.0
+      "rotDeg": 270.0
     },
     {
       "url": "/assets/devices/door_m11_office_door_closed.png",
@@ -324,7 +324,7 @@
       "cy": 52.7,
       "w": 11.4,
       "h": 1.3,
-      "rotDeg": 90.0
+      "rotDeg": 270.0
     },
     {
       "url": "/assets/walls/wall_corner_m11_school_office_wall.png",
@@ -342,7 +342,7 @@
       "cy": 64.15,
       "w": 1.3,
       "h": 1.3,
-      "rotDeg": 90.0
+      "rotDeg": 270.0
     },
     {
       "url": "/assets/walls/wall_corner_m11_school_office_wall.png",
@@ -360,7 +360,7 @@
       "cy": 88.25,
       "w": 1.3,
       "h": 1.3,
-      "rotDeg": 270.0
+      "rotDeg": 90.0
     },
     {
       "url": "/assets/walls/wall_m11_school_office_wall.png",
@@ -405,7 +405,7 @@
       "cy": 76.2,
       "w": 22.8,
       "h": 1.3,
-      "rotDeg": 90.0
+      "rotDeg": 270.0
     },
     {
       "url": "/assets/walls/wall_m11_school_office_wall.png",
@@ -414,7 +414,7 @@
       "cy": 69.5,
       "w": 9.4,
       "h": 1.3,
-      "rotDeg": 90.0
+      "rotDeg": 270.0
     },
     {
       "url": "/assets/walls/wall_m11_school_office_wall.png",
@@ -423,7 +423,7 @@
       "cy": 83.2,
       "w": 8.8,
       "h": 1.3,
-      "rotDeg": 90.0
+      "rotDeg": 270.0
     },
     {
       "url": "/assets/walls/wall_corner_m11_school_office_wall.png",
@@ -441,7 +441,7 @@
       "cy": 64.15,
       "w": 1.3,
       "h": 1.3,
-      "rotDeg": 90.0
+      "rotDeg": 270.0
     },
     {
       "url": "/assets/walls/wall_corner_m11_school_office_wall.png",
@@ -459,7 +459,7 @@
       "cy": 88.25,
       "w": 1.3,
       "h": 1.3,
-      "rotDeg": 270.0
+      "rotDeg": 90.0
     },
     {
       "url": "/assets/walls/wall_m11_school_office_wall.png",
@@ -504,7 +504,7 @@
       "cy": 69.5,
       "w": 9.4,
       "h": 1.3,
-      "rotDeg": 90.0
+      "rotDeg": 270.0
     },
     {
       "url": "/assets/walls/wall_m11_school_office_wall.png",
@@ -513,7 +513,7 @@
       "cy": 83.2,
       "w": 8.8,
       "h": 1.3,
-      "rotDeg": 90.0
+      "rotDeg": 270.0
     },
     {
       "url": "/assets/walls/wall_m11_school_office_wall.png",
@@ -522,7 +522,7 @@
       "cy": 76.2,
       "w": 22.8,
       "h": 1.3,
-      "rotDeg": 90.0
+      "rotDeg": 270.0
     },
     {
       "url": "/assets/devices/landmark_m11_principal_desk.png",

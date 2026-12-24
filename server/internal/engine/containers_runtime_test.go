@@ -2,6 +2,8 @@ package engine
 
 import (
 	"math"
+	"os"
+	"regexp"
 	"testing"
 
 	"dts2d/internal/config"
@@ -13,9 +15,16 @@ func TestContainerScriptsCollidersAndBroadcastRefresh(t *testing.T) {
 		t.Fatalf("LoadAll failed: %v", err)
 	}
 
-	// 1. Verify smooth migration on standard maps: chest_rare & chest_supply carry full prefab metadata in snapshots.
+	// 1. Verify smooth migration on standard maps: authored containers carry full prefab metadata in snapshots.
 	wBase := NewSimWorldWithMode(gd, 1234, "standard")
 	pid := wBase.AddPlayer("probe", "探针", 1)
+	wBase.mu.Lock()
+	if z0 := wBase.zones[0]; z0 != nil && len(z0.Chests) > 0 {
+		a0 := wBase.actors[pid]
+		a0.MapID = 0
+		a0.X, a0.Y = z0.Chests[0].X, z0.Chests[0].Y+1.5
+	}
+	wBase.mu.Unlock()
 	snap, _, ok := wBase.BuildSnapshotFor(1, pid)
 	if !ok {
 		t.Fatalf("BuildSnapshotFor failed")
@@ -234,4 +243,148 @@ func TestAuthoredMultiPoolBroadcastUnlockAndRestock(t *testing.T) {
 	if restockedTotal != 2 {
 		t.Fatalf("expected Stage 1 restock pool to deliver 2 针剂 to med_cabinets, got %d", restockedTotal)
 	}
+}
+
+func TestJudgeContainerDormant(t *testing.T) {
+	cases := []struct {
+		name          string
+		dormant       bool
+		unlockStage   int
+		restrictStage int
+		want          bool
+	}{
+		{"active stage 0", false, 0, 0, false},
+		{"dormant flag forced", true, 0, 3, true},
+		{"stage 1 locked at stage 0", true, 1, 0, true},
+		{"stage 2 locked at stage 1 even if flag stale", false, 2, 1, true},
+		{"stage 2 still dormant flag at stage 2", true, 2, 2, true},
+		{"stage 2 awakened at stage 2", false, 2, 2, false},
+		{"stage 1 awakened at stage 3", false, 1, 3, false},
+	}
+	for _, tc := range cases {
+		t.Run(tc.name, func(t *testing.T) {
+			if got := JudgeContainerDormant(tc.dormant, tc.unlockStage, tc.restrictStage); got != tc.want {
+				t.Fatalf("JudgeContainerDormant(%v, %d, %d) = %v, want %v",
+					tc.dormant, tc.unlockStage, tc.restrictStage, got, tc.want)
+			}
+		})
+	}
+}
+
+func TestDormantContainersStayLockedUntilUnlockStageAndNoPlaceholders(t *testing.T) {
+	gd, err := config.LoadAll("../../data")
+	if err != nil {
+		t.Fatalf("LoadAll failed: %v", err)
+	}
+	cmapBytes, err := os.ReadFile("../../../client/src/game/renderer/containerAssetMap.ts")
+	if err != nil {
+		t.Fatalf("read containerAssetMap.ts failed: %v", err)
+	}
+	re := regexp.MustCompile(`'([^']+)'\s*:\s*\{`)
+	assetMap := make(map[string]bool)
+	for _, m := range re.FindAllSubmatch(cmapBytes, -1) {
+		assetMap[string(m[1])] = true
+	}
+
+	w := NewSimWorldWithMode(gd, 4242, "standard")
+	pid := w.AddPlayer("lockprobe", "封锁测试", 1)
+
+	// Stage 0: verify m02_trophy_vault is relocated inside sw_clubroom (5..23, 68..84) and locked until Stage 2.
+	z2 := w.zones[2]
+	if z2 == nil {
+		t.Fatalf("expected map 2 zone in standard mode")
+	}
+	var vault *Chest
+	for _, ch := range z2.Chests {
+		if ch.InstanceID == "m02_ctr_4" {
+			vault = ch
+			break
+		}
+	}
+	if vault == nil {
+		t.Fatalf("expected m02_ctr_4 in map 2")
+	}
+	if vault.X < 5 || vault.X > 23 || vault.Y < 68 || vault.Y > 84 {
+		t.Fatalf("expected m02_ctr_4 inside sw_clubroom [5..23,68..84], got (%.1f, %.1f)", vault.X, vault.Y)
+	}
+	if vault.UnlockStage != 2 || !vault.Dormant || len(vault.Items) != 0 {
+		t.Fatalf("expected m02_ctr_4 unlockStage=2 dormant empty at Stage 0, got stage=%d dormant=%v items=%d",
+			vault.UnlockStage, vault.Dormant, len(vault.Items))
+	}
+
+	// Attempt [F], LootChestItem, and stale Dormant=false while still at Stage 0.
+	w.mu.Lock()
+	a := w.actors[pid]
+	a.MapID = 2
+	a.X, a.Y = vault.X+0.8, vault.Y
+	w.mu.Unlock()
+	w.Interact(pid)
+	w.LootChestItem(pid, vault.ID, 0, 0)
+	if vault.Opened {
+		t.Fatalf("dormant stage-2 vault must not open at Stage 0")
+	}
+	// Simulate stale Dormant=false at Stage 0 -> JudgeContainerDormant must still reject opening.
+	w.mu.Lock()
+	vault.Dormant = false
+	w.mu.Unlock()
+	w.Interact(pid)
+	if vault.Opened {
+		t.Fatalf("vault with unlockStage=2 must remain blocked at Stage 0 even if Dormant flag is stale")
+	}
+	w.mu.Lock()
+	vault.Dormant = true
+	w.mu.Unlock()
+
+	// Check Stage 0 across ALL authored maps: zero generic chest_supply/chest_rare placeholders, all prefabs mapped.
+	checkAuthoredMaps := func(stage int) {
+		for _, mid := range w.zoneOrder {
+			z := w.zones[mid]
+			if z == nil {
+				continue
+			}
+			tmpl := gd.MapTemplatesByID[z.Meta.TemplateID]
+			if tmpl == nil || len(tmpl.Containers) == 0 {
+				continue
+			}
+			for _, ch := range z.Chests {
+				if ch.ContainerID == "chest_supply" || ch.ContainerID == "chest_rare" || ch.ContainerID == "" {
+					t.Fatalf("stage %d map %d (%s) spawned generic placeholder container %q at (%.1f, %.1f)",
+						stage, mid, z.Meta.TemplateID, ch.ContainerID, ch.X, ch.Y)
+				}
+				if !assetMap[ch.PrefabID] {
+					t.Fatalf("stage %d map %d (%s) container %q prefabId %q missing from containerAssetMap.ts",
+						stage, mid, z.Meta.TemplateID, ch.ContainerID, ch.PrefabID)
+				}
+			}
+		}
+	}
+	checkAuthoredMaps(0)
+
+	// Advance to Stage 1 -> Stage-1 vaults wake, Stage-2 m02_ctr_4 MUST stay strictly locked!
+	w.AdvanceRestrictionStage(0)
+	if !vault.Dormant || vault.Opened {
+		t.Fatalf("expected Stage-2 vault m02_ctr_4 to stay dormant at Stage 1, got dormant=%v opened=%v",
+			vault.Dormant, vault.Opened)
+	}
+	w.mu.Lock()
+	z2.Meta.Restricted = false
+	a.MapID = 2
+	a.X, a.Y = vault.X+0.8, vault.Y
+	w.mu.Unlock()
+	w.Interact(pid)
+	if vault.Opened {
+		t.Fatalf("expected Stage-2 vault m02_ctr_4 to reject [F] at Stage 1")
+	}
+	checkAuthoredMaps(1)
+
+	// Advance to Stage 2 -> Stage-2 m02_ctr_4 awakens and opens cleanly!
+	w.mu.Lock()
+	w.Match.RestrictStage = 2
+	z2.Meta.Restricted = false
+	w.spawnStageLootAndTrapsLocked(2)
+	w.mu.Unlock()
+	if vault.Dormant {
+		t.Fatalf("expected Stage-2 vault m02_ctr_4 to awaken at Stage 2")
+	}
+	checkAuthoredMaps(2)
 }

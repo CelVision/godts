@@ -380,14 +380,16 @@
       "containerId": "m00_armory_locker",
       "x": 77.5,
       "y": 40.2,
-      "capacityOverride": 6
+      "capacityOverride": 6,
+      "unlockStage": 1
     },
     {
       "instanceId": "m00_ctr_3",
       "containerId": "m00_armory_locker",
       "x": 77.5,
       "y": 49.8,
-      "capacityOverride": 6
+      "capacityOverride": 6,
+      "unlockStage": 1
     },
     {
       "instanceId": "m00_ctr_4",

@@ -13,7 +13,7 @@
         >{{ totalCount }}</span>
       </div>
       <span v-if="isBagDroppingHere" class="text-[10px] text-amber-300 font-semibold">松手丢弃到地面</span>
-      <span v-else-if="unopenedChests.length > 0" class="text-[10px] font-mono text-amber-300">[F]开箱</span>
+      <span v-else-if="unopenedChests.some((x) => !x.chest.dormant)" class="text-[10px] font-mono text-amber-300">[F]开箱</span>
     </div>
 
     <div class="flex-1 min-h-0 overflow-y-auto p-1.5 space-y-1 text-xs">
@@ -22,14 +22,23 @@
         v-for="nc in unopenedChests"
         :key="'nuc-' + nc.chest.id"
         type="button"
-        class="w-full px-2 py-1 border border-amber-400/65 bg-[#1b1408] hover:border-yellow-300 text-amber-100 flex items-center justify-between gap-1.5 cursor-pointer rounded-xs"
-        @click="$emit('cmd', $event, 'interact')"
+        :disabled="Boolean(nc.chest.dormant)"
+        class="w-full px-2 py-1 border flex items-center justify-between gap-1.5 rounded-xs"
+        :class="nc.chest.dormant
+          ? 'border-slate-500/55 bg-slate-900/70 text-slate-400 cursor-not-allowed'
+          : 'border-amber-400/65 bg-[#1b1408] hover:border-yellow-300 text-amber-100 cursor-pointer'"
+        @click="!nc.chest.dormant && $emit('cmd', $event, 'interact')"
       >
         <span class="font-bold truncate">
-          [F] {{ nc.chest.label || ((nc.chest.tier || 'large') === 'large' ? '稀有宝箱' : '小型补给箱') }}
+          {{ nc.chest.dormant ? '[封锁]' : '[F]' }} {{ nc.chest.label || ((nc.chest.tier || 'large') === 'large' ? '稀有宝箱' : '小型补给箱') }}
         </span>
-        <span class="text-[10px] font-mono neo-tabular text-amber-200 shrink-0">
-          {{ (nc.chest.tier || 'large') === 'large' ? '-10体' : `${nc.chest.itemCount ?? 0}格` }} · {{ nc.dist.toFixed(1) }}m
+        <span
+          class="text-[10px] font-mono neo-tabular shrink-0"
+          :class="nc.chest.dormant ? 'text-slate-400' : 'text-amber-200'"
+        >
+          {{ nc.chest.dormant
+            ? `${nc.chest.unlockStage ?? 1}禁解锁`
+            : (nc.chest.tier || 'large') === 'large' ? '-10体' : `${nc.chest.itemCount ?? 0}格` }} · {{ nc.dist.toFixed(1) }}m
         </span>
       </button>
 

@@ -301,14 +301,16 @@
       "containerId": "m31_kuroto_bachi_cabinet",
       "x": 22.0,
       "y": 16.0,
-      "capacityOverride": 4
+      "capacityOverride": 4,
+      "unlockStage": 1
     },
     {
       "instanceId": "m31_ctr_2",
       "containerId": "m31_master_bachi_case",
       "x": 51.3,
       "y": 15.1,
-      "capacityOverride": 4
+      "capacityOverride": 4,
+      "unlockStage": 2
     },
     {
       "instanceId": "m31_ctr_3",
@@ -322,7 +324,8 @@
       "containerId": "m31_master_bachi_case",
       "x": 70.5,
       "y": 67.5,
-      "capacityOverride": 4
+      "capacityOverride": 4,
+      "unlockStage": 2
     }
   ],
   "itemSpawns": [

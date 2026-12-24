@@ -300,7 +300,8 @@
       "containerId": "m28_psi_ordnance_vault",
       "x": 23.0,
       "y": 19.0,
-      "capacityOverride": 6
+      "capacityOverride": 6,
+      "unlockStage": 1
     },
     {
       "instanceId": "m28_ctr_6",

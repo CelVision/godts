@@ -545,14 +545,16 @@
       "containerId": "m12_furniture_cache",
       "x": 23.6,
       "y": 24.3,
-      "capacityOverride": 6
+      "capacityOverride": 6,
+      "unlockStage": 3
     },
     {
       "instanceId": "m12_ctr_cache_2",
       "containerId": "m12_furniture_cache",
       "x": 78.2,
       "y": 25.1,
-      "capacityOverride": 6
+      "capacityOverride": 6,
+      "unlockStage": 3
     }
   ],
   "itemSpawns": [

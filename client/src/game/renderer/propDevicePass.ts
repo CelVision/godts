@@ -168,7 +168,7 @@ export class PropDevicePass {
       const fallbackPrefab = isLarge ? 'prop.chest_large' : 'prop.chest_small';
       const prefabDef = (ch.prefabId ? this.prefabs.get(ch.prefabId) : undefined) ?? this.prefabs.get(fallbackPrefab);
       const chestPart = prefabDef?.parts[0];
-      const realContainerTex = this.getContainerTexture(ch.prefabId, ch.opened || (!isDormant && Boolean(ch.unlockStage)));
+      const realContainerTex = this.getContainerTexture(ch.prefabId, !isDormant);
       const chestTex = realContainerTex ?? (chestPart ? resolvePrefabTexture(reg, chestPart.textureKey) : null) ?? reg.chestSupply;
       const colSpan = ch.colliderW && ch.colliderH ? Math.max(ch.colliderW, ch.colliderH) * 1.15 : 0;
       const size = realContainerTex

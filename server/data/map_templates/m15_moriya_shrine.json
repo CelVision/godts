@@ -515,7 +515,8 @@
       "containerId": "m15_faith_reliquary",
       "x": 16.5,
       "y": 11.4,
-      "capacityOverride": 5
+      "capacityOverride": 5,
+      "unlockStage": 1
     },
     {
       "instanceId": "m15_ctr_2",

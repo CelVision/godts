@@ -119,7 +119,7 @@ func (w *SimWorld) runTerminalDeviceLocked(a *Actor, z *MapZone, dev *DeviceRunt
 		dev.State = "active"
 		unopened := 0
 		for _, ch := range z.Chests {
-			if ch != nil && !ch.Opened && !ch.Dormant {
+			if ch != nil && !ch.Opened && !JudgeContainerDormant(ch.Dormant, ch.UnlockStage, w.Match.RestrictStage) {
 				unopened++
 			}
 		}

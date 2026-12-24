@@ -472,7 +472,8 @@
       "containerId": "m18_furniture_showroom",
       "x": 69.5,
       "y": 65.5,
-      "capacityOverride": 6
+      "capacityOverride": 6,
+      "unlockStage": 3
     },
     {
       "instanceId": "m18_ctr_3",

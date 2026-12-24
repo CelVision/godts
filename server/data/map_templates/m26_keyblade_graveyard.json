@@ -397,7 +397,8 @@
       "containerId": "m26_apex_sealed_mound",
       "x": 17.5,
       "y": 21.0,
-      "capacityOverride": 4
+      "capacityOverride": 4,
+      "unlockStage": 1
     },
     {
       "instanceId": "m26_ctr_2",

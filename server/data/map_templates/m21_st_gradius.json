@@ -602,35 +602,40 @@
       "containerId": "m21_underground_hatch_vault",
       "x": 13.0,
       "y": 11.5,
-      "capacityOverride": 4
+      "capacityOverride": 4,
+      "unlockStage": 1
     },
     {
       "instanceId": "m21_hatch_2",
       "containerId": "m21_underground_hatch_vault",
       "x": 23.0,
       "y": 68.5,
-      "capacityOverride": 4
+      "capacityOverride": 4,
+      "unlockStage": 1
     },
     {
       "instanceId": "m21_hatch_3",
       "containerId": "m21_underground_hatch_vault",
       "x": 72.0,
       "y": 73.5,
-      "capacityOverride": 4
+      "capacityOverride": 4,
+      "unlockStage": 1
     },
     {
       "instanceId": "m21_drop_1",
       "containerId": "m21_valkyrie_drop_pod",
       "x": 75.5,
       "y": 15.0,
-      "capacityOverride": 6
+      "capacityOverride": 6,
+      "unlockStage": 2
     },
     {
       "instanceId": "m21_drop_2",
       "containerId": "m21_valkyrie_drop_pod",
       "x": 74.5,
       "y": 68.5,
-      "capacityOverride": 6
+      "capacityOverride": 6,
+      "unlockStage": 2
     },
     {
       "instanceId": "m21_ward_1",

@@ -542,13 +542,20 @@ func (w *SimWorld) spawnStageLootAndTrapsLocked(stage int) {
 		}
 
 		var largeChests []*Chest
+		var activeAuthored []*Chest
 		for _, ch := range z.Chests {
-			if ch.Tier == "large" && !ch.Opened && !ch.Dormant && len(ch.Items) < maxLargeChestSlots {
+			if ch == nil || ch.Opened || JudgeContainerDormant(ch.Dormant, ch.UnlockStage, stage) {
+				continue
+			}
+			if ch.ContainerID != "" && ch.ContainerID != "chest_rare" && ch.ContainerID != "chest_supply" {
+				activeAuthored = append(activeAuthored, ch)
+			}
+			if ch.Tier == "large" && len(ch.Items) < maxLargeChestSlots {
 				largeChests = append(largeChests, ch)
 			}
 		}
 		rareList := mapRareByMap[mid]
-		if stage > 0 && len(largeChests) == 0 && len(rareList) >= 3 {
+		if stage > 0 && len(largeChests) == 0 && len(rareList) >= 3 && len(activeAuthored) == 0 {
 			lx, ly := w.findSafeSmallChestPos(z)
 			lc := w.newChestFromPrefabLocked("chest_rare", "large", lx, ly, nil)
 			z.Chests = append(z.Chests, lc)
@@ -584,15 +591,23 @@ func (w *SimWorld) spawnStageLootAndTrapsLocked(stage int) {
 		var smallChests []*Chest
 		var smallCaps []int
 		// First reuse existing authored small/regular containers on the template so opening them yields real loot.
-		for _, ch := range z.Chests {
-			if ch != nil && ch.Tier != "large" && !ch.Opened && !ch.Dormant {
+		// On stage > 0, prioritize containers newly awakened at this restriction stage.
+		for pass := 0; pass < 2; pass++ {
+			for _, ch := range z.Chests {
+				if ch == nil || ch.Tier == "large" || ch.Opened || JudgeContainerDormant(ch.Dormant, ch.UnlockStage, stage) {
+					continue
+				}
+				isNewlyAwakened := stage > 0 && ch.UnlockStage == stage
+				if (pass == 0 && !isNewlyAwakened) || (pass == 1 && isNewlyAwakened) {
+					continue
+				}
 				if rem := remainingChestCapacity(ch); rem > 0 {
 					smallChests = append(smallChests, ch)
 					smallCaps = append(smallCaps, rem)
 				}
 			}
 		}
-		if len(smallChests) == 0 {
+		if len(smallChests) == 0 && len(activeAuthored) == 0 {
 			wantChests := len(regList) / 8
 			if stage == 0 {
 				if wantChests < 2 {
@@ -635,7 +650,29 @@ func (w *SimWorld) spawnStageLootAndTrapsLocked(stage int) {
 				addStackedChestItem(smallChests[i], it)
 			}
 		}
-		// Overflow beyond authored container capacities spills into extra chest_supply containers so map-fixed loot stays in chests.
+		// Per governance rule, overflow on authored maps expands existing bespoke container capacity
+		// instead of scattering generic chest_supply placeholder boxes at random coordinates.
+		if len(groundSmallOv) > 0 && len(activeAuthored) > 0 {
+			expandTargets := make([]*Chest, 0, len(activeAuthored))
+			for pass := 0; pass < 2; pass++ {
+				for _, ch := range activeAuthored {
+					isNewlyAwakened := stage > 0 && ch.UnlockStage == stage
+					if (pass == 0 && !isNewlyAwakened) || (pass == 1 && isNewlyAwakened) {
+						continue
+					}
+					expandTargets = append(expandTargets, ch)
+				}
+			}
+			for i, it := range groundSmallOv {
+				target := expandTargets[i%len(expandTargets)]
+				addStackedChestItem(target, it)
+				if len(target.Items) > target.Capacity {
+					target.Capacity = len(target.Items)
+				}
+			}
+			groundSmallOv = nil
+		}
+		// Fallback solely for unauthored templates (b1 DLC branches with zero bespoke containers).
 		for len(groundSmallOv) > 0 {
 			sx, sy := w.findSafeSmallChestPos(z)
 			sc := w.newChestFromPrefabLocked("chest_supply", "small", sx, sy, nil)
@@ -738,7 +775,7 @@ func (w *SimWorld) spawnStageLootAndTrapsLocked(stage int) {
 					break
 				}
 			}
-			allGlobal = w.packGlobalRandomContainersLocked(dropPool, allGlobal)
+			allGlobal = w.packGlobalRandomContainersLocked(dropPool, allGlobal, stage)
 			for i, itCopy := range allGlobal {
 				rz := dropPool[i%len(dropPool)]
 				lx, ly := w.findSafeLootSpawn(rz)

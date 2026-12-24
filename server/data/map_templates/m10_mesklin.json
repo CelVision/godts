@@ -445,7 +445,8 @@
       "containerId": "m10_optics_pod",
       "x": 74.0,
       "y": 16.0,
-      "capacityOverride": 5
+      "capacityOverride": 5,
+      "unlockStage": 1
     },
     {
       "instanceId": "m10_ctr_3",

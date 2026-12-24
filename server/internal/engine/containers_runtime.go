@@ -227,7 +227,7 @@ func (w *SimWorld) tryInteractContainerLocked(a *Actor, z *MapZone) (bool, *Ches
 			continue
 		}
 		d2 := TorusDistSq(a.X, a.Y, ch.X, ch.Y, MapSize)
-		if ch.Dormant {
+		if JudgeContainerDormant(ch.Dormant, ch.UnlockStage, w.Match.RestrictStage) {
 			if d2 <= bestDormantD2 {
 				bestDormantD2 = d2
 				bestDormant = ch
@@ -343,7 +343,7 @@ func (w *SimWorld) tickContainerChannelLocked(a *Actor) {
 			break
 		}
 	}
-	if target == nil || target.Opened || target.Dormant {
+	if target == nil || target.Opened || JudgeContainerDormant(target.Dormant, target.UnlockStage, w.Match.RestrictStage) {
 		w.cancelContainerChannelLocked(a, "")
 		return
 	}
@@ -410,7 +410,7 @@ func remainingChestCapacity(ch *Chest) int {
 	return rem
 }
 
-func (w *SimWorld) allocatePoolToZoneLocked(z *MapZone, lp config.LootPoolDef, onlyNewlyAwakened map[uint64]bool) {
+func (w *SimWorld) allocatePoolToZoneLocked(z *MapZone, lp config.LootPoolDef, onlyNewlyAwakened map[uint64]bool, stage int) {
 	if z == nil {
 		return
 	}
@@ -429,7 +429,7 @@ func (w *SimWorld) allocatePoolToZoneLocked(z *MapZone, lp config.LootPoolDef, o
 	var overflowCaps []int
 
 	for _, ch := range z.Chests {
-		if ch == nil || ch.Dormant {
+		if ch == nil || JudgeContainerDormant(ch.Dormant, ch.UnlockStage, stage) {
 			continue
 		}
 		rem := remainingChestCapacity(ch)
@@ -513,15 +513,15 @@ func (w *SimWorld) awakenDormantContainersAndRunPoolsLocked(stage int) map[int]b
 			switch mode {
 			case "initial":
 				if stage == 0 && (lp.Stage == 0 || lp.Stage == 99) {
-					w.allocatePoolToZoneLocked(z, lp, nil)
+					w.allocatePoolToZoneLocked(z, lp, nil, stage)
 				}
 			case "unlock_on_stage":
 				if stage > 0 && lp.Stage == stage && len(awakened) > 0 {
-					w.allocatePoolToZoneLocked(z, lp, awakened)
+					w.allocatePoolToZoneLocked(z, lp, awakened, stage)
 				}
 			case "restock":
 				if stage > 0 && (lp.Stage == stage || lp.Stage == 99) {
-					w.allocatePoolToZoneLocked(z, lp, nil)
+					w.allocatePoolToZoneLocked(z, lp, nil, stage)
 				}
 			}
 		}
@@ -531,7 +531,7 @@ func (w *SimWorld) awakenDormantContainersAndRunPoolsLocked(stage int) map[int]b
 
 // packGlobalRandomContainersLocked packs a portion of global random loot into global_random containers
 // (cardboard_box, trash_can, storage_crate) and returns the remaining ground scatter items.
-func (w *SimWorld) packGlobalRandomContainersLocked(dropPool []*MapZone, allGlobal []config.ItemSpec) []config.ItemSpec {
+func (w *SimWorld) packGlobalRandomContainersLocked(dropPool []*MapZone, allGlobal []config.ItemSpec, stage int) []config.ItemSpec {
 	if len(allGlobal) == 0 || len(dropPool) == 0 {
 		return allGlobal
 	}
@@ -542,7 +542,7 @@ func (w *SimWorld) packGlobalRandomContainersLocked(dropPool []*MapZone, allGlob
 			continue
 		}
 		for _, ch := range rz.Chests {
-			if ch == nil || ch.Dormant || ch.Scope != "global_random" {
+			if ch == nil || JudgeContainerDormant(ch.Dormant, ch.UnlockStage, stage) || ch.Scope != "global_random" {
 				continue
 			}
 			if rem := remainingChestCapacity(ch); rem > 0 {

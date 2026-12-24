@@ -93,6 +93,7 @@
 | [#39](https://github.com/CelVision/godts/issues/39) | **LootPrefab L2** · 4 种 `interactScript`、可选碰撞体与禁区广播休眠解锁/补货 | `enhancement`, `P1-high`, `area:engine` | 已完工（待验收关单） | [container_prefab_and_loot_pool_plan.md](./container_prefab_and_loot_pool_plan.md) |
 | [#40](https://github.com/CelVision/godts/issues/40) | **LootPrefab L3** · 协议 `ChestView` 泛化、`PropDevicePass` 贴图/进度环与动态交互文案 + 占位资产 | `enhancement`, `P1-high`, `area:engine`, `area:frontend`, `area:art-audio` | 已完工（待验收关单） | [container_prefab_and_loot_pool_plan.md](./container_prefab_and_loot_pool_plan.md) |
 | [#41](https://github.com/CelVision/godts/issues/41) | **LootPrefab L4** · 42 套模板无损迁移、核心样板池拆分与衔接 `#35` | `enhancement`, `P1-high`, `area:engine`, `area:content` | 待设计确认后开工 | [container_prefab_and_loot_pool_plan.md](./container_prefab_and_loot_pool_plan.md) |
+| [#42](https://github.com/CelVision/godts/issues/42) | **Physics** · 掩体、水体与斜墙/旋转建筑碰撞体积退化为 AABB 长方形 | `bug`, `P1-high`, `area:engine`, `area:content` | 待开工 | [room_shells.go](../server/internal/config/room_shells.go#L404-L442) |
 
 ---
 

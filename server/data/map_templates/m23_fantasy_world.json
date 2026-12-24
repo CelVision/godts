@@ -293,7 +293,8 @@
       "containerId": "m23_chrono_snow_coffer",
       "x": 12.5,
       "y": 24.5,
-      "capacityOverride": 4
+      "capacityOverride": 4,
+      "unlockStage": 1
     },
     {
       "instanceId": "m23_ctr_2",

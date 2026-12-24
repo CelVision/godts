@@ -342,6 +342,7 @@ func (w *SimWorld) buildSnapshotLocked(tickNum, viewerID uint64, nextMapIDs []in
 				progress = 1
 			}
 		}
+		isDormant := JudgeContainerDormant(ch.Dormant, ch.UnlockStage, w.Match.RestrictStage)
 		cv := protocol.ChestView{
 			ID:             ch.ID,
 			Tier:           tier,
@@ -353,7 +354,7 @@ func (w *SimWorld) buildSnapshotLocked(tickNum, viewerID uint64, nextMapIDs []in
 			SPCost:         ch.SPCost,
 			Capacity:       ch.Capacity,
 			Locked:         ch.Locked,
-			Dormant:        ch.Dormant,
+			Dormant:        isDormant,
 			UnlockStage:    ch.UnlockStage,
 			UnlockKey:      ch.UnlockKey,
 			SearchSec:      ch.SearchSec,
@@ -369,12 +370,12 @@ func (w *SimWorld) buildSnapshotLocked(tickNum, viewerID uint64, nextMapIDs []in
 			cv.ColliderH = ch.Collider.H
 		}
 		d2 := TorusDistSq(viewer.X, viewer.Y, ch.X, ch.Y, MapSize)
-		if !ch.Dormant && ch.Opened && d2 <= ChestOpenRadius*ChestOpenRadius && len(ch.Items) > 0 {
+		if !isDormant && ch.Opened && d2 <= ChestOpenRadius*ChestOpenRadius && len(ch.Items) > 0 {
 			for ii, it := range ch.Items {
 				cv.Items = append(cv.Items, w.buildBagItemView(ii, it))
 			}
 		}
-		if ch.Dormant {
+		if isDormant {
 			if d2 <= dormantNearD2 {
 				dormantNearD2 = d2
 				dormantNearID = ch.ID

@@ -207,8 +207,8 @@
         "y": 76.0
       },
       {
-        "x": 20.5,
-        "y": 10.5
+        "x": 17.5,
+        "y": 76.5
       }
     ],
     "obstacles": [],
@@ -252,9 +252,10 @@
     {
       "instanceId": "m02_ctr_4",
       "containerId": "m02_trophy_vault",
-      "x": 20.5,
-      "y": 10.5,
-      "capacityOverride": 4
+      "x": 17.5,
+      "y": 76.5,
+      "capacityOverride": 4,
+      "unlockStage": 2
     }
   ],
   "itemSpawns": [

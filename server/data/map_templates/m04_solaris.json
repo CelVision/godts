@@ -283,7 +283,8 @@
       "containerId": "m04_orbital_pod",
       "x": 49.0,
       "y": 19.8,
-      "capacityOverride": 5
+      "capacityOverride": 5,
+      "unlockStage": 2
     },
     {
       "instanceId": "m04_ctr_4",

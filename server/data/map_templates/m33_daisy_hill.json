@@ -235,14 +235,16 @@
       "containerId": "m33_aurora_ribbon_relic",
       "x": 28,
       "y": 30,
-      "capacityOverride": 4
+      "capacityOverride": 4,
+      "unlockStage": 1
     },
     {
       "instanceId": "m33_ctr_2",
       "containerId": "m33_aurora_wreck_pod",
       "x": 60,
       "y": 29,
-      "capacityOverride": 4
+      "capacityOverride": 4,
+      "unlockStage": 1
     },
     {
       "instanceId": "m33_ctr_3",
@@ -298,7 +300,8 @@
       "containerId": "m33_druidic_trap_wreck",
       "x": 56,
       "y": 58,
-      "capacityOverride": 4
+      "capacityOverride": 4,
+      "unlockStage": 1
     },
     {
       "instanceId": "m33_ctr_11",

@@ -451,7 +451,8 @@
       "containerId": "m25_holo_training_pod",
       "x": 54.0,
       "y": 38.0,
-      "capacityOverride": 6
+      "capacityOverride": 6,
+      "unlockStage": 1
     }
   ],
   "itemSpawns": [

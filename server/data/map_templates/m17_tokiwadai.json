@@ -464,7 +464,8 @@
       "containerId": "m17_academy_tech_vault",
       "x": 76.0,
       "y": 19.5,
-      "capacityOverride": 6
+      "capacityOverride": 6,
+      "unlockStage": 1
     },
     {
       "instanceId": "m17_ctr_2",

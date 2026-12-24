@@ -628,7 +628,8 @@
       "containerId": "m16_viridian_trainer_vault",
       "x": 63.5,
       "y": 56.8,
-      "capacityOverride": 4
+      "capacityOverride": 4,
+      "unlockStage": 1
     }
   ],
   "itemSpawns": [

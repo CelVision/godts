@@ -515,7 +515,8 @@
       "containerId": "m09_blood_coffin",
       "x": 19.5,
       "y": 12.0,
-      "capacityOverride": 5
+      "capacityOverride": 5,
+      "unlockStage": 1
     },
     {
       "instanceId": "m09_ctr_2",

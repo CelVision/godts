@@ -316,3 +316,9 @@ func ContainerMatchesPoolTags(containerTags []string, poolTags []string) bool {
 	}
 	return false
 }
+
+// JudgeContainerDormant reports whether a container must stay sealed/un-interactable at restrictStage.
+// Protects against stale dormant flags when unlockStage is greater than the current restriction stage.
+func JudgeContainerDormant(dormant bool, unlockStage, restrictStage int) bool {
+	return dormant || (unlockStage > 0 && restrictStage < unlockStage)
+}

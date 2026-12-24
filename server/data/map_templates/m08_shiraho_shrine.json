@@ -503,7 +503,8 @@
       "containerId": "m08_wing_reliquary",
       "x": 36.0,
       "y": 14.0,
-      "capacityOverride": 5
+      "capacityOverride": 5,
+      "unlockStage": 3
     }
   ],
   "itemSpawns": [

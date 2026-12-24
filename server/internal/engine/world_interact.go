@@ -54,14 +54,14 @@ func (w *SimWorld) Interact(id uint64) {
 
 	// 3. Fallback: if standing beside an already-opened non-empty chest, grab its first item.
 	for _, ch := range z.Chests {
-		if !ch.Dormant && ch.Opened && len(ch.Items) > 0 && TorusDistSq(a.X, a.Y, ch.X, ch.Y, MapSize) <= ChestOpenRadius*ChestOpenRadius && !chestBlockedByVisionWall(z, a.X, a.Y, ch) {
+		if !JudgeContainerDormant(ch.Dormant, ch.UnlockStage, w.Match.RestrictStage) && ch.Opened && len(ch.Items) > 0 && TorusDistSq(a.X, a.Y, ch.X, ch.Y, MapSize) <= ChestOpenRadius*ChestOpenRadius && !chestBlockedByVisionWall(z, a.X, a.Y, ch) {
 			w.lootChestItemLocked(a, z, ch, 0, 0)
 			return
 		}
 	}
 	// 4. If standing beside a dormant container awaiting restriction broadcast, inform the player clearly.
 	for _, ch := range z.Chests {
-		if ch.Dormant && TorusDistSq(a.X, a.Y, ch.X, ch.Y, MapSize) <= ChestOpenRadius*ChestOpenRadius && !chestBlockedByVisionWall(z, a.X, a.Y, ch) {
+		if JudgeContainerDormant(ch.Dormant, ch.UnlockStage, w.Match.RestrictStage) && TorusDistSq(a.X, a.Y, ch.X, ch.Y, MapSize) <= ChestOpenRadius*ChestOpenRadius && !chestBlockedByVisionWall(z, a.X, a.Y, ch) {
 			w.pushLog(id, "system", fmt.Sprintf("「%s」目前处于封锁休眠态，需等待禁区第 %d 阶段广播解锁。", chestDisplayLabel(ch), ch.UnlockStage))
 			return
 		}
@@ -91,7 +91,7 @@ func (w *SimWorld) LootChestItem(id uint64, chestID uint64, itemIdx int, targetS
 	if target == nil {
 		return
 	}
-	if target.Dormant {
+	if JudgeContainerDormant(target.Dormant, target.UnlockStage, w.Match.RestrictStage) {
 		w.pushLog(id, "system", fmt.Sprintf("「%s」目前处于封锁休眠态，需等待禁区第 %d 阶段广播解锁。", chestDisplayLabel(target), target.UnlockStage))
 		return
 	}

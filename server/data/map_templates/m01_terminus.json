@@ -241,7 +241,8 @@
       "containerId": "m01_dormant_pod",
       "x": 13.5,
       "y": 13.0,
-      "capacityOverride": 5
+      "capacityOverride": 5,
+      "unlockStage": 1
     },
     {
       "instanceId": "m01_ctr_2",

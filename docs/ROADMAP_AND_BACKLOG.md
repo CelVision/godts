@@ -34,8 +34,8 @@
 | Issue | Epic 主题 | 标签 | 状态 | 关联设计文档 |
 |---|---|---|---|---|
 | [#1](https://github.com/CelVision/godts/issues/1) | 游戏胜利判定机与全结局系统（`end1`~`end7` & 死斗模式） | `P0-core`, `area:engine` | 已完成（已闭环关单） | [victory_judge_and_endings_design.md](./victory_judge_and_endings_design.md) |
-| [#2](https://github.com/CelVision/godts/issues/2) | 通用剧情弹窗（`StoryModal`）与全结局双视角演出 | `P0-core`, `area:frontend`, `area:content` | 进行中（`StoryModal`+`end1~7`+`end3`全链已上线） | [victory_judge_and_endings_design.md](./victory_judge_and_endings_design.md) |
-| [#3](https://github.com/CelVision/godts/issues/3) | 成就局内自动判定引擎（`AchievementEvaluator`）与头衔全链路展示 | `P0-core`, `area:engine`, `area:frontend` | 进行中（75/89 自动判定已接通，含 `#64 DeathNoter`） | [player_profile_achievements_titles_plan.md](./archive/player_profile_achievements_titles_plan.md) |
+| [#2](https://github.com/CelVision/godts/issues/2) | 通用剧情弹窗（`StoryModal`）与全结局双视角演出 | `P0-core`, `area:frontend`, `area:content` | 已完成（已闭环关单） | [victory_judge_and_endings_design.md](./victory_judge_and_endings_design.md) |
+| [#3](https://github.com/CelVision/godts/issues/3) | 成就局内自动判定引擎（`AchievementEvaluator`）与头衔全链路展示 | `P0-core`, `area:engine`, `area:frontend` | 进行中（82/89 自动判定已接通，余 7 项特殊成就与 `entryBonus` 开关） | [player_profile_achievements_titles_plan.md](./archive/player_profile_achievements_titles_plan.md) |
 
 ### Milestone 2：大厅页面与社团深度（P1 高优补全）
 
@@ -46,10 +46,10 @@
 | [#4](https://github.com/CelVision/godts/issues/4) | 上级社团、特殊社团与称号卡（含 `ZB`）转职体系 | `P1-high`, `area:engine`, `area:content` | 待开工 | [clubs_base6.json](../server/data/clubs_base6.json) |
 | [#5](https://github.com/CelVision/godts/issues/5) | 大厅实时状态页与站内信接通（`/map` `/news` `/alive` `/rank` `/messages`） | `P1-high`, `area:frontend`, `area:infra` | 已完成（已核验全页接通并关单） | [portal_pages_integration_plan.md](./portal_pages_integration_plan.md) |
 | [#6](https://github.com/CelVision/godts/issues/6) | 游戏帮助百科与伤害预估计算器（`/help/*` 全 6 页数据化） | `P1-high`, `area:frontend`, `area:content` | 已完成（全 6 页数据化与计算器已关单） | [HelpView.vue](../client/src/views/HelpView.vue) |
-| [#16](https://github.com/CelVision/godts/issues/16) | Neo 写实调查卷宗风格全站子页面渐进迁移（`/news` `/map` `/alive` `/winner` `/rank` `/entry` `/profile` `/help` `/messages`） | `P1-high`, `area:frontend`, `epic` | 进行中（首页、状态页、档案/注册/信箱及 `/help/*` 已迁入） | [neo_dossier_ui_design_system.md](./neo_dossier_ui_design_system.md) |
-| [#17](https://github.com/CelVision/godts/issues/17) | `/alive` 场外互动彩蛋评估：原版「切糕刚不灵（冠军竞猜）」与「切糕点外卖（快递员 NPC 赞助）」 | `P2-medium`, `area:engine`, `area:frontend`, `area:content`, `question` | 待确认 | [portal_pages_integration_plan.md](./portal_pages_integration_plan.md) |
+| [#16](https://github.com/CelVision/godts/issues/16) | Neo 写实调查卷宗风格全站子页面渐进迁移（`/news` `/map` `/alive` `/winner` `/rank` `/entry` `/profile` `/help` `/messages`） | `P1-high`, `area:frontend`, `epic` | 已完成（全站门户子页卷宗化已关单） | [neo_dossier_ui_design_system.md](./neo_dossier_ui_design_system.md) |
+| [#17](https://github.com/CelVision/godts/issues/17) | `/alive` 场外互动彩蛋评估：原版「切糕刚不灵（冠军竞猜）」与「切糕点外卖（快递员 NPC 赞助）」 | `P2-medium`, `area:engine`, `area:frontend`, `area:content`, `question` | 已关单 | [portal_pages_integration_plan.md](./portal_pages_integration_plan.md) |
 | [#7](https://github.com/CelVision/godts/issues/7) | 武器子分类占位补齐与原版特殊剧情道具实装 | `P1-high`, `area:engine`, `area:content` | 进行中（55 项特殊道具 + 破灭之诗子面板已上线，余武器子分类） | [phase6_weapon_subclass_design.md](./archive/phase6_weapon_subclass_design.md) |
-| [#12](https://github.com/CelVision/godts/issues/12) | 常驻 35 图公共大房间 + 玩家自建小房间体系（全量地图与道具长局目标） | `P1-high`, `area:engine`, `area:frontend`, `area:content` | 进行中（Phase A 已上线，待推进 Phase B） | [standard_big_room_34maps_plan.md](./standard_big_room_34maps_plan.md) |
+| [#12](https://github.com/CelVision/godts/issues/12) | 常驻 35 图公共大房间 + 玩家自建小房间体系（全量地图与道具长局目标） | `P1-high`, `area:engine`, `area:frontend`, `area:content` | 进行中（Phase A 及商店阶段锁/库存/地图事件/end7 已落地，余休眠降频与种火/跨局仓库） | [standard_big_room_34maps_plan.md](./standard_big_room_34maps_plan.md) |
 
 ### Milestone 3：视听体验与内容完善（P1~P2）
 
@@ -57,7 +57,7 @@
 |---|---|---|---|---|
 | [#8](https://github.com/CelVision/godts/issues/8) | 终局 Boss 多阶段动作战与预警演出增强 | `P1-high`, `area:engine`, `area:art-audio` | 待开工 | [dts2d_gameplay_and_engine_design.md](./dts2d_gameplay_and_engine_design.md) |
 | [#9](https://github.com/CelVision/godts/issues/9) | 完整战斗音效（SFX）与战场美术贴图补全 | `P2-medium`, `area:art-audio`, `area:frontend` | 待开工 | [dts2d_asset_manifest.md](./dts2d_asset_manifest.md) |
-| [#10](https://github.com/CelVision/godts/issues/10) | 新版 Neo 战术终端 UI 适配与开发者工坊体验优化 | `P2-medium`, `area:frontend` | 进行中（战斗四边 HUD 与卷宗大厅首页已上线；子页迁移见 `#16`） | [neo_dossier_ui_design_system.md](./neo_dossier_ui_design_system.md) |
+| [#10](https://github.com/CelVision/godts/issues/10) | 新版 Neo 战术终端 UI 适配与开发者工坊体验优化 | `P2-medium`, `area:frontend` | 进行中（仅余进出室内屋顶/门窗过渡润色） | [neo_dossier_ui_design_system.md](./neo_dossier_ui_design_system.md) |
 | [#11](https://github.com/CelVision/godts/issues/11) | 阵亡观战视角、30Hz 战局录像回放与空想梦境大厅（`/record` & `/vnworld`） | `P2-medium`, `area:engine`, `area:frontend` | 待开工 | [ExtraView.vue](../client/src/views/ExtraView.vue) |
 | [#27](https://github.com/CelVision/godts/issues/27) | **[Epic]** 战场渲染管线性能优化与 Prefab 化重构（方案 B · B1~B4 追踪） | `epic`, `enhancement`, `P1-high`, `area:frontend` | 已完成（已关单） | [render_pipeline_prefab_migration_plan.md](./render_pipeline_prefab_migration_plan.md) |
 | [#28](https://github.com/CelVision/godts/issues/28) | **Render B1** · 渲染底座建设：`RenderLayerSlots`、零销毁 `ObjectPool`/`PrefabRegistry`、圆形头像烘焙与性能探针 | `enhancement`, `P1-high`, `area:frontend` | 已完成（已关单） | [render_pipeline_prefab_migration_plan.md](./render_pipeline_prefab_migration_plan.md) |
@@ -83,11 +83,11 @@
 | [#24](https://github.com/CelVision/godts/issues/24) | **Phase 2C** · 幸存者刷怪割草波次（磁吸经验/声纹引战）、轻量寻路与动作化 Boss 攻坚框架 | `P1-high`, `area:engine`, `area:frontend`, `area:content`, `enhancement` | 已完成（已闭环关单） | [engine_audit_and_remediation_ledger.md](./engine_audit_and_remediation_ledger.md)（`E-13`, `E-14`） |
 | [#25](https://github.com/CelVision/godts/issues/25) | **Phase 3A** · 五维局外成长体系：2D 档案身份卡册（`C/M/B/A/S` + 蓄能冷却）与头衔/社团/黑市联动 | `P2-medium`, `area:engine`, `area:frontend`, `area:content`, `enhancement` | 待开工（含前置拍板项 #3） | [gameplay_redesign_and_2d_adaptation_spec.md](./gameplay_redesign_and_2d_adaptation_spec.md)（`§2`, `§6`） |
 | [#26](https://github.com/CelVision/godts/issues/26) | **Phase 3B** · 35 图职能分工、差异化地形布局、可交互门禁（`DoorDevice` 内外封闭与中控联控）、专属地标装置与 2.5D 资产管线 | `P2-medium`, `area:engine`, `area:content`, `area:art-audio`, `area:frontend`, `enhancement` | 待开工（含前置拍板项 #1） | [engine_audit_and_remediation_ledger.md](./engine_audit_and_remediation_ledger.md)（`E-15`） |
-| [#32](https://github.com/CelVision/godts/issues/32) | **[Epic]** 整图 Prefab 模板化与双分支独立轮换重构（Map Prefab · MP1~MP4 追踪） | `epic`, `enhancement`, `P1-high`, `area:engine`, `area:frontend`, `area:content` | 进行中（MP1/MP2 已关单） | [map_prefab_and_rotation_plan.md](./map_prefab_and_rotation_plan.md) |
+| [#32](https://github.com/CelVision/godts/issues/32) | **[Epic]** 整图 Prefab 模板化与双分支独立轮换重构（Map Prefab · MP1~MP4 追踪） | `epic`, `enhancement`, `P1-high`, `area:engine`, `area:frontend`, `area:content` | 进行中（35/35 主图已完工，仅余 7 套 b1 双分支（`_needsAuthoring`）及退役 `BuildDefaultMapSpatial` 兜底） | [map_prefab_and_rotation_plan.md](./map_prefab_and_rotation_plan.md) |
 | [#33](https://github.com/CelVision/godts/issues/33) | **MapPrefab MP1** · 独立模板库 `map_templates/` Schema、42 套导出固化、轮换直载与启动硬校验 | `enhancement`, `P1-high`, `area:engine`, `area:content` | 已完成（已关单） | [map_prefab_and_rotation_plan.md](./map_prefab_and_rotation_plan.md) |
 | [#34](https://github.com/CelVision/godts/issues/34) | **MapPrefab MP2** · 协议下发（`templateId`/`biomeId`/`weatherExposure`）与前后端群系/天气硬编码解耦 | `enhancement`, `P1-high`, `area:engine`, `area:frontend` | 已完成（已关单） | [map_prefab_and_rotation_plan.md](./map_prefab_and_rotation_plan.md) |
-| [#35](https://github.com/CelVision/godts/issues/35) | **MapPrefab MP3** · `Setpiece` 子预制体、`DevMapEditor` 升级与 7 组双分支（14 套）+ 核心图样板精修 | `enhancement`, `P1-high`, `area:engine`, `area:frontend`, `area:content` | 待开工（前置依赖 `#37`~`#40`） | [map_prefab_and_rotation_plan.md](./map_prefab_and_rotation_plan.md) |
-| [#36](https://github.com/CelVision/godts/issues/36) | **MapPrefab MP4** · 剩余 25 主图去同质化、`#12` Phase B/C 对接并退役 `ID%4` 在线兜底 | `enhancement`, `P2-medium`, `area:engine`, `area:content`, `area:frontend` | 待开工 | [map_prefab_and_rotation_plan.md](./map_prefab_and_rotation_plan.md) |
+| [#35](https://github.com/CelVision/godts/issues/35) | **MapPrefab MP3** · `Setpiece` 子预制体、`DevMapEditor` 升级与 7 组双分支（14 套）+ 核心图样板精修 | `enhancement`, `P1-high`, `area:engine`, `area:frontend`, `area:content` | 进行中（35/35 主图已完工，仅余 7 套 b1 双分支 `_needsAuthoring`） | [map_prefab_and_rotation_plan.md](./map_prefab_and_rotation_plan.md) |
+| [#36](https://github.com/CelVision/godts/issues/36) | **MapPrefab MP4** · 剩余 25 主图去同质化、`#12` Phase B/C 对接并退役 `ID%4` 在线兜底 | `enhancement`, `P2-medium`, `area:engine`, `area:content`, `area:frontend` | 进行中（35/35 主图去同质化已完工，余休眠降频签收、退役 `BuildDefaultMapSpatial` 兜底与 42 模板压测） | [map_prefab_and_rotation_plan.md](./map_prefab_and_rotation_plan.md) |
 | [#37](https://github.com/CelVision/godts/issues/37) | **[Epic]** 容器 Prefab 化与有限库存多池掉落重构（Loot Prefab · L1~L4 追踪） | `epic`, `enhancement`, `P1-high`, `area:engine`, `area:frontend`, `area:content` | 已完成（L1~L4 全量闭环关单） | [container_prefab_and_loot_pool_plan.md](./container_prefab_and_loot_pool_plan.md) |
 | [#38](https://github.com/CelVision/godts/issues/38) | **LootPrefab L1** · `ContainerPrefab` 字典、有限库存多池 Schema、纯函数 `judge_loot.go` 与启动硬校验 | `enhancement`, `P1-high`, `area:engine`, `area:content` | 已完成（已闭环关单） | [container_prefab_and_loot_pool_plan.md](./container_prefab_and_loot_pool_plan.md) |
 | [#39](https://github.com/CelVision/godts/issues/39) | **LootPrefab L2** · 4 种 `interactScript`、可选碰撞体与禁区广播休眠解锁/补货 | `enhancement`, `P1-high`, `area:engine` | 已完成（已闭环关单） | [container_prefab_and_loot_pool_plan.md](./container_prefab_and_loot_pool_plan.md) |
@@ -102,7 +102,7 @@
 ### M1 · 胜负结局与成就闭环
 - **#1 游戏胜利判定机与全结局系统**（全链闭环）：已落地 `tryConcludeMatchLocked` 幂等终局、`checkSurvivalEndingLocked`（`PeakPlayers >= 2` 防单人房误判；`end2` 最后幸存 / `end1` 全灭与三禁全封 / `end4` 空局 / `end6` GM 中止）、道具触发 `end3`（`游戏解除钥匙` + 同队胜利共享 + `+500` 积分结算）、`end5`（`奇怪的按钮` 40%/30%/30% 骰点）、`MatchPhaseDuel`（`杏仁豆腐的ID卡` 停刷+清场死斗模式），以及完整 `RP` 业力 + `『C.H.A.O.S』` → 三卡 → `『G.A.M.E.O.V.E.R』` → `end7`（幻境解离）。
 - **#2 通用剧情弹窗与全结局双视角 & `end3` 剧情链**（core 已上线）：已迁移 `story_ne1~4` CG 至 `client/public/img/story/`，在 `dialogues.json` 补全 `endingStories`（12 套 `end1~end7` 胜者/非胜者多幕脚本），上线通用 `StoryModal.vue` 并接入 `GameArena.vue` 自动弹出与回看入口；同步实装完整原版 `end3` 任务链（`红暮-自动托管` 掉落 `挑战者之印` → 召唤 3 名 `typeId=7` 幻影执行官掉落 3 张 `社员专用的ID卡` → 3 合 1 合成 `游戏解除钥匙`）、平级线 `【我想要领略真正的红杀之力】` / `黑色碎片` / `破灭之诗`（替换真红暮+`■`+离子暴）及 `useItemRenameLocked` 关键剧情道具防伪拦截。
-- **#3 成就局内判定与头衔展示**（75/89 已上线）：已落地 30Hz 异步 `AchievementEvaluator` + `PlayerRuntime` 局内标记 + SQLite 切糕/积分/重复头衔转 50 切糕闭环，`achievements.json` 已开启 `75/89` `judgeReady: true`（含 `#64/#67/#100/#101/#102` 及每日挑战 `#600` 联动），接入局内右上角成就 Toast 与 `activeTitle` 头衔微章；待后续拍板重设：`14/89` 成就判定规则与房间平衡向 `entryBonus` 开关。
+- **#3 成就局内判定与头衔展示**（82/89 已上线）：已落地 30Hz 异步 `AchievementEvaluator` + `PlayerRuntime` 局内标记 + SQLite 切糕/积分/重复头衔转 50 切糕闭环，`achievements.json` 已开启 `82/89` `judgeReady: true`（含 `#64/#67/#100/#101/#102` 及每日挑战 `#600` 联动），接入局内右上角成就 Toast 与 `activeTitle` 头衔微章；待后续拍板重设：`7/89` 项特殊成就（`#31/#32/#33/#69/#103/#204/#208`）与房间平衡向 `entryBonus` 开关。
 
 ### M2 · 大厅页面与社团深度
 - **#4 上级与特殊社团体系**：基于 `ClubSpec.tier` 与 `AttachClubLocked`，实装特殊/上级社团、`ZB` 称号卡（`「元素大师」称号卡` / `神秘的「🥚」`）局内转职及 `RightMenu.vue` 解锁条件展示。

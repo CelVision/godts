@@ -137,7 +137,7 @@
         <!-- 2. Inserted Game Big Title + Small Version Tag -->
         <section class="neo-dossier-game-banner" aria-label="游戏版本与大标题">
           <div class="neo-dossier-game-ver">
-            游戏版本：{{ overview?.version || 'ACFUN大逃杀2D v0.2.0-beta.7' }}
+            游戏版本：{{ overview?.version || 'ACFUN大逃杀2D v0.2.0-beta.8' }}
           </div>
           <h2 class="neo-dossier-game-title">ACFUN 大 逃 杀 2D</h2>
         </section>

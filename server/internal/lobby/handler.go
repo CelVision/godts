@@ -365,7 +365,7 @@ func (s *Server) handleLobbyOverview(w http.ResponseWriter, r *http.Request) {
 	}
 	recent := s.cachedRecentMatches(r.Context())
 	writeJSON(w, http.StatusOK, protocol.LobbyOverviewResponse[engine.RoomSummary, store.Match]{
-		Version:       "ACFUN大逃杀2D v0.2.0-beta.7",
+		Version:       "ACFUN大逃杀2D v0.2.0-beta.8",
 		AdminNotice:   s.Rooms.AdminNotice(),
 		Rooms:         s.Rooms.ListRooms(),
 		RecentMatches: recent,

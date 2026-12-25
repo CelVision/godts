@@ -1,7 +1,7 @@
 # 常磐大逃杀 2D（GODTS / PHPDTS-2D）长期任务看板与路线图（Roadmap & Backlog）
 
 > **定位**：项目唯一的长期研发任务总索引，与 GitHub 仓库 [`CelVision/godts` Issues](https://github.com/CelVision/godts/issues) **双轨联动维护**。  
-> **最后核对日期**：2026-12-20
+> **最后核对日期**：2026-12-25
 
 ---
 
@@ -33,7 +33,7 @@
 
 | Issue | Epic 主题 | 标签 | 状态 | 关联设计文档 |
 |---|---|---|---|---|
-| [#1](https://github.com/CelVision/godts/issues/1) | 游戏胜利判定机与全结局系统（`end1`~`end7` & 死斗模式） | `P0-core`, `area:engine` | 进行中（`end1`~`end7` & 死斗全闭环，待确认收口） | [victory_judge_and_endings_design.md](./victory_judge_and_endings_design.md) |
+| [#1](https://github.com/CelVision/godts/issues/1) | 游戏胜利判定机与全结局系统（`end1`~`end7` & 死斗模式） | `P0-core`, `area:engine` | 已完成（已闭环关单） | [victory_judge_and_endings_design.md](./victory_judge_and_endings_design.md) |
 | [#2](https://github.com/CelVision/godts/issues/2) | 通用剧情弹窗（`StoryModal`）与全结局双视角演出 | `P0-core`, `area:frontend`, `area:content` | 进行中（`StoryModal`+`end1~7`+`end3`全链已上线） | [victory_judge_and_endings_design.md](./victory_judge_and_endings_design.md) |
 | [#3](https://github.com/CelVision/godts/issues/3) | 成就局内自动判定引擎（`AchievementEvaluator`）与头衔全链路展示 | `P0-core`, `area:engine`, `area:frontend` | 进行中（75/89 自动判定已接通，含 `#64 DeathNoter`） | [player_profile_achievements_titles_plan.md](./archive/player_profile_achievements_titles_plan.md) |
 
@@ -76,11 +76,11 @@
 | Issue | 主题 | 标签 | 状态 | 关联设计文档 / 台账 |
 |---|---|---|---|---|
 | [#19](https://github.com/CelVision/godts/issues/19) | **[Epic]** DTS-2D 玩法转型与 2D 实时动作重构总纲（Phase 1~3 拆分追踪） | `epic`, `P0-core`, `area:engine`, `area:frontend`, `area:content` | 进行中（P0 `E-01`~`E-08`、近战对齐、`'r'` 连击衰减与商店批量购买已基线完成） | [gameplay_redesign_and_2d_adaptation_spec.md](./gameplay_redesign_and_2d_adaptation_spec.md) |
-| [#20](https://github.com/CelVision/godts/issues/20) | **Phase 1A** · 引擎 P1 规则修复、快局密度缩放与对局节奏阀门（180 死自动连斗 / 死斗加速 / 1 图决赛圈） | `P0-core`, `area:engine`, `bug`, `enhancement` | 待开工 | [engine_audit_and_remediation_ledger.md](./engine_audit_and_remediation_ledger.md)（`E-12`, `E-16`, `E-17`） |
+| [#20](https://github.com/CelVision/godts/issues/20) | **Phase 1A** · 引擎 P1 规则修复、快局密度缩放与对局节奏阀门（180 死自动连斗 / 死斗加速 / 1 图决赛圈） | `P0-core`, `area:engine`, `bug`, `enhancement` | 已完成（已闭环关单） | [engine_audit_and_remediation_ledger.md](./engine_audit_and_remediation_ledger.md)（`E-12`, `E-16`, `E-17`） |
 | [#21](https://github.com/CelVision/godts/issues/21) | **Phase 1B** · 实时交互减负：独立副武器槽、摸尸去 CD、耗材批量使用与商店分类检索 | `P1-high`, `area:engine`, `area:frontend`, `enhancement` | 待开工（含前置拍板项 #5） | [gameplay_redesign_and_2d_adaptation_spec.md](./gameplay_redesign_and_2d_adaptation_spec.md)（`§4`, `§6`） |
-| [#22](https://github.com/CelVision/godts/issues/22) | **Phase 2A** · 战斗对策 2D 重构：`B/b` 可视过热结界、`n/y` 25% 递进贯穿、`h` 限伤刻度与近身三抽力场 | `P1-high`, `area:engine`, `area:frontend`, `enhancement` | 待开工（含前置拍板项 #2） | [engine_audit_and_remediation_ledger.md](./engine_audit_and_remediation_ledger.md)（`E-19`） |
+| [#22](https://github.com/CelVision/godts/issues/22) | **Phase 2A** · 战斗对策 2D 重构：`B/b` 可视过热结界、`n/y` 25% 递进贯穿、`h` 限伤刻度与近身三抽力场 | `P1-high`, `area:engine`, `area:frontend`, `enhancement` | 已完成（已闭环关单） | [engine_audit_and_remediation_ledger.md](./engine_audit_and_remediation_ledger.md)（`E-19`） |
 | [#23](https://github.com/CelVision/godts/issues/23) | **Phase 2B** · 武器原型修复（复合武/`WB` 弓箭）、6 系社团技能动作化与 2D 打击感/音效升级 | `P1-high`, `area:engine`, `area:frontend`, `area:art-audio`, `enhancement` | 待开工 | [engine_audit_and_remediation_ledger.md](./engine_audit_and_remediation_ledger.md)（`E-09`~`E-11`, `E-18`） |
-| [#24](https://github.com/CelVision/godts/issues/24) | **Phase 2C** · 幸存者刷怪割草波次（磁吸经验/声纹引战）、轻量寻路与动作化 Boss 攻坚框架 | `P1-high`, `area:engine`, `area:frontend`, `area:content`, `enhancement` | 待开工（含前置拍板项 #4） | [engine_audit_and_remediation_ledger.md](./engine_audit_and_remediation_ledger.md)（`E-13`, `E-14`） |
+| [#24](https://github.com/CelVision/godts/issues/24) | **Phase 2C** · 幸存者刷怪割草波次（磁吸经验/声纹引战）、轻量寻路与动作化 Boss 攻坚框架 | `P1-high`, `area:engine`, `area:frontend`, `area:content`, `enhancement` | 已完成（已闭环关单） | [engine_audit_and_remediation_ledger.md](./engine_audit_and_remediation_ledger.md)（`E-13`, `E-14`） |
 | [#25](https://github.com/CelVision/godts/issues/25) | **Phase 3A** · 五维局外成长体系：2D 档案身份卡册（`C/M/B/A/S` + 蓄能冷却）与头衔/社团/黑市联动 | `P2-medium`, `area:engine`, `area:frontend`, `area:content`, `enhancement` | 待开工（含前置拍板项 #3） | [gameplay_redesign_and_2d_adaptation_spec.md](./gameplay_redesign_and_2d_adaptation_spec.md)（`§2`, `§6`） |
 | [#26](https://github.com/CelVision/godts/issues/26) | **Phase 3B** · 35 图职能分工、差异化地形布局、可交互门禁（`DoorDevice` 内外封闭与中控联控）、专属地标装置与 2.5D 资产管线 | `P2-medium`, `area:engine`, `area:content`, `area:art-audio`, `area:frontend`, `enhancement` | 待开工（含前置拍板项 #1） | [engine_audit_and_remediation_ledger.md](./engine_audit_and_remediation_ledger.md)（`E-15`） |
 | [#32](https://github.com/CelVision/godts/issues/32) | **[Epic]** 整图 Prefab 模板化与双分支独立轮换重构（Map Prefab · MP1~MP4 追踪） | `epic`, `enhancement`, `P1-high`, `area:engine`, `area:frontend`, `area:content` | 进行中（MP1/MP2 已关单） | [map_prefab_and_rotation_plan.md](./map_prefab_and_rotation_plan.md) |
@@ -88,12 +88,12 @@
 | [#34](https://github.com/CelVision/godts/issues/34) | **MapPrefab MP2** · 协议下发（`templateId`/`biomeId`/`weatherExposure`）与前后端群系/天气硬编码解耦 | `enhancement`, `P1-high`, `area:engine`, `area:frontend` | 已完成（已关单） | [map_prefab_and_rotation_plan.md](./map_prefab_and_rotation_plan.md) |
 | [#35](https://github.com/CelVision/godts/issues/35) | **MapPrefab MP3** · `Setpiece` 子预制体、`DevMapEditor` 升级与 7 组双分支（14 套）+ 核心图样板精修 | `enhancement`, `P1-high`, `area:engine`, `area:frontend`, `area:content` | 待开工（前置依赖 `#37`~`#40`） | [map_prefab_and_rotation_plan.md](./map_prefab_and_rotation_plan.md) |
 | [#36](https://github.com/CelVision/godts/issues/36) | **MapPrefab MP4** · 剩余 25 主图去同质化、`#12` Phase B/C 对接并退役 `ID%4` 在线兜底 | `enhancement`, `P2-medium`, `area:engine`, `area:content`, `area:frontend` | 待开工 | [map_prefab_and_rotation_plan.md](./map_prefab_and_rotation_plan.md) |
-| [#37](https://github.com/CelVision/godts/issues/37) | **[Epic]** 容器 Prefab 化与有限库存多池掉落重构（Loot Prefab · L1~L4 追踪） | `epic`, `enhancement`, `P1-high`, `area:engine`, `area:frontend`, `area:content` | 进行中（L1~L3 已完工待验收） | [container_prefab_and_loot_pool_plan.md](./container_prefab_and_loot_pool_plan.md) |
-| [#38](https://github.com/CelVision/godts/issues/38) | **LootPrefab L1** · `ContainerPrefab` 字典、有限库存多池 Schema、纯函数 `judge_loot.go` 与启动硬校验 | `enhancement`, `P1-high`, `area:engine`, `area:content` | 已完工（待验收关单） | [container_prefab_and_loot_pool_plan.md](./container_prefab_and_loot_pool_plan.md) |
-| [#39](https://github.com/CelVision/godts/issues/39) | **LootPrefab L2** · 4 种 `interactScript`、可选碰撞体与禁区广播休眠解锁/补货 | `enhancement`, `P1-high`, `area:engine` | 已完工（待验收关单） | [container_prefab_and_loot_pool_plan.md](./container_prefab_and_loot_pool_plan.md) |
-| [#40](https://github.com/CelVision/godts/issues/40) | **LootPrefab L3** · 协议 `ChestView` 泛化、`PropDevicePass` 贴图/进度环与动态交互文案 + 占位资产 | `enhancement`, `P1-high`, `area:engine`, `area:frontend`, `area:art-audio` | 已完工（待验收关单） | [container_prefab_and_loot_pool_plan.md](./container_prefab_and_loot_pool_plan.md) |
-| [#41](https://github.com/CelVision/godts/issues/41) | **LootPrefab L4** · 42 套模板无损迁移、核心样板池拆分与衔接 `#35` | `enhancement`, `P1-high`, `area:engine`, `area:content` | 待设计确认后开工 | [container_prefab_and_loot_pool_plan.md](./container_prefab_and_loot_pool_plan.md) |
-| [#42](https://github.com/CelVision/godts/issues/42) | **Physics** · 掩体、水体与斜墙/旋转建筑碰撞体积退化为 AABB 长方形 | `bug`, `P1-high`, `area:engine`, `area:content` | 待开工 | [room_shells.go](../server/internal/config/room_shells.go#L404-L442) |
+| [#37](https://github.com/CelVision/godts/issues/37) | **[Epic]** 容器 Prefab 化与有限库存多池掉落重构（Loot Prefab · L1~L4 追踪） | `epic`, `enhancement`, `P1-high`, `area:engine`, `area:frontend`, `area:content` | 已完成（L1~L4 全量闭环关单） | [container_prefab_and_loot_pool_plan.md](./container_prefab_and_loot_pool_plan.md) |
+| [#38](https://github.com/CelVision/godts/issues/38) | **LootPrefab L1** · `ContainerPrefab` 字典、有限库存多池 Schema、纯函数 `judge_loot.go` 与启动硬校验 | `enhancement`, `P1-high`, `area:engine`, `area:content` | 已完成（已闭环关单） | [container_prefab_and_loot_pool_plan.md](./container_prefab_and_loot_pool_plan.md) |
+| [#39](https://github.com/CelVision/godts/issues/39) | **LootPrefab L2** · 4 种 `interactScript`、可选碰撞体与禁区广播休眠解锁/补货 | `enhancement`, `P1-high`, `area:engine` | 已完成（已闭环关单） | [container_prefab_and_loot_pool_plan.md](./container_prefab_and_loot_pool_plan.md) |
+| [#40](https://github.com/CelVision/godts/issues/40) | **LootPrefab L3** · 协议 `ChestView` 泛化、`PropDevicePass` 贴图/进度环与动态交互文案 + 占位资产 | `enhancement`, `P1-high`, `area:engine`, `area:frontend`, `area:art-audio` | 已完成（已闭环关单） | [container_prefab_and_loot_pool_plan.md](./container_prefab_and_loot_pool_plan.md) |
+| [#41](https://github.com/CelVision/godts/issues/41) | **LootPrefab L4** · 42 套模板无损迁移、核心样板池拆分与衔接 `#35` | `enhancement`, `P1-high`, `area:engine`, `area:content` | 已完成（已闭环关单） | [container_prefab_and_loot_pool_plan.md](./container_prefab_and_loot_pool_plan.md) |
+| [#42](https://github.com/CelVision/godts/issues/42) | **Physics** · 掩体、水体与斜墙/旋转建筑碰撞体积退化为 AABB 长方形 | `bug`, `P1-high`, `area:engine`, `area:content` | 已完成（贴图凸包烘焙与遮光闭环关单） | [room_shells.go](../server/internal/config/room_shells.go#L404-L442) |
 
 ---
 
@@ -141,6 +141,7 @@
 | **Phase 6 ~ 7 武器子类与去泄密** | 21 武器子类分化、斩/殴/空手/枪托挥舞动画、地面像素图标、恢复经典默认 UI、全端英文代号清理 | [phase6_weapon_subclass_design.md](./archive/phase6_weapon_subclass_design.md), [phase7_cleanup_swing_icons_plan.md](./archive/phase7_cleanup_swing_icons_plan.md) |
 | **Phase 8 建筑遮挡、雷达与工坊** | 7 生态室内墙体、服务端 LOS 与 2D 实时墙影、13 张建筑贴图、掉落平摊、AI 防抽搐、圆形战术雷达、`/dev` 四大编辑器 | [phase8_buildings_los_ai_radar_devstudio_retrospective.md](./archive/phase8_buildings_los_ai_radar_devstudio_retrospective.md) |
 | **近期专项（2026-12）** | NPC 台词与遗言播报、`OpeningStoryModal` → 通用多幕 `StoryModal`、六系技能重整与去突兀右键、移除入场 3 补给包、还原旧版资料/129 头衔/89 成就/切糕兑奖系统、**去除预选社团改为局内技能页下拉挂载**、**M1 胜利判定机核心（`end1~end6` & 死斗）**、**完整原版 `end3` 解锁钥匙任务链（`挑战者之印`→三执行官→3 碎片→`游戏解除钥匙`+四条红暮分支）**、**74/89 成就局内自动判定与 Toast/头衔联动** | [player_profile_achievements_titles_plan.md](./archive/player_profile_achievements_titles_plan.md), [victory_judge_and_endings_design.md](./victory_judge_and_endings_design.md) |
+| **`v0.2.0-beta.8` 地图四级 Prefab、贴图碰撞烘焙与掉落池迁入收口（2026-12-24 ~ 12-25）** | 35/35 主图四级 Prefab v2 重装与 10 项语义区域安全加固（`no_player_tp` 等）；`#42` `bake-colliders` 离线烘焙（1,415 实例 / 5,690 凸块 / 576 遮光段 / 275 草丛位图）；`#37~#41` 42 套模板 `lootPools[]` 全量迁移与关键 NPC 固定点刷新（`m00` 红暮、`m32` 四舱 SCP+浮云、`m34` 英灵殿 21 守卫）；休眠容器 `unlockStage` 守卫与 `deploy/build-release.ps1` `legacy/` 隔离门禁 | [map_entity_and_asset_governance.md](./map_entity_and_asset_governance.md), [map_logic_refactor_worklog.md](./map_logic_refactor_worklog.md) |
 
 ---
 
@@ -165,5 +166,8 @@
 | [render_pipeline_prefab_migration_plan.md](./render_pipeline_prefab_migration_plan.md) | **方案 B 战场渲染管线性能优化与 Prefab 化迁移施工案（`#27`~`#31`，已完成关单）** |
 | [map_prefab_and_rotation_plan.md](./map_prefab_and_rotation_plan.md) | **整图 Prefab 模板化与双分支独立轮换重构施工案（`#32`~`#36`）** |
 | [container_prefab_and_loot_pool_plan.md](./container_prefab_and_loot_pool_plan.md) | **容器 Prefab 化与有限库存多池掉落重构规范（`#37`~`#41`，`#35` 前置底座）** |
+| [map_42_design_and_art_manifest.md](./map_42_design_and_art_manifest.md) | **全量 42 套独立地图空间布局、容器/多池设计稿与去重美术素材总清单** |
+| [map_entity_and_asset_governance.md](./map_entity_and_asset_governance.md) | **四级嵌套 Prefab、实体对象化与资产治理长期规范** |
+| [map_logic_refactor_worklog.md](./map_logic_refactor_worklog.md) | **地图逻辑重构阶段工作日志与实机/离线验收记录** |
 
 > 历史已完成阶段文档已归档至 [`docs/archive/`](./archive/)（详见 [docs/README.md](./README.md)）。

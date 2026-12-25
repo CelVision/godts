@@ -51,7 +51,7 @@
 ## 实机阻塞与后续待收口清单（诚实留档）
 
 ### ✅ ExactScenePass 终版 Chrome 实机验收已通过（`index-CucOAATq.js`）
-- 玩家端 `http://127.0.0.1:18080`（管理端 `http://127.0.0.1:19090`，临时库 `scratch/verify_phase1.db`）**保持运行中**，供你直接打开体验。
+- 当时用于实机复验的临时 `http://127.0.0.1:18080`（管理端 `http://127.0.0.1:19090`，临时库 `scratch/verify_phase1.db`）已随 `v0.2.0-beta.8` 收口退役清理，不再保持运行。
 - 复验结果：**0** 控制台错误、**0** 警告、**0/161**（累计含 `m12/m17/m32` 轮次 `0/231`）HTTP ≥400 失败、**0** `/assets/` 或 `/assets/scene_layouts/` 404。
 - 实机亮点：
   - **`m21` 圣Gradius学园**：SE 停机坪角竖向战术绿篱（`prop_m21_academy_tactical_hedge.png`）已精准还原为竖向锐利比例（根因是 PixiJS v8 `width/height` 旋转矩阵反算 + 服务端 `max-age=604800` 缓存，现已双修），零白框、零双墙。
@@ -63,9 +63,9 @@
 - **留档细节（如实披露）**：`/img/f_0.gif` 旧头像文件本身为噪点灰块（非 404）；`m04_solaris.json` 保留前序生成的有效清单（因 `process_and_compose_m04_v2.py` 预览引用已删除的 `water_pond_tile.png`，后续若重跑该脚本需改指向 `m04_colloidal_ocean.png`）。
 
 ### 仍保留在日志中的长尾待办
-1. **其余 `m00..m11, m13..m20` 服务端物理碰撞体精确校准**：视觉层已由 `ExactScenePass` 实现 35/35 与设计稿像素对齐，且 5 处设备交互坐标（`m00_terminal`/`m02_vending`/`m05_cipher`/`m11_ticket`/`m19_pc_term`）已同步；后续可按需逐图核对墙体碰撞盒/掩体是否与原画严丝合缝。
-2. **服务端静态缓存策略优化（可选）**：当前客户端 `loadSceneLayout` 已通过 `{ cache: 'no-cache' }` 规避 7 天缓存；后续也可在 `server/internal/lobby/` 中对 `/assets/scene_layouts/` 单独下发 `Cache-Control: no-cache`。
-3. **35 张 `b0` 模板 `itemSpawns[]` 全量迁移至 `lootPools[]`（`#41` 尾项）**：`server/data/loot_pools_global.json` 已建立并启动校验；待把 `TO` 陷阱与 `nocoal` 逻辑并入 `allocatePoolToZoneLocked` 后，再无损转写 35 张模板 `lootPools[]` 并彻底退役 `isRareChestItem` 猜箱。
+1. **其余 `m00..m11, m13..m20` 服务端物理碰撞体精确校准**：✅ 已闭环（`#42`，`bake-colliders` 覆盖 35/35 主图 1,415 实例 / 5,690 凸块 + 275 草丛位图 + 576 遮光段）。
+2. **服务端静态缓存策略优化（可选）**：✅ 已闭环（`middleware.go` 已对 `scene_layouts/` 与 `room_shells/` 下发 `no-cache`）。
+3. **35 张 `b0` 模板 `itemSpawns[]` 全量迁移至 `lootPools[]`（`#41` 尾项）**：✅ 已闭环（`#37~#41`，`04e07bf` 已完成 34/35 主图迁移与 7 套 `b1` 语义归一）。
 4. **`DevMapEditor.vue` 前端可视化升级（`#35`）**：后端 `/api/dev/templates` 已上线（强类型、原子写盘、校验）；前端仍待切换为按 `templateId` 浏览/摆放 `setpieces[]`、`devices[]` 与 `containers[]`。
 5. **地块级室内判定（Rule #10）、特殊地标与 7 套里分支（`b1`）DLC**：基于 `floor_*` 地块的动态 `weatherExposure`、索拉利斯太空车/神社赛钱箱/怪潮警报器、以及 7 套 `b1` DLC 制作。
 6. **API 文档同步**：已完成——已补登 `/api/dev/templates` 与 `/api/dev/templates/{templateId}` 至 [dts2d_api_catalog.md](./dts2d_api_catalog.md)。
@@ -162,3 +162,6 @@
 - M21 旧出生点 (54.42, 36.13) 位于自动炮塔触发半径内。出生和传送候选现在主动避开固定伤害装置，M00 休眠炮塔例外。捕兽夹补帧测试单独固定随机序列，快速模式开箱测试会排除上锁与未到阶段的容器，未改命中率或解锁时机。
 - 验收覆盖 35 张主图，104 扇门全开，每图按 0.125 米间距、0.45 米角色半径采样。环面八邻域检查 18,144,000 个站位，未发现孤立可站点。184/184 件静态容器在主区有满足视线和距离的交互点。四邻域复核亦为 184/184，8 个采样点仅通过对角接入。静态网格不模拟多人、技能和动态刷新。北口 (45, 7) 对照采用客户端画布投影，另测石后、闭门和独立岩群。
 - 复测命令为 `go run -C server ./cmd/bake-colliders -all -check`、`go test -C server ./internal/engine -run 'TestMapShorelines|TestMapFootprintWitnesses|TestMapContainerApproaches|TestTerminusRockShadows|TestArrivalHazardRange'`、`node --test client/tests/fogShadows.test.mjs client/tests/sceneFootprints.test.mjs` 和 `powershell -ExecutionPolicy Bypass -File .\scripts\verify.ps1`。全量门禁通过。客户端构建保留分包体积提示。
+- **2026-12-25（`v0.2.0-beta.8` 收口发布）**：
+  - 汇总自 `aa969f0` 以来的全部交付：35/35 主图四级 Prefab v2 重装与 10 项语义区域安全加固（`59cf5ae`、`eb31f0b`）、休眠容器 `unlockStage` 守卫与溢出防占位箱修复及 `m02` 荣誉柜归位（`0f71a52`）、全图贴图碰撞烘焙/连续遮光/草丛位图与多图岸线通道复核（`5c72ca7`，关闭 `#42`）、`lootPools[]` 全量迁移与关键 NPC 固定点刷新（`04e07bf`，关闭 `#38~#41` 及 Epic `#37`）。
+  - 同步收口 [ROADMAP_AND_BACKLOG.md](./ROADMAP_AND_BACKLOG.md) 与本工作日志，升级版本号至 `v0.2.0-beta.8`，清理 `scratch/` 与 `server/dts2d-preview-8081.db*` 临时文件，发布 `v0.2.0-beta.8` 分支/标签并合入 `main` 后打包部署至正式服。

@@ -415,7 +415,7 @@ func (w *SimWorld) allocatePoolToZoneLocked(z *MapZone, lp config.LootPoolDef, o
 	if z == nil {
 		return
 	}
-	deck := ExpandPoolDeck(lp.Entries, w.gd.TemplatesByTag, w.rng)
+	deck := ExpandPoolDeckWithOptions(lp.Entries, w.gd.TemplatesByTag, w.rng, !lp.PreserveOrder)
 	if len(deck) == 0 {
 		return
 	}
@@ -470,6 +470,25 @@ func (w *SimWorld) allocatePoolToZoneLocked(z *MapZone, lp config.LootPoolDef, o
 	for i, items := range ovAlloc {
 		for _, it := range items {
 			addStackedChestItem(overflows[i], it)
+		}
+	}
+	if len(groundOv) > 0 && len(primaries) > 0 {
+		hasAuthored := false
+		for _, ch := range primaries {
+			if ch != nil && ch.ContainerID != "" && ch.ContainerID != "chest_rare" && ch.ContainerID != "chest_supply" {
+				hasAuthored = true
+				break
+			}
+		}
+		if hasAuthored {
+			for i, it := range groundOv {
+				target := primaries[i%len(primaries)]
+				addStackedChestItem(target, it)
+				if len(target.Items) > target.Capacity {
+					target.Capacity = len(target.Items)
+				}
+			}
+			groundOv = nil
 		}
 	}
 	for _, it := range groundOv {

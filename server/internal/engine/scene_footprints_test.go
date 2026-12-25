@@ -43,6 +43,9 @@ func TestSceneFurnitureLootAtEdge(t *testing.T) {
 	if s.NearChestID != ch.ID || len(s.Chests) != 1 || s.Chests[0].VisualW != ch.VisualW || s.Chests[0].ColliderW != ch.Collider.W {
 		t.Fatalf("missing furniture prompt or geometry %+v", s.Chests)
 	}
+	if d := s.Chests[0].ReachDistanceM; d == nil || math.Abs(*d-1.5) > 1e-6 {
+		t.Fatalf("wrong distance at furniture edge: %v", d)
+	}
 	w.Interact(id)
 	if a.ChannelChestID != ch.ID {
 		t.Fatal("search did not start at edge")
@@ -65,6 +68,80 @@ func TestSceneFurnitureLootAtEdge(t *testing.T) {
 	w.LootChestItem(id, ch.ID, 0, 0)
 	if len(ch.Items) != 0 {
 		t.Fatal("cannot take item from opposite end")
+	}
+}
+
+func TestSceneFurnitureUnlockInPlace(t *testing.T) {
+	w := NewSimWorldWithMode(loadInternalTestData(t), 1234, "standard")
+	id := w.AddPlayer("locked", "搜查员", 1)
+	a := w.actors[id]
+	z := w.zones[a.MapID]
+	z.Obstacles, z.Doors, z.Devices = nil, nil, nil
+	ch := w.newChestFromPrefabLocked("m12_seaside_bar_rack", "", 45, 45, nil)
+	ch.Items = []config.ItemSpec{{Name: "伤药", Kind: "HH", Effect: 120, Stack: 1}}
+	ch.InteractScript, ch.Locked, ch.UnlockKey = "locked_key", true, "密钥卡"
+	z.Chests = []*Chest{ch}
+	z.RebuildStaticCaches()
+	a.X, a.Y, a.SP = ch.X+ch.Collider.W/2+1.5, ch.Y, 100
+	if a.X-ch.X <= ChestOpenRadius {
+		t.Fatal("test requires center out of range")
+	}
+	w.Interact(id)
+	s, _, _ := w.BuildSnapshotFor(1, id)
+	if s.NearChestID != ch.ID || len(s.Chests) != 1 || !s.Chests[0].Locked || len(s.Chests[0].Items) != 0 {
+		t.Fatal("keyless interaction exposed locked items")
+	}
+	a.Inventory[2] = config.ItemSpec{Name: ch.UnlockKey, Kind: "Y", Effect: 1, Stack: 1}
+	w.Interact(id)
+	s, _, _ = w.BuildSnapshotFor(2, id)
+	if len(s.Chests) != 1 || !s.Chests[0].Opened || s.Chests[0].Locked || len(s.Chests[0].Items) != 1 || s.Chests[0].Items[0].Slot != 0 {
+		t.Fatalf("first snapshot after unlock: %+v", s.Chests)
+	}
+	z.Obstacles = []config.RectObstacle{{Kind: "wall", X: a.X - .8, Y: 42, W: .2, H: 6}}
+	z.RebuildStaticCaches()
+	s, _, _ = w.BuildSnapshotFor(3, id)
+	if len(s.Chests) != 0 || s.NearChestID != 0 {
+		t.Fatal("wall did not hide container")
+	}
+	z.Obstacles = nil
+	z.RebuildStaticCaches()
+	a.X += 1.2
+	s, _, _ = w.BuildSnapshotFor(4, id)
+	if len(s.Chests) != 1 || s.Chests[0].ReachDistanceM != nil || len(s.Chests[0].Items) != 0 || s.NearChestID != 0 {
+		t.Fatal("out-of-reach container still shows loot")
+	}
+}
+
+func TestSceneInteractTarget(t *testing.T) {
+	w := NewSimWorldWithMode(loadInternalTestData(t), 44, "standard")
+	id := w.AddPlayer("interaction", "搜查员", 1)
+	a := w.actors[id]
+	a.X, a.Y = 45, 45
+	z := w.zones[a.MapID]
+	open := &Chest{ID: 1, X: 45, Y: 45, Opened: true, Items: []config.ItemSpec{{Name: "伤药", Kind: "HH", Stack: 1}}}
+	closed := &Chest{ID: 2, X: 45, Y: 47, InteractScript: "instant_free"}
+	z.Obstacles, z.Chests = nil, []*Chest{open, closed}
+	door := &DoorRuntime{ID: "door", DeviceKind: "door_blast", X: 46.5, Y: 44.5, W: 1, H: 1}
+	dev := &DeviceRuntime{ID: "button", DeviceKind: "landmark_button", X: 42.5, Y: 44.5, W: 1, H: 1}
+	z.Doors, z.Devices = []*DoorRuntime{door}, []*DeviceRuntime{dev}
+	z.RebuildStaticCaches()
+	s, _, _ := w.BuildSnapshotFor(1, id)
+	if s.NearDoorID != door.ID || s.NearDeviceID != "" || s.NearChestID != closed.ID || s.Chests[0].ReachDistanceM == nil || *s.Chests[0].ReachDistanceM != 0 {
+		t.Fatal("equal distance should favor door, and unopened chest should be selected before loot")
+	}
+	w.Interact(id)
+	if !door.Open || closed.Opened {
+		t.Fatal("prompt and F target disagree")
+	}
+	dev.X++
+	s, _, _ = w.BuildSnapshotFor(2, id)
+	if s.NearDeviceID != dev.ID || s.NearDoorID != "" {
+		t.Fatal("nearer device should be the only door/device prompt")
+	}
+	z.Doors, z.Devices = nil, nil
+	w.Interact(id)
+	if !closed.Opened || len(open.Items) != 1 {
+		t.Fatal("unopened container should take priority over loot")
 	}
 }
 

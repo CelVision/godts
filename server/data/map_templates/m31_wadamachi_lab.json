@@ -13,48 +13,46 @@
   "weatherExposure": 0.22,
   "baseFloor": {
     "asset": "/assets/terrains/m31_institute_lawn_paving.png",
-    "tileMeters": 15,
-    "isFullMap": false
+    "tileMeters": 15
   },
   "buildings": [
     {
       "id": "bld_hall",
       "buildingId": "bld.m31.north_hall",
       "x": 13.4,
-      "y": 6.5,
-      "rotDeg": 0
+      "y": 6.5
     }
   ],
   "outdoorEntities": [
     {
       "id": "walk_ns",
       "atomId": "tile.m31.walk_ns",
-      "x": 45.0,
-      "y": 45.0
+      "x": 45,
+      "y": 45
     },
     {
       "id": "walk_ew",
       "atomId": "tile.m31.walk_ew",
-      "x": 45.0,
-      "y": 45.0
+      "x": 45,
+      "y": 45
     },
     {
       "id": "courtyard",
       "atomId": "tile.m31.courtyard",
-      "x": 45.0,
+      "x": 45,
       "y": 45.8
     },
     {
       "id": "hall_wood",
       "atomId": "tile.m31.hall_wood",
-      "x": 45.0,
+      "x": 45,
       "y": 15.65
     },
     {
       "id": "mosaic",
       "atomId": "tile.m31.taiko_mosaic",
-      "x": 45.0,
-      "y": 45.0
+      "x": 45,
+      "y": 45
     },
     {
       "id": "rift",
@@ -71,44 +69,44 @@
     {
       "id": "master_tk",
       "atomId": "tile.m31.master_taiko",
-      "x": 45.0,
+      "x": 45,
       "y": 14.5
     },
     {
       "id": "tk_nw",
       "atomId": "prop.m31.practice_taiko",
-      "x": 30.0,
-      "y": 36.0
+      "x": 30,
+      "y": 36
     },
     {
       "id": "tk_ne",
       "atomId": "prop.m31.practice_taiko",
-      "x": 60.0,
-      "y": 36.0
+      "x": 60,
+      "y": 36
     },
     {
       "id": "tk_sw",
       "atomId": "prop.m31.practice_taiko",
-      "x": 30.0,
-      "y": 54.0
+      "x": 30,
+      "y": 54
     },
     {
       "id": "tk_se",
       "atomId": "prop.m31.practice_taiko",
-      "x": 60.0,
-      "y": 54.0
+      "x": 60,
+      "y": 54
     },
     {
       "id": "br_w1",
       "atomId": "prop.m31.bachi_rack",
       "x": 20.5,
-      "y": 20.0
+      "y": 20
     },
     {
       "id": "br_e1",
       "atomId": "prop.m31.bachi_rack",
       "x": 69.5,
-      "y": 20.0
+      "y": 20
     },
     {
       "id": "br_cw",
@@ -126,13 +124,13 @@
       "id": "br_sw",
       "atomId": "prop.m31.bachi_rack",
       "x": 31.5,
-      "y": 66.0
+      "y": 66
     },
     {
       "id": "br_se",
       "atomId": "prop.m31.bachi_rack",
       "x": 58.5,
-      "y": 66.0
+      "y": 66
     },
     {
       "id": "curt_w",
@@ -150,36 +148,36 @@
       "id": "hg_wn",
       "atomId": "prop.m31.hedge_v",
       "x": 11.4,
-      "y": 33.0
+      "y": 33
     },
     {
       "id": "hg_en",
       "atomId": "prop.m31.hedge_v",
       "x": 78.6,
-      "y": 33.0
+      "y": 33
     },
     {
       "id": "hg_ws",
       "atomId": "prop.m31.hedge_v",
       "x": 11.4,
-      "y": 57.0
+      "y": 57
     },
     {
       "id": "hg_es",
       "atomId": "prop.m31.hedge_v",
       "x": 78.6,
-      "y": 57.0
+      "y": 57
     },
     {
       "id": "hg_sn",
       "atomId": "prop.m31.hedge_h",
-      "x": 22.0,
+      "x": 22,
       "y": 26.8
     },
     {
       "id": "hg_se",
       "atomId": "prop.m31.hedge_h",
-      "x": 68.0,
+      "x": 68,
       "y": 26.8
     },
     {
@@ -205,27 +203,27 @@
       "id": "tr_3",
       "atomId": "prop.m31.tree",
       "x": 7.2,
-      "y": 79.0,
+      "y": 79,
       "rotDeg": -18
     },
     {
       "id": "tr_4",
       "atomId": "prop.m31.tree",
       "x": 82.8,
-      "y": 79.0,
+      "y": 79,
       "rotDeg": 32
     },
     {
       "id": "tr_5",
       "atomId": "prop.m31.tree",
-      "x": 31.0,
+      "x": 31,
       "y": 81.5,
       "rotDeg": 14
     },
     {
       "id": "tr_6",
       "atomId": "prop.m31.tree",
-      "x": 59.0,
+      "x": 59,
       "y": 81.5,
       "rotDeg": -22
     }
@@ -234,9 +232,9 @@
     {
       "id": "tp_plaza_safe",
       "shape": "circle",
-      "cx": 45.0,
-      "cy": 45.0,
-      "r": 8.0,
+      "cx": 45,
+      "cy": 45,
+      "r": 8,
       "tags": [
         "player_tp_safe",
         "no_trap_spawn"
@@ -289,18 +287,14 @@
         "x": 69.3,
         "y": 33.8
       }
-    ],
-    "obstacles": [],
-    "bushes": [],
-    "scenery": []
+    ]
   },
-  "devices": [],
   "containers": [
     {
       "instanceId": "m31_ctr_1",
       "containerId": "m31_kuroto_bachi_cabinet",
-      "x": 22.0,
-      "y": 16.0,
+      "x": 22,
+      "y": 16,
       "capacityOverride": 4,
       "unlockStage": 1
     },
@@ -315,8 +309,8 @@
     {
       "instanceId": "m31_ctr_3",
       "containerId": "m31_normal_bachi_rack",
-      "x": 67.0,
-      "y": 16.0,
+      "x": 67,
+      "y": 16,
       "capacityOverride": 4
     },
     {
@@ -328,31 +322,90 @@
       "unlockStage": 2
     }
   ],
-  "itemSpawns": [
+  "lootPools": [
     {
-      "areaStage": 0,
-      "count": 7,
-      "spawnTier": "ground",
-      "item": {
-        "templateId": "wep_wp_3de226f6"
-      }
+      "poolId": "maploot.m31_wadamachi_lab.stage0.small_chest",
+      "scope": "exclusive",
+      "tags": [
+        "m31"
+      ],
+      "stage": 0,
+      "refreshMode": "initial",
+      "preserveOrder": true,
+      "entries": [
+        {
+          "item": {
+            "weaponClass": "wp_club",
+            "templateId": "wep_wp_3de226f6",
+            "originName": "普通的太鼓棍棒",
+            "itemId": "wep_wp_3de226f6",
+            "name": "普通的太鼓棍棒",
+            "kind": "WP",
+            "effect": 60,
+            "stack": 35,
+            "maxStack": 35
+          },
+          "count": 7
+        }
+      ]
     },
     {
-      "areaStage": 1,
-      "count": 7,
-      "spawnTier": "ground",
-      "item": {
-        "templateId": "wep_wp_362f1081"
-      }
+      "poolId": "maploot.m31_wadamachi_lab.stage1.large_chest",
+      "scope": "exclusive",
+      "tags": [
+        "m31"
+      ],
+      "stage": 1,
+      "refreshMode": "restock",
+      "preserveOrder": true,
+      "entries": [
+        {
+          "item": {
+            "weaponClass": "wp_brick",
+            "templateId": "wep_wp_362f1081",
+            "originName": "玄人的太鼓棍棒",
+            "itemId": "wep_wp_362f1081",
+            "name": "玄人的太鼓棍棒",
+            "kind": "WP",
+            "effect": 140,
+            "stack": 70,
+            "maxStack": 70,
+            "flags": [
+              "N"
+            ]
+          },
+          "count": 7
+        }
+      ]
     },
     {
-      "areaStage": 2,
-      "count": 2,
-      "spawnTier": "ground",
-      "item": {
-        "templateId": "wep_wp_7242bd82"
-      }
+      "poolId": "maploot.m31_wadamachi_lab.stage2.large_chest",
+      "scope": "exclusive",
+      "tags": [
+        "m31"
+      ],
+      "stage": 2,
+      "refreshMode": "restock",
+      "preserveOrder": true,
+      "entries": [
+        {
+          "item": {
+            "weaponClass": "wp_club",
+            "templateId": "wep_wp_7242bd82",
+            "originName": "达人的太鼓棍棒",
+            "itemId": "wep_wp_7242bd82",
+            "name": "达人的太鼓棍棒",
+            "kind": "WP",
+            "effect": 765,
+            "stack": 765,
+            "maxStack": 765,
+            "flags": [
+              "N"
+            ]
+          },
+          "count": 2
+        }
+      ]
     }
-  ],
-  "npcSpawns": {}
+  ]
 }

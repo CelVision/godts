@@ -22,30 +22,27 @@
     {
       "id": "bld_nw_class",
       "buildingId": "bld.m02.nw_classroom",
-      "x": 5.0,
-      "y": 5.0,
-      "rotDeg": 0
+      "x": 5,
+      "y": 5
     },
     {
       "id": "bld_ne_shed",
       "buildingId": "bld.m02.ne_shed",
-      "x": 68.0,
-      "y": 10.0,
-      "rotDeg": 0
+      "x": 68,
+      "y": 10
     },
     {
       "id": "bld_sw_club",
       "buildingId": "bld.m02.sw_clubroom",
-      "x": 5.0,
-      "y": 68.0,
-      "rotDeg": 0
+      "x": 5,
+      "y": 68
     }
   ],
   "outdoorEntities": [
     {
       "id": "fl_nw_top",
       "atomId": "tile.m02.class_wood_top",
-      "x": 18.0,
+      "x": 18,
       "y": 10.6
     },
     {
@@ -57,8 +54,8 @@
     {
       "id": "fl_sw_club",
       "atomId": "tile.m02.club_wood",
-      "x": 14.0,
-      "y": 76.0
+      "x": 14,
+      "y": 76
     },
     {
       "id": "fl_ne_shed",
@@ -69,7 +66,7 @@
     {
       "id": "vend_vis",
       "atomId": "device.m02.vending",
-      "x": 34.0,
+      "x": 34,
       "y": 10.2
     },
     {
@@ -82,8 +79,8 @@
     {
       "id": "bleach_1",
       "atomId": "prop.m02.bleacher",
-      "x": 62.0,
-      "y": 14.0,
+      "x": 62,
+      "y": 14,
       "rotDeg": 45
     },
     {
@@ -96,76 +93,76 @@
     {
       "id": "fence_s",
       "atomId": "prop.m02.fence",
-      "x": 45.0,
+      "x": 45,
       "y": 73.5
     },
     {
       "id": "fence_sw",
       "atomId": "prop.m02.fence",
       "x": 27.5,
-      "y": 62.0,
+      "y": 62,
       "rotDeg": 45
     },
     {
       "id": "fence_se",
       "atomId": "prop.m02.fence",
       "x": 62.5,
-      "y": 62.0,
+      "y": 62,
       "rotDeg": -45
     },
     {
       "id": "hedge_ne",
       "atomId": "prop.m02.hedge",
       "x": 61.5,
-      "y": 8.0
+      "y": 8
     },
     {
       "id": "hedge_se",
       "atomId": "prop.m02.hedge",
       "x": 81.5,
-      "y": 36.0,
+      "y": 36,
       "rotDeg": 90
     },
     {
       "id": "tree_1",
       "atomId": "prop.m02.tree_v1",
-      "x": 84.0,
-      "y": 6.0
+      "x": 84,
+      "y": 6
     },
     {
       "id": "tree_2",
       "atomId": "prop.m02.tree_v2",
       "x": 84.5,
-      "y": 54.0
+      "y": 54
     },
     {
       "id": "tree_3",
       "atomId": "prop.m02.tree_v3",
-      "x": 84.0,
-      "y": 82.0
+      "x": 84,
+      "y": 82
     },
     {
       "id": "tree_4",
       "atomId": "prop.m02.tree_v1",
-      "x": 6.0,
-      "y": 34.0
+      "x": 6,
+      "y": 34
     },
     {
       "id": "tree_5",
       "atomId": "prop.m02.tree_v2",
       "x": 5.5,
-      "y": 56.0
+      "y": 56
     },
     {
       "id": "tree_6",
       "atomId": "prop.m02.tree_v3",
-      "x": 38.0,
+      "x": 38,
       "y": 4.5
     },
     {
       "id": "tree_7",
       "atomId": "prop.m02.tree_v2",
-      "x": 54.0,
+      "x": 54,
       "y": 4.5
     }
   ],
@@ -173,9 +170,9 @@
     {
       "id": "tp_diamond_safe",
       "shape": "circle",
-      "cx": 45.0,
-      "cy": 45.0,
-      "r": 12.0,
+      "cx": 45,
+      "cy": 45,
+      "r": 12,
       "tags": [
         "player_tp_safe",
         "no_trap_spawn"
@@ -199,21 +196,18 @@
         "y": 15.5
       },
       {
-        "x": 13.0,
+        "x": 13,
         "y": 10.5
       },
       {
         "x": 12.5,
-        "y": 76.0
+        "y": 76
       },
       {
         "x": 17.5,
         "y": 76.5
       }
-    ],
-    "obstacles": [],
-    "bushes": [],
-    "scenery": []
+    ]
   },
   "devices": [
     {
@@ -221,7 +215,7 @@
       "deviceKind": "landmark_m02_vending_machine",
       "prefabId": "landmark.m02.vending_machine",
       "x": 32.4,
-      "y": 9.0,
+      "y": 9,
       "w": 3.2,
       "h": 2.4,
       "interactRadiusM": 3.2
@@ -238,7 +232,7 @@
     {
       "instanceId": "m02_ctr_2",
       "containerId": "m02_card_desk",
-      "x": 13.0,
+      "x": 13,
       "y": 10.5,
       "capacityOverride": 5
     },
@@ -246,7 +240,7 @@
       "instanceId": "m02_ctr_3",
       "containerId": "m02_school_locker",
       "x": 12.5,
-      "y": 76.0,
+      "y": 76,
       "capacityOverride": 5
     },
     {
@@ -258,199 +252,633 @@
       "unlockStage": 2
     }
   ],
+  "lootPools": [
+    {
+      "poolId": "maploot.m02_rf_school.stage0.large_chest",
+      "scope": "exclusive",
+      "tags": [
+        "m02"
+      ],
+      "stage": 0,
+      "refreshMode": "initial",
+      "preserveOrder": true,
+      "entries": [
+        {
+          "item": {
+            "weaponClass": "wg_semi",
+            "templateId": "wep_wg_357_magnum_a9f7fab5",
+            "originName": ".357 Magnum",
+            "itemId": "wep_wg_357_magnum_a9f7fab5",
+            "name": ".357 Magnum",
+            "kind": "WG",
+            "effect": 56,
+            "stack": 6,
+            "maxStack": 6,
+            "flags": [
+              "d"
+            ]
+          },
+          "count": 2
+        },
+        {
+          "item": {
+            "weaponClass": "wg_semi",
+            "templateId": "wep_wg_50_magnum_bbc50f59",
+            "originName": ".50 Magnum",
+            "itemId": "wep_wg_50_magnum_bbc50f59",
+            "name": ".50 Magnum",
+            "kind": "WG",
+            "effect": 80,
+            "stack": 6,
+            "maxStack": 6,
+            "flags": [
+              "c",
+              "d"
+            ]
+          },
+          "count": 2
+        },
+        {
+          "item": {
+            "weaponClass": "wg_semi",
+            "templateId": "wep_wg_d7e7d5d5",
+            "originName": "★沙漠之鹰★",
+            "itemId": "wep_wg_d7e7d5d5",
+            "name": "★沙漠之鹰★",
+            "kind": "WG",
+            "effect": 98,
+            "stack": 6,
+            "maxStack": 6,
+            "flags": [
+              "d"
+            ]
+          },
+          "count": 2
+        },
+        {
+          "item": {
+            "weaponClass": "wg_semi",
+            "templateId": "wep_wg_92f_16bb1a61",
+            "originName": "贝雷塔92F手枪",
+            "itemId": "wep_wg_92f_16bb1a61",
+            "name": "贝雷塔92F手枪",
+            "kind": "WG",
+            "effect": 46,
+            "stack": 6,
+            "maxStack": 6
+          },
+          "count": 2
+        },
+        {
+          "item": {
+            "weaponClass": "wg_shotgun",
+            "templateId": "wep_wg_3bf64fac",
+            "originName": "霰弹枪",
+            "itemId": "wep_wg_3bf64fac",
+            "name": "霰弹枪",
+            "kind": "WG",
+            "effect": 120,
+            "stack": 4,
+            "maxStack": 4,
+            "flags": [
+              "d",
+              "o"
+            ]
+          },
+          "count": 2
+        },
+        {
+          "item": {
+            "weaponClass": "wg_cannon",
+            "templateId": "wep_wg_rpg_7_3977dc7c",
+            "originName": "★RPG-7★",
+            "itemId": "wep_wg_rpg_7_3977dc7c",
+            "name": "★RPG-7★",
+            "kind": "WG",
+            "effect": 240,
+            "stack": 1,
+            "maxStack": 1,
+            "flags": [
+              "d",
+              "o"
+            ]
+          },
+          "count": 3
+        },
+        {
+          "item": {
+            "weaponClass": "wg_burst",
+            "templateId": "wep_wg_m_134_minigun_c5efa86a",
+            "originName": "★M-134 Minigun★",
+            "itemId": "wep_wg_m_134_minigun_c5efa86a",
+            "name": "★M-134 Minigun★",
+            "kind": "WG",
+            "effect": 138,
+            "stack": -1,
+            "maxStack": -1,
+            "flags": [
+              "r"
+            ]
+          },
+          "count": 1
+        },
+        {
+          "item": {
+            "weaponClass": "wc_lob",
+            "templateId": "wep_wc_3b8eefa4",
+            "originName": "雷神喵喵球",
+            "itemId": "wep_wc_3b8eefa4",
+            "name": "雷神喵喵球",
+            "kind": "WC",
+            "effect": 280,
+            "stack": 5,
+            "maxStack": 5,
+            "flags": [
+              "c"
+            ]
+          },
+          "count": 5
+        },
+        {
+          "item": {
+            "weaponClass": "wp_heavy_club",
+            "templateId": "wep_wp_62e59e05",
+            "originName": "轻质球棒",
+            "itemId": "wep_wp_62e59e05",
+            "name": "轻质球棒",
+            "kind": "WP",
+            "effect": 22,
+            "stack": 8,
+            "maxStack": 8
+          },
+          "count": 2
+        },
+        {
+          "item": {
+            "weaponClass": "wd_mine",
+            "templateId": "wep_wd_52198abf",
+            "originName": "塑料瓶火箭",
+            "itemId": "wep_wd_52198abf",
+            "name": "塑料瓶火箭",
+            "kind": "WD",
+            "effect": 132,
+            "stack": 20,
+            "maxStack": 20,
+            "flags": [
+              "d"
+            ]
+          },
+          "count": 3
+        },
+        {
+          "item": {
+            "weaponClass": "wd_mine",
+            "templateId": "wep_wd_ddf6012d",
+            "originName": "☆礼花弹☆",
+            "itemId": "wep_wd_ddf6012d",
+            "name": "☆礼花弹☆",
+            "kind": "WD",
+            "effect": 150,
+            "stack": 5,
+            "maxStack": 5,
+            "flags": [
+              "d"
+            ]
+          },
+          "count": 3
+        }
+      ]
+    },
+    {
+      "poolId": "maploot.m02_rf_school.stage0.small_chest",
+      "scope": "exclusive",
+      "tags": [
+        "m02"
+      ],
+      "stage": 0,
+      "refreshMode": "initial",
+      "preserveOrder": true,
+      "entries": [
+        {
+          "item": {
+            "weaponClass": "wc_flat",
+            "templateId": "wep_wc_ef0448dc",
+            "originName": "棒球",
+            "itemId": "wep_wc_ef0448dc",
+            "name": "棒球",
+            "kind": "WC",
+            "effect": 12,
+            "stack": 15,
+            "maxStack": 15
+          },
+          "count": 7
+        },
+        {
+          "item": {
+            "weaponClass": "wc_flat",
+            "templateId": "wep_wc_ef0448dc",
+            "originName": "棒球",
+            "itemId": "wep_wc_ef0448dc",
+            "name": "棒球",
+            "kind": "WC",
+            "effect": 12,
+            "stack": 15,
+            "maxStack": 15
+          },
+          "count": 3
+        },
+        {
+          "item": {
+            "weaponClass": "wc_flat",
+            "templateId": "wep_wc_1c8eee18",
+            "originName": "罐子",
+            "itemId": "wep_wc_1c8eee18",
+            "name": "罐子",
+            "kind": "WC",
+            "effect": 5,
+            "stack": 10,
+            "maxStack": 10
+          },
+          "count": 5
+        },
+        {
+          "item": {
+            "templateId": "arm_da_83e4a064",
+            "originName": "棒球手套",
+            "itemId": "arm_da_83e4a064",
+            "name": "棒球手套",
+            "kind": "DA",
+            "effect": 30,
+            "stack": 30,
+            "maxStack": 30,
+            "flags": [
+              "C"
+            ]
+          },
+          "count": 5
+        },
+        {
+          "item": {
+            "templateId": "amm_gb_827ba73e",
+            "originName": "手枪子弹",
+            "itemId": "amm_gb_827ba73e",
+            "name": "手枪子弹",
+            "kind": "GB",
+            "effect": 1,
+            "stack": 12,
+            "maxStack": 12
+          },
+          "count": 1
+        },
+        {
+          "item": {
+            "templateId": "amm_gbr_36eadc73",
+            "originName": "机枪子弹",
+            "itemId": "amm_gbr_36eadc73",
+            "name": "机枪子弹",
+            "kind": "GBr",
+            "effect": 1,
+            "stack": 20,
+            "maxStack": 20
+          },
+          "count": 1
+        },
+        {
+          "item": {
+            "templateId": "trp_tn_a67f4ff3",
+            "originName": "地雷",
+            "itemId": "trp_tn_a67f4ff3",
+            "name": "地雷",
+            "kind": "TN",
+            "effect": 300,
+            "stack": 1,
+            "maxStack": 1
+          },
+          "count": 1
+        },
+        {
+          "item": {
+            "templateId": "trp_tn_a67f4ff3",
+            "originName": "地雷",
+            "itemId": "trp_tn_a67f4ff3",
+            "name": "地雷",
+            "kind": "TN",
+            "effect": 300,
+            "stack": 1,
+            "maxStack": 1
+          },
+          "count": 1
+        },
+        {
+          "item": {
+            "weaponClass": "wc_flat",
+            "templateId": "wep_wc_5e6d3bf1",
+            "originName": "「电子龙」-仮",
+            "itemId": "wep_wc_5e6d3bf1",
+            "name": "「电子龙」-仮",
+            "kind": "WC",
+            "effect": 50,
+            "stack": 20,
+            "maxStack": 20
+          },
+          "count": 20
+        },
+        {
+          "item": {
+            "weaponClass": "wc_flat",
+            "templateId": "wep_wc02_d_2_a9b51e1f",
+            "originName": "卡片汽车 D ★2",
+            "itemId": "wep_wc02_d_2_a9b51e1f",
+            "name": "卡片汽车 D ★2",
+            "kind": "WC02",
+            "effect": 1,
+            "stack": 2,
+            "maxStack": 2,
+            "flags": [
+              "b",
+              "j"
+            ]
+          },
+          "count": 10
+        },
+        {
+          "item": {
+            "weaponClass": "wc_flat",
+            "templateId": "wep_wc03_3_35b277e9",
+            "originName": "水灵使-艾莉娅 ★3",
+            "itemId": "wep_wc03_3_35b277e9",
+            "name": "水灵使-艾莉娅 ★3",
+            "kind": "WC03",
+            "effect": 40,
+            "stack": 40,
+            "maxStack": 40,
+            "flags": [
+              "i",
+              "j"
+            ]
+          },
+          "count": 5
+        },
+        {
+          "item": {
+            "weaponClass": "wc_flat",
+            "templateId": "wep_wc03_3_c0a83125",
+            "originName": "火灵使-希塔 ★3",
+            "itemId": "wep_wc03_3_c0a83125",
+            "name": "火灵使-希塔 ★3",
+            "kind": "WC03",
+            "effect": 60,
+            "stack": 40,
+            "maxStack": 40,
+            "flags": [
+              "u",
+              "j"
+            ]
+          },
+          "count": 5
+        },
+        {
+          "item": {
+            "weaponClass": "wc_flat",
+            "templateId": "wep_wc03_3_a1f55188",
+            "originName": "风灵使-薇茵 ★3",
+            "itemId": "wep_wc03_3_a1f55188",
+            "name": "风灵使-薇茵 ★3",
+            "kind": "WC03",
+            "effect": 60,
+            "stack": 40,
+            "maxStack": 40,
+            "flags": [
+              "c",
+              "j"
+            ]
+          },
+          "count": 5
+        },
+        {
+          "item": {
+            "weaponClass": "wc_flat",
+            "templateId": "wep_wc03_3_941f393b",
+            "originName": "暗灵使-达克 ★3",
+            "itemId": "wep_wc03_3_941f393b",
+            "name": "暗灵使-达克 ★3",
+            "kind": "WC03",
+            "effect": 60,
+            "stack": 40,
+            "maxStack": 40,
+            "flags": [
+              "p",
+              "j"
+            ]
+          },
+          "count": 5
+        },
+        {
+          "item": {
+            "weaponClass": "wc_flat",
+            "templateId": "wep_wc03_3_d580eaec",
+            "originName": "地灵使-奥丝 ★3",
+            "itemId": "wep_wc03_3_d580eaec",
+            "name": "地灵使-奥丝 ★3",
+            "kind": "WC03",
+            "effect": 60,
+            "stack": 40,
+            "maxStack": 40,
+            "flags": [
+              "w",
+              "j"
+            ]
+          },
+          "count": 5
+        },
+        {
+          "item": {
+            "weaponClass": "wc_flat",
+            "templateId": "wep_wc03_3_b79b9e0c",
+            "originName": "光灵使-莱娜 ★3",
+            "itemId": "wep_wc03_3_b79b9e0c",
+            "name": "光灵使-莱娜 ★3",
+            "kind": "WC03",
+            "effect": 60,
+            "stack": 40,
+            "maxStack": 40,
+            "flags": [
+              "e",
+              "j"
+            ]
+          },
+          "count": 5
+        },
+        {
+          "item": {
+            "weaponClass": "wc_flat",
+            "templateId": "wep_wc03_3_6d5ffb50",
+            "originName": "盟军 次时代鸟人 ★3",
+            "itemId": "wep_wc03_3_6d5ffb50",
+            "name": "盟军 次时代鸟人 ★3",
+            "kind": "WC03",
+            "effect": 100,
+            "stack": 20,
+            "maxStack": 20,
+            "flags": [
+              "w",
+              "s"
+            ]
+          },
+          "count": 7
+        },
+        {
+          "item": {
+            "weaponClass": "wc_flat",
+            "templateId": "wep_wc01_1_b8618db6",
+            "originName": "救世龙 ★1",
+            "itemId": "wep_wc01_1_b8618db6",
+            "name": "救世龙 ★1",
+            "kind": "WC01",
+            "effect": 100,
+            "stack": 50,
+            "maxStack": 50,
+            "flags": [
+              "M",
+              "s"
+            ]
+          },
+          "count": 7
+        }
+      ]
+    },
+    {
+      "poolId": "maploot.m02_rf_school.stage1.large_chest",
+      "scope": "exclusive",
+      "tags": [
+        "m02"
+      ],
+      "stage": 1,
+      "refreshMode": "restock",
+      "preserveOrder": true,
+      "entries": [
+        {
+          "item": {
+            "weaponClass": "wg_shotgun",
+            "templateId": "wep_wg_1b4c25e5",
+            "originName": "霰弹枪",
+            "itemId": "wep_wg_1b4c25e5",
+            "name": "霰弹枪",
+            "kind": "WG",
+            "effect": 150,
+            "stack": 4,
+            "maxStack": 4,
+            "flags": [
+              "d",
+              "o"
+            ]
+          },
+          "count": 2
+        },
+        {
+          "item": {
+            "weaponClass": "wc_lob",
+            "templateId": "wep_wc_d13d95c3",
+            "originName": "雷神喵喵球",
+            "itemId": "wep_wc_d13d95c3",
+            "name": "雷神喵喵球",
+            "kind": "WC",
+            "effect": 320,
+            "stack": 5,
+            "maxStack": 5,
+            "flags": [
+              "c"
+            ]
+          },
+          "count": 10
+        }
+      ]
+    },
+    {
+      "poolId": "maploot.m02_rf_school.stage1.small_chest",
+      "scope": "exclusive",
+      "tags": [
+        "m02"
+      ],
+      "stage": 1,
+      "refreshMode": "restock",
+      "preserveOrder": true,
+      "entries": [
+        {
+          "item": {
+            "weaponClass": "wk_default",
+            "templateId": "wep_wk10_f298c4d4",
+            "originName": "游戏王十星素材",
+            "itemId": "wep_wk10_f298c4d4",
+            "name": "游戏王十星素材",
+            "kind": "WK10",
+            "effect": 1,
+            "stack": 1,
+            "maxStack": 1,
+            "flags": [
+              "J"
+            ]
+          },
+          "count": 4
+        }
+      ]
+    },
+    {
+      "poolId": "maploot.m02_rf_school.stage2.large_chest",
+      "scope": "exclusive",
+      "tags": [
+        "m02"
+      ],
+      "stage": 2,
+      "refreshMode": "restock",
+      "preserveOrder": true,
+      "entries": [
+        {
+          "item": {
+            "weaponClass": "wc_flat",
+            "templateId": "wep_wc_2296b517",
+            "originName": "★多鲁基★",
+            "itemId": "wep_wc_2296b517",
+            "name": "★多鲁基★",
+            "kind": "WC",
+            "effect": 2000,
+            "stack": 1,
+            "maxStack": 1,
+            "flags": [
+              "c"
+            ]
+          },
+          "count": 1
+        }
+      ]
+    },
+    {
+      "poolId": "maploot.m02_rf_school.stage2.small_chest",
+      "scope": "exclusive",
+      "tags": [
+        "m02"
+      ],
+      "stage": 2,
+      "refreshMode": "restock",
+      "preserveOrder": true,
+      "entries": [
+        {
+          "item": {
+            "templateId": "itm_x_bb7b2b1a",
+            "originName": "手机",
+            "itemId": "itm_x_bb7b2b1a",
+            "name": "手机",
+            "kind": "X",
+            "effect": 1,
+            "stack": 1,
+            "maxStack": 1
+          },
+          "count": 5
+        }
+      ]
+    }
+  ],
   "itemSpawns": [
-    {
-      "areaStage": 0,
-      "count": 2,
-      "spawnTier": "ground",
-      "item": {
-        "templateId": "wep_wg_357_magnum_a9f7fab5"
-      }
-    },
-    {
-      "areaStage": 0,
-      "count": 2,
-      "spawnTier": "ground",
-      "item": {
-        "templateId": "wep_wg_50_magnum_bbc50f59"
-      }
-    },
-    {
-      "areaStage": 0,
-      "count": 2,
-      "spawnTier": "ground",
-      "item": {
-        "templateId": "wep_wg_d7e7d5d5"
-      }
-    },
-    {
-      "areaStage": 0,
-      "count": 2,
-      "spawnTier": "ground",
-      "item": {
-        "templateId": "wep_wg_92f_16bb1a61"
-      }
-    },
-    {
-      "areaStage": 0,
-      "count": 2,
-      "spawnTier": "ground",
-      "item": {
-        "templateId": "wep_wg_3bf64fac"
-      }
-    },
-    {
-      "areaStage": 1,
-      "count": 2,
-      "spawnTier": "ground",
-      "item": {
-        "templateId": "wep_wg_1b4c25e5"
-      }
-    },
-    {
-      "areaStage": 0,
-      "count": 3,
-      "spawnTier": "ground",
-      "item": {
-        "templateId": "wep_wg_rpg_7_3977dc7c"
-      }
-    },
-    {
-      "areaStage": 1,
-      "count": 0,
-      "spawnTier": "ground",
-      "item": {
-        "templateId": "wep_wg_rpg_7_bda46269"
-      }
-    },
-    {
-      "areaStage": 0,
-      "count": 1,
-      "spawnTier": "ground",
-      "item": {
-        "templateId": "wep_wg_m_134_minigun_c5efa86a"
-      }
-    },
-    {
-      "areaStage": 0,
-      "count": 7,
-      "spawnTier": "ground",
-      "item": {
-        "templateId": "wep_wc_ef0448dc"
-      }
-    },
-    {
-      "areaStage": 99,
-      "count": 3,
-      "spawnTier": "ground",
-      "item": {
-        "templateId": "wep_wc_ef0448dc"
-      }
-    },
-    {
-      "areaStage": 0,
-      "count": 5,
-      "spawnTier": "ground",
-      "item": {
-        "templateId": "wep_wc_3b8eefa4"
-      }
-    },
-    {
-      "areaStage": 1,
-      "count": 10,
-      "spawnTier": "ground",
-      "item": {
-        "templateId": "wep_wc_d13d95c3"
-      }
-    },
-    {
-      "areaStage": 2,
-      "count": 1,
-      "spawnTier": "ground",
-      "item": {
-        "templateId": "wep_wc_2296b517"
-      }
-    },
-    {
-      "areaStage": 0,
-      "count": 5,
-      "spawnTier": "ground",
-      "item": {
-        "templateId": "wep_wc_1c8eee18"
-      }
-    },
-    {
-      "areaStage": 0,
-      "count": 2,
-      "spawnTier": "ground",
-      "item": {
-        "templateId": "wep_wp_62e59e05"
-      }
-    },
-    {
-      "areaStage": 0,
-      "count": 5,
-      "spawnTier": "ground",
-      "item": {
-        "templateId": "arm_da_83e4a064"
-      }
-    },
-    {
-      "areaStage": 0,
-      "count": 3,
-      "spawnTier": "ground",
-      "item": {
-        "templateId": "wep_wd_52198abf"
-      }
-    },
-    {
-      "areaStage": 0,
-      "count": 3,
-      "spawnTier": "ground",
-      "item": {
-        "templateId": "wep_wd_ddf6012d"
-      }
-    },
-    {
-      "areaStage": 99,
-      "count": 1,
-      "spawnTier": "ground",
-      "item": {
-        "templateId": "amm_gb_827ba73e"
-      }
-    },
-    {
-      "areaStage": 99,
-      "count": 1,
-      "spawnTier": "ground",
-      "item": {
-        "templateId": "amm_gbr_36eadc73"
-      }
-    },
-    {
-      "areaStage": 2,
-      "count": 5,
-      "spawnTier": "ground",
-      "item": {
-        "templateId": "itm_x_bb7b2b1a"
-      }
-    },
-    {
-      "areaStage": 99,
-      "count": 1,
-      "spawnTier": "ground",
-      "item": {
-        "templateId": "trp_tn_a67f4ff3"
-      }
-    },
-    {
-      "areaStage": 0,
-      "count": 1,
-      "spawnTier": "ground",
-      "item": {
-        "templateId": "trp_tn_a67f4ff3"
-      }
-    },
     {
       "areaStage": 0,
       "count": 12,
@@ -465,94 +893,6 @@
       "spawnTier": "ground",
       "item": {
         "templateId": "trp_to_f86567ff"
-      }
-    },
-    {
-      "areaStage": 99,
-      "count": 20,
-      "spawnTier": "ground",
-      "item": {
-        "templateId": "wep_wc_5e6d3bf1"
-      }
-    },
-    {
-      "areaStage": 99,
-      "count": 10,
-      "spawnTier": "ground",
-      "item": {
-        "templateId": "wep_wc02_d_2_a9b51e1f"
-      }
-    },
-    {
-      "areaStage": 99,
-      "count": 5,
-      "spawnTier": "ground",
-      "item": {
-        "templateId": "wep_wc03_3_35b277e9"
-      }
-    },
-    {
-      "areaStage": 99,
-      "count": 5,
-      "spawnTier": "ground",
-      "item": {
-        "templateId": "wep_wc03_3_c0a83125"
-      }
-    },
-    {
-      "areaStage": 99,
-      "count": 5,
-      "spawnTier": "ground",
-      "item": {
-        "templateId": "wep_wc03_3_a1f55188"
-      }
-    },
-    {
-      "areaStage": 99,
-      "count": 5,
-      "spawnTier": "ground",
-      "item": {
-        "templateId": "wep_wc03_3_941f393b"
-      }
-    },
-    {
-      "areaStage": 99,
-      "count": 5,
-      "spawnTier": "ground",
-      "item": {
-        "templateId": "wep_wc03_3_d580eaec"
-      }
-    },
-    {
-      "areaStage": 99,
-      "count": 5,
-      "spawnTier": "ground",
-      "item": {
-        "templateId": "wep_wc03_3_b79b9e0c"
-      }
-    },
-    {
-      "areaStage": 99,
-      "count": 7,
-      "spawnTier": "ground",
-      "item": {
-        "templateId": "wep_wc03_3_6d5ffb50"
-      }
-    },
-    {
-      "areaStage": 1,
-      "count": 4,
-      "spawnTier": "ground",
-      "item": {
-        "templateId": "wep_wk10_f298c4d4"
-      }
-    },
-    {
-      "areaStage": 99,
-      "count": 7,
-      "spawnTier": "ground",
-      "item": {
-        "templateId": "wep_wc01_1_b8618db6"
       }
     }
   ],

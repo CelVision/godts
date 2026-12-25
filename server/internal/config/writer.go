@@ -152,18 +152,19 @@ type writableMapItemSpawn struct {
 }
 
 type writableMapBranch struct {
-	BranchID    int                    `json:"branchId"`
-	Name        string                 `json:"name"`
-	GridCoord   string                 `json:"gridCoord,omitempty"`
-	Description string                 `json:"description,omitempty"`
-	BG          string                 `json:"bg,omitempty"`
-	Events      []string               `json:"events,omitempty"`
-	IsIndoor    bool                   `json:"isIndoor"`
-	Flags       []string               `json:"flags,omitempty"`
-	Tag         string                 `json:"tag,omitempty"`
-	ItemSpawns  []writableMapItemSpawn `json:"itemSpawns,omitempty"`
-	NPCSpawns   map[int]int            `json:"npcSpawns,omitempty"`
-	Spatial     MapSpatial             `json:"spatial"`
+	BranchID       int                     `json:"branchId"`
+	Name           string                  `json:"name"`
+	GridCoord      string                  `json:"gridCoord,omitempty"`
+	Description    string                  `json:"description,omitempty"`
+	BG             string                  `json:"bg,omitempty"`
+	Events         []string                `json:"events,omitempty"`
+	IsIndoor       bool                    `json:"isIndoor"`
+	Flags          []string                `json:"flags,omitempty"`
+	Tag            string                  `json:"tag,omitempty"`
+	ItemSpawns     []writableMapItemSpawn  `json:"itemSpawns,omitempty"`
+	NPCSpawns      map[int]int             `json:"npcSpawns,omitempty"`
+	NPCSpawnPoints map[int][]NPCSpawnPoint `json:"npcSpawnPoints,omitempty"`
+	Spatial        MapSpatial              `json:"spatial"`
 }
 
 type writableMapDef struct {
@@ -188,17 +189,18 @@ func SaveMapDef(dataDir string, gd *GameData, m *MapDef) error {
 	}
 	for bi, br := range m.Branches {
 		wb := writableMapBranch{
-			BranchID:    br.BranchID,
-			Name:        br.Name,
-			GridCoord:   br.GridCoord,
-			Description: br.Description,
-			BG:          br.BG,
-			Events:      br.Events,
-			IsIndoor:    br.IsIndoor,
-			Flags:       br.Flags,
-			Tag:         br.Tag,
-			NPCSpawns:   br.NPCSpawns,
-			Spatial:     br.Spatial,
+			BranchID:       br.BranchID,
+			Name:           br.Name,
+			GridCoord:      br.GridCoord,
+			Description:    br.Description,
+			BG:             br.BG,
+			Events:         br.Events,
+			IsIndoor:       br.IsIndoor,
+			Flags:          br.Flags,
+			Tag:            br.Tag,
+			NPCSpawns:      br.NPCSpawns,
+			NPCSpawnPoints: br.NPCSpawnPoints,
+			Spatial:        br.Spatial,
 		}
 		if wb.Spatial.Width <= 0 {
 			wb.Spatial.Width = 90

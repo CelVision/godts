@@ -1060,12 +1060,12 @@
                 <span v-if="!nc.chest.dormant" class="text-xs font-mono ml-1 text-slate-300">({{ nc.chest.itemCount ?? 0 }}件)</span>
                 <span v-else class="text-xs font-mono ml-1 text-slate-400">(禁区{{ nc.chest.unlockStage ?? 1 }}阶段解锁)</span>
               </div>
-              <div class="text-[11px] text-slate-400 font-mono">距离 {{ nc.dist.toFixed(1) }}m</div>
+              <div v-if="nc.dist != null" class="text-[11px] text-slate-400 font-mono">距离 {{ nc.dist.toFixed(1) }}m</div>
             </div>
             <button
               class="dts-btn"
-              :class="{ active: !nc.chest.dormant }"
-              :disabled="Boolean(nc.chest.dormant)"
+              :class="{ active: !nc.chest.dormant && chestTargetId(snap) === nc.chest.id }"
+              :disabled="nc.chest.dormant || chestTargetId(snap) !== nc.chest.id"
               @click="$emit('cmd', 'interact')"
             >
               {{ containerActionLabel(nc.chest) }}
@@ -1085,7 +1085,7 @@
               <span class="font-bold" :class="(oc.chest.tier || 'large') === 'large' ? 'text-amber-200' : 'text-cyan-200'">
                 {{ containerLabel(oc.chest) }} #{{ oc.chest.id }} · 剩余 {{ oc.chest.items?.length ?? oc.chest.itemCount ?? 0 }} 格
               </span>
-              <span class="text-[11px] text-slate-400 font-mono">距离 {{ oc.dist.toFixed(1) }}m</span>
+              <span v-if="oc.dist != null" class="text-[11px] text-slate-400 font-mono">距离 {{ oc.dist.toFixed(1) }}m</span>
             </div>
             <div class="space-y-1">
               <div
@@ -1344,6 +1344,7 @@ import {
 } from '../game/crafting';
 import { canMergeItemsPreview, dragState, startDragImmediate, torusDist, type DragSource, type DropTarget } from '../game/dragDrop';
 import { itemIconUrl } from '../game/assets';
+import { chestTargetId, nearbyChests } from '../game/nearbyChests';
 import { formatDurability, formatItemFlags, itemKindLabel, weaponKeyLabel, weaponShortLabel } from '../game/itemMeta';
 import { isNeoUi } from '../game/uiTheme';
 import ChessboardMap from './ChessboardMap.vue';
@@ -1496,31 +1497,8 @@ function containerActionLabel(c: ChestView): string {
   return `${verb} (免费)`;
 }
 
-const nearbyUnopenedChests = computed<Array<{ chest: ChestView; dist: number }>>(() => {
-  const sx = props.snap.self.x;
-  const sy = props.snap.self.y;
-  const out: Array<{ chest: ChestView; dist: number }> = [];
-  for (const c of props.snap.chests ?? []) {
-    if (c.opened) continue;
-    const d = torusDist(sx, sy, c.x, c.y);
-    if (d <= 2.65) out.push({ chest: c, dist: d });
-  }
-  out.sort((a, b) => a.dist - b.dist || a.chest.id - b.chest.id);
-  return out;
-});
-
-const nearbyOpenedChests = computed<Array<{ chest: ChestView; dist: number }>>(() => {
-  const sx = props.snap.self.x;
-  const sy = props.snap.self.y;
-  const out: Array<{ chest: ChestView; dist: number }> = [];
-  for (const c of props.snap.chests ?? []) {
-    if (!c.opened || !(c.items && c.items.length > 0)) continue;
-    const d = torusDist(sx, sy, c.x, c.y);
-    if (d <= 2.65) out.push({ chest: c, dist: d });
-  }
-  out.sort((a, b) => a.dist - b.dist || a.chest.id - b.chest.id);
-  return out;
-});
+const nearbyUnopenedChests = computed(() => nearbyChests(props.snap, false));
+const nearbyOpenedChests = computed(() => nearbyChests(props.snap, true));
 
 const nearbyGroundItems = computed<Array<{ item: GroundItemView; dist: number }>>(() => {
   const sx = props.snap.self.x;

@@ -13,36 +13,34 @@
   "weatherExposure": 0.22,
   "baseFloor": {
     "asset": "/assets/terrains/m28_fargo_ruined_floor.png",
-    "tileMeters": 15,
-    "isFullMap": false
+    "tileMeters": 15
   },
   "buildings": [
     {
       "id": "bld_nw_wing",
       "buildingId": "bld.m28.corner_wing",
-      "x": 6.0,
-      "y": 6.0,
-      "rotDeg": 0
+      "x": 6,
+      "y": 6
     },
     {
       "id": "bld_ne_wing",
       "buildingId": "bld.m28.corner_wing",
-      "x": 58.0,
-      "y": 6.0,
+      "x": 58,
+      "y": 6,
       "rotDeg": 90
     },
     {
       "id": "bld_se_wing",
       "buildingId": "bld.m28.corner_wing",
-      "x": 58.0,
-      "y": 60.0,
+      "x": 58,
+      "y": 60,
       "rotDeg": 180
     },
     {
       "id": "bld_sw_wing",
       "buildingId": "bld.m28.corner_wing",
-      "x": 6.0,
-      "y": 60.0,
+      "x": 6,
+      "y": 60,
       "rotDeg": 270
     }
   ],
@@ -50,52 +48,52 @@
     {
       "id": "conduit",
       "atomId": "tile.m28.conduit",
-      "x": 45.0,
-      "y": 45.0
+      "x": 45,
+      "y": 45
     },
     {
       "id": "gr_n",
       "atomId": "tile.m28.grate",
-      "x": 45.0,
-      "y": 14.0
+      "x": 45,
+      "y": 14
     },
     {
       "id": "gr_s",
       "atomId": "tile.m28.grate",
-      "x": 45.0,
-      "y": 76.0
+      "x": 45,
+      "y": 76
     },
     {
       "id": "gr_w",
       "atomId": "tile.m28.grate",
-      "x": 14.0,
-      "y": 45.0,
+      "x": 14,
+      "y": 45,
       "rotDeg": 90
     },
     {
       "id": "gr_e",
       "atomId": "tile.m28.grate",
-      "x": 76.0,
-      "y": 45.0,
+      "x": 76,
+      "y": 45,
       "rotDeg": 90
     },
     {
       "id": "safebox",
       "atomId": "prop.m28.safebox",
-      "x": 45.0,
+      "x": 45,
       "y": 31.8
     },
     {
       "id": "rx_w",
       "atomId": "prop.m28.reactor",
       "x": 30.5,
-      "y": 45.0
+      "y": 45
     },
     {
       "id": "rx_e",
       "atomId": "prop.m28.reactor",
       "x": 59.5,
-      "y": 45.0
+      "y": 45
     },
     {
       "id": "st_nw",
@@ -124,13 +122,13 @@
     {
       "id": "wb_nw",
       "atomId": "prop.m28.bench",
-      "x": 23.0,
+      "x": 23,
       "y": 11.8
     },
     {
       "id": "cb_ne",
       "atomId": "prop.m28.console",
-      "x": 68.0,
+      "x": 68,
       "y": 11.8
     },
     {
@@ -169,14 +167,14 @@
     {
       "id": "dp_n",
       "atomId": "prop.m28.dpillar",
-      "x": 38.0,
-      "y": 40.0
+      "x": 38,
+      "y": 40
     },
     {
       "id": "dp_e",
       "atomId": "prop.m28.dpillar",
-      "x": 52.0,
-      "y": 50.0
+      "x": 52,
+      "y": 50
     },
     {
       "id": "ct_1",
@@ -211,9 +209,9 @@
     {
       "id": "tp_fargo_safe",
       "shape": "circle",
-      "cx": 45.0,
-      "cy": 45.0,
-      "r": 8.0,
+      "cx": 45,
+      "cy": 45,
+      "r": 8,
       "tags": [
         "player_tp_safe",
         "no_trap_spawn"
@@ -234,251 +232,501 @@
     "chestPoints": [
       {
         "x": 15.8,
-        "y": 15.0
+        "y": 15
       },
       {
         "x": 72.5,
-        "y": 18.0
+        "y": 18
       },
       {
         "x": 14.5,
-        "y": 71.0
+        "y": 71
       },
       {
         "x": 72.5,
-        "y": 71.0
+        "y": 71
       },
       {
-        "x": 23.0,
-        "y": 19.0
+        "x": 23,
+        "y": 19
       },
       {
-        "x": 66.0,
+        "x": 66,
         "y": 20.5
       },
       {
-        "x": 25.0,
-        "y": 71.0
+        "x": 25,
+        "y": 71
       }
-    ],
-    "obstacles": [],
-    "bushes": [],
-    "scenery": []
+    ]
   },
-  "devices": [],
   "containers": [
     {
       "instanceId": "m28_ctr_1",
       "containerId": "m28_blast_mine_locker",
       "x": 15.8,
-      "y": 15.0,
+      "y": 15,
       "capacityOverride": 6
     },
     {
       "instanceId": "m28_ctr_2",
       "containerId": "m28_detonator_case",
       "x": 72.5,
-      "y": 18.0,
+      "y": 18,
       "capacityOverride": 4
     },
     {
       "instanceId": "m28_ctr_3",
       "containerId": "m28_dud_bomb_bin",
       "x": 14.5,
-      "y": 71.0,
+      "y": 71,
       "capacityOverride": 4
     },
     {
       "instanceId": "m28_ctr_4",
       "containerId": "m28_mine_ordnance_crate",
       "x": 72.5,
-      "y": 71.0,
+      "y": 71,
       "capacityOverride": 4
     },
     {
       "instanceId": "m28_ctr_5",
       "containerId": "m28_psi_ordnance_vault",
-      "x": 23.0,
-      "y": 19.0,
+      "x": 23,
+      "y": 19,
       "capacityOverride": 6,
       "unlockStage": 1
     },
     {
       "instanceId": "m28_ctr_6",
       "containerId": "m28_scrap_tool_rack",
-      "x": 66.0,
+      "x": 66,
       "y": 20.5,
       "capacityOverride": 6
     },
     {
       "instanceId": "m28_ctr_7",
       "containerId": "m28_shock_restraint_locker",
-      "x": 25.0,
-      "y": 71.0,
+      "x": 25,
+      "y": 71,
       "capacityOverride": 6
     }
   ],
+  "lootPools": [
+    {
+      "poolId": "maploot.m28_fargo_base.stage0.large_chest",
+      "scope": "exclusive",
+      "tags": [
+        "m28"
+      ],
+      "stage": 0,
+      "refreshMode": "initial",
+      "preserveOrder": true,
+      "entries": [
+        {
+          "item": {
+            "weaponClass": "wp_club",
+            "templateId": "wep_wp_258ba354",
+            "originName": "钉棍棒",
+            "itemId": "wep_wp_258ba354",
+            "name": "钉棍棒",
+            "kind": "WP",
+            "effect": 120,
+            "stack": 15,
+            "maxStack": 15
+          },
+          "count": 3
+        },
+        {
+          "item": {
+            "weaponClass": "wd_mine",
+            "templateId": "wep_wd_d6eb9381",
+            "originName": "焦臭的哑弹",
+            "itemId": "wep_wd_d6eb9381",
+            "name": "焦臭的哑弹",
+            "kind": "WD",
+            "effect": 150,
+            "stack": 1,
+            "maxStack": 1,
+            "flags": [
+              "d"
+            ]
+          },
+          "count": 3
+        },
+        {
+          "item": {
+            "weaponClass": "wd_mine",
+            "templateId": "wep_wd_b3af2f7d",
+            "originName": "微温的哑弹",
+            "itemId": "wep_wd_b3af2f7d",
+            "name": "微温的哑弹",
+            "kind": "WD",
+            "effect": 150,
+            "stack": 1,
+            "maxStack": 1,
+            "flags": [
+              "d"
+            ]
+          },
+          "count": 3
+        },
+        {
+          "item": {
+            "weaponClass": "wd_mine",
+            "templateId": "wep_wd_e5070bd8",
+            "originName": "开孔的哑弹",
+            "itemId": "wep_wd_e5070bd8",
+            "name": "开孔的哑弹",
+            "kind": "WD",
+            "effect": 150,
+            "stack": 1,
+            "maxStack": 1,
+            "flags": [
+              "d"
+            ]
+          },
+          "count": 3
+        },
+        {
+          "item": {
+            "weaponClass": "wd_mine",
+            "templateId": "wep_wd_fab3e85b",
+            "originName": "泥泞的哑弹",
+            "itemId": "wep_wd_fab3e85b",
+            "name": "泥泞的哑弹",
+            "kind": "WD",
+            "effect": 150,
+            "stack": 1,
+            "maxStack": 1,
+            "flags": [
+              "d"
+            ]
+          },
+          "count": 3
+        },
+        {
+          "item": {
+            "weaponClass": "wd_mine",
+            "templateId": "wep_wd_0f0ac374",
+            "originName": "变形的哑弹",
+            "itemId": "wep_wd_0f0ac374",
+            "name": "变形的哑弹",
+            "kind": "WD",
+            "effect": 150,
+            "stack": 1,
+            "maxStack": 1,
+            "flags": [
+              "d"
+            ]
+          },
+          "count": 3
+        },
+        {
+          "item": {
+            "weaponClass": "wd_mine",
+            "templateId": "wep_wd_322c7f65",
+            "originName": "裂缝的哑弹",
+            "itemId": "wep_wd_322c7f65",
+            "name": "裂缝的哑弹",
+            "kind": "WD",
+            "effect": 150,
+            "stack": 1,
+            "maxStack": 1,
+            "flags": [
+              "d"
+            ]
+          },
+          "count": 3
+        },
+        {
+          "item": {
+            "weaponClass": "wd_mine",
+            "templateId": "wep_wd_92423290",
+            "originName": "潮湿的哑弹",
+            "itemId": "wep_wd_92423290",
+            "name": "潮湿的哑弹",
+            "kind": "WD",
+            "effect": 150,
+            "stack": 1,
+            "maxStack": 1,
+            "flags": [
+              "d"
+            ]
+          },
+          "count": 3
+        },
+        {
+          "item": {
+            "weaponClass": "wd_mine",
+            "templateId": "wep_wd_202af963",
+            "originName": "☆遥控炸弹☆",
+            "itemId": "wep_wd_202af963",
+            "name": "☆遥控炸弹☆",
+            "kind": "WD",
+            "effect": 120,
+            "stack": 8,
+            "maxStack": 8,
+            "flags": [
+              "d"
+            ]
+          },
+          "count": 5
+        },
+        {
+          "item": {
+            "weaponClass": "wk_blade",
+            "templateId": "wep_wk_20a00f68",
+            "originName": "电焊刀",
+            "itemId": "wep_wk_20a00f68",
+            "name": "电焊刀",
+            "kind": "WK",
+            "effect": 80,
+            "stack": 3,
+            "maxStack": 3,
+            "flags": [
+              "e",
+              "u"
+            ]
+          },
+          "count": 2
+        }
+      ]
+    },
+    {
+      "poolId": "maploot.m28_fargo_base.stage0.small_chest",
+      "scope": "exclusive",
+      "tags": [
+        "m28"
+      ],
+      "stage": 0,
+      "refreshMode": "initial",
+      "preserveOrder": true,
+      "entries": [
+        {
+          "item": {
+            "weaponClass": "wp_whip",
+            "templateId": "wep_wp_235d3c1a",
+            "originName": "铁链",
+            "itemId": "wep_wp_235d3c1a",
+            "name": "铁链",
+            "kind": "WP",
+            "effect": 65,
+            "stack": 5,
+            "maxStack": 5
+          },
+          "count": 12
+        },
+        {
+          "item": {
+            "weaponClass": "wp_heavy_club",
+            "templateId": "wep_wp_b03fef10",
+            "originName": "铁棒",
+            "itemId": "wep_wp_b03fef10",
+            "name": "铁棒",
+            "kind": "WP",
+            "effect": 80,
+            "stack": 5,
+            "maxStack": 5
+          },
+          "count": 8
+        },
+        {
+          "item": {
+            "weaponClass": "wp_club",
+            "templateId": "wep_wp_57ebf5c9",
+            "originName": "钉棍棒",
+            "itemId": "wep_wp_57ebf5c9",
+            "name": "钉棍棒",
+            "kind": "WP",
+            "effect": 60,
+            "stack": 15,
+            "maxStack": 15
+          },
+          "count": 7
+        },
+        {
+          "item": {
+            "weaponClass": "wp_gauntlet",
+            "templateId": "wep_wp_8df15edb",
+            "originName": "☆电击器☆",
+            "itemId": "wep_wp_8df15edb",
+            "name": "☆电击器☆",
+            "kind": "WP",
+            "effect": 100,
+            "stack": 30,
+            "maxStack": 30,
+            "flags": [
+              "e"
+            ]
+          },
+          "count": 5
+        },
+        {
+          "item": {
+            "weaponClass": "wp_whip",
+            "templateId": "wep_wp_dc7849f8",
+            "originName": "电击鞭",
+            "itemId": "wep_wp_dc7849f8",
+            "name": "电击鞭",
+            "kind": "WP",
+            "effect": 64,
+            "stack": 16,
+            "maxStack": 16,
+            "flags": [
+              "e"
+            ]
+          },
+          "count": 5
+        },
+        {
+          "item": {
+            "weaponClass": "wd_mine",
+            "templateId": "wep_wd_e1608cd3",
+            "originName": "定时炸弹",
+            "itemId": "wep_wd_e1608cd3",
+            "name": "定时炸弹",
+            "kind": "WD",
+            "effect": 60,
+            "stack": 15,
+            "maxStack": 15,
+            "flags": [
+              "d"
+            ]
+          },
+          "count": 10
+        },
+        {
+          "item": {
+            "templateId": "trp_tn_a67f4ff3",
+            "originName": "地雷",
+            "itemId": "trp_tn_a67f4ff3",
+            "name": "地雷",
+            "kind": "TN",
+            "effect": 300,
+            "stack": 1,
+            "maxStack": 1
+          },
+          "count": 32
+        },
+        {
+          "item": {
+            "templateId": "trp_tn_532df9b3",
+            "originName": "★阔剑地雷★",
+            "itemId": "trp_tn_532df9b3",
+            "name": "★阔剑地雷★",
+            "kind": "TN",
+            "effect": 450,
+            "stack": 1,
+            "maxStack": 1
+          },
+          "count": 4
+        }
+      ]
+    },
+    {
+      "poolId": "maploot.m28_fargo_base.stage1.large_chest",
+      "scope": "exclusive",
+      "tags": [
+        "m28"
+      ],
+      "stage": 1,
+      "refreshMode": "restock",
+      "preserveOrder": true,
+      "entries": [
+        {
+          "item": {
+            "weaponClass": "wp_gauntlet",
+            "templateId": "wep_wp_00c2ae28",
+            "originName": "☆电击器☆",
+            "itemId": "wep_wp_00c2ae28",
+            "name": "☆电击器☆",
+            "kind": "WP",
+            "effect": 160,
+            "stack": 30,
+            "maxStack": 30,
+            "flags": [
+              "e"
+            ]
+          },
+          "count": 2
+        },
+        {
+          "item": {
+            "weaponClass": "wd_mine",
+            "templateId": "wep_wd_a333712f",
+            "originName": "★玩具直升机炸弹★",
+            "itemId": "wep_wd_a333712f",
+            "name": "★玩具直升机炸弹★",
+            "kind": "WD",
+            "effect": 180,
+            "stack": 14,
+            "maxStack": 14,
+            "flags": [
+              "d"
+            ]
+          },
+          "count": 5
+        }
+      ]
+    },
+    {
+      "poolId": "maploot.m28_fargo_base.stage1.small_chest",
+      "scope": "exclusive",
+      "tags": [
+        "m28"
+      ],
+      "stage": 1,
+      "refreshMode": "restock",
+      "preserveOrder": true,
+      "entries": [
+        {
+          "item": {
+            "templateId": "trp_tn_4d7bbd78",
+            "originName": "★中子地雷★",
+            "itemId": "trp_tn_4d7bbd78",
+            "name": "★中子地雷★",
+            "kind": "TN",
+            "effect": 800,
+            "stack": 1,
+            "maxStack": 1
+          },
+          "count": 6
+        }
+      ]
+    },
+    {
+      "poolId": "maploot.m28_fargo_base.stage2.large_chest",
+      "scope": "exclusive",
+      "tags": [
+        "m28"
+      ],
+      "stage": 2,
+      "refreshMode": "restock",
+      "preserveOrder": true,
+      "entries": [
+        {
+          "item": {
+            "weaponClass": "wd_mine",
+            "templateId": "wep_wd_795e3ea2",
+            "originName": "【心灵风暴】",
+            "itemId": "wep_wd_795e3ea2",
+            "name": "【心灵风暴】",
+            "kind": "WD",
+            "effect": 256,
+            "stack": 6,
+            "maxStack": 6,
+            "flags": [
+              "w",
+              "d"
+            ]
+          },
+          "count": 3
+        }
+      ]
+    }
+  ],
   "itemSpawns": [
-    {
-      "areaStage": 0,
-      "count": 12,
-      "spawnTier": "ground",
-      "item": {
-        "templateId": "wep_wp_235d3c1a"
-      }
-    },
-    {
-      "areaStage": 0,
-      "count": 8,
-      "spawnTier": "ground",
-      "item": {
-        "templateId": "wep_wp_b03fef10"
-      }
-    },
-    {
-      "areaStage": 0,
-      "count": 7,
-      "spawnTier": "ground",
-      "item": {
-        "templateId": "wep_wp_57ebf5c9"
-      }
-    },
-    {
-      "areaStage": 0,
-      "count": 3,
-      "spawnTier": "ground",
-      "item": {
-        "templateId": "wep_wp_258ba354"
-      }
-    },
-    {
-      "areaStage": 0,
-      "count": 5,
-      "spawnTier": "ground",
-      "item": {
-        "templateId": "wep_wp_8df15edb"
-      }
-    },
-    {
-      "areaStage": 0,
-      "count": 5,
-      "spawnTier": "ground",
-      "item": {
-        "templateId": "wep_wp_dc7849f8"
-      }
-    },
-    {
-      "areaStage": 1,
-      "count": 2,
-      "spawnTier": "ground",
-      "item": {
-        "templateId": "wep_wp_00c2ae28"
-      }
-    },
-    {
-      "areaStage": 0,
-      "count": 3,
-      "spawnTier": "ground",
-      "item": {
-        "templateId": "wep_wd_d6eb9381"
-      }
-    },
-    {
-      "areaStage": 0,
-      "count": 3,
-      "spawnTier": "ground",
-      "item": {
-        "templateId": "wep_wd_b3af2f7d"
-      }
-    },
-    {
-      "areaStage": 0,
-      "count": 3,
-      "spawnTier": "ground",
-      "item": {
-        "templateId": "wep_wd_e5070bd8"
-      }
-    },
-    {
-      "areaStage": 0,
-      "count": 3,
-      "spawnTier": "ground",
-      "item": {
-        "templateId": "wep_wd_fab3e85b"
-      }
-    },
-    {
-      "areaStage": 0,
-      "count": 3,
-      "spawnTier": "ground",
-      "item": {
-        "templateId": "wep_wd_0f0ac374"
-      }
-    },
-    {
-      "areaStage": 0,
-      "count": 3,
-      "spawnTier": "ground",
-      "item": {
-        "templateId": "wep_wd_322c7f65"
-      }
-    },
-    {
-      "areaStage": 0,
-      "count": 3,
-      "spawnTier": "ground",
-      "item": {
-        "templateId": "wep_wd_92423290"
-      }
-    },
-    {
-      "areaStage": 0,
-      "count": 10,
-      "spawnTier": "ground",
-      "item": {
-        "templateId": "wep_wd_e1608cd3"
-      }
-    },
-    {
-      "areaStage": 0,
-      "count": 5,
-      "spawnTier": "ground",
-      "item": {
-        "templateId": "wep_wd_202af963"
-      }
-    },
-    {
-      "areaStage": 1,
-      "count": 5,
-      "spawnTier": "ground",
-      "item": {
-        "templateId": "wep_wd_a333712f"
-      }
-    },
-    {
-      "areaStage": 2,
-      "count": 3,
-      "spawnTier": "ground",
-      "item": {
-        "templateId": "wep_wd_795e3ea2"
-      }
-    },
-    {
-      "areaStage": 0,
-      "count": 2,
-      "spawnTier": "ground",
-      "item": {
-        "templateId": "wep_wk_20a00f68"
-      }
-    },
-    {
-      "areaStage": 99,
-      "count": 32,
-      "spawnTier": "ground",
-      "item": {
-        "templateId": "trp_tn_a67f4ff3"
-      }
-    },
     {
       "areaStage": 99,
       "count": 8,
@@ -492,23 +740,7 @@
       "count": 4,
       "spawnTier": "ground",
       "item": {
-        "templateId": "trp_tn_532df9b3"
-      }
-    },
-    {
-      "areaStage": 0,
-      "count": 4,
-      "spawnTier": "ground",
-      "item": {
         "templateId": "trp_to_b5a9ea74"
-      }
-    },
-    {
-      "areaStage": 1,
-      "count": 6,
-      "spawnTier": "ground",
-      "item": {
-        "templateId": "trp_tn_4d7bbd78"
       }
     },
     {
@@ -519,6 +751,5 @@
         "templateId": "trp_to_e9dd5846"
       }
     }
-  ],
-  "npcSpawns": {}
+  ]
 }

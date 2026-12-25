@@ -251,6 +251,7 @@ export interface RadarReportView {
 }
 
 export interface ChestView {
+  reachDistanceM?: number;
   id: number;
   tier?: 'large' | 'small' | string;
   containerId?: string;

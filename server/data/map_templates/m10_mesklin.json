@@ -15,34 +15,33 @@
     "tileMeters": 90,
     "isFullMap": true
   },
-  "buildings": [],
   "outdoorEntities": [
     {
       "id": "bridge_n",
       "atomId": "tile.m10.hull_bridge_n",
       "x": 36.2,
-      "y": 20.0,
+      "y": 20,
       "rotDeg": -12
     },
     {
       "id": "bridge_s",
       "atomId": "tile.m10.hull_bridge_s",
       "x": 55.2,
-      "y": 65.0,
+      "y": 65,
       "rotDeg": 15
     },
     {
       "id": "debris_trail",
       "atomId": "tile.m10.debris_trail",
       "x": 30.8,
-      "y": 48.0,
+      "y": 48,
       "rotDeg": 28
     },
     {
       "id": "ramp_ne",
       "atomId": "tile.m10.basalt_ramp",
-      "x": 65.0,
-      "y": 26.0,
+      "x": 65,
+      "y": 26,
       "rotDeg": -22
     },
     {
@@ -55,8 +54,8 @@
     {
       "id": "probe_w",
       "atomId": "prop.m10.crashed_probe",
-      "x": 22.0,
-      "y": 42.0,
+      "x": 22,
+      "y": 42,
       "rotDeg": 20
     },
     {
@@ -70,34 +69,34 @@
       "id": "sled_ne2",
       "atomId": "prop.m10.sled_frame",
       "x": 76.5,
-      "y": 40.0,
+      "y": 40,
       "rotDeg": 22
     },
     {
       "id": "slab_nw",
       "atomId": "prop.m10.slab_cover",
-      "x": 16.0,
-      "y": 25.0,
+      "x": 16,
+      "y": 25,
       "rotDeg": 15
     },
     {
       "id": "slab_ne",
       "atomId": "prop.m10.slab_cover",
-      "x": 72.0,
-      "y": 32.0,
+      "x": 72,
+      "y": 32,
       "rotDeg": -20
     },
     {
       "id": "slab_sw",
       "atomId": "prop.m10.slab_cover",
-      "x": 28.0,
-      "y": 62.0,
+      "x": 28,
+      "y": 62,
       "rotDeg": 10
     },
     {
       "id": "slab_se",
       "atomId": "prop.m10.slab_cover",
-      "x": 71.0,
+      "x": 71,
       "y": 61.5,
       "rotDeg": -14
     },
@@ -105,7 +104,7 @@
       "id": "slab_w",
       "atomId": "prop.m10.slab_cover",
       "x": 11.5,
-      "y": 54.0,
+      "y": 54,
       "rotDeg": 32
     },
     {
@@ -146,8 +145,8 @@
     {
       "id": "bldr_6",
       "atomId": "prop.m10.boulder",
-      "x": 80.0,
-      "y": 51.0,
+      "x": 80,
+      "y": 51,
       "rotDeg": -30
     },
     {
@@ -167,26 +166,26 @@
     {
       "id": "crys_01",
       "atomId": "prop.m10.crystal_v1",
-      "x": 30.0,
-      "y": 28.0
+      "x": 30,
+      "y": 28
     },
     {
       "id": "crys_02",
       "atomId": "prop.m10.crystal_v2",
       "x": 64.5,
-      "y": 54.0
+      "y": 54
     },
     {
       "id": "crys_03",
       "atomId": "prop.m10.crystal_v1",
-      "x": 45.0,
-      "y": 72.0
+      "x": 45,
+      "y": 72
     },
     {
       "id": "crys_04",
       "atomId": "prop.m10.crystal_v2",
-      "x": 31.0,
-      "y": 14.0
+      "x": 31,
+      "y": 14
     },
     {
       "id": "crys_05",
@@ -281,21 +280,21 @@
     {
       "id": "lic_06",
       "atomId": "prop.m10.lichen_v3",
-      "x": 54.0,
+      "x": 54,
       "y": 21.5,
       "rotDeg": 20
     },
     {
       "id": "lic_07",
       "atomId": "prop.m10.lichen_v1",
-      "x": 14.0,
+      "x": 14,
       "y": 46.5,
       "rotDeg": -28
     },
     {
       "id": "lic_08",
       "atomId": "prop.m10.lichen_v2",
-      "x": 24.0,
+      "x": 24,
       "y": 56.5,
       "rotDeg": 14
     },
@@ -303,7 +302,7 @@
       "id": "lic_09",
       "atomId": "prop.m10.lichen_v3",
       "x": 33.5,
-      "y": 67.0,
+      "y": 67,
       "rotDeg": -22
     },
     {
@@ -346,8 +345,8 @@
     {
       "id": "tp_west_safe",
       "shape": "circle",
-      "cx": 24.0,
-      "cy": 56.0,
+      "cx": 24,
+      "cy": 56,
       "r": 7.5,
       "tags": [
         "player_tp_safe",
@@ -366,169 +365,700 @@
         "y": 45
       }
     ],
-    "terrainZones": [
-      {"id":"m10_methane_river_00","kind":"water_wadeable","style":"methane","x":32.08,"y":3.999,"w":11.162,"h":14.634,"points":[{"x":40.21,"y":18.633},{"x":32.08,"y":16.831},{"x":34.805,"y":11.909},{"x":43.242,"y":3.999},{"x":42.891,"y":14.546},{"x":41.924,"y":16.831}]},
-      {"id":"m10_methane_river_01","kind":"water_wadeable","style":"methane","x":46.494,"y":0,"w":12.041,"h":4.482,"points":[{"x":52.866,"y":4.482},{"x":46.494,"y":0},{"x":58.359,"y":0},{"x":58.535,"y":0.483},{"x":57.612,"y":1.494}]},
-      {"id":"m10_methane_river_02","kind":"water_wadeable","style":"methane","x":43.242,"y":0,"w":9.624,"h":10.063,"points":[{"x":47.021,"y":10.063},{"x":43.242,"y":3.999},{"x":44.297,"y":1.714},{"x":46.494,"y":0},{"x":52.866,"y":4.482}]},
-      {"id":"m10_methane_river_03","kind":"water_wadeable","style":"methane","x":42.891,"y":3.999,"w":4.13,"h":10.547,"points":[{"x":43.242,"y":3.999},{"x":47.021,"y":10.063},{"x":42.891,"y":14.546}]},
-      {"id":"m10_methane_river_04","kind":"water_wadeable","style":"methane","x":50.405,"y":56.382,"w":8.394,"h":7.339,"points":[{"x":58.799,"y":61.392},{"x":50.405,"y":63.721},{"x":50.801,"y":61.392},{"x":58.711,"y":56.382}]},
-      {"id":"m10_methane_river_05","kind":"water_wadeable","style":"methane","x":32.695,"y":21.621,"w":11.075,"h":8.745,"points":[{"x":43.77,"y":27.554},{"x":37.09,"y":30.366},{"x":33.662,"y":27.026},{"x":32.695,"y":24.038},{"x":33.091,"y":21.621},{"x":40.649,"y":23.203}]},
-      {"id":"m10_methane_river_06","kind":"water_wadeable","style":"methane","x":37.09,"y":27.554,"w":7.822,"h":8.613,"points":[{"x":44.912,"y":30.19},{"x":41.309,"y":36.167},{"x":38.32,"y":32.915},{"x":37.09,"y":30.366},{"x":43.77,"y":27.554}]},
-      {"id":"m10_methane_river_07","kind":"water_wadeable","style":"methane","x":41.309,"y":30.19,"w":15.82,"h":15.997,"points":[{"x":41.309,"y":36.167},{"x":44.912,"y":30.19},{"x":54.756,"y":38.979},{"x":56.953,"y":42.319},{"x":57.129,"y":46.187},{"x":48.516,"y":46.187},{"x":42.363,"y":38.979}]},
-      {"id":"m10_methane_river_08","kind":"water_wadeable","style":"methane","x":48.164,"y":46.187,"w":11.25,"h":10.195,"points":[{"x":50.098,"y":56.294},{"x":48.164,"y":49.79},{"x":48.516,"y":46.187},{"x":57.129,"y":46.187},{"x":59.414,"y":49.438},{"x":59.326,"y":53.657},{"x":58.711,"y":56.382}]},
-      {"id":"m10_methane_river_09","kind":"water_wadeable","style":"methane","x":50.098,"y":56.294,"w":8.613,"h":5.098,"points":[{"x":50.098,"y":56.294},{"x":58.711,"y":56.382},{"x":50.801,"y":61.392},{"x":50.186,"y":59.458}]},
-      {"id":"m10_methane_river_10","kind":"water_wadeable","style":"methane","x":51.768,"y":66.094,"w":9.008,"h":6.284,"points":[{"x":51.768,"y":68.511},{"x":60.776,"y":66.094},{"x":60.557,"y":71.235},{"x":53.174,"y":72.378}]},
-      {"id":"m10_methane_river_11","kind":"water_wadeable","style":"methane","x":52.559,"y":71.235,"w":10.195,"h":18.765,"points":[{"x":60.557,"y":71.235},{"x":62.754,"y":75.542},{"x":62.666,"y":80.991},{"x":58.359,"y":90},{"x":53.262,"y":78.354},{"x":52.559,"y":75.718},{"x":53.174,"y":72.378}]},
-      {"id":"m10_methane_river_12","kind":"water_wadeable","style":"methane","x":46.23,"y":87.803,"w":12.129,"h":2.197,"points":[{"x":46.23,"y":89.604},{"x":49.263,"y":87.803},{"x":58.359,"y":90},{"x":46.494,"y":90}]},
-      {"id":"m10_methane_river_13","kind":"water_wadeable","style":"methane","x":49.263,"y":83.979,"w":9.096,"h":6.021,"points":[{"x":58.359,"y":90},{"x":49.263,"y":87.803},{"x":52.207,"y":83.979}]},
-      {"id":"m10_methane_river_14","kind":"water_wadeable","style":"methane","x":52.207,"y":78.354,"w":6.152,"h":11.646,"points":[{"x":58.359,"y":90},{"x":52.207,"y":83.979},{"x":52.295,"y":81.255},{"x":53.262,"y":78.354}]}
-    ],
     "chestPoints": [
       {
-        "x": 19.0,
-        "y": 16.0
+        "x": 19,
+        "y": 16
       },
       {
-        "x": 74.0,
-        "y": 16.0
+        "x": 74,
+        "y": 16
       },
       {
-        "x": 19.0,
-        "y": 74.0
+        "x": 19,
+        "y": 74
       },
       {
-        "x": 74.0,
-        "y": 74.0
+        "x": 74,
+        "y": 74
       },
       {
-        "x": 25.0,
-        "y": 26.0
+        "x": 25,
+        "y": 26
       }
     ],
-    "obstacles": [],
-    "bushes": [],
-    "scenery": []
+    "terrainZones": [
+      {
+        "id": "m10_methane_river_00",
+        "kind": "water_wadeable",
+        "style": "methane",
+        "x": 32.08,
+        "y": 3.999,
+        "w": 11.162,
+        "h": 14.634,
+        "points": [
+          {
+            "x": 40.21,
+            "y": 18.633
+          },
+          {
+            "x": 32.08,
+            "y": 16.831
+          },
+          {
+            "x": 34.805,
+            "y": 11.909
+          },
+          {
+            "x": 43.242,
+            "y": 3.999
+          },
+          {
+            "x": 42.891,
+            "y": 14.546
+          },
+          {
+            "x": 41.924,
+            "y": 16.831
+          }
+        ]
+      },
+      {
+        "id": "m10_methane_river_01",
+        "kind": "water_wadeable",
+        "style": "methane",
+        "x": 46.494,
+        "y": 0,
+        "w": 12.041,
+        "h": 4.482,
+        "points": [
+          {
+            "x": 52.866,
+            "y": 4.482
+          },
+          {
+            "x": 46.494,
+            "y": 0
+          },
+          {
+            "x": 58.359,
+            "y": 0
+          },
+          {
+            "x": 58.535,
+            "y": 0.483
+          },
+          {
+            "x": 57.612,
+            "y": 1.494
+          }
+        ]
+      },
+      {
+        "id": "m10_methane_river_02",
+        "kind": "water_wadeable",
+        "style": "methane",
+        "x": 43.242,
+        "y": 0,
+        "w": 9.624,
+        "h": 10.063,
+        "points": [
+          {
+            "x": 47.021,
+            "y": 10.063
+          },
+          {
+            "x": 43.242,
+            "y": 3.999
+          },
+          {
+            "x": 44.297,
+            "y": 1.714
+          },
+          {
+            "x": 46.494,
+            "y": 0
+          },
+          {
+            "x": 52.866,
+            "y": 4.482
+          }
+        ]
+      },
+      {
+        "id": "m10_methane_river_03",
+        "kind": "water_wadeable",
+        "style": "methane",
+        "x": 42.891,
+        "y": 3.999,
+        "w": 4.13,
+        "h": 10.547,
+        "points": [
+          {
+            "x": 43.242,
+            "y": 3.999
+          },
+          {
+            "x": 47.021,
+            "y": 10.063
+          },
+          {
+            "x": 42.891,
+            "y": 14.546
+          }
+        ]
+      },
+      {
+        "id": "m10_methane_river_04",
+        "kind": "water_wadeable",
+        "style": "methane",
+        "x": 50.405,
+        "y": 56.382,
+        "w": 8.394,
+        "h": 7.339,
+        "points": [
+          {
+            "x": 58.799,
+            "y": 61.392
+          },
+          {
+            "x": 50.405,
+            "y": 63.721
+          },
+          {
+            "x": 50.801,
+            "y": 61.392
+          },
+          {
+            "x": 58.711,
+            "y": 56.382
+          }
+        ]
+      },
+      {
+        "id": "m10_methane_river_05",
+        "kind": "water_wadeable",
+        "style": "methane",
+        "x": 32.695,
+        "y": 21.621,
+        "w": 11.075,
+        "h": 8.745,
+        "points": [
+          {
+            "x": 43.77,
+            "y": 27.554
+          },
+          {
+            "x": 37.09,
+            "y": 30.366
+          },
+          {
+            "x": 33.662,
+            "y": 27.026
+          },
+          {
+            "x": 32.695,
+            "y": 24.038
+          },
+          {
+            "x": 33.091,
+            "y": 21.621
+          },
+          {
+            "x": 40.649,
+            "y": 23.203
+          }
+        ]
+      },
+      {
+        "id": "m10_methane_river_06",
+        "kind": "water_wadeable",
+        "style": "methane",
+        "x": 37.09,
+        "y": 27.554,
+        "w": 7.822,
+        "h": 8.613,
+        "points": [
+          {
+            "x": 44.912,
+            "y": 30.19
+          },
+          {
+            "x": 41.309,
+            "y": 36.167
+          },
+          {
+            "x": 38.32,
+            "y": 32.915
+          },
+          {
+            "x": 37.09,
+            "y": 30.366
+          },
+          {
+            "x": 43.77,
+            "y": 27.554
+          }
+        ]
+      },
+      {
+        "id": "m10_methane_river_07",
+        "kind": "water_wadeable",
+        "style": "methane",
+        "x": 41.309,
+        "y": 30.19,
+        "w": 15.82,
+        "h": 15.997,
+        "points": [
+          {
+            "x": 41.309,
+            "y": 36.167
+          },
+          {
+            "x": 44.912,
+            "y": 30.19
+          },
+          {
+            "x": 54.756,
+            "y": 38.979
+          },
+          {
+            "x": 56.953,
+            "y": 42.319
+          },
+          {
+            "x": 57.129,
+            "y": 46.187
+          },
+          {
+            "x": 48.516,
+            "y": 46.187
+          },
+          {
+            "x": 42.363,
+            "y": 38.979
+          }
+        ]
+      },
+      {
+        "id": "m10_methane_river_08",
+        "kind": "water_wadeable",
+        "style": "methane",
+        "x": 48.164,
+        "y": 46.187,
+        "w": 11.25,
+        "h": 10.195,
+        "points": [
+          {
+            "x": 50.098,
+            "y": 56.294
+          },
+          {
+            "x": 48.164,
+            "y": 49.79
+          },
+          {
+            "x": 48.516,
+            "y": 46.187
+          },
+          {
+            "x": 57.129,
+            "y": 46.187
+          },
+          {
+            "x": 59.414,
+            "y": 49.438
+          },
+          {
+            "x": 59.326,
+            "y": 53.657
+          },
+          {
+            "x": 58.711,
+            "y": 56.382
+          }
+        ]
+      },
+      {
+        "id": "m10_methane_river_09",
+        "kind": "water_wadeable",
+        "style": "methane",
+        "x": 50.098,
+        "y": 56.294,
+        "w": 8.613,
+        "h": 5.098,
+        "points": [
+          {
+            "x": 50.098,
+            "y": 56.294
+          },
+          {
+            "x": 58.711,
+            "y": 56.382
+          },
+          {
+            "x": 50.801,
+            "y": 61.392
+          },
+          {
+            "x": 50.186,
+            "y": 59.458
+          }
+        ]
+      },
+      {
+        "id": "m10_methane_river_10",
+        "kind": "water_wadeable",
+        "style": "methane",
+        "x": 51.768,
+        "y": 66.094,
+        "w": 9.008,
+        "h": 6.284,
+        "points": [
+          {
+            "x": 51.768,
+            "y": 68.511
+          },
+          {
+            "x": 60.776,
+            "y": 66.094
+          },
+          {
+            "x": 60.557,
+            "y": 71.235
+          },
+          {
+            "x": 53.174,
+            "y": 72.378
+          }
+        ]
+      },
+      {
+        "id": "m10_methane_river_11",
+        "kind": "water_wadeable",
+        "style": "methane",
+        "x": 52.559,
+        "y": 71.235,
+        "w": 10.195,
+        "h": 18.765,
+        "points": [
+          {
+            "x": 60.557,
+            "y": 71.235
+          },
+          {
+            "x": 62.754,
+            "y": 75.542
+          },
+          {
+            "x": 62.666,
+            "y": 80.991
+          },
+          {
+            "x": 58.359,
+            "y": 90
+          },
+          {
+            "x": 53.262,
+            "y": 78.354
+          },
+          {
+            "x": 52.559,
+            "y": 75.718
+          },
+          {
+            "x": 53.174,
+            "y": 72.378
+          }
+        ]
+      },
+      {
+        "id": "m10_methane_river_12",
+        "kind": "water_wadeable",
+        "style": "methane",
+        "x": 46.23,
+        "y": 87.803,
+        "w": 12.129,
+        "h": 2.197,
+        "points": [
+          {
+            "x": 46.23,
+            "y": 89.604
+          },
+          {
+            "x": 49.263,
+            "y": 87.803
+          },
+          {
+            "x": 58.359,
+            "y": 90
+          },
+          {
+            "x": 46.494,
+            "y": 90
+          }
+        ]
+      },
+      {
+        "id": "m10_methane_river_13",
+        "kind": "water_wadeable",
+        "style": "methane",
+        "x": 49.263,
+        "y": 83.979,
+        "w": 9.096,
+        "h": 6.021,
+        "points": [
+          {
+            "x": 58.359,
+            "y": 90
+          },
+          {
+            "x": 49.263,
+            "y": 87.803
+          },
+          {
+            "x": 52.207,
+            "y": 83.979
+          }
+        ]
+      },
+      {
+        "id": "m10_methane_river_14",
+        "kind": "water_wadeable",
+        "style": "methane",
+        "x": 52.207,
+        "y": 78.354,
+        "w": 6.152,
+        "h": 11.646,
+        "points": [
+          {
+            "x": 58.359,
+            "y": 90
+          },
+          {
+            "x": 52.207,
+            "y": 83.979
+          },
+          {
+            "x": 52.295,
+            "y": 81.255
+          },
+          {
+            "x": 53.262,
+            "y": 78.354
+          }
+        ]
+      }
+    ]
   },
-  "devices": [],
   "containers": [
     {
       "instanceId": "m10_ctr_1",
       "containerId": "m10_gas_cylinder_rack",
-      "x": 19.0,
-      "y": 16.0,
+      "x": 19,
+      "y": 16,
       "capacityOverride": 5
     },
     {
       "instanceId": "m10_ctr_2",
       "containerId": "m10_optics_pod",
-      "x": 74.0,
-      "y": 16.0,
+      "x": 74,
+      "y": 16,
       "capacityOverride": 5,
       "unlockStage": 1
     },
     {
       "instanceId": "m10_ctr_3",
       "containerId": "m10_probe_case",
-      "x": 19.0,
-      "y": 74.0,
+      "x": 19,
+      "y": 74,
       "capacityOverride": 5
     },
     {
       "instanceId": "m10_ctr_4",
       "containerId": "m10_rock_pile",
-      "x": 74.0,
-      "y": 74.0,
+      "x": 74,
+      "y": 74,
       "capacityOverride": 5
     },
     {
       "instanceId": "m10_ctr_5",
       "containerId": "m10_sled_weapon_rack",
-      "x": 25.0,
-      "y": 26.0,
+      "x": 25,
+      "y": 26,
       "capacityOverride": 5
     }
   ],
-  "itemSpawns": [
+  "lootPools": [
     {
-      "areaStage": 0,
-      "count": 5,
-      "spawnTier": "ground",
-      "item": {
-        "templateId": "wep_wc_bcff0964"
-      }
+      "poolId": "maploot.m10_mesklin.stage0.small_chest",
+      "scope": "exclusive",
+      "tags": [
+        "m10"
+      ],
+      "stage": 0,
+      "refreshMode": "initial",
+      "preserveOrder": true,
+      "entries": [
+        {
+          "item": {
+            "weaponClass": "wc_flat",
+            "templateId": "wep_wc_bcff0964",
+            "originName": "长矛",
+            "itemId": "wep_wc_bcff0964",
+            "name": "长矛",
+            "kind": "WC",
+            "effect": 50,
+            "stack": 1,
+            "maxStack": 1
+          },
+          "count": 5
+        },
+        {
+          "item": {
+            "templateId": "itm_x_bb7b2b1a",
+            "originName": "手机",
+            "itemId": "itm_x_bb7b2b1a",
+            "name": "手机",
+            "kind": "X",
+            "effect": 1,
+            "stack": 1,
+            "maxStack": 1
+          },
+          "count": 5
+        },
+        {
+          "item": {
+            "templateId": "itm_x_78e34f26",
+            "originName": "笔记本电脑",
+            "itemId": "itm_x_78e34f26",
+            "name": "笔记本电脑",
+            "kind": "X",
+            "effect": 1,
+            "stack": 1,
+            "maxStack": 1
+          },
+          "count": 5
+        },
+        {
+          "item": {
+            "templateId": "itm_er_b46e76b7",
+            "originName": "生命探测器",
+            "itemId": "itm_er_b46e76b7",
+            "name": "生命探测器",
+            "kind": "ER",
+            "effect": 1,
+            "stack": 1,
+            "maxStack": 1
+          },
+          "count": 5
+        },
+        {
+          "item": {
+            "templateId": "con_pb2_48ed329f",
+            "originName": "甲烷",
+            "itemId": "con_pb2_48ed329f",
+            "name": "甲烷",
+            "kind": "PB2",
+            "effect": 250,
+            "stack": 1,
+            "maxStack": 1
+          },
+          "count": 3
+        },
+        {
+          "item": {
+            "templateId": "con_pb2_63de7957",
+            "originName": "氯化氢",
+            "itemId": "con_pb2_63de7957",
+            "name": "氯化氢",
+            "kind": "PB2",
+            "effect": 300,
+            "stack": 1,
+            "maxStack": 1
+          },
+          "count": 3
+        },
+        {
+          "item": {
+            "templateId": "con_hs_146f61eb",
+            "originName": "一氧化二氢",
+            "itemId": "con_hs_146f61eb",
+            "name": "一氧化二氢",
+            "kind": "HS",
+            "effect": 50,
+            "stack": 2,
+            "maxStack": 2
+          },
+          "count": 5
+        },
+        {
+          "item": {
+            "weaponClass": "wc_lob",
+            "templateId": "wep_wc_02396b3d",
+            "originName": "岩石",
+            "itemId": "wep_wc_02396b3d",
+            "name": "岩石",
+            "kind": "WC",
+            "effect": 10,
+            "stack": 30,
+            "maxStack": 30
+          },
+          "count": 10
+        }
+      ]
     },
     {
-      "areaStage": 1,
-      "count": 3,
-      "spawnTier": "ground",
-      "item": {
-        "templateId": "wep_wp_092368a0"
-      }
+      "poolId": "maploot.m10_mesklin.stage1.large_chest",
+      "scope": "exclusive",
+      "tags": [
+        "m10"
+      ],
+      "stage": 1,
+      "refreshMode": "restock",
+      "preserveOrder": true,
+      "entries": [
+        {
+          "item": {
+            "weaponClass": "wp_brick",
+            "templateId": "wep_wp_092368a0",
+            "originName": "巨大透镜",
+            "itemId": "wep_wp_092368a0",
+            "name": "巨大透镜",
+            "kind": "WP",
+            "effect": 150,
+            "stack": 1,
+            "maxStack": 1
+          },
+          "count": 3
+        }
+      ]
     },
     {
-      "areaStage": 0,
-      "count": 5,
-      "spawnTier": "ground",
-      "item": {
-        "templateId": "itm_x_bb7b2b1a"
-      }
-    },
-    {
-      "areaStage": 0,
-      "count": 5,
-      "spawnTier": "ground",
-      "item": {
-        "templateId": "itm_x_78e34f26"
-      }
-    },
-    {
-      "areaStage": 0,
-      "count": 5,
-      "spawnTier": "ground",
-      "item": {
-        "templateId": "itm_er_b46e76b7"
-      }
-    },
-    {
-      "areaStage": 0,
-      "count": 3,
-      "spawnTier": "ground",
-      "item": {
-        "templateId": "con_pb2_48ed329f"
-      }
-    },
-    {
-      "areaStage": 0,
-      "count": 3,
-      "spawnTier": "ground",
-      "item": {
-        "templateId": "con_pb2_63de7957"
-      }
-    },
-    {
-      "areaStage": 0,
-      "count": 5,
-      "spawnTier": "ground",
-      "item": {
-        "templateId": "con_hs_146f61eb"
-      }
-    },
-    {
-      "areaStage": 0,
-      "count": 10,
-      "spawnTier": "ground",
-      "item": {
-        "templateId": "wep_wc_02396b3d"
-      }
-    },
-    {
-      "areaStage": 2,
-      "count": 8,
-      "spawnTier": "ground",
-      "item": {
-        "templateId": "wep_wc_02396b3d"
-      }
+      "poolId": "maploot.m10_mesklin.stage2.small_chest",
+      "scope": "exclusive",
+      "tags": [
+        "m10"
+      ],
+      "stage": 2,
+      "refreshMode": "restock",
+      "preserveOrder": true,
+      "entries": [
+        {
+          "item": {
+            "weaponClass": "wc_lob",
+            "templateId": "wep_wc_02396b3d",
+            "originName": "岩石",
+            "itemId": "wep_wc_02396b3d",
+            "name": "岩石",
+            "kind": "WC",
+            "effect": 10,
+            "stack": 30,
+            "maxStack": 30
+          },
+          "count": 8
+        }
+      ]
     }
-  ],
-  "npcSpawns": {}
+  ]
 }

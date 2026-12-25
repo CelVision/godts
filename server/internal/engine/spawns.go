@@ -421,6 +421,14 @@ func addStackedChestItem(ch *Chest, it config.ItemSpec) {
 	ch.Items = append(ch.Items, it)
 }
 
+func isDirectMapSpawn(sp config.MapItemSpawn) bool {
+	if sp.SpawnTier == "ground_forced" || sp.SpawnTier == "ground_hidden" {
+		return true
+	}
+	kind := strings.ToUpper(strings.TrimSpace(sp.Item.Kind))
+	return strings.HasPrefix(kind, "TO") || strings.HasPrefix(strings.ToLower(sp.Item.TemplateID), "trp_to_")
+}
+
 // spawnStageLootAndTrapsLocked replicates PHPDTS rs_game(16) map loot & map_99 distribution
 // with clear container vs ground separation:
 //   - Per-map fixed items (map_XX) are stacked inside Large Chests (rare gear) & Small Chests (map supplies),
@@ -480,9 +488,6 @@ func (w *SimWorld) spawnStageLootAndTrapsLocked(stage int) {
 
 	// 1. Collect per-map fixed items directly from the bound MapTemplate (smooth migration onto chest_rare / chest_supply).
 	for _, mid := range w.zoneOrder {
-		if handledAuthored[mid] {
-			continue
-		}
 		z := w.zones[mid]
 		if z == nil || (stage > 0 && mid != 0 && z.Meta.Restricted) {
 			continue
@@ -508,6 +513,9 @@ func (w *SimWorld) spawnStageLootAndTrapsLocked(stage int) {
 			if sp.AreaStage != stage && sp.AreaStage != 99 {
 				continue
 			}
+			if handledAuthored[mid] && !isDirectMapSpawn(sp) {
+				continue
+			}
 			if mid == 0 && sp.Item.EffectiveOriginName() == "煤气罐" && noCoal {
 				continue
 			}
@@ -524,9 +532,6 @@ func (w *SimWorld) spawnStageLootAndTrapsLocked(stage int) {
 		}
 	}
 	for _, mid := range w.zoneOrder {
-		if handledAuthored[mid] {
-			continue
-		}
 		z := w.zones[mid]
 		if z == nil || (stage > 0 && mid != 0 && z.Meta.Restricted) {
 			continue
@@ -539,6 +544,9 @@ func (w *SimWorld) spawnStageLootAndTrapsLocked(stage int) {
 		for _, it := range hiddenAnchorByMap[mid] {
 			lx, ly := w.findHiddenLootSpawnLocked(z, it)
 			w.addGroundItemLocked(z, &GroundItem{ID: w.allocID(), Item: it, X: lx, Y: ly, Tier: "ground_hidden"})
+		}
+		if handledAuthored[mid] {
+			continue
 		}
 
 		var largeChests []*Chest

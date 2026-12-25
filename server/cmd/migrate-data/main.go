@@ -25,6 +25,8 @@ func main() {
 	dst := flag.String("dst", "./data", "target normalized Go JSON data directory")
 	forceOverwrite := flag.Bool("force-overwrite-catalog", false, "override protection and overwrite catalog-migrated server/data files")
 	exportTemplates := flag.Bool("export-map-templates", false, "export 42 independent map_templates/*.json from existing server/data/maps without touching legacy catalog")
+	migrateLootPrefabs := flag.Bool("migrate-loot-prefabs", false, "migrate map template itemSpawns into staged lootPools while preserving direct ground anchors")
+	checkLootPrefabs := flag.Bool("check-loot-prefabs", false, "validate migrated loot prefab coverage and map_99/global pool parity")
 	flag.Parse()
 
 	if *exportTemplates {
@@ -32,6 +34,20 @@ func main() {
 			log.Fatalf("export-map-templates failed: %v", err)
 		}
 		log.Printf("export-map-templates completed successfully -> %s/map_templates", *dst)
+		return
+	}
+	if *migrateLootPrefabs {
+		if err := migrateLootPrefabsData(*dst); err != nil {
+			log.Fatalf("migrate-loot-prefabs failed: %v", err)
+		}
+		log.Printf("migrate-loot-prefabs completed successfully -> %s/map_templates", *dst)
+		return
+	}
+	if *checkLootPrefabs {
+		if err := checkLootPrefabsData(*dst); err != nil {
+			log.Fatalf("check-loot-prefabs failed: %v", err)
+		}
+		log.Printf("check-loot-prefabs passed -> %s", *dst)
 		return
 	}
 

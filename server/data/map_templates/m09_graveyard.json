@@ -15,7 +15,6 @@
     "tileMeters": 90,
     "isFullMap": true
   },
-  "buildings": [],
   "outdoorEntities": [
     {
       "id": "bone_pit_e",
@@ -27,21 +26,21 @@
     {
       "id": "bones_1",
       "atomId": "tile.m09.scattered_bones",
-      "x": 58.0,
-      "y": 43.0,
+      "x": 58,
+      "y": 43,
       "rotDeg": -15
     },
     {
       "id": "bones_2",
       "atomId": "tile.m09.scattered_bones",
       "x": 72.5,
-      "y": 54.0,
+      "y": 54,
       "rotDeg": 35
     },
     {
       "id": "bones_3",
       "atomId": "tile.m09.scattered_bones",
-      "x": 45.0,
+      "x": 45,
       "y": 38.5,
       "rotDeg": 8
     },
@@ -66,8 +65,8 @@
     {
       "id": "sarc_1",
       "atomId": "prop.m09.sarcophagus",
-      "x": 48.0,
-      "y": 21.0,
+      "x": 48,
+      "y": 21,
       "rotDeg": 32
     },
     {
@@ -80,7 +79,7 @@
     {
       "id": "sarc_3",
       "atomId": "prop.m09.sarcophagus",
-      "x": 23.0,
+      "x": 23,
       "y": 45.5,
       "rotDeg": 25
     },
@@ -95,13 +94,13 @@
       "id": "sarc_5",
       "atomId": "prop.m09.sarcophagus",
       "x": 67.5,
-      "y": 65.0,
+      "y": 65,
       "rotDeg": 28
     },
     {
       "id": "sarc_6",
       "atomId": "prop.m09.sarcophagus",
-      "x": 76.0,
+      "x": 76,
       "y": 27.5,
       "rotDeg": 35
     },
@@ -109,7 +108,7 @@
       "id": "rwall_1",
       "atomId": "prop.m09.ruin_wall",
       "x": 19.5,
-      "y": 72.0,
+      "y": 72,
       "rotDeg": 18
     },
     {
@@ -122,21 +121,21 @@
     {
       "id": "rwall_3",
       "atomId": "prop.m09.ruin_wall",
-      "x": 63.0,
-      "y": 29.0,
+      "x": 63,
+      "y": 29,
       "rotDeg": -30
     },
     {
       "id": "rwall_4",
       "atomId": "prop.m09.ruin_wall",
-      "x": 33.0,
+      "x": 33,
       "y": 14.5,
       "rotDeg": 8
     },
     {
       "id": "rwall_5",
       "atomId": "prop.m09.ruin_wall",
-      "x": 74.0,
+      "x": 74,
       "y": 73.5,
       "rotDeg": -22
     },
@@ -165,7 +164,7 @@
       "id": "grave_01",
       "atomId": "prop.m09.grave_v1",
       "x": 52.5,
-      "y": 13.0,
+      "y": 13,
       "rotDeg": -16
     },
     {
@@ -193,21 +192,21 @@
       "id": "grave_05",
       "atomId": "prop.m09.grave_v3",
       "x": 28.5,
-      "y": 58.0,
+      "y": 58,
       "rotDeg": 15
     },
     {
       "id": "grave_06",
       "atomId": "prop.m09.grave_sm_v1",
-      "x": 32.0,
+      "x": 32,
       "y": 59.5,
       "rotDeg": -22
     },
     {
       "id": "grave_07",
       "atomId": "prop.m09.grave_v1",
-      "x": 50.0,
-      "y": 68.0,
+      "x": 50,
+      "y": 68,
       "rotDeg": -14
     },
     {
@@ -227,7 +226,7 @@
     {
       "id": "grave_10",
       "atomId": "prop.m09.grave_sm_v3",
-      "x": 66.0,
+      "x": 66,
       "y": 55.5,
       "rotDeg": 18
     },
@@ -255,15 +254,15 @@
     {
       "id": "grave_14",
       "atomId": "prop.m09.grave_sm_v3",
-      "x": 45.0,
-      "y": 79.0,
+      "x": 45,
+      "y": 79,
       "rotDeg": -10
     },
     {
       "id": "calt_1",
       "atomId": "prop.m09.candle_altar",
       "x": 27.5,
-      "y": 12.0
+      "y": 12
     },
     {
       "id": "calt_2",
@@ -280,44 +279,44 @@
     {
       "id": "calt_4",
       "atomId": "prop.m09.candle_altar",
-      "x": 71.0,
+      "x": 71,
       "y": 61.5
     },
     {
       "id": "candle_1",
       "atomId": "prop.m09.candle",
       "x": 11.5,
-      "y": 20.0
+      "y": 20
     },
     {
       "id": "candle_2",
       "atomId": "prop.m09.candle",
       "x": 11.5,
-      "y": 43.0
+      "y": 43
     },
     {
       "id": "candle_3",
       "atomId": "prop.m09.candle",
-      "x": 79.0,
-      "y": 22.0
+      "x": 79,
+      "y": 22
     },
     {
       "id": "candle_4",
       "atomId": "prop.m09.candle",
       "x": 79.5,
-      "y": 54.0
+      "y": 54
     },
     {
       "id": "candle_5",
       "atomId": "prop.m09.candle",
-      "x": 12.0,
+      "x": 12,
       "y": 72.5
     },
     {
       "id": "candle_6",
       "atomId": "prop.m09.candle",
       "x": 60.5,
-      "y": 79.0
+      "y": 79
     },
     {
       "id": "thorn_01",
@@ -342,22 +341,22 @@
     {
       "id": "thorn_04",
       "atomId": "prop.m09.thorn_v1",
-      "x": 42.0,
+      "x": 42,
       "y": 75.5,
       "rotDeg": 15
     },
     {
       "id": "thorn_05",
       "atomId": "prop.m09.thorn_v2",
-      "x": 58.0,
-      "y": 75.0,
+      "x": 58,
+      "y": 75,
       "rotDeg": -22
     },
     {
       "id": "thorn_06",
       "atomId": "prop.m09.thorn_v3",
       "x": 41.5,
-      "y": 11.0,
+      "y": 11,
       "rotDeg": 30
     },
     {
@@ -371,20 +370,20 @@
       "id": "thorn_08",
       "atomId": "prop.m09.thorn_v2",
       "x": 8.5,
-      "y": 31.0,
+      "y": 31,
       "rotDeg": 20
     },
     {
       "id": "thorn_09",
       "atomId": "prop.m09.thorn_v3",
       "x": 78.5,
-      "y": 64.0,
+      "y": 64,
       "rotDeg": -28
     },
     {
       "id": "thorn_10",
       "atomId": "prop.m09.thorn_v1",
-      "x": 31.0,
+      "x": 31,
       "y": 46.5,
       "rotDeg": 12
     },
@@ -406,41 +405,41 @@
       "id": "oak_3",
       "atomId": "prop.m09.oak_v3",
       "x": 10.5,
-      "y": 79.0,
+      "y": 79,
       "rotDeg": 35
     },
     {
       "id": "oak_4",
       "atomId": "prop.m09.oak_v1",
       "x": 78.5,
-      "y": 79.0,
+      "y": 79,
       "rotDeg": -18
     },
     {
       "id": "oak_5",
       "atomId": "prop.m09.oak_v2",
       "x": 9.5,
-      "y": 58.0,
+      "y": 58,
       "rotDeg": 50
     },
     {
       "id": "oak_6",
       "atomId": "prop.m09.oak_v3",
       "x": 80.5,
-      "y": 43.0,
+      "y": 43,
       "rotDeg": -40
     },
     {
       "id": "oak_7",
       "atomId": "prop.m09.oak_v1",
-      "x": 9.0,
-      "y": 15.0,
+      "x": 9,
+      "y": 15,
       "rotDeg": 22
     },
     {
       "id": "oak_8",
       "atomId": "prop.m09.oak_v2",
-      "x": 58.0,
+      "x": 58,
       "y": 8.5,
       "rotDeg": -12
     }
@@ -449,9 +448,9 @@
     {
       "id": "tp_center_safe",
       "shape": "circle",
-      "cx": 45.0,
-      "cy": 45.0,
-      "r": 10.0,
+      "cx": 45,
+      "cy": 45,
+      "r": 10,
       "tags": [
         "player_tp_safe",
         "no_trap_spawn"
@@ -472,28 +471,25 @@
     "chestPoints": [
       {
         "x": 19.5,
-        "y": 12.0
+        "y": 12
       },
       {
-        "x": 62.0,
+        "x": 62,
         "y": 17.5
       },
       {
-        "x": 22.0,
+        "x": 22,
         "y": 65.5
       }
-    ],
-    "obstacles": [],
-    "bushes": [],
-    "scenery": []
+    ]
   },
   "devices": [
     {
       "id": "m09_pit_1",
       "deviceKind": "prop_m09_pitfall_rune_tile",
       "prefabId": "prop.m09.pitfall_rune_tile",
-      "x": 31.0,
-      "y": 31.0,
+      "x": 31,
+      "y": 31,
       "w": 2.8,
       "h": 2.8,
       "interactRadiusM": 2.4
@@ -514,48 +510,508 @@
       "instanceId": "m09_ctr_1",
       "containerId": "m09_blood_coffin",
       "x": 19.5,
-      "y": 12.0,
+      "y": 12,
       "capacityOverride": 5,
       "unlockStage": 1
     },
     {
       "instanceId": "m09_ctr_2",
       "containerId": "m09_grave_coffin",
-      "x": 62.0,
+      "x": 62,
       "y": 17.5,
       "capacityOverride": 5
     },
     {
       "instanceId": "m09_ctr_3",
       "containerId": "m09_tomb_trap_cache",
-      "x": 22.0,
+      "x": 22,
       "y": 65.5,
       "capacityOverride": 5
+    }
+  ],
+  "lootPools": [
+    {
+      "poolId": "maploot.m09_graveyard.stage0.large_chest",
+      "scope": "exclusive",
+      "tags": [
+        "m09"
+      ],
+      "stage": 0,
+      "refreshMode": "initial",
+      "preserveOrder": true,
+      "entries": [
+        {
+          "item": {
+            "weaponClass": "wp_club",
+            "templateId": "wep_wp_vampire_killer_9b4df18f",
+            "originName": "Vampire Killer",
+            "itemId": "wep_wp_vampire_killer_9b4df18f",
+            "name": "Vampire Killer",
+            "kind": "WP",
+            "effect": 150,
+            "stack": -1,
+            "maxStack": -1,
+            "flags": [
+              "r",
+              "p",
+              "y"
+            ]
+          },
+          "count": 2
+        },
+        {
+          "item": {
+            "templateId": "arm_db_eecbcda1",
+            "originName": "德古拉的斗篷",
+            "itemId": "arm_db_eecbcda1",
+            "name": "德古拉的斗篷",
+            "kind": "DB",
+            "effect": 520,
+            "stack": -1,
+            "maxStack": -1,
+            "flags": [
+              "B"
+            ]
+          },
+          "count": 2
+        },
+        {
+          "item": {
+            "weaponClass": "wk_blade",
+            "templateId": "wep_wk_bbd83fc7",
+            "originName": "德古拉的牙",
+            "itemId": "wep_wk_bbd83fc7",
+            "name": "德古拉的牙",
+            "kind": "WK",
+            "effect": 120,
+            "stack": -1,
+            "maxStack": -1,
+            "flags": [
+              "p"
+            ]
+          },
+          "count": 2
+        },
+        {
+          "item": {
+            "weaponClass": "wk_blade",
+            "templateId": "wep_wk_2ccb1dfb",
+            "originName": "【纳吉尼的毒牙】",
+            "itemId": "wep_wk_2ccb1dfb",
+            "name": "【纳吉尼的毒牙】",
+            "kind": "WK",
+            "effect": 63,
+            "stack": 21,
+            "maxStack": 21,
+            "flags": [
+              "p"
+            ]
+          },
+          "count": 2
+        },
+        {
+          "item": {
+            "weaponClass": "wc_flat",
+            "templateId": "wep_wc03_70d0fdf4",
+            "originName": "「被封印的艾克佐迪亚」",
+            "itemId": "wep_wc03_70d0fdf4",
+            "name": "「被封印的艾克佐迪亚」",
+            "kind": "WC03",
+            "effect": 1,
+            "stack": 1,
+            "maxStack": 1
+          },
+          "count": 1
+        },
+        {
+          "item": {
+            "weaponClass": "wc_flat",
+            "templateId": "wep_wc01_267517d9",
+            "originName": "「被封印者的左腕」",
+            "itemId": "wep_wc01_267517d9",
+            "name": "「被封印者的左腕」",
+            "kind": "WC01",
+            "effect": 1,
+            "stack": 1,
+            "maxStack": 1
+          },
+          "count": 1
+        },
+        {
+          "item": {
+            "weaponClass": "wc_flat",
+            "templateId": "wep_wc01_aabb3721",
+            "originName": "「被封印者的右腕」",
+            "itemId": "wep_wc01_aabb3721",
+            "name": "「被封印者的右腕」",
+            "kind": "WC01",
+            "effect": 1,
+            "stack": 1,
+            "maxStack": 1
+          },
+          "count": 1
+        },
+        {
+          "item": {
+            "weaponClass": "wc_flat",
+            "templateId": "wep_wc01_aac7ad67",
+            "originName": "「被封印者的左足」",
+            "itemId": "wep_wc01_aac7ad67",
+            "name": "「被封印者的左足」",
+            "kind": "WC01",
+            "effect": 1,
+            "stack": 1,
+            "maxStack": 1
+          },
+          "count": 1
+        },
+        {
+          "item": {
+            "weaponClass": "wc_flat",
+            "templateId": "wep_wc01_049aebfb",
+            "originName": "「被封印者的右足」",
+            "itemId": "wep_wc01_049aebfb",
+            "name": "「被封印者的右足」",
+            "kind": "WC01",
+            "effect": 1,
+            "stack": 1,
+            "maxStack": 1
+          },
+          "count": 1
+        },
+        {
+          "item": {
+            "weaponClass": "wc_flat",
+            "templateId": "wep_wc_e2b048de",
+            "originName": "「骷髅指挥」-仮",
+            "itemId": "wep_wc_e2b048de",
+            "name": "「骷髅指挥」-仮",
+            "kind": "WC",
+            "effect": 150,
+            "stack": 10,
+            "maxStack": 10
+          },
+          "count": 5
+        },
+        {
+          "item": {
+            "weaponClass": "wc_flat",
+            "templateId": "wep_wc_890ee7b4",
+            "originName": "「僵尸之主」-仮",
+            "itemId": "wep_wc_890ee7b4",
+            "name": "「僵尸之主」-仮",
+            "kind": "WC",
+            "effect": 160,
+            "stack": 8,
+            "maxStack": 8
+          },
+          "count": 5
+        },
+        {
+          "item": {
+            "weaponClass": "wc_flat",
+            "templateId": "wep_wc_6de73434",
+            "originName": "「死灵之颜」-仮",
+            "itemId": "wep_wc_6de73434",
+            "name": "「死灵之颜」-仮",
+            "kind": "WC",
+            "effect": 130,
+            "stack": 15,
+            "maxStack": 15
+          },
+          "count": 5
+        },
+        {
+          "item": {
+            "weaponClass": "wc_flat",
+            "templateId": "wep_wc_5e2a4aed",
+            "originName": "「吸血鬼领主」-仮",
+            "itemId": "wep_wc_5e2a4aed",
+            "name": "「吸血鬼领主」-仮",
+            "kind": "WC",
+            "effect": 180,
+            "stack": 15,
+            "maxStack": 15
+          },
+          "count": 5
+        },
+        {
+          "item": {
+            "templateId": "arm_dh04_6fba0fe5",
+            "originName": "曾经的荣光-晦暗",
+            "itemId": "arm_dh04_6fba0fe5",
+            "name": "曾经的荣光-晦暗",
+            "kind": "DH04",
+            "effect": 193,
+            "stack": 4,
+            "maxStack": 4
+          },
+          "count": 2
+        },
+        {
+          "item": {
+            "templateId": "arm_da04_ad4e6f57",
+            "originName": "曾经的荣光-巨盾",
+            "itemId": "arm_da04_ad4e6f57",
+            "name": "曾经的荣光-巨盾",
+            "kind": "DA04",
+            "effect": 260,
+            "stack": 4,
+            "maxStack": 4
+          },
+          "count": 2
+        },
+        {
+          "item": {
+            "templateId": "arm_df05_eb131235",
+            "originName": "曾经的荣光-迷宫",
+            "itemId": "arm_df05_eb131235",
+            "name": "曾经的荣光-迷宫",
+            "kind": "DF05",
+            "effect": 300,
+            "stack": 5,
+            "maxStack": 5
+          },
+          "count": 2
+        }
+      ]
+    },
+    {
+      "poolId": "maploot.m09_graveyard.stage0.small_chest",
+      "scope": "exclusive",
+      "tags": [
+        "m09"
+      ],
+      "stage": 0,
+      "refreshMode": "initial",
+      "preserveOrder": true,
+      "entries": [
+        {
+          "item": {
+            "templateId": "trp_tn_90d41519",
+            "originName": "落穴",
+            "itemId": "trp_tn_90d41519",
+            "name": "落穴",
+            "kind": "TN",
+            "effect": 300,
+            "stack": 1,
+            "maxStack": 1
+          },
+          "count": 2
+        },
+        {
+          "item": {
+            "templateId": "trp_tn_90d41519",
+            "originName": "落穴",
+            "itemId": "trp_tn_90d41519",
+            "name": "落穴",
+            "kind": "TN",
+            "effect": 300,
+            "stack": 1,
+            "maxStack": 1
+          },
+          "count": 5
+        },
+        {
+          "item": {
+            "templateId": "itm_y_e239fe6f",
+            "originName": "沉默磨刀石",
+            "itemId": "itm_y_e239fe6f",
+            "name": "沉默磨刀石",
+            "kind": "Y",
+            "effect": 5,
+            "stack": 1,
+            "maxStack": 1
+          },
+          "count": 8
+        },
+        {
+          "item": {
+            "templateId": "con_pb2_fbe18e08",
+            "originName": "幽灵",
+            "itemId": "con_pb2_fbe18e08",
+            "name": "幽灵",
+            "kind": "PB2",
+            "effect": 100,
+            "stack": 1,
+            "maxStack": 1
+          },
+          "count": 5
+        },
+        {
+          "item": {
+            "templateId": "con_pb2_41088bbf",
+            "originName": "怨灵",
+            "itemId": "con_pb2_41088bbf",
+            "name": "怨灵",
+            "kind": "PB2",
+            "effect": 100,
+            "stack": 1,
+            "maxStack": 1
+          },
+          "count": 5
+        },
+        {
+          "item": {
+            "templateId": "con_pb2_d10763fd",
+            "originName": "肥料",
+            "itemId": "con_pb2_d10763fd",
+            "name": "肥料",
+            "kind": "PB2",
+            "effect": 250,
+            "stack": 1,
+            "maxStack": 1
+          },
+          "count": 10
+        },
+        {
+          "item": {
+            "weaponClass": "wc_flat",
+            "templateId": "wep_wc01_1_31f3f172",
+            "originName": "「栗子球」★1",
+            "itemId": "wep_wc01_1_31f3f172",
+            "name": "「栗子球」★1",
+            "kind": "WC01",
+            "effect": 30,
+            "stack": 20,
+            "maxStack": 20,
+            "flags": [
+              "d",
+              "j"
+            ]
+          },
+          "count": 7
+        },
+        {
+          "item": {
+            "weaponClass": "wc_flat",
+            "templateId": "wep_wc02_2_89ab81b1",
+            "originName": "僵尸带菌者 ★2",
+            "itemId": "wep_wc02_2_89ab81b1",
+            "name": "僵尸带菌者 ★2",
+            "kind": "WC02",
+            "effect": 10,
+            "stack": 50,
+            "maxStack": 50,
+            "flags": [
+              "p",
+              "s"
+            ]
+          },
+          "count": 8
+        }
+      ]
+    },
+    {
+      "poolId": "maploot.m09_graveyard.stage1.small_chest",
+      "scope": "exclusive",
+      "tags": [
+        "m09"
+      ],
+      "stage": 1,
+      "refreshMode": "restock",
+      "preserveOrder": true,
+      "entries": [
+        {
+          "item": {
+            "templateId": "trp_tn_03e3db1a",
+            "originName": "爆裂装甲",
+            "itemId": "trp_tn_03e3db1a",
+            "name": "爆裂装甲",
+            "kind": "TN",
+            "effect": 500,
+            "stack": 1,
+            "maxStack": 1
+          },
+          "count": 5
+        },
+        {
+          "item": {
+            "templateId": "trp_tn_03e3db1a",
+            "originName": "爆裂装甲",
+            "itemId": "trp_tn_03e3db1a",
+            "name": "爆裂装甲",
+            "kind": "TN",
+            "effect": 500,
+            "stack": 1,
+            "maxStack": 1
+          },
+          "count": 5
+        },
+        {
+          "item": {
+            "templateId": "itm_y_4a3f57f1",
+            "originName": "黑磨刀石",
+            "itemId": "itm_y_4a3f57f1",
+            "name": "黑磨刀石",
+            "kind": "Y",
+            "effect": 25,
+            "stack": 1,
+            "maxStack": 1
+          },
+          "count": 5
+        },
+        {
+          "item": {
+            "templateId": "con_hb_e5f09a16",
+            "originName": "鲜红的生血",
+            "itemId": "con_hb_e5f09a16",
+            "name": "鲜红的生血",
+            "kind": "HB",
+            "effect": 580,
+            "stack": 1,
+            "maxStack": 1
+          },
+          "count": 1
+        }
+      ]
+    },
+    {
+      "poolId": "maploot.m09_graveyard.stage2.small_chest",
+      "scope": "exclusive",
+      "tags": [
+        "m09"
+      ],
+      "stage": 2,
+      "refreshMode": "restock",
+      "preserveOrder": true,
+      "entries": [
+        {
+          "item": {
+            "templateId": "trp_tn_6a850005",
+            "originName": "【奈落的落穴】",
+            "itemId": "trp_tn_6a850005",
+            "name": "【奈落的落穴】",
+            "kind": "TN",
+            "effect": 700,
+            "stack": 1,
+            "maxStack": 1
+          },
+          "count": 5
+        },
+        {
+          "item": {
+            "templateId": "trp_tn_6a850005",
+            "originName": "【奈落的落穴】",
+            "itemId": "trp_tn_6a850005",
+            "name": "【奈落的落穴】",
+            "kind": "TN",
+            "effect": 700,
+            "stack": 1,
+            "maxStack": 1
+          },
+          "count": 5
+        }
+      ]
     }
   ],
   "itemSpawns": [
     {
       "areaStage": 0,
-      "count": 2,
-      "spawnTier": "ground",
-      "item": {
-        "templateId": "trp_tn_90d41519"
-      }
-    },
-    {
-      "areaStage": 0,
       "count": 10,
       "spawnTier": "ground",
       "item": {
         "templateId": "trp_to_78ff3ffd"
-      }
-    },
-    {
-      "areaStage": 1,
-      "count": 5,
-      "spawnTier": "ground",
-      "item": {
-        "templateId": "trp_tn_03e3db1a"
       }
     },
     {
@@ -568,26 +1024,10 @@
     },
     {
       "areaStage": 2,
-      "count": 5,
-      "spawnTier": "ground",
-      "item": {
-        "templateId": "trp_tn_6a850005"
-      }
-    },
-    {
-      "areaStage": 2,
       "count": 15,
       "spawnTier": "ground",
       "item": {
         "templateId": "trp_to_9f57f1f7"
-      }
-    },
-    {
-      "areaStage": 0,
-      "count": 5,
-      "spawnTier": "ground",
-      "item": {
-        "templateId": "trp_tn_90d41519"
       }
     },
     {
@@ -600,14 +1040,6 @@
     },
     {
       "areaStage": 1,
-      "count": 5,
-      "spawnTier": "ground",
-      "item": {
-        "templateId": "trp_tn_03e3db1a"
-      }
-    },
-    {
-      "areaStage": 1,
       "count": 10,
       "spawnTier": "ground",
       "item": {
@@ -616,212 +1048,11 @@
     },
     {
       "areaStage": 2,
-      "count": 5,
-      "spawnTier": "ground",
-      "item": {
-        "templateId": "trp_tn_6a850005"
-      }
-    },
-    {
-      "areaStage": 2,
       "count": 10,
       "spawnTier": "ground",
       "item": {
         "templateId": "trp_to_9f57f1f7"
-      }
-    },
-    {
-      "areaStage": 0,
-      "count": 8,
-      "spawnTier": "ground",
-      "item": {
-        "templateId": "itm_y_e239fe6f"
-      }
-    },
-    {
-      "areaStage": 1,
-      "count": 5,
-      "spawnTier": "ground",
-      "item": {
-        "templateId": "itm_y_4a3f57f1"
-      }
-    },
-    {
-      "areaStage": 0,
-      "count": 5,
-      "spawnTier": "ground",
-      "item": {
-        "templateId": "con_pb2_fbe18e08"
-      }
-    },
-    {
-      "areaStage": 0,
-      "count": 5,
-      "spawnTier": "ground",
-      "item": {
-        "templateId": "con_pb2_41088bbf"
-      }
-    },
-    {
-      "areaStage": 0,
-      "count": 10,
-      "spawnTier": "ground",
-      "item": {
-        "templateId": "con_pb2_d10763fd"
-      }
-    },
-    {
-      "areaStage": 0,
-      "count": 2,
-      "spawnTier": "ground",
-      "item": {
-        "templateId": "wep_wp_vampire_killer_9b4df18f"
-      }
-    },
-    {
-      "areaStage": 0,
-      "count": 2,
-      "spawnTier": "ground",
-      "item": {
-        "templateId": "arm_db_eecbcda1"
-      }
-    },
-    {
-      "areaStage": 0,
-      "count": 2,
-      "spawnTier": "ground",
-      "item": {
-        "templateId": "wep_wk_bbd83fc7"
-      }
-    },
-    {
-      "areaStage": 0,
-      "count": 2,
-      "spawnTier": "ground",
-      "item": {
-        "templateId": "wep_wk_2ccb1dfb"
-      }
-    },
-    {
-      "areaStage": 99,
-      "count": 1,
-      "spawnTier": "ground",
-      "item": {
-        "templateId": "wep_wc03_70d0fdf4"
-      }
-    },
-    {
-      "areaStage": 99,
-      "count": 1,
-      "spawnTier": "ground",
-      "item": {
-        "templateId": "wep_wc01_267517d9"
-      }
-    },
-    {
-      "areaStage": 99,
-      "count": 1,
-      "spawnTier": "ground",
-      "item": {
-        "templateId": "wep_wc01_aabb3721"
-      }
-    },
-    {
-      "areaStage": 99,
-      "count": 1,
-      "spawnTier": "ground",
-      "item": {
-        "templateId": "wep_wc01_aac7ad67"
-      }
-    },
-    {
-      "areaStage": 99,
-      "count": 1,
-      "spawnTier": "ground",
-      "item": {
-        "templateId": "wep_wc01_049aebfb"
-      }
-    },
-    {
-      "areaStage": 99,
-      "count": 7,
-      "spawnTier": "ground",
-      "item": {
-        "templateId": "wep_wc01_1_31f3f172"
-      }
-    },
-    {
-      "areaStage": 0,
-      "count": 5,
-      "spawnTier": "ground",
-      "item": {
-        "templateId": "wep_wc_e2b048de"
-      }
-    },
-    {
-      "areaStage": 0,
-      "count": 5,
-      "spawnTier": "ground",
-      "item": {
-        "templateId": "wep_wc_890ee7b4"
-      }
-    },
-    {
-      "areaStage": 0,
-      "count": 5,
-      "spawnTier": "ground",
-      "item": {
-        "templateId": "wep_wc_6de73434"
-      }
-    },
-    {
-      "areaStage": 0,
-      "count": 5,
-      "spawnTier": "ground",
-      "item": {
-        "templateId": "wep_wc_5e2a4aed"
-      }
-    },
-    {
-      "areaStage": 99,
-      "count": 8,
-      "spawnTier": "ground",
-      "item": {
-        "templateId": "wep_wc02_2_89ab81b1"
-      }
-    },
-    {
-      "areaStage": 0,
-      "count": 2,
-      "spawnTier": "ground",
-      "item": {
-        "templateId": "arm_dh04_6fba0fe5"
-      }
-    },
-    {
-      "areaStage": 0,
-      "count": 2,
-      "spawnTier": "ground",
-      "item": {
-        "templateId": "arm_da04_ad4e6f57"
-      }
-    },
-    {
-      "areaStage": 0,
-      "count": 2,
-      "spawnTier": "ground",
-      "item": {
-        "templateId": "arm_df05_eb131235"
-      }
-    },
-    {
-      "areaStage": 1,
-      "count": 1,
-      "spawnTier": "ground",
-      "item": {
-        "templateId": "con_hb_e5f09a16"
       }
     }
-  ],
-  "npcSpawns": {}
+  ]
 }

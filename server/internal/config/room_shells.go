@@ -311,6 +311,23 @@ func rectToPolyWorld(x, y, w, h, worldW, worldH, plX, plY, rotDeg float64) []Vec
 	return out
 }
 
+// Buildings and room frames use the same clockwise leaf vertices. The axis-aligned
+// bounds only narrow down collision candidates for a diagonal leaf.
+func worldDoorSlot(id, device string, cx, cy, w, h, angle float64) ShellDoorSlot {
+	angle = normDeg360(angle)
+	bw, bh := rotateAABBExtents(w, h, angle)
+	d := ShellDoorSlot{ID: id, DefaultDevice: device, X: cx - bw/2, Y: cy - bh/2, W: bw, H: bh, RotDeg: angle}
+	if math.Abs(math.Remainder(angle, 90)) > .001 {
+		hw, hh := w/2, h/2
+		d.Points = []Vec2{{-hw, -hh}, {hw, -hh}, {hw, hh}, {-hw, hh}}
+		for i, p := range d.Points {
+			dx, dy := rotateVecCW(p.X, p.Y, angle)
+			d.Points[i] = Vec2{X: cx + dx, Y: cy + dy}
+		}
+	}
+	return d
+}
+
 // ExpandRoomFrame transforms a RoomShellDef into world coordinates for a single RoomFramePlacement.
 // Pure function: never mutates shell or pl.
 func ExpandRoomFrame(shell RoomShellDef, pl RoomFramePlacement) ExpandedRoomFrame {
@@ -349,20 +366,7 @@ func ExpandRoomFrame(shell RoomShellDef, pl RoomFramePlacement) ExpandedRoomFram
 
 	for _, ds := range shell.DoorSlots {
 		cx, cy := transformShellPoint(ds.X+ds.W*0.5, ds.Y+ds.H*0.5, shell.WorldW, shell.WorldH, pl.X, pl.Y, pl.RotDeg)
-		nw, nh := ds.W, ds.H
-		normRot := math.Mod(math.Mod(pl.RotDeg+ds.RotDeg, 360)+360, 360)
-		if math.Abs(normRot-90) < 1 || math.Abs(normRot-270) < 1 {
-			nw, nh = ds.H, ds.W
-		}
-		out.DoorSlots = append(out.DoorSlots, ShellDoorSlot{
-			ID:            prefix + ds.ID,
-			X:             cx - nw*0.5,
-			Y:             cy - nh*0.5,
-			W:             nw,
-			H:             nh,
-			RotDeg:        normRot,
-			DefaultDevice: ds.DefaultDevice,
-		})
+		out.DoorSlots = append(out.DoorSlots, worldDoorSlot(prefix+ds.ID, ds.DefaultDevice, cx, cy, ds.W, ds.H, pl.RotDeg+ds.RotDeg))
 	}
 
 	for _, cs := range shell.ContainerSlots {

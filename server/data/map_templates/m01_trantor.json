@@ -319,7 +319,7 @@
     {
       "areaStage": 0,
       "count": 3,
-      "spawnTier": "ground",
+      "spawnTier": "small_chest",
       "item": {
         "templateId": "itm_x_1213d9f8"
       }
@@ -327,7 +327,7 @@
     {
       "areaStage": 1,
       "count": 3,
-      "spawnTier": "ground",
+      "spawnTier": "small_chest",
       "item": {
         "templateId": "itm_x_1213d9f8"
       }
@@ -335,7 +335,7 @@
     {
       "areaStage": 0,
       "count": 6,
-      "spawnTier": "ground",
+      "spawnTier": "small_chest",
       "item": {
         "templateId": "trp_tn_1f967461"
       }
@@ -351,7 +351,7 @@
     {
       "areaStage": 0,
       "count": 5,
-      "spawnTier": "ground",
+      "spawnTier": "small_chest",
       "item": {
         "templateId": "amm_gbe_552b3a42",
         "stack": 20
@@ -360,7 +360,7 @@
     {
       "areaStage": 99,
       "count": 5,
-      "spawnTier": "ground",
+      "spawnTier": "small_chest",
       "item": {
         "templateId": "amm_gbe_552b3a42",
         "stack": 20
@@ -369,7 +369,7 @@
     {
       "areaStage": 0,
       "count": 5,
-      "spawnTier": "ground",
+      "spawnTier": "small_chest",
       "item": {
         "templateId": "amm_gb_827ba73e"
       }
@@ -377,7 +377,7 @@
     {
       "areaStage": 99,
       "count": 7,
-      "spawnTier": "ground",
+      "spawnTier": "small_chest",
       "item": {
         "templateId": "con_hs_46952f73"
       }
@@ -385,7 +385,7 @@
     {
       "areaStage": 0,
       "count": 7,
-      "spawnTier": "ground",
+      "spawnTier": "small_chest",
       "item": {
         "templateId": "con_hs_46952f73"
       }
@@ -393,7 +393,7 @@
     {
       "areaStage": 1,
       "count": 0,
-      "spawnTier": "ground",
+      "spawnTier": "small_chest",
       "item": {
         "templateId": "con_hs_46952f73"
       }
@@ -401,7 +401,7 @@
     {
       "areaStage": 99,
       "count": 3,
-      "spawnTier": "ground",
+      "spawnTier": "small_chest",
       "item": {
         "templateId": "con_ps_4591cc36"
       }
@@ -409,7 +409,7 @@
     {
       "areaStage": 0,
       "count": 5,
-      "spawnTier": "ground",
+      "spawnTier": "large_chest",
       "item": {
         "templateId": "wep_wc_061f8658"
       }
@@ -417,7 +417,7 @@
     {
       "areaStage": 0,
       "count": 7,
-      "spawnTier": "ground",
+      "spawnTier": "small_chest",
       "item": {
         "templateId": "wep_wd_ied_8d8f2ae0"
       }
@@ -425,7 +425,7 @@
     {
       "areaStage": 1,
       "count": 3,
-      "spawnTier": "ground",
+      "spawnTier": "large_chest",
       "item": {
         "templateId": "wep_wd_ied_286ee2e0"
       }
@@ -433,7 +433,7 @@
     {
       "areaStage": 1,
       "count": 2,
-      "spawnTier": "ground",
+      "spawnTier": "large_chest",
       "item": {
         "templateId": "arm_dh_21e4b7cd"
       }
@@ -441,7 +441,7 @@
     {
       "areaStage": 0,
       "count": 3,
-      "spawnTier": "ground",
+      "spawnTier": "small_chest",
       "item": {
         "templateId": "acc_a_f2a25934"
       }

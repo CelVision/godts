@@ -135,7 +135,6 @@ func (w *SimWorld) seedUniverse() {
 	w.initMatchScheduleLocked()
 	w.seedMapPoolsLocked(0)
 	w.spawnInitialWave()
-	w.anchorHiddenSCPCloudLocked()
 }
 
 func (w *SimWorld) stockZoneChestsLocked(z *MapZone) {

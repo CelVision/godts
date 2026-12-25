@@ -474,6 +474,7 @@ type RadarReportView struct {
 }
 
 type ChestView struct {
+	ReachDistanceM *float64      `json:"reachDistanceM,omitempty"`
 	VisualW        float64       `json:"visualW,omitempty"`
 	VisualH        float64       `json:"visualH,omitempty"`
 	ID             uint64        `json:"id"`

@@ -10,30 +10,27 @@
   "thumbnail": "location/32.jpg",
   "biomeId": "scifi_facility",
   "isIndoor": true,
-  "weatherExposure": 0.0,
+  "weatherExposure": 0,
   "flags": [
     "deepzone",
     "polygon_colliders"
   ],
   "baseFloor": {
     "asset": "/assets/terrains/m32_scp_sterile_corridor.png",
-    "tileMeters": 15,
-    "isFullMap": false
+    "tileMeters": 15
   },
   "buildings": [
     {
       "id": "cell_nw",
       "buildingId": "bld.m32.cell_nwse",
       "x": 2.6,
-      "y": 2.6,
-      "rotDeg": 0
+      "y": 2.6
     },
     {
       "id": "cell_ne",
       "buildingId": "bld.m32.cell_nesw",
       "x": 53.1,
-      "y": 2.6,
-      "rotDeg": 0
+      "y": 2.6
     },
     {
       "id": "cell_sw",
@@ -78,14 +75,14 @@
     {
       "id": "fl_ctrl",
       "atomId": "tile.m32.fl_ctrl",
-      "x": 45.0,
-      "y": 45.0
+      "x": 45,
+      "y": 45
     },
     {
       "id": "acid_rim",
       "atomId": "tile.m32.acid_rim",
-      "x": 19.0,
-      "y": 19.0
+      "x": 19,
+      "y": 19
     },
     {
       "id": "haz_ne",
@@ -96,33 +93,33 @@
     {
       "id": "gr_n",
       "atomId": "tile.m32.grate_h",
-      "x": 45.0,
-      "y": 14.0,
+      "x": 45,
+      "y": 14,
       "rotDeg": 90
     },
     {
       "id": "gr_s",
       "atomId": "tile.m32.grate_h",
-      "x": 45.0,
-      "y": 76.0,
+      "x": 45,
+      "y": 76,
       "rotDeg": 90
     },
     {
       "id": "gr_w",
       "atomId": "tile.m32.grate_h",
-      "x": 16.0,
-      "y": 45.0
+      "x": 16,
+      "y": 45
     },
     {
       "id": "gr_e",
       "atomId": "tile.m32.grate_h",
-      "x": 74.0,
-      "y": 45.0
+      "x": 74,
+      "y": 45
     },
     {
       "id": "m32_sw_coffin",
       "atomId": "prop.m32.coffin",
-      "x": 19.0,
+      "x": 19,
       "y": 67.1
     },
     {
@@ -140,63 +137,63 @@
     {
       "id": "ne_p1",
       "atomId": "prop.m32.pillar",
-      "x": 64.0,
-      "y": 14.0
+      "x": 64,
+      "y": 14
     },
     {
       "id": "ne_p2",
       "atomId": "prop.m32.pillar",
-      "x": 76.0,
-      "y": 25.0
+      "x": 76,
+      "y": 25
     },
     {
       "id": "sw_p1",
       "atomId": "prop.m32.pillar",
-      "x": 10.0,
-      "y": 61.0
+      "x": 10,
+      "y": 61
     },
     {
       "id": "sw_p2",
       "atomId": "prop.m32.pillar",
-      "x": 28.0,
-      "y": 79.0
+      "x": 28,
+      "y": 79
     },
     {
       "id": "se_p1",
       "atomId": "prop.m32.pillar",
       "x": 62.5,
-      "y": 64.0
+      "y": 64
     },
     {
       "id": "se_p2",
       "atomId": "prop.m32.pillar",
       "x": 78.5,
-      "y": 76.0
+      "y": 76
     },
     {
       "id": "se_b1",
       "atomId": "prop.m32.bench",
       "x": 65.5,
-      "y": 73.0
+      "y": 73
     },
     {
       "id": "se_b2",
       "atomId": "prop.m32.bench",
       "x": 75.5,
-      "y": 73.0
+      "y": 73
     },
     {
       "id": "mt_nw",
       "atomId": "prop.m32.mon_tbl",
       "x": 10.5,
-      "y": 22.0,
+      "y": 22,
       "rotDeg": 90
     },
     {
       "id": "mt_ne",
       "atomId": "prop.m32.mon_tbl",
-      "x": 62.0,
-      "y": 25.0
+      "x": 62,
+      "y": 25
     },
     {
       "id": "mt_sw",
@@ -207,7 +204,7 @@
     {
       "id": "mt_se",
       "atomId": "prop.m32.mon_tbl",
-      "x": 75.0,
+      "x": 75,
       "y": 62.5
     },
     {
@@ -246,9 +243,9 @@
     {
       "id": "tp_ctrl_safe",
       "shape": "circle",
-      "cx": 45.0,
-      "cy": 45.0,
-      "r": 6.0,
+      "cx": 45,
+      "cy": 45,
+      "r": 6,
       "tags": [
         "player_tp_safe",
         "no_trap_spawn"
@@ -258,9 +255,9 @@
       "id": "tp_corr_n",
       "shape": "rect",
       "x": 39.5,
-      "y": 4.0,
-      "w": 11.0,
-      "h": 30.0,
+      "y": 4,
+      "w": 11,
+      "h": 30,
       "tags": [
         "player_tp_safe",
         "no_trap_spawn"
@@ -270,9 +267,9 @@
       "id": "tp_corr_s",
       "shape": "rect",
       "x": 39.5,
-      "y": 56.0,
-      "w": 11.0,
-      "h": 30.0,
+      "y": 56,
+      "w": 11,
+      "h": 30,
       "tags": [
         "player_tp_safe",
         "no_trap_spawn"
@@ -281,10 +278,10 @@
     {
       "id": "tp_corr_w",
       "shape": "rect",
-      "x": 4.0,
+      "x": 4,
       "y": 39.5,
-      "w": 30.0,
-      "h": 11.0,
+      "w": 30,
+      "h": 11,
       "tags": [
         "player_tp_safe",
         "no_trap_spawn"
@@ -293,10 +290,10 @@
     {
       "id": "tp_corr_e",
       "shape": "rect",
-      "x": 56.0,
+      "x": 56,
       "y": 39.5,
-      "w": 30.0,
-      "h": 11.0,
+      "w": 30,
+      "h": 11,
       "tags": [
         "player_tp_safe",
         "no_trap_spawn"
@@ -336,6 +333,40 @@
         "kind": "containment_se",
         "x": 70,
         "y": 70
+      }
+    ],
+    "chestPoints": [
+      {
+        "x": 11,
+        "y": 29
+      },
+      {
+        "x": 28,
+        "y": 11
+      },
+      {
+        "x": 62,
+        "y": 29
+      },
+      {
+        "x": 79,
+        "y": 11
+      },
+      {
+        "x": 11,
+        "y": 79
+      },
+      {
+        "x": 28,
+        "y": 60
+      },
+      {
+        "x": 62,
+        "y": 79
+      },
+      {
+        "x": 79,
+        "y": 60
       }
     ],
     "terrainZones": [
@@ -406,44 +437,7 @@
           }
         ]
       }
-    ],
-    "chestPoints": [
-      {
-        "x": 11,
-        "y": 29
-      },
-      {
-        "x": 28,
-        "y": 11
-      },
-      {
-        "x": 62,
-        "y": 29
-      },
-      {
-        "x": 79,
-        "y": 11
-      },
-      {
-        "x": 11,
-        "y": 79
-      },
-      {
-        "x": 28,
-        "y": 60
-      },
-      {
-        "x": 62,
-        "y": 79
-      },
-      {
-        "x": 79,
-        "y": 60
-      }
-    ],
-    "obstacles": [],
-    "bushes": [],
-    "scenery": []
+    ]
   },
   "devices": [
     {
@@ -471,7 +465,7 @@
       "deviceKind": "prop_m32_scp_blast_door",
       "prefabId": "prop.m32.scp_blast_door",
       "x": 34.6,
-      "y": 64.0,
+      "y": 64,
       "w": 2.3,
       "h": 8.5,
       "interactRadiusM": 3.2
@@ -481,7 +475,7 @@
       "deviceKind": "prop_m32_scp_blast_door",
       "prefabId": "prop.m32.scp_blast_door",
       "x": 53.1,
-      "y": 64.0,
+      "y": 64,
       "w": 2.3,
       "h": 8.5,
       "interactRadiusM": 3.2
@@ -494,7 +488,7 @@
       "y": 36.8,
       "w": 7.6,
       "h": 3.2,
-      "interactRadiusM": 3.0
+      "interactRadiusM": 3
     },
     {
       "id": "m32_scp294_host",
@@ -502,7 +496,7 @@
       "prefabId": "landmark.m32.scp294_main_machine",
       "x": 37.6,
       "y": 49.4,
-      "w": 3.0,
+      "w": 3,
       "h": 2.4,
       "interactRadiusM": 2.6
     }
@@ -512,36 +506,131 @@
       "instanceId": "m32_ctr_1",
       "containerId": "m32_scp_cell_vault_locker",
       "x": 10.5,
-      "y": 29.0,
+      "y": 29,
       "capacityOverride": 6
     },
     {
       "instanceId": "m32_ctr_2",
       "containerId": "m32_scp_cell_vault_locker",
-      "x": 79.0,
-      "y": 11.0,
+      "x": 79,
+      "y": 11,
       "capacityOverride": 6
     },
     {
       "instanceId": "m32_ctr_3",
       "containerId": "m32_scp_cell_vault_locker",
-      "x": 11.0,
-      "y": 79.0,
+      "x": 11,
+      "y": 79,
       "capacityOverride": 6
     },
     {
       "instanceId": "m32_ctr_4",
       "containerId": "m32_scp_cell_vault_locker",
-      "x": 79.0,
-      "y": 60.0,
+      "x": 79,
+      "y": 60,
       "capacityOverride": 6
     },
     {
       "instanceId": "m32_ctr_5",
       "containerId": "m32_scp294_dispenser_bar",
       "x": 39.5,
-      "y": 48.0,
+      "y": 48,
       "capacityOverride": 4
+    }
+  ],
+  "lootPools": [
+    {
+      "poolId": "maploot.m32_scp_facility.stage0.small_chest",
+      "scope": "exclusive",
+      "tags": [
+        "m32"
+      ],
+      "stage": 0,
+      "refreshMode": "initial",
+      "preserveOrder": true,
+      "entries": [
+        {
+          "item": {
+            "templateId": "con_pb_scp_294_6bfb62fc",
+            "originName": "SCP-294的饮料",
+            "itemId": "con_pb_scp_294_6bfb62fc",
+            "name": "SCP-294的饮料",
+            "kind": "PB",
+            "effect": 500,
+            "stack": 10,
+            "maxStack": 10
+          },
+          "count": 20
+        },
+        {
+          "item": {
+            "templateId": "con_hb_scp_294_ba553bc2",
+            "originName": "SCP-294的饮料",
+            "itemId": "con_hb_scp_294_ba553bc2",
+            "name": "SCP-294的饮料",
+            "kind": "HB",
+            "effect": 500,
+            "stack": 10,
+            "maxStack": 10
+          },
+          "count": 20
+        },
+        {
+          "item": {
+            "templateId": "con_ms_scp_294_89f7b406",
+            "originName": "SCP-294的饮料",
+            "itemId": "con_ms_scp_294_89f7b406",
+            "name": "SCP-294的饮料",
+            "kind": "MS",
+            "effect": 30,
+            "stack": 4,
+            "maxStack": 4
+          },
+          "count": 5
+        },
+        {
+          "item": {
+            "templateId": "itm_vv_scp_006_45284819",
+            "originName": "SCP-006",
+            "itemId": "itm_vv_scp_006_45284819",
+            "name": "SCP-006",
+            "kind": "VV",
+            "effect": 60,
+            "stack": 1,
+            "maxStack": 1
+          },
+          "count": 5
+        },
+        {
+          "item": {
+            "templateId": "con_pb_scp_294_b6e8fddb",
+            "originName": "SCP-294",
+            "itemId": "con_pb_scp_294_b6e8fddb",
+            "name": "SCP-294",
+            "kind": "PB",
+            "effect": 70,
+            "stack": -1,
+            "maxStack": -1,
+            "flags": [
+              "Z"
+            ]
+          },
+          "count": 5
+        },
+        {
+          "item": {
+            "templateId": "con_me_scp_500_2af543ad",
+            "originName": "SCP-500",
+            "itemId": "con_me_scp_500_2af543ad",
+            "name": "SCP-500",
+            "kind": "ME",
+            "effect": 20,
+            "stack": 6,
+            "maxStack": 6
+          },
+          "count": 5
+        }
+      ]
     }
   ],
   "itemSpawns": [
@@ -552,57 +641,33 @@
       "item": {
         "templateId": "itm_fy_02b82330"
       }
-    },
-    {
-      "areaStage": 0,
-      "count": 20,
-      "spawnTier": "ground",
-      "item": {
-        "templateId": "con_pb_scp_294_6bfb62fc"
-      }
-    },
-    {
-      "areaStage": 0,
-      "count": 20,
-      "spawnTier": "ground",
-      "item": {
-        "templateId": "con_hb_scp_294_ba553bc2"
-      }
-    },
-    {
-      "areaStage": 0,
-      "count": 5,
-      "spawnTier": "ground",
-      "item": {
-        "templateId": "con_ms_scp_294_89f7b406"
-      }
-    },
-    {
-      "areaStage": 0,
-      "count": 5,
-      "spawnTier": "ground",
-      "item": {
-        "templateId": "itm_vv_scp_006_45284819"
-      }
-    },
-    {
-      "areaStage": 0,
-      "count": 5,
-      "spawnTier": "ground",
-      "item": {
-        "templateId": "con_pb_scp_294_b6e8fddb"
-      }
-    },
-    {
-      "areaStage": 0,
-      "count": 5,
-      "spawnTier": "ground",
-      "item": {
-        "templateId": "con_me_scp_500_2af543ad"
-      }
     }
   ],
   "npcSpawns": {
     "88": 4
+  },
+  "npcSpawnPoints": {
+    "88": [
+      {
+        "x": 19,
+        "y": 72,
+        "name": "SCP-076"
+      },
+      {
+        "x": 70.25,
+        "y": 19.75,
+        "name": "SCP-173"
+      },
+      {
+        "x": 26.5,
+        "y": 19,
+        "name": "SCP-682"
+      },
+      {
+        "x": 70,
+        "y": 70,
+        "name": "SCP-958"
+      }
+    ]
   }
 }

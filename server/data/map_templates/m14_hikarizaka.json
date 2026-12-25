@@ -19,90 +19,88 @@
     {
       "id": "bld_nw",
       "buildingId": "bld.m14.nw_class",
-      "x": 6.0,
-      "y": 6.0,
-      "rotDeg": 0
+      "x": 6,
+      "y": 6
     },
     {
       "id": "bld_ne",
       "buildingId": "bld.m14.ne_lab",
-      "x": 52.0,
-      "y": 6.0,
-      "rotDeg": 0
+      "x": 52,
+      "y": 6
     }
   ],
   "outdoorEntities": [
     {
       "id": "fl_nw",
       "atomId": "tile.m14.class_floor",
-      "x": 22.0,
-      "y": 17.0
+      "x": 22,
+      "y": 17
     },
     {
       "id": "fl_ne",
       "atomId": "tile.m14.lab_floor",
-      "x": 68.0,
-      "y": 17.0
+      "x": 68,
+      "y": 17
     },
     {
       "id": "bear_nw",
       "atomId": "prop.m14.bear_shelf",
-      "x": 32.0,
+      "x": 32,
       "y": 11.2
     },
     {
       "id": "dk_1",
       "atomId": "prop.m14.desk",
-      "x": 16.0,
-      "y": 13.0
+      "x": 16,
+      "y": 13
     },
     {
       "id": "dk_2",
       "atomId": "prop.m14.desk",
       "x": 20.5,
-      "y": 13.0
+      "y": 13
     },
     {
       "id": "dk_3",
       "atomId": "prop.m14.desk",
-      "x": 25.0,
-      "y": 13.0
+      "x": 25,
+      "y": 13
     },
     {
       "id": "dk_4",
       "atomId": "prop.m14.desk",
-      "x": 16.0,
-      "y": 18.0
+      "x": 16,
+      "y": 18
     },
     {
       "id": "dk_5",
       "atomId": "prop.m14.desk",
       "x": 20.5,
-      "y": 18.0
+      "y": 18
     },
     {
       "id": "dk_6",
       "atomId": "prop.m14.desk",
-      "x": 25.0,
-      "y": 18.0
+      "x": 25,
+      "y": 18
     },
     {
       "id": "dk_7",
       "atomId": "prop.m14.desk",
-      "x": 16.0,
-      "y": 23.0
+      "x": 16,
+      "y": 23
     },
     {
       "id": "dk_8",
       "atomId": "prop.m14.desk",
       "x": 20.5,
-      "y": 23.0
+      "y": 23
     },
     {
       "id": "dk_9",
       "atomId": "prop.m14.desk",
-      "x": 25.0,
-      "y": 23.0
+      "x": 25,
+      "y": 23
     },
     {
       "id": "bed_1",
@@ -114,7 +112,7 @@
       "id": "bed_2",
       "atomId": "prop.m14.bed",
       "x": 79.5,
-      "y": 22.0
+      "y": 22
     },
     {
       "id": "vend_nw",
@@ -131,194 +129,194 @@
     {
       "id": "rw_w1",
       "atomId": "prop.m14.retain_wall",
-      "x": 14.0,
+      "x": 14,
       "y": 66.5
     },
     {
       "id": "rw_w2",
       "atomId": "prop.m14.retain_wall",
-      "x": 26.0,
+      "x": 26,
       "y": 66.5
     },
     {
       "id": "rw_e1",
       "atomId": "prop.m14.retain_wall",
-      "x": 64.0,
+      "x": 64,
       "y": 66.5
     },
     {
       "id": "rw_e2",
       "atomId": "prop.m14.retain_wall",
-      "x": 76.0,
+      "x": 76,
       "y": 66.5
     },
     {
       "id": "stairs_sw",
       "atomId": "tile.m14.stairs",
-      "x": 35.0,
-      "y": 69.0
+      "x": 35,
+      "y": 69
     },
     {
       "id": "stairs_se",
       "atomId": "tile.m14.stairs",
-      "x": 55.0,
-      "y": 69.0
+      "x": 55,
+      "y": 69
     },
     {
       "id": "ice_roof",
       "atomId": "prop.m14.ice_awning",
-      "x": 16.0,
-      "y": 73.0
+      "x": 16,
+      "y": 73
     },
     {
       "id": "bike_1",
       "atomId": "prop.m14.bike_rack",
       "x": 68.5,
-      "y": 73.0
+      "y": 73
     },
     {
       "id": "pet_1",
       "atomId": "tile.m14.petal_drift",
-      "x": 45.0,
-      "y": 40.0
+      "x": 45,
+      "y": 40
     },
     {
       "id": "pet_2",
       "atomId": "tile.m14.petal_drift",
-      "x": 30.0,
-      "y": 46.0,
+      "x": 30,
+      "y": 46,
       "rotDeg": 45
     },
     {
       "id": "pet_3",
       "atomId": "tile.m14.petal_drift",
-      "x": 60.0,
-      "y": 48.0,
+      "x": 60,
+      "y": 48,
       "rotDeg": -30
     },
     {
       "id": "pet_4",
       "atomId": "tile.m14.petal_drift",
-      "x": 45.0,
-      "y": 58.0,
+      "x": 45,
+      "y": 58,
       "rotDeg": 80
     },
     {
       "id": "pet_5",
       "atomId": "tile.m14.petal_drift",
-      "x": 20.0,
-      "y": 38.0,
+      "x": 20,
+      "y": 38,
       "rotDeg": 15
     },
     {
       "id": "pet_6",
       "atomId": "tile.m14.petal_drift",
-      "x": 70.0,
-      "y": 38.0,
+      "x": 70,
+      "y": 38,
       "rotDeg": -50
     },
     {
       "id": "pet_7",
       "atomId": "tile.m14.petal_drift",
-      "x": 45.0,
-      "y": 20.0,
+      "x": 45,
+      "y": 20,
       "rotDeg": 25
     },
     {
       "id": "pet_8",
       "atomId": "tile.m14.petal_drift",
-      "x": 45.0,
-      "y": 78.0,
+      "x": 45,
+      "y": 78,
       "rotDeg": -18
     },
     {
       "id": "hg_01",
       "atomId": "prop.m14.hedge_v2",
-      "x": 14.0,
+      "x": 14,
       "y": 36.5
     },
     {
       "id": "hg_02",
       "atomId": "prop.m14.hedge_v2",
-      "x": 22.0,
+      "x": 22,
       "y": 36.5
     },
     {
       "id": "hg_03",
       "atomId": "prop.m14.hedge_v2",
-      "x": 68.0,
+      "x": 68,
       "y": 36.5
     },
     {
       "id": "hg_04",
       "atomId": "prop.m14.hedge_v2",
-      "x": 76.0,
+      "x": 76,
       "y": 36.5
     },
     {
       "id": "hg_05",
       "atomId": "prop.m14.hedge_v2",
-      "x": 14.0,
+      "x": 14,
       "y": 53.5
     },
     {
       "id": "hg_06",
       "atomId": "prop.m14.hedge_v2",
-      "x": 22.0,
+      "x": 22,
       "y": 53.5
     },
     {
       "id": "hg_07",
       "atomId": "prop.m14.hedge_v2",
-      "x": 68.0,
+      "x": 68,
       "y": 53.5
     },
     {
       "id": "hg_08",
       "atomId": "prop.m14.hedge_v2",
-      "x": 76.0,
+      "x": 76,
       "y": 53.5
     },
     {
       "id": "hg_09",
       "atomId": "prop.m14.hedge_v3",
-      "x": 29.0,
-      "y": 63.0
+      "x": 29,
+      "y": 63
     },
     {
       "id": "hg_10",
       "atomId": "prop.m14.hedge_v3",
-      "x": 61.0,
-      "y": 63.0
+      "x": 61,
+      "y": 63
     },
     {
       "id": "hg_11",
       "atomId": "prop.m14.hedge_v2",
-      "x": 14.0,
+      "x": 14,
       "y": 79.5
     },
     {
       "id": "hg_12",
       "atomId": "prop.m14.hedge_v2",
-      "x": 26.0,
+      "x": 26,
       "y": 79.5
     },
     {
       "id": "hg_13",
       "atomId": "prop.m14.hedge_v2",
-      "x": 64.0,
+      "x": 64,
       "y": 79.5
     },
     {
       "id": "hg_14",
       "atomId": "prop.m14.hedge_v2",
-      "x": 76.0,
+      "x": 76,
       "y": 79.5
     },
     {
       "id": "sk_01",
       "atomId": "prop.m14.sakura_v1",
-      "x": 8.0,
+      "x": 8,
       "y": 33.5
     },
     {
@@ -331,7 +329,7 @@
     {
       "id": "sk_03",
       "atomId": "prop.m14.sakura_v3",
-      "x": 82.0,
+      "x": 82,
       "y": 33.5,
       "rotDeg": -25
     },
@@ -352,7 +350,7 @@
     {
       "id": "sk_06",
       "atomId": "prop.m14.sakura_v3",
-      "x": 18.0,
+      "x": 18,
       "y": 56.5,
       "rotDeg": 18
     },
@@ -366,15 +364,15 @@
     {
       "id": "sk_08",
       "atomId": "prop.m14.sakura_v2",
-      "x": 72.0,
+      "x": 72,
       "y": 56.5,
       "rotDeg": 12
     },
     {
       "id": "sk_09",
       "atomId": "prop.m14.sakura_v3",
-      "x": 8.0,
-      "y": 82.0,
+      "x": 8,
+      "y": 82,
       "rotDeg": 40
     },
     {
@@ -387,8 +385,8 @@
     {
       "id": "sk_11",
       "atomId": "prop.m14.sakura_v2",
-      "x": 82.0,
-      "y": 82.0,
+      "x": 82,
+      "y": 82,
       "rotDeg": 28
     },
     {
@@ -401,15 +399,15 @@
     {
       "id": "sk_13",
       "atomId": "prop.m14.sakura_v2",
-      "x": 27.0,
-      "y": 60.0,
+      "x": 27,
+      "y": 60,
       "rotDeg": 22
     },
     {
       "id": "sk_14",
       "atomId": "prop.m14.sakura_v3",
-      "x": 63.0,
-      "y": 60.0,
+      "x": 63,
+      "y": 60,
       "rotDeg": -32
     },
     {
@@ -431,9 +429,9 @@
     {
       "id": "tp_courtyard_safe",
       "shape": "circle",
-      "cx": 45.0,
-      "cy": 45.0,
-      "r": 10.0,
+      "cx": 45,
+      "cy": 45,
+      "r": 10,
       "tags": [
         "player_tp_safe",
         "no_trap_spawn"
@@ -453,272 +451,511 @@
     ],
     "chestPoints": [
       {
-        "x": 22.0,
+        "x": 22,
         "y": 10.5
       },
       {
-        "x": 11.0,
-        "y": 20.0
+        "x": 11,
+        "y": 20
       },
       {
-        "x": 79.0,
-        "y": 12.0
+        "x": 79,
+        "y": 12
       },
       {
-        "x": 63.0,
-        "y": 20.0
+        "x": 63,
+        "y": 20
       },
       {
-        "x": 16.0,
-        "y": 73.0
+        "x": 16,
+        "y": 73
       },
       {
-        "x": 78.0,
-        "y": 72.0
+        "x": 78,
+        "y": 72
       }
-    ],
-    "obstacles": [],
-    "bushes": [],
-    "scenery": []
+    ]
   },
-  "devices": [],
   "containers": [
     {
       "instanceId": "m14_ctr_1",
       "containerId": "m14_chalk_podium",
-      "x": 22.0,
+      "x": 22,
       "y": 10.5,
       "capacityOverride": 5
     },
     {
       "instanceId": "m14_ctr_2",
       "containerId": "m14_drama_club_rack",
-      "x": 11.0,
-      "y": 20.0,
+      "x": 11,
+      "y": 20,
       "capacityOverride": 5
     },
     {
       "instanceId": "m14_ctr_3",
       "containerId": "m14_infirmary_cabinet",
-      "x": 79.0,
-      "y": 12.0,
+      "x": 79,
+      "y": 12,
       "capacityOverride": 5
     },
     {
       "instanceId": "m14_ctr_4",
       "containerId": "m14_science_lab_bench",
-      "x": 63.0,
-      "y": 20.0,
+      "x": 63,
+      "y": 20,
       "capacityOverride": 5
     },
     {
       "instanceId": "m14_ctr_5",
       "containerId": "m14_shaved_ice_counter",
-      "x": 16.0,
-      "y": 73.0,
+      "x": 16,
+      "y": 73,
       "capacityOverride": 5
     },
     {
       "instanceId": "m14_ctr_6",
       "containerId": "m14_sports_locker",
-      "x": 78.0,
-      "y": 72.0,
+      "x": 78,
+      "y": 72,
       "capacityOverride": 5
     }
   ],
+  "lootPools": [
+    {
+      "poolId": "maploot.m14_hikarizaka.stage0.large_chest",
+      "scope": "exclusive",
+      "tags": [
+        "m14"
+      ],
+      "stage": 0,
+      "refreshMode": "initial",
+      "preserveOrder": true,
+      "entries": [
+        {
+          "item": {
+            "weaponClass": "wc_flat",
+            "templateId": "wep_wc_025aac94",
+            "originName": "一整盒彩色粉笔",
+            "itemId": "wep_wc_025aac94",
+            "name": "一整盒彩色粉笔",
+            "kind": "WC",
+            "effect": 150,
+            "stack": 1,
+            "maxStack": 1
+          },
+          "count": 6
+        },
+        {
+          "item": {
+            "weaponClass": "wc_lob",
+            "templateId": "wep_wc_37c2c324",
+            "originName": "装有未知试剂的烧瓶",
+            "itemId": "wep_wc_37c2c324",
+            "name": "装有未知试剂的烧瓶",
+            "kind": "WC",
+            "effect": 128,
+            "stack": 10,
+            "maxStack": 10,
+            "flags": [
+              "p"
+            ]
+          },
+          "count": 5
+        },
+        {
+          "item": {
+            "weaponClass": "wp_club",
+            "templateId": "wep_wp_ce15c2d4",
+            "originName": "拖把",
+            "itemId": "wep_wp_ce15c2d4",
+            "name": "拖把",
+            "kind": "WP",
+            "effect": 35,
+            "stack": 2,
+            "maxStack": 2
+          },
+          "count": 1
+        },
+        {
+          "item": {
+            "weaponClass": "wp_club",
+            "templateId": "wep_wp_110ba4ed",
+            "originName": "巨大三角板",
+            "itemId": "wep_wp_110ba4ed",
+            "name": "巨大三角板",
+            "kind": "WP",
+            "effect": 80,
+            "stack": -1,
+            "maxStack": -1
+          },
+          "count": 1
+        },
+        {
+          "item": {
+            "weaponClass": "wk_blade",
+            "templateId": "wep_wk_c9b258ff",
+            "originName": "巨大圆规",
+            "itemId": "wep_wk_c9b258ff",
+            "name": "巨大圆规",
+            "kind": "WK",
+            "effect": 80,
+            "stack": -1,
+            "maxStack": -1
+          },
+          "count": 1
+        },
+        {
+          "item": {
+            "weaponClass": "wp_club",
+            "templateId": "wep_wp_b8187217",
+            "originName": "椅子",
+            "itemId": "wep_wp_b8187217",
+            "name": "椅子",
+            "kind": "WP",
+            "effect": 100,
+            "stack": -1,
+            "maxStack": -1
+          },
+          "count": 1
+        },
+        {
+          "item": {
+            "weaponClass": "wp_club",
+            "templateId": "wep_wp_1ddc8723",
+            "originName": "椅子",
+            "itemId": "wep_wp_1ddc8723",
+            "name": "椅子",
+            "kind": "WP",
+            "effect": 150,
+            "stack": -1,
+            "maxStack": -1
+          },
+          "count": 1
+        },
+        {
+          "item": {
+            "weaponClass": "wc_flat",
+            "templateId": "wep_wc_221_6a4caef8",
+            "originName": "《221的照片》",
+            "itemId": "wep_wc_221_6a4caef8",
+            "name": "《221的照片》",
+            "kind": "WC",
+            "effect": 221,
+            "stack": 1,
+            "maxStack": 1
+          },
+          "count": 3
+        }
+      ]
+    },
+    {
+      "poolId": "maploot.m14_hikarizaka.stage0.small_chest",
+      "scope": "exclusive",
+      "tags": [
+        "m14"
+      ],
+      "stage": 0,
+      "refreshMode": "initial",
+      "preserveOrder": true,
+      "entries": [
+        {
+          "item": {
+            "templateId": "amm_gb_827ba73e",
+            "originName": "手枪子弹",
+            "itemId": "amm_gb_827ba73e",
+            "name": "手枪子弹",
+            "kind": "GB",
+            "effect": 1,
+            "stack": 12,
+            "maxStack": 12
+          },
+          "count": 5
+        },
+        {
+          "item": {
+            "weaponClass": "wc_flat",
+            "templateId": "wep_wc_85802e36",
+            "originName": "粉笔",
+            "itemId": "wep_wc_85802e36",
+            "name": "粉笔",
+            "kind": "WC",
+            "effect": 2,
+            "stack": 30,
+            "maxStack": 30
+          },
+          "count": 3
+        },
+        {
+          "item": {
+            "weaponClass": "wc_flat",
+            "templateId": "wep_wc_2e65278b",
+            "originName": "一整盒粉笔",
+            "itemId": "wep_wc_2e65278b",
+            "name": "一整盒粉笔",
+            "kind": "WC",
+            "effect": 60,
+            "stack": 1,
+            "maxStack": 1
+          },
+          "count": 6
+        },
+        {
+          "item": {
+            "weaponClass": "wc_flat",
+            "templateId": "wep_wc_9a920bc1",
+            "originName": "彩色粉笔",
+            "itemId": "wep_wc_9a920bc1",
+            "name": "彩色粉笔",
+            "kind": "WC",
+            "effect": 5,
+            "stack": 30,
+            "maxStack": 30
+          },
+          "count": 5
+        },
+        {
+          "item": {
+            "weaponClass": "wc_flat",
+            "templateId": "wep_wc_9d48f199",
+            "originName": "粉笔灰",
+            "itemId": "wep_wc_9d48f199",
+            "name": "粉笔灰",
+            "kind": "WC",
+            "effect": 1,
+            "stack": 1,
+            "maxStack": 1,
+            "flags": [
+              "p"
+            ]
+          },
+          "count": 5
+        },
+        {
+          "item": {
+            "weaponClass": "wc_flat",
+            "templateId": "wep_wc_ba262ca0",
+            "originName": "黑板擦",
+            "itemId": "wep_wc_ba262ca0",
+            "name": "黑板擦",
+            "kind": "WC",
+            "effect": 30,
+            "stack": 2,
+            "maxStack": 2
+          },
+          "count": 5
+        },
+        {
+          "item": {
+            "weaponClass": "wc_lob",
+            "templateId": "wep_wc_bc61d058",
+            "originName": "灯油",
+            "itemId": "wep_wc_bc61d058",
+            "name": "灯油",
+            "kind": "WC",
+            "effect": 8,
+            "stack": 1,
+            "maxStack": 1,
+            "flags": [
+              "u"
+            ]
+          },
+          "count": 5
+        },
+        {
+          "item": {
+            "templateId": "con_hh_7e53c0ad",
+            "originName": "疗伤药",
+            "itemId": "con_hh_7e53c0ad",
+            "name": "疗伤药",
+            "kind": "HH",
+            "effect": 40,
+            "stack": 1,
+            "maxStack": 1
+          },
+          "count": 3
+        },
+        {
+          "item": {
+            "templateId": "con_hh_7e53c0ad",
+            "originName": "疗伤药",
+            "itemId": "con_hh_7e53c0ad",
+            "name": "疗伤药",
+            "kind": "HH",
+            "effect": 40,
+            "stack": 1,
+            "maxStack": 1
+          },
+          "count": 3
+        },
+        {
+          "item": {
+            "templateId": "con_ph_f17db061",
+            "originName": "疗伤药",
+            "itemId": "con_ph_f17db061",
+            "name": "疗伤药",
+            "kind": "PH",
+            "effect": 40,
+            "stack": 1,
+            "maxStack": 1
+          },
+          "count": 2
+        },
+        {
+          "item": {
+            "templateId": "con_ph_f17db061",
+            "originName": "疗伤药",
+            "itemId": "con_ph_f17db061",
+            "name": "疗伤药",
+            "kind": "PH",
+            "effect": 40,
+            "stack": 1,
+            "maxStack": 1
+          },
+          "count": 2
+        },
+        {
+          "item": {
+            "weaponClass": "wp_brick",
+            "templateId": "wep_wp_6bf30bb7",
+            "originName": "人体模型",
+            "itemId": "wep_wp_6bf30bb7",
+            "name": "人体模型",
+            "kind": "WP",
+            "effect": 20,
+            "stack": -1,
+            "maxStack": -1
+          },
+          "count": 3
+        },
+        {
+          "item": {
+            "templateId": "con_hh_cd2bab31",
+            "originName": "冰沙",
+            "itemId": "con_hh_cd2bab31",
+            "name": "冰沙",
+            "kind": "HH",
+            "effect": 80,
+            "stack": 1,
+            "maxStack": 1
+          },
+          "count": 7
+        },
+        {
+          "item": {
+            "templateId": "con_ph2_a0f8ba2c",
+            "originName": "冰沙",
+            "itemId": "con_ph2_a0f8ba2c",
+            "name": "冰沙",
+            "kind": "PH2",
+            "effect": 80,
+            "stack": 1,
+            "maxStack": 1
+          },
+          "count": 5
+        },
+        {
+          "item": {
+            "weaponClass": "wp_club",
+            "templateId": "wep_wp_2c8b4a38",
+            "originName": "木质球棒",
+            "itemId": "wep_wp_2c8b4a38",
+            "name": "木质球棒",
+            "kind": "WP",
+            "effect": 32,
+            "stack": 10,
+            "maxStack": 10
+          },
+          "count": 3
+        },
+        {
+          "item": {
+            "weaponClass": "wp_heavy_club",
+            "templateId": "wep_wp_72ef1d1a",
+            "originName": "铝球棒",
+            "itemId": "wep_wp_72ef1d1a",
+            "name": "铝球棒",
+            "kind": "WP",
+            "effect": 99,
+            "stack": 9,
+            "maxStack": 9
+          },
+          "count": 3
+        },
+        {
+          "item": {
+            "templateId": "trp_tn_a67f4ff3",
+            "originName": "地雷",
+            "itemId": "trp_tn_a67f4ff3",
+            "name": "地雷",
+            "kind": "TN",
+            "effect": 300,
+            "stack": 1,
+            "maxStack": 1
+          },
+          "count": 4
+        },
+        {
+          "item": {
+            "templateId": "arm_db_4d4269c8",
+            "originName": "【智代专用熊装】",
+            "itemId": "arm_db_4d4269c8",
+            "name": "【智代专用熊装】",
+            "kind": "DB",
+            "effect": 80,
+            "stack": 20,
+            "maxStack": 20,
+            "flags": [
+              "G",
+              "D"
+            ]
+          },
+          "count": 3
+        },
+        {
+          "item": {
+            "weaponClass": "wc_flat",
+            "templateId": "wep_wc_5e6d3bf1",
+            "originName": "「电子龙」-仮",
+            "itemId": "wep_wc_5e6d3bf1",
+            "name": "「电子龙」-仮",
+            "kind": "WC",
+            "effect": 50,
+            "stack": 20,
+            "maxStack": 20
+          },
+          "count": 20
+        },
+        {
+          "item": {
+            "templateId": "arm_db_b66ca2d4",
+            "originName": "光坂高校校服",
+            "itemId": "arm_db_b66ca2d4",
+            "name": "光坂高校校服",
+            "kind": "DB",
+            "effect": 22,
+            "stack": 22,
+            "maxStack": 22
+          },
+          "count": 10
+        },
+        {
+          "item": {
+            "weaponClass": "wc_flat",
+            "templateId": "wep_wc_4ab4fad4",
+            "originName": "《广辞苑》",
+            "itemId": "wep_wc_4ab4fad4",
+            "name": "《广辞苑》",
+            "kind": "WC",
+            "effect": 100,
+            "stack": 1,
+            "maxStack": 1
+          },
+          "count": 3
+        }
+      ]
+    }
+  ],
   "itemSpawns": [
-    {
-      "areaStage": 0,
-      "count": 5,
-      "spawnTier": "ground",
-      "item": {
-        "templateId": "amm_gb_827ba73e"
-      }
-    },
-    {
-      "areaStage": 99,
-      "count": 3,
-      "spawnTier": "ground",
-      "item": {
-        "templateId": "wep_wc_85802e36"
-      }
-    },
-    {
-      "areaStage": 0,
-      "count": 6,
-      "spawnTier": "ground",
-      "item": {
-        "templateId": "wep_wc_2e65278b"
-      }
-    },
-    {
-      "areaStage": 99,
-      "count": 5,
-      "spawnTier": "ground",
-      "item": {
-        "templateId": "wep_wc_9a920bc1"
-      }
-    },
-    {
-      "areaStage": 0,
-      "count": 6,
-      "spawnTier": "ground",
-      "item": {
-        "templateId": "wep_wc_025aac94"
-      }
-    },
-    {
-      "areaStage": 0,
-      "count": 5,
-      "spawnTier": "ground",
-      "item": {
-        "templateId": "wep_wc_9d48f199"
-      }
-    },
-    {
-      "areaStage": 0,
-      "count": 5,
-      "spawnTier": "ground",
-      "item": {
-        "templateId": "wep_wc_ba262ca0"
-      }
-    },
-    {
-      "areaStage": 99,
-      "count": 5,
-      "spawnTier": "ground",
-      "item": {
-        "templateId": "wep_wc_bc61d058"
-      }
-    },
-    {
-      "areaStage": 0,
-      "count": 5,
-      "spawnTier": "ground",
-      "item": {
-        "templateId": "wep_wc_37c2c324"
-      }
-    },
-    {
-      "areaStage": 0,
-      "count": 1,
-      "spawnTier": "ground",
-      "item": {
-        "templateId": "wep_wp_ce15c2d4"
-      }
-    },
-    {
-      "areaStage": 0,
-      "count": 3,
-      "spawnTier": "ground",
-      "item": {
-        "templateId": "con_hh_7e53c0ad"
-      }
-    },
-    {
-      "areaStage": 99,
-      "count": 3,
-      "spawnTier": "ground",
-      "item": {
-        "templateId": "con_hh_7e53c0ad"
-      }
-    },
-    {
-      "areaStage": 0,
-      "count": 2,
-      "spawnTier": "ground",
-      "item": {
-        "templateId": "con_ph_f17db061"
-      }
-    },
-    {
-      "areaStage": 99,
-      "count": 2,
-      "spawnTier": "ground",
-      "item": {
-        "templateId": "con_ph_f17db061"
-      }
-    },
-    {
-      "areaStage": 0,
-      "count": 3,
-      "spawnTier": "ground",
-      "item": {
-        "templateId": "wep_wp_6bf30bb7"
-      }
-    },
-    {
-      "areaStage": 0,
-      "count": 1,
-      "spawnTier": "ground",
-      "item": {
-        "templateId": "wep_wp_110ba4ed"
-      }
-    },
-    {
-      "areaStage": 0,
-      "count": 1,
-      "spawnTier": "ground",
-      "item": {
-        "templateId": "wep_wk_c9b258ff"
-      }
-    },
-    {
-      "areaStage": 0,
-      "count": 1,
-      "spawnTier": "ground",
-      "item": {
-        "templateId": "wep_wp_b8187217"
-      }
-    },
-    {
-      "areaStage": 0,
-      "count": 1,
-      "spawnTier": "ground",
-      "item": {
-        "templateId": "wep_wp_1ddc8723"
-      }
-    },
-    {
-      "areaStage": 0,
-      "count": 7,
-      "spawnTier": "ground",
-      "item": {
-        "templateId": "con_hh_cd2bab31"
-      }
-    },
-    {
-      "areaStage": 0,
-      "count": 5,
-      "spawnTier": "ground",
-      "item": {
-        "templateId": "con_ph2_a0f8ba2c"
-      }
-    },
-    {
-      "areaStage": 0,
-      "count": 3,
-      "spawnTier": "ground",
-      "item": {
-        "templateId": "wep_wp_2c8b4a38"
-      }
-    },
-    {
-      "areaStage": 0,
-      "count": 3,
-      "spawnTier": "ground",
-      "item": {
-        "templateId": "wep_wp_72ef1d1a"
-      }
-    },
-    {
-      "areaStage": 0,
-      "count": 4,
-      "spawnTier": "ground",
-      "item": {
-        "templateId": "trp_tn_a67f4ff3"
-      }
-    },
     {
       "areaStage": 0,
       "count": 8,
@@ -726,55 +963,6 @@
       "item": {
         "templateId": "trp_to_7bcceeec"
       }
-    },
-    {
-      "areaStage": 0,
-      "count": 3,
-      "spawnTier": "ground",
-      "item": {
-        "templateId": "arm_db_4d4269c8"
-      }
-    },
-    {
-      "areaStage": 1,
-      "count": 0,
-      "spawnTier": "ground",
-      "item": {
-        "templateId": "arm_db_4d4269c8"
-      }
-    },
-    {
-      "areaStage": 0,
-      "count": 20,
-      "spawnTier": "ground",
-      "item": {
-        "templateId": "wep_wc_5e6d3bf1"
-      }
-    },
-    {
-      "areaStage": 0,
-      "count": 10,
-      "spawnTier": "ground",
-      "item": {
-        "templateId": "arm_db_b66ca2d4"
-      }
-    },
-    {
-      "areaStage": 0,
-      "count": 3,
-      "spawnTier": "ground",
-      "item": {
-        "templateId": "wep_wc_221_6a4caef8"
-      }
-    },
-    {
-      "areaStage": 0,
-      "count": 3,
-      "spawnTier": "ground",
-      "item": {
-        "templateId": "wep_wc_4ab4fad4"
-      }
     }
-  ],
-  "npcSpawns": {}
+  ]
 }

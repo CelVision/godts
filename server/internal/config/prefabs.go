@@ -466,26 +466,7 @@ func ExpandBuilding(cat *PrefabCatalog, placementID, buildingID string, worldX, 
 			RotDeg: normDeg360(totalRot),
 		})
 		if atom.Category == "door" {
-			ew, eh := rotateAABBExtents(atom.WorldW, atom.WorldH, totalRot)
-			var points []Vec2
-			if math.Abs(math.Remainder(totalRot, 90)) > .001 {
-				hw, hh := atom.WorldW*.5, atom.WorldH*.5
-				points = []Vec2{{-hw, -hh}, {hw, -hh}, {hw, hh}, {-hw, hh}}
-				for i, p := range points {
-					dx, dy := rotateVecCW(p.X, p.Y, totalRot)
-					points[i] = Vec2{X: wx + dx, Y: wy + dy}
-				}
-			}
-			out.Doors = append(out.Doors, ShellDoorSlot{
-				Points:        points,
-				ID:            pathID,
-				X:             wx - ew*0.5,
-				Y:             wy - eh*0.5,
-				W:             ew,
-				H:             eh,
-				RotDeg:        normDeg360(totalRot),
-				DefaultDevice: atom.AtomID,
-			})
+			out.Doors = append(out.Doors, worldDoorSlot(pathID, atom.AtomID, wx, wy, atom.WorldW, atom.WorldH, totalRot))
 			// Doors are interactive runtime barriers (DoorRuntime), never permanent static walls.
 			return
 		}

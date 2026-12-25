@@ -13,28 +13,26 @@
   "weatherExposure": 1,
   "baseFloor": {
     "asset": "/assets/terrains/m24_eternal_sky_mirror.png",
-    "tileMeters": 15,
-    "isFullMap": false
+    "tileMeters": 15
   },
-  "buildings": [],
   "outdoorEntities": [
     {
       "id": "vortex",
       "atomId": "tile.m24.center_ripple",
-      "x": 45.0,
-      "y": 45.0
+      "x": 45,
+      "y": 45
     },
     {
       "id": "runes",
       "atomId": "tile.m24.rune_ring",
-      "x": 45.0,
-      "y": 45.0
+      "x": 45,
+      "y": 45
     },
     {
       "id": "rp_nw",
       "atomId": "tile.m24.star_ripple",
-      "x": 16.0,
-      "y": 14.0
+      "x": 16,
+      "y": 14
     },
     {
       "id": "rp_n",
@@ -52,19 +50,19 @@
       "id": "rp_sw",
       "atomId": "tile.m24.star_ripple",
       "x": 20.5,
-      "y": 62.0
+      "y": 62
     },
     {
       "id": "rp_s",
       "atomId": "tile.m24.star_ripple",
-      "x": 48.0,
+      "x": 48,
       "y": 78.5
     },
     {
       "id": "rp_se",
       "atomId": "tile.m24.star_ripple",
       "x": 66.5,
-      "y": 76.0
+      "y": 76
     },
     {
       "id": "sl_1",
@@ -75,7 +73,7 @@
     {
       "id": "sl_2",
       "atomId": "tile.m24.slab",
-      "x": 38.0,
+      "x": 38,
       "y": 8.5,
       "rotDeg": 12
     },
@@ -83,46 +81,46 @@
       "id": "sl_3",
       "atomId": "tile.m24.slab",
       "x": 12.5,
-      "y": 28.0,
+      "y": 28,
       "rotDeg": -18
     },
     {
       "id": "sl_4",
       "atomId": "tile.m24.slab",
       "x": 74.5,
-      "y": 54.0,
+      "y": 54,
       "rotDeg": 16
     },
     {
       "id": "sl_5",
       "atomId": "tile.m24.slab",
-      "x": 48.0,
+      "x": 48,
       "y": 78.5,
       "rotDeg": -8
     },
     {
       "id": "sl_6",
       "atomId": "tile.m24.slab",
-      "x": 69.0,
+      "x": 69,
       "y": 67.5,
       "rotDeg": 22
     },
     {
       "id": "desk_ne",
       "atomId": "prop.m24.desk",
-      "x": 69.0,
+      "x": 69,
       "y": 21.5
     },
     {
       "id": "gate_sw",
       "atomId": "prop.m24.gate",
       "x": 20.5,
-      "y": 62.0
+      "y": 62
     },
     {
       "id": "win_1",
       "atomId": "prop.m24.window",
-      "x": 12.0,
+      "x": 12,
       "y": 38.5,
       "rotDeg": -12
     },
@@ -136,8 +134,8 @@
     {
       "id": "win_3",
       "atomId": "prop.m24.window",
-      "x": 75.0,
-      "y": 72.0,
+      "x": 75,
+      "y": 72,
       "rotDeg": -8
     },
     {
@@ -150,48 +148,48 @@
     {
       "id": "sh_1",
       "atomId": "prop.m24.shard_1",
-      "x": 31.0,
+      "x": 31,
       "y": 28.5
     },
     {
       "id": "sh_2",
       "atomId": "prop.m24.shard_2",
-      "x": 58.0,
-      "y": 58.0,
+      "x": 58,
+      "y": 58,
       "rotDeg": 25
     },
     {
       "id": "sh_3",
       "atomId": "prop.m24.shard_1",
-      "x": 81.0,
-      "y": 14.0,
+      "x": 81,
+      "y": 14,
       "rotDeg": -20
     },
     {
       "id": "sh_4",
       "atomId": "prop.m24.shard_2",
       "x": 11.5,
-      "y": 78.0,
+      "y": 78,
       "rotDeg": 18
     },
     {
       "id": "ms_1",
       "atomId": "prop.m24.mist",
-      "x": 25.0,
-      "y": 12.0
+      "x": 25,
+      "y": 12
     },
     {
       "id": "ms_2",
       "atomId": "prop.m24.mist",
-      "x": 76.0,
-      "y": 34.0,
+      "x": 76,
+      "y": 34,
       "rotDeg": 22
     },
     {
       "id": "ms_3",
       "atomId": "prop.m24.mist",
       "x": 14.5,
-      "y": 50.0,
+      "y": 50,
       "rotDeg": -15
     },
     {
@@ -206,9 +204,9 @@
     {
       "id": "tp_mirror_safe",
       "shape": "circle",
-      "cx": 45.0,
-      "cy": 45.0,
-      "r": 10.0,
+      "cx": 45,
+      "cy": 45,
+      "r": 10,
       "tags": [
         "player_tp_safe",
         "no_trap_spawn"
@@ -228,29 +226,25 @@
     ],
     "chestPoints": [
       {
-        "x": 16.0,
-        "y": 14.0
+        "x": 16,
+        "y": 14
       },
       {
         "x": 46.5,
         "y": 11.5
       },
       {
-        "x": 69.0,
+        "x": 69,
         "y": 67.5
       }
-    ],
-    "obstacles": [],
-    "bushes": [],
-    "scenery": []
+    ]
   },
-  "devices": [],
   "containers": [
     {
       "instanceId": "m24_ctr_1",
       "containerId": "m24_eternal_bucket_shrine",
-      "x": 16.0,
-      "y": 14.0,
+      "x": 16,
+      "y": 14,
       "capacityOverride": 4
     },
     {
@@ -263,107 +257,105 @@
     {
       "instanceId": "m24_ctr_3",
       "containerId": "m24_mirror_shard_coffer",
-      "x": 69.0,
+      "x": 69,
       "y": 67.5,
       "capacityOverride": 4
     }
   ],
-  "itemSpawns": [
+  "lootPools": [
     {
-      "areaStage": 0,
-      "count": 3,
-      "spawnTier": "ground",
-      "item": {
-        "templateId": "arm_dh_647ea620"
-      }
-    },
-    {
-      "areaStage": 0,
-      "count": 3,
-      "spawnTier": "ground",
-      "item": {
-        "templateId": "arm_db_d7981604"
-      }
-    },
-    {
-      "areaStage": 0,
-      "count": 3,
-      "spawnTier": "ground",
-      "item": {
-        "templateId": "arm_da_7caa046b"
-      }
-    },
-    {
-      "areaStage": 0,
-      "count": 3,
-      "spawnTier": "ground",
-      "item": {
-        "templateId": "arm_df_3943765f"
-      }
-    },
-    {
-      "areaStage": 0,
-      "count": 3,
-      "spawnTier": "ground",
-      "item": {
-        "templateId": "wep_wc_3741d5b8"
-      }
-    },
-    {
-      "areaStage": 0,
-      "count": 3,
-      "spawnTier": "ground",
-      "item": {
-        "templateId": "itm_x_6c5788e1"
-      }
-    },
-    {
-      "areaStage": 1,
-      "count": 0,
-      "spawnTier": "ground",
-      "item": {
-        "templateId": "arm_dh_557cabf9"
-      }
-    },
-    {
-      "areaStage": 1,
-      "count": 0,
-      "spawnTier": "ground",
-      "item": {
-        "templateId": "arm_db_5e8268e5"
-      }
-    },
-    {
-      "areaStage": 1,
-      "count": 0,
-      "spawnTier": "ground",
-      "item": {
-        "templateId": "arm_da_aef1cab0"
-      }
-    },
-    {
-      "areaStage": 1,
-      "count": 0,
-      "spawnTier": "ground",
-      "item": {
-        "templateId": "arm_df_bc8d0d1a"
-      }
-    },
-    {
-      "areaStage": 1,
-      "count": 0,
-      "spawnTier": "ground",
-      "item": {
-        "templateId": "wep_wc_f6b49a29"
-      }
-    },
-    {
-      "areaStage": 1,
-      "count": 0,
-      "spawnTier": "ground",
-      "item": {
-        "templateId": "wep_wd_f4ce5c53"
-      }
+      "poolId": "maploot.m24_eternal_world.stage0.small_chest",
+      "scope": "exclusive",
+      "tags": [
+        "m24"
+      ],
+      "stage": 0,
+      "refreshMode": "initial",
+      "preserveOrder": true,
+      "entries": [
+        {
+          "item": {
+            "templateId": "arm_dh_647ea620",
+            "originName": "永恒之盔",
+            "itemId": "arm_dh_647ea620",
+            "name": "永恒之盔",
+            "kind": "DH",
+            "effect": 70,
+            "stack": 20,
+            "maxStack": 20
+          },
+          "count": 3
+        },
+        {
+          "item": {
+            "templateId": "arm_db_d7981604",
+            "originName": "永恒之甲",
+            "itemId": "arm_db_d7981604",
+            "name": "永恒之甲",
+            "kind": "DB",
+            "effect": 70,
+            "stack": 20,
+            "maxStack": 20
+          },
+          "count": 3
+        },
+        {
+          "item": {
+            "templateId": "arm_da_7caa046b",
+            "originName": "永恒之手镯",
+            "itemId": "arm_da_7caa046b",
+            "name": "永恒之手镯",
+            "kind": "DA",
+            "effect": 70,
+            "stack": 20,
+            "maxStack": 20
+          },
+          "count": 3
+        },
+        {
+          "item": {
+            "templateId": "arm_df_3943765f",
+            "originName": "永恒之靴",
+            "itemId": "arm_df_3943765f",
+            "name": "永恒之靴",
+            "kind": "DF",
+            "effect": 70,
+            "stack": 20,
+            "maxStack": 20
+          },
+          "count": 3
+        },
+        {
+          "item": {
+            "weaponClass": "wc_flat",
+            "templateId": "wep_wc_3741d5b8",
+            "originName": "永恒飞刃",
+            "itemId": "wep_wc_3741d5b8",
+            "name": "永恒飞刃",
+            "kind": "WC",
+            "effect": 70,
+            "stack": 200,
+            "maxStack": 200,
+            "flags": [
+              "r"
+            ]
+          },
+          "count": 3
+        },
+        {
+          "item": {
+            "templateId": "itm_x_6c5788e1",
+            "originName": "永恒之桶",
+            "itemId": "itm_x_6c5788e1",
+            "name": "永恒之桶",
+            "kind": "X",
+            "effect": 110,
+            "stack": 1,
+            "maxStack": 1
+          },
+          "count": 3
+        }
+      ]
     }
   ],
   "npcSpawns": {

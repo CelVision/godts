@@ -23,8 +23,7 @@
       "id": "bld_nw_pav",
       "buildingId": "bld.m07.corner_pavilion",
       "x": 4.5,
-      "y": 4.5,
-      "rotDeg": 0
+      "y": 4.5
     },
     {
       "id": "bld_se_pav",
@@ -37,8 +36,7 @@
       "id": "bld_sw_gaz",
       "buildingId": "bld.m07.sw_gazebo",
       "x": 5.5,
-      "y": 68.5,
-      "rotDeg": 0
+      "y": 68.5
     }
   ],
   "outdoorEntities": [
@@ -46,8 +44,7 @@
       "id": "fl_nw",
       "atomId": "tile.m07.pav_floor",
       "x": 15.5,
-      "y": 14.5,
-      "rotDeg": 0
+      "y": 14.5
     },
     {
       "id": "fl_se",
@@ -65,14 +62,14 @@
     {
       "id": "mosaic_center",
       "atomId": "tile.m07.center_mosaic",
-      "x": 45.0,
-      "y": 45.0
+      "x": 45,
+      "y": 45
     },
     {
       "id": "ice_ne",
       "atomId": "tile.m07.ice_patch",
       "x": 68.5,
-      "y": 22.0,
+      "y": 22,
       "rotDeg": -18
     },
     {
@@ -85,7 +82,7 @@
       "id": "statue_nw",
       "atomId": "prop.m07.statue",
       "x": 16.5,
-      "y": 13.0
+      "y": 13
     },
     {
       "id": "statue_ne",
@@ -97,13 +94,13 @@
       "id": "statue_se",
       "atomId": "prop.m07.statue",
       "x": 74.5,
-      "y": 72.0
+      "y": 72
     },
     {
       "id": "statue_sw",
       "atomId": "prop.m07.statue",
       "x": 8.5,
-      "y": 58.0
+      "y": 58
     },
     {
       "id": "urn_1",
@@ -153,20 +150,20 @@
     {
       "id": "bust_1",
       "atomId": "prop.m07.hidden_bust_v1",
-      "x": 82.0,
-      "y": 28.0
+      "x": 82,
+      "y": 28
     },
     {
       "id": "bust_2",
       "atomId": "prop.m07.hidden_bust_v2",
-      "x": 8.0,
-      "y": 60.0
+      "x": 8,
+      "y": 60
     },
     {
       "id": "bust_3",
       "atomId": "prop.m07.hidden_bust_v3",
-      "x": 82.0,
-      "y": 60.0
+      "x": 82,
+      "y": 60
     },
     {
       "id": "bench_1",
@@ -307,8 +304,7 @@
       "id": "hedge_06",
       "atomId": "prop.m07.hedge_v3",
       "x": 26.8,
-      "y": 79.0,
-      "rotDeg": 0
+      "y": 79
     },
     {
       "id": "hedge_07",
@@ -341,15 +337,15 @@
     {
       "id": "hedge_11",
       "atomId": "prop.m07.hedge_v2",
-      "x": 79.0,
+      "x": 79,
       "y": 16.5,
       "rotDeg": 45
     },
     {
       "id": "hedge_12",
       "atomId": "prop.m07.hedge_v3",
-      "x": 63.0,
-      "y": 78.0,
+      "x": 63,
+      "y": 78,
       "rotDeg": -28
     },
     {
@@ -392,9 +388,9 @@
     {
       "id": "tp_center_safe",
       "shape": "circle",
-      "cx": 45.0,
-      "cy": 45.0,
-      "r": 8.0,
+      "cx": 45,
+      "cy": 45,
+      "r": 8,
       "tags": [
         "player_tp_safe",
         "no_trap_spawn"
@@ -412,33 +408,6 @@
         "y": 45
       }
     ],
-    "terrainZones": [
-      {"id":"m07_pool_00","kind":"water_deep","style":"pool","x":37.31,"y":19.688,"w":1.801,"h":0.878,"points":[{"x":38.364,"y":19.688},{"x":39.111,"y":20.259},{"x":38.276,"y":20.566},{"x":37.31,"y":20.566},{"x":37.397,"y":19.863}]},
-      {"id":"m07_pool_01","kind":"water_deep","style":"pool","x":35.464,"y":20.566,"w":2.812,"h":0.704,"points":[{"x":38.276,"y":21.094},{"x":35.464,"y":21.27},{"x":36.343,"y":20.566},{"x":38.276,"y":20.566}]},
-      {"id":"m07_pool_02","kind":"water_deep","style":"pool","x":19.688,"y":39.858,"w":1.362,"h":1.363,"points":[{"x":21.05,"y":40.869},{"x":20.347,"y":41.221},{"x":19.688,"y":39.858}]},
-      {"id":"m07_pool_03","kind":"water_deep","style":"pool","x":19.688,"y":23.73,"w":14.062,"h":17.754,"points":[{"x":30.366,"y":23.73},{"x":33.75,"y":37.573},{"x":32.256,"y":40.737},{"x":31.421,"y":41.484},{"x":22.28,"y":41.484},{"x":21.05,"y":40.869},{"x":19.688,"y":39.858},{"x":20.391,"y":36.606},{"x":21.533,"y":33.442},{"x":23.027,"y":30.718},{"x":25.137,"y":27.729},{"x":27.378,"y":25.4},{"x":29.399,"y":23.73}]},
-      {"id":"m07_pool_04","kind":"water_deep","style":"pool","x":38.276,"y":20.83,"w":3.208,"h":0.923,"points":[{"x":38.276,"y":21.094},{"x":40.562,"y":20.83},{"x":41.484,"y":21.753}]},
-      {"id":"m07_pool_05","kind":"water_deep","style":"pool","x":33.003,"y":21.094,"w":8.481,"h":12.041,"points":[{"x":38.628,"y":33.135},{"x":33.003,"y":21.533},{"x":35.464,"y":21.27},{"x":38.276,"y":21.094},{"x":41.484,"y":21.753},{"x":41.484,"y":31.421},{"x":41.001,"y":32.168}]},
-      {"id":"m07_pool_06","kind":"water_deep","style":"pool","x":30.366,"y":21.533,"w":5.757,"h":16.04,"points":[{"x":33.003,"y":21.533},{"x":36.123,"y":34.937},{"x":33.75,"y":37.573},{"x":30.366,"y":23.73},{"x":30.762,"y":22.808},{"x":31.597,"y":22.236}]},
-      {"id":"m07_pool_07","kind":"water_deep","style":"pool","x":33.003,"y":21.533,"w":5.625,"h":13.404,"points":[{"x":33.003,"y":21.533},{"x":38.628,"y":33.135},{"x":36.123,"y":34.937}]},
-      {"id":"m07_pool_08","kind":"water_deep","style":"pool","x":51.328,"y":19.863,"w":3.56,"h":1.407,"points":[{"x":51.328,"y":20.435},{"x":52.427,"y":19.863},{"x":54.888,"y":21.27},{"x":51.899,"y":21.182}]},
-      {"id":"m07_pool_09","kind":"water_deep","style":"pool","x":48.691,"y":21.533,"w":4.263,"h":12.569,"points":[{"x":52.954,"y":34.102},{"x":48.691,"y":31.685},{"x":48.823,"y":21.533}]},
-      {"id":"m07_pool_10","kind":"water_deep","style":"pool","x":49.526,"y":21.182,"w":10.723,"h":14.941,"points":[{"x":55.151,"y":36.123},{"x":49.526,"y":22.061},{"x":50.317,"y":21.182},{"x":51.899,"y":21.182},{"x":57.7,"y":22.764},{"x":60.249,"y":24.082}]},
-      {"id":"m07_pool_11","kind":"water_deep","style":"pool","x":51.899,"y":21.182,"w":5.801,"h":1.582,"points":[{"x":57.7,"y":22.764},{"x":51.899,"y":21.182},{"x":54.888,"y":21.27},{"x":56.821,"y":21.533}]},
-      {"id":"m07_pool_12","kind":"water_deep","style":"pool","x":55.151,"y":23.994,"w":15.249,"h":17.49,"points":[{"x":55.151,"y":36.123},{"x":60.249,"y":24.082},{"x":60.864,"y":23.994},{"x":64.072,"y":26.851},{"x":67.324,"y":31.245},{"x":69.785,"y":37.046},{"x":70.4,"y":40.562},{"x":69.565,"y":41.396},{"x":68.159,"y":41.484},{"x":59.019,"y":41.484},{"x":58.228,"y":41.221}]},
-      {"id":"m07_pool_13","kind":"water_deep","style":"pool","x":48.823,"y":21.533,"w":6.328,"h":14.59,"points":[{"x":48.823,"y":21.533},{"x":49.526,"y":22.061},{"x":55.151,"y":36.123},{"x":52.954,"y":34.102}]},
-      {"id":"m07_pool_14","kind":"water_deep","style":"pool","x":20.039,"y":50.01,"w":1.626,"h":1.406,"points":[{"x":20.039,"y":50.054},{"x":20.435,"y":50.01},{"x":21.665,"y":51.416},{"x":20.566,"y":50.933}]},
-      {"id":"m07_pool_15","kind":"water_deep","style":"pool","x":20.303,"y":50.933,"w":1.362,"h":0.879,"points":[{"x":20.303,"y":51.812},{"x":20.566,"y":50.933},{"x":21.665,"y":51.416}]},
-      {"id":"m07_pool_16","kind":"water_deep","style":"pool","x":20.303,"y":51.416,"w":21.181,"h":18.633,"points":[{"x":41.484,"y":68.687},{"x":41.001,"y":70.049},{"x":37.837,"y":69.434},{"x":34.146,"y":68.027},{"x":30.278,"y":65.83},{"x":27.378,"y":63.457},{"x":24.697,"y":60.513},{"x":22.588,"y":57.349},{"x":20.918,"y":53.833},{"x":20.303,"y":51.812},{"x":21.665,"y":51.416},{"x":38.716,"y":57.129},{"x":41.309,"y":58.228}]},
-      {"id":"m07_pool_17","kind":"water_deep","style":"pool","x":24.39,"y":48.691,"w":10.986,"h":5.801,"points":[{"x":24.39,"y":48.691},{"x":31.597,"y":48.691},{"x":35.376,"y":54.492}]},
-      {"id":"m07_pool_18","kind":"water_deep","style":"pool","x":21.665,"y":48.691,"w":17.051,"h":8.438,"points":[{"x":38.716,"y":57.129},{"x":21.665,"y":51.416},{"x":21.973,"y":50.493},{"x":23.247,"y":49.219},{"x":24.39,"y":48.691},{"x":35.376,"y":54.492}]},
-      {"id":"m07_pool_19","kind":"water_deep","style":"pool","x":68.423,"y":49.922,"w":1.582,"h":5.317,"points":[{"x":68.423,"y":51.416},{"x":70.005,"y":49.922},{"x":69.785,"y":51.899},{"x":68.555,"y":55.239}]},
-      {"id":"m07_pool_20","kind":"water_deep","style":"pool","x":48.867,"y":68.599,"w":4.966,"h":1.362,"points":[{"x":53.833,"y":68.906},{"x":50.142,"y":69.961},{"x":49.131,"y":69.917},{"x":48.867,"y":69.214},{"x":49.922,"y":68.599}]},
-      {"id":"m07_pool_21","kind":"water_deep","style":"pool","x":56.25,"y":48.691,"w":10.723,"h":3.736,"points":[{"x":56.25,"y":52.427},{"x":58.491,"y":48.691},{"x":66.665,"y":48.691},{"x":66.973,"y":49.175},{"x":66.357,"y":49.878}]},
-      {"id":"m07_pool_22","kind":"water_deep","style":"pool","x":48.604,"y":55.811,"w":12.172,"h":12.216,"points":[{"x":53.13,"y":55.811},{"x":60.776,"y":65.039},{"x":57.612,"y":67.148},{"x":49.614,"y":68.027},{"x":48.604,"y":67.632},{"x":48.691,"y":58.315}]},
-      {"id":"m07_pool_23","kind":"water_deep","style":"pool","x":53.13,"y":49.878,"w":15.425,"h":15.161,"points":[{"x":60.776,"y":65.039},{"x":53.13,"y":55.811},{"x":56.25,"y":52.427},{"x":66.357,"y":49.878},{"x":67.632,"y":50.186},{"x":68.423,"y":51.416},{"x":68.555,"y":55.239},{"x":66.973,"y":58.228},{"x":64.072,"y":62.007}]},
-      {"id":"m07_pool_24","kind":"water_deep","style":"pool","x":49.614,"y":67.148,"w":7.998,"h":1.758,"points":[{"x":49.614,"y":68.027},{"x":57.612,"y":67.148},{"x":53.833,"y":68.906},{"x":49.922,"y":68.599}]}
-    ],
     "chestPoints": [
       {
         "x": 11.5,
@@ -450,18 +419,843 @@
       },
       {
         "x": 13.5,
-        "y": 64.0
+        "y": 64
       },
       {
         "x": 76.5,
         "y": 78.5
       }
     ],
-    "obstacles": [],
-    "bushes": [],
-    "scenery": []
+    "terrainZones": [
+      {
+        "id": "m07_pool_00",
+        "kind": "water_deep",
+        "style": "pool",
+        "x": 37.31,
+        "y": 19.688,
+        "w": 1.801,
+        "h": 0.878,
+        "points": [
+          {
+            "x": 38.364,
+            "y": 19.688
+          },
+          {
+            "x": 39.111,
+            "y": 20.259
+          },
+          {
+            "x": 38.276,
+            "y": 20.566
+          },
+          {
+            "x": 37.31,
+            "y": 20.566
+          },
+          {
+            "x": 37.397,
+            "y": 19.863
+          }
+        ]
+      },
+      {
+        "id": "m07_pool_01",
+        "kind": "water_deep",
+        "style": "pool",
+        "x": 35.464,
+        "y": 20.566,
+        "w": 2.812,
+        "h": 0.704,
+        "points": [
+          {
+            "x": 38.276,
+            "y": 21.094
+          },
+          {
+            "x": 35.464,
+            "y": 21.27
+          },
+          {
+            "x": 36.343,
+            "y": 20.566
+          },
+          {
+            "x": 38.276,
+            "y": 20.566
+          }
+        ]
+      },
+      {
+        "id": "m07_pool_02",
+        "kind": "water_deep",
+        "style": "pool",
+        "x": 19.688,
+        "y": 39.858,
+        "w": 1.362,
+        "h": 1.363,
+        "points": [
+          {
+            "x": 21.05,
+            "y": 40.869
+          },
+          {
+            "x": 20.347,
+            "y": 41.221
+          },
+          {
+            "x": 19.688,
+            "y": 39.858
+          }
+        ]
+      },
+      {
+        "id": "m07_pool_03",
+        "kind": "water_deep",
+        "style": "pool",
+        "x": 19.688,
+        "y": 23.73,
+        "w": 14.062,
+        "h": 17.754,
+        "points": [
+          {
+            "x": 30.366,
+            "y": 23.73
+          },
+          {
+            "x": 33.75,
+            "y": 37.573
+          },
+          {
+            "x": 32.256,
+            "y": 40.737
+          },
+          {
+            "x": 31.421,
+            "y": 41.484
+          },
+          {
+            "x": 22.28,
+            "y": 41.484
+          },
+          {
+            "x": 21.05,
+            "y": 40.869
+          },
+          {
+            "x": 19.688,
+            "y": 39.858
+          },
+          {
+            "x": 20.391,
+            "y": 36.606
+          },
+          {
+            "x": 21.533,
+            "y": 33.442
+          },
+          {
+            "x": 23.027,
+            "y": 30.718
+          },
+          {
+            "x": 25.137,
+            "y": 27.729
+          },
+          {
+            "x": 27.378,
+            "y": 25.4
+          },
+          {
+            "x": 29.399,
+            "y": 23.73
+          }
+        ]
+      },
+      {
+        "id": "m07_pool_04",
+        "kind": "water_deep",
+        "style": "pool",
+        "x": 38.276,
+        "y": 20.83,
+        "w": 3.208,
+        "h": 0.923,
+        "points": [
+          {
+            "x": 38.276,
+            "y": 21.094
+          },
+          {
+            "x": 40.562,
+            "y": 20.83
+          },
+          {
+            "x": 41.484,
+            "y": 21.753
+          }
+        ]
+      },
+      {
+        "id": "m07_pool_05",
+        "kind": "water_deep",
+        "style": "pool",
+        "x": 33.003,
+        "y": 21.094,
+        "w": 8.481,
+        "h": 12.041,
+        "points": [
+          {
+            "x": 38.628,
+            "y": 33.135
+          },
+          {
+            "x": 33.003,
+            "y": 21.533
+          },
+          {
+            "x": 35.464,
+            "y": 21.27
+          },
+          {
+            "x": 38.276,
+            "y": 21.094
+          },
+          {
+            "x": 41.484,
+            "y": 21.753
+          },
+          {
+            "x": 41.484,
+            "y": 31.421
+          },
+          {
+            "x": 41.001,
+            "y": 32.168
+          }
+        ]
+      },
+      {
+        "id": "m07_pool_06",
+        "kind": "water_deep",
+        "style": "pool",
+        "x": 30.366,
+        "y": 21.533,
+        "w": 5.757,
+        "h": 16.04,
+        "points": [
+          {
+            "x": 33.003,
+            "y": 21.533
+          },
+          {
+            "x": 36.123,
+            "y": 34.937
+          },
+          {
+            "x": 33.75,
+            "y": 37.573
+          },
+          {
+            "x": 30.366,
+            "y": 23.73
+          },
+          {
+            "x": 30.762,
+            "y": 22.808
+          },
+          {
+            "x": 31.597,
+            "y": 22.236
+          }
+        ]
+      },
+      {
+        "id": "m07_pool_07",
+        "kind": "water_deep",
+        "style": "pool",
+        "x": 33.003,
+        "y": 21.533,
+        "w": 5.625,
+        "h": 13.404,
+        "points": [
+          {
+            "x": 33.003,
+            "y": 21.533
+          },
+          {
+            "x": 38.628,
+            "y": 33.135
+          },
+          {
+            "x": 36.123,
+            "y": 34.937
+          }
+        ]
+      },
+      {
+        "id": "m07_pool_08",
+        "kind": "water_deep",
+        "style": "pool",
+        "x": 51.328,
+        "y": 19.863,
+        "w": 3.56,
+        "h": 1.407,
+        "points": [
+          {
+            "x": 51.328,
+            "y": 20.435
+          },
+          {
+            "x": 52.427,
+            "y": 19.863
+          },
+          {
+            "x": 54.888,
+            "y": 21.27
+          },
+          {
+            "x": 51.899,
+            "y": 21.182
+          }
+        ]
+      },
+      {
+        "id": "m07_pool_09",
+        "kind": "water_deep",
+        "style": "pool",
+        "x": 48.691,
+        "y": 21.533,
+        "w": 4.263,
+        "h": 12.569,
+        "points": [
+          {
+            "x": 52.954,
+            "y": 34.102
+          },
+          {
+            "x": 48.691,
+            "y": 31.685
+          },
+          {
+            "x": 48.823,
+            "y": 21.533
+          }
+        ]
+      },
+      {
+        "id": "m07_pool_10",
+        "kind": "water_deep",
+        "style": "pool",
+        "x": 49.526,
+        "y": 21.182,
+        "w": 10.723,
+        "h": 14.941,
+        "points": [
+          {
+            "x": 55.151,
+            "y": 36.123
+          },
+          {
+            "x": 49.526,
+            "y": 22.061
+          },
+          {
+            "x": 50.317,
+            "y": 21.182
+          },
+          {
+            "x": 51.899,
+            "y": 21.182
+          },
+          {
+            "x": 57.7,
+            "y": 22.764
+          },
+          {
+            "x": 60.249,
+            "y": 24.082
+          }
+        ]
+      },
+      {
+        "id": "m07_pool_11",
+        "kind": "water_deep",
+        "style": "pool",
+        "x": 51.899,
+        "y": 21.182,
+        "w": 5.801,
+        "h": 1.582,
+        "points": [
+          {
+            "x": 57.7,
+            "y": 22.764
+          },
+          {
+            "x": 51.899,
+            "y": 21.182
+          },
+          {
+            "x": 54.888,
+            "y": 21.27
+          },
+          {
+            "x": 56.821,
+            "y": 21.533
+          }
+        ]
+      },
+      {
+        "id": "m07_pool_12",
+        "kind": "water_deep",
+        "style": "pool",
+        "x": 55.151,
+        "y": 23.994,
+        "w": 15.249,
+        "h": 17.49,
+        "points": [
+          {
+            "x": 55.151,
+            "y": 36.123
+          },
+          {
+            "x": 60.249,
+            "y": 24.082
+          },
+          {
+            "x": 60.864,
+            "y": 23.994
+          },
+          {
+            "x": 64.072,
+            "y": 26.851
+          },
+          {
+            "x": 67.324,
+            "y": 31.245
+          },
+          {
+            "x": 69.785,
+            "y": 37.046
+          },
+          {
+            "x": 70.4,
+            "y": 40.562
+          },
+          {
+            "x": 69.565,
+            "y": 41.396
+          },
+          {
+            "x": 68.159,
+            "y": 41.484
+          },
+          {
+            "x": 59.019,
+            "y": 41.484
+          },
+          {
+            "x": 58.228,
+            "y": 41.221
+          }
+        ]
+      },
+      {
+        "id": "m07_pool_13",
+        "kind": "water_deep",
+        "style": "pool",
+        "x": 48.823,
+        "y": 21.533,
+        "w": 6.328,
+        "h": 14.59,
+        "points": [
+          {
+            "x": 48.823,
+            "y": 21.533
+          },
+          {
+            "x": 49.526,
+            "y": 22.061
+          },
+          {
+            "x": 55.151,
+            "y": 36.123
+          },
+          {
+            "x": 52.954,
+            "y": 34.102
+          }
+        ]
+      },
+      {
+        "id": "m07_pool_14",
+        "kind": "water_deep",
+        "style": "pool",
+        "x": 20.039,
+        "y": 50.01,
+        "w": 1.626,
+        "h": 1.406,
+        "points": [
+          {
+            "x": 20.039,
+            "y": 50.054
+          },
+          {
+            "x": 20.435,
+            "y": 50.01
+          },
+          {
+            "x": 21.665,
+            "y": 51.416
+          },
+          {
+            "x": 20.566,
+            "y": 50.933
+          }
+        ]
+      },
+      {
+        "id": "m07_pool_15",
+        "kind": "water_deep",
+        "style": "pool",
+        "x": 20.303,
+        "y": 50.933,
+        "w": 1.362,
+        "h": 0.879,
+        "points": [
+          {
+            "x": 20.303,
+            "y": 51.812
+          },
+          {
+            "x": 20.566,
+            "y": 50.933
+          },
+          {
+            "x": 21.665,
+            "y": 51.416
+          }
+        ]
+      },
+      {
+        "id": "m07_pool_16",
+        "kind": "water_deep",
+        "style": "pool",
+        "x": 20.303,
+        "y": 51.416,
+        "w": 21.181,
+        "h": 18.633,
+        "points": [
+          {
+            "x": 41.484,
+            "y": 68.687
+          },
+          {
+            "x": 41.001,
+            "y": 70.049
+          },
+          {
+            "x": 37.837,
+            "y": 69.434
+          },
+          {
+            "x": 34.146,
+            "y": 68.027
+          },
+          {
+            "x": 30.278,
+            "y": 65.83
+          },
+          {
+            "x": 27.378,
+            "y": 63.457
+          },
+          {
+            "x": 24.697,
+            "y": 60.513
+          },
+          {
+            "x": 22.588,
+            "y": 57.349
+          },
+          {
+            "x": 20.918,
+            "y": 53.833
+          },
+          {
+            "x": 20.303,
+            "y": 51.812
+          },
+          {
+            "x": 21.665,
+            "y": 51.416
+          },
+          {
+            "x": 38.716,
+            "y": 57.129
+          },
+          {
+            "x": 41.309,
+            "y": 58.228
+          }
+        ]
+      },
+      {
+        "id": "m07_pool_17",
+        "kind": "water_deep",
+        "style": "pool",
+        "x": 24.39,
+        "y": 48.691,
+        "w": 10.986,
+        "h": 5.801,
+        "points": [
+          {
+            "x": 24.39,
+            "y": 48.691
+          },
+          {
+            "x": 31.597,
+            "y": 48.691
+          },
+          {
+            "x": 35.376,
+            "y": 54.492
+          }
+        ]
+      },
+      {
+        "id": "m07_pool_18",
+        "kind": "water_deep",
+        "style": "pool",
+        "x": 21.665,
+        "y": 48.691,
+        "w": 17.051,
+        "h": 8.438,
+        "points": [
+          {
+            "x": 38.716,
+            "y": 57.129
+          },
+          {
+            "x": 21.665,
+            "y": 51.416
+          },
+          {
+            "x": 21.973,
+            "y": 50.493
+          },
+          {
+            "x": 23.247,
+            "y": 49.219
+          },
+          {
+            "x": 24.39,
+            "y": 48.691
+          },
+          {
+            "x": 35.376,
+            "y": 54.492
+          }
+        ]
+      },
+      {
+        "id": "m07_pool_19",
+        "kind": "water_deep",
+        "style": "pool",
+        "x": 68.423,
+        "y": 49.922,
+        "w": 1.582,
+        "h": 5.317,
+        "points": [
+          {
+            "x": 68.423,
+            "y": 51.416
+          },
+          {
+            "x": 70.005,
+            "y": 49.922
+          },
+          {
+            "x": 69.785,
+            "y": 51.899
+          },
+          {
+            "x": 68.555,
+            "y": 55.239
+          }
+        ]
+      },
+      {
+        "id": "m07_pool_20",
+        "kind": "water_deep",
+        "style": "pool",
+        "x": 48.867,
+        "y": 68.599,
+        "w": 4.966,
+        "h": 1.362,
+        "points": [
+          {
+            "x": 53.833,
+            "y": 68.906
+          },
+          {
+            "x": 50.142,
+            "y": 69.961
+          },
+          {
+            "x": 49.131,
+            "y": 69.917
+          },
+          {
+            "x": 48.867,
+            "y": 69.214
+          },
+          {
+            "x": 49.922,
+            "y": 68.599
+          }
+        ]
+      },
+      {
+        "id": "m07_pool_21",
+        "kind": "water_deep",
+        "style": "pool",
+        "x": 56.25,
+        "y": 48.691,
+        "w": 10.723,
+        "h": 3.736,
+        "points": [
+          {
+            "x": 56.25,
+            "y": 52.427
+          },
+          {
+            "x": 58.491,
+            "y": 48.691
+          },
+          {
+            "x": 66.665,
+            "y": 48.691
+          },
+          {
+            "x": 66.973,
+            "y": 49.175
+          },
+          {
+            "x": 66.357,
+            "y": 49.878
+          }
+        ]
+      },
+      {
+        "id": "m07_pool_22",
+        "kind": "water_deep",
+        "style": "pool",
+        "x": 48.604,
+        "y": 55.811,
+        "w": 12.172,
+        "h": 12.216,
+        "points": [
+          {
+            "x": 53.13,
+            "y": 55.811
+          },
+          {
+            "x": 60.776,
+            "y": 65.039
+          },
+          {
+            "x": 57.612,
+            "y": 67.148
+          },
+          {
+            "x": 49.614,
+            "y": 68.027
+          },
+          {
+            "x": 48.604,
+            "y": 67.632
+          },
+          {
+            "x": 48.691,
+            "y": 58.315
+          }
+        ]
+      },
+      {
+        "id": "m07_pool_23",
+        "kind": "water_deep",
+        "style": "pool",
+        "x": 53.13,
+        "y": 49.878,
+        "w": 15.425,
+        "h": 15.161,
+        "points": [
+          {
+            "x": 60.776,
+            "y": 65.039
+          },
+          {
+            "x": 53.13,
+            "y": 55.811
+          },
+          {
+            "x": 56.25,
+            "y": 52.427
+          },
+          {
+            "x": 66.357,
+            "y": 49.878
+          },
+          {
+            "x": 67.632,
+            "y": 50.186
+          },
+          {
+            "x": 68.423,
+            "y": 51.416
+          },
+          {
+            "x": 68.555,
+            "y": 55.239
+          },
+          {
+            "x": 66.973,
+            "y": 58.228
+          },
+          {
+            "x": 64.072,
+            "y": 62.007
+          }
+        ]
+      },
+      {
+        "id": "m07_pool_24",
+        "kind": "water_deep",
+        "style": "pool",
+        "x": 49.614,
+        "y": 67.148,
+        "w": 7.998,
+        "h": 1.758,
+        "points": [
+          {
+            "x": 49.614,
+            "y": 68.027
+          },
+          {
+            "x": 57.612,
+            "y": 67.148
+          },
+          {
+            "x": 53.833,
+            "y": 68.906
+          },
+          {
+            "x": 49.922,
+            "y": 68.599
+          }
+        ]
+      }
+    ]
   },
-  "devices": [],
   "containers": [
     {
       "instanceId": "m07_ctr_1",
@@ -481,7 +1275,7 @@
       "instanceId": "m07_ctr_3",
       "containerId": "m07_poolside_fountain",
       "x": 13.5,
-      "y": 64.0,
+      "y": 64,
       "capacityOverride": 5
     },
     {
@@ -492,47 +1286,322 @@
       "capacityOverride": 5
     }
   ],
+  "lootPools": [
+    {
+      "poolId": "maploot.m07_clear_pool.stage0.large_chest",
+      "scope": "exclusive",
+      "tags": [
+        "m07"
+      ],
+      "stage": 0,
+      "refreshMode": "initial",
+      "preserveOrder": true,
+      "entries": [
+        {
+          "item": {
+            "weaponClass": "wp_brick",
+            "templateId": "wep_wp_160ae4e1",
+            "originName": "怪蜀黍鬼作的半身像",
+            "itemId": "wep_wp_160ae4e1",
+            "name": "怪蜀黍鬼作的半身像",
+            "kind": "WP",
+            "effect": 22,
+            "stack": -1,
+            "maxStack": -1,
+            "flags": [
+              "l"
+            ]
+          },
+          "count": 1
+        },
+        {
+          "item": {
+            "weaponClass": "wp_brick",
+            "templateId": "wep_wp_c315c19b",
+            "originName": "藤枝御姐的瓷半身像",
+            "itemId": "wep_wp_c315c19b",
+            "name": "藤枝御姐的瓷半身像",
+            "kind": "WP",
+            "effect": 22,
+            "stack": 1,
+            "maxStack": 1,
+            "flags": [
+              "g"
+            ]
+          },
+          "count": 1
+        },
+        {
+          "item": {
+            "weaponClass": "wp_brick",
+            "templateId": "wep_wp_7fcdca3e",
+            "originName": "藤枝御姐的木制半身像",
+            "itemId": "wep_wp_7fcdca3e",
+            "name": "藤枝御姐的木制半身像",
+            "kind": "WP",
+            "effect": 40,
+            "stack": 5,
+            "maxStack": 5,
+            "flags": [
+              "g"
+            ]
+          },
+          "count": 1
+        },
+        {
+          "item": {
+            "weaponClass": "wp_brick",
+            "templateId": "wep_wp_9da9a619",
+            "originName": "藤枝御姐的水晶半身像",
+            "itemId": "wep_wp_9da9a619",
+            "name": "藤枝御姐的水晶半身像",
+            "kind": "WP",
+            "effect": 68,
+            "stack": 12,
+            "maxStack": 12,
+            "flags": [
+              "g"
+            ]
+          },
+          "count": 1
+        },
+        {
+          "item": {
+            "weaponClass": "wp_brick",
+            "templateId": "wep_wp_51b29431",
+            "originName": "神北 小毬的半身像",
+            "itemId": "wep_wp_51b29431",
+            "name": "神北 小毬的半身像",
+            "kind": "WP",
+            "effect": 55,
+            "stack": 2,
+            "maxStack": 2
+          },
+          "count": 2
+        },
+        {
+          "item": {
+            "weaponClass": "wp_brick",
+            "templateId": "wep_wp_d9ba5d48",
+            "originName": "一之濑 琴美的半身像",
+            "itemId": "wep_wp_d9ba5d48",
+            "name": "一之濑 琴美的半身像",
+            "kind": "WP",
+            "effect": 55,
+            "stack": 2,
+            "maxStack": 2
+          },
+          "count": 2
+        },
+        {
+          "item": {
+            "weaponClass": "wp_brick",
+            "templateId": "wep_wp_sss_673a0dfc",
+            "originName": "SSS团长的半身像",
+            "itemId": "wep_wp_sss_673a0dfc",
+            "name": "SSS团长的半身像",
+            "kind": "WP",
+            "effect": 55,
+            "stack": 2,
+            "maxStack": 2
+          },
+          "count": 2
+        },
+        {
+          "item": {
+            "weaponClass": "wp_brick",
+            "templateId": "wep_wp_81ba97d7",
+            "originName": "月宫 亚由的半身像",
+            "itemId": "wep_wp_81ba97d7",
+            "name": "月宫 亚由的半身像",
+            "kind": "WP",
+            "effect": 33,
+            "stack": 2,
+            "maxStack": 2
+          },
+          "count": 2
+        },
+        {
+          "item": {
+            "weaponClass": "wp_brick",
+            "templateId": "wep_wp_de226d2f",
+            "originName": "神尾 观铃的半身像",
+            "itemId": "wep_wp_de226d2f",
+            "name": "神尾 观铃的半身像",
+            "kind": "WP",
+            "effect": 33,
+            "stack": 2,
+            "maxStack": 2
+          },
+          "count": 2
+        },
+        {
+          "item": {
+            "weaponClass": "wp_brick",
+            "templateId": "wep_wp_05f77d88",
+            "originName": "古河 渚的半身像",
+            "itemId": "wep_wp_05f77d88",
+            "name": "古河 渚的半身像",
+            "kind": "WP",
+            "effect": 33,
+            "stack": 2,
+            "maxStack": 2
+          },
+          "count": 2
+        },
+        {
+          "item": {
+            "weaponClass": "wp_brick",
+            "templateId": "wep_wp_dcede153",
+            "originName": "枣 铃的半身像",
+            "itemId": "wep_wp_dcede153",
+            "name": "枣 铃的半身像",
+            "kind": "WP",
+            "effect": 33,
+            "stack": 2,
+            "maxStack": 2
+          },
+          "count": 2
+        },
+        {
+          "item": {
+            "weaponClass": "wp_brick",
+            "templateId": "wep_wp_379cd3cb",
+            "originName": "天泽 郁末的半身像",
+            "itemId": "wep_wp_379cd3cb",
+            "name": "天泽 郁末的半身像",
+            "kind": "WP",
+            "effect": 33,
+            "stack": 2,
+            "maxStack": 2
+          },
+          "count": 2
+        },
+        {
+          "item": {
+            "weaponClass": "wp_brick",
+            "templateId": "wep_wp_52dcbb16",
+            "originName": "长森 瑞佳的半身像",
+            "itemId": "wep_wp_52dcbb16",
+            "name": "长森 瑞佳的半身像",
+            "kind": "WP",
+            "effect": 33,
+            "stack": 2,
+            "maxStack": 2
+          },
+          "count": 2
+        }
+      ]
+    },
+    {
+      "poolId": "maploot.m07_clear_pool.stage0.small_chest",
+      "scope": "exclusive",
+      "tags": [
+        "m07"
+      ],
+      "stage": 0,
+      "refreshMode": "initial",
+      "preserveOrder": true,
+      "entries": [
+        {
+          "item": {
+            "templateId": "con_hs_d17ab168",
+            "originName": "水",
+            "itemId": "con_hs_d17ab168",
+            "name": "水",
+            "kind": "HS",
+            "effect": 75,
+            "stack": 2,
+            "maxStack": 2
+          },
+          "count": 20
+        },
+        {
+          "item": {
+            "templateId": "con_hb_80ccc1ce",
+            "originName": "鲨鱼鳍",
+            "itemId": "con_hb_80ccc1ce",
+            "name": "鲨鱼鳍",
+            "kind": "HB",
+            "effect": 120,
+            "stack": 1,
+            "maxStack": 1
+          },
+          "count": 1
+        },
+        {
+          "item": {
+            "templateId": "con_pb2_a5fe56a7",
+            "originName": "鲨鱼鳍",
+            "itemId": "con_pb2_a5fe56a7",
+            "name": "鲨鱼鳍",
+            "kind": "PB2",
+            "effect": 120,
+            "stack": 1,
+            "maxStack": 1
+          },
+          "count": 5
+        },
+        {
+          "item": {
+            "templateId": "con_hs_d17ab168",
+            "originName": "水",
+            "itemId": "con_hs_d17ab168",
+            "name": "水",
+            "kind": "HS",
+            "effect": 75,
+            "stack": 2,
+            "maxStack": 2
+          },
+          "count": 10
+        },
+        {
+          "item": {
+            "templateId": "trp_tn_a67f4ff3",
+            "originName": "地雷",
+            "itemId": "trp_tn_a67f4ff3",
+            "name": "地雷",
+            "kind": "TN",
+            "effect": 300,
+            "stack": 1,
+            "maxStack": 1
+          },
+          "count": 2
+        },
+        {
+          "item": {
+            "weaponClass": "wc_flat",
+            "templateId": "wep_wc_eef8893d",
+            "originName": "冰冻青蛙",
+            "itemId": "wep_wc_eef8893d",
+            "name": "冰冻青蛙",
+            "kind": "WC",
+            "effect": 9,
+            "stack": 99,
+            "maxStack": 99,
+            "flags": [
+              "i"
+            ]
+          },
+          "count": 10
+        },
+        {
+          "item": {
+            "templateId": "con_hb_ad3d42bd",
+            "originName": "バカ⑨制冰块",
+            "itemId": "con_hb_ad3d42bd",
+            "name": "バカ⑨制冰块",
+            "kind": "HB",
+            "effect": 9,
+            "stack": 99,
+            "maxStack": 99
+          },
+          "count": 10
+        }
+      ]
+    }
+  ],
   "itemSpawns": [
-    {
-      "areaStage": 0,
-      "count": 20,
-      "spawnTier": "ground",
-      "item": {
-        "templateId": "con_hs_d17ab168"
-      }
-    },
-    {
-      "areaStage": 99,
-      "count": 1,
-      "spawnTier": "ground",
-      "item": {
-        "templateId": "con_hb_80ccc1ce"
-      }
-    },
-    {
-      "areaStage": 0,
-      "count": 5,
-      "spawnTier": "ground",
-      "item": {
-        "templateId": "con_pb2_a5fe56a7"
-      }
-    },
-    {
-      "areaStage": 99,
-      "count": 10,
-      "spawnTier": "ground",
-      "item": {
-        "templateId": "con_hs_d17ab168"
-      }
-    },
-    {
-      "areaStage": 99,
-      "count": 2,
-      "spawnTier": "ground",
-      "item": {
-        "templateId": "trp_tn_a67f4ff3"
-      }
-    },
     {
       "areaStage": 99,
       "count": 5,
@@ -540,127 +1609,6 @@
       "item": {
         "templateId": "trp_to_7bcceeec"
       }
-    },
-    {
-      "areaStage": 0,
-      "count": 10,
-      "spawnTier": "ground",
-      "item": {
-        "templateId": "wep_wc_eef8893d"
-      }
-    },
-    {
-      "areaStage": 0,
-      "count": 10,
-      "spawnTier": "ground",
-      "item": {
-        "templateId": "con_hb_ad3d42bd"
-      }
-    },
-    {
-      "areaStage": 0,
-      "count": 1,
-      "spawnTier": "ground",
-      "item": {
-        "templateId": "wep_wp_160ae4e1"
-      }
-    },
-    {
-      "areaStage": 0,
-      "count": 1,
-      "spawnTier": "ground",
-      "item": {
-        "templateId": "wep_wp_c315c19b"
-      }
-    },
-    {
-      "areaStage": 0,
-      "count": 1,
-      "spawnTier": "ground",
-      "item": {
-        "templateId": "wep_wp_7fcdca3e"
-      }
-    },
-    {
-      "areaStage": 0,
-      "count": 1,
-      "spawnTier": "ground",
-      "item": {
-        "templateId": "wep_wp_9da9a619"
-      }
-    },
-    {
-      "areaStage": 0,
-      "count": 2,
-      "spawnTier": "ground",
-      "item": {
-        "templateId": "wep_wp_51b29431"
-      }
-    },
-    {
-      "areaStage": 0,
-      "count": 2,
-      "spawnTier": "ground",
-      "item": {
-        "templateId": "wep_wp_d9ba5d48"
-      }
-    },
-    {
-      "areaStage": 0,
-      "count": 2,
-      "spawnTier": "ground",
-      "item": {
-        "templateId": "wep_wp_sss_673a0dfc"
-      }
-    },
-    {
-      "areaStage": 0,
-      "count": 2,
-      "spawnTier": "ground",
-      "item": {
-        "templateId": "wep_wp_81ba97d7"
-      }
-    },
-    {
-      "areaStage": 0,
-      "count": 2,
-      "spawnTier": "ground",
-      "item": {
-        "templateId": "wep_wp_de226d2f"
-      }
-    },
-    {
-      "areaStage": 0,
-      "count": 2,
-      "spawnTier": "ground",
-      "item": {
-        "templateId": "wep_wp_05f77d88"
-      }
-    },
-    {
-      "areaStage": 0,
-      "count": 2,
-      "spawnTier": "ground",
-      "item": {
-        "templateId": "wep_wp_dcede153"
-      }
-    },
-    {
-      "areaStage": 0,
-      "count": 2,
-      "spawnTier": "ground",
-      "item": {
-        "templateId": "wep_wp_379cd3cb"
-      }
-    },
-    {
-      "areaStage": 0,
-      "count": 2,
-      "spawnTier": "ground",
-      "item": {
-        "templateId": "wep_wp_52dcbb16"
-      }
     }
-  ],
-  "npcSpawns": {}
+  ]
 }

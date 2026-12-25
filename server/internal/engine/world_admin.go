@@ -305,6 +305,15 @@ func (w *SimWorld) resetMatchLocked(requesterID uint64, logReset bool) {
 		z.ItemGrid.Clear()
 		z.Mines = make(map[uint64]*Mine)
 		z.Projectiles = make(map[uint64]*Projectile)
+		if z.Meta.TemplateID == "m32_scp_facility" {
+			// A breach only lasts until the end of the current match.
+			SetDoorGroupOpenLocked(z, "m32_containment", false)
+			for _, dev := range z.Devices {
+				if dev.GroupTag == "m32_containment" && dev.DeviceKind == "landmark_button" {
+					dev.State = "idle"
+				}
+			}
+		}
 		w.stockZoneChestsLocked(z)
 	}
 	w.Match.Teams = make(map[string]string)

@@ -676,12 +676,11 @@
             : nearbyUnopenedChest.locked
               ? 'border-rose-400/75 bg-[#241117] text-rose-200'
               : 'border-[#98fb98]/75 bg-[#11241a] hover:border-[#98fb98] text-[#98fb98]'"
+          :disabled="nearbyUnopenedChest.dormant"
+          :title="chestDetails(nearbyUnopenedChest)"
           @click="onQuickOpenChest($event)"
         >
-          <span>{{ containerPromptTitle(nearbyUnopenedChest) }}</span>
-          <span class="text-[11px] font-mono text-amber-200">
-            {{ containerPromptTag(nearbyUnopenedChest) }}
-          </span>
+          {{ chestPrompt(nearbyUnopenedChest) }}
         </button>
 
         <div
@@ -1198,7 +1197,8 @@ import { GameAudioManager } from '../game/audio';
 import { ammoKindLabel, formatDurability, formatItemFlags, itemKindLabel, weaponKeyLabel, weaponShortLabel } from '../game/itemMeta';
 import { getWepChangeInfo, loadSpecialCraftCatalog } from '../game/crafting';
 import { isNeoUi } from '../game/uiTheme';
-import type { ActorView, BagItemView, ChestView, ClubInfoSummary, ClubTreeSkill, EventStoryView, GroundItemView, LogEntry, RadarReportView, SpecialCraftCatalog, WorldSnapshot } from '../game/types';
+import { chestDetails, chestPrompt, chestTargetId, nearbyChestItems, nearbyChests } from '../game/nearbyChests';
+import type { ActorView, BagItemView, ClubInfoSummary, ClubTreeSkill, EventStoryView, GroundItemView, LogEntry, RadarReportView, SpecialCraftCatalog, WorldSnapshot } from '../game/types';
 
 const props = defineProps<{
   roomId: string;
@@ -1509,77 +1509,13 @@ const ailmentBorderClass = computed(() => {
   return '';
 });
 
-function containerDisplayName(c: ChestView): string {
-  return c.label || ((c.tier || 'large') === 'large' ? '稀有补给宝箱' : '小型补给箱');
-}
-
-function containerPromptTitle(c: ChestView): string {
-  const name = containerDisplayName(c);
-  const verb = c.verb || '开启';
-  if (c.dormant) return `[封锁] ${name}`;
-  if ((c.searchProgress ?? 0) > 0) return `${verb}${name} ${Math.round((c.searchProgress ?? 0) * 100)}%`;
-  if (c.locked) return `[F] 需钥匙${verb}${name}`;
-  return `[F] ${verb}${name}`;
-}
-
-function containerPromptTag(c: ChestView): string {
-  if (c.dormant) return `${c.unlockStage ?? 1}禁解锁`;
-  if (c.locked) return c.unlockKey || '需钥匙';
-  if (c.interactScript === 'channel_noisy' && (c.searchSec ?? 0) > 0) {
-    return `${(c.searchSec ?? 0).toFixed(1)}s·发声`;
-  }
-  const sp = c.spCost ?? ((c.tier || 'large') === 'large' ? 10 : 0);
-  if (sp > 0) return `-${sp}体力`;
-  return `${c.itemCount ?? 0}格`;
-}
-
-const nearbyUnopenedChest = computed<ChestView | null>(() => {
-  const s = snap.value;
-  if (!s) return null;
-  let bestActive: ChestView | null = null;
-  let bestActiveD = 2.65;
-  let bestDormant: ChestView | null = null;
-  let bestDormantD = 2.65;
-  for (const c of s.chests ?? []) {
-    if (c.opened) continue;
-    const d = torusDist(s.self.x, s.self.y, c.x, c.y);
-    if (c.dormant) {
-      if (d <= bestDormantD) {
-        bestDormantD = d;
-        bestDormant = c;
-      }
-    } else if (d <= bestActiveD) {
-      bestActiveD = d;
-      bestActive = c;
-    }
-  }
-  return bestActive ?? bestDormant;
+const unopenedChests = computed(() => nearbyChests(snap.value, false));
+const nearbyUnopenedChest = computed(() => {
+  const id = snap.value && chestTargetId(snap.value);
+  return unopenedChests.value.find(({ chest }) => chest.id === id)?.chest;
 });
-
-const nearbyUnopenedChestsCount = computed(() => {
-  const s = snap.value;
-  if (!s) return 0;
-  let cnt = 0;
-  for (const c of s.chests ?? []) {
-    if (!c.opened && !c.dormant && torusDist(s.self.x, s.self.y, c.x, c.y) <= 2.65) cnt++;
-  }
-  return cnt;
-});
-
-const nearbyOpenedChestItems = computed<Array<{ chestId: number; item: BagItemView }>>(() => {
-  const s = snap.value;
-  if (!s) return [];
-  const chests = (s.chests ?? [])
-    .filter((c) => c.opened && c.items && c.items.length > 0 && torusDist(s.self.x, s.self.y, c.x, c.y) <= 2.65)
-    .sort((a, b) => torusDist(s.self.x, s.self.y, a.x, a.y) - torusDist(s.self.x, s.self.y, b.x, b.y));
-  const out: Array<{ chestId: number; item: BagItemView }> = [];
-  for (const ch of chests) {
-    for (const it of ch.items ?? []) {
-      out.push({ chestId: ch.id, item: it });
-    }
-  }
-  return out;
-});
+const nearbyUnopenedChestsCount = computed(() => unopenedChests.value.filter(({ chest }) => !chest.dormant).length);
+const nearbyOpenedChestItems = computed(() => nearbyChestItems(snap.value));
 
 const nearbyGroundItems = computed<Array<{ item: GroundItemView; dist: number }>>(() => {
   const s = snap.value;
@@ -2602,11 +2538,11 @@ function onReEntry(): void {
 }
 
 function handleInteractKey(): void {
-  if (isNeoUi.value) {
+  if (isNeoUi.value || snap.value?.nearDoorId || snap.value?.nearDeviceId) {
     net.sendCommand('interact');
     return;
   }
-  if (nearbyUnopenedChestsCount.value > 0) {
+  if (nearbyUnopenedChest.value && !nearbyUnopenedChest.value.dormant) {
     net.sendCommand('interact');
     menuTab.value = 'nearby';
     menuOpen.value = true;

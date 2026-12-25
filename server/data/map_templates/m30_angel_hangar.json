@@ -13,63 +13,58 @@
   "weatherExposure": 0.22,
   "baseFloor": {
     "asset": "/assets/terrains/m30_hangar_steel_grating.png",
-    "tileMeters": 15,
-    "isFullMap": false
+    "tileMeters": 15
   },
   "buildings": [
     {
       "id": "bld_nw_bay",
       "buildingId": "bld.m30.nw_bay",
-      "x": 11.0,
-      "y": 10.5,
-      "rotDeg": 0
+      "x": 11,
+      "y": 10.5
     },
     {
       "id": "bld_ne_bay",
       "buildingId": "bld.m30.ne_bay",
-      "x": 59.0,
-      "y": 10.5,
-      "rotDeg": 0
+      "x": 59,
+      "y": 10.5
     },
     {
       "id": "bld_sw_bay",
       "buildingId": "bld.m30.sw_bay",
-      "x": 11.0,
-      "y": 62.0,
-      "rotDeg": 0
+      "x": 11,
+      "y": 62
     },
     {
       "id": "bld_se_bay",
       "buildingId": "bld.m30.se_bay",
-      "x": 59.0,
-      "y": 62.0,
-      "rotDeg": 0
+      "x": 59,
+      "y": 62
     }
   ],
   "outdoorEntities": [
     {
       "id": "hp_nw",
       "atomId": "tile.m30.hull_plate",
-      "x": 7.0,
-      "y": 7.0
+      "x": 7,
+      "y": 7
     },
     {
       "id": "hp_ne",
       "atomId": "tile.m30.hull_plate",
-      "x": 83.0,
-      "y": 7.0
+      "x": 83,
+      "y": 7
     },
     {
       "id": "hp_sw",
       "atomId": "tile.m30.hull_plate",
-      "x": 7.0,
-      "y": 83.0
+      "x": 7,
+      "y": 83
     },
     {
       "id": "hp_se",
       "atomId": "tile.m30.hull_plate",
-      "x": 83.0,
-      "y": 83.0
+      "x": 83,
+      "y": 83
     },
     {
       "id": "fan_nw",
@@ -98,91 +93,91 @@
     {
       "id": "fl_nw",
       "atomId": "tile.m30.bay_amber",
-      "x": 21.0,
+      "x": 21,
       "y": 19.25
     },
     {
       "id": "fl_ne",
       "atomId": "tile.m30.bay_cyan",
-      "x": 69.0,
+      "x": 69,
       "y": 19.25
     },
     {
       "id": "fl_sw",
       "atomId": "tile.m30.bay_blue",
-      "x": 21.0,
+      "x": 21,
       "y": 70.75
     },
     {
       "id": "fl_se",
       "atomId": "tile.m30.bay_violet",
-      "x": 69.0,
+      "x": 69,
       "y": 70.75
     },
     {
       "id": "oct_deck",
       "atomId": "tile.m30.oct_deck",
-      "x": 45.0,
+      "x": 45,
       "y": 46.5
     },
     {
       "id": "mf_core",
       "atomId": "prop.m30.mainframe",
-      "x": 45.0,
+      "x": 45,
       "y": 15.5
     },
     {
       "id": "cr_sw",
       "atomId": "prop.m30.cryo",
-      "x": 21.0,
+      "x": 21,
       "y": 74.2
     },
     {
       "id": "cr_se",
       "atomId": "prop.m30.cryo",
-      "x": 69.0,
+      "x": 69,
       "y": 74.2
     },
     {
       "id": "cr_ne",
       "atomId": "prop.m30.cryo",
-      "x": 69.0,
+      "x": 69,
       "y": 15.8
     },
     {
       "id": "sh_w1",
       "atomId": "prop.m30.shield",
-      "x": 23.0,
-      "y": 39.0
+      "x": 23,
+      "y": 39
     },
     {
       "id": "sh_w2",
       "atomId": "prop.m30.shield",
-      "x": 23.0,
-      "y": 54.0
+      "x": 23,
+      "y": 54
     },
     {
       "id": "sh_e1",
       "atomId": "prop.m30.shield",
-      "x": 67.0,
-      "y": 39.0
+      "x": 67,
+      "y": 39
     },
     {
       "id": "sh_e2",
       "atomId": "prop.m30.shield",
-      "x": 67.0,
-      "y": 54.0
+      "x": 67,
+      "y": 54
     },
     {
       "id": "bc_n",
       "atomId": "prop.m30.beacon",
-      "x": 45.0,
+      "x": 45,
       "y": 26.8
     },
     {
       "id": "bc_s",
       "atomId": "prop.m30.beacon",
-      "x": 45.0,
+      "x": 45,
       "y": 66.5
     },
     {
@@ -219,24 +214,24 @@
       "id": "tc_3",
       "atomId": "prop.m30.tech_cr",
       "x": 35.5,
-      "y": 69.0
+      "y": 69
     },
     {
       "id": "tc_4",
       "atomId": "prop.m30.tech_cr",
       "x": 54.5,
-      "y": 69.0
+      "y": 69
     },
     {
       "id": "hc_1",
       "atomId": "prop.m30.curtain",
-      "x": 21.0,
+      "x": 21,
       "y": 31.2
     },
     {
       "id": "hc_2",
       "atomId": "prop.m30.curtain",
-      "x": 69.0,
+      "x": 69,
       "y": 31.2
     }
   ],
@@ -244,7 +239,7 @@
     {
       "id": "tp_deck_safe",
       "shape": "circle",
-      "cx": 45.0,
+      "cx": 45,
       "cy": 46.5,
       "r": 10.5,
       "tags": [
@@ -255,8 +250,6 @@
     {
       "id": "dead_corner_nw",
       "shape": "rect",
-      "x": 0.0,
-      "y": 0.0,
       "w": 13.5,
       "h": 13.5,
       "tags": [
@@ -270,7 +263,6 @@
       "id": "dead_corner_ne",
       "shape": "rect",
       "x": 76.5,
-      "y": 0.0,
       "w": 13.5,
       "h": 13.5,
       "tags": [
@@ -283,7 +275,6 @@
     {
       "id": "dead_corner_sw",
       "shape": "rect",
-      "x": 0.0,
       "y": 76.5,
       "w": 13.5,
       "h": 13.5,
@@ -323,7 +314,7 @@
     "chestPoints": [
       {
         "x": 25.5,
-        "y": 16.0
+        "y": 16
       },
       {
         "x": 74.5,
@@ -338,8 +329,8 @@
         "y": 67.5
       },
       {
-        "x": 21.0,
-        "y": 23.0
+        "x": 21,
+        "y": 23
       },
       {
         "x": 63.5,
@@ -349,18 +340,14 @@
         "x": 25.5,
         "y": 67.5
       }
-    ],
-    "obstacles": [],
-    "bushes": [],
-    "scenery": []
+    ]
   },
-  "devices": [],
   "containers": [
     {
       "instanceId": "m30_ctr_1",
       "containerId": "m30_crew_ration_fridge",
       "x": 25.5,
-      "y": 16.0,
+      "y": 16,
       "capacityOverride": 6
     },
     {
@@ -387,8 +374,8 @@
     {
       "instanceId": "m30_ctr_5",
       "containerId": "m30_proto_armor_locker",
-      "x": 21.0,
-      "y": 23.0,
+      "x": 21,
+      "y": 23,
       "capacityOverride": 6
     },
     {
@@ -406,183 +393,330 @@
       "capacityOverride": 6
     }
   ],
-  "itemSpawns": [
+  "lootPools": [
     {
-      "areaStage": 0,
-      "count": 10,
-      "spawnTier": "ground",
-      "item": {
-        "templateId": "con_hs_14d658f7"
-      }
+      "poolId": "maploot.m30_angel_hangar.stage0.large_chest",
+      "scope": "exclusive",
+      "tags": [
+        "m30"
+      ],
+      "stage": 0,
+      "refreshMode": "initial",
+      "preserveOrder": true,
+      "entries": [
+        {
+          "item": {
+            "weaponClass": "wp_brick",
+            "templateId": "wep_wp_a856dca8",
+            "originName": "高压线圈",
+            "itemId": "wep_wp_a856dca8",
+            "name": "高压线圈",
+            "kind": "WP",
+            "effect": 120,
+            "stack": 2,
+            "maxStack": 2
+          },
+          "count": 3
+        }
+      ]
     },
     {
-      "areaStage": 0,
-      "count": 1,
-      "spawnTier": "ground",
-      "item": {
-        "templateId": "con_ps_9affe8cb"
-      }
-    },
-    {
-      "areaStage": 0,
-      "count": 20,
-      "spawnTier": "ground",
-      "item": {
-        "templateId": "con_hs_5028099e"
-      }
-    },
-    {
-      "areaStage": 0,
-      "count": 3,
-      "spawnTier": "ground",
-      "item": {
-        "templateId": "con_hb_a053fcfa"
-      }
-    },
-    {
-      "areaStage": 0,
-      "count": 3,
-      "spawnTier": "ground",
-      "item": {
-        "templateId": "con_hb_5828e967"
-      }
-    },
-    {
-      "areaStage": 0,
-      "count": 3,
-      "spawnTier": "ground",
-      "item": {
-        "templateId": "con_hb_ea6f96cd"
-      }
-    },
-    {
-      "areaStage": 0,
-      "count": 7,
-      "spawnTier": "ground",
-      "item": {
-        "templateId": "wep_wp_p_3339cfc1"
-      }
-    },
-    {
-      "areaStage": 0,
-      "count": 7,
-      "spawnTier": "ground",
-      "item": {
-        "templateId": "wep_wk_k_f7174e3e"
-      }
-    },
-    {
-      "areaStage": 0,
-      "count": 7,
-      "spawnTier": "ground",
-      "item": {
-        "templateId": "wep_wg_g_f7ecc9c7"
-      }
-    },
-    {
-      "areaStage": 0,
-      "count": 7,
-      "spawnTier": "ground",
-      "item": {
-        "templateId": "wep_wc_c_9df72c11"
-      }
-    },
-    {
-      "areaStage": 0,
-      "count": 7,
-      "spawnTier": "ground",
-      "item": {
-        "templateId": "wep_wd_d_126364e4"
-      }
-    },
-    {
-      "areaStage": 0,
-      "count": 7,
-      "spawnTier": "ground",
-      "item": {
-        "templateId": "wep_wf_f_7d2d3d85"
-      }
-    },
-    {
-      "areaStage": 0,
-      "count": 7,
-      "spawnTier": "ground",
-      "item": {
-        "templateId": "arm_db_b_36e91b5e"
-      }
-    },
-    {
-      "areaStage": 0,
-      "count": 7,
-      "spawnTier": "ground",
-      "item": {
-        "templateId": "arm_dh_h_01523599"
-      }
-    },
-    {
-      "areaStage": 0,
-      "count": 7,
-      "spawnTier": "ground",
-      "item": {
-        "templateId": "arm_da_a_ce5301be"
-      }
-    },
-    {
-      "areaStage": 0,
-      "count": 7,
-      "spawnTier": "ground",
-      "item": {
-        "templateId": "arm_df_f_e3a2293e"
-      }
-    },
-    {
-      "areaStage": 0,
-      "count": 7,
-      "spawnTier": "ground",
-      "item": {
-        "templateId": "acc_a_a_b481f678"
-      }
-    },
-    {
-      "areaStage": 0,
-      "count": 7,
-      "spawnTier": "ground",
-      "item": {
-        "templateId": "con_hb_b_cf6b008c"
-      }
-    },
-    {
-      "areaStage": 0,
-      "count": 4,
-      "spawnTier": "ground",
-      "item": {
-        "templateId": "wep_wp_22454fad"
-      }
-    },
-    {
-      "areaStage": 0,
-      "count": 3,
-      "spawnTier": "ground",
-      "item": {
-        "templateId": "itm_x_59eaf2a2"
-      }
-    },
-    {
-      "areaStage": 0,
-      "count": 3,
-      "spawnTier": "ground",
-      "item": {
-        "templateId": "wep_wp_a856dca8"
-      }
-    },
-    {
-      "areaStage": 0,
-      "count": 5,
-      "spawnTier": "ground",
-      "item": {
-        "templateId": "con_ps2_c8287fb8"
-      }
+      "poolId": "maploot.m30_angel_hangar.stage0.small_chest",
+      "scope": "exclusive",
+      "tags": [
+        "m30"
+      ],
+      "stage": 0,
+      "refreshMode": "initial",
+      "preserveOrder": true,
+      "entries": [
+        {
+          "item": {
+            "templateId": "con_hs_14d658f7",
+            "originName": "杯装水",
+            "itemId": "con_hs_14d658f7",
+            "name": "杯装水",
+            "kind": "HS",
+            "effect": 60,
+            "stack": 1,
+            "maxStack": 1
+          },
+          "count": 10
+        },
+        {
+          "item": {
+            "templateId": "con_ps_9affe8cb",
+            "originName": "杯装水",
+            "itemId": "con_ps_9affe8cb",
+            "name": "杯装水",
+            "kind": "PS",
+            "effect": 60,
+            "stack": 1,
+            "maxStack": 1
+          },
+          "count": 1
+        },
+        {
+          "item": {
+            "templateId": "con_hs_5028099e",
+            "originName": "蒸馏水",
+            "itemId": "con_hs_5028099e",
+            "name": "蒸馏水",
+            "kind": "HS",
+            "effect": 55,
+            "stack": 3,
+            "maxStack": 3,
+            "flags": [
+              "z"
+            ]
+          },
+          "count": 20
+        },
+        {
+          "item": {
+            "templateId": "con_hb_a053fcfa",
+            "originName": "香蕉",
+            "itemId": "con_hb_a053fcfa",
+            "name": "香蕉",
+            "kind": "HB",
+            "effect": 25,
+            "stack": 1,
+            "maxStack": 1,
+            "meta": "🍎"
+          },
+          "count": 3
+        },
+        {
+          "item": {
+            "templateId": "con_hb_5828e967",
+            "originName": "西瓜",
+            "itemId": "con_hb_5828e967",
+            "name": "西瓜",
+            "kind": "HB",
+            "effect": 60,
+            "stack": 1,
+            "maxStack": 1,
+            "meta": "🍎"
+          },
+          "count": 3
+        },
+        {
+          "item": {
+            "templateId": "con_hb_ea6f96cd",
+            "originName": "苹果",
+            "itemId": "con_hb_ea6f96cd",
+            "name": "苹果",
+            "kind": "HB",
+            "effect": 45,
+            "stack": 1,
+            "maxStack": 1,
+            "meta": "🍎"
+          },
+          "count": 3
+        },
+        {
+          "item": {
+            "weaponClass": "wp_club",
+            "templateId": "wep_wp_p_3339cfc1",
+            "originName": "原型武器P",
+            "itemId": "wep_wp_p_3339cfc1",
+            "name": "原型武器P",
+            "kind": "WP",
+            "effect": 60,
+            "stack": 1,
+            "maxStack": 1
+          },
+          "count": 7
+        },
+        {
+          "item": {
+            "weaponClass": "wk_blade",
+            "templateId": "wep_wk_k_f7174e3e",
+            "originName": "原型武器K",
+            "itemId": "wep_wk_k_f7174e3e",
+            "name": "原型武器K",
+            "kind": "WK",
+            "effect": 60,
+            "stack": 1,
+            "maxStack": 1
+          },
+          "count": 7
+        },
+        {
+          "item": {
+            "weaponClass": "wg_semi",
+            "templateId": "wep_wg_g_f7ecc9c7",
+            "originName": "原型武器G",
+            "itemId": "wep_wg_g_f7ecc9c7",
+            "name": "原型武器G",
+            "kind": "WG",
+            "effect": 60,
+            "stack": 1,
+            "maxStack": 1
+          },
+          "count": 7
+        },
+        {
+          "item": {
+            "weaponClass": "wc_flat",
+            "templateId": "wep_wc_c_9df72c11",
+            "originName": "原型武器C",
+            "itemId": "wep_wc_c_9df72c11",
+            "name": "原型武器C",
+            "kind": "WC",
+            "effect": 60,
+            "stack": 1,
+            "maxStack": 1
+          },
+          "count": 7
+        },
+        {
+          "item": {
+            "weaponClass": "wd_mine",
+            "templateId": "wep_wd_d_126364e4",
+            "originName": "原型武器D",
+            "itemId": "wep_wd_d_126364e4",
+            "name": "原型武器D",
+            "kind": "WD",
+            "effect": 60,
+            "stack": 1,
+            "maxStack": 1
+          },
+          "count": 7
+        },
+        {
+          "item": {
+            "weaponClass": "wf_default",
+            "templateId": "wep_wf_f_7d2d3d85",
+            "originName": "原型武器F",
+            "itemId": "wep_wf_f_7d2d3d85",
+            "name": "原型武器F",
+            "kind": "WF",
+            "effect": 60,
+            "stack": 1,
+            "maxStack": 1
+          },
+          "count": 7
+        },
+        {
+          "item": {
+            "templateId": "arm_db_b_36e91b5e",
+            "originName": "实验装甲B",
+            "itemId": "arm_db_b_36e91b5e",
+            "name": "实验装甲B",
+            "kind": "DB",
+            "effect": 60,
+            "stack": 1,
+            "maxStack": 1
+          },
+          "count": 7
+        },
+        {
+          "item": {
+            "templateId": "arm_dh_h_01523599",
+            "originName": "实验装甲H",
+            "itemId": "arm_dh_h_01523599",
+            "name": "实验装甲H",
+            "kind": "DH",
+            "effect": 60,
+            "stack": 1,
+            "maxStack": 1
+          },
+          "count": 7
+        },
+        {
+          "item": {
+            "templateId": "arm_da_a_ce5301be",
+            "originName": "实验装甲A",
+            "itemId": "arm_da_a_ce5301be",
+            "name": "实验装甲A",
+            "kind": "DA",
+            "effect": 60,
+            "stack": 1,
+            "maxStack": 1
+          },
+          "count": 7
+        },
+        {
+          "item": {
+            "templateId": "arm_df_f_e3a2293e",
+            "originName": "实验装甲F",
+            "itemId": "arm_df_f_e3a2293e",
+            "name": "实验装甲F",
+            "kind": "DF",
+            "effect": 60,
+            "stack": 1,
+            "maxStack": 1
+          },
+          "count": 7
+        },
+        {
+          "item": {
+            "templateId": "acc_a_a_b481f678",
+            "originName": "实验饰品A",
+            "itemId": "acc_a_a_b481f678",
+            "name": "实验饰品A",
+            "kind": "A",
+            "effect": 60,
+            "stack": 1,
+            "maxStack": 1
+          },
+          "count": 7
+        },
+        {
+          "item": {
+            "templateId": "con_hb_b_cf6b008c",
+            "originName": "无铭补给B",
+            "itemId": "con_hb_b_cf6b008c",
+            "name": "无铭补给B",
+            "kind": "HB",
+            "effect": 60,
+            "stack": 5,
+            "maxStack": 5
+          },
+          "count": 7
+        },
+        {
+          "item": {
+            "weaponClass": "wp_brick",
+            "templateId": "wep_wp_22454fad",
+            "originName": "某种机械设备",
+            "itemId": "wep_wp_22454fad",
+            "name": "某种机械设备",
+            "kind": "WP",
+            "effect": 100,
+            "stack": 2,
+            "maxStack": 2
+          },
+          "count": 4
+        },
+        {
+          "item": {
+            "templateId": "itm_x_59eaf2a2",
+            "originName": "非法枪械部件",
+            "itemId": "itm_x_59eaf2a2",
+            "name": "非法枪械部件",
+            "kind": "X",
+            "effect": 1,
+            "stack": 1,
+            "maxStack": 1
+          },
+          "count": 3
+        },
+        {
+          "item": {
+            "templateId": "con_ps2_c8287fb8",
+            "originName": "汽油",
+            "itemId": "con_ps2_c8287fb8",
+            "name": "汽油",
+            "kind": "PS2",
+            "effect": 200,
+            "stack": 1,
+            "maxStack": 1
+          },
+          "count": 5
+        }
+      ]
     }
-  ],
-  "npcSpawns": {}
+  ]
 }

@@ -23,70 +23,65 @@
       "id": "bld_nw",
       "buildingId": "bld.m11.nw_briefing",
       "x": 1.1,
-      "y": 1.1,
-      "rotDeg": 0
+      "y": 1.1
     },
     {
       "id": "bld_ne",
       "buildingId": "bld.m11.ne_guild",
       "x": 51.3,
-      "y": 1.1,
-      "rotDeg": 0
+      "y": 1.1
     },
     {
       "id": "bld_ctr",
       "buildingId": "bld.m11.center_office",
       "x": 28.7,
-      "y": 29.7,
-      "rotDeg": 0
+      "y": 29.7
     },
     {
       "id": "bld_sw",
       "buildingId": "bld.m11.sw_classroom",
       "x": 1.1,
-      "y": 63.5,
-      "rotDeg": 0
+      "y": 63.5
     },
     {
       "id": "bld_se",
       "buildingId": "bld.m11.se_warroom",
       "x": 51.3,
-      "y": 63.5,
-      "rotDeg": 0
+      "y": 63.5
     }
   ],
   "outdoorEntities": [
     {
       "id": "rug_ctr",
       "atomId": "tile.m11.crimson_rug",
-      "x": 45.0,
+      "x": 45,
       "y": 46.8
     },
     {
       "id": "p_desk",
       "atomId": "prop.m11.principal_desk",
-      "x": 45.0,
+      "x": 45,
       "y": 35.8
     },
     {
       "id": "sofa_w",
       "atomId": "prop.m11.sofa",
       "x": 38.8,
-      "y": 47.0,
+      "y": 47,
       "rotDeg": 90
     },
     {
       "id": "sofa_e",
       "atomId": "prop.m11.sofa",
       "x": 51.2,
-      "y": 47.0,
+      "y": 47,
       "rotDeg": -90
     },
     {
       "id": "coffee_c",
       "atomId": "prop.m11.coffee_tbl",
-      "x": 45.0,
-      "y": 47.0
+      "x": 45,
+      "y": 47
     },
     {
       "id": "brief_nw",
@@ -97,26 +92,26 @@
     {
       "id": "crates_nw",
       "atomId": "prop.m11.crates",
-      "x": 8.0,
+      "x": 8,
       "y": 20.5
     },
     {
       "id": "anvil_1",
       "atomId": "prop.m11.anvil_pad",
       "x": 63.5,
-      "y": 13.0
+      "y": 13
     },
     {
       "id": "anvil_2",
       "atomId": "prop.m11.anvil_pad",
       "x": 76.5,
-      "y": 13.0
+      "y": 13
     },
     {
       "id": "crates_ne",
       "atomId": "prop.m11.crates",
       "x": 83.2,
-      "y": 20.0,
+      "y": 20,
       "rotDeg": 90
     },
     {
@@ -135,13 +130,13 @@
       "id": "map_se",
       "atomId": "prop.m11.map_tbl",
       "x": 69.5,
-      "y": 76.0,
+      "y": 76,
       "rotDeg": -6
     },
     {
       "id": "crates_se",
       "atomId": "prop.m11.crates",
-      "x": 82.0,
+      "x": 82,
       "y": 69.5
     },
     {
@@ -241,23 +236,23 @@
     {
       "id": "trap_n_vis",
       "atomId": "device.m11.trap_plate",
-      "x": 45.0,
-      "y": 25.0
+      "x": 45,
+      "y": 25
     },
     {
       "id": "trap_s_vis",
       "atomId": "device.m11.trap_plate",
-      "x": 45.0,
-      "y": 63.0
+      "x": 45,
+      "y": 63
     }
   ],
   "zoneRegions": [
     {
       "id": "tp_corridor_safe",
       "shape": "circle",
-      "cx": 45.0,
-      "cy": 16.0,
-      "r": 5.0,
+      "cx": 45,
+      "cy": 16,
+      "r": 5,
       "tags": [
         "player_tp_safe",
         "no_trap_spawn"
@@ -277,27 +272,27 @@
     ],
     "chestPoints": [
       {
-        "x": 10.0,
-        "y": 10.0
+        "x": 10,
+        "y": 10
       },
       {
         "x": 57.5,
         "y": 9.5
       },
       {
-        "x": 16.0,
-        "y": 71.0
+        "x": 16,
+        "y": 71
       },
       {
-        "x": 74.0,
-        "y": 70.0
+        "x": 74,
+        "y": 70
       },
       {
-        "x": 31.0,
+        "x": 31,
         "y": 20.5
       },
       {
-        "x": 60.0,
+        "x": 60,
         "y": 20.5
       }
     ],
@@ -366,9 +361,7 @@
         "w": 1.3,
         "h": 25.2
       }
-    ],
-    "bushes": [],
-    "scenery": []
+    ]
   },
   "devices": [
     {
@@ -377,9 +370,9 @@
       "prefabId": "landmark.m11.meal_ticket_machine",
       "x": 4.86,
       "y": 28.23,
-      "w": 4.0,
-      "h": 4.0,
-      "interactRadiusM": 3.0
+      "w": 4,
+      "h": 4,
+      "interactRadiusM": 3
     },
     {
       "id": "m11_trap_w",
@@ -406,8 +399,8 @@
     {
       "instanceId": "m11_ctr_1",
       "containerId": "m11_distortion_vault",
-      "x": 10.0,
-      "y": 10.0,
+      "x": 10,
+      "y": 10,
       "capacityOverride": 6,
       "unlockStage": 1
     },
@@ -421,305 +414,606 @@
     {
       "instanceId": "m11_ctr_3",
       "containerId": "m11_mapo_warmer",
-      "x": 16.0,
-      "y": 71.0,
+      "x": 16,
+      "y": 71,
       "capacityOverride": 6
     },
     {
       "instanceId": "m11_ctr_4",
       "containerId": "m11_sss_ammo_crate",
-      "x": 74.0,
-      "y": 70.0,
+      "x": 74,
+      "y": 70,
       "capacityOverride": 6
     },
     {
       "instanceId": "m11_ctr_5",
       "containerId": "m11_sss_chair_rack",
-      "x": 31.0,
+      "x": 31,
       "y": 20.5,
       "capacityOverride": 5
     },
     {
       "instanceId": "m11_ctr_6",
       "containerId": "m11_sss_gun_case",
-      "x": 60.0,
+      "x": 60,
       "y": 20.5,
       "capacityOverride": 5
     }
   ],
-  "itemSpawns": [
+  "lootPools": [
     {
-      "areaStage": 0,
-      "count": 5,
-      "spawnTier": "ground",
-      "item": {
-        "templateId": "amm_gb_827ba73e"
-      }
+      "poolId": "maploot.m11_anti_angel_hq.stage0.large_chest",
+      "scope": "exclusive",
+      "tags": [
+        "m11"
+      ],
+      "stage": 0,
+      "refreshMode": "initial",
+      "preserveOrder": true,
+      "entries": [
+        {
+          "item": {
+            "weaponClass": "wp_club",
+            "templateId": "wep_wp_8a586b0e",
+            "originName": "★好折凳★",
+            "itemId": "wep_wp_8a586b0e",
+            "name": "★好折凳★",
+            "kind": "WP",
+            "effect": 100,
+            "stack": 15,
+            "maxStack": 15
+          },
+          "count": 1
+        },
+        {
+          "item": {
+            "weaponClass": "wg_burst",
+            "templateId": "wep_wg_p_90_d9233ca0",
+            "originName": "★P-90轻机枪★",
+            "itemId": "wep_wg_p_90_d9233ca0",
+            "name": "★P-90轻机枪★",
+            "kind": "WG",
+            "effect": 64,
+            "stack": -1,
+            "maxStack": -1,
+            "flags": [
+              "r"
+            ]
+          },
+          "count": 1
+        },
+        {
+          "item": {
+            "weaponClass": "wg_semi",
+            "templateId": "wep_wg_38_6759f563",
+            "originName": "★柯尔特38口径手枪★",
+            "itemId": "wep_wg_38_6759f563",
+            "name": "★柯尔特38口径手枪★",
+            "kind": "WG",
+            "effect": 60,
+            "stack": -1,
+            "maxStack": -1
+          },
+          "count": 2
+        },
+        {
+          "item": {
+            "weaponClass": "wg_semi",
+            "templateId": "wep_wg_9mm_ff18f084",
+            "originName": "★白朗宁9mm大口径手枪★",
+            "itemId": "wep_wg_9mm_ff18f084",
+            "name": "★白朗宁9mm大口径手枪★",
+            "kind": "WG",
+            "effect": 55,
+            "stack": -1,
+            "maxStack": -1
+          },
+          "count": 1
+        },
+        {
+          "item": {
+            "weaponClass": "wg_burst",
+            "templateId": "wep_wg_p230_9mm_eb2e5786",
+            "originName": "★P230乌齐9mm冲锋枪★",
+            "itemId": "wep_wg_p230_9mm_eb2e5786",
+            "name": "★P230乌齐9mm冲锋枪★",
+            "kind": "WG",
+            "effect": 75,
+            "stack": -1,
+            "maxStack": -1,
+            "flags": [
+              "r"
+            ]
+          },
+          "count": 1
+        },
+        {
+          "item": {
+            "weaponClass": "wg_cannon",
+            "templateId": "wep_wg_rpg_7_3977dc7c",
+            "originName": "★RPG-7★",
+            "itemId": "wep_wg_rpg_7_3977dc7c",
+            "name": "★RPG-7★",
+            "kind": "WG",
+            "effect": 240,
+            "stack": 1,
+            "maxStack": 1,
+            "flags": [
+              "d",
+              "o"
+            ]
+          },
+          "count": 5
+        },
+        {
+          "item": {
+            "weaponClass": "wg_cannon",
+            "templateId": "wep_wg_f8bc5281",
+            "originName": "★标枪反坦克导弹★",
+            "itemId": "wep_wg_f8bc5281",
+            "name": "★标枪反坦克导弹★",
+            "kind": "WG",
+            "effect": 280,
+            "stack": 1,
+            "maxStack": 1,
+            "flags": [
+              "c",
+              "d",
+              "o"
+            ]
+          },
+          "count": 3
+        },
+        {
+          "item": {
+            "weaponClass": "wg_semi",
+            "templateId": "wep_wg_m_200_e7add9e1",
+            "originName": "★M-200狙击步枪★",
+            "itemId": "wep_wg_m_200_e7add9e1",
+            "name": "★M-200狙击步枪★",
+            "kind": "WG",
+            "effect": 240,
+            "stack": 12,
+            "maxStack": 12,
+            "flags": [
+              "c",
+              "o"
+            ]
+          },
+          "count": 3
+        },
+        {
+          "item": {
+            "weaponClass": "wk_blade",
+            "templateId": "wep_wk_20a00f68",
+            "originName": "电焊刀",
+            "itemId": "wep_wk_20a00f68",
+            "name": "电焊刀",
+            "kind": "WK",
+            "effect": 80,
+            "stack": 3,
+            "maxStack": 3,
+            "flags": [
+              "e",
+              "u"
+            ]
+          },
+          "count": 2
+        }
+      ]
     },
     {
-      "areaStage": 0,
-      "count": 5,
-      "spawnTier": "ground",
-      "item": {
-        "templateId": "amm_gbr_36eadc73"
-      }
+      "poolId": "maploot.m11_anti_angel_hq.stage0.small_chest",
+      "scope": "exclusive",
+      "tags": [
+        "m11"
+      ],
+      "stage": 0,
+      "refreshMode": "initial",
+      "preserveOrder": true,
+      "entries": [
+        {
+          "item": {
+            "templateId": "amm_gb_827ba73e",
+            "originName": "手枪子弹",
+            "itemId": "amm_gb_827ba73e",
+            "name": "手枪子弹",
+            "kind": "GB",
+            "effect": 1,
+            "stack": 12,
+            "maxStack": 12
+          },
+          "count": 5
+        },
+        {
+          "item": {
+            "templateId": "amm_gbr_36eadc73",
+            "originName": "机枪子弹",
+            "itemId": "amm_gbr_36eadc73",
+            "name": "机枪子弹",
+            "kind": "GBr",
+            "effect": 1,
+            "stack": 20,
+            "maxStack": 20
+          },
+          "count": 5
+        },
+        {
+          "item": {
+            "weaponClass": "wp_club",
+            "templateId": "wep_wp_7753d9ca",
+            "originName": "铁管",
+            "itemId": "wep_wp_7753d9ca",
+            "name": "铁管",
+            "kind": "WP",
+            "effect": 50,
+            "stack": 10,
+            "maxStack": 10
+          },
+          "count": 3
+        },
+        {
+          "item": {
+            "weaponClass": "wp_club",
+            "templateId": "wep_wp_3228d586",
+            "originName": "棍棒",
+            "itemId": "wep_wp_3228d586",
+            "name": "棍棒",
+            "kind": "WP",
+            "effect": 25,
+            "stack": 25,
+            "maxStack": 25
+          },
+          "count": 5
+        },
+        {
+          "item": {
+            "weaponClass": "wp_club",
+            "templateId": "wep_wp_7bc6a6a9",
+            "originName": "小棍棒",
+            "itemId": "wep_wp_7bc6a6a9",
+            "name": "小棍棒",
+            "kind": "WP",
+            "effect": 10,
+            "stack": 30,
+            "maxStack": 30
+          },
+          "count": 7
+        },
+        {
+          "item": {
+            "weaponClass": "wd_mine",
+            "templateId": "wep_wd_aed10d83",
+            "originName": "☆三村式爆彈☆",
+            "itemId": "wep_wd_aed10d83",
+            "name": "☆三村式爆彈☆",
+            "kind": "WD",
+            "effect": 88,
+            "stack": 8,
+            "maxStack": 8,
+            "flags": [
+              "d"
+            ]
+          },
+          "count": 10
+        },
+        {
+          "item": {
+            "templateId": "itm_y_c76c0e9e",
+            "originName": "钉",
+            "itemId": "itm_y_c76c0e9e",
+            "name": "钉",
+            "kind": "Y",
+            "effect": 5,
+            "stack": 1,
+            "maxStack": 1
+          },
+          "count": 10
+        },
+        {
+          "item": {
+            "templateId": "arm_da_f3b297d2",
+            "originName": "肩章",
+            "itemId": "arm_da_f3b297d2",
+            "name": "肩章",
+            "kind": "DA",
+            "effect": 5,
+            "stack": 10,
+            "maxStack": 10
+          },
+          "count": 3
+        },
+        {
+          "item": {
+            "weaponClass": "wg_semi",
+            "templateId": "wep_wg_92f_16bb1a61",
+            "originName": "贝雷塔92F手枪",
+            "itemId": "wep_wg_92f_16bb1a61",
+            "name": "贝雷塔92F手枪",
+            "kind": "WG",
+            "effect": 46,
+            "stack": 6,
+            "maxStack": 6
+          },
+          "count": 3
+        },
+        {
+          "item": {
+            "weaponClass": "wg_semi",
+            "templateId": "wep_wg_45_fdf818b6",
+            "originName": "★柯尔特45口径自动手枪★",
+            "itemId": "wep_wg_45_fdf818b6",
+            "name": "★柯尔特45口径自动手枪★",
+            "kind": "WG",
+            "effect": 80,
+            "stack": -1,
+            "maxStack": -1
+          },
+          "count": 5
+        },
+        {
+          "item": {
+            "templateId": "con_hb_65ca2a74",
+            "originName": "麻婆豆腐",
+            "itemId": "con_hb_65ca2a74",
+            "name": "麻婆豆腐",
+            "kind": "HB",
+            "effect": 100,
+            "stack": 2,
+            "maxStack": 2
+          },
+          "count": 7
+        },
+        {
+          "item": {
+            "templateId": "con_pb_4660ac2b",
+            "originName": "麻婆豆腐",
+            "itemId": "con_pb_4660ac2b",
+            "name": "麻婆豆腐",
+            "kind": "PB",
+            "effect": 100,
+            "stack": 2,
+            "maxStack": 2
+          },
+          "count": 3
+        }
+      ]
     },
     {
-      "areaStage": 99,
-      "count": 3,
-      "spawnTier": "ground",
-      "item": {
-        "templateId": "wep_wp_7753d9ca"
-      }
+      "poolId": "maploot.m11_anti_angel_hq.stage1.large_chest",
+      "scope": "exclusive",
+      "tags": [
+        "m11"
+      ],
+      "stage": 1,
+      "refreshMode": "restock",
+      "preserveOrder": true,
+      "entries": [
+        {
+          "item": {
+            "weaponClass": "wg_cannon",
+            "templateId": "wep_wg_rpg_7_bda46269",
+            "originName": "★RPG-7★",
+            "itemId": "wep_wg_rpg_7_bda46269",
+            "name": "★RPG-7★",
+            "kind": "WG",
+            "effect": 320,
+            "stack": 1,
+            "maxStack": 1,
+            "flags": [
+              "d",
+              "o"
+            ]
+          },
+          "count": 5
+        },
+        {
+          "item": {
+            "weaponClass": "wg_cannon",
+            "templateId": "wep_wg_8f197f07",
+            "originName": "★标枪反坦克导弹★",
+            "itemId": "wep_wg_8f197f07",
+            "name": "★标枪反坦克导弹★",
+            "kind": "WG",
+            "effect": 360,
+            "stack": 1,
+            "maxStack": 1,
+            "flags": [
+              "c",
+              "d",
+              "o"
+            ]
+          },
+          "count": 3
+        },
+        {
+          "item": {
+            "weaponClass": "wg_semi",
+            "templateId": "wep_wg_m_200_ae3b4615",
+            "originName": "★M-200狙击步枪★",
+            "itemId": "wep_wg_m_200_ae3b4615",
+            "name": "★M-200狙击步枪★",
+            "kind": "WG",
+            "effect": 360,
+            "stack": 12,
+            "maxStack": 12,
+            "flags": [
+              "c",
+              "o"
+            ]
+          },
+          "count": 3
+        },
+        {
+          "item": {
+            "templateId": "arm_db_d0466ccc",
+            "originName": "高级军服",
+            "itemId": "arm_db_d0466ccc",
+            "name": "高级军服",
+            "kind": "DB",
+            "effect": 60,
+            "stack": 40,
+            "maxStack": 40,
+            "flags": [
+              "P",
+              "C"
+            ]
+          },
+          "count": 2
+        },
+        {
+          "item": {
+            "templateId": "arm_db_ac35f210",
+            "originName": "『扭曲力场』",
+            "itemId": "arm_db_ac35f210",
+            "name": "『扭曲力场』",
+            "kind": "DB",
+            "effect": 80,
+            "stack": 25,
+            "maxStack": 25,
+            "flags": [
+              "U",
+              "I"
+            ]
+          },
+          "count": 1
+        },
+        {
+          "item": {
+            "templateId": "arm_db_126277f6",
+            "originName": "『扭曲力场』",
+            "itemId": "arm_db_126277f6",
+            "name": "『扭曲力场』",
+            "kind": "DB",
+            "effect": 80,
+            "stack": 25,
+            "maxStack": 25,
+            "flags": [
+              "q",
+              "E"
+            ]
+          },
+          "count": 1
+        },
+        {
+          "item": {
+            "templateId": "arm_db_2ac4f698",
+            "originName": "『扭曲力场』",
+            "itemId": "arm_db_2ac4f698",
+            "name": "『扭曲力场』",
+            "kind": "DB",
+            "effect": 80,
+            "stack": 25,
+            "maxStack": 25,
+            "flags": [
+              "W",
+              "D"
+            ]
+          },
+          "count": 1
+        }
+      ]
     },
     {
-      "areaStage": 0,
-      "count": 5,
-      "spawnTier": "ground",
-      "item": {
-        "templateId": "wep_wp_3228d586"
-      }
+      "poolId": "maploot.m11_anti_angel_hq.stage1.small_chest",
+      "scope": "exclusive",
+      "tags": [
+        "m11"
+      ],
+      "stage": 1,
+      "refreshMode": "restock",
+      "preserveOrder": true,
+      "entries": [
+        {
+          "item": {
+            "templateId": "itm_y_e1c73c32",
+            "originName": "钉",
+            "itemId": "itm_y_e1c73c32",
+            "name": "钉",
+            "kind": "Y",
+            "effect": 7,
+            "stack": 1,
+            "maxStack": 1
+          },
+          "count": 10
+        }
+      ]
     },
     {
-      "areaStage": 0,
-      "count": 7,
-      "spawnTier": "ground",
-      "item": {
-        "templateId": "wep_wp_7bc6a6a9"
-      }
+      "poolId": "maploot.m11_anti_angel_hq.stage2.large_chest",
+      "scope": "exclusive",
+      "tags": [
+        "m11"
+      ],
+      "stage": 2,
+      "refreshMode": "restock",
+      "preserveOrder": true,
+      "entries": [
+        {
+          "item": {
+            "weaponClass": "wp_club",
+            "templateId": "wep_wp_182cb9dc",
+            "originName": "★好折凳★",
+            "itemId": "wep_wp_182cb9dc",
+            "name": "★好折凳★",
+            "kind": "WP",
+            "effect": 200,
+            "stack": 15,
+            "maxStack": 15
+          },
+          "count": 1
+        }
+      ]
     },
     {
-      "areaStage": 0,
-      "count": 1,
-      "spawnTier": "ground",
-      "item": {
-        "templateId": "wep_wp_8a586b0e"
-      }
+      "poolId": "maploot.m11_anti_angel_hq.stage2.small_chest",
+      "scope": "exclusive",
+      "tags": [
+        "m11"
+      ],
+      "stage": 2,
+      "refreshMode": "restock",
+      "preserveOrder": true,
+      "entries": [
+        {
+          "item": {
+            "templateId": "itm_y_d3160895",
+            "originName": "钉",
+            "itemId": "itm_y_d3160895",
+            "name": "钉",
+            "kind": "Y",
+            "effect": 10,
+            "stack": 1,
+            "maxStack": 1
+          },
+          "count": 10
+        }
+      ]
     },
     {
-      "areaStage": 2,
-      "count": 1,
-      "spawnTier": "ground",
-      "item": {
-        "templateId": "wep_wp_182cb9dc"
-      }
-    },
-    {
-      "areaStage": 0,
-      "count": 10,
-      "spawnTier": "ground",
-      "item": {
-        "templateId": "wep_wd_aed10d83"
-      }
-    },
-    {
-      "areaStage": 99,
-      "count": 10,
-      "spawnTier": "ground",
-      "item": {
-        "templateId": "itm_y_c76c0e9e"
-      }
-    },
-    {
-      "areaStage": 1,
-      "count": 10,
-      "spawnTier": "ground",
-      "item": {
-        "templateId": "itm_y_e1c73c32"
-      }
-    },
-    {
-      "areaStage": 2,
-      "count": 10,
-      "spawnTier": "ground",
-      "item": {
-        "templateId": "itm_y_d3160895"
-      }
-    },
-    {
-      "areaStage": 3,
-      "count": 10,
-      "spawnTier": "ground",
-      "item": {
-        "templateId": "itm_y_9028a20c"
-      }
-    },
-    {
-      "areaStage": 99,
-      "count": 3,
-      "spawnTier": "ground",
-      "item": {
-        "templateId": "arm_da_f3b297d2"
-      }
-    },
-    {
-      "areaStage": 0,
-      "count": 3,
-      "spawnTier": "ground",
-      "item": {
-        "templateId": "wep_wg_92f_16bb1a61"
-      }
-    },
-    {
-      "areaStage": 0,
-      "count": 1,
-      "spawnTier": "ground",
-      "item": {
-        "templateId": "wep_wg_p_90_d9233ca0"
-      }
-    },
-    {
-      "areaStage": 0,
-      "count": 2,
-      "spawnTier": "ground",
-      "item": {
-        "templateId": "wep_wg_38_6759f563"
-      }
-    },
-    {
-      "areaStage": 0,
-      "count": 1,
-      "spawnTier": "ground",
-      "item": {
-        "templateId": "wep_wg_9mm_ff18f084"
-      }
-    },
-    {
-      "areaStage": 0,
-      "count": 1,
-      "spawnTier": "ground",
-      "item": {
-        "templateId": "wep_wg_p230_9mm_eb2e5786"
-      }
-    },
-    {
-      "areaStage": 0,
-      "count": 5,
-      "spawnTier": "ground",
-      "item": {
-        "templateId": "wep_wg_45_fdf818b6"
-      }
-    },
-    {
-      "areaStage": 0,
-      "count": 5,
-      "spawnTier": "ground",
-      "item": {
-        "templateId": "wep_wg_rpg_7_3977dc7c"
-      }
-    },
-    {
-      "areaStage": 1,
-      "count": 5,
-      "spawnTier": "ground",
-      "item": {
-        "templateId": "wep_wg_rpg_7_bda46269"
-      }
-    },
-    {
-      "areaStage": 0,
-      "count": 3,
-      "spawnTier": "ground",
-      "item": {
-        "templateId": "wep_wg_f8bc5281"
-      }
-    },
-    {
-      "areaStage": 1,
-      "count": 3,
-      "spawnTier": "ground",
-      "item": {
-        "templateId": "wep_wg_8f197f07"
-      }
-    },
-    {
-      "areaStage": 0,
-      "count": 3,
-      "spawnTier": "ground",
-      "item": {
-        "templateId": "wep_wg_m_200_e7add9e1"
-      }
-    },
-    {
-      "areaStage": 1,
-      "count": 3,
-      "spawnTier": "ground",
-      "item": {
-        "templateId": "wep_wg_m_200_ae3b4615"
-      }
-    },
-    {
-      "areaStage": 0,
-      "count": 2,
-      "spawnTier": "ground",
-      "item": {
-        "templateId": "wep_wk_20a00f68"
-      }
-    },
-    {
-      "areaStage": 1,
-      "count": 2,
-      "spawnTier": "ground",
-      "item": {
-        "templateId": "arm_db_d0466ccc"
-      }
-    },
-    {
-      "areaStage": 1,
-      "count": 1,
-      "spawnTier": "ground",
-      "item": {
-        "templateId": "arm_db_ac35f210"
-      }
-    },
-    {
-      "areaStage": 1,
-      "count": 1,
-      "spawnTier": "ground",
-      "item": {
-        "templateId": "arm_db_126277f6"
-      }
-    },
-    {
-      "areaStage": 1,
-      "count": 1,
-      "spawnTier": "ground",
-      "item": {
-        "templateId": "arm_db_2ac4f698"
-      }
-    },
-    {
-      "areaStage": 0,
-      "count": 7,
-      "spawnTier": "ground",
-      "item": {
-        "templateId": "con_hb_65ca2a74"
-      }
-    },
-    {
-      "areaStage": 0,
-      "count": 3,
-      "spawnTier": "ground",
-      "item": {
-        "templateId": "con_pb_4660ac2b"
-      }
-    },
-    {
-      "areaStage": 1,
-      "count": 0,
-      "spawnTier": "ground",
-      "item": {
-        "templateId": "con_hb_65ca2a74"
-      }
-    },
-    {
-      "areaStage": 1,
-      "count": 0,
-      "spawnTier": "ground",
-      "item": {
-        "templateId": "con_pb_4660ac2b"
-      }
+      "poolId": "maploot.m11_anti_angel_hq.stage3.small_chest",
+      "scope": "exclusive",
+      "tags": [
+        "m11"
+      ],
+      "stage": 3,
+      "refreshMode": "restock",
+      "preserveOrder": true,
+      "entries": [
+        {
+          "item": {
+            "templateId": "itm_y_9028a20c",
+            "originName": "钉",
+            "itemId": "itm_y_9028a20c",
+            "name": "钉",
+            "kind": "Y",
+            "effect": 15,
+            "stack": 1,
+            "maxStack": 1
+          },
+          "count": 10
+        }
+      ]
     }
-  ],
-  "npcSpawns": {}
+  ]
 }

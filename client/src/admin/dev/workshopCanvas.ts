@@ -74,8 +74,13 @@ export function drawRoomShellCanvas(
     ctx.fillStyle = warn ? 'rgba(251,191,36,0.35)' : 'rgba(34,211,238,0.32)';
     ctx.strokeStyle = active ? '#fef08a' : warn ? '#fbbf24' : '#22d3ee';
     ctx.lineWidth = active ? 2.5 : 1.5;
-    ctx.fillRect(ds.x * ppm, ds.y * ppm, ds.w * ppm, ds.h * ppm);
-    ctx.strokeRect(ds.x * ppm, ds.y * ppm, ds.w * ppm, ds.h * ppm);
+    ctx.save();
+    ctx.translate((ds.x + ds.w / 2) * ppm, (ds.y + ds.h / 2) * ppm);
+    ctx.rotate(((ds.rotDeg ?? 0) * Math.PI) / 180);
+    const w = ds.w * ppm, h = ds.h * ppm;
+    ctx.fillRect(-w / 2, -h / 2, w, h);
+    ctx.strokeRect(-w / 2, -h / 2, w, h);
+    ctx.restore();
   }
 
   for (const ct of shell.containerSlots ?? []) {

@@ -144,6 +144,12 @@ func LoadAll(dataDir string) (*GameData, error) {
 		gd.NPCsByID[n.ID] = n
 	}
 
+	for _, tmpl := range gd.MapTemplates {
+		if err := validateSpawnNames(gd, tmpl); err != nil {
+			return nil, err
+		}
+	}
+
 	if err := readJSON(filepath.Join(dataDir, "spawn_rules.json"), &gd.SpawnRules); err != nil {
 		return nil, fmt.Errorf("load spawn_rules.json: %w", err)
 	}

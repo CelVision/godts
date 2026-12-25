@@ -459,6 +459,7 @@ export interface MapTemplateV2 {
   lootPools?: Array<Record<string, unknown>>;
   itemSpawns?: Array<Record<string, unknown>>;
   npcSpawns?: Record<string, number>;
+  npcSpawnPoints?: Record<string, Array<Vec2 & { name?: string }>>;
   [key: string]: unknown;
 }
 

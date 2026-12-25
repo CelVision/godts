@@ -16,80 +16,78 @@
   ],
   "baseFloor": {
     "asset": "/assets/terrains/m26_ochre_wasteland_dust.png",
-    "tileMeters": 15,
-    "isFullMap": false
+    "tileMeters": 15
   },
-  "buildings": [],
   "outdoorEntities": [
     {
       "id": "crater",
       "atomId": "tile.m26.crater",
-      "x": 45.0,
-      "y": 45.0
+      "x": 45,
+      "y": 45
     },
     {
       "id": "ms_nw",
       "atomId": "prop.m26.mesa_1",
-      "x": 18.0,
-      "y": 28.0,
+      "x": 18,
+      "y": 28,
       "rotDeg": 24
     },
     {
       "id": "ms_ne",
       "atomId": "prop.m26.mesa_1",
-      "x": 70.0,
-      "y": 26.0,
+      "x": 70,
+      "y": 26,
       "rotDeg": -28
     },
     {
       "id": "ms_sw",
       "atomId": "prop.m26.mesa_1",
-      "x": 21.0,
-      "y": 64.0,
+      "x": 21,
+      "y": 64,
       "rotDeg": 32
     },
     {
       "id": "ms_se",
       "atomId": "prop.m26.mesa_1",
       "x": 68.5,
-      "y": 63.0,
+      "y": 63,
       "rotDeg": -26
     },
     {
       "id": "ms_n",
       "atomId": "prop.m26.mesa_2",
-      "x": 49.0,
-      "y": 20.0
+      "x": 49,
+      "y": 20
     },
     {
       "id": "ms_s",
       "atomId": "prop.m26.mesa_2",
-      "x": 42.0,
+      "x": 42,
       "y": 72.5
     },
     {
       "id": "kb_f1",
       "atomId": "prop.m26.flame_kb",
-      "x": 22.0,
-      "y": 17.0
+      "x": 22,
+      "y": 17
     },
     {
       "id": "kb_f2",
       "atomId": "prop.m26.flame_kb",
-      "x": 72.0,
-      "y": 41.0
+      "x": 72,
+      "y": 41
     },
     {
       "id": "kb_f3",
       "atomId": "prop.m26.flame_kb",
       "x": 74.5,
-      "y": 73.0
+      "y": 73
     },
     {
       "id": "kb_c1",
       "atomId": "prop.m26.frost_kb",
       "x": 14.5,
-      "y": 42.0
+      "y": 42
     },
     {
       "id": "kb_c2",
@@ -100,8 +98,8 @@
     {
       "id": "kb_c3",
       "atomId": "prop.m26.frost_kb",
-      "x": 38.0,
-      "y": 15.0
+      "x": 38,
+      "y": 15
     },
     {
       "id": "kt_1",
@@ -112,56 +110,56 @@
     {
       "id": "kt_2",
       "atomId": "prop.m26.thicket",
-      "x": 58.0,
-      "y": 31.0
+      "x": 58,
+      "y": 31
     },
     {
       "id": "kt_3",
       "atomId": "prop.m26.thicket",
-      "x": 30.0,
-      "y": 61.0
+      "x": 30,
+      "y": 61
     },
     {
       "id": "kt_4",
       "atomId": "prop.m26.thicket",
-      "x": 54.0,
+      "x": 54,
       "y": 74.5
     },
     {
       "id": "pl_1",
       "atomId": "prop.m26.pillar",
       "x": 10.5,
-      "y": 14.0
+      "y": 14
     },
     {
       "id": "pl_2",
       "atomId": "prop.m26.pillar",
       "x": 22.5,
-      "y": 40.0
+      "y": 40
     },
     {
       "id": "pl_3",
       "atomId": "prop.m26.pillar",
       "x": 69.5,
-      "y": 11.0
+      "y": 11
     },
     {
       "id": "pl_4",
       "atomId": "prop.m26.pillar",
-      "x": 81.0,
-      "y": 36.0
+      "x": 81,
+      "y": 36
     },
     {
       "id": "pl_5",
       "atomId": "prop.m26.pillar",
       "x": 80.5,
-      "y": 53.0
+      "y": 53
     },
     {
       "id": "pl_6",
       "atomId": "prop.m26.pillar",
-      "x": 33.0,
-      "y": 79.0
+      "x": 33,
+      "y": 79
     },
     {
       "id": "sk_1",
@@ -188,102 +186,101 @@
       "id": "bn_1",
       "atomId": "prop.m26.bones",
       "x": 53.5,
-      "y": 35.0
+      "y": 35
     },
     {
       "id": "bn_2",
       "atomId": "prop.m26.bones",
       "x": 36.5,
-      "y": 55.0,
+      "y": 55,
       "rotDeg": 45
     },
     {
       "id": "bn_3",
       "atomId": "prop.m26.bones",
       "x": 66.5,
-      "y": 21.0,
+      "y": 21,
       "rotDeg": -30
     },
     {
       "id": "bn_4",
       "atomId": "prop.m26.bones",
-      "x": 24.0,
-      "y": 79.0,
+      "x": 24,
+      "y": 79,
       "rotDeg": 18
     },
     {
       "id": "bn_5",
       "atomId": "prop.m26.bones",
       "x": 79.5,
-      "y": 63.0,
+      "y": 63,
       "rotDeg": -15
     },
     {
       "id": "ab_0",
       "atomId": "prop.m26.ash_bush",
       "x": 11.5,
-      "y": 25.0,
-      "rotDeg": 0
+      "y": 25
     },
     {
       "id": "ab_1",
       "atomId": "prop.m26.ash_bush",
-      "x": 62.0,
-      "y": 12.0,
+      "x": 62,
+      "y": 12,
       "rotDeg": 37
     },
     {
       "id": "ab_2",
       "atomId": "prop.m26.ash_bush",
       "x": 80.5,
-      "y": 25.0,
+      "y": 25,
       "rotDeg": 74
     },
     {
       "id": "ab_3",
       "atomId": "prop.m26.ash_bush",
       "x": 8.5,
-      "y": 55.0,
+      "y": 55,
       "rotDeg": 111
     },
     {
       "id": "ab_4",
       "atomId": "prop.m26.ash_bush",
       "x": 78.5,
-      "y": 48.0,
+      "y": 48,
       "rotDeg": 148
     },
     {
       "id": "ab_5",
       "atomId": "prop.m26.ash_bush",
       "x": 26.5,
-      "y": 73.0,
+      "y": 73,
       "rotDeg": 185
     },
     {
       "id": "ab_6",
       "atomId": "prop.m26.ash_bush",
       "x": 63.5,
-      "y": 79.0,
+      "y": 79,
       "rotDeg": 222
     },
     {
       "id": "ab_7",
       "atomId": "prop.m26.ash_bush",
-      "x": 45.0,
+      "x": 45,
       "y": 81.5,
       "rotDeg": 259
     },
     {
       "id": "dt_01",
       "atomId": "prop.m26.dead_tree_3",
-      "x": 13.0,
+      "x": 13,
       "y": 11.5
     },
     {
       "id": "dt_02",
       "atomId": "prop.m26.dead_tree_1",
-      "x": 45.0,
+      "x": 45,
       "y": 9.5,
       "rotDeg": 22
     },
@@ -298,7 +295,7 @@
       "id": "dt_04",
       "atomId": "prop.m26.dead_tree_1",
       "x": 9.5,
-      "y": 36.0,
+      "y": 36,
       "rotDeg": 35
     },
     {
@@ -318,8 +315,8 @@
     {
       "id": "dt_07",
       "atomId": "prop.m26.dead_tree_1",
-      "x": 47.0,
-      "y": 80.0,
+      "x": 47,
+      "y": 80,
       "rotDeg": -14
     },
     {
@@ -332,15 +329,15 @@
     {
       "id": "dt_09",
       "atomId": "prop.m26.dead_tree_2",
-      "x": 82.0,
-      "y": 29.0,
+      "x": 82,
+      "y": 29,
       "rotDeg": 26
     },
     {
       "id": "dt_10",
       "atomId": "prop.m26.dead_tree_1",
-      "x": 27.0,
-      "y": 12.0,
+      "x": 27,
+      "y": 12,
       "rotDeg": -32
     }
   ],
@@ -348,9 +345,9 @@
     {
       "id": "tp_crater_safe",
       "shape": "circle",
-      "cx": 45.0,
-      "cy": 45.0,
-      "r": 10.0,
+      "cx": 45,
+      "cy": 45,
+      "r": 10,
       "tags": [
         "player_tp_safe",
         "no_trap_spawn"
@@ -371,11 +368,11 @@
     "chestPoints": [
       {
         "x": 17.5,
-        "y": 21.0
+        "y": 21
       },
       {
-        "x": 74.0,
-        "y": 21.0
+        "x": 74,
+        "y": 21
       },
       {
         "x": 19.5,
@@ -385,26 +382,22 @@
         "x": 71.5,
         "y": 67.5
       }
-    ],
-    "obstacles": [],
-    "bushes": [],
-    "scenery": []
+    ]
   },
-  "devices": [],
   "containers": [
     {
       "instanceId": "m26_ctr_1",
       "containerId": "m26_apex_sealed_mound",
       "x": 17.5,
-      "y": 21.0,
+      "y": 21,
       "capacityOverride": 4,
       "unlockStage": 1
     },
     {
       "instanceId": "m26_ctr_2",
       "containerId": "m26_flame_keyblade_mound",
-      "x": 74.0,
-      "y": 21.0,
+      "x": 74,
+      "y": 21,
       "capacityOverride": 4
     },
     {
@@ -422,127 +415,294 @@
       "capacityOverride": 4
     }
   ],
-  "itemSpawns": [
+  "lootPools": [
     {
-      "areaStage": 0,
-      "count": 4,
-      "spawnTier": "ground",
-      "item": {
-        "templateId": "wep_wk_0b25d6b6"
-      }
+      "poolId": "maploot.m26_keyblade_graveyard.stage0.large_chest",
+      "scope": "exclusive",
+      "tags": [
+        "m26"
+      ],
+      "stage": 0,
+      "refreshMode": "initial",
+      "preserveOrder": true,
+      "entries": [
+        {
+          "item": {
+            "weaponClass": "wk_sword",
+            "templateId": "wep_wk_0b25d6b6",
+            "originName": "『王国之键』",
+            "itemId": "wep_wk_0b25d6b6",
+            "name": "『王国之键』",
+            "kind": "WK",
+            "effect": 134,
+            "stack": 34,
+            "maxStack": 34
+          },
+          "count": 4
+        },
+        {
+          "item": {
+            "weaponClass": "wk_sword",
+            "templateId": "wep_wk_d_cd3448bf",
+            "originName": "『王国之键D』",
+            "itemId": "wep_wk_d_cd3448bf",
+            "name": "『王国之键D』",
+            "kind": "WK",
+            "effect": 168,
+            "stack": 34,
+            "maxStack": 34
+          },
+          "count": 5
+        },
+        {
+          "item": {
+            "weaponClass": "wk_sword",
+            "templateId": "wep_wk_10820f26",
+            "originName": "『去往黎明』",
+            "itemId": "wep_wk_10820f26",
+            "name": "『去往黎明』",
+            "kind": "WK",
+            "effect": 188,
+            "stack": 18,
+            "maxStack": 18,
+            "flags": [
+              "e"
+            ]
+          },
+          "count": 3
+        },
+        {
+          "item": {
+            "weaponClass": "wk_sword",
+            "templateId": "wep_wk_7193d9d9",
+            "originName": "『地裂坚刃』",
+            "itemId": "wep_wk_7193d9d9",
+            "name": "『地裂坚刃』",
+            "kind": "WK",
+            "effect": 140,
+            "stack": 30,
+            "maxStack": 30,
+            "flags": [
+              "c"
+            ]
+          },
+          "count": 4
+        },
+        {
+          "item": {
+            "weaponClass": "wk_sword",
+            "templateId": "wep_wk_0cd20359",
+            "originName": "『大地尽头』",
+            "itemId": "wep_wk_0cd20359",
+            "name": "『大地尽头』",
+            "kind": "WK",
+            "effect": 180,
+            "stack": 16,
+            "maxStack": 16,
+            "flags": [
+              "c"
+            ]
+          },
+          "count": 4
+        },
+        {
+          "item": {
+            "weaponClass": "wk_sword",
+            "templateId": "wep_wk_9e45d58a",
+            "originName": "『精灵之翼』",
+            "itemId": "wep_wk_9e45d58a",
+            "name": "『精灵之翼』",
+            "kind": "WK",
+            "effect": 160,
+            "stack": 19,
+            "maxStack": 19,
+            "flags": [
+              "e"
+            ]
+          },
+          "count": 3
+        },
+        {
+          "item": {
+            "weaponClass": "wk_sword",
+            "templateId": "wep_wk_15f510b0",
+            "originName": "『午夜钟声』",
+            "itemId": "wep_wk_15f510b0",
+            "name": "『午夜钟声』",
+            "kind": "WK",
+            "effect": 160,
+            "stack": 19,
+            "maxStack": 19,
+            "flags": [
+              "w"
+            ]
+          },
+          "count": 6
+        }
+      ]
     },
     {
-      "areaStage": 0,
-      "count": 5,
-      "spawnTier": "ground",
-      "item": {
-        "templateId": "wep_wk_d_cd3448bf"
-      }
+      "poolId": "maploot.m26_keyblade_graveyard.stage0.small_chest",
+      "scope": "exclusive",
+      "tags": [
+        "m26"
+      ],
+      "stage": 0,
+      "refreshMode": "initial",
+      "preserveOrder": true,
+      "entries": [
+        {
+          "item": {
+            "weaponClass": "wk_sword",
+            "templateId": "wep_wk_3db2de9d",
+            "originName": "『约定守护』",
+            "itemId": "wep_wk_3db2de9d",
+            "name": "『约定守护』",
+            "kind": "WK",
+            "effect": 77,
+            "stack": 17,
+            "maxStack": 17,
+            "flags": [
+              "r"
+            ]
+          },
+          "count": 5
+        },
+        {
+          "item": {
+            "weaponClass": "wk_sword",
+            "templateId": "wep_wk_6ba6345e",
+            "originName": "『寻星勇者』",
+            "itemId": "wep_wk_6ba6345e",
+            "name": "『寻星勇者』",
+            "kind": "WK",
+            "effect": 90,
+            "stack": 35,
+            "maxStack": 35,
+            "flags": [
+              "d"
+            ]
+          },
+          "count": 5
+        },
+        {
+          "item": {
+            "weaponClass": "wk_sword",
+            "templateId": "wep_wk_3a1c9c70",
+            "originName": "『英雄之证』",
+            "itemId": "wep_wk_3a1c9c70",
+            "name": "『英雄之证』",
+            "kind": "WK",
+            "effect": 50,
+            "stack": 19,
+            "maxStack": 19,
+            "flags": [
+              "r"
+            ]
+          },
+          "count": 5
+        },
+        {
+          "item": {
+            "weaponClass": "wk_sword",
+            "templateId": "wep_wk_oathkeeper_1c480732",
+            "originName": "冰封的『Oathkeeper』",
+            "itemId": "wep_wk_oathkeeper_1c480732",
+            "name": "冰封的『Oathkeeper』",
+            "kind": "WK",
+            "effect": 30,
+            "stack": 10,
+            "maxStack": 10,
+            "flags": [
+              "u"
+            ]
+          },
+          "count": 5
+        },
+        {
+          "item": {
+            "weaponClass": "wk_sword",
+            "templateId": "wep_wk_oblivion_4d8b81d2",
+            "originName": "冰封的『Oblivion』",
+            "itemId": "wep_wk_oblivion_4d8b81d2",
+            "name": "冰封的『Oblivion』",
+            "kind": "WK",
+            "effect": 30,
+            "stack": 10,
+            "maxStack": 10,
+            "flags": [
+              "i"
+            ]
+          },
+          "count": 5
+        }
+      ]
     },
     {
-      "areaStage": 0,
-      "count": 3,
-      "spawnTier": "ground",
-      "item": {
-        "templateId": "wep_wk_10820f26"
-      }
-    },
-    {
-      "areaStage": 0,
-      "count": 5,
-      "spawnTier": "ground",
-      "item": {
-        "templateId": "wep_wk_3db2de9d"
-      }
-    },
-    {
-      "areaStage": 0,
-      "count": 4,
-      "spawnTier": "ground",
-      "item": {
-        "templateId": "wep_wk_7193d9d9"
-      }
-    },
-    {
-      "areaStage": 0,
-      "count": 4,
-      "spawnTier": "ground",
-      "item": {
-        "templateId": "wep_wk_0cd20359"
-      }
-    },
-    {
-      "areaStage": 0,
-      "count": 5,
-      "spawnTier": "ground",
-      "item": {
-        "templateId": "wep_wk_6ba6345e"
-      }
-    },
-    {
-      "areaStage": 0,
-      "count": 5,
-      "spawnTier": "ground",
-      "item": {
-        "templateId": "wep_wk_3a1c9c70"
-      }
-    },
-    {
-      "areaStage": 0,
-      "count": 3,
-      "spawnTier": "ground",
-      "item": {
-        "templateId": "wep_wk_9e45d58a"
-      }
-    },
-    {
-      "areaStage": 0,
-      "count": 6,
-      "spawnTier": "ground",
-      "item": {
-        "templateId": "wep_wk_15f510b0"
-      }
-    },
-    {
-      "areaStage": 0,
-      "count": 5,
-      "spawnTier": "ground",
-      "item": {
-        "templateId": "wep_wk_oathkeeper_1c480732"
-      }
-    },
-    {
-      "areaStage": 0,
-      "count": 5,
-      "spawnTier": "ground",
-      "item": {
-        "templateId": "wep_wk_oblivion_4d8b81d2"
-      }
-    },
-    {
-      "areaStage": 1,
-      "count": 2,
-      "spawnTier": "ground",
-      "item": {
-        "templateId": "wep_wk_blade_e93513c8"
-      }
-    },
-    {
-      "areaStage": 1,
-      "count": 2,
-      "spawnTier": "ground",
-      "item": {
-        "templateId": "wep_wk_2f2d04ad"
-      }
-    },
-    {
-      "areaStage": 1,
-      "count": 2,
-      "spawnTier": "ground",
-      "item": {
-        "templateId": "wep_wk_19c33848"
-      }
+      "poolId": "maploot.m26_keyblade_graveyard.stage1.large_chest",
+      "scope": "exclusive",
+      "tags": [
+        "m26"
+      ],
+      "stage": 1,
+      "refreshMode": "restock",
+      "preserveOrder": true,
+      "entries": [
+        {
+          "item": {
+            "weaponClass": "wk_sword",
+            "templateId": "wep_wk_blade_e93513c8",
+            "originName": "冰封的『χ-blade』",
+            "itemId": "wep_wk_blade_e93513c8",
+            "name": "冰封的『χ-blade』",
+            "kind": "WK",
+            "effect": 60,
+            "stack": 3,
+            "maxStack": 3,
+            "flags": [
+              "p",
+              "u",
+              "i"
+            ]
+          },
+          "count": 2
+        },
+        {
+          "item": {
+            "weaponClass": "wk_sword",
+            "templateId": "wep_wk_2f2d04ad",
+            "originName": "冰封的『虚空装备』",
+            "itemId": "wep_wk_2f2d04ad",
+            "name": "冰封的『虚空装备』",
+            "kind": "WK",
+            "effect": 40,
+            "stack": 4,
+            "maxStack": 4,
+            "flags": [
+              "p",
+              "w"
+            ]
+          },
+          "count": 2
+        },
+        {
+          "item": {
+            "weaponClass": "wk_sword",
+            "templateId": "wep_wk_19c33848",
+            "originName": "冰封的『无名』",
+            "itemId": "wep_wk_19c33848",
+            "name": "冰封的『无名』",
+            "kind": "WK",
+            "effect": 40,
+            "stack": 4,
+            "maxStack": 4,
+            "flags": [
+              "u"
+            ]
+          },
+          "count": 2
+        }
+      ]
     }
-  ],
-  "npcSpawns": {}
+  ]
 }

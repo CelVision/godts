@@ -20,21 +20,20 @@
       "id": "bld_nw_terrace",
       "buildingId": "bld.m13.nw_terrace",
       "x": 10.5,
-      "y": 9.5,
-      "rotDeg": 0
+      "y": 9.5
     }
   ],
   "outdoorEntities": [
     {
       "id": "stairs_nw1",
       "atomId": "tile.m13.stairs",
-      "x": 18.0,
+      "x": 18,
       "y": 28.5
     },
     {
       "id": "stairs_nw2",
       "atomId": "tile.m13.stairs",
-      "x": 30.0,
+      "x": 30,
       "y": 28.5
     },
     {
@@ -46,34 +45,34 @@
     {
       "id": "crack_1",
       "atomId": "tile.m13.dust_crack",
-      "x": 22.0,
-      "y": 54.0,
+      "x": 22,
+      "y": 54,
       "rotDeg": 18
     },
     {
       "id": "crack_2",
       "atomId": "tile.m13.dust_crack",
-      "x": 66.0,
-      "y": 46.0,
+      "x": 66,
+      "y": 46,
       "rotDeg": -22
     },
     {
       "id": "ash_1",
       "atomId": "tile.m13.ash_patch",
-      "x": 74.0,
-      "y": 35.0
+      "x": 74,
+      "y": 35
     },
     {
       "id": "ash_2",
       "atomId": "tile.m13.ash_patch",
-      "x": 16.0,
-      "y": 64.0,
+      "x": 16,
+      "y": 64,
       "rotDeg": 30
     },
     {
       "id": "pendulum",
       "atomId": "prop.m13.pendulum",
-      "x": 45.0,
+      "x": 45,
       "y": 46.5
     },
     {
@@ -131,7 +130,7 @@
       "id": "cr_1",
       "atomId": "prop.m13.crate",
       "x": 12.5,
-      "y": 54.0
+      "y": 54
     },
     {
       "id": "cr_2",
@@ -143,8 +142,8 @@
     {
       "id": "cr_3",
       "atomId": "prop.m13.crate",
-      "x": 58.0,
-      "y": 64.0,
+      "x": 58,
+      "y": 64,
       "rotDeg": -14
     },
     {
@@ -157,7 +156,7 @@
     {
       "id": "cr_5",
       "atomId": "prop.m13.crate",
-      "x": 56.0,
+      "x": 56,
       "y": 10.5
     },
     {
@@ -170,20 +169,20 @@
       "id": "ob_02",
       "atomId": "prop.m13.boulder_v2",
       "x": 24.5,
-      "y": 36.0,
+      "y": 36,
       "rotDeg": 25
     },
     {
       "id": "ob_03",
       "atomId": "prop.m13.boulder_v3",
-      "x": 79.0,
-      "y": 33.0,
+      "x": 79,
+      "y": 33,
       "rotDeg": -18
     },
     {
       "id": "ob_04",
       "atomId": "prop.m13.boulder_v1",
-      "x": 63.0,
+      "x": 63,
       "y": 34.5,
       "rotDeg": 32
     },
@@ -198,7 +197,7 @@
       "id": "ob_06",
       "atomId": "prop.m13.boulder_v3",
       "x": 11.5,
-      "y": 78.0,
+      "y": 78,
       "rotDeg": 15
     },
     {
@@ -218,22 +217,22 @@
     {
       "id": "ob_09",
       "atomId": "prop.m13.boulder_v3",
-      "x": 82.0,
+      "x": 82,
       "y": 10.5,
       "rotDeg": 22
     },
     {
       "id": "ob_10",
       "atomId": "prop.m13.boulder_v1",
-      "x": 23.0,
-      "y": 64.0,
+      "x": 23,
+      "y": 64,
       "rotDeg": -10
     },
     {
       "id": "ab_01",
       "atomId": "prop.m13.ash_bush_v1",
       "x": 16.5,
-      "y": 36.0
+      "y": 36
     },
     {
       "id": "ab_02",
@@ -252,7 +251,7 @@
     {
       "id": "ab_04",
       "atomId": "prop.m13.ash_bush_v1",
-      "x": 58.0,
+      "x": 58,
       "y": 56.5,
       "rotDeg": 28
     },
@@ -273,36 +272,36 @@
     {
       "id": "ab_07",
       "atomId": "prop.m13.ash_bush_v1",
-      "x": 81.0,
+      "x": 81,
       "y": 72.5,
       "rotDeg": -22
     },
     {
       "id": "ab_08",
       "atomId": "prop.m13.ash_bush_v2",
-      "x": 65.0,
+      "x": 65,
       "y": 81.5,
       "rotDeg": 14
     },
     {
       "id": "ab_09",
       "atomId": "prop.m13.ash_bush_v3",
-      "x": 18.0,
+      "x": 18,
       "y": 81.5,
       "rotDeg": -12
     },
     {
       "id": "ab_10",
       "atomId": "prop.m13.ash_bush_v1",
-      "x": 38.0,
+      "x": 38,
       "y": 78.5,
       "rotDeg": 24
     },
     {
       "id": "ab_11",
       "atomId": "prop.m13.ash_bush_v2",
-      "x": 54.0,
-      "y": 79.0,
+      "x": 54,
+      "y": 79,
       "rotDeg": -28
     },
     {
@@ -317,9 +316,9 @@
     {
       "id": "tp_plaza_safe",
       "shape": "circle",
-      "cx": 45.0,
-      "cy": 40.0,
-      "r": 7.0,
+      "cx": 45,
+      "cy": 40,
+      "r": 7,
       "tags": [
         "player_tp_safe",
         "no_trap_spawn"
@@ -337,227 +336,387 @@
         "y": 45
       }
     ],
-    "terrainZones": [
-      {"id":"m13_rehydration_pool_00","kind":"water_wadeable","style":"rehydration","x":60.73,"y":15.91,"w":15.21,"h":8.61,"points":[{"x":60.73,"y":15.91},{"x":75.94,"y":15.91},{"x":75.94,"y":24.52},{"x":60.73,"y":24.52}]}
-    ],
     "chestPoints": [
       {
-        "x": 19.0,
-        "y": 16.0
+        "x": 19,
+        "y": 16
       },
       {
-        "x": 71.0,
+        "x": 71,
         "y": 11.5
       },
       {
-        "x": 19.0,
-        "y": 72.0
+        "x": 19,
+        "y": 72
       },
       {
-        "x": 71.0,
-        "y": 74.0
+        "x": 71,
+        "y": 74
       },
       {
-        "x": 25.0,
-        "y": 24.0
+        "x": 25,
+        "y": 24
       }
     ],
-    "obstacles": [],
-    "bushes": [],
-    "scenery": []
+    "terrainZones": [
+      {
+        "id": "m13_rehydration_pool_00",
+        "kind": "water_wadeable",
+        "style": "rehydration",
+        "x": 60.73,
+        "y": 15.91,
+        "w": 15.21,
+        "h": 8.61,
+        "points": [
+          {
+            "x": 60.73,
+            "y": 15.91
+          },
+          {
+            "x": 75.94,
+            "y": 15.91
+          },
+          {
+            "x": 75.94,
+            "y": 24.52
+          },
+          {
+            "x": 60.73,
+            "y": 24.52
+          }
+        ]
+      }
+    ]
   },
-  "devices": [],
   "containers": [
     {
       "instanceId": "m13_ctr_1",
       "containerId": "m13_cosmic_vault",
-      "x": 19.0,
-      "y": 16.0,
+      "x": 19,
+      "y": 16,
       "capacityOverride": 5,
       "unlockStage": 2
     },
     {
       "instanceId": "m13_ctr_2",
       "containerId": "m13_pendulum_rack",
-      "x": 71.0,
+      "x": 71,
       "y": 11.5,
       "capacityOverride": 5
     },
     {
       "instanceId": "m13_ctr_3",
       "containerId": "m13_rehydration_cistern",
-      "x": 19.0,
-      "y": 72.0,
+      "x": 19,
+      "y": 72,
       "capacityOverride": 5
     },
     {
       "instanceId": "m13_ctr_4",
       "containerId": "m13_sophon_array",
-      "x": 71.0,
-      "y": 74.0,
+      "x": 71,
+      "y": 74,
       "capacityOverride": 5
     },
     {
       "instanceId": "m13_ctr_5",
       "containerId": "m13_trisolaran_terminal",
-      "x": 25.0,
-      "y": 24.0,
+      "x": 25,
+      "y": 24,
       "capacityOverride": 5
     }
   ],
-  "itemSpawns": [
+  "lootPools": [
     {
-      "areaStage": 0,
-      "count": 15,
-      "spawnTier": "ground",
-      "item": {
-        "templateId": "wep_wp_53ba9c90"
-      }
+      "poolId": "maploot.m13_trisolaris.stage0.small_chest",
+      "scope": "exclusive",
+      "tags": [
+        "m13"
+      ],
+      "stage": 0,
+      "refreshMode": "initial",
+      "preserveOrder": true,
+      "entries": [
+        {
+          "item": {
+            "weaponClass": "wp_club",
+            "templateId": "wep_wp_53ba9c90",
+            "originName": "钟摆",
+            "itemId": "wep_wp_53ba9c90",
+            "name": "钟摆",
+            "kind": "WP",
+            "effect": 30,
+            "stack": 5,
+            "maxStack": 5
+          },
+          "count": 15
+        },
+        {
+          "item": {
+            "weaponClass": "wp_club",
+            "templateId": "wep_wp_85ff87d8",
+            "originName": "巨大钟摆",
+            "itemId": "wep_wp_85ff87d8",
+            "name": "巨大钟摆",
+            "kind": "WP",
+            "effect": 75,
+            "stack": 5,
+            "maxStack": 5
+          },
+          "count": 5
+        },
+        {
+          "item": {
+            "weaponClass": "wf_default",
+            "templateId": "wep_wf_d41fcc4e",
+            "originName": "超距作用【智子】",
+            "itemId": "wep_wf_d41fcc4e",
+            "name": "超距作用【智子】",
+            "kind": "WF",
+            "effect": 50,
+            "stack": 10,
+            "maxStack": 10
+          },
+          "count": 5
+        },
+        {
+          "item": {
+            "templateId": "itm_ew_0c3493f7",
+            "originName": "驱云弹",
+            "itemId": "itm_ew_0c3493f7",
+            "name": "驱云弹",
+            "kind": "EW",
+            "effect": 1,
+            "stack": 1,
+            "maxStack": 1,
+            "meta": "1"
+          },
+          "count": 3
+        },
+        {
+          "item": {
+            "templateId": "itm_x_bb7b2b1a",
+            "originName": "手机",
+            "itemId": "itm_x_bb7b2b1a",
+            "name": "手机",
+            "kind": "X",
+            "effect": 1,
+            "stack": 1,
+            "maxStack": 1
+          },
+          "count": 3
+        },
+        {
+          "item": {
+            "templateId": "itm_x_78e34f26",
+            "originName": "笔记本电脑",
+            "itemId": "itm_x_78e34f26",
+            "name": "笔记本电脑",
+            "kind": "X",
+            "effect": 1,
+            "stack": 1,
+            "maxStack": 1
+          },
+          "count": 3
+        },
+        {
+          "item": {
+            "templateId": "itm_x_1213d9f8",
+            "originName": "增幅设备",
+            "itemId": "itm_x_1213d9f8",
+            "name": "增幅设备",
+            "kind": "X",
+            "effect": 1,
+            "stack": 1,
+            "maxStack": 1
+          },
+          "count": 3
+        },
+        {
+          "item": {
+            "templateId": "amm_gbe_552b3a42",
+            "originName": "枪械电池",
+            "itemId": "amm_gbe_552b3a42",
+            "name": "枪械电池",
+            "kind": "GBe",
+            "effect": 1,
+            "stack": 10,
+            "maxStack": 10
+          },
+          "count": 5
+        },
+        {
+          "item": {
+            "templateId": "amm_gbi_61f25f92",
+            "originName": "压缩气罐",
+            "itemId": "amm_gbi_61f25f92",
+            "name": "压缩气罐",
+            "kind": "GBi",
+            "effect": 1,
+            "stack": 10,
+            "maxStack": 10
+          },
+          "count": 5
+        },
+        {
+          "item": {
+            "templateId": "con_hs_d17ab168",
+            "originName": "水",
+            "itemId": "con_hs_d17ab168",
+            "name": "水",
+            "kind": "HS",
+            "effect": 75,
+            "stack": 2,
+            "maxStack": 2
+          },
+          "count": 10
+        }
+      ]
     },
     {
-      "areaStage": 0,
-      "count": 5,
-      "spawnTier": "ground",
-      "item": {
-        "templateId": "wep_wp_85ff87d8"
-      }
+      "poolId": "maploot.m13_trisolaris.stage1.small_chest",
+      "scope": "exclusive",
+      "tags": [
+        "m13"
+      ],
+      "stage": 1,
+      "refreshMode": "restock",
+      "preserveOrder": true,
+      "entries": [
+        {
+          "item": {
+            "weaponClass": "wf_default",
+            "templateId": "wep_wf_bdb72369",
+            "originName": "超距作用【智子】",
+            "itemId": "wep_wf_bdb72369",
+            "name": "超距作用【智子】",
+            "kind": "WF",
+            "effect": 100,
+            "stack": 10,
+            "maxStack": 10
+          },
+          "count": 5
+        },
+        {
+          "item": {
+            "templateId": "itm_x_bb7b2b1a",
+            "originName": "手机",
+            "itemId": "itm_x_bb7b2b1a",
+            "name": "手机",
+            "kind": "X",
+            "effect": 1,
+            "stack": 1,
+            "maxStack": 1
+          },
+          "count": 3
+        },
+        {
+          "item": {
+            "templateId": "itm_x_78e34f26",
+            "originName": "笔记本电脑",
+            "itemId": "itm_x_78e34f26",
+            "name": "笔记本电脑",
+            "kind": "X",
+            "effect": 1,
+            "stack": 1,
+            "maxStack": 1
+          },
+          "count": 3
+        },
+        {
+          "item": {
+            "templateId": "itm_x_1213d9f8",
+            "originName": "增幅设备",
+            "itemId": "itm_x_1213d9f8",
+            "name": "增幅设备",
+            "kind": "X",
+            "effect": 1,
+            "stack": 1,
+            "maxStack": 1
+          },
+          "count": 3
+        }
+      ]
     },
     {
-      "areaStage": 0,
-      "count": 5,
-      "spawnTier": "ground",
-      "item": {
-        "templateId": "wep_wf_d41fcc4e"
-      }
+      "poolId": "maploot.m13_trisolaris.stage2.large_chest",
+      "scope": "exclusive",
+      "tags": [
+        "m13"
+      ],
+      "stage": 2,
+      "refreshMode": "restock",
+      "preserveOrder": true,
+      "entries": [
+        {
+          "item": {
+            "weaponClass": "wc_flat",
+            "templateId": "wep_wc_bc435ee4",
+            "originName": "强相互作用【水滴】",
+            "itemId": "wep_wc_bc435ee4",
+            "name": "强相互作用【水滴】",
+            "kind": "WC",
+            "effect": 650,
+            "stack": 3,
+            "maxStack": 3
+          },
+          "count": 4
+        }
+      ]
     },
     {
-      "areaStage": 1,
-      "count": 5,
-      "spawnTier": "ground",
-      "item": {
-        "templateId": "wep_wf_bdb72369"
-      }
+      "poolId": "maploot.m13_trisolaris.stage3.large_chest",
+      "scope": "exclusive",
+      "tags": [
+        "m13"
+      ],
+      "stage": 3,
+      "refreshMode": "restock",
+      "preserveOrder": true,
+      "entries": [
+        {
+          "item": {
+            "weaponClass": "wf_default",
+            "templateId": "wep_wf_aba4a99a",
+            "originName": "维度跌落【二向箔】",
+            "itemId": "wep_wf_aba4a99a",
+            "name": "维度跌落【二向箔】",
+            "kind": "WF",
+            "effect": 700,
+            "stack": 1,
+            "maxStack": 1,
+            "flags": [
+              "d"
+            ]
+          },
+          "count": 2
+        }
+      ]
     },
     {
-      "areaStage": 2,
-      "count": 4,
-      "spawnTier": "ground",
-      "item": {
-        "templateId": "wep_wc_bc435ee4"
-      }
-    },
-    {
-      "areaStage": 3,
-      "count": 2,
-      "spawnTier": "ground",
-      "item": {
-        "templateId": "wep_wf_aba4a99a"
-      }
-    },
-    {
-      "areaStage": 4,
-      "count": 1,
-      "spawnTier": "ground",
-      "item": {
-        "templateId": "itm_z_9a3099f0"
-      }
-    },
-    {
-      "areaStage": 0,
-      "count": 3,
-      "spawnTier": "ground",
-      "item": {
-        "templateId": "itm_ew_0c3493f7"
-      }
-    },
-    {
-      "areaStage": 1,
-      "count": 0,
-      "spawnTier": "ground",
-      "item": {
-        "templateId": "itm_ew_0c3493f7"
-      }
-    },
-    {
-      "areaStage": 2,
-      "count": 0,
-      "spawnTier": "ground",
-      "item": {
-        "templateId": "itm_ew_0c3493f7"
-      }
-    },
-    {
-      "areaStage": 0,
-      "count": 3,
-      "spawnTier": "ground",
-      "item": {
-        "templateId": "itm_x_bb7b2b1a"
-      }
-    },
-    {
-      "areaStage": 1,
-      "count": 3,
-      "spawnTier": "ground",
-      "item": {
-        "templateId": "itm_x_bb7b2b1a"
-      }
-    },
-    {
-      "areaStage": 0,
-      "count": 3,
-      "spawnTier": "ground",
-      "item": {
-        "templateId": "itm_x_78e34f26"
-      }
-    },
-    {
-      "areaStage": 1,
-      "count": 3,
-      "spawnTier": "ground",
-      "item": {
-        "templateId": "itm_x_78e34f26"
-      }
-    },
-    {
-      "areaStage": 0,
-      "count": 3,
-      "spawnTier": "ground",
-      "item": {
-        "templateId": "itm_x_1213d9f8"
-      }
-    },
-    {
-      "areaStage": 1,
-      "count": 3,
-      "spawnTier": "ground",
-      "item": {
-        "templateId": "itm_x_1213d9f8"
-      }
-    },
-    {
-      "areaStage": 0,
-      "count": 5,
-      "spawnTier": "ground",
-      "item": {
-        "templateId": "amm_gbe_552b3a42"
-      }
-    },
-    {
-      "areaStage": 0,
-      "count": 5,
-      "spawnTier": "ground",
-      "item": {
-        "templateId": "amm_gbi_61f25f92"
-      }
-    },
-    {
-      "areaStage": 0,
-      "count": 10,
-      "spawnTier": "ground",
-      "item": {
-        "templateId": "con_hs_d17ab168"
-      }
+      "poolId": "maploot.m13_trisolaris.stage4.small_chest",
+      "scope": "exclusive",
+      "tags": [
+        "m13"
+      ],
+      "stage": 4,
+      "refreshMode": "restock",
+      "preserveOrder": true,
+      "entries": [
+        {
+          "item": {
+            "templateId": "itm_z_9a3099f0",
+            "originName": "奇怪的按钮",
+            "itemId": "itm_z_9a3099f0",
+            "name": "奇怪的按钮",
+            "kind": "Z",
+            "effect": 1,
+            "stack": 1,
+            "maxStack": 1
+          },
+          "count": 1
+        }
+      ]
     }
-  ],
-  "npcSpawns": {}
+  ]
 }

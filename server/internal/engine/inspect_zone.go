@@ -211,6 +211,7 @@ func (w *SimWorld) BuildFullZoneInspectSnapshot(templateID string) (protocol.Wor
 	sort.Slice(snap.Traps, func(i, j int) bool { return snap.Traps[i].ID < snap.Traps[j].ID })
 
 	if liveInRoom {
+		w.ensureZoneIndexLocked()
 		for _, a := range z.Actors {
 			if a == nil || !a.Alive {
 				continue

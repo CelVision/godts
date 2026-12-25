@@ -19,30 +19,27 @@
     {
       "id": "bld_main",
       "buildingId": "bld.m08.main_hall",
-      "x": 31.0,
-      "y": 5.5,
-      "rotDeg": 0
+      "x": 31,
+      "y": 5.5
     },
     {
       "id": "bld_nw",
       "buildingId": "bld.m08.shamusho",
       "x": 6.5,
-      "y": 9.0,
-      "rotDeg": 0
+      "y": 9
     },
     {
       "id": "bld_se",
       "buildingId": "bld.m08.kagura",
       "x": 66.5,
-      "y": 58.0,
-      "rotDeg": 0
+      "y": 58
     }
   ],
   "outdoorEntities": [
     {
       "id": "fl_main",
       "atomId": "tile.m08.hinoki_main",
-      "x": 45.0,
+      "x": 45,
       "y": 15.6
     },
     {
@@ -67,13 +64,13 @@
     {
       "id": "feather_1",
       "atomId": "tile.m08.feather_decal",
-      "x": 45.0,
-      "y": 42.0
+      "x": 45,
+      "y": 42
     },
     {
       "id": "feather_2",
       "atomId": "tile.m08.feather_decal",
-      "x": 66.0,
+      "x": 66,
       "y": 24.5,
       "rotDeg": 40
     },
@@ -87,19 +84,19 @@
     {
       "id": "torii_s",
       "atomId": "prop.m08.torii",
-      "x": 45.0,
+      "x": 45,
       "y": 61.5
     },
     {
       "id": "saisen_n",
       "atomId": "prop.m08.saisen",
-      "x": 45.0,
+      "x": 45,
       "y": 24.5
     },
     {
       "id": "altar_main",
       "atomId": "prop.m08.altar",
-      "x": 45.0,
+      "x": 45,
       "y": 9.2
     },
     {
@@ -118,32 +115,32 @@
     {
       "id": "chozuya_w",
       "atomId": "prop.m08.chozuya",
-      "x": 16.0,
+      "x": 16,
       "y": 53.5
     },
     {
       "id": "lan_nw",
       "atomId": "prop.m08.lantern",
-      "x": 33.0,
-      "y": 33.0
+      "x": 33,
+      "y": 33
     },
     {
       "id": "lan_ne",
       "atomId": "prop.m08.lantern",
-      "x": 57.0,
-      "y": 33.0
+      "x": 57,
+      "y": 33
     },
     {
       "id": "lan_sw",
       "atomId": "prop.m08.lantern",
-      "x": 33.0,
-      "y": 51.0
+      "x": 33,
+      "y": 51
     },
     {
       "id": "lan_se",
       "atomId": "prop.m08.lantern",
-      "x": 57.0,
-      "y": 51.0
+      "x": 57,
+      "y": 51
     },
     {
       "id": "lan_pond",
@@ -154,14 +151,14 @@
     {
       "id": "lan_tor_w",
       "atomId": "prop.m08.lantern",
-      "x": 34.0,
-      "y": 73.0
+      "x": 34,
+      "y": 73
     },
     {
       "id": "lan_tor_e",
       "atomId": "prop.m08.lantern",
-      "x": 56.0,
-      "y": 73.0
+      "x": 56,
+      "y": 73
     },
     {
       "id": "lan_sak",
@@ -172,7 +169,7 @@
     {
       "id": "ced_01",
       "atomId": "prop.m08.cedar_v1",
-      "x": 8.0,
+      "x": 8,
       "y": 33.5
     },
     {
@@ -192,14 +189,14 @@
     {
       "id": "ced_04",
       "atomId": "prop.m08.cedar_v1",
-      "x": 8.0,
+      "x": 8,
       "y": 46.5,
       "rotDeg": 15
     },
     {
       "id": "ced_05",
       "atomId": "prop.m08.cedar_v2",
-      "x": 82.0,
+      "x": 82,
       "y": 37.5,
       "rotDeg": -18
     },
@@ -213,21 +210,21 @@
     {
       "id": "ced_07",
       "atomId": "prop.m08.cedar_v1",
-      "x": 63.0,
-      "y": 46.0,
+      "x": 63,
+      "y": 46,
       "rotDeg": -12
     },
     {
       "id": "ced_08",
       "atomId": "prop.m08.cedar_v2",
-      "x": 29.0,
+      "x": 29,
       "y": 80.5,
       "rotDeg": 20
     },
     {
       "id": "ced_09",
       "atomId": "prop.m08.cedar_v3",
-      "x": 61.0,
+      "x": 61,
       "y": 80.5,
       "rotDeg": -15
     },
@@ -235,14 +232,14 @@
       "id": "ced_10",
       "atomId": "prop.m08.cedar_v1",
       "x": 27.5,
-      "y": 14.0,
+      "y": 14,
       "rotDeg": 32
     },
     {
       "id": "ced_11",
       "atomId": "prop.m08.cedar_v2",
       "x": 63.5,
-      "y": 12.0,
+      "y": 12,
       "rotDeg": -22
     },
     {
@@ -263,14 +260,14 @@
       "id": "can_s02",
       "atomId": "prop.m08.cedar_canopy_v2",
       "x": 16.5,
-      "y": 31.0,
+      "y": 31,
       "rotDeg": -25
     },
     {
       "id": "can_s03",
       "atomId": "prop.m08.cedar_canopy_v1",
       "x": 7.5,
-      "y": 43.0,
+      "y": 43,
       "rotDeg": 45
     },
     {
@@ -284,14 +281,14 @@
       "id": "can_s05",
       "atomId": "prop.m08.cedar_canopy_v1",
       "x": 26.5,
-      "y": 8.0,
+      "y": 8,
       "rotDeg": 60
     },
     {
       "id": "can_s06",
       "atomId": "prop.m08.cedar_canopy_v2",
-      "x": 82.0,
-      "y": 34.0,
+      "x": 82,
+      "y": 34,
       "rotDeg": -12
     },
     {
@@ -305,28 +302,28 @@
       "id": "can_s08",
       "atomId": "prop.m08.cedar_canopy_v2",
       "x": 82.5,
-      "y": 48.0,
+      "y": 48,
       "rotDeg": -40
     },
     {
       "id": "can_s09",
       "atomId": "prop.m08.cedar_canopy_v1",
       "x": 66.5,
-      "y": 50.0,
+      "y": 50,
       "rotDeg": 18
     },
     {
       "id": "can_s10",
       "atomId": "prop.m08.cedar_canopy_v2",
       "x": 29.5,
-      "y": 78.0,
+      "y": 78,
       "rotDeg": 55
     },
     {
       "id": "can_s11",
       "atomId": "prop.m08.cedar_canopy_v1",
-      "x": 22.0,
-      "y": 82.0,
+      "x": 22,
+      "y": 82,
       "rotDeg": -20
     },
     {
@@ -339,21 +336,21 @@
     {
       "id": "can_s13",
       "atomId": "prop.m08.cedar_canopy_v1",
-      "x": 74.0,
-      "y": 82.0,
+      "x": 74,
+      "y": 82,
       "rotDeg": -35
     },
     {
       "id": "can_s14",
       "atomId": "prop.m08.cedar_canopy_v2",
       "x": 82.5,
-      "y": 79.0,
+      "y": 79,
       "rotDeg": 28
     },
     {
       "id": "can_s15",
       "atomId": "prop.m08.cedar_canopy_v1",
-      "x": 8.0,
+      "x": 8,
       "y": 81.5,
       "rotDeg": 40
     },
@@ -361,7 +358,7 @@
       "id": "can_s16",
       "atomId": "prop.m08.cedar_canopy_v2",
       "x": 8.5,
-      "y": 8.0,
+      "y": 8,
       "rotDeg": -15
     },
     {
@@ -382,7 +379,7 @@
       "id": "sakura_3",
       "atomId": "prop.m08.sakura_sm_v2",
       "x": 79.5,
-      "y": 23.0,
+      "y": 23,
       "rotDeg": 35
     },
     {
@@ -397,9 +394,9 @@
     {
       "id": "tp_plaza_safe",
       "shape": "circle",
-      "cx": 45.0,
-      "cy": 43.0,
-      "r": 9.0,
+      "cx": 45,
+      "cy": 43,
+      "r": 9,
       "tags": [
         "player_tp_safe",
         "no_trap_spawn"
@@ -417,33 +414,13 @@
         "y": 43
       }
     ],
-    "terrainZones": [
-      {"id":"m08_koi_pond_00","kind":"water_wadeable","style":"pond","x":15.469,"y":77.036,"w":1.494,"h":1.45,"points":[{"x":16.392,"y":78.486},{"x":15.469,"y":78.003},{"x":16.963,"y":77.036}]},
-      {"id":"m08_koi_pond_01","kind":"water_wadeable","style":"pond","x":16.392,"y":75.85,"w":3.164,"h":2.636,"points":[{"x":19.556,"y":77.256},{"x":16.392,"y":78.486},{"x":16.963,"y":77.036},{"x":18.149,"y":75.85}]},
-      {"id":"m08_koi_pond_02","kind":"water_wadeable","style":"pond","x":22.148,"y":71.982,"w":1.582,"h":1.626,"points":[{"x":23.73,"y":72.905},{"x":22.148,"y":73.608},{"x":22.148,"y":72.29},{"x":23.247,"y":71.982}]},
-      {"id":"m08_koi_pond_03","kind":"water_wadeable","style":"pond","x":20.786,"y":72.905,"w":3.032,"h":3.911,"points":[{"x":23.73,"y":72.905},{"x":23.818,"y":76.421},{"x":21.753,"y":76.816},{"x":20.786,"y":75.322},{"x":21.182,"y":74.048},{"x":22.148,"y":73.608}]},
-      {"id":"m08_koi_pond_04","kind":"water_wadeable","style":"pond","x":5.449,"y":60.469,"w":1.626,"h":2.593,"points":[{"x":5.537,"y":63.062},{"x":5.449,"y":60.864},{"x":7.075,"y":60.469}]},
-      {"id":"m08_koi_pond_05","kind":"water_wadeable","style":"pond","x":4.746,"y":66.05,"w":1.582,"h":2.373,"points":[{"x":6.328,"y":68.423},{"x":4.746,"y":67.28},{"x":5.273,"y":66.05}]},
-      {"id":"m08_koi_pond_06","kind":"water_wadeable","style":"pond","x":18.149,"y":75.146,"w":3.604,"h":2.461,"points":[{"x":21.753,"y":76.816},{"x":20.698,"y":77.607},{"x":19.556,"y":77.256},{"x":18.149,"y":75.85},{"x":19.292,"y":75.146},{"x":20.786,"y":75.322}]},
-      {"id":"m08_koi_pond_07","kind":"water_wadeable","style":"pond","x":16.392,"y":75.103,"w":1.757,"h":1.933,"points":[{"x":16.963,"y":77.036},{"x":16.392,"y":75.762},{"x":17.402,"y":75.103},{"x":18.149,"y":75.85}]},
-      {"id":"m08_koi_pond_08","kind":"water_wadeable","style":"pond","x":21.885,"y":66.929,"w":0.703,"h":1.845,"points":[{"x":21.885,"y":66.929},{"x":22.588,"y":67.808},{"x":22.148,"y":68.774}]},
-      {"id":"m08_koi_pond_09","kind":"water_wadeable","style":"pond","x":18.149,"y":58.711,"w":1.802,"h":1.977,"points":[{"x":18.149,"y":58.711},{"x":19.38,"y":58.975},{"x":19.951,"y":60.688}]},
-      {"id":"m08_koi_pond_10","kind":"water_wadeable","style":"pond","x":8.877,"y":72.554,"w":3.208,"h":1.889,"points":[{"x":12.085,"y":74.443},{"x":9.448,"y":74.004},{"x":8.877,"y":72.554}]},
-      {"id":"m08_koi_pond_11","kind":"water_wadeable","style":"pond","x":6.855,"y":69.653,"w":2.022,"h":2.901,"points":[{"x":8.877,"y":72.554},{"x":6.855,"y":71.235},{"x":6.855,"y":69.653}]},
-      {"id":"m08_koi_pond_12","kind":"water_wadeable","style":"pond","x":4.746,"y":63.062,"w":1.582,"h":5.361,"points":[{"x":4.746,"y":64.028},{"x":5.537,"y":63.062},{"x":6.328,"y":68.423},{"x":5.273,"y":66.05}]},
-      {"id":"m08_koi_pond_13","kind":"water_wadeable","style":"pond","x":7.075,"y":58.447,"w":2.813,"h":2.022,"points":[{"x":7.075,"y":60.469},{"x":8.569,"y":58.447},{"x":9.888,"y":58.447}]},
-      {"id":"m08_koi_pond_14","kind":"water_wadeable","style":"pond","x":12.085,"y":74.268,"w":5.977,"h":1.582,"points":[{"x":12.085,"y":74.443},{"x":18.062,"y":74.268},{"x":17.402,"y":75.103},{"x":16.392,"y":75.762},{"x":13.315,"y":75.85}]},
-      {"id":"m08_koi_pond_15","kind":"water_wadeable","style":"pond","x":19.951,"y":60.688,"w":2.022,"h":4.043,"points":[{"x":21.357,"y":64.731},{"x":19.951,"y":60.688},{"x":21.27,"y":61.655},{"x":21.973,"y":62.886}]},
-      {"id":"m08_koi_pond_16","kind":"water_wadeable","style":"pond","x":5.537,"y":56.953,"w":16.699,"h":17.49,"points":[{"x":5.537,"y":63.062},{"x":7.075,"y":60.469},{"x":9.888,"y":58.447},{"x":12.173,"y":56.953},{"x":16.479,"y":57.393},{"x":18.149,"y":58.711},{"x":19.951,"y":60.688},{"x":21.357,"y":64.731},{"x":21.885,"y":66.929},{"x":22.148,"y":68.774},{"x":22.236,"y":70.796},{"x":20.435,"y":73.652},{"x":18.062,"y":74.268},{"x":12.085,"y":74.443},{"x":8.877,"y":72.554},{"x":6.855,"y":69.653},{"x":6.328,"y":68.423}]},
-      {"id":"m08_koi_pond_17","kind":"water_wadeable","style":"pond","x":9.888,"y":56.953,"w":2.285,"h":1.494,"points":[{"x":9.888,"y":58.447},{"x":11.03,"y":57.305},{"x":12.173,"y":56.953}]}
-    ],
     "chestPoints": [
       {
         "x": 14.9,
         "y": 16.4
       },
       {
-        "x": 45.0,
+        "x": 45,
         "y": 13.5
       },
       {
@@ -451,19 +428,539 @@
         "y": 65.4
       },
       {
-        "x": 54.0,
-        "y": 14.0
+        "x": 54,
+        "y": 14
       },
       {
-        "x": 36.0,
-        "y": 14.0
+        "x": 36,
+        "y": 14
       }
     ],
-    "obstacles": [],
-    "bushes": [],
-    "scenery": []
+    "terrainZones": [
+      {
+        "id": "m08_koi_pond_00",
+        "kind": "water_wadeable",
+        "style": "pond",
+        "x": 15.469,
+        "y": 77.036,
+        "w": 1.494,
+        "h": 1.45,
+        "points": [
+          {
+            "x": 16.392,
+            "y": 78.486
+          },
+          {
+            "x": 15.469,
+            "y": 78.003
+          },
+          {
+            "x": 16.963,
+            "y": 77.036
+          }
+        ]
+      },
+      {
+        "id": "m08_koi_pond_01",
+        "kind": "water_wadeable",
+        "style": "pond",
+        "x": 16.392,
+        "y": 75.85,
+        "w": 3.164,
+        "h": 2.636,
+        "points": [
+          {
+            "x": 19.556,
+            "y": 77.256
+          },
+          {
+            "x": 16.392,
+            "y": 78.486
+          },
+          {
+            "x": 16.963,
+            "y": 77.036
+          },
+          {
+            "x": 18.149,
+            "y": 75.85
+          }
+        ]
+      },
+      {
+        "id": "m08_koi_pond_02",
+        "kind": "water_wadeable",
+        "style": "pond",
+        "x": 22.148,
+        "y": 71.982,
+        "w": 1.582,
+        "h": 1.626,
+        "points": [
+          {
+            "x": 23.73,
+            "y": 72.905
+          },
+          {
+            "x": 22.148,
+            "y": 73.608
+          },
+          {
+            "x": 22.148,
+            "y": 72.29
+          },
+          {
+            "x": 23.247,
+            "y": 71.982
+          }
+        ]
+      },
+      {
+        "id": "m08_koi_pond_03",
+        "kind": "water_wadeable",
+        "style": "pond",
+        "x": 20.786,
+        "y": 72.905,
+        "w": 3.032,
+        "h": 3.911,
+        "points": [
+          {
+            "x": 23.73,
+            "y": 72.905
+          },
+          {
+            "x": 23.818,
+            "y": 76.421
+          },
+          {
+            "x": 21.753,
+            "y": 76.816
+          },
+          {
+            "x": 20.786,
+            "y": 75.322
+          },
+          {
+            "x": 21.182,
+            "y": 74.048
+          },
+          {
+            "x": 22.148,
+            "y": 73.608
+          }
+        ]
+      },
+      {
+        "id": "m08_koi_pond_04",
+        "kind": "water_wadeable",
+        "style": "pond",
+        "x": 5.449,
+        "y": 60.469,
+        "w": 1.626,
+        "h": 2.593,
+        "points": [
+          {
+            "x": 5.537,
+            "y": 63.062
+          },
+          {
+            "x": 5.449,
+            "y": 60.864
+          },
+          {
+            "x": 7.075,
+            "y": 60.469
+          }
+        ]
+      },
+      {
+        "id": "m08_koi_pond_05",
+        "kind": "water_wadeable",
+        "style": "pond",
+        "x": 4.746,
+        "y": 66.05,
+        "w": 1.582,
+        "h": 2.373,
+        "points": [
+          {
+            "x": 6.328,
+            "y": 68.423
+          },
+          {
+            "x": 4.746,
+            "y": 67.28
+          },
+          {
+            "x": 5.273,
+            "y": 66.05
+          }
+        ]
+      },
+      {
+        "id": "m08_koi_pond_06",
+        "kind": "water_wadeable",
+        "style": "pond",
+        "x": 18.149,
+        "y": 75.146,
+        "w": 3.604,
+        "h": 2.461,
+        "points": [
+          {
+            "x": 21.753,
+            "y": 76.816
+          },
+          {
+            "x": 20.698,
+            "y": 77.607
+          },
+          {
+            "x": 19.556,
+            "y": 77.256
+          },
+          {
+            "x": 18.149,
+            "y": 75.85
+          },
+          {
+            "x": 19.292,
+            "y": 75.146
+          },
+          {
+            "x": 20.786,
+            "y": 75.322
+          }
+        ]
+      },
+      {
+        "id": "m08_koi_pond_07",
+        "kind": "water_wadeable",
+        "style": "pond",
+        "x": 16.392,
+        "y": 75.103,
+        "w": 1.757,
+        "h": 1.933,
+        "points": [
+          {
+            "x": 16.963,
+            "y": 77.036
+          },
+          {
+            "x": 16.392,
+            "y": 75.762
+          },
+          {
+            "x": 17.402,
+            "y": 75.103
+          },
+          {
+            "x": 18.149,
+            "y": 75.85
+          }
+        ]
+      },
+      {
+        "id": "m08_koi_pond_08",
+        "kind": "water_wadeable",
+        "style": "pond",
+        "x": 21.885,
+        "y": 66.929,
+        "w": 0.703,
+        "h": 1.845,
+        "points": [
+          {
+            "x": 21.885,
+            "y": 66.929
+          },
+          {
+            "x": 22.588,
+            "y": 67.808
+          },
+          {
+            "x": 22.148,
+            "y": 68.774
+          }
+        ]
+      },
+      {
+        "id": "m08_koi_pond_09",
+        "kind": "water_wadeable",
+        "style": "pond",
+        "x": 18.149,
+        "y": 58.711,
+        "w": 1.802,
+        "h": 1.977,
+        "points": [
+          {
+            "x": 18.149,
+            "y": 58.711
+          },
+          {
+            "x": 19.38,
+            "y": 58.975
+          },
+          {
+            "x": 19.951,
+            "y": 60.688
+          }
+        ]
+      },
+      {
+        "id": "m08_koi_pond_10",
+        "kind": "water_wadeable",
+        "style": "pond",
+        "x": 8.877,
+        "y": 72.554,
+        "w": 3.208,
+        "h": 1.889,
+        "points": [
+          {
+            "x": 12.085,
+            "y": 74.443
+          },
+          {
+            "x": 9.448,
+            "y": 74.004
+          },
+          {
+            "x": 8.877,
+            "y": 72.554
+          }
+        ]
+      },
+      {
+        "id": "m08_koi_pond_11",
+        "kind": "water_wadeable",
+        "style": "pond",
+        "x": 6.855,
+        "y": 69.653,
+        "w": 2.022,
+        "h": 2.901,
+        "points": [
+          {
+            "x": 8.877,
+            "y": 72.554
+          },
+          {
+            "x": 6.855,
+            "y": 71.235
+          },
+          {
+            "x": 6.855,
+            "y": 69.653
+          }
+        ]
+      },
+      {
+        "id": "m08_koi_pond_12",
+        "kind": "water_wadeable",
+        "style": "pond",
+        "x": 4.746,
+        "y": 63.062,
+        "w": 1.582,
+        "h": 5.361,
+        "points": [
+          {
+            "x": 4.746,
+            "y": 64.028
+          },
+          {
+            "x": 5.537,
+            "y": 63.062
+          },
+          {
+            "x": 6.328,
+            "y": 68.423
+          },
+          {
+            "x": 5.273,
+            "y": 66.05
+          }
+        ]
+      },
+      {
+        "id": "m08_koi_pond_13",
+        "kind": "water_wadeable",
+        "style": "pond",
+        "x": 7.075,
+        "y": 58.447,
+        "w": 2.813,
+        "h": 2.022,
+        "points": [
+          {
+            "x": 7.075,
+            "y": 60.469
+          },
+          {
+            "x": 8.569,
+            "y": 58.447
+          },
+          {
+            "x": 9.888,
+            "y": 58.447
+          }
+        ]
+      },
+      {
+        "id": "m08_koi_pond_14",
+        "kind": "water_wadeable",
+        "style": "pond",
+        "x": 12.085,
+        "y": 74.268,
+        "w": 5.977,
+        "h": 1.582,
+        "points": [
+          {
+            "x": 12.085,
+            "y": 74.443
+          },
+          {
+            "x": 18.062,
+            "y": 74.268
+          },
+          {
+            "x": 17.402,
+            "y": 75.103
+          },
+          {
+            "x": 16.392,
+            "y": 75.762
+          },
+          {
+            "x": 13.315,
+            "y": 75.85
+          }
+        ]
+      },
+      {
+        "id": "m08_koi_pond_15",
+        "kind": "water_wadeable",
+        "style": "pond",
+        "x": 19.951,
+        "y": 60.688,
+        "w": 2.022,
+        "h": 4.043,
+        "points": [
+          {
+            "x": 21.357,
+            "y": 64.731
+          },
+          {
+            "x": 19.951,
+            "y": 60.688
+          },
+          {
+            "x": 21.27,
+            "y": 61.655
+          },
+          {
+            "x": 21.973,
+            "y": 62.886
+          }
+        ]
+      },
+      {
+        "id": "m08_koi_pond_16",
+        "kind": "water_wadeable",
+        "style": "pond",
+        "x": 5.537,
+        "y": 56.953,
+        "w": 16.699,
+        "h": 17.49,
+        "points": [
+          {
+            "x": 5.537,
+            "y": 63.062
+          },
+          {
+            "x": 7.075,
+            "y": 60.469
+          },
+          {
+            "x": 9.888,
+            "y": 58.447
+          },
+          {
+            "x": 12.173,
+            "y": 56.953
+          },
+          {
+            "x": 16.479,
+            "y": 57.393
+          },
+          {
+            "x": 18.149,
+            "y": 58.711
+          },
+          {
+            "x": 19.951,
+            "y": 60.688
+          },
+          {
+            "x": 21.357,
+            "y": 64.731
+          },
+          {
+            "x": 21.885,
+            "y": 66.929
+          },
+          {
+            "x": 22.148,
+            "y": 68.774
+          },
+          {
+            "x": 22.236,
+            "y": 70.796
+          },
+          {
+            "x": 20.435,
+            "y": 73.652
+          },
+          {
+            "x": 18.062,
+            "y": 74.268
+          },
+          {
+            "x": 12.085,
+            "y": 74.443
+          },
+          {
+            "x": 8.877,
+            "y": 72.554
+          },
+          {
+            "x": 6.855,
+            "y": 69.653
+          },
+          {
+            "x": 6.328,
+            "y": 68.423
+          }
+        ]
+      },
+      {
+        "id": "m08_koi_pond_17",
+        "kind": "water_wadeable",
+        "style": "pond",
+        "x": 9.888,
+        "y": 56.953,
+        "w": 2.285,
+        "h": 1.494,
+        "points": [
+          {
+            "x": 9.888,
+            "y": 58.447
+          },
+          {
+            "x": 11.03,
+            "y": 57.305
+          },
+          {
+            "x": 12.173,
+            "y": 56.953
+          }
+        ]
+      }
+    ]
   },
-  "devices": [],
   "containers": [
     {
       "instanceId": "m08_ctr_1",
@@ -475,7 +972,7 @@
     {
       "instanceId": "m08_ctr_2",
       "containerId": "m08_omikuji_box",
-      "x": 45.0,
+      "x": 45,
       "y": 13.5,
       "capacityOverride": 5
     },
@@ -489,116 +986,250 @@
     {
       "instanceId": "m08_ctr_4",
       "containerId": "m08_vestment_chest",
-      "x": 54.0,
-      "y": 14.0,
+      "x": 54,
+      "y": 14,
       "capacityOverride": 5
     },
     {
       "instanceId": "m08_ctr_5",
       "containerId": "m08_wing_reliquary",
-      "x": 36.0,
-      "y": 14.0,
+      "x": 36,
+      "y": 14,
       "capacityOverride": 5,
       "unlockStage": 3
     }
   ],
+  "lootPools": [
+    {
+      "poolId": "maploot.m08_shiraho_shrine.stage0.small_chest",
+      "scope": "exclusive",
+      "tags": [
+        "m08"
+      ],
+      "stage": 0,
+      "refreshMode": "initial",
+      "preserveOrder": true,
+      "entries": [
+        {
+          "item": {
+            "templateId": "itm_x_3c1eca1f",
+            "originName": "空白符卡",
+            "itemId": "itm_x_3c1eca1f",
+            "name": "空白符卡",
+            "kind": "X",
+            "effect": 1,
+            "stack": 1,
+            "maxStack": 1
+          },
+          "count": 10
+        },
+        {
+          "item": {
+            "templateId": "itm_y_9d49fa2e",
+            "originName": "御神签",
+            "itemId": "itm_y_9d49fa2e",
+            "name": "御神签",
+            "kind": "Y",
+            "effect": 1,
+            "stack": 1,
+            "maxStack": 1
+          },
+          "count": 10
+        },
+        {
+          "item": {
+            "templateId": "itm_y_9d49fa2e",
+            "originName": "御神签",
+            "itemId": "itm_y_9d49fa2e",
+            "name": "御神签",
+            "kind": "Y",
+            "effect": 1,
+            "stack": 1,
+            "maxStack": 1
+          },
+          "count": 2
+        },
+        {
+          "item": {
+            "weaponClass": "wf_default",
+            "templateId": "wep_wf_e9854b2d",
+            "originName": "落魂符",
+            "itemId": "wep_wf_e9854b2d",
+            "name": "落魂符",
+            "kind": "WF",
+            "effect": 20,
+            "stack": 30,
+            "maxStack": 30,
+            "flags": [
+              "d"
+            ]
+          },
+          "count": 5
+        },
+        {
+          "item": {
+            "templateId": "arm_dh_052552a8",
+            "originName": "面具",
+            "itemId": "arm_dh_052552a8",
+            "name": "面具",
+            "kind": "DH",
+            "effect": 4,
+            "stack": 5,
+            "maxStack": 5
+          },
+          "count": 3
+        },
+        {
+          "item": {
+            "templateId": "arm_db_8946c957",
+            "originName": "巫女服",
+            "itemId": "arm_db_8946c957",
+            "name": "巫女服",
+            "kind": "DB",
+            "effect": 10,
+            "stack": 15,
+            "maxStack": 15
+          },
+          "count": 5
+        },
+        {
+          "item": {
+            "weaponClass": "wk_blade",
+            "templateId": "wep_wk_548beccb",
+            "originName": "白色的羽毛",
+            "itemId": "wep_wk_548beccb",
+            "name": "白色的羽毛",
+            "kind": "WK",
+            "effect": 20,
+            "stack": 200,
+            "maxStack": 200,
+            "flags": [
+              "i"
+            ]
+          },
+          "count": 10
+        },
+        {
+          "item": {
+            "templateId": "trp_tn_a67f4ff3",
+            "originName": "地雷",
+            "itemId": "trp_tn_a67f4ff3",
+            "name": "地雷",
+            "kind": "TN",
+            "effect": 300,
+            "stack": 1,
+            "maxStack": 1
+          },
+          "count": 3
+        }
+      ]
+    },
+    {
+      "poolId": "maploot.m08_shiraho_shrine.stage1.small_chest",
+      "scope": "exclusive",
+      "tags": [
+        "m08"
+      ],
+      "stage": 1,
+      "refreshMode": "restock",
+      "preserveOrder": true,
+      "entries": [
+        {
+          "item": {
+            "weaponClass": "wk_blade",
+            "templateId": "wep_wk_76047002",
+            "originName": "闪耀的羽毛",
+            "itemId": "wep_wk_76047002",
+            "name": "闪耀的羽毛",
+            "kind": "WK",
+            "effect": 40,
+            "stack": 400,
+            "maxStack": 400,
+            "flags": [
+              "i"
+            ]
+          },
+          "count": 8
+        }
+      ]
+    },
+    {
+      "poolId": "maploot.m08_shiraho_shrine.stage2.small_chest",
+      "scope": "exclusive",
+      "tags": [
+        "m08"
+      ],
+      "stage": 2,
+      "refreshMode": "restock",
+      "preserveOrder": true,
+      "entries": [
+        {
+          "item": {
+            "weaponClass": "wf_default",
+            "templateId": "wep_wf_e9854b2d",
+            "originName": "落魂符",
+            "itemId": "wep_wf_e9854b2d",
+            "name": "落魂符",
+            "kind": "WF",
+            "effect": 20,
+            "stack": 30,
+            "maxStack": 30,
+            "flags": [
+              "d"
+            ]
+          },
+          "count": 5
+        },
+        {
+          "item": {
+            "weaponClass": "wk_sword",
+            "templateId": "wep_wk_8f318cb7",
+            "originName": "彩虹光芒的羽毛",
+            "itemId": "wep_wk_8f318cb7",
+            "name": "彩虹光芒的羽毛",
+            "kind": "WK",
+            "effect": 75,
+            "stack": 750,
+            "maxStack": 750,
+            "flags": [
+              "i"
+            ]
+          },
+          "count": 5
+        }
+      ]
+    },
+    {
+      "poolId": "maploot.m08_shiraho_shrine.stage3.large_chest",
+      "scope": "exclusive",
+      "tags": [
+        "m08"
+      ],
+      "stage": 3,
+      "refreshMode": "restock",
+      "preserveOrder": true,
+      "entries": [
+        {
+          "item": {
+            "weaponClass": "wk_blade",
+            "templateId": "wep_wk_5b95dd95",
+            "originName": "翼人的羽毛",
+            "itemId": "wep_wk_5b95dd95",
+            "name": "翼人的羽毛",
+            "kind": "WK",
+            "effect": 125,
+            "stack": 1250,
+            "maxStack": 1250,
+            "flags": [
+              "i"
+            ]
+          },
+          "count": 3
+        }
+      ]
+    }
+  ],
   "itemSpawns": [
-    {
-      "areaStage": 99,
-      "count": 10,
-      "spawnTier": "ground",
-      "item": {
-        "templateId": "itm_x_3c1eca1f"
-      }
-    },
-    {
-      "areaStage": 0,
-      "count": 10,
-      "spawnTier": "ground",
-      "item": {
-        "templateId": "itm_y_9d49fa2e"
-      }
-    },
-    {
-      "areaStage": 99,
-      "count": 2,
-      "spawnTier": "ground",
-      "item": {
-        "templateId": "itm_y_9d49fa2e"
-      }
-    },
-    {
-      "areaStage": 0,
-      "count": 5,
-      "spawnTier": "ground",
-      "item": {
-        "templateId": "wep_wf_e9854b2d"
-      }
-    },
-    {
-      "areaStage": 2,
-      "count": 5,
-      "spawnTier": "ground",
-      "item": {
-        "templateId": "wep_wf_e9854b2d"
-      }
-    },
-    {
-      "areaStage": 0,
-      "count": 3,
-      "spawnTier": "ground",
-      "item": {
-        "templateId": "arm_dh_052552a8"
-      }
-    },
-    {
-      "areaStage": 0,
-      "count": 5,
-      "spawnTier": "ground",
-      "item": {
-        "templateId": "arm_db_8946c957"
-      }
-    },
-    {
-      "areaStage": 0,
-      "count": 10,
-      "spawnTier": "ground",
-      "item": {
-        "templateId": "wep_wk_548beccb"
-      }
-    },
-    {
-      "areaStage": 1,
-      "count": 8,
-      "spawnTier": "ground",
-      "item": {
-        "templateId": "wep_wk_76047002"
-      }
-    },
-    {
-      "areaStage": 2,
-      "count": 5,
-      "spawnTier": "ground",
-      "item": {
-        "templateId": "wep_wk_8f318cb7"
-      }
-    },
-    {
-      "areaStage": 3,
-      "count": 3,
-      "spawnTier": "ground",
-      "item": {
-        "templateId": "wep_wk_5b95dd95"
-      }
-    },
-    {
-      "areaStage": 0,
-      "count": 3,
-      "spawnTier": "ground",
-      "item": {
-        "templateId": "trp_tn_a67f4ff3"
-      }
-    },
     {
       "areaStage": 0,
       "count": 3,
@@ -607,6 +1238,5 @@
         "templateId": "trp_to_7bcceeec"
       }
     }
-  ],
-  "npcSpawns": {}
+  ]
 }

@@ -145,14 +145,18 @@ func (w *SimWorld) refreshMapsCacheLocked() []int {
 	return nextMapIDs
 }
 
-func (w *SimWorld) BuildSnapshotFor(tickNum, viewerID uint64) (protocol.WorldSnapshot, []protocol.LogEventPayload, bool) {
-	w.mu.Lock()
-	defer w.mu.Unlock()
+func (w *SimWorld) ensureZoneIndexLocked() {
 	if w.zoneIndexDirty || w.zoneIndexTick != w.currentTick {
 		w.syncZoneIndexLocked(false)
 		w.zoneIndexTick = w.currentTick
 		w.zoneIndexDirty = false
 	}
+}
+
+func (w *SimWorld) BuildSnapshotFor(tickNum, viewerID uint64) (protocol.WorldSnapshot, []protocol.LogEventPayload, bool) {
+	w.mu.Lock()
+	defer w.mu.Unlock()
+	w.ensureZoneIndexLocked()
 	nextMapIDs := w.refreshMapsCacheLocked()
 	return w.buildSnapshotLocked(tickNum, viewerID, nextMapIDs, nil)
 }
@@ -164,11 +168,7 @@ func (w *SimWorld) BuildSnapshotsForSubscribers(tickNum uint64, subs []*Subscrib
 	}
 	w.mu.Lock()
 	defer w.mu.Unlock()
-	if w.zoneIndexDirty || w.zoneIndexTick != w.currentTick {
-		w.syncZoneIndexLocked(false)
-		w.zoneIndexTick = w.currentTick
-		w.zoneIndexDirty = false
-	}
+	w.ensureZoneIndexLocked()
 	nextMapIDs := w.refreshMapsCacheLocked()
 	out := make([]SubscriberSnapshot, 0, len(subs))
 	for _, sub := range subs {
@@ -323,6 +323,7 @@ func (w *SimWorld) buildSnapshotLocked(tickNum, viewerID uint64, nextMapIDs []in
 	sort.Slice(snap.Traps, func(i, j int) bool { return snap.Traps[i].ID < snap.Traps[j].ID })
 
 	nearChestD2 := ChestOpenRadius * ChestOpenRadius
+	var openedNearID uint64
 	var dormantNearID uint64
 	dormantNearD2 := ChestOpenRadius * ChestOpenRadius
 	for _, ch := range z.Chests {
@@ -371,7 +372,14 @@ func (w *SimWorld) buildSnapshotLocked(tickNum, viewerID uint64, nextMapIDs []in
 			cv.ColliderH = ch.Collider.H
 		}
 		d2 := chestDistanceSq(viewer.X, viewer.Y, ch)
-		if !isDormant && ch.Opened && d2 <= ChestOpenRadius*ChestOpenRadius && len(ch.Items) > 0 {
+		if d2 <= ChestOpenRadius*ChestOpenRadius {
+			distance := math.Sqrt(d2)
+			cv.ReachDistanceM = &distance
+		}
+		if !isDormant && ch.Opened && cv.ReachDistanceM != nil && len(ch.Items) > 0 {
+			if openedNearID == 0 {
+				openedNearID = ch.ID // Interact takes from the first open chest after unopened ones.
+			}
 			for ii, it := range ch.Items {
 				cv.Items = append(cv.Items, w.buildBagItemView(ii, it))
 			}
@@ -381,13 +389,16 @@ func (w *SimWorld) buildSnapshotLocked(tickNum, viewerID uint64, nextMapIDs []in
 				dormantNearD2 = d2
 				dormantNearID = ch.ID
 			}
-		} else if d2 <= nearChestD2 && (!ch.Opened || len(ch.Items) > 0) {
+		} else if !ch.Opened && d2 <= nearChestD2 {
 			nearChestD2 = d2
 			snap.NearChestID = ch.ID
 		}
 		snap.Chests = append(snap.Chests, cv)
 	}
-	if snap.NearChestID == 0 && dormantNearID != 0 {
+	if snap.NearChestID == 0 {
+		snap.NearChestID = openedNearID
+	}
+	if snap.NearChestID == 0 {
 		snap.NearChestID = dormantNearID
 	}
 
@@ -424,7 +435,8 @@ func (w *SimWorld) buildSnapshotLocked(tickNum, viewerID uint64, nextMapIDs []in
 	}
 	sort.Slice(snap.Doors, func(i, j int) bool { return snap.Doors[i].ID < snap.Doors[j].ID })
 
-	nearDevD2 := math.MaxFloat64
+	// Interact gives doors/devices priority and breaks equal distances in favor of doors.
+	nearDevD2 := nearDoorD2
 	for _, dev := range z.Devices {
 		if dev == nil {
 			continue
@@ -452,6 +464,7 @@ func (w *SimWorld) buildSnapshotLocked(tickNum, viewerID uint64, nextMapIDs []in
 			d2 := TorusDistSq(viewer.X, viewer.Y, cx, cy, MapSize)
 			if d2 <= deviceInteractRadiusSq(dev) && d2 < nearDevD2 {
 				nearDevD2 = d2
+				snap.NearDoorID = ""
 				snap.NearDeviceID = dev.ID
 			}
 		}

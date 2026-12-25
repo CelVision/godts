@@ -404,6 +404,7 @@ func (w *SimWorld) randNpcOpenMapLocked(avoidDeep, onlyCurrentlyOpen bool) (int,
 func (w *SimWorld) spawnInitialWave() {
 	if w.Mode == "quick" || w.Mode == "standard" {
 		w.spawnInitialWaveLegacy()
+		w.anchorHiddenSCPCloudLocked()
 		return
 	}
 	type90 := w.npcDefsByType(90)
@@ -495,18 +496,21 @@ func (w *SimWorld) spawnInitialWaveLegacy() {
 			continue
 		}
 		var npcSpawns map[int]int
+		var npcSpawnPoints map[int][]config.NPCSpawnPoint
 		if w.gd.MapTemplatesLoaded {
 			tmpl := w.gd.MapTemplatesByID[z.Meta.TemplateID]
 			if tmpl == nil {
 				continue
 			}
 			npcSpawns = tmpl.NPCSpawns
+			npcSpawnPoints = tmpl.NPCSpawnPoints
 		} else {
 			mDef := w.gd.MapsByID[mid]
 			if mDef == nil || z.Meta.BranchIdx < 0 || z.Meta.BranchIdx >= len(mDef.Branches) {
 				continue
 			}
 			npcSpawns = mDef.Branches[z.Meta.BranchIdx].NPCSpawns
+			npcSpawnPoints = mDef.Branches[z.Meta.BranchIdx].NPCSpawnPoints
 		}
 		for typeID, count := range npcSpawns {
 			if typeID == 92 || count <= 0 {
@@ -524,7 +528,23 @@ func (w *SimWorld) spawnInitialWaveLegacy() {
 			overriddenTypes[typeID] = true
 			for i := 0; i < count; i++ {
 				def := defs[i%len(defs)]
-				sx, sy := w.FindOpenActorSpawn(z)
+				var sx, sy float64
+				if points := npcSpawnPoints[typeID]; i < len(points) {
+					pt := points[i]
+					if pt.Name != "" {
+						def = w.findNpcDef(typeID, pt.Name)
+						if def == nil {
+							continue
+						}
+					}
+					var ok bool
+					sx, sy, ok = fixedNPCSpawn(z, pt.Vec2, w.actors)
+					if !ok {
+						continue
+					}
+				} else {
+					sx, sy = w.FindOpenActorSpawn(z)
+				}
 				w.spawnNpcFromDef(mid, def, sx, sy)
 			}
 		}

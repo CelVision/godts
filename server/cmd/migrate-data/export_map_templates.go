@@ -219,6 +219,7 @@ func exportMapTemplates(dataDir string) error {
 				Spatial:         sp,
 				ItemSpawns:      items,
 				NPCSpawns:       npcSpawns,
+				NPCSpawnPoints:  br.NPCSpawnPoints,
 			}
 			if err := config.SaveMapTemplate(dataDir, gd, tmpl); err != nil {
 				return fmt.Errorf("save map template %s: %w", spec.TemplateID, err)

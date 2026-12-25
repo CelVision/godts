@@ -453,18 +453,19 @@ func rewriteDataFiles(
 			Item      itemRefOut `json:"item"`
 		}
 		type diskBranch struct {
-			BranchID    int               `json:"branchId"`
-			Name        string            `json:"name"`
-			GridCoord   string            `json:"gridCoord,omitempty"`
-			Description string            `json:"description,omitempty"`
-			BG          string            `json:"bg,omitempty"`
-			Events      []string          `json:"events,omitempty"`
-			IsIndoor    bool              `json:"isIndoor"`
-			Flags       []string          `json:"flags,omitempty"`
-			Tag         string            `json:"tag,omitempty"`
-			ItemSpawns  []diskMapSpawn    `json:"itemSpawns,omitempty"`
-			NPCSpawns   map[int]int       `json:"npcSpawns,omitempty"`
-			Spatial     config.MapSpatial `json:"spatial"`
+			BranchID       int                            `json:"branchId"`
+			Name           string                         `json:"name"`
+			GridCoord      string                         `json:"gridCoord,omitempty"`
+			Description    string                         `json:"description,omitempty"`
+			BG             string                         `json:"bg,omitempty"`
+			Events         []string                       `json:"events,omitempty"`
+			IsIndoor       bool                           `json:"isIndoor"`
+			Flags          []string                       `json:"flags,omitempty"`
+			Tag            string                         `json:"tag,omitempty"`
+			ItemSpawns     []diskMapSpawn                 `json:"itemSpawns,omitempty"`
+			NPCSpawns      map[int]int                    `json:"npcSpawns,omitempty"`
+			NPCSpawnPoints map[int][]config.NPCSpawnPoint `json:"npcSpawnPoints,omitempty"`
+			Spatial        config.MapSpatial              `json:"spatial"`
 		}
 		type diskMapDef struct {
 			ID       int          `json:"id"`
@@ -480,17 +481,18 @@ func rewriteDataFiles(
 		}
 		for bi, br := range m.Branches {
 			dbr := diskBranch{
-				BranchID:    br.BranchID,
-				Name:        br.Name,
-				GridCoord:   br.GridCoord,
-				Description: br.Description,
-				BG:          br.BG,
-				Events:      br.Events,
-				IsIndoor:    br.IsIndoor,
-				Flags:       br.Flags,
-				Tag:         br.Tag,
-				NPCSpawns:   br.NPCSpawns,
-				Spatial:     br.Spatial,
+				BranchID:       br.BranchID,
+				Name:           br.Name,
+				GridCoord:      br.GridCoord,
+				Description:    br.Description,
+				BG:             br.BG,
+				Events:         br.Events,
+				IsIndoor:       br.IsIndoor,
+				Flags:          br.Flags,
+				Tag:            br.Tag,
+				NPCSpawns:      br.NPCSpawns,
+				NPCSpawnPoints: br.NPCSpawnPoints,
+				Spatial:        br.Spatial,
 			}
 			for _, sp := range br.ItemSpawns {
 				ref, err := toItemRef(&sp.Item, keyToTemplate)

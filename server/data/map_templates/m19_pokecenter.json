@@ -20,37 +20,32 @@
     {
       "id": "bld_outer",
       "buildingId": "bld.m19.outer_shell",
-      "x": 0.0,
-      "y": 0.0,
-      "rotDeg": 0
+      "x": 0,
+      "y": 0
     },
     {
       "id": "bld_nw_wing",
       "buildingId": "bld.m19.nw_wing",
       "x": 2.5,
-      "y": 2.5,
-      "rotDeg": 0
+      "y": 2.5
     },
     {
       "id": "bld_ne_wing",
       "buildingId": "bld.m19.ne_wing",
-      "x": 51.0,
-      "y": 2.5,
-      "rotDeg": 0
+      "x": 51,
+      "y": 2.5
     },
     {
       "id": "bld_sw_wing",
       "buildingId": "bld.m19.sw_wing",
       "x": 2.5,
-      "y": 52.0,
-      "rotDeg": 0
+      "y": 52
     },
     {
       "id": "bld_se_wing",
       "buildingId": "bld.m19.se_wing",
-      "x": 51.0,
-      "y": 52.0,
-      "rotDeg": 0
+      "x": 51,
+      "y": 52
     }
   ],
   "outdoorEntities": [
@@ -81,7 +76,7 @@
     {
       "id": "pokeball",
       "atomId": "tile.m19.pokeball",
-      "x": 45.0,
+      "x": 45,
       "y": 43.5
     },
     {
@@ -123,7 +118,7 @@
     {
       "id": "nw_cur",
       "atomId": "prop.m19.curtain",
-      "x": 34.0,
+      "x": 34,
       "y": 10.5,
       "rotDeg": 90
     },
@@ -142,7 +137,7 @@
     {
       "id": "ne_shf",
       "atomId": "prop.m19.shelf_dec",
-      "x": 82.0,
+      "x": 82,
       "y": 6.8
     },
     {
@@ -179,13 +174,13 @@
     {
       "id": "sw_crt2",
       "atomId": "prop.m19.cart_dec",
-      "x": 29.0,
+      "x": 29,
       "y": 80.5
     },
     {
       "id": "sw_cur1",
       "atomId": "prop.m19.curtain",
-      "x": 10.0,
+      "x": 10,
       "y": 62.5,
       "rotDeg": 90
     },
@@ -200,7 +195,7 @@
       "id": "sw_bin",
       "atomId": "prop.m19.bin",
       "x": 34.5,
-      "y": 82.0
+      "y": 82
     },
     {
       "id": "se_bed1",
@@ -218,13 +213,13 @@
       "id": "se_bed3",
       "atomId": "prop.m19.bed",
       "x": 59.5,
-      "y": 79.0
+      "y": 79
     },
     {
       "id": "se_bed4",
       "atomId": "prop.m19.bed",
       "x": 69.5,
-      "y": 79.0
+      "y": 79
     },
     {
       "id": "se_cur1",
@@ -244,14 +239,14 @@
       "id": "se_cur3",
       "atomId": "prop.m19.curtain",
       "x": 54.4,
-      "y": 79.0,
+      "y": 79,
       "rotDeg": 90
     },
     {
       "id": "se_cur4",
       "atomId": "prop.m19.curtain",
       "x": 64.5,
-      "y": 79.0,
+      "y": 79,
       "rotDeg": 90
     },
     {
@@ -275,33 +270,33 @@
     {
       "id": "lb_b1",
       "atomId": "prop.m19.bin",
-      "x": 6.0,
+      "x": 6,
       "y": 35.5
     },
     {
       "id": "lb_b2",
       "atomId": "prop.m19.bin",
-      "x": 6.0,
-      "y": 50.0
+      "x": 6,
+      "y": 50
     },
     {
       "id": "lb_b3",
       "atomId": "prop.m19.bin",
-      "x": 84.0,
+      "x": 84,
       "y": 35.5
     },
     {
       "id": "lb_b4",
       "atomId": "prop.m19.bin",
-      "x": 84.0,
-      "y": 50.0
+      "x": 84,
+      "y": 50
     }
   ],
   "zoneRegions": [
     {
       "id": "tp_pokeball_safe",
       "shape": "circle",
-      "cx": 45.0,
+      "cx": 45,
       "cy": 43.5,
       "r": 9.5,
       "tags": [
@@ -328,7 +323,7 @@
       },
       {
         "x": 27.8,
-        "y": 16.0
+        "y": 16
       },
       {
         "x": 73.2,
@@ -408,9 +403,7 @@
         "w": 2.15,
         "h": 41.25
       }
-    ],
-    "bushes": [],
-    "scenery": []
+    ]
   },
   "devices": [
     {
@@ -418,9 +411,9 @@
       "deviceKind": "landmark_m19_pc_link_terminal",
       "prefabId": "landmark.m19.pc_link_terminal",
       "x": 65.5,
-      "y": 32.0,
-      "w": 6.0,
-      "h": 3.0,
+      "y": 32,
+      "w": 6,
+      "h": 3,
       "interactRadiusM": 3.5
     }
   ],
@@ -436,7 +429,7 @@
       "instanceId": "m19_ctr_2",
       "containerId": "m19_biohazard_cooler",
       "x": 27.8,
-      "y": 16.0,
+      "y": 16,
       "capacityOverride": 6
     },
     {
@@ -461,200 +454,334 @@
       "capacityOverride": 4
     }
   ],
-  "itemSpawns": [
+  "lootPools": [
     {
-      "areaStage": 0,
-      "count": 5,
-      "spawnTier": "ground",
-      "item": {
-        "templateId": "con_hh_7e53c0ad"
-      }
-    },
-    {
-      "areaStage": 99,
-      "count": 3,
-      "spawnTier": "ground",
-      "item": {
-        "templateId": "con_hh_7e53c0ad"
-      }
-    },
-    {
-      "areaStage": 0,
-      "count": 2,
-      "spawnTier": "ground",
-      "item": {
-        "templateId": "con_ph_f17db061"
-      }
-    },
-    {
-      "areaStage": 99,
-      "count": 2,
-      "spawnTier": "ground",
-      "item": {
-        "templateId": "con_ph_f17db061"
-      }
-    },
-    {
-      "areaStage": 0,
-      "count": 10,
-      "spawnTier": "ground",
-      "item": {
-        "templateId": "con_hh_278ea488"
-      }
-    },
-    {
-      "areaStage": 0,
-      "count": 1,
-      "spawnTier": "ground",
-      "item": {
-        "templateId": "con_ph_6f3e2971"
-      }
-    },
-    {
-      "areaStage": 0,
-      "count": 5,
-      "spawnTier": "ground",
-      "item": {
-        "templateId": "con_hh_1c06253f"
-      }
-    },
-    {
-      "areaStage": 0,
-      "count": 1,
-      "spawnTier": "ground",
-      "item": {
-        "templateId": "con_ph_7bd81b79"
-      }
-    },
-    {
-      "areaStage": 0,
-      "count": 15,
-      "spawnTier": "ground",
-      "item": {
-        "templateId": "wep_wk_1f2264b9"
-      }
-    },
-    {
-      "areaStage": 99,
-      "count": 5,
-      "spawnTier": "ground",
-      "item": {
-        "templateId": "wep_wk_1f2264b9"
-      }
-    },
-    {
-      "areaStage": 0,
-      "count": 5,
-      "spawnTier": "ground",
-      "item": {
-        "templateId": "arm_dh_f43bcfbe"
-      }
-    },
-    {
-      "areaStage": 0,
-      "count": 5,
-      "spawnTier": "ground",
-      "item": {
-        "templateId": "con_hs_1fd1165f"
-      }
-    },
-    {
-      "areaStage": 0,
-      "count": 2,
-      "spawnTier": "ground",
-      "item": {
-        "templateId": "con_ps_280c0f0f"
-      }
-    },
-    {
-      "areaStage": 0,
-      "count": 5,
-      "spawnTier": "ground",
-      "item": {
-        "templateId": "con_ca_4a05a074",
-        "stack": 1
-      }
-    },
-    {
-      "areaStage": 99,
-      "count": 6,
-      "spawnTier": "ground",
-      "item": {
-        "templateId": "con_cp_c9e72855"
-      }
-    },
-    {
-      "areaStage": 99,
-      "count": 4,
-      "spawnTier": "ground",
-      "item": {
-        "templateId": "con_cu_eb43c4e7"
-      }
-    },
-    {
-      "areaStage": 99,
-      "count": 4,
-      "spawnTier": "ground",
-      "item": {
-        "templateId": "con_ci_668ff0c6"
-      }
-    },
-    {
-      "areaStage": 99,
-      "count": 4,
-      "spawnTier": "ground",
-      "item": {
-        "templateId": "con_ce_68b43316"
-      }
-    },
-    {
-      "areaStage": 99,
-      "count": 4,
-      "spawnTier": "ground",
-      "item": {
-        "templateId": "con_cw_c2d594e7"
-      }
-    },
-    {
-      "areaStage": 0,
-      "count": 3,
-      "spawnTier": "ground",
-      "item": {
-        "templateId": "arm_db_158bd80e"
-      }
-    },
-    {
-      "areaStage": 99,
-      "count": 10,
-      "spawnTier": "ground",
-      "item": {
-        "templateId": "itm_y_d9649d4f"
-      }
-    },
-    {
-      "areaStage": 99,
-      "count": 2,
-      "spawnTier": "ground",
-      "item": {
-        "templateId": "itm_y_h173_1766490a"
-      }
-    },
-    {
-      "areaStage": 0,
-      "count": 3,
-      "spawnTier": "ground",
-      "item": {
-        "templateId": "wep_wc_11836b02"
-      }
-    },
-    {
-      "areaStage": 0,
-      "count": 3,
-      "spawnTier": "ground",
-      "item": {
-        "templateId": "wep_wk_e90b1847"
-      }
+      "poolId": "maploot.m19_pokecenter.stage0.small_chest",
+      "scope": "exclusive",
+      "tags": [
+        "m19"
+      ],
+      "stage": 0,
+      "refreshMode": "initial",
+      "preserveOrder": true,
+      "entries": [
+        {
+          "item": {
+            "templateId": "con_hh_7e53c0ad",
+            "originName": "疗伤药",
+            "itemId": "con_hh_7e53c0ad",
+            "name": "疗伤药",
+            "kind": "HH",
+            "effect": 40,
+            "stack": 1,
+            "maxStack": 1
+          },
+          "count": 5
+        },
+        {
+          "item": {
+            "templateId": "con_hh_7e53c0ad",
+            "originName": "疗伤药",
+            "itemId": "con_hh_7e53c0ad",
+            "name": "疗伤药",
+            "kind": "HH",
+            "effect": 40,
+            "stack": 1,
+            "maxStack": 1
+          },
+          "count": 3
+        },
+        {
+          "item": {
+            "templateId": "con_ph_f17db061",
+            "originName": "疗伤药",
+            "itemId": "con_ph_f17db061",
+            "name": "疗伤药",
+            "kind": "PH",
+            "effect": 40,
+            "stack": 1,
+            "maxStack": 1
+          },
+          "count": 2
+        },
+        {
+          "item": {
+            "templateId": "con_ph_f17db061",
+            "originName": "疗伤药",
+            "itemId": "con_ph_f17db061",
+            "name": "疗伤药",
+            "kind": "PH",
+            "effect": 40,
+            "stack": 1,
+            "maxStack": 1
+          },
+          "count": 2
+        },
+        {
+          "item": {
+            "templateId": "con_hh_278ea488",
+            "originName": "伤药",
+            "itemId": "con_hh_278ea488",
+            "name": "伤药",
+            "kind": "HH",
+            "effect": 60,
+            "stack": 1,
+            "maxStack": 1
+          },
+          "count": 10
+        },
+        {
+          "item": {
+            "templateId": "con_ph_6f3e2971",
+            "originName": "伤药",
+            "itemId": "con_ph_6f3e2971",
+            "name": "伤药",
+            "kind": "PH",
+            "effect": 60,
+            "stack": 1,
+            "maxStack": 1
+          },
+          "count": 1
+        },
+        {
+          "item": {
+            "templateId": "con_hh_1c06253f",
+            "originName": "好伤药",
+            "itemId": "con_hh_1c06253f",
+            "name": "好伤药",
+            "kind": "HH",
+            "effect": 120,
+            "stack": 1,
+            "maxStack": 1
+          },
+          "count": 5
+        },
+        {
+          "item": {
+            "templateId": "con_ph_7bd81b79",
+            "originName": "好伤药",
+            "itemId": "con_ph_7bd81b79",
+            "name": "好伤药",
+            "kind": "PH",
+            "effect": 120,
+            "stack": 1,
+            "maxStack": 1
+          },
+          "count": 1
+        },
+        {
+          "item": {
+            "weaponClass": "wk_rapier",
+            "templateId": "wep_wk_1f2264b9",
+            "originName": "针筒",
+            "itemId": "wep_wk_1f2264b9",
+            "name": "针筒",
+            "kind": "WK",
+            "effect": 10,
+            "stack": 2,
+            "maxStack": 2
+          },
+          "count": 15
+        },
+        {
+          "item": {
+            "weaponClass": "wk_rapier",
+            "templateId": "wep_wk_1f2264b9",
+            "originName": "针筒",
+            "itemId": "wep_wk_1f2264b9",
+            "name": "针筒",
+            "kind": "WK",
+            "effect": 10,
+            "stack": 2,
+            "maxStack": 2
+          },
+          "count": 5
+        },
+        {
+          "item": {
+            "templateId": "arm_dh_f43bcfbe",
+            "originName": "护士帽",
+            "itemId": "arm_dh_f43bcfbe",
+            "name": "护士帽",
+            "kind": "DH",
+            "effect": 30,
+            "stack": 8,
+            "maxStack": 8
+          },
+          "count": 5
+        },
+        {
+          "item": {
+            "templateId": "con_hs_1fd1165f",
+            "originName": "营养饮料",
+            "itemId": "con_hs_1fd1165f",
+            "name": "营养饮料",
+            "kind": "HS",
+            "effect": 75,
+            "stack": 1,
+            "maxStack": 1
+          },
+          "count": 5
+        },
+        {
+          "item": {
+            "templateId": "con_ps_280c0f0f",
+            "originName": "营养饮料",
+            "itemId": "con_ps_280c0f0f",
+            "name": "营养饮料",
+            "kind": "PS",
+            "effect": 75,
+            "stack": 1,
+            "maxStack": 1
+          },
+          "count": 2
+        },
+        {
+          "item": {
+            "templateId": "con_ca_4a05a074",
+            "originName": "全恢复药剂",
+            "itemId": "con_ca_4a05a074",
+            "name": "全恢复药剂",
+            "kind": "Ca",
+            "effect": 1,
+            "stack": 1,
+            "maxStack": 3
+          },
+          "count": 5
+        },
+        {
+          "item": {
+            "templateId": "con_cp_c9e72855",
+            "originName": "解毒剂",
+            "itemId": "con_cp_c9e72855",
+            "name": "解毒剂",
+            "kind": "Cp",
+            "effect": 1,
+            "stack": 1,
+            "maxStack": 1
+          },
+          "count": 6
+        },
+        {
+          "item": {
+            "templateId": "con_cu_eb43c4e7",
+            "originName": "烧伤药剂",
+            "itemId": "con_cu_eb43c4e7",
+            "name": "烧伤药剂",
+            "kind": "Cu",
+            "effect": 1,
+            "stack": 1,
+            "maxStack": 1
+          },
+          "count": 4
+        },
+        {
+          "item": {
+            "templateId": "con_ci_668ff0c6",
+            "originName": "解冻药水",
+            "itemId": "con_ci_668ff0c6",
+            "name": "解冻药水",
+            "kind": "Ci",
+            "effect": 1,
+            "stack": 1,
+            "maxStack": 1
+          },
+          "count": 4
+        },
+        {
+          "item": {
+            "templateId": "con_ce_68b43316",
+            "originName": "麻痹药剂",
+            "itemId": "con_ce_68b43316",
+            "name": "麻痹药剂",
+            "kind": "Ce",
+            "effect": 1,
+            "stack": 1,
+            "maxStack": 1
+          },
+          "count": 4
+        },
+        {
+          "item": {
+            "templateId": "con_cw_c2d594e7",
+            "originName": "清醒药剂",
+            "itemId": "con_cw_c2d594e7",
+            "name": "清醒药剂",
+            "kind": "Cw",
+            "effect": 1,
+            "stack": 1,
+            "maxStack": 1
+          },
+          "count": 4
+        },
+        {
+          "item": {
+            "templateId": "arm_db_158bd80e",
+            "originName": "白衣",
+            "itemId": "arm_db_158bd80e",
+            "name": "白衣",
+            "kind": "DB",
+            "effect": 100,
+            "stack": 20,
+            "maxStack": 20
+          },
+          "count": 3
+        },
+        {
+          "item": {
+            "templateId": "itm_y_d9649d4f",
+            "originName": "毒药",
+            "itemId": "itm_y_d9649d4f",
+            "name": "毒药",
+            "kind": "Y",
+            "effect": 1,
+            "stack": 1,
+            "maxStack": 1
+          },
+          "count": 10
+        },
+        {
+          "item": {
+            "templateId": "itm_y_h173_1766490a",
+            "originName": "装有H173的注射器",
+            "itemId": "itm_y_h173_1766490a",
+            "name": "装有H173的注射器",
+            "kind": "Y",
+            "effect": 1,
+            "stack": 1,
+            "maxStack": 1
+          },
+          "count": 2
+        },
+        {
+          "item": {
+            "weaponClass": "wc_flat",
+            "templateId": "wep_wc_11836b02",
+            "originName": "雾岛 圣的手术刀",
+            "itemId": "wep_wc_11836b02",
+            "name": "雾岛 圣的手术刀",
+            "kind": "WC",
+            "effect": 72,
+            "stack": 1,
+            "maxStack": 1
+          },
+          "count": 3
+        },
+        {
+          "item": {
+            "weaponClass": "wk_blade",
+            "templateId": "wep_wk_e90b1847",
+            "originName": "雾岛 圣的手术刀",
+            "itemId": "wep_wk_e90b1847",
+            "name": "雾岛 圣的手术刀",
+            "kind": "WK",
+            "effect": 72,
+            "stack": 1,
+            "maxStack": 1
+          },
+          "count": 3
+        }
+      ]
     }
-  ],
-  "npcSpawns": {}
+  ]
 }

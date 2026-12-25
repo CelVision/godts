@@ -26,21 +26,19 @@
     {
       "id": "bld_north_sanctum",
       "buildingId": "bld.m00.north_sanctum",
-      "x": 29.0,
-      "y": 0.8,
-      "rotDeg": 0
+      "x": 29,
+      "y": 0.8
     },
     {
       "id": "bld_west_alcove",
       "buildingId": "bld.m00.tactical_alcove",
-      "x": 19.0,
-      "y": 34.6,
-      "rotDeg": 0
+      "x": 19,
+      "y": 34.6
     },
     {
       "id": "bld_east_alcove",
       "buildingId": "bld.m00.tactical_alcove",
-      "x": 65.0,
+      "x": 65,
       "y": 34.6,
       "rotDeg": 180
     }
@@ -49,112 +47,104 @@
     {
       "id": "sanctum_floor_patch",
       "atomId": "tile.m00.nexus_grid",
-      "x": 45.0,
-      "y": 11.2,
-      "rotDeg": 0
+      "x": 45,
+      "y": 11.2
     },
     {
       "id": "portal_pad_center",
       "atomId": "tile.m00.rift_portal_pad",
-      "x": 45.0,
-      "y": 45.0,
-      "rotDeg": 0
+      "x": 45,
+      "y": 45
     },
     {
       "id": "diag_nw",
       "atomId": "wall.m00.diag_monolith_barrier",
       "x": 19.5,
-      "y": 22.0,
+      "y": 22,
       "rotDeg": -45
     },
     {
       "id": "diag_ne",
       "atomId": "wall.m00.diag_monolith_barrier",
       "x": 70.5,
-      "y": 22.0,
+      "y": 22,
       "rotDeg": 45
     },
     {
       "id": "diag_sw",
       "atomId": "wall.m00.diag_monolith_barrier",
       "x": 19.5,
-      "y": 68.0,
+      "y": 68,
       "rotDeg": 45
     },
     {
       "id": "diag_se",
       "atomId": "wall.m00.diag_monolith_barrier",
       "x": 70.5,
-      "y": 68.0,
+      "y": 68,
       "rotDeg": -45
     },
     {
       "id": "obelisk_nw",
       "atomId": "wall.m00.rift_obelisk",
       "x": 30.2,
-      "y": 26.8,
-      "rotDeg": 0
+      "y": 26.8
     },
     {
       "id": "obelisk_ne",
       "atomId": "wall.m00.rift_obelisk",
       "x": 59.8,
-      "y": 26.8,
-      "rotDeg": 0
+      "y": 26.8
     },
     {
       "id": "rubble_sw",
       "atomId": "prop.m00.void_rubble_v1",
       "x": 36.5,
-      "y": 67.5,
-      "rotDeg": 0
+      "y": 67.5
     },
     {
       "id": "rubble_se",
       "atomId": "prop.m00.void_rubble_v2",
       "x": 53.5,
-      "y": 67.5,
-      "rotDeg": 0
+      "y": 67.5
     },
     {
       "id": "bush_nw",
       "atomId": "prop.m00.shadow_bush_v1",
       "x": 27.2,
-      "y": 22.8,
-      "rotDeg": 0
+      "y": 22.8
     },
     {
       "id": "bush_ne",
       "atomId": "prop.m00.shadow_bush_v2",
       "x": 62.8,
-      "y": 22.8,
-      "rotDeg": 0
+      "y": 22.8
     },
     {
       "id": "bush_w_s",
       "atomId": "prop.m00.shadow_bush_v3",
       "x": 23.6,
-      "y": 59.0,
+      "y": 59,
       "rotDeg": 15
     },
     {
       "id": "bush_e_s",
       "atomId": "prop.m00.shadow_bush_v1",
       "x": 66.4,
-      "y": 59.0,
+      "y": 59,
       "rotDeg": -10
     },
     {
       "id": "bush_sw",
       "atomId": "prop.m00.shadow_bush_v2",
-      "x": 28.0,
+      "x": 28,
       "y": 76.2,
       "rotDeg": 5
     },
     {
       "id": "bush_se",
       "atomId": "prop.m00.shadow_bush_v3",
-      "x": 62.0,
+      "x": 62,
       "y": 76.2,
       "rotDeg": -5
     },
@@ -162,50 +152,43 @@
       "id": "gas_nw",
       "atomId": "prop.m00.gas_canister",
       "x": 9.8,
-      "y": 31.0,
-      "rotDeg": 0
+      "y": 31
     },
     {
       "id": "gas_sw",
       "atomId": "prop.m00.gas_canister",
       "x": 9.8,
-      "y": 59.0,
-      "rotDeg": 0
+      "y": 59
     },
     {
       "id": "gas_ne",
       "atomId": "prop.m00.gas_canister",
       "x": 80.2,
-      "y": 31.0,
-      "rotDeg": 0
+      "y": 31
     },
     {
       "id": "gas_se",
       "atomId": "prop.m00.gas_canister",
       "x": 80.2,
-      "y": 59.0,
-      "rotDeg": 0
+      "y": 59
     },
     {
       "id": "term_w_visual",
       "atomId": "device.m00.supply_terminal",
       "x": 10.5,
-      "y": 45.0,
-      "rotDeg": 0
+      "y": 45
     },
     {
       "id": "turret_pad_nw",
       "atomId": "device.m00.turret_pad",
       "x": 32.7,
-      "y": 32.7,
-      "rotDeg": 0
+      "y": 32.7
     },
     {
       "id": "turret_pad_se",
       "atomId": "device.m00.turret_pad",
       "x": 57.3,
-      "y": 57.3,
-      "rotDeg": 0
+      "y": 57.3
     }
   ],
   "zoneRegions": [
@@ -213,8 +196,8 @@
       "id": "tp_center_safe",
       "label": "传送阵安全区",
       "shape": "circle",
-      "cx": 45.0,
-      "cy": 45.0,
+      "cx": 45,
+      "cy": 45,
       "r": 10.5,
       "tags": [
         "player_tp_safe",
@@ -226,7 +209,7 @@
       "label": "终端操作区",
       "shape": "circle",
       "cx": 10.5,
-      "cy": 45.0,
+      "cy": 45,
       "r": 4.2,
       "tags": [
         "no_trap_spawn"
@@ -246,7 +229,7 @@
     ],
     "chestPoints": [
       {
-        "x": 51.0,
+        "x": 51,
         "y": 11.2
       },
       {
@@ -258,14 +241,128 @@
         "y": 49.8
       },
       {
-        "x": 13.0,
-        "y": 76.0
+        "x": 13,
+        "y": 76
       }
-    ],
-    "obstacles": [],
-    "bushes": [],
-    "scenery": []
+    ]
   },
+  "devices": [
+    {
+      "id": "m00_terminal",
+      "deviceKind": "landmark_m00_supply_terminal",
+      "prefabId": "landmark.m00.supply_terminal",
+      "x": 8.8,
+      "y": 43.1,
+      "w": 3.4,
+      "h": 3.8,
+      "interactRadiusM": 4.2
+    },
+    {
+      "id": "m00_turret_nw",
+      "deviceKind": "prop_m00_turret_pad",
+      "prefabId": "prop.m00.turret_pad",
+      "x": 31.1,
+      "y": 31.1,
+      "w": 3.2,
+      "h": 3.2,
+      "interactRadiusM": 2
+    },
+    {
+      "id": "m00_turret_se",
+      "deviceKind": "prop_m00_turret_pad",
+      "prefabId": "prop.m00.turret_pad",
+      "x": 55.7,
+      "y": 55.7,
+      "w": 3.2,
+      "h": 3.2,
+      "interactRadiusM": 2
+    }
+  ],
+  "containers": [
+    {
+      "instanceId": "m00_ctr_1",
+      "containerId": "m00_nexus_vault",
+      "x": 51,
+      "y": 11.2,
+      "capacityOverride": 4
+    },
+    {
+      "instanceId": "m00_ctr_2",
+      "containerId": "m00_armory_locker",
+      "x": 77.5,
+      "y": 40.2,
+      "capacityOverride": 6,
+      "unlockStage": 1
+    },
+    {
+      "instanceId": "m00_ctr_3",
+      "containerId": "m00_armory_locker",
+      "x": 77.5,
+      "y": 49.8,
+      "capacityOverride": 6,
+      "unlockStage": 1
+    },
+    {
+      "instanceId": "m00_ctr_4",
+      "containerId": "m00_nexus_vault",
+      "x": 13,
+      "y": 76,
+      "capacityOverride": 4
+    }
+  ],
+  "lootPools": [
+    {
+      "poolId": "maploot.m00_moonless_shadow.stage0.large_chest",
+      "scope": "exclusive",
+      "tags": [
+        "m00"
+      ],
+      "stage": 0,
+      "refreshMode": "initial",
+      "preserveOrder": true,
+      "entries": [
+        {
+          "item": {
+            "templateId": "itm_za_e22f7067",
+            "originName": "→【神器任意门】←",
+            "itemId": "itm_za_e22f7067",
+            "name": "→【神器任意门】←",
+            "kind": "ZA",
+            "effect": 1,
+            "stack": 1,
+            "maxStack": 1
+          },
+          "count": 1
+        }
+      ]
+    },
+    {
+      "poolId": "maploot.m00_moonless_shadow.stage1.small_chest",
+      "scope": "exclusive",
+      "tags": [
+        "m00"
+      ],
+      "stage": 1,
+      "refreshMode": "restock",
+      "preserveOrder": true,
+      "entries": [
+        {
+          "item": {
+            "templateId": "itm_ew_d8aba44d",
+            "originName": "曾经的荣光-煤气",
+            "itemId": "itm_ew_d8aba44d",
+            "name": "曾经的荣光-煤气",
+            "kind": "EW",
+            "effect": 1,
+            "stack": 1,
+            "maxStack": 1,
+            "meta": "10"
+          },
+          "count": 1
+        }
+      ]
+    }
+  ],
   "itemSpawns": [
     {
       "areaStage": 0,
@@ -314,89 +411,17 @@
       "item": {
         "templateId": "amm_gbi_10333063"
       }
-    },
-    {
-      "areaStage": 1,
-      "count": 1,
-      "spawnTier": "ground",
-      "item": {
-        "templateId": "itm_ew_d8aba44d"
-      }
-    },
-    {
-      "areaStage": 0,
-      "count": 1,
-      "spawnTier": "chest",
-      "item": {
-        "templateId": "itm_za_e22f7067"
-      }
     }
   ],
   "npcSpawns": {
     "1": 1
   },
-  "devices": [
-    {
-      "id": "m00_terminal",
-      "deviceKind": "landmark_m00_supply_terminal",
-      "prefabId": "landmark.m00.supply_terminal",
-      "x": 8.8,
-      "y": 43.1,
-      "w": 3.4,
-      "h": 3.8,
-      "interactRadiusM": 4.2
-    },
-    {
-      "id": "m00_turret_nw",
-      "deviceKind": "prop_m00_turret_pad",
-      "prefabId": "prop.m00.turret_pad",
-      "x": 31.1,
-      "y": 31.1,
-      "w": 3.2,
-      "h": 3.2,
-      "interactRadiusM": 2.0
-    },
-    {
-      "id": "m00_turret_se",
-      "deviceKind": "prop_m00_turret_pad",
-      "prefabId": "prop.m00.turret_pad",
-      "x": 55.7,
-      "y": 55.7,
-      "w": 3.2,
-      "h": 3.2,
-      "interactRadiusM": 2.0
-    }
-  ],
-  "containers": [
-    {
-      "instanceId": "m00_ctr_1",
-      "containerId": "m00_nexus_vault",
-      "x": 51.0,
-      "y": 11.2,
-      "capacityOverride": 4
-    },
-    {
-      "instanceId": "m00_ctr_2",
-      "containerId": "m00_armory_locker",
-      "x": 77.5,
-      "y": 40.2,
-      "capacityOverride": 6,
-      "unlockStage": 1
-    },
-    {
-      "instanceId": "m00_ctr_3",
-      "containerId": "m00_armory_locker",
-      "x": 77.5,
-      "y": 49.8,
-      "capacityOverride": 6,
-      "unlockStage": 1
-    },
-    {
-      "instanceId": "m00_ctr_4",
-      "containerId": "m00_nexus_vault",
-      "x": 13.0,
-      "y": 76.0,
-      "capacityOverride": 4
-    }
-  ]
+  "npcSpawnPoints": {
+    "1": [
+      {
+        "x": 45,
+        "y": 25
+      }
+    ]
+  }
 }

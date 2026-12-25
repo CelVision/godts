@@ -3,6 +3,7 @@ package config
 import (
 	"os"
 	"path/filepath"
+	"slices"
 	"testing"
 )
 
@@ -121,6 +122,13 @@ func TestValidateMapTemplateRejectsInvalidDefinitions(t *testing.T) {
 		{"chest_oob", func(t *MapTemplate) {
 			t.Spatial.ChestPoints = []Vec2{{X: 95, Y: 10}}
 		}},
+		{"too_many_npc_positions", func(t *MapTemplate) {
+			t.NPCSpawnPoints = map[int][]NPCSpawnPoint{88: {{Name: "SCP-173"}}}
+		}},
+		{"npc_outside_bounds", func(t *MapTemplate) {
+			t.NPCSpawns = map[int]int{88: 1}
+			t.NPCSpawnPoints = map[int][]NPCSpawnPoint{88: {{Vec2: Vec2{X: 90, Y: 12}}}}
+		}},
 		{"device_missing_kind", func(t *MapTemplate) {
 			t.Devices = []DeviceAnchor{{ID: "d1", X: 10, Y: 10, W: 2, H: 2}}
 		}},
@@ -162,5 +170,29 @@ func TestValidateMapTemplateRejectsInvalidDefinitions(t *testing.T) {
 	}
 	if err := loadMapTemplates(tmp, gd); err == nil {
 		t.Fatalf("expected loadMapTemplates error for missing template reference")
+	}
+}
+
+func TestNamedNPCSpawnPointsRoundTrip(t *testing.T) {
+	gd, err := LoadAll("../../data")
+	if err != nil {
+		t.Fatal(err)
+	}
+	tmpl := gd.MapTemplatesByID["m32_scp_facility"]
+	dir := t.TempDir()
+	if err := SaveMapTemplate(dir, gd, tmpl); err != nil {
+		t.Fatal(err)
+	}
+	var saved MapTemplate
+	if err := readJSON(filepath.Join(dir, "map_templates", tmpl.TemplateID+".json"), &saved); err != nil {
+		t.Fatal(err)
+	}
+	points := saved.NPCSpawnPoints[88]
+	if len(points) != 4 || !slices.Equal(points, tmpl.NPCSpawnPoints[88]) {
+		t.Fatalf("saved SCP points changed: %+v", points)
+	}
+	points[0].Name = "红暮-自动托管"
+	if err := SaveMapTemplate(dir, gd, &saved); err == nil {
+		t.Fatal("accepted NPC from different type")
 	}
 }

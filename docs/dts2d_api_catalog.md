@@ -178,6 +178,11 @@
 
 ## 九、变更登记（协作用）
 
+- **2026-12-24（固定出生点与场景交互）**
+  - 地图模板可在 `npcSpawnPoints` 中按 `npcSpawns` 的类型号配置有序的 `{x, y, name?}` 站位。数量不超过该类出生数。指定名称时须唯一匹配该类 NPC，未配站位的名额保留原有随机规则。该配置仅供地图编辑和模拟使用。
+  - 玩家快照的 `ChestView.reachDistanceM` 仅在视线可达且交互距离不超过 2.6 米时下发，`0` 有效。场景家具按最近碰撞边缘计距，小箱按中心计距。解锁或搜索完成后，`items` 直接给出当前可拿的物品和槽位，离开范围即撤回。客户端无需按中心距离再筛选。
+  - `nearDoorId` 和 `nearDeviceId` 最多下发一个，等距优先门。两者均优先于 `nearChestId`。容器优先选最近未开启且未封锁的目标。斜门的高亮和碰撞共用 `DoorView.points` 四角，`x/y/w/h` 表示其轴对齐外接范围。
+
 - **2026-12-21（LootPrefab L1~L3 · #38/#39/#40）**：
   - 新增 `server/data/containers.json`（14 类 `ContainerPrefab` 字典）、`MapTemplate.containers[]` / `lootPools[]` 与 `ItemTemplate` 反向来源池索引 `PoolSourcesByItem`，纯函数 `judge_loot.go` 接管有限库存无放回抽取、异容比例配额、分布溢出与全局随机容器/地面分流（存量图平滑映射到 `chest_rare`/`chest_supply`）；
   - `ChestView`（复用 `WorldSnapshot.chests` / `nearChestId` / `loot_chest` 通道）增量新增可选字段：`containerId`、`prefabId`、`label`、`verb`、`interactScript`（`instant_free`/`instant_sp`/`channel_noisy`/`locked_key`）、`spCost`、`capacity`、`locked`、`dormant`、`unlockStage`、`unlockKey`、`searchSec`、`searchProgress`、`solid`、`colliderW`、`colliderH`（保留 `tier` 兼容）；同步更新 `client/src/game/types.ts`、`predictor.ts`、`prefabRegistry.ts`、`propDevicePass.ts`、`GameArena.vue` 与 `RightMenu.vue`。

@@ -2,6 +2,7 @@ import { Container, Graphics, Text, TextStyle } from 'pixi.js';
 import type { WorldSnapshot } from '../types';
 import type { ExactSceneItem } from './exactScenePass';
 import { MAP_SIZE } from './math';
+import { doorOutline } from './doorOutline';
 import { bushSpans } from './bushMask';
 
 export interface InspectOverlayOptions {
@@ -234,13 +235,11 @@ export function drawInspectOverlay(
 
     // Doors (cyan)
     for (const dr of snap.doors ?? []) {
-      const x = toScreenX(dr.x);
-      const y = toScreenY(dr.y);
-      const w = Math.max(4, dr.w * ppm);
-      const h = Math.max(4, dr.h * ppm);
-      const shape = dr.points ? gfx.poly(dr.points.flatMap(p => [toScreenX(p.x), toScreenY(p.y)])) : gfx.rect(x, y, w, h);
-      shape.fill({ color: 0x06b6d4, alpha: 0.34 }).stroke({ color: 0x22d3ee, width: 2.4, alpha: 1.0 });
-      if (opts.showLabels) addLabel(labelLayer, labelStyle, `D:${dr.id}`, x + w * 0.5, y - 5, 0x67e8f9);
+      const cx = toScreenX(dr.x + dr.w / 2), cy = toScreenY(dr.y + dr.h / 2);
+      const shape = doorOutline(gfx, dr, cx, cy, ppm);
+      if (!dr.open) shape.fill({ color: 0x06b6d4, alpha: 0.34 });
+      shape.stroke({ color: 0x22d3ee, width: 2.4, alpha: dr.open ? 0.4 : 1 });
+      if (opts.showLabels) addLabel(labelLayer, labelStyle, `D:${dr.id}`, cx, cy - dr.h * ppm / 2 - 5, 0x67e8f9);
     }
 
     // Devices (purple diamond)
@@ -290,7 +289,17 @@ export function drawInspectOverlay(
       const cx = toScreenX(it.cx);
       const cy = toScreenY(it.cy);
       const col = it.layer === 'door' ? 0xf472b6 : 0xe879f9;
-      drawDashedRect(gfx, cx - w * 0.5, cy - h * 0.5, w, h, col, 2.0, 0.95, 5);
+      if (it.rotDeg) {
+        // Layout rotations use the same counter-clockwise convention as ExactScenePass.
+        const angle = -it.rotDeg * Math.PI / 180;
+        const c = Math.cos(angle), s = Math.sin(angle);
+        const pts = [[-w, -h], [w, -h], [w, h], [-w, h]].map(([x, y]) => ({
+          x: cx + (x * c - y * s) / 2, y: cy + (x * s + y * c) / 2,
+        }));
+        drawDashedPolygon(gfx, pts, col, 2, 0.95, 5);
+      } else {
+        drawDashedRect(gfx, cx - w * 0.5, cy - h * 0.5, w, h, col, 2, 0.95, 5);
+      }
       // Draw drift connector line to nearest server container if > 2m away
       if (it.layer === 'container' && serverContainers.length > 0) {
         let bestD = Infinity;

@@ -12,6 +12,13 @@ import (
 // ExpandPoolDeck expands a finite-stock slice of LootPoolEntry into a shuffled draw-without-replacement deck.
 // Pure function: does not mutate input slices or world state.
 func ExpandPoolDeck(entries []config.LootPoolEntry, templatesByTag map[string][]*config.ItemTemplate, rng *rand.Rand) []config.ItemSpec {
+	return ExpandPoolDeckWithOptions(entries, templatesByTag, rng, true)
+}
+
+// ExpandPoolDeckWithOptions expands a finite stock deck and optionally keeps
+// authored entry order. Migrated map pools use ordered draws to preserve the
+// historical placement of named fixed drops while catalog pools stay random.
+func ExpandPoolDeckWithOptions(entries []config.LootPoolEntry, templatesByTag map[string][]*config.ItemTemplate, rng *rand.Rand, shuffle bool) []config.ItemSpec {
 	total := 0
 	for _, e := range entries {
 		if e.Count > 0 {
@@ -56,7 +63,7 @@ func ExpandPoolDeck(entries []config.LootPoolEntry, templatesByTag map[string][]
 			deck = append(deck, it)
 		}
 	}
-	if rng != nil && len(deck) > 1 {
+	if shuffle && rng != nil && len(deck) > 1 {
 		rng.Shuffle(len(deck), func(i, j int) { deck[i], deck[j] = deck[j], deck[i] })
 	}
 	return deck

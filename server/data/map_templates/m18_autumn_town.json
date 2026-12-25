@@ -24,36 +24,31 @@
       "id": "bld_nw_shop_l",
       "buildingId": "bld.m18.nw_shop_l",
       "x": 7.5,
-      "y": 8.0,
-      "rotDeg": 0
+      "y": 8
     },
     {
       "id": "bld_nw_shop_r",
       "buildingId": "bld.m18.nw_shop_r",
       "x": 24.5,
-      "y": 8.0,
-      "rotDeg": 0
+      "y": 8
     },
     {
       "id": "bld_ne_cafe",
       "buildingId": "bld.m18.ne_cafe",
       "x": 51.5,
-      "y": 8.0,
-      "rotDeg": 0
+      "y": 8
     },
     {
       "id": "bld_sw_diner",
       "buildingId": "bld.m18.sw_diner",
-      "x": 7.0,
-      "y": 54.0,
-      "rotDeg": 0
+      "x": 7,
+      "y": 54
     },
     {
       "id": "bld_se_showroom",
       "buildingId": "bld.m18.se_showroom",
-      "x": 52.0,
-      "y": 54.0,
-      "rotDeg": 0
+      "x": 52,
+      "y": 54
     }
   ],
   "outdoorEntities": [
@@ -73,25 +68,25 @@
       "id": "fl_cafe",
       "atomId": "tile.m18.cafe_floor",
       "x": 58.5,
-      "y": 19.0
+      "y": 19
     },
     {
       "id": "fl_sw",
       "atomId": "tile.m18.sw_floor",
       "x": 22.5,
-      "y": 64.0
+      "y": 64
     },
     {
       "id": "fl_se",
       "atomId": "tile.m18.se_floor",
       "x": 67.5,
-      "y": 64.0
+      "y": 64
     },
     {
       "id": "emblem",
       "atomId": "tile.m18.maple_emblem",
-      "x": 45.0,
-      "y": 44.0
+      "x": 45,
+      "y": 44
     },
     {
       "id": "lf_1",
@@ -102,21 +97,21 @@
     {
       "id": "lf_2",
       "atomId": "tile.m18.leaves_decal",
-      "x": 18.0,
-      "y": 33.0,
+      "x": 18,
+      "y": 33,
       "rotDeg": 45
     },
     {
       "id": "lf_3",
       "atomId": "tile.m18.leaves_decal",
-      "x": 71.0,
-      "y": 78.0,
+      "x": 71,
+      "y": 78,
       "rotDeg": -25
     },
     {
       "id": "nwl_s1",
       "atomId": "prop.m18.shelf_dec",
-      "x": 11.0,
+      "x": 11,
       "y": 19.2,
       "rotDeg": 90
     },
@@ -175,7 +170,7 @@
       "id": "pk_cart",
       "atomId": "prop.m18.street_cart",
       "x": 76.2,
-      "y": 20.0
+      "y": 20
     },
     {
       "id": "pk_bn1",
@@ -241,44 +236,44 @@
       "id": "sl_1",
       "atomId": "prop.m18.streetlamp",
       "x": 39.2,
-      "y": 29.0
+      "y": 29
     },
     {
       "id": "sl_2",
       "atomId": "prop.m18.streetlamp",
       "x": 50.8,
-      "y": 54.0
+      "y": 54
     },
     {
       "id": "sl_3",
       "atomId": "prop.m18.streetlamp",
       "x": 39.2,
-      "y": 74.0
+      "y": 74
     },
     {
       "id": "mb_1",
       "atomId": "prop.m18.maple_bush",
-      "x": 70.0,
+      "x": 70,
       "y": 28.5
     },
     {
       "id": "mb_2",
       "atomId": "prop.m18.maple_bush",
-      "x": 82.0,
+      "x": 82,
       "y": 28.5,
       "rotDeg": 25
     },
     {
       "id": "mb_3",
       "atomId": "prop.m18.maple_bush",
-      "x": 12.0,
+      "x": 12,
       "y": 32.5,
       "rotDeg": -18
     },
     {
       "id": "mb_4",
       "atomId": "prop.m18.maple_bush",
-      "x": 76.0,
+      "x": 76,
       "y": 77.5,
       "rotDeg": 15
     },
@@ -286,14 +281,14 @@
       "id": "mp_01",
       "atomId": "prop.m18.maple_v1",
       "x": 5.2,
-      "y": 14.0,
+      "y": 14,
       "rotDeg": 41
     },
     {
       "id": "mp_02",
       "atomId": "prop.m18.maple_v2",
       "x": 4.8,
-      "y": 28.0,
+      "y": 28,
       "rotDeg": 82
     },
     {
@@ -306,14 +301,14 @@
     {
       "id": "mp_04",
       "atomId": "prop.m18.maple_v2",
-      "x": 62.0,
+      "x": 62,
       "y": 4.8,
       "rotDeg": 82
     },
     {
       "id": "mp_05",
       "atomId": "prop.m18.maple_v1",
-      "x": 79.0,
+      "x": 79,
       "y": 6.2,
       "rotDeg": 41
     },
@@ -342,7 +337,7 @@
       "id": "mp_09",
       "atomId": "prop.m18.maple_v3",
       "x": 5.4,
-      "y": 62.0,
+      "y": 62,
       "rotDeg": 123
     },
     {
@@ -355,7 +350,7 @@
     {
       "id": "mp_11",
       "atomId": "prop.m18.maple_v2",
-      "x": 23.0,
+      "x": 23,
       "y": 84.5,
       "rotDeg": 82
     },
@@ -363,14 +358,14 @@
       "id": "mp_12",
       "atomId": "prop.m18.maple_v1",
       "x": 84.4,
-      "y": 61.0,
+      "y": 61,
       "rotDeg": 41
     },
     {
       "id": "mp_13",
       "atomId": "prop.m18.maple_v3",
       "x": 83.2,
-      "y": 79.0,
+      "y": 79,
       "rotDeg": 123
     },
     {
@@ -391,7 +386,7 @@
       "id": "mp_16",
       "atomId": "prop.m18.maple_v1",
       "x": 35.5,
-      "y": 84.0,
+      "y": 84,
       "rotDeg": 41
     }
   ],
@@ -399,9 +394,9 @@
     {
       "id": "tp_maple_safe",
       "shape": "circle",
-      "cx": 45.0,
-      "cy": 44.0,
-      "r": 9.0,
+      "cx": 45,
+      "cy": 44,
+      "r": 9,
       "tags": [
         "player_tp_safe",
         "no_trap_spawn"
@@ -429,7 +424,7 @@
         "y": 65.5
       },
       {
-        "x": 14.0,
+        "x": 14,
         "y": 59.8
       },
       {
@@ -440,12 +435,8 @@
         "x": 11.5,
         "y": 63.95
       }
-    ],
-    "obstacles": [],
-    "bushes": [],
-    "scenery": []
+    ]
   },
-  "devices": [],
   "containers": [
     {
       "instanceId": "m18_ctr_1",
@@ -465,7 +456,7 @@
     {
       "instanceId": "m18_ctr_3",
       "containerId": "m18_milk_diner_cooler",
-      "x": 14.0,
+      "x": 14,
       "y": 59.8,
       "capacityOverride": 6
     },
@@ -484,232 +475,449 @@
       "capacityOverride": 4
     }
   ],
-  "itemSpawns": [
+  "lootPools": [
     {
-      "areaStage": 0,
-      "count": 2,
-      "spawnTier": "ground",
-      "item": {
-        "templateId": "itm_z_3d98af84"
-      }
+      "poolId": "maploot.m18_autumn_town.stage0.large_chest",
+      "scope": "exclusive",
+      "tags": [
+        "m18"
+      ],
+      "stage": 0,
+      "refreshMode": "initial",
+      "preserveOrder": true,
+      "entries": [
+        {
+          "item": {
+            "weaponClass": "wk_sword",
+            "templateId": "wep_wk_0127c583",
+            "originName": "菜刀",
+            "itemId": "wep_wk_0127c583",
+            "name": "菜刀",
+            "kind": "WK",
+            "effect": 35,
+            "stack": 6,
+            "maxStack": 6
+          },
+          "count": 2
+        },
+        {
+          "item": {
+            "weaponClass": "wk_sword",
+            "templateId": "wep_wk_0127c583",
+            "originName": "菜刀",
+            "itemId": "wep_wk_0127c583",
+            "name": "菜刀",
+            "kind": "WK",
+            "effect": 35,
+            "stack": 8,
+            "maxStack": 8
+          },
+          "count": 1
+        }
+      ]
     },
     {
-      "areaStage": 0,
-      "count": 2,
-      "spawnTier": "ground",
-      "item": {
-        "templateId": "wep_wk_0127c583"
-      }
+      "poolId": "maploot.m18_autumn_town.stage0.small_chest",
+      "scope": "exclusive",
+      "tags": [
+        "m18"
+      ],
+      "stage": 0,
+      "refreshMode": "initial",
+      "preserveOrder": true,
+      "entries": [
+        {
+          "item": {
+            "templateId": "itm_z_3d98af84",
+            "originName": "水果刀",
+            "itemId": "itm_z_3d98af84",
+            "name": "水果刀",
+            "kind": "Z",
+            "effect": 1,
+            "stack": 1,
+            "maxStack": 1
+          },
+          "count": 2
+        },
+        {
+          "item": {
+            "templateId": "con_hh_339b2777",
+            "originName": "果汁",
+            "itemId": "con_hh_339b2777",
+            "name": "果汁",
+            "kind": "HH",
+            "effect": 25,
+            "stack": 1,
+            "maxStack": 1
+          },
+          "count": 5
+        },
+        {
+          "item": {
+            "templateId": "con_hb_f606eec8",
+            "originName": "立顿茶包",
+            "itemId": "con_hb_f606eec8",
+            "name": "立顿茶包",
+            "kind": "HB",
+            "effect": 15,
+            "stack": 1,
+            "maxStack": 1
+          },
+          "count": 5
+        },
+        {
+          "item": {
+            "templateId": "con_hs_54cac643",
+            "originName": "炒冰",
+            "itemId": "con_hs_54cac643",
+            "name": "炒冰",
+            "kind": "HS",
+            "effect": 35,
+            "stack": 1,
+            "maxStack": 1
+          },
+          "count": 2
+        },
+        {
+          "item": {
+            "weaponClass": "wc_flat",
+            "templateId": "wep_wc_5d6c8971",
+            "originName": "碗",
+            "itemId": "wep_wc_5d6c8971",
+            "name": "碗",
+            "kind": "WC",
+            "effect": 5,
+            "stack": 24,
+            "maxStack": 24
+          },
+          "count": 3
+        },
+        {
+          "item": {
+            "weaponClass": "wc_flat",
+            "templateId": "wep_wc_5a68842a",
+            "originName": "锅",
+            "itemId": "wep_wc_5a68842a",
+            "name": "锅",
+            "kind": "WC",
+            "effect": 5,
+            "stack": 12,
+            "maxStack": 12
+          },
+          "count": 3
+        },
+        {
+          "item": {
+            "weaponClass": "wc_flat",
+            "templateId": "wep_wc_b7b25d63",
+            "originName": "玻璃杯",
+            "itemId": "wep_wc_b7b25d63",
+            "name": "玻璃杯",
+            "kind": "WC",
+            "effect": 5,
+            "stack": 30,
+            "maxStack": 30
+          },
+          "count": 3
+        },
+        {
+          "item": {
+            "weaponClass": "wc_flat",
+            "templateId": "wep_wc_4fbad9f0",
+            "originName": "杯子",
+            "itemId": "wep_wc_4fbad9f0",
+            "name": "杯子",
+            "kind": "WC",
+            "effect": 5,
+            "stack": 30,
+            "maxStack": 30
+          },
+          "count": 8
+        },
+        {
+          "item": {
+            "weaponClass": "wc_lob",
+            "templateId": "wep_wc_9044ce88",
+            "originName": "空瓶",
+            "itemId": "wep_wc_9044ce88",
+            "name": "空瓶",
+            "kind": "WC",
+            "effect": 5,
+            "stack": 15,
+            "maxStack": 15
+          },
+          "count": 3
+        },
+        {
+          "item": {
+            "templateId": "arm_dh_0ff51e48",
+            "originName": "厨师帽",
+            "itemId": "arm_dh_0ff51e48",
+            "name": "厨师帽",
+            "kind": "DH",
+            "effect": 50,
+            "stack": 7,
+            "maxStack": 7
+          },
+          "count": 3
+        },
+        {
+          "item": {
+            "templateId": "itm_y_82e83509",
+            "originName": "磨刀石",
+            "itemId": "itm_y_82e83509",
+            "name": "磨刀石",
+            "kind": "Y",
+            "effect": 2,
+            "stack": 1,
+            "maxStack": 1
+          },
+          "count": 8
+        },
+        {
+          "item": {
+            "templateId": "con_hb_f57d6931",
+            "originName": "牛肉汤",
+            "itemId": "con_hb_f57d6931",
+            "name": "牛肉汤",
+            "kind": "HB",
+            "effect": 80,
+            "stack": 2,
+            "maxStack": 2
+          },
+          "count": 7
+        },
+        {
+          "item": {
+            "templateId": "con_hs_864e9baa",
+            "originName": "长森牛奶",
+            "itemId": "con_hs_864e9baa",
+            "name": "长森牛奶",
+            "kind": "HS",
+            "effect": 55,
+            "stack": 3,
+            "maxStack": 3
+          },
+          "count": 8
+        },
+        {
+          "item": {
+            "templateId": "con_ps_5116645a",
+            "originName": "长森牛奶",
+            "itemId": "con_ps_5116645a",
+            "name": "长森牛奶",
+            "kind": "PS",
+            "effect": 55,
+            "stack": 3,
+            "maxStack": 3
+          },
+          "count": 1
+        }
+      ]
     },
     {
-      "areaStage": 0,
-      "count": 5,
-      "spawnTier": "ground",
-      "item": {
-        "templateId": "con_hh_339b2777"
-      }
+      "poolId": "maploot.m18_autumn_town.stage1.small_chest",
+      "scope": "exclusive",
+      "tags": [
+        "m18"
+      ],
+      "stage": 1,
+      "refreshMode": "restock",
+      "preserveOrder": true,
+      "entries": [
+        {
+          "item": {
+            "templateId": "itm_y_964bd357",
+            "originName": "磨刀石",
+            "itemId": "itm_y_964bd357",
+            "name": "磨刀石",
+            "kind": "Y",
+            "effect": 4,
+            "stack": 1,
+            "maxStack": 1
+          },
+          "count": 4
+        }
+      ]
     },
     {
-      "areaStage": 0,
-      "count": 5,
-      "spawnTier": "ground",
-      "item": {
-        "templateId": "con_hb_f606eec8"
-      }
+      "poolId": "maploot.m18_autumn_town.stage2.small_chest",
+      "scope": "exclusive",
+      "tags": [
+        "m18"
+      ],
+      "stage": 2,
+      "refreshMode": "restock",
+      "preserveOrder": true,
+      "entries": [
+        {
+          "item": {
+            "templateId": "con_hb_f606eec8",
+            "originName": "立顿茶包",
+            "itemId": "con_hb_f606eec8",
+            "name": "立顿茶包",
+            "kind": "HB",
+            "effect": 15,
+            "stack": 1,
+            "maxStack": 1
+          },
+          "count": 8
+        },
+        {
+          "item": {
+            "weaponClass": "wc_flat",
+            "templateId": "wep_wc_5d6c8971",
+            "originName": "碗",
+            "itemId": "wep_wc_5d6c8971",
+            "name": "碗",
+            "kind": "WC",
+            "effect": 5,
+            "stack": 24,
+            "maxStack": 24
+          },
+          "count": 3
+        },
+        {
+          "item": {
+            "weaponClass": "wc_flat",
+            "templateId": "wep_wc_5a68842a",
+            "originName": "锅",
+            "itemId": "wep_wc_5a68842a",
+            "name": "锅",
+            "kind": "WC",
+            "effect": 5,
+            "stack": 12,
+            "maxStack": 12
+          },
+          "count": 5
+        },
+        {
+          "item": {
+            "weaponClass": "wc_flat",
+            "templateId": "wep_wc_b7b25d63",
+            "originName": "玻璃杯",
+            "itemId": "wep_wc_b7b25d63",
+            "name": "玻璃杯",
+            "kind": "WC",
+            "effect": 5,
+            "stack": 30,
+            "maxStack": 30
+          },
+          "count": 5
+        },
+        {
+          "item": {
+            "weaponClass": "wc_flat",
+            "templateId": "wep_wc_4fbad9f0",
+            "originName": "杯子",
+            "itemId": "wep_wc_4fbad9f0",
+            "name": "杯子",
+            "kind": "WC",
+            "effect": 5,
+            "stack": 20,
+            "maxStack": 20
+          },
+          "count": 5
+        },
+        {
+          "item": {
+            "templateId": "itm_y_781d16e1",
+            "originName": "磨刀石",
+            "itemId": "itm_y_781d16e1",
+            "name": "磨刀石",
+            "kind": "Y",
+            "effect": 6,
+            "stack": 1,
+            "maxStack": 1
+          },
+          "count": 2
+        }
+      ]
     },
     {
-      "areaStage": 2,
-      "count": 8,
-      "spawnTier": "ground",
-      "item": {
-        "templateId": "con_hb_f606eec8"
-      }
-    },
-    {
-      "areaStage": 0,
-      "count": 2,
-      "spawnTier": "ground",
-      "item": {
-        "templateId": "con_hs_54cac643"
-      }
-    },
-    {
-      "areaStage": 0,
-      "count": 3,
-      "spawnTier": "ground",
-      "item": {
-        "templateId": "wep_wc_5d6c8971"
-      }
-    },
-    {
-      "areaStage": 2,
-      "count": 3,
-      "spawnTier": "ground",
-      "item": {
-        "templateId": "wep_wc_5d6c8971"
-      }
-    },
-    {
-      "areaStage": 0,
-      "count": 3,
-      "spawnTier": "ground",
-      "item": {
-        "templateId": "wep_wc_5a68842a"
-      }
-    },
-    {
-      "areaStage": 2,
-      "count": 5,
-      "spawnTier": "ground",
-      "item": {
-        "templateId": "wep_wc_5a68842a"
-      }
-    },
-    {
-      "areaStage": 0,
-      "count": 3,
-      "spawnTier": "ground",
-      "item": {
-        "templateId": "wep_wc_b7b25d63"
-      }
-    },
-    {
-      "areaStage": 2,
-      "count": 5,
-      "spawnTier": "ground",
-      "item": {
-        "templateId": "wep_wc_b7b25d63"
-      }
-    },
-    {
-      "areaStage": 3,
-      "count": 1,
-      "spawnTier": "ground",
-      "item": {
-        "templateId": "wep_wc_748e9ff6"
-      }
-    },
-    {
-      "areaStage": 3,
-      "count": 1,
-      "spawnTier": "ground",
-      "item": {
-        "templateId": "wep_wc_e05ca028"
-      }
-    },
-    {
-      "areaStage": 3,
-      "count": 1,
-      "spawnTier": "ground",
-      "item": {
-        "templateId": "wep_wc_e1055ba3"
-      }
-    },
-    {
-      "areaStage": 3,
-      "count": 1,
-      "spawnTier": "ground",
-      "item": {
-        "templateId": "wep_wc_bc577369"
-      }
-    },
-    {
-      "areaStage": 3,
-      "count": 1,
-      "spawnTier": "ground",
-      "item": {
-        "templateId": "wep_wc_bfb34e82"
-      }
-    },
-    {
-      "areaStage": 2,
-      "count": 5,
-      "spawnTier": "ground",
-      "item": {
-        "templateId": "wep_wc_4fbad9f0"
-      }
-    },
-    {
-      "areaStage": 0,
-      "count": 8,
-      "spawnTier": "ground",
-      "item": {
-        "templateId": "wep_wc_4fbad9f0",
-        "stack": 30
-      }
-    },
-    {
-      "areaStage": 0,
-      "count": 3,
-      "spawnTier": "ground",
-      "item": {
-        "templateId": "wep_wc_9044ce88"
-      }
-    },
-    {
-      "areaStage": 0,
-      "count": 1,
-      "spawnTier": "ground",
-      "item": {
-        "templateId": "wep_wk_0127c583",
-        "stack": 8
-      }
-    },
-    {
-      "areaStage": 0,
-      "count": 3,
-      "spawnTier": "ground",
-      "item": {
-        "templateId": "arm_dh_0ff51e48"
-      }
-    },
-    {
-      "areaStage": 0,
-      "count": 8,
-      "spawnTier": "ground",
-      "item": {
-        "templateId": "itm_y_82e83509"
-      }
-    },
-    {
-      "areaStage": 1,
-      "count": 4,
-      "spawnTier": "ground",
-      "item": {
-        "templateId": "itm_y_964bd357"
-      }
-    },
-    {
-      "areaStage": 2,
-      "count": 2,
-      "spawnTier": "ground",
-      "item": {
-        "templateId": "itm_y_781d16e1"
-      }
-    },
-    {
-      "areaStage": 0,
-      "count": 7,
-      "spawnTier": "ground",
-      "item": {
-        "templateId": "con_hb_f57d6931"
-      }
-    },
-    {
-      "areaStage": 99,
-      "count": 8,
-      "spawnTier": "ground",
-      "item": {
-        "templateId": "con_hs_864e9baa"
-      }
-    },
-    {
-      "areaStage": 99,
-      "count": 1,
-      "spawnTier": "ground",
-      "item": {
-        "templateId": "con_ps_5116645a"
-      }
+      "poolId": "maploot.m18_autumn_town.stage3.large_chest",
+      "scope": "exclusive",
+      "tags": [
+        "m18"
+      ],
+      "stage": 3,
+      "refreshMode": "restock",
+      "preserveOrder": true,
+      "entries": [
+        {
+          "item": {
+            "weaponClass": "wc_lob",
+            "templateId": "wep_wc_748e9ff6",
+            "originName": "电视机",
+            "itemId": "wep_wc_748e9ff6",
+            "name": "电视机",
+            "kind": "WC",
+            "effect": 30,
+            "stack": 1,
+            "maxStack": 1
+          },
+          "count": 1
+        },
+        {
+          "item": {
+            "weaponClass": "wc_flat",
+            "templateId": "wep_wc_e05ca028",
+            "originName": "饭桌",
+            "itemId": "wep_wc_e05ca028",
+            "name": "饭桌",
+            "kind": "WC",
+            "effect": 30,
+            "stack": 1,
+            "maxStack": 1
+          },
+          "count": 1
+        },
+        {
+          "item": {
+            "weaponClass": "wc_flat",
+            "templateId": "wep_wc_e1055ba3",
+            "originName": "柜子",
+            "itemId": "wep_wc_e1055ba3",
+            "name": "柜子",
+            "kind": "WC",
+            "effect": 30,
+            "stack": 1,
+            "maxStack": 1
+          },
+          "count": 1
+        },
+        {
+          "item": {
+            "weaponClass": "wc_flat",
+            "templateId": "wep_wc_bc577369",
+            "originName": "沙发",
+            "itemId": "wep_wc_bc577369",
+            "name": "沙发",
+            "kind": "WC",
+            "effect": 30,
+            "stack": 1,
+            "maxStack": 1
+          },
+          "count": 1
+        },
+        {
+          "item": {
+            "weaponClass": "wc_flat",
+            "templateId": "wep_wc_bfb34e82",
+            "originName": "冰箱",
+            "itemId": "wep_wc_bfb34e82",
+            "name": "冰箱",
+            "kind": "WC",
+            "effect": 35,
+            "stack": 1,
+            "maxStack": 1,
+            "flags": [
+              "i"
+            ]
+          },
+          "count": 1
+        }
+      ]
     }
   ],
   "npcSpawns": {

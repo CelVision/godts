@@ -21,61 +21,58 @@
       "id": "bld_nw_shed",
       "buildingId": "bld.m20.nw_shed",
       "x": 7.5,
-      "y": 12.5,
-      "rotDeg": 0
+      "y": 12.5
     },
     {
       "id": "bld_nw_bakery",
       "buildingId": "bld.m20.nw_bakery",
-      "x": 20.0,
-      "y": 7.5,
-      "rotDeg": 0
+      "x": 20,
+      "y": 7.5
     },
     {
       "id": "bld_se_dango",
       "buildingId": "bld.m20.se_dango",
       "x": 60.5,
-      "y": 52.0,
-      "rotDeg": 0
+      "y": 52
     }
   ],
   "outdoorEntities": [
     {
       "id": "fl_shed",
       "atomId": "tile.m20.shed_floor",
-      "x": 14.0,
-      "y": 23.0
+      "x": 14,
+      "y": 23
     },
     {
       "id": "fl_bake",
       "atomId": "tile.m20.bakery_floor",
-      "x": 29.0,
+      "x": 29,
       "y": 20.5
     },
     {
       "id": "fl_dango",
       "atomId": "tile.m20.dango_floor",
-      "x": 71.0,
-      "y": 63.0
+      "x": 71,
+      "y": 63
     },
     {
       "id": "pt_1",
       "atomId": "tile.m20.petals",
-      "x": 45.0,
-      "y": 45.0
+      "x": 45,
+      "y": 45
     },
     {
       "id": "pt_2",
       "atomId": "tile.m20.petals",
-      "x": 68.0,
-      "y": 20.0,
+      "x": 68,
+      "y": 20,
       "rotDeg": 30
     },
     {
       "id": "pt_3",
       "atomId": "tile.m20.petals",
-      "x": 20.0,
-      "y": 60.0,
+      "x": 20,
+      "y": 60,
       "rotDeg": -20
     },
     {
@@ -87,20 +84,20 @@
     {
       "id": "bcnt_nw",
       "atomId": "prop.m20.bakery_cnt",
-      "x": 29.0,
+      "x": 29,
       "y": 16.5
     },
     {
       "id": "brk_1",
       "atomId": "prop.m20.bread_rack",
-      "x": 29.0,
+      "x": 29,
       "y": 21.5
     },
     {
       "id": "brk_2",
       "atomId": "prop.m20.bread_rack",
-      "x": 29.0,
-      "y": 28.0
+      "x": 29,
+      "y": 28
     },
     {
       "id": "sh_cr1",
@@ -112,24 +109,24 @@
       "id": "sh_cr2",
       "atomId": "prop.m20.bench",
       "x": 13.8,
-      "y": 25.0
+      "y": 25
     },
     {
       "id": "pl_b1",
       "atomId": "prop.m20.planter",
       "x": 24.5,
-      "y": 35.0
+      "y": 35
     },
     {
       "id": "pl_b2",
       "atomId": "prop.m20.planter",
       "x": 33.5,
-      "y": 35.0
+      "y": 35
     },
     {
       "id": "lg_ne1",
       "atomId": "prop.m20.ledge",
-      "x": 54.0,
+      "x": 54,
       "y": 27.5,
       "rotDeg": 24
     },
@@ -137,15 +134,14 @@
       "id": "lg_ne2",
       "atomId": "prop.m20.ledge",
       "x": 66.5,
-      "y": 33.0,
+      "y": 33,
       "rotDeg": 24
     },
     {
       "id": "lg_ne3",
       "atomId": "prop.m20.ledge",
-      "x": 79.0,
-      "y": 35.5,
-      "rotDeg": 0
+      "x": 79,
+      "y": 35.5
     },
     {
       "id": "st_ne1",
@@ -179,13 +175,12 @@
       "id": "bs_n",
       "atomId": "prop.m20.backstop",
       "x": 25.8,
-      "y": 52.0,
-      "rotDeg": 0
+      "y": 52
     },
     {
       "id": "bs_d",
       "atomId": "prop.m20.backstop",
-      "x": 32.0,
+      "x": 32,
       "y": 54.7,
       "rotDeg": -45
     },
@@ -211,25 +206,25 @@
     {
       "id": "dg_cnt",
       "atomId": "prop.m20.bakery_cnt",
-      "x": 71.0,
+      "x": 71,
       "y": 55.2
     },
     {
       "id": "dg_r1",
       "atomId": "prop.m20.dango_rack",
-      "x": 74.0,
+      "x": 74,
       "y": 60.15
     },
     {
       "id": "dg_r2",
       "atomId": "prop.m20.dango_rack",
-      "x": 74.0,
-      "y": 65.0
+      "x": 74,
+      "y": 65
     },
     {
       "id": "dg_r3",
       "atomId": "prop.m20.dango_rack",
-      "x": 74.0,
+      "x": 74,
       "y": 69.85
     },
     {
@@ -266,8 +261,8 @@
     {
       "id": "bb_3",
       "atomId": "prop.m20.blossom_bush",
-      "x": 37.0,
-      "y": 53.0,
+      "x": 37,
+      "y": 53,
       "rotDeg": -18
     },
     {
@@ -288,13 +283,13 @@
       "id": "bb_6",
       "atomId": "prop.m20.blossom_bush",
       "x": 80.5,
-      "y": 22.0,
+      "y": 22,
       "rotDeg": 18
     },
     {
       "id": "sk_01",
       "atomId": "prop.m20.sakura_v1",
-      "x": 6.0,
+      "x": 6,
       "y": 7.2,
       "rotDeg": 33
     },
@@ -316,14 +311,14 @@
       "id": "sk_04",
       "atomId": "prop.m20.sakura_v1",
       "x": 74.5,
-      "y": 25.0,
+      "y": 25,
       "rotDeg": 33
     },
     {
       "id": "sk_05",
       "atomId": "prop.m20.sakura_v2",
-      "x": 71.0,
-      "y": 7.0,
+      "x": 71,
+      "y": 7,
       "rotDeg": 66
     },
     {
@@ -337,21 +332,21 @@
       "id": "sk_07",
       "atomId": "prop.m20.sakura_v2",
       "x": 5.6,
-      "y": 56.0,
+      "y": 56,
       "rotDeg": 66
     },
     {
       "id": "sk_08",
       "atomId": "prop.m20.sakura_v1",
       "x": 6.2,
-      "y": 82.0,
+      "y": 82,
       "rotDeg": 33
     },
     {
       "id": "sk_09",
       "atomId": "prop.m20.sakura_v3",
       "x": 21.5,
-      "y": 84.0,
+      "y": 84,
       "rotDeg": 99
     },
     {
@@ -380,8 +375,8 @@
     {
       "id": "tp_circle_safe",
       "shape": "circle",
-      "cx": 45.0,
-      "cy": 45.0,
+      "cx": 45,
+      "cy": 45,
       "r": 8.5,
       "tags": [
         "player_tp_safe",
@@ -407,7 +402,7 @@
       },
       {
         "x": 65.5,
-        "y": 63.0
+        "y": 63
       },
       {
         "x": 76.5,
@@ -417,12 +412,8 @@
         "x": 34.5,
         "y": 76.5
       }
-    ],
-    "obstacles": [],
-    "bushes": [],
-    "scenery": []
+    ]
   },
-  "devices": [],
   "containers": [
     {
       "instanceId": "m20_ctr_1",
@@ -435,7 +426,7 @@
       "instanceId": "m20_ctr_2",
       "containerId": "m20_dango_shelf",
       "x": 65.5,
-      "y": 63.0,
+      "y": 63,
       "capacityOverride": 6
     },
     {
@@ -453,94 +444,163 @@
       "capacityOverride": 4
     }
   ],
-  "itemSpawns": [
+  "lootPools": [
     {
-      "areaStage": 0,
-      "count": 2,
-      "spawnTier": "ground",
-      "item": {
-        "templateId": "itm_z_3d98af84"
-      }
-    },
-    {
-      "areaStage": 0,
-      "count": 3,
-      "spawnTier": "ground",
-      "item": {
-        "templateId": "wep_wc_ef0448dc"
-      }
-    },
-    {
-      "areaStage": 0,
-      "count": 5,
-      "spawnTier": "ground",
-      "item": {
-        "templateId": "itm_x_0d65ff3b"
-      }
-    },
-    {
-      "areaStage": 99,
-      "count": 10,
-      "spawnTier": "ground",
-      "item": {
-        "templateId": "wep_wc_7950bbb7"
-      }
-    },
-    {
-      "areaStage": 0,
-      "count": 2,
-      "spawnTier": "ground",
-      "item": {
-        "templateId": "con_hs_5eac0ca3"
-      }
-    },
-    {
-      "areaStage": 0,
-      "count": 4,
-      "spawnTier": "ground",
-      "item": {
-        "templateId": "con_ps_6811668f"
-      }
-    },
-    {
-      "areaStage": 0,
-      "count": 2,
-      "spawnTier": "ground",
-      "item": {
-        "templateId": "con_hh_edb78cae"
-      }
-    },
-    {
-      "areaStage": 0,
-      "count": 4,
-      "spawnTier": "ground",
-      "item": {
-        "templateId": "con_ph2_46b16f3c"
-      }
-    },
-    {
-      "areaStage": 0,
-      "count": 2,
-      "spawnTier": "ground",
-      "item": {
-        "templateId": "con_hb_ef8d3db4"
-      }
-    },
-    {
-      "areaStage": 0,
-      "count": 4,
-      "spawnTier": "ground",
-      "item": {
-        "templateId": "con_pb_7d4afe9a"
-      }
-    },
-    {
-      "areaStage": 0,
-      "count": 10,
-      "spawnTier": "ground",
-      "item": {
-        "templateId": "itm_y_fc581130"
-      }
+      "poolId": "maploot.m20_spring_town.stage0.small_chest",
+      "scope": "exclusive",
+      "tags": [
+        "m20"
+      ],
+      "stage": 0,
+      "refreshMode": "initial",
+      "preserveOrder": true,
+      "entries": [
+        {
+          "item": {
+            "templateId": "itm_z_3d98af84",
+            "originName": "水果刀",
+            "itemId": "itm_z_3d98af84",
+            "name": "水果刀",
+            "kind": "Z",
+            "effect": 1,
+            "stack": 1,
+            "maxStack": 1
+          },
+          "count": 2
+        },
+        {
+          "item": {
+            "weaponClass": "wc_flat",
+            "templateId": "wep_wc_ef0448dc",
+            "originName": "棒球",
+            "itemId": "wep_wc_ef0448dc",
+            "name": "棒球",
+            "kind": "WC",
+            "effect": 12,
+            "stack": 15,
+            "maxStack": 15
+          },
+          "count": 3
+        },
+        {
+          "item": {
+            "templateId": "itm_x_0d65ff3b",
+            "originName": "团子玩偶",
+            "itemId": "itm_x_0d65ff3b",
+            "name": "团子玩偶",
+            "kind": "X",
+            "effect": 1,
+            "stack": 1,
+            "maxStack": 1
+          },
+          "count": 5
+        },
+        {
+          "item": {
+            "weaponClass": "wc_flat",
+            "templateId": "wep_wc_7950bbb7",
+            "originName": "团子",
+            "itemId": "wep_wc_7950bbb7",
+            "name": "团子",
+            "kind": "WC",
+            "effect": 1,
+            "stack": 25,
+            "maxStack": 25
+          },
+          "count": 10
+        },
+        {
+          "item": {
+            "templateId": "con_hs_5eac0ca3",
+            "originName": "仙贝面包",
+            "itemId": "con_hs_5eac0ca3",
+            "name": "仙贝面包",
+            "kind": "HS",
+            "effect": 90,
+            "stack": 2,
+            "maxStack": 2
+          },
+          "count": 2
+        },
+        {
+          "item": {
+            "templateId": "con_ps_6811668f",
+            "originName": "仙贝面包",
+            "itemId": "con_ps_6811668f",
+            "name": "仙贝面包",
+            "kind": "PS",
+            "effect": 90,
+            "stack": 2,
+            "maxStack": 2
+          },
+          "count": 4
+        },
+        {
+          "item": {
+            "templateId": "con_hh_edb78cae",
+            "originName": "彩虹光芒的面包",
+            "itemId": "con_hh_edb78cae",
+            "name": "彩虹光芒的面包",
+            "kind": "HH",
+            "effect": 250,
+            "stack": 2,
+            "maxStack": 2
+          },
+          "count": 2
+        },
+        {
+          "item": {
+            "templateId": "con_ph2_46b16f3c",
+            "originName": "彩虹光芒的面包",
+            "itemId": "con_ph2_46b16f3c",
+            "name": "彩虹光芒的面包",
+            "kind": "PH2",
+            "effect": 250,
+            "stack": 2,
+            "maxStack": 2
+          },
+          "count": 4
+        },
+        {
+          "item": {
+            "templateId": "con_hb_ef8d3db4",
+            "originName": "海星面包",
+            "itemId": "con_hb_ef8d3db4",
+            "name": "海星面包",
+            "kind": "HB",
+            "effect": 135,
+            "stack": 2,
+            "maxStack": 2
+          },
+          "count": 2
+        },
+        {
+          "item": {
+            "templateId": "con_pb_7d4afe9a",
+            "originName": "海星面包",
+            "itemId": "con_pb_7d4afe9a",
+            "name": "海星面包",
+            "kind": "PB",
+            "effect": 135,
+            "stack": 2,
+            "maxStack": 2
+          },
+          "count": 4
+        },
+        {
+          "item": {
+            "templateId": "itm_y_fc581130",
+            "originName": "喷雾器罐",
+            "itemId": "itm_y_fc581130",
+            "name": "喷雾器罐",
+            "kind": "Y",
+            "effect": 1,
+            "stack": 1,
+            "maxStack": 1
+          },
+          "count": 10
+        }
+      ]
     }
   ],
   "npcSpawns": {

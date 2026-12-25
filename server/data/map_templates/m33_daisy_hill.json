@@ -20,22 +20,20 @@
   ],
   "baseFloor": {
     "asset": "/assets/terrains/m33_white_daisy_sea.png",
-    "tileMeters": 15,
-    "isFullMap": false
+    "tileMeters": 15
   },
-  "buildings": [],
   "outdoorEntities": [
     {
       "id": "scroll",
       "atomId": "tile.m33.scroll",
-      "x": 45.0,
-      "y": 45.0
+      "x": 45,
+      "y": 45
     },
     {
       "id": "m33_wr_1",
       "atomId": "prop.m33.wreck",
-      "x": 24.0,
-      "y": 23.0,
+      "x": 24,
+      "y": 23,
       "rotDeg": -16
     },
     {
@@ -55,43 +53,42 @@
     {
       "id": "m33_wr_4",
       "atomId": "prop.m33.wreck",
-      "x": 68.0,
+      "x": 68,
       "y": 66.5,
       "rotDeg": -24
     },
     {
       "id": "tb_w",
       "atomId": "prop.m33.daisy_bush",
-      "x": 16.0,
+      "x": 16,
       "y": 43.5
     },
     {
       "id": "tb_e",
       "atomId": "prop.m33.daisy_bush",
-      "x": 74.0,
+      "x": 74,
       "y": 43.5,
       "rotDeg": 12
     },
     {
       "id": "tb_n",
       "atomId": "prop.m33.daisy_bush",
-      "x": 45.0,
+      "x": 45,
       "y": 16.5,
       "rotDeg": -8
     },
     {
       "id": "tb_s",
       "atomId": "prop.m33.daisy_bush",
-      "x": 45.0,
+      "x": 45,
       "y": 73.5,
       "rotDeg": 10
     },
     {
       "id": "cr_0",
       "atomId": "prop.m33.crystal",
-      "x": 31.0,
-      "y": 38.0,
-      "rotDeg": 0
+      "x": 31,
+      "y": 38
     },
     {
       "id": "cr_1",
@@ -103,29 +100,29 @@
     {
       "id": "cr_2",
       "atomId": "prop.m33.crystal",
-      "x": 38.0,
-      "y": 61.0,
+      "x": 38,
+      "y": 61,
       "rotDeg": 82
     },
     {
       "id": "cr_3",
       "atomId": "prop.m33.crystal",
       "x": 51.5,
-      "y": 29.0,
+      "y": 29,
       "rotDeg": 123
     },
     {
       "id": "cr_4",
       "atomId": "prop.m33.crystal",
-      "x": 13.0,
-      "y": 29.0,
+      "x": 13,
+      "y": 29,
       "rotDeg": 164
     },
     {
       "id": "cr_5",
       "atomId": "prop.m33.crystal",
-      "x": 77.0,
-      "y": 30.0,
+      "x": 77,
+      "y": 30,
       "rotDeg": 205
     },
     {
@@ -138,7 +135,7 @@
     {
       "id": "cr_7",
       "atomId": "prop.m33.crystal",
-      "x": 76.0,
+      "x": 76,
       "y": 76.5,
       "rotDeg": 287
     },
@@ -175,8 +172,8 @@
     {
       "id": "tp_hill_safe",
       "shape": "circle",
-      "cx": 45.0,
-      "cy": 45.0,
+      "cx": 45,
+      "cy": 45,
       "r": 7.5,
       "tags": [
         "player_tp_safe",
@@ -212,10 +209,7 @@
         "x": 66,
         "y": 61
       }
-    ],
-    "obstacles": [],
-    "bushes": [],
-    "scenery": []
+    ]
   },
   "devices": [
     {
@@ -226,7 +220,7 @@
       "y": 43.2,
       "w": 3.6,
       "h": 3.6,
-      "interactRadiusM": 4.0
+      "interactRadiusM": 4
     }
   ],
   "containers": [
@@ -311,207 +305,495 @@
       "capacityOverride": 4
     }
   ],
+  "lootPools": [
+    {
+      "poolId": "maploot.m33_daisy_hill.stage0.large_chest",
+      "scope": "exclusive",
+      "tags": [
+        "m33"
+      ],
+      "stage": 0,
+      "refreshMode": "initial",
+      "preserveOrder": true,
+      "entries": [
+        {
+          "item": {
+            "weaponClass": "wc_lob",
+            "templateId": "wep_wc_db22d327",
+            "originName": "对魔物用卵石",
+            "itemId": "wep_wc_db22d327",
+            "name": "对魔物用卵石",
+            "kind": "WC",
+            "effect": 120,
+            "stack": 5,
+            "maxStack": 5,
+            "flags": [
+              "i"
+            ]
+          },
+          "count": 7
+        },
+        {
+          "item": {
+            "weaponClass": "wk_blade",
+            "templateId": "wep_wk_43dbb421",
+            "originName": "二重战斗匕首",
+            "itemId": "wep_wk_43dbb421",
+            "name": "二重战斗匕首",
+            "kind": "WK",
+            "effect": 120,
+            "stack": 5,
+            "maxStack": 5,
+            "flags": [
+              "i"
+            ]
+          },
+          "count": 7
+        },
+        {
+          "item": {
+            "weaponClass": "wk_blade",
+            "templateId": "wep_wk_e6083aa6",
+            "originName": "巨大太刀",
+            "itemId": "wep_wk_e6083aa6",
+            "name": "巨大太刀",
+            "kind": "WK",
+            "effect": 120,
+            "stack": 5,
+            "maxStack": 5,
+            "flags": [
+              "i"
+            ]
+          },
+          "count": 7
+        },
+        {
+          "item": {
+            "weaponClass": "wp_heavy_club",
+            "templateId": "wep_wp_49051d20",
+            "originName": "巨大路灯柱",
+            "itemId": "wep_wp_49051d20",
+            "name": "巨大路灯柱",
+            "kind": "WP",
+            "effect": 120,
+            "stack": 5,
+            "maxStack": 5,
+            "flags": [
+              "i"
+            ]
+          },
+          "count": 7
+        },
+        {
+          "item": {
+            "weaponClass": "wd_mine",
+            "templateId": "wep_wd_5424e9f5",
+            "originName": "节操炸弹",
+            "itemId": "wep_wd_5424e9f5",
+            "name": "节操炸弹",
+            "kind": "WD",
+            "effect": 120,
+            "stack": 5,
+            "maxStack": 5,
+            "flags": [
+              "i",
+              "d"
+            ]
+          },
+          "count": 10
+        },
+        {
+          "item": {
+            "weaponClass": "wg_gas",
+            "templateId": "wep_wg_9mm_97123cb5",
+            "originName": "『9mm鲁格枪』",
+            "itemId": "wep_wg_9mm_97123cb5",
+            "name": "『9mm鲁格枪』",
+            "kind": "WG",
+            "effect": 120,
+            "stack": 5,
+            "maxStack": 5,
+            "flags": [
+              "i"
+            ]
+          },
+          "count": 7
+        },
+        {
+          "item": {
+            "weaponClass": "wf_default",
+            "templateId": "wep_wf_83a840fc",
+            "originName": "黑魔法-权利",
+            "itemId": "wep_wf_83a840fc",
+            "name": "黑魔法-权利",
+            "kind": "WF",
+            "effect": 120,
+            "stack": 5,
+            "maxStack": 5,
+            "flags": [
+              "i"
+            ]
+          },
+          "count": 7
+        }
+      ]
+    },
+    {
+      "poolId": "maploot.m33_daisy_hill.stage0.small_chest",
+      "scope": "exclusive",
+      "tags": [
+        "m33"
+      ],
+      "stage": 0,
+      "refreshMode": "initial",
+      "preserveOrder": true,
+      "entries": [
+        {
+          "item": {
+            "templateId": "arm_db_d1274e0e",
+            "originName": "风祭学院校服",
+            "itemId": "arm_db_d1274e0e",
+            "name": "风祭学院校服",
+            "kind": "DB",
+            "effect": 76,
+            "stack": 5,
+            "maxStack": 5
+          },
+          "count": 10
+        },
+        {
+          "item": {
+            "templateId": "arm_dh_93280774",
+            "originName": "寂寞",
+            "itemId": "arm_dh_93280774",
+            "name": "寂寞",
+            "kind": "DH",
+            "effect": 76,
+            "stack": 5,
+            "maxStack": 5
+          },
+          "count": 5
+        },
+        {
+          "item": {
+            "templateId": "arm_da_da8c0eb0",
+            "originName": "寂寞",
+            "itemId": "arm_da_da8c0eb0",
+            "name": "寂寞",
+            "kind": "DA",
+            "effect": 76,
+            "stack": 5,
+            "maxStack": 5
+          },
+          "count": 5
+        },
+        {
+          "item": {
+            "templateId": "arm_df_32cd7e0b",
+            "originName": "寂寞",
+            "itemId": "arm_df_32cd7e0b",
+            "name": "寂寞",
+            "kind": "DF",
+            "effect": 76,
+            "stack": 5,
+            "maxStack": 5
+          },
+          "count": 5
+        },
+        {
+          "item": {
+            "templateId": "acc_a_6825287a",
+            "originName": "寂寞",
+            "itemId": "acc_a_6825287a",
+            "name": "寂寞",
+            "kind": "A",
+            "effect": 76,
+            "stack": 5,
+            "maxStack": 5
+          },
+          "count": 5
+        },
+        {
+          "item": {
+            "templateId": "con_hb_d2fa6015",
+            "originName": "节操",
+            "itemId": "con_hb_d2fa6015",
+            "name": "节操",
+            "kind": "HB",
+            "effect": 120,
+            "stack": 5,
+            "maxStack": 5
+          },
+          "count": 5
+        },
+        {
+          "item": {
+            "templateId": "con_pb_bef0e4b5",
+            "originName": "节操",
+            "itemId": "con_pb_bef0e4b5",
+            "name": "节操",
+            "kind": "PB",
+            "effect": 120,
+            "stack": 5,
+            "maxStack": 5
+          },
+          "count": 5
+        },
+        {
+          "item": {
+            "templateId": "con_hs_aefdb2a7",
+            "originName": "黑色雏菊",
+            "itemId": "con_hs_aefdb2a7",
+            "name": "黑色雏菊",
+            "kind": "HS",
+            "effect": 120,
+            "stack": 1,
+            "maxStack": 1,
+            "flags": [
+              "z"
+            ]
+          },
+          "count": 20
+        },
+        {
+          "item": {
+            "templateId": "con_hb_77256d9e",
+            "originName": "白色雏菊",
+            "itemId": "con_hb_77256d9e",
+            "name": "白色雏菊",
+            "kind": "HB",
+            "effect": 120,
+            "stack": 1,
+            "maxStack": 1,
+            "flags": [
+              "z"
+            ]
+          },
+          "count": 20
+        },
+        {
+          "item": {
+            "templateId": "con_hm_6a062396",
+            "originName": "黄色雏菊",
+            "itemId": "con_hm_6a062396",
+            "name": "黄色雏菊",
+            "kind": "HM",
+            "effect": 120,
+            "stack": 1,
+            "maxStack": 1,
+            "flags": [
+              "z"
+            ]
+          },
+          "count": 7
+        },
+        {
+          "item": {
+            "templateId": "con_ht_e342e89d",
+            "originName": "粉红雏菊",
+            "itemId": "con_ht_e342e89d",
+            "name": "粉红雏菊",
+            "kind": "HT",
+            "effect": 120,
+            "stack": 1,
+            "maxStack": 1,
+            "flags": [
+              "z"
+            ]
+          },
+          "count": 7
+        }
+      ]
+    },
+    {
+      "poolId": "maploot.m33_daisy_hill.stage1.large_chest",
+      "scope": "exclusive",
+      "tags": [
+        "m33"
+      ],
+      "stage": 1,
+      "refreshMode": "restock",
+      "preserveOrder": true,
+      "entries": [
+        {
+          "item": {
+            "weaponClass": "wc_lob",
+            "templateId": "wep_wc_c100b10f",
+            "originName": "对魔物用巨大卵石",
+            "itemId": "wep_wc_c100b10f",
+            "name": "对魔物用巨大卵石",
+            "kind": "WC",
+            "effect": 240,
+            "stack": 5,
+            "maxStack": 5,
+            "flags": [
+              "i"
+            ]
+          },
+          "count": 3
+        },
+        {
+          "item": {
+            "weaponClass": "wk_blade",
+            "templateId": "wep_wk_2e800243",
+            "originName": "断钢太刀",
+            "itemId": "wep_wk_2e800243",
+            "name": "断钢太刀",
+            "kind": "WK",
+            "effect": 240,
+            "stack": 5,
+            "maxStack": 5,
+            "flags": [
+              "i"
+            ]
+          },
+          "count": 3
+        },
+        {
+          "item": {
+            "weaponClass": "wp_gauntlet",
+            "templateId": "wep_wp_3d47b464",
+            "originName": "ｃ－飞拳",
+            "itemId": "wep_wp_3d47b464",
+            "name": "ｃ－飞拳",
+            "kind": "WP",
+            "effect": 240,
+            "stack": 5,
+            "maxStack": 5,
+            "flags": [
+              "i"
+            ]
+          },
+          "count": 3
+        },
+        {
+          "item": {
+            "weaponClass": "wd_mine",
+            "templateId": "wep_wd_cb365c1b",
+            "originName": "ｃ－火焰",
+            "itemId": "wep_wd_cb365c1b",
+            "name": "ｃ－火焰",
+            "kind": "WD",
+            "effect": 240,
+            "stack": 5,
+            "maxStack": 5,
+            "flags": [
+              "i",
+              "d"
+            ]
+          },
+          "count": 3
+        },
+        {
+          "item": {
+            "weaponClass": "wg_gas",
+            "templateId": "wep_wg_727622ae",
+            "originName": "ｃ－光线",
+            "itemId": "wep_wg_727622ae",
+            "name": "ｃ－光线",
+            "kind": "WG",
+            "effect": 240,
+            "stack": 5,
+            "maxStack": 5,
+            "flags": [
+              "i"
+            ]
+          },
+          "count": 3
+        },
+        {
+          "item": {
+            "weaponClass": "wf_default",
+            "templateId": "wep_wf_01a7400f",
+            "originName": "黑魔法-奇技",
+            "itemId": "wep_wf_01a7400f",
+            "name": "黑魔法-奇技",
+            "kind": "WF",
+            "effect": 240,
+            "stack": 5,
+            "maxStack": 5,
+            "flags": [
+              "i"
+            ]
+          },
+          "count": 3
+        },
+        {
+          "item": {
+            "weaponClass": "wg_gas",
+            "templateId": "wep_wg_378ac278",
+            "originName": "超级篝酱加农炮",
+            "itemId": "wep_wg_378ac278",
+            "name": "超级篝酱加农炮",
+            "kind": "WG",
+            "effect": 2400,
+            "stack": 200,
+            "maxStack": 200,
+            "flags": [
+              "i"
+            ]
+          },
+          "count": 1
+        }
+      ]
+    },
+    {
+      "poolId": "maploot.m33_daisy_hill.stage1.small_chest",
+      "scope": "exclusive",
+      "tags": [
+        "m33"
+      ],
+      "stage": 1,
+      "refreshMode": "restock",
+      "preserveOrder": true,
+      "entries": [
+        {
+          "item": {
+            "templateId": "trp_tn_2a0fedc0",
+            "originName": "对魔物用陷阱群",
+            "itemId": "trp_tn_2a0fedc0",
+            "name": "对魔物用陷阱群",
+            "kind": "TN",
+            "effect": 240,
+            "stack": 1,
+            "maxStack": 1
+          },
+          "count": 5
+        }
+      ]
+    },
+    {
+      "poolId": "maploot.m33_daisy_hill.stage2.large_chest",
+      "scope": "exclusive",
+      "tags": [
+        "m33"
+      ],
+      "stage": 2,
+      "refreshMode": "restock",
+      "preserveOrder": true,
+      "entries": [
+        {
+          "item": {
+            "weaponClass": "wg_gas",
+            "templateId": "wep_wg_c295ce85",
+            "originName": "究级篝酱加农炮",
+            "itemId": "wep_wg_c295ce85",
+            "name": "究级篝酱加农炮",
+            "kind": "WG",
+            "effect": 4800,
+            "stack": 200,
+            "maxStack": 200,
+            "flags": [
+              "i",
+              "r"
+            ]
+          },
+          "count": 1
+        }
+      ]
+    }
+  ],
   "itemSpawns": [
-    {
-      "areaStage": 0,
-      "count": 7,
-      "spawnTier": "ground",
-      "item": {
-        "templateId": "wep_wc_db22d327"
-      }
-    },
-    {
-      "areaStage": 0,
-      "count": 7,
-      "spawnTier": "ground",
-      "item": {
-        "templateId": "wep_wk_43dbb421"
-      }
-    },
-    {
-      "areaStage": 0,
-      "count": 7,
-      "spawnTier": "ground",
-      "item": {
-        "templateId": "wep_wk_e6083aa6"
-      }
-    },
-    {
-      "areaStage": 0,
-      "count": 7,
-      "spawnTier": "ground",
-      "item": {
-        "templateId": "wep_wp_49051d20"
-      }
-    },
-    {
-      "areaStage": 0,
-      "count": 10,
-      "spawnTier": "ground",
-      "item": {
-        "templateId": "wep_wd_5424e9f5"
-      }
-    },
-    {
-      "areaStage": 0,
-      "count": 7,
-      "spawnTier": "ground",
-      "item": {
-        "templateId": "wep_wg_9mm_97123cb5"
-      }
-    },
-    {
-      "areaStage": 0,
-      "count": 7,
-      "spawnTier": "ground",
-      "item": {
-        "templateId": "wep_wf_83a840fc"
-      }
-    },
-    {
-      "areaStage": 0,
-      "count": 10,
-      "spawnTier": "ground",
-      "item": {
-        "templateId": "arm_db_d1274e0e"
-      }
-    },
-    {
-      "areaStage": 0,
-      "count": 5,
-      "spawnTier": "ground",
-      "item": {
-        "templateId": "arm_dh_93280774"
-      }
-    },
-    {
-      "areaStage": 0,
-      "count": 5,
-      "spawnTier": "ground",
-      "item": {
-        "templateId": "arm_da_da8c0eb0"
-      }
-    },
-    {
-      "areaStage": 0,
-      "count": 5,
-      "spawnTier": "ground",
-      "item": {
-        "templateId": "arm_df_32cd7e0b"
-      }
-    },
-    {
-      "areaStage": 0,
-      "count": 5,
-      "spawnTier": "ground",
-      "item": {
-        "templateId": "acc_a_6825287a"
-      }
-    },
-    {
-      "areaStage": 0,
-      "count": 5,
-      "spawnTier": "ground",
-      "item": {
-        "templateId": "con_hb_d2fa6015"
-      }
-    },
-    {
-      "areaStage": 0,
-      "count": 5,
-      "spawnTier": "ground",
-      "item": {
-        "templateId": "con_pb_bef0e4b5"
-      }
-    },
-    {
-      "areaStage": 0,
-      "count": 20,
-      "spawnTier": "ground",
-      "item": {
-        "templateId": "con_hs_aefdb2a7"
-      }
-    },
-    {
-      "areaStage": 0,
-      "count": 20,
-      "spawnTier": "ground",
-      "item": {
-        "templateId": "con_hb_77256d9e"
-      }
-    },
-    {
-      "areaStage": 0,
-      "count": 7,
-      "spawnTier": "ground",
-      "item": {
-        "templateId": "con_hm_6a062396"
-      }
-    },
-    {
-      "areaStage": 0,
-      "count": 7,
-      "spawnTier": "ground",
-      "item": {
-        "templateId": "con_ht_e342e89d"
-      }
-    },
-    {
-      "areaStage": 1,
-      "count": 3,
-      "spawnTier": "ground",
-      "item": {
-        "templateId": "wep_wc_c100b10f"
-      }
-    },
-    {
-      "areaStage": 1,
-      "count": 3,
-      "spawnTier": "ground",
-      "item": {
-        "templateId": "wep_wk_2e800243"
-      }
-    },
-    {
-      "areaStage": 1,
-      "count": 3,
-      "spawnTier": "ground",
-      "item": {
-        "templateId": "wep_wp_3d47b464"
-      }
-    },
-    {
-      "areaStage": 1,
-      "count": 3,
-      "spawnTier": "ground",
-      "item": {
-        "templateId": "wep_wd_cb365c1b"
-      }
-    },
-    {
-      "areaStage": 1,
-      "count": 3,
-      "spawnTier": "ground",
-      "item": {
-        "templateId": "wep_wg_727622ae"
-      }
-    },
-    {
-      "areaStage": 1,
-      "count": 3,
-      "spawnTier": "ground",
-      "item": {
-        "templateId": "wep_wf_01a7400f"
-      }
-    },
-    {
-      "areaStage": 1,
-      "count": 5,
-      "spawnTier": "ground",
-      "item": {
-        "templateId": "trp_tn_2a0fedc0"
-      }
-    },
     {
       "areaStage": 1,
       "count": 5,
@@ -519,23 +801,6 @@
       "item": {
         "templateId": "trp_to_0f9a55db"
       }
-    },
-    {
-      "areaStage": 1,
-      "count": 1,
-      "spawnTier": "ground",
-      "item": {
-        "templateId": "wep_wg_378ac278"
-      }
-    },
-    {
-      "areaStage": 2,
-      "count": 1,
-      "spawnTier": "ground",
-      "item": {
-        "templateId": "wep_wg_c295ce85"
-      }
     }
-  ],
-  "npcSpawns": {}
+  ]
 }

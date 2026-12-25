@@ -69,6 +69,12 @@ type TemplatePoolEntry struct {
 	Weight     int    `json:"weight"`
 }
 
+// An optional name binds a slot to a specific NPC independently of catalog order.
+type NPCSpawnPoint struct {
+	Vec2
+	Name string `json:"name,omitempty"`
+}
+
 // MapTemplate is a completely self-contained independent MapPrefab stored at
 // server/data/map_templates/<templateId>.json. Runtime loading never falls back to another template.
 type MapTemplate struct {
@@ -104,6 +110,7 @@ type MapTemplate struct {
 	LootPools        []LootPoolDef            `json:"lootPools,omitempty"`
 	ItemSpawns       []MapItemSpawn           `json:"itemSpawns,omitempty"`
 	NPCSpawns        map[int]int              `json:"npcSpawns,omitempty"`
+	NPCSpawnPoints   map[int][]NPCSpawnPoint  `json:"npcSpawnPoints,omitempty"`
 }
 
 // HasFlag reports whether flag is present in the template's Flags slice.
@@ -188,6 +195,16 @@ func ValidateMapTemplate(t *MapTemplate) error {
 	for i, cp := range t.Spatial.ChestPoints {
 		if cp.X < -mapBoundEps || cp.Y < -mapBoundEps || cp.X > 90+mapBoundEps || cp.Y > 90+mapBoundEps {
 			return fmt.Errorf("map template %q chestPoint[%d] out of [0,90] bounds: (%v,%v)", tid, i, cp.X, cp.Y)
+		}
+	}
+	for typeID, points := range t.NPCSpawnPoints {
+		if typeID <= 0 || len(points) > t.NPCSpawns[typeID] {
+			return fmt.Errorf("map template %q npcSpawnPoints[%d] inconsistent with npcSpawns", tid, typeID)
+		}
+		for i, pt := range points {
+			if !(pt.X >= 0 && pt.X < t.Spatial.Width && pt.Y >= 0 && pt.Y < t.Spatial.Height) {
+				return fmt.Errorf("map template %q npcSpawnPoints[%d][%d] out of bounds: (%v,%v)", tid, typeID, i, pt.X, pt.Y)
+			}
 		}
 	}
 	for _, d := range t.Devices {
@@ -400,11 +417,39 @@ type writableMapTemplate struct {
 	LootPools        []LootPoolDef            `json:"lootPools,omitempty"`
 	ItemSpawns       []writableMapItemSpawn   `json:"itemSpawns,omitempty"`
 	NPCSpawns        map[int]int              `json:"npcSpawns,omitempty"`
+	NPCSpawnPoints   map[int][]NPCSpawnPoint  `json:"npcSpawnPoints,omitempty"`
+}
+
+// NPC definitions are loaded after templates, so bind named slots separately.
+func validateSpawnNames(gd *GameData, t *MapTemplate) error {
+	for typeID, points := range t.NPCSpawnPoints {
+		for _, p := range points {
+			if p.Name == "" {
+				continue
+			}
+			matches := 0
+			if gd != nil {
+				for i := range gd.NPCs.NPCs {
+					d := &gd.NPCs.NPCs[i]
+					if d.TypeID == typeID && d.Name == p.Name {
+						matches++
+					}
+				}
+			}
+			if matches != 1 {
+				return fmt.Errorf("map template %q npcSpawnPoints[%d] name %q matches %d NPCs", t.TemplateID, typeID, p.Name, matches)
+			}
+		}
+	}
+	return nil
 }
 
 // SaveMapTemplate persists an independent MapTemplate JSON file while keeping item catalog references compact.
 func SaveMapTemplate(dataDir string, gd *GameData, t *MapTemplate) error {
 	if err := ValidateMapTemplate(t); err != nil {
+		return err
+	}
+	if err := validateSpawnNames(gd, t); err != nil {
 		return err
 	}
 	out := writableMapTemplate{
@@ -437,6 +482,7 @@ func SaveMapTemplate(dataDir string, gd *GameData, t *MapTemplate) error {
 		Containers:       t.Containers,
 		LootPools:        t.LootPools,
 		NPCSpawns:        t.NPCSpawns,
+		NPCSpawnPoints:   t.NPCSpawnPoints,
 	}
 	if len(t.ItemSpawns) > 0 {
 		out.ItemSpawns = make([]writableMapItemSpawn, len(t.ItemSpawns))

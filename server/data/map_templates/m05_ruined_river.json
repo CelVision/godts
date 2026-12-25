@@ -319,7 +319,7 @@
     {
       "areaStage": 99,
       "count": 5,
-      "spawnTier": "ground",
+      "spawnTier": "small_chest",
       "item": {
         "templateId": "amm_gb_827ba73e"
       }
@@ -327,7 +327,7 @@
     {
       "areaStage": 0,
       "count": 5,
-      "spawnTier": "ground",
+      "spawnTier": "small_chest",
       "item": {
         "templateId": "amm_gb_827ba73e"
       }
@@ -335,7 +335,7 @@
     {
       "areaStage": 0,
       "count": 5,
-      "spawnTier": "ground",
+      "spawnTier": "small_chest",
       "item": {
         "templateId": "itm_be_129d8df9"
       }
@@ -343,7 +343,7 @@
     {
       "areaStage": 0,
       "count": 5,
-      "spawnTier": "ground",
+      "spawnTier": "small_chest",
       "item": {
         "templateId": "itm_br_2760067e"
       }
@@ -351,7 +351,7 @@
     {
       "areaStage": 0,
       "count": 2,
-      "spawnTier": "ground",
+      "spawnTier": "large_chest",
       "item": {
         "templateId": "wep_wg_5952a663"
       }
@@ -359,7 +359,7 @@
     {
       "areaStage": 0,
       "count": 2,
-      "spawnTier": "ground",
+      "spawnTier": "large_chest",
       "item": {
         "templateId": "wep_wc_a58db068"
       }
@@ -367,7 +367,7 @@
     {
       "areaStage": 0,
       "count": 5,
-      "spawnTier": "ground",
+      "spawnTier": "small_chest",
       "item": {
         "templateId": "arm_dh_69df6724"
       }
@@ -375,7 +375,7 @@
     {
       "areaStage": 0,
       "count": 3,
-      "spawnTier": "ground",
+      "spawnTier": "small_chest",
       "item": {
         "templateId": "wep_wp_22454fad"
       }
@@ -383,7 +383,7 @@
     {
       "areaStage": 0,
       "count": 3,
-      "spawnTier": "ground",
+      "spawnTier": "small_chest",
       "item": {
         "templateId": "acc_a_f2a25934"
       }
@@ -391,7 +391,7 @@
     {
       "areaStage": 0,
       "count": 5,
-      "spawnTier": "ground",
+      "spawnTier": "small_chest",
       "item": {
         "templateId": "con_hh_364ad58e"
       }
@@ -399,7 +399,7 @@
     {
       "areaStage": 99,
       "count": 3,
-      "spawnTier": "ground",
+      "spawnTier": "small_chest",
       "item": {
         "templateId": "con_ph_0d5efcd8"
       }

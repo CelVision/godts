@@ -1,6 +1,7 @@
 import { Assets, Container, Graphics, Sprite, Text, TextStyle, type Texture } from 'pixi.js';
 import { getWeaponSpriteMeta, resolveItemIconKey, type SpriteRegistry } from '../assets';
 import type { GroundItemView, WorldSnapshot } from '../types';
+import { chestPrompt, chestTargetId } from '../nearbyChests';
 import { CONTAINER_ASSET_MAP } from './containerAssetMap';
 import { SpritePool, TextPool, setTextIfChanged, setTintIfChanged, type PoolStats } from './objectPool';
 import { resolvePrefabTexture, type PrefabRegistry } from './prefabRegistry';
@@ -88,10 +89,10 @@ export class PropDevicePass {
       propLabelLayer,
       new TextStyle({
         fontFamily: 'Microsoft YaHei, Tahoma, sans-serif',
-        fontSize: 11,
+        fontSize: 10,
         fontWeight: 'bold',
         fill: 0xffffff,
-        stroke: { color: 0x020617, width: 3 },
+        stroke: { color: 0x020617, width: 2 },
       }),
       () => this.dpr,
       64,
@@ -150,7 +151,7 @@ export class PropDevicePass {
   ): void {
     activeScratch.clear();
     this.propGroundGfx.clear();
-    const nearId = snap.nearChestId ?? 0;
+    const nearId = chestTargetId(snap);
     const chests = snap.chests ?? [];
 
     for (let i = 0; i < chests.length; i++) {
@@ -174,8 +175,6 @@ export class PropDevicePass {
       const size = realContainerTex
         ? Math.max(1.5, colSpan || (isLarge ? 2.1 : 1.75)) * ppm
         : (chestPart?.scale ?? (isLarge ? 1.75 : 1.2)) * ppm;
-      const label = ch.label || (isLarge ? '稀有宝箱' : '补给箱');
-      const verb = ch.verb || '开启';
 
       let entry = this.chestEntries.get(ch.id);
       if (!entry) {
@@ -241,48 +240,11 @@ export class PropDevicePass {
         this.propGroundGfx.circle(sx, sy, boxR + 2).stroke({ color: 0x98fb98, width: 1.4, alpha: 0.65 });
       }
 
-      entry.badge.position.set(sx, sy - (furniture ? ch.colliderH! * ppm * 0.5 + 9 : size * 0.56 + 2));
-      if (depleted) {
-        entry.badge.visible = false;
-      } else if (progress > 0 && !ch.opened) {
-        entry.badge.visible = true;
-        setTextIfChanged(entry.badge, `${verb}${label} ${Math.round(progress * 100)}%`);
-        setTintIfChanged(entry.badge, 0xfef08a);
-      } else if (isDormant) {
-        if (isNear) {
-          entry.badge.visible = true;
-          setTextIfChanged(entry.badge, `[封锁] ${label} · ${ch.unlockStage ?? 1}禁解锁`);
-          setTintIfChanged(entry.badge, 0x94a3b8);
-        } else {
-          entry.badge.visible = false;
-        }
-      } else if (isNear) {
-        entry.badge.visible = true;
-        if (ch.opened) {
-          setTextIfChanged(entry.badge, `[F] ${label} (${cnt})`);
-          setTintIfChanged(entry.badge, 0x98fb98);
-        } else if (isLocked) {
-          setTextIfChanged(entry.badge, `[F] 需「${ch.unlockKey || '钥匙'}」${verb}${label}`);
-          setTintIfChanged(entry.badge, 0xfca5a5);
-        } else {
-          const hint = ch.interactScript === 'channel_noisy' && (ch.searchSec ?? 0) > 0
-            ? ` (${(ch.searchSec ?? 0).toFixed(1)}s)`
-            : (ch.spCost ?? 0) > 0
-              ? ` (-${ch.spCost}体)`
-              : '';
-          setTextIfChanged(entry.badge, `[F] ${verb}${label}${hint}`);
-          setTintIfChanged(entry.badge, isLarge ? 0xfef08a : 0x67e8f9);
-        }
-      } else if (ch.opened && cnt > 0) {
-        entry.badge.visible = true;
-        setTextIfChanged(entry.badge, `${label}(${cnt})`);
-        setTintIfChanged(entry.badge, 0x98fb98);
-      } else if (isLarge || (ch.containerId && ch.containerId !== 'chest_supply' && ch.containerId !== 'cardboard_box' && ch.containerId !== 'trash_can')) {
-        entry.badge.visible = true;
-        setTextIfChanged(entry.badge, ch.label || '稀有箱');
-        setTintIfChanged(entry.badge, isLocked ? 0xfca5a5 : 0xfbbf24);
-      } else {
-        entry.badge.visible = false;
+      entry.badge.visible = isNear && !ch.opened;
+      if (entry.badge.visible) {
+        entry.badge.position.set(sx, sy - (furniture ? ch.colliderH! * ppm * 0.5 + 9 : size * 0.56 + 2));
+        setTextIfChanged(entry.badge, chestPrompt(ch));
+        setTintIfChanged(entry.badge, isDormant ? 0x94a3b8 : isLocked ? 0xfca5a5 : isLarge ? 0xfef08a : 0x67e8f9);
       }
     }
 

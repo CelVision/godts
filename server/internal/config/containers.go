@@ -104,6 +104,7 @@ type LootPoolDef struct {
 	Stage           int             `json:"stage"`
 	RefreshMode     string          `json:"refreshMode,omitempty"` // "initial" | "restock" | "unlock_on_stage"
 	MaxPerContainer int             `json:"maxPerContainer,omitempty"`
+	PreserveOrder   bool            `json:"preserveOrder,omitempty"`
 	Entries         []LootPoolEntry `json:"entries"`
 }
 

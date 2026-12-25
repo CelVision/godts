@@ -60,6 +60,16 @@ func TestValidateAndExpandRoomShell(t *testing.T) {
 		t.Fatalf("expected rotated interiorZone to become polygon, got %+v", exp90.InteriorZone)
 	}
 
+	// Diagonal door leaves keep their four-point collision outline instead of
+	// degrading to the rotated AABB.
+	exp45 := ExpandRoomFrame(sh, RoomFramePlacement{ID: "rf3", ShellID: sh.ShellID, X: 20, Y: 30, RotDeg: 45})
+	if len(exp45.DoorSlots[0].Points) != 4 {
+		t.Fatalf("expected diagonal door to retain a 4-point outline, got %+v", exp45.DoorSlots[0])
+	}
+	if exp45.DoorSlots[0].W < 2.7 || exp45.DoorSlots[0].H < 2.7 {
+		t.Fatalf("expected diagonal door bounds to be rotated AABB, got %+v", exp45.DoorSlots[0])
+	}
+
 	// Reject unknown semantic tag and invalid shellId.
 	bad := sh
 	bad.Tags = []string{"bogus_tag"}

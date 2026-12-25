@@ -24,36 +24,31 @@
       "id": "bld_nw_bunker",
       "buildingId": "bld.m21.nw_bunker",
       "x": 6.5,
-      "y": 5.5,
-      "rotDeg": 0
+      "y": 5.5
     },
     {
       "id": "bld_north_barracks",
       "buildingId": "bld.m21.north_barracks_v2",
-      "x": 29.0,
-      "y": 4.2,
-      "rotDeg": 0
+      "x": 29,
+      "y": 4.2
     },
     {
       "id": "bld_ne_hangar",
       "buildingId": "bld.m21.ne_hangar_v2",
       "x": 64.5,
-      "y": 4.8,
-      "rotDeg": 0
+      "y": 4.8
     },
     {
       "id": "bld_e_ops",
       "buildingId": "bld.m21.e_ops",
-      "x": 71.0,
-      "y": 33.5,
-      "rotDeg": 0
+      "x": 71,
+      "y": 33.5
     },
     {
       "id": "bld_sw_dorm",
       "buildingId": "bld.m21.sw_dorm_v2",
       "x": 4.8,
-      "y": 60.5,
-      "rotDeg": 0
+      "y": 60.5
     },
     {
       "id": "bld_se_bay",
@@ -73,14 +68,14 @@
     {
       "id": "tarmac_1",
       "atomId": "tile.m21.tarmac_decal",
-      "x": 21.0,
-      "y": 50.0
+      "x": 21,
+      "y": 50
     },
     {
       "id": "tarmac_2",
       "atomId": "tile.m21.tarmac_decal",
-      "x": 66.0,
-      "y": 52.0,
+      "x": 66,
+      "y": 52,
       "rotDeg": 45
     },
     {
@@ -142,7 +137,7 @@
     {
       "id": "ne_v1",
       "atomId": "prop.m21.valkyrie_dec",
-      "x": 79.0,
+      "x": 79,
       "y": 15.5,
       "rotDeg": 45
     },
@@ -150,8 +145,7 @@
       "id": "se_v1",
       "atomId": "prop.m21.valkyrie_dec",
       "x": 67.5,
-      "y": 71.0,
-      "rotDeg": 0
+      "y": 71
     },
     {
       "id": "se_v2",
@@ -169,7 +163,7 @@
     {
       "id": "sw_tbl",
       "atomId": "prop.m21.bunk_table",
-      "x": 12.0,
+      "x": 12,
       "y": 69.2
     },
     {
@@ -182,7 +176,7 @@
     {
       "id": "s_bunker",
       "atomId": "prop.m21.s_bunker",
-      "x": 45.0,
+      "x": 45,
       "y": 73.5
     },
     {
@@ -220,20 +214,20 @@
     {
       "id": "br_n",
       "atomId": "prop.m21.barrier",
-      "x": 45.0,
+      "x": 45,
       "y": 23.6
     },
     {
       "id": "br_s",
       "atomId": "prop.m21.barrier",
-      "x": 45.0,
+      "x": 45,
       "y": 61.2
     },
     {
       "id": "br_w",
       "atomId": "prop.m21.barrier",
       "x": 26.2,
-      "y": 47.0,
+      "y": 47,
       "rotDeg": 90
     },
     {
@@ -246,35 +240,35 @@
     {
       "id": "br_nw",
       "atomId": "prop.m21.barrier",
-      "x": 32.0,
-      "y": 29.0,
+      "x": 32,
+      "y": 29,
       "rotDeg": -45
     },
     {
       "id": "br_ne",
       "atomId": "prop.m21.barrier",
-      "x": 58.0,
-      "y": 29.0,
+      "x": 58,
+      "y": 29,
       "rotDeg": 45
     },
     {
       "id": "br_sw",
       "atomId": "prop.m21.barrier",
-      "x": 32.0,
+      "x": 32,
       "y": 55.6,
       "rotDeg": 45
     },
     {
       "id": "br_se",
       "atomId": "prop.m21.barrier",
-      "x": 58.0,
+      "x": 58,
       "y": 55.6,
       "rotDeg": -45
     },
     {
       "id": "br_nw_out",
       "atomId": "prop.m21.barrier",
-      "x": 24.0,
+      "x": 24,
       "y": 14.5,
       "rotDeg": 45
     },
@@ -282,7 +276,7 @@
       "id": "br_ne_out",
       "atomId": "prop.m21.barrier",
       "x": 60.5,
-      "y": 16.0,
+      "y": 16,
       "rotDeg": -45
     },
     {
@@ -303,15 +297,13 @@
       "id": "cc_w2",
       "atomId": "prop.m21.cargo_blue",
       "x": 11.5,
-      "y": 51.5,
-      "rotDeg": 0
+      "y": 51.5
     },
     {
       "id": "cc_e2",
       "atomId": "prop.m21.cargo_red",
       "x": 76.5,
-      "y": 53.5,
-      "rotDeg": 0
+      "y": 53.5
     },
     {
       "id": "cc_n_gap",
@@ -331,8 +323,7 @@
       "id": "wp_eops",
       "atomId": "prop.m21.weapon_pod_dec",
       "x": 68.5,
-      "y": 28.0,
-      "rotDeg": 0
+      "y": 28
     },
     {
       "id": "wp_wlane",
@@ -345,29 +336,25 @@
       "id": "wp_sb_e",
       "atomId": "prop.m21.weapon_pod_dec",
       "x": 55.2,
-      "y": 70.5,
-      "rotDeg": 0
+      "y": 70.5
     },
     {
       "id": "wp_sb_w",
       "atomId": "prop.m21.weapon_pod_dec",
-      "x": 34.0,
-      "y": 64.5,
-      "rotDeg": 0
+      "x": 34,
+      "y": 64.5
     },
     {
       "id": "br_nw_w",
       "atomId": "prop.m21.barrier",
       "x": 14.5,
-      "y": 22.8,
-      "rotDeg": 0
+      "y": 22.8
     },
     {
       "id": "br_s_ext",
       "atomId": "prop.m21.barrier",
-      "x": 45.0,
-      "y": 84.2,
-      "rotDeg": 0
+      "x": 45,
+      "y": 84.2
     },
     {
       "id": "hg_1",
@@ -379,14 +366,14 @@
       "id": "hg_2",
       "atomId": "prop.m21.hedge",
       "x": 60.5,
-      "y": 26.0,
+      "y": 26,
       "rotDeg": 45
     },
     {
       "id": "hg_3",
       "atomId": "prop.m21.hedge",
       "x": 22.8,
-      "y": 52.0,
+      "y": 52,
       "rotDeg": -45
     },
     {
@@ -431,7 +418,7 @@
     {
       "id": "tr_4",
       "atomId": "prop.m21.tree_v2",
-      "x": 85.0,
+      "x": 85,
       "y": 51.5,
       "rotDeg": 45
     },
@@ -481,8 +468,7 @@
       "id": "bay_pad_1",
       "atomId": "tile.m21.bay_pad",
       "x": 67.5,
-      "y": 71,
-      "rotDeg": 0
+      "y": 71
     },
     {
       "id": "bay_pad_2",
@@ -525,15 +511,15 @@
     ],
     "chestPoints": [
       {
-        "x": 13.0,
+        "x": 13,
         "y": 11.5
       },
       {
-        "x": 23.0,
+        "x": 23,
         "y": 68.5
       },
       {
-        "x": 72.0,
+        "x": 72,
         "y": 73.5
       },
       {
@@ -545,7 +531,7 @@
         "y": 68.5
       },
       {
-        "x": 34.0,
+        "x": 34,
         "y": 7.4
       },
       {
@@ -557,7 +543,7 @@
         "y": 9.5
       },
       {
-        "x": 77.0,
+        "x": 77,
         "y": 41.5
       },
       {
@@ -577,17 +563,14 @@
         "y": 21.5
       },
       {
-        "x": 36.0,
-        "y": 54.0
+        "x": 36,
+        "y": 54
       },
       {
-        "x": 54.0,
-        "y": 54.0
+        "x": 54,
+        "y": 54
       }
-    ],
-    "obstacles": [],
-    "bushes": [],
-    "scenery": []
+    ]
   },
   "devices": [
     {
@@ -598,7 +581,7 @@
       "y": 30.8,
       "w": 2.4,
       "h": 2.4,
-      "interactRadiusM": 2.0
+      "interactRadiusM": 2
     },
     {
       "id": "m21_turret_2",
@@ -608,7 +591,7 @@
       "y": 30.8,
       "w": 2.4,
       "h": 2.4,
-      "interactRadiusM": 2.0
+      "interactRadiusM": 2
     },
     {
       "id": "m21_turret_3",
@@ -618,7 +601,7 @@
       "y": 51.8,
       "w": 2.4,
       "h": 2.4,
-      "interactRadiusM": 2.0
+      "interactRadiusM": 2
     },
     {
       "id": "m21_turret_4",
@@ -628,14 +611,14 @@
       "y": 51.8,
       "w": 2.4,
       "h": 2.4,
-      "interactRadiusM": 2.0
+      "interactRadiusM": 2
     }
   ],
   "containers": [
     {
       "instanceId": "m21_hatch_1",
       "containerId": "m21_underground_hatch_vault",
-      "x": 13.0,
+      "x": 13,
       "y": 11.5,
       "capacityOverride": 4,
       "unlockStage": 1
@@ -643,7 +626,7 @@
     {
       "instanceId": "m21_hatch_2",
       "containerId": "m21_underground_hatch_vault",
-      "x": 23.0,
+      "x": 23,
       "y": 68.5,
       "capacityOverride": 4,
       "unlockStage": 1
@@ -651,7 +634,7 @@
     {
       "instanceId": "m21_hatch_3",
       "containerId": "m21_underground_hatch_vault",
-      "x": 72.0,
+      "x": 72,
       "y": 73.5,
       "capacityOverride": 4,
       "unlockStage": 1
@@ -675,7 +658,7 @@
     {
       "instanceId": "m21_ward_1",
       "containerId": "m21_pilot_wardrobe",
-      "x": 34.0,
+      "x": 34,
       "y": 7.4,
       "capacityOverride": 6
     },
@@ -696,7 +679,7 @@
     {
       "instanceId": "m21_pod_2",
       "containerId": "m21_angel_weapon_pod",
-      "x": 77.0,
+      "x": 77,
       "y": 41.5,
       "capacityOverride": 6
     },
@@ -731,317 +714,767 @@
     {
       "instanceId": "m21_ammo_3",
       "containerId": "m21_ammo_pallet",
-      "x": 36.0,
-      "y": 54.0,
+      "x": 36,
+      "y": 54,
       "capacityOverride": 4
     },
     {
       "instanceId": "m21_ammo_4",
       "containerId": "m21_ammo_pallet",
-      "x": 54.0,
-      "y": 54.0,
+      "x": 54,
+      "y": 54,
       "capacityOverride": 4
     }
   ],
+  "lootPools": [
+    {
+      "poolId": "maploot.m21_st_gradius.stage0.large_chest",
+      "scope": "exclusive",
+      "tags": [
+        "m21"
+      ],
+      "stage": 0,
+      "refreshMode": "initial",
+      "preserveOrder": true,
+      "entries": [
+        {
+          "item": {
+            "templateId": "arm_db_bc159e67",
+            "originName": "『传说中的飞行员服』",
+            "itemId": "arm_db_bc159e67",
+            "name": "『传说中的飞行员服』",
+            "kind": "DB",
+            "effect": 50,
+            "stack": 20,
+            "maxStack": 20,
+            "flags": [
+              "Z",
+              "A"
+            ]
+          },
+          "count": 2
+        },
+        {
+          "item": {
+            "templateId": "arm_db_1a8afcd8",
+            "originName": "『传说中的公主服』",
+            "itemId": "arm_db_1a8afcd8",
+            "name": "『传说中的公主服』",
+            "kind": "DB",
+            "effect": 50,
+            "stack": 20,
+            "maxStack": 20,
+            "flags": [
+              "z",
+              "a"
+            ]
+          },
+          "count": 2
+        },
+        {
+          "item": {
+            "templateId": "arm_db_feee55b6",
+            "originName": "『天使队』制服",
+            "itemId": "arm_db_feee55b6",
+            "name": "『天使队』制服",
+            "kind": "DB",
+            "effect": 120,
+            "stack": 60,
+            "maxStack": 60,
+            "flags": [
+              "G"
+            ]
+          },
+          "count": 5
+        }
+      ]
+    },
+    {
+      "poolId": "maploot.m21_st_gradius.stage0.small_chest",
+      "scope": "exclusive",
+      "tags": [
+        "m21"
+      ],
+      "stage": 0,
+      "refreshMode": "initial",
+      "preserveOrder": true,
+      "entries": [
+        {
+          "item": {
+            "templateId": "amm_gb_827ba73e",
+            "originName": "手枪子弹",
+            "itemId": "amm_gb_827ba73e",
+            "name": "手枪子弹",
+            "kind": "GB",
+            "effect": 1,
+            "stack": 10,
+            "maxStack": 12
+          },
+          "count": 1
+        },
+        {
+          "item": {
+            "templateId": "amm_gbr_36eadc73",
+            "originName": "机枪子弹",
+            "itemId": "amm_gbr_36eadc73",
+            "name": "机枪子弹",
+            "kind": "GBr",
+            "effect": 1,
+            "stack": 20,
+            "maxStack": 20
+          },
+          "count": 1
+        },
+        {
+          "item": {
+            "templateId": "amm_gbe_552b3a42",
+            "originName": "枪械电池",
+            "itemId": "amm_gbe_552b3a42",
+            "name": "枪械电池",
+            "kind": "GBe",
+            "effect": 1,
+            "stack": 10,
+            "maxStack": 10
+          },
+          "count": 1
+        },
+        {
+          "item": {
+            "weaponClass": "wg_semi",
+            "templateId": "wep_wg_3f86a1a1",
+            "originName": "老式火枪",
+            "itemId": "wep_wg_3f86a1a1",
+            "name": "老式火枪",
+            "kind": "WG",
+            "effect": 40,
+            "stack": 6,
+            "maxStack": 6,
+            "flags": [
+              "o"
+            ]
+          },
+          "count": 5
+        },
+        {
+          "item": {
+            "weaponClass": "wg_semi",
+            "templateId": "wep_wg_60mm_466fd452",
+            "originName": "『60mm火神炮』",
+            "itemId": "wep_wg_60mm_466fd452",
+            "name": "『60mm火神炮』",
+            "kind": "WG",
+            "effect": 34,
+            "stack": 128,
+            "maxStack": 128
+          },
+          "count": 5
+        },
+        {
+          "item": {
+            "weaponClass": "wg_semi",
+            "templateId": "wep_wg_120mm_d115534b",
+            "originName": "『120mm火神炮』",
+            "itemId": "wep_wg_120mm_d115534b",
+            "name": "『120mm火神炮』",
+            "kind": "WG",
+            "effect": 68,
+            "stack": 128,
+            "maxStack": 128
+          },
+          "count": 4
+        },
+        {
+          "item": {
+            "weaponClass": "wg_laser",
+            "templateId": "wep_wg_5a08821e",
+            "originName": "『环形激光』",
+            "itemId": "wep_wg_5a08821e",
+            "name": "『环形激光』",
+            "kind": "WG",
+            "effect": 88,
+            "stack": 64,
+            "maxStack": 64,
+            "flags": [
+              "u",
+              "o"
+            ]
+          },
+          "count": 3
+        },
+        {
+          "item": {
+            "weaponClass": "wg_burst",
+            "templateId": "wep_wg_17e95283",
+            "originName": "『高性能子机』",
+            "itemId": "wep_wg_17e95283",
+            "name": "『高性能子机』",
+            "kind": "WG",
+            "effect": 77,
+            "stack": 96,
+            "maxStack": 96,
+            "flags": [
+              "r"
+            ]
+          },
+          "count": 3
+        },
+        {
+          "item": {
+            "weaponClass": "wg_cannon",
+            "templateId": "wep_wg_e3f91042",
+            "originName": "『单发榴弹炮』",
+            "itemId": "wep_wg_e3f91042",
+            "name": "『单发榴弹炮』",
+            "kind": "WG",
+            "effect": 60,
+            "stack": 72,
+            "maxStack": 72,
+            "flags": [
+              "c",
+              "d",
+              "o"
+            ]
+          },
+          "count": 3
+        },
+        {
+          "item": {
+            "weaponClass": "wg_laser",
+            "templateId": "wep_wg_857f959a",
+            "originName": "『黑洞激光』",
+            "itemId": "wep_wg_857f959a",
+            "name": "『黑洞激光』",
+            "kind": "WG",
+            "effect": 96,
+            "stack": 72,
+            "maxStack": 72,
+            "flags": [
+              "N",
+              "o"
+            ]
+          },
+          "count": 3
+        },
+        {
+          "item": {
+            "weaponClass": "wg_cannon",
+            "templateId": "wep_wg_efb469a8",
+            "originName": "『单向火箭炮』",
+            "itemId": "wep_wg_efb469a8",
+            "name": "『单向火箭炮』",
+            "kind": "WG",
+            "effect": 90,
+            "stack": 72,
+            "maxStack": 72,
+            "flags": [
+              "d",
+              "o"
+            ]
+          },
+          "count": 3
+        },
+        {
+          "item": {
+            "weaponClass": "wg_laser",
+            "templateId": "wep_wg_73149391",
+            "originName": "『贯穿激光』",
+            "itemId": "wep_wg_73149391",
+            "name": "『贯穿激光』",
+            "kind": "WG",
+            "effect": 64,
+            "stack": 48,
+            "maxStack": 48,
+            "flags": [
+              "n",
+              "e"
+            ]
+          },
+          "count": 3
+        },
+        {
+          "item": {
+            "weaponClass": "wg_laser",
+            "templateId": "wep_wg_a9df853d",
+            "originName": "『连射激光』",
+            "itemId": "wep_wg_a9df853d",
+            "name": "『连射激光』",
+            "kind": "WG",
+            "effect": 72,
+            "stack": 72,
+            "maxStack": 72,
+            "flags": [
+              "r"
+            ]
+          },
+          "count": 3
+        },
+        {
+          "item": {
+            "weaponClass": "wg_laser",
+            "templateId": "wep_wg_56e72a78",
+            "originName": "『精神震荡弹』",
+            "itemId": "wep_wg_56e72a78",
+            "name": "『精神震荡弹』",
+            "kind": "WG",
+            "effect": 64,
+            "stack": 48,
+            "maxStack": 48,
+            "flags": [
+              "e"
+            ]
+          },
+          "count": 3
+        },
+        {
+          "item": {
+            "weaponClass": "wg_laser",
+            "templateId": "wep_wg_e9e9d05f",
+            "originName": "『音波装备』",
+            "itemId": "wep_wg_e9e9d05f",
+            "name": "『音波装备』",
+            "kind": "WG",
+            "effect": 64,
+            "stack": 48,
+            "maxStack": 48,
+            "flags": [
+              "w"
+            ]
+          },
+          "count": 3
+        },
+        {
+          "item": {
+            "templateId": "amm_gbh_b48c3f8f",
+            "originName": "重装子弹",
+            "itemId": "amm_gbh_b48c3f8f",
+            "name": "重装子弹",
+            "kind": "GBh",
+            "effect": 1,
+            "stack": 5,
+            "maxStack": 5
+          },
+          "count": 15
+        },
+        {
+          "item": {
+            "weaponClass": "wg_cannon",
+            "templateId": "wep_wg_55d6c50d",
+            "originName": "『热源制导导弹』",
+            "itemId": "wep_wg_55d6c50d",
+            "name": "『热源制导导弹』",
+            "kind": "WG",
+            "effect": 64,
+            "stack": 128,
+            "maxStack": 128,
+            "flags": [
+              "c",
+              "o"
+            ]
+          },
+          "count": 3
+        },
+        {
+          "item": {
+            "weaponClass": "wp_whip",
+            "templateId": "wep_wp_4e97818d",
+            "originName": "『心灵激光鞭』",
+            "itemId": "wep_wp_4e97818d",
+            "name": "『心灵激光鞭』",
+            "kind": "WP",
+            "effect": 70,
+            "stack": 128,
+            "maxStack": 128,
+            "flags": [
+              "u"
+            ]
+          },
+          "count": 3
+        },
+        {
+          "item": {
+            "weaponClass": "wk_blade",
+            "templateId": "wep_wk_0152be46",
+            "originName": "『风魔激光刃』",
+            "itemId": "wep_wk_0152be46",
+            "name": "『风魔激光刃』",
+            "kind": "WK",
+            "effect": 70,
+            "stack": 128,
+            "maxStack": 128,
+            "flags": [
+              "u"
+            ]
+          },
+          "count": 5
+        },
+        {
+          "item": {
+            "templateId": "itm_x_59eaf2a2",
+            "originName": "非法枪械部件",
+            "itemId": "itm_x_59eaf2a2",
+            "name": "非法枪械部件",
+            "kind": "X",
+            "effect": 1,
+            "stack": 1,
+            "maxStack": 1
+          },
+          "count": 3
+        },
+        {
+          "item": {
+            "templateId": "itm_x_bb7b2b1a",
+            "originName": "手机",
+            "itemId": "itm_x_bb7b2b1a",
+            "name": "手机",
+            "kind": "X",
+            "effect": 1,
+            "stack": 1,
+            "maxStack": 1
+          },
+          "count": 3
+        },
+        {
+          "item": {
+            "templateId": "itm_x_78e34f26",
+            "originName": "笔记本电脑",
+            "itemId": "itm_x_78e34f26",
+            "name": "笔记本电脑",
+            "kind": "X",
+            "effect": 1,
+            "stack": 1,
+            "maxStack": 1
+          },
+          "count": 3
+        }
+      ]
+    },
+    {
+      "poolId": "maploot.m21_st_gradius.stage1.large_chest",
+      "scope": "exclusive",
+      "tags": [
+        "m21"
+      ],
+      "stage": 1,
+      "refreshMode": "restock",
+      "preserveOrder": true,
+      "entries": [
+        {
+          "item": {
+            "weaponClass": "wg_semi",
+            "templateId": "wep_wg_f0092ff2",
+            "originName": "老式火枪",
+            "itemId": "wep_wg_f0092ff2",
+            "name": "老式火枪",
+            "kind": "WG",
+            "effect": 50,
+            "stack": 6,
+            "maxStack": 6,
+            "flags": [
+              "o"
+            ]
+          },
+          "count": 2
+        },
+        {
+          "item": {
+            "weaponClass": "wg_laser",
+            "templateId": "wep_wg_77c038f6",
+            "originName": "『高性能环形激光』",
+            "itemId": "wep_wg_77c038f6",
+            "name": "『高性能环形激光』",
+            "kind": "WG",
+            "effect": 300,
+            "stack": 64,
+            "maxStack": 64,
+            "flags": [
+              "u",
+              "o"
+            ]
+          },
+          "count": 4
+        },
+        {
+          "item": {
+            "weaponClass": "wg_laser",
+            "templateId": "wep_wg_a13e6161",
+            "originName": "『高性能黑洞激光』",
+            "itemId": "wep_wg_a13e6161",
+            "name": "『高性能黑洞激光』",
+            "kind": "WG",
+            "effect": 300,
+            "stack": 64,
+            "maxStack": 64,
+            "flags": [
+              "N",
+              "o"
+            ]
+          },
+          "count": 4
+        },
+        {
+          "item": {
+            "weaponClass": "wg_laser",
+            "templateId": "wep_wg_3e0e2575",
+            "originName": "『高性能双重激光』",
+            "itemId": "wep_wg_3e0e2575",
+            "name": "『高性能双重激光』",
+            "kind": "WG",
+            "effect": 450,
+            "stack": 64,
+            "maxStack": 64,
+            "flags": [
+              "u",
+              "N",
+              "o"
+            ]
+          },
+          "count": 2
+        },
+        {
+          "item": {
+            "weaponClass": "wc_lob",
+            "templateId": "wep_wc_46f0a4ce",
+            "originName": "『心灵圣水』",
+            "itemId": "wep_wc_46f0a4ce",
+            "name": "『心灵圣水』",
+            "kind": "WC",
+            "effect": 573,
+            "stack": 66,
+            "maxStack": 66,
+            "flags": [
+              "u"
+            ]
+          },
+          "count": 3
+        },
+        {
+          "item": {
+            "weaponClass": "wk_sword",
+            "templateId": "wep_wk_b508b3fa",
+            "originName": "『风魔手中剑』",
+            "itemId": "wep_wk_b508b3fa",
+            "name": "『风魔手中剑』",
+            "kind": "WK",
+            "effect": 573,
+            "stack": 66,
+            "maxStack": 66,
+            "flags": [
+              "u"
+            ]
+          },
+          "count": 3
+        },
+        {
+          "item": {
+            "weaponClass": "wg_laser",
+            "templateId": "wep_wg_8f2040c2",
+            "originName": "『奥丁巨核装备』",
+            "itemId": "wep_wg_8f2040c2",
+            "name": "『奥丁巨核装备』",
+            "kind": "WG",
+            "effect": 600,
+            "stack": 48,
+            "maxStack": 48,
+            "flags": [
+              "u",
+              "e",
+              "w",
+              "o"
+            ]
+          },
+          "count": 2
+        },
+        {
+          "item": {
+            "templateId": "arm_db_g_d8ca9e9b",
+            "originName": "『天使队』制服G",
+            "itemId": "arm_db_g_d8ca9e9b",
+            "name": "『天使队』制服G",
+            "kind": "DB",
+            "effect": 200,
+            "stack": 100,
+            "maxStack": 100,
+            "flags": [
+              "G",
+              "D"
+            ]
+          },
+          "count": 5
+        }
+      ]
+    },
+    {
+      "poolId": "maploot.m21_st_gradius.stage1.small_chest",
+      "scope": "exclusive",
+      "tags": [
+        "m21"
+      ],
+      "stage": 1,
+      "refreshMode": "restock",
+      "preserveOrder": true,
+      "entries": [
+        {
+          "item": {
+            "templateId": "amm_gb_827ba73e",
+            "originName": "手枪子弹",
+            "itemId": "amm_gb_827ba73e",
+            "name": "手枪子弹",
+            "kind": "GB",
+            "effect": 1,
+            "stack": 10,
+            "maxStack": 12
+          },
+          "count": 5
+        },
+        {
+          "item": {
+            "templateId": "amm_gbr_36eadc73",
+            "originName": "机枪子弹",
+            "itemId": "amm_gbr_36eadc73",
+            "name": "机枪子弹",
+            "kind": "GBr",
+            "effect": 1,
+            "stack": 20,
+            "maxStack": 20
+          },
+          "count": 5
+        },
+        {
+          "item": {
+            "templateId": "amm_gbe_552b3a42",
+            "originName": "枪械电池",
+            "itemId": "amm_gbe_552b3a42",
+            "name": "枪械电池",
+            "kind": "GBe",
+            "effect": 1,
+            "stack": 10,
+            "maxStack": 10
+          },
+          "count": 3
+        },
+        {
+          "item": {
+            "templateId": "arm_db_9de1a4b3",
+            "originName": "『传说中的银白裙』",
+            "itemId": "arm_db_9de1a4b3",
+            "name": "『传说中的银白裙』",
+            "kind": "DB",
+            "effect": 75,
+            "stack": 75,
+            "maxStack": 75,
+            "flags": [
+              "A",
+              "a"
+            ]
+          },
+          "count": 3
+        }
+      ]
+    },
+    {
+      "poolId": "maploot.m21_st_gradius.stage2.large_chest",
+      "scope": "exclusive",
+      "tags": [
+        "m21"
+      ],
+      "stage": 2,
+      "refreshMode": "restock",
+      "preserveOrder": true,
+      "entries": [
+        {
+          "item": {
+            "weaponClass": "wg_laser",
+            "templateId": "wep_wg_29be61e7",
+            "originName": "『干扰用强袭装备』",
+            "itemId": "wep_wg_29be61e7",
+            "name": "『干扰用强袭装备』",
+            "kind": "WG",
+            "effect": 540,
+            "stack": 48,
+            "maxStack": 48,
+            "flags": [
+              "e",
+              "p",
+              "o"
+            ]
+          },
+          "count": 3
+        },
+        {
+          "item": {
+            "weaponClass": "wg_gas",
+            "templateId": "wep_wg_0bbf0698",
+            "originName": "『对舰用闪击装备』",
+            "itemId": "wep_wg_0bbf0698",
+            "name": "『对舰用闪击装备』",
+            "kind": "WG",
+            "effect": 540,
+            "stack": 48,
+            "maxStack": 48,
+            "flags": [
+              "u",
+              "i",
+              "o"
+            ]
+          },
+          "count": 3
+        },
+        {
+          "item": {
+            "weaponClass": "wg_laser",
+            "templateId": "wep_wg_1472eb3b",
+            "originName": "『传说中的旋风激光』",
+            "itemId": "wep_wg_1472eb3b",
+            "name": "『传说中的旋风激光』",
+            "kind": "WG",
+            "effect": 1146,
+            "stack": 64,
+            "maxStack": 64,
+            "flags": [
+              "N",
+              "Z"
+            ]
+          },
+          "count": 1
+        },
+        {
+          "item": {
+            "weaponClass": "wg_laser",
+            "templateId": "wep_wg_7d2cadae",
+            "originName": "『传说中的穿刺激光』",
+            "itemId": "wep_wg_7d2cadae",
+            "name": "『传说中的穿刺激光』",
+            "kind": "WG",
+            "effect": 1146,
+            "stack": 64,
+            "maxStack": 64,
+            "flags": [
+              "n",
+              "Z"
+            ]
+          },
+          "count": 1
+        },
+        {
+          "item": {
+            "templateId": "arm_db_3624debb",
+            "originName": "高性能『天使队』制服",
+            "itemId": "arm_db_3624debb",
+            "name": "高性能『天使队』制服",
+            "kind": "DB",
+            "effect": 221,
+            "stack": 221,
+            "maxStack": 221,
+            "flags": [
+              "A"
+            ]
+          },
+          "count": 3
+        }
+      ]
+    }
+  ],
   "itemSpawns": [
-    {
-      "areaStage": 0,
-      "count": 1,
-      "spawnTier": "ground",
-      "item": {
-        "templateId": "amm_gb_827ba73e",
-        "stack": 10
-      }
-    },
-    {
-      "areaStage": 1,
-      "count": 5,
-      "spawnTier": "ground",
-      "item": {
-        "templateId": "amm_gb_827ba73e",
-        "stack": 10
-      }
-    },
-    {
-      "areaStage": 0,
-      "count": 1,
-      "spawnTier": "ground",
-      "item": {
-        "templateId": "amm_gbr_36eadc73"
-      }
-    },
-    {
-      "areaStage": 1,
-      "count": 5,
-      "spawnTier": "ground",
-      "item": {
-        "templateId": "amm_gbr_36eadc73"
-      }
-    },
-    {
-      "areaStage": 0,
-      "count": 1,
-      "spawnTier": "ground",
-      "item": {
-        "templateId": "amm_gbe_552b3a42"
-      }
-    },
-    {
-      "areaStage": 1,
-      "count": 3,
-      "spawnTier": "ground",
-      "item": {
-        "templateId": "amm_gbe_552b3a42"
-      }
-    },
-    {
-      "areaStage": 0,
-      "count": 5,
-      "spawnTier": "ground",
-      "item": {
-        "templateId": "wep_wg_3f86a1a1"
-      }
-    },
-    {
-      "areaStage": 1,
-      "count": 2,
-      "spawnTier": "ground",
-      "item": {
-        "templateId": "wep_wg_f0092ff2"
-      }
-    },
-    {
-      "areaStage": 0,
-      "count": 5,
-      "spawnTier": "ground",
-      "item": {
-        "templateId": "wep_wg_60mm_466fd452"
-      }
-    },
-    {
-      "areaStage": 0,
-      "count": 4,
-      "spawnTier": "ground",
-      "item": {
-        "templateId": "wep_wg_120mm_d115534b"
-      }
-    },
-    {
-      "areaStage": 0,
-      "count": 3,
-      "spawnTier": "ground",
-      "item": {
-        "templateId": "wep_wg_5a08821e"
-      }
-    },
-    {
-      "areaStage": 0,
-      "count": 3,
-      "spawnTier": "ground",
-      "item": {
-        "templateId": "wep_wg_17e95283"
-      }
-    },
-    {
-      "areaStage": 0,
-      "count": 3,
-      "spawnTier": "ground",
-      "item": {
-        "templateId": "wep_wg_e3f91042"
-      }
-    },
-    {
-      "areaStage": 0,
-      "count": 3,
-      "spawnTier": "ground",
-      "item": {
-        "templateId": "wep_wg_857f959a"
-      }
-    },
-    {
-      "areaStage": 0,
-      "count": 3,
-      "spawnTier": "ground",
-      "item": {
-        "templateId": "wep_wg_efb469a8"
-      }
-    },
-    {
-      "areaStage": 0,
-      "count": 3,
-      "spawnTier": "ground",
-      "item": {
-        "templateId": "wep_wg_73149391"
-      }
-    },
-    {
-      "areaStage": 0,
-      "count": 3,
-      "spawnTier": "ground",
-      "item": {
-        "templateId": "wep_wg_a9df853d"
-      }
-    },
-    {
-      "areaStage": 0,
-      "count": 3,
-      "spawnTier": "ground",
-      "item": {
-        "templateId": "wep_wg_56e72a78"
-      }
-    },
-    {
-      "areaStage": 0,
-      "count": 3,
-      "spawnTier": "ground",
-      "item": {
-        "templateId": "wep_wg_e9e9d05f"
-      }
-    },
-    {
-      "areaStage": 0,
-      "count": 15,
-      "spawnTier": "ground",
-      "item": {
-        "templateId": "amm_gbh_b48c3f8f"
-      }
-    },
-    {
-      "areaStage": 0,
-      "count": 3,
-      "spawnTier": "ground",
-      "item": {
-        "templateId": "wep_wg_55d6c50d"
-      }
-    },
-    {
-      "areaStage": 0,
-      "count": 3,
-      "spawnTier": "ground",
-      "item": {
-        "templateId": "wep_wp_4e97818d"
-      }
-    },
-    {
-      "areaStage": 0,
-      "count": 5,
-      "spawnTier": "ground",
-      "item": {
-        "templateId": "wep_wk_0152be46"
-      }
-    },
-    {
-      "areaStage": 0,
-      "count": 2,
-      "spawnTier": "ground",
-      "item": {
-        "templateId": "arm_db_bc159e67"
-      }
-    },
-    {
-      "areaStage": 0,
-      "count": 2,
-      "spawnTier": "ground",
-      "item": {
-        "templateId": "arm_db_1a8afcd8"
-      }
-    },
-    {
-      "areaStage": 1,
-      "count": 4,
-      "spawnTier": "ground",
-      "item": {
-        "templateId": "wep_wg_77c038f6"
-      }
-    },
-    {
-      "areaStage": 1,
-      "count": 4,
-      "spawnTier": "ground",
-      "item": {
-        "templateId": "wep_wg_a13e6161"
-      }
-    },
-    {
-      "areaStage": 1,
-      "count": 2,
-      "spawnTier": "ground",
-      "item": {
-        "templateId": "wep_wg_3e0e2575"
-      }
-    },
-    {
-      "areaStage": 1,
-      "count": 3,
-      "spawnTier": "ground",
-      "item": {
-        "templateId": "wep_wc_46f0a4ce"
-      }
-    },
-    {
-      "areaStage": 1,
-      "count": 3,
-      "spawnTier": "ground",
-      "item": {
-        "templateId": "wep_wk_b508b3fa"
-      }
-    },
-    {
-      "areaStage": 1,
-      "count": 3,
-      "spawnTier": "ground",
-      "item": {
-        "templateId": "arm_db_9de1a4b3"
-      }
-    },
-    {
-      "areaStage": 1,
-      "count": 2,
-      "spawnTier": "ground",
-      "item": {
-        "templateId": "wep_wg_8f2040c2"
-      }
-    },
-    {
-      "areaStage": 2,
-      "count": 3,
-      "spawnTier": "ground",
-      "item": {
-        "templateId": "wep_wg_29be61e7"
-      }
-    },
-    {
-      "areaStage": 2,
-      "count": 3,
-      "spawnTier": "ground",
-      "item": {
-        "templateId": "wep_wg_0bbf0698"
-      }
-    },
-    {
-      "areaStage": 2,
-      "count": 1,
-      "spawnTier": "ground",
-      "item": {
-        "templateId": "wep_wg_1472eb3b"
-      }
-    },
-    {
-      "areaStage": 2,
-      "count": 1,
-      "spawnTier": "ground",
-      "item": {
-        "templateId": "wep_wg_7d2cadae"
-      }
-    },
-    {
-      "areaStage": 0,
-      "count": 3,
-      "spawnTier": "ground",
-      "item": {
-        "templateId": "itm_x_59eaf2a2"
-      }
-    },
     {
       "areaStage": 0,
       "count": 6,
@@ -1065,47 +1498,6 @@
       "item": {
         "templateId": "trp_to_f74203a9"
       }
-    },
-    {
-      "areaStage": 0,
-      "count": 5,
-      "spawnTier": "ground",
-      "item": {
-        "templateId": "arm_db_feee55b6"
-      }
-    },
-    {
-      "areaStage": 1,
-      "count": 5,
-      "spawnTier": "ground",
-      "item": {
-        "templateId": "arm_db_g_d8ca9e9b"
-      }
-    },
-    {
-      "areaStage": 2,
-      "count": 3,
-      "spawnTier": "ground",
-      "item": {
-        "templateId": "arm_db_3624debb"
-      }
-    },
-    {
-      "areaStage": 0,
-      "count": 3,
-      "spawnTier": "ground",
-      "item": {
-        "templateId": "itm_x_bb7b2b1a"
-      }
-    },
-    {
-      "areaStage": 0,
-      "count": 3,
-      "spawnTier": "ground",
-      "item": {
-        "templateId": "itm_x_78e34f26"
-      }
     }
-  ],
-  "npcSpawns": {}
+  ]
 }

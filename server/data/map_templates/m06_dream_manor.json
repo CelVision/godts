@@ -19,29 +19,28 @@
     {
       "id": "bld_nw_wing",
       "buildingId": "bld.m06.corner_wing",
-      "x": 6.0,
-      "y": 6.0,
-      "rotDeg": 0
+      "x": 6,
+      "y": 6
     },
     {
       "id": "bld_ne_wing",
       "buildingId": "bld.m06.corner_wing",
-      "x": 62.0,
-      "y": 6.0,
+      "x": 62,
+      "y": 6,
       "rotDeg": 90
     },
     {
       "id": "bld_se_wing",
       "buildingId": "bld.m06.corner_wing",
-      "x": 62.0,
-      "y": 62.0,
+      "x": 62,
+      "y": 62,
       "rotDeg": 180
     },
     {
       "id": "bld_sw_wing",
       "buildingId": "bld.m06.corner_wing",
-      "x": 6.0,
-      "y": 62.0,
+      "x": 6,
+      "y": 62,
       "rotDeg": 270
     }
   ],
@@ -49,29 +48,28 @@
     {
       "id": "fl_nw",
       "atomId": "tile.m06.wing_floor",
-      "x": 17.0,
-      "y": 17.0,
-      "rotDeg": 0
+      "x": 17,
+      "y": 17
     },
     {
       "id": "fl_ne",
       "atomId": "tile.m06.wing_floor",
-      "x": 73.0,
-      "y": 17.0,
+      "x": 73,
+      "y": 17,
       "rotDeg": 90
     },
     {
       "id": "fl_se",
       "atomId": "tile.m06.wing_floor",
-      "x": 73.0,
-      "y": 73.0,
+      "x": 73,
+      "y": 73,
       "rotDeg": 180
     },
     {
       "id": "fl_sw",
       "atomId": "tile.m06.wing_floor",
-      "x": 17.0,
-      "y": 73.0,
+      "x": 17,
+      "y": 73,
       "rotDeg": 270
     },
     {
@@ -105,14 +103,14 @@
     {
       "id": "mosaic_center",
       "atomId": "tile.m06.mosaic_plaza",
-      "x": 45.0,
-      "y": 45.0
+      "x": 45,
+      "y": 45
     },
     {
       "id": "rug_ne",
       "atomId": "tile.m06.crimson_rug",
-      "x": 73.0,
-      "y": 17.0,
+      "x": 73,
+      "y": 17,
       "rotDeg": -45
     },
     {
@@ -146,7 +144,7 @@
       "id": "planter_sw",
       "atomId": "prop.m06.crate_planter",
       "x": 12.2,
-      "y": 79.0
+      "y": 79
     },
     {
       "id": "planter_nw",
@@ -157,19 +155,19 @@
     {
       "id": "iron_gate_vis",
       "atomId": "device.m06.iron_gate",
-      "x": 45.0,
+      "x": 45,
       "y": 81.5
     },
     {
       "id": "ward_n_vis",
       "atomId": "device.m06.ward_node",
-      "x": 45.0,
+      "x": 45,
       "y": 29.2
     },
     {
       "id": "ward_s_vis",
       "atomId": "device.m06.ward_node",
-      "x": 45.0,
+      "x": 45,
       "y": 60.8
     },
     {
@@ -254,50 +252,50 @@
       "id": "planter_p1",
       "atomId": "prop.m06.crate_planter",
       "x": 35.5,
-      "y": 16.0
+      "y": 16
     },
     {
       "id": "planter_p2",
       "atomId": "prop.m06.crate_planter",
       "x": 54.5,
-      "y": 16.0
+      "y": 16
     },
     {
       "id": "planter_p3",
       "atomId": "prop.m06.crate_planter",
       "x": 16.5,
-      "y": 41.0
+      "y": 41
     },
     {
       "id": "planter_p4",
       "atomId": "prop.m06.crate_planter",
       "x": 73.5,
-      "y": 49.0
+      "y": 49
     },
     {
       "id": "sf_01",
       "atomId": "prop.m06.sunflower_v1",
-      "x": 33.0,
+      "x": 33,
       "y": 10.5
     },
     {
       "id": "sf_02",
       "atomId": "prop.m06.sunflower_sm_v2",
-      "x": 38.0,
-      "y": 9.0,
+      "x": 38,
+      "y": 9,
       "rotDeg": 20
     },
     {
       "id": "sf_03",
       "atomId": "prop.m06.sunflower_v2",
-      "x": 57.0,
+      "x": 57,
       "y": 10.5,
       "rotDeg": -15
     },
     {
       "id": "sf_04",
       "atomId": "prop.m06.sunflower_sm_v3",
-      "x": 52.0,
+      "x": 52,
       "y": 9.2,
       "rotDeg": 12
     },
@@ -347,7 +345,7 @@
       "id": "sf_11",
       "atomId": "prop.m06.sunflower_v3",
       "x": 79.5,
-      "y": 34.0,
+      "y": 34,
       "rotDeg": -20
     },
     {
@@ -361,7 +359,7 @@
       "id": "sf_13",
       "atomId": "prop.m06.sunflower_v1",
       "x": 79.5,
-      "y": 56.0,
+      "y": 56,
       "rotDeg": 14
     },
     {
@@ -374,7 +372,7 @@
     {
       "id": "sf_15",
       "atomId": "prop.m06.sunflower_v2",
-      "x": 33.0,
+      "x": 33,
       "y": 78.5,
       "rotDeg": 16
     },
@@ -388,7 +386,7 @@
     {
       "id": "sf_17",
       "atomId": "prop.m06.sunflower_v3",
-      "x": 57.0,
+      "x": 57,
       "y": 78.5,
       "rotDeg": -14
     },
@@ -404,9 +402,9 @@
     {
       "id": "tp_mosaic_safe",
       "shape": "circle",
-      "cx": 45.0,
-      "cy": 45.0,
-      "r": 10.0,
+      "cx": 45,
+      "cy": 45,
+      "r": 10,
       "tags": [
         "player_tp_safe",
         "no_trap_spawn"
@@ -426,29 +424,26 @@
     ],
     "chestPoints": [
       {
-        "x": 15.0,
-        "y": 15.0
+        "x": 15,
+        "y": 15
       },
       {
-        "x": 76.0,
-        "y": 13.0
+        "x": 76,
+        "y": 13
       },
       {
-        "x": 20.0,
-        "y": 79.0
+        "x": 20,
+        "y": 79
       },
       {
-        "x": 75.0,
-        "y": 75.0
+        "x": 75,
+        "y": 75
       },
       {
         "x": 38.5,
         "y": 38.5
       }
-    ],
-    "obstacles": [],
-    "bushes": [],
-    "scenery": []
+    ]
   },
   "devices": [
     {
@@ -458,7 +453,7 @@
       "x": 42.1,
       "y": 80.5,
       "w": 5.8,
-      "h": 2.0,
+      "h": 2,
       "interactRadiusM": 3.5
     },
     {
@@ -486,29 +481,29 @@
     {
       "instanceId": "m06_ctr_1",
       "containerId": "m06_moonlight_basin",
-      "x": 15.0,
-      "y": 15.0,
+      "x": 15,
+      "y": 15,
       "capacityOverride": 5
     },
     {
       "instanceId": "m06_ctr_2",
       "containerId": "m06_scythe_rack",
-      "x": 76.0,
-      "y": 13.0,
+      "x": 76,
+      "y": 13,
       "capacityOverride": 5
     },
     {
       "instanceId": "m06_ctr_3",
       "containerId": "m06_spell_desk",
-      "x": 20.0,
-      "y": 79.0,
+      "x": 20,
+      "y": 79,
       "capacityOverride": 5
     },
     {
       "instanceId": "m06_ctr_4",
       "containerId": "m06_sunflower_planter",
-      "x": 75.0,
-      "y": 75.0,
+      "x": 75,
+      "y": 75,
       "capacityOverride": 5
     },
     {
@@ -519,55 +514,164 @@
       "capacityOverride": 4
     }
   ],
+  "lootPools": [
+    {
+      "poolId": "maploot.m06_dream_manor.stage0.large_chest",
+      "scope": "exclusive",
+      "tags": [
+        "m06"
+      ],
+      "stage": 0,
+      "refreshMode": "initial",
+      "preserveOrder": true,
+      "entries": [
+        {
+          "item": {
+            "weaponClass": "wk_blade",
+            "templateId": "wep_wk_6762d3de",
+            "originName": "艾丽的镰刀",
+            "itemId": "wep_wk_6762d3de",
+            "name": "艾丽的镰刀",
+            "kind": "WK",
+            "effect": 240,
+            "stack": 20,
+            "maxStack": 20
+          },
+          "count": 1
+        }
+      ]
+    },
+    {
+      "poolId": "maploot.m06_dream_manor.stage0.small_chest",
+      "scope": "exclusive",
+      "tags": [
+        "m06"
+      ],
+      "stage": 0,
+      "refreshMode": "initial",
+      "preserveOrder": true,
+      "entries": [
+        {
+          "item": {
+            "templateId": "con_hs_f397220a",
+            "originName": "向日葵",
+            "itemId": "con_hs_f397220a",
+            "name": "向日葵",
+            "kind": "HS",
+            "effect": 50,
+            "stack": 2,
+            "maxStack": 2
+          },
+          "count": 3
+        },
+        {
+          "item": {
+            "weaponClass": "wk_blade",
+            "templateId": "wep_wk_7dbb1188",
+            "originName": "镰刀",
+            "itemId": "wep_wk_7dbb1188",
+            "name": "镰刀",
+            "kind": "WK",
+            "effect": 70,
+            "stack": 12,
+            "maxStack": 12
+          },
+          "count": 5
+        },
+        {
+          "item": {
+            "weaponClass": "wc_flat",
+            "templateId": "wep_wc_0f046892",
+            "originName": "地板砖块",
+            "itemId": "wep_wc_0f046892",
+            "name": "地板砖块",
+            "kind": "WC",
+            "effect": 32,
+            "stack": 1,
+            "maxStack": 1
+          },
+          "count": 8
+        },
+        {
+          "item": {
+            "templateId": "itm_x_3c1eca1f",
+            "originName": "空白符卡",
+            "itemId": "itm_x_3c1eca1f",
+            "name": "空白符卡",
+            "kind": "X",
+            "effect": 1,
+            "stack": 1,
+            "maxStack": 1
+          },
+          "count": 10
+        },
+        {
+          "item": {
+            "templateId": "con_hb_01f4aa90",
+            "originName": "月光碎片",
+            "itemId": "con_hb_01f4aa90",
+            "name": "月光碎片",
+            "kind": "HB",
+            "effect": 80,
+            "stack": 2,
+            "maxStack": 2
+          },
+          "count": 5
+        }
+      ]
+    },
+    {
+      "poolId": "maploot.m06_dream_manor.stage1.small_chest",
+      "scope": "exclusive",
+      "tags": [
+        "m06"
+      ],
+      "stage": 1,
+      "refreshMode": "restock",
+      "preserveOrder": true,
+      "entries": [
+        {
+          "item": {
+            "templateId": "con_hs_f397220a",
+            "originName": "向日葵",
+            "itemId": "con_hs_f397220a",
+            "name": "向日葵",
+            "kind": "HS",
+            "effect": 50,
+            "stack": 2,
+            "maxStack": 2
+          },
+          "count": 3
+        }
+      ]
+    },
+    {
+      "poolId": "maploot.m06_dream_manor.stage2.small_chest",
+      "scope": "exclusive",
+      "tags": [
+        "m06"
+      ],
+      "stage": 2,
+      "refreshMode": "restock",
+      "preserveOrder": true,
+      "entries": [
+        {
+          "item": {
+            "templateId": "con_hs_f397220a",
+            "originName": "向日葵",
+            "itemId": "con_hs_f397220a",
+            "name": "向日葵",
+            "kind": "HS",
+            "effect": 50,
+            "stack": 2,
+            "maxStack": 2
+          },
+          "count": 3
+        }
+      ]
+    }
+  ],
   "itemSpawns": [
-    {
-      "areaStage": 0,
-      "count": 3,
-      "spawnTier": "ground",
-      "item": {
-        "templateId": "con_hs_f397220a"
-      }
-    },
-    {
-      "areaStage": 1,
-      "count": 3,
-      "spawnTier": "ground",
-      "item": {
-        "templateId": "con_hs_f397220a"
-      }
-    },
-    {
-      "areaStage": 2,
-      "count": 3,
-      "spawnTier": "ground",
-      "item": {
-        "templateId": "con_hs_f397220a"
-      }
-    },
-    {
-      "areaStage": 0,
-      "count": 5,
-      "spawnTier": "ground",
-      "item": {
-        "templateId": "wep_wk_7dbb1188"
-      }
-    },
-    {
-      "areaStage": 0,
-      "count": 1,
-      "spawnTier": "ground",
-      "item": {
-        "templateId": "wep_wk_6762d3de"
-      }
-    },
-    {
-      "areaStage": 0,
-      "count": 8,
-      "spawnTier": "ground",
-      "item": {
-        "templateId": "wep_wc_0f046892"
-      }
-    },
     {
       "areaStage": 0,
       "count": 10,
@@ -591,23 +695,6 @@
       "item": {
         "templateId": "trp_to_56785ab5"
       }
-    },
-    {
-      "areaStage": 0,
-      "count": 10,
-      "spawnTier": "ground",
-      "item": {
-        "templateId": "itm_x_3c1eca1f"
-      }
-    },
-    {
-      "areaStage": 0,
-      "count": 5,
-      "spawnTier": "ground",
-      "item": {
-        "templateId": "con_hb_01f4aa90"
-      }
     }
-  ],
-  "npcSpawns": {}
+  ]
 }

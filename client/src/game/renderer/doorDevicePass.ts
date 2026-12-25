@@ -1,5 +1,6 @@
 import { Assets, Container, Graphics, Sprite, Text, TextStyle, type Texture } from 'pixi.js';
 import type { DeviceView, DoorView, WorldSnapshot } from '../types';
+import { doorOutline } from './doorOutline';
 import { setTextIfChanged, setTintIfChanged } from './objectPool';
 
 interface DoorEntry {
@@ -147,10 +148,10 @@ export class DoorDevicePass {
   private readonly activeIds = new Set<string>();
   private readonly labelStyle = new TextStyle({
     fontFamily: 'Microsoft YaHei, Tahoma, sans-serif',
-    fontSize: 11,
+    fontSize: 10,
     fontWeight: 'bold',
     fill: 0xffffff,
-    stroke: { color: 0x020617, width: 3 },
+    stroke: { color: 0x020617, width: 2 },
   });
   private dpr = 1;
 
@@ -243,23 +244,23 @@ export class DoorDevicePass {
 
       const cx = toScreenX(dr.x + dr.w * 0.5);
       const cy = toScreenY(dr.y + dr.h * 0.5);
-      const pw = Math.max(8, dr.w * ppm);
-      const ph = Math.max(8, dr.h * ppm);
+      const pw = dr.w * ppm;
+      const ph = dr.h * ppm;
       const horiz = dr.w >= dr.h;
       const isNear = dr.id === nearDoorId;
 
       const assets = dr.prefabId ? DOOR_ASSET_PATHS[dr.prefabId] : undefined;
       const hasOpenTex = Boolean(assets?.open);
       const tex = this.getTexture(dr.open && hasOpenTex ? assets?.open : assets?.closed);
-      const slideDist = hasOpenTex ? 0 : entry.slideProgress * (horiz ? pw * 0.85 : ph * 0.85);
-      const ox = horiz ? slideDist : 0;
-      const oy = horiz ? 0 : slideDist;
+      const p = dr.points?.length === 4 ? dr.points : undefined;
+      const slide = hasOpenTex ? 0 : entry.slideProgress * 0.85;
+      const ox = slide * (p ? (p[1].x - p[0].x) * ppm : horiz ? pw : 0);
+      const oy = slide * (p ? (p[1].y - p[0].y) * ppm : horiz ? 0 : ph);
 
       if (tex) {
         entry.sprite.texture = tex;
         entry.sprite.visible = true;
         entry.sprite.position.set(cx + ox, cy + oy);
-        const p = dr.points;
         const lw = p ? Math.hypot(p[1].x - p[0].x, p[1].y - p[0].y) * ppm : horiz ? pw : ph;
         const lh = p ? Math.hypot(p[2].x - p[1].x, p[2].y - p[1].y) * ppm : horiz ? ph : pw;
         entry.sprite.scale.set(lw / Math.max(1, tex.width), lh / Math.max(1, tex.height));
@@ -269,19 +270,20 @@ export class DoorDevicePass {
       } else {
         entry.sprite.visible = false;
         const fill = dr.deviceKind === 'door_glass' ? 0x67e8f9 : dr.deviceKind === 'door_iron' ? 0x64748b : 0x334155;
-        const alpha = dr.deviceKind === 'door_glass' ? 0.45 : dr.open ? 0.35 : 0.92;
-        const stroke = dr.open ? 0x4ade80 : dr.locked ? 0xf87171 : 0xfbbf24;
-        this.gfx.rect(cx - pw * 0.5 + ox, cy - ph * 0.5 + oy, pw, ph).fill({ color: fill, alpha }).stroke({ color: stroke, width: isNear ? 2.4 : 1.5, alpha: 0.95 });
+        const alpha = dr.deviceKind === 'door_glass' ? 0.45 : 0.92;
+        if (!dr.open || !hasOpenTex) {
+          doorOutline(this.gfx, dr, cx + ox, cy + oy, ppm)
+            .fill({ color: fill, alpha: dr.open ? 0.35 : alpha })
+            .stroke({ color: dr.open ? 0x4ade80 : dr.locked ? 0xf87171 : 0xfbbf24, width: 1.5, alpha: 0.95 });
+        }
       }
 
       if (isNear) {
         const strokeCol = dr.open ? 0x4ade80 : dr.locked ? 0xf87171 : 0xfef08a;
-        this.gfx.rect(cx - pw * 0.5 - 3, cy - ph * 0.5 - 3, pw + 6, ph + 6).stroke({ color: strokeCol, width: 2.0, alpha: 0.88 });
+        doorOutline(this.gfx, dr, cx + ox, cy + oy, ppm).stroke({ color: strokeCol, width: 2, alpha: 0.88 });
         entry.label.visible = true;
         entry.label.position.set(cx, cy - Math.max(ph * 0.5, 10) - 6);
-        const stateVerb = dr.open ? '关闭' : '开启';
-        const hint = dr.locked && !dr.open && dr.unlockKey ? `需「${dr.unlockKey}」` : '';
-        setTextIfChanged(entry.label, `[F] ${hint}${stateVerb}${dr.label || '门'}`);
+        setTextIfChanged(entry.label, dr.open ? '按[F]关闭' : dr.locked ? '按[F]解锁' : '按[F]打开');
         setTintIfChanged(entry.label, dr.open ? 0x86efac : dr.locked ? 0xfca5a5 : 0xfef08a);
       } else {
         entry.label.visible = false;
@@ -357,7 +359,7 @@ export class DoorDevicePass {
       if (isNear) {
         entry.label.visible = true;
         entry.label.position.set(cx, cy - ph * 0.5 - 6);
-        setTextIfChanged(entry.label, `[F] ${dev.verb || '交互'}${dev.label || '装置'}`);
+        setTextIfChanged(entry.label, `按[F]${dev.verb || '交互'}`);
         setTintIfChanged(entry.label, isBtn ? 0xfca5a5 : 0xfef08a);
       } else {
         entry.label.visible = false;

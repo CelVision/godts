@@ -282,7 +282,7 @@
     {
       "areaStage": 0,
       "count": 20,
-      "spawnTier": "ground",
+      "spawnTier": "small_chest",
       "item": {
         "templateId": "con_hs_439e9c11"
       }

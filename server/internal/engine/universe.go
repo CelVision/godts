@@ -272,7 +272,7 @@ func splitLootSpawns(gd *config.GameData, spawns []config.MapItemSpawn) (chestLo
 		if sp.AreaStage != 0 && sp.AreaStage != 99 {
 			continue
 		}
-		if isRareChestItem(sp) {
+		if classifyMapSpawnTier(sp) == "large_chest" {
 			chestLoot = append(chestLoot, sp.Item)
 		} else {
 			groundLoot = append(groundLoot, sp.Item)
@@ -299,35 +299,17 @@ func splitLootSpawns(gd *config.GameData, spawns []config.MapItemSpawn) (chestLo
 	return chestLoot, groundLoot
 }
 
-func isRareChestItem(sp config.MapItemSpawn) bool {
-	if sp.SpawnTier == "chest" || sp.SpawnTier == "large_chest" {
-		return true
-	}
-	if sp.SpawnTier == "small_chest" || sp.SpawnTier == "ground_forced" {
-		return false
-	}
-	if strings.HasPrefix(sp.Item.Kind, "W") || strings.HasPrefix(sp.Item.Kind, "D") {
-		if sp.Count <= 2 || sp.Item.Effect >= 120 {
-			return true
-		}
-	}
-	return false
-}
-
 func classifyMapSpawnTier(sp config.MapItemSpawn) string {
 	switch sp.SpawnTier {
 	case "large_chest", "chest":
 		return "large_chest"
-	case "small_chest":
+	case "small_chest", "ground":
 		return "small_chest"
 	case "ground_forced":
 		return "ground_forced"
 	case "ground_hidden":
 		return "ground_hidden"
 	default:
-		if isRareChestItem(sp) {
-			return "large_chest"
-		}
 		return "small_chest"
 	}
 }

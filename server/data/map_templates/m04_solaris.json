@@ -15,115 +15,112 @@
     "tileMeters": 90,
     "isFullMap": true
   },
-  "buildings": [],
   "outdoorEntities": [
     {
       "id": "bridge_n",
       "atomId": "tile.m04.grating_bridge",
-      "x": 45.0,
-      "y": 29.0,
+      "x": 45,
+      "y": 29,
       "rotDeg": 90
     },
     {
       "id": "bridge_s",
       "atomId": "tile.m04.grating_bridge",
-      "x": 45.0,
-      "y": 61.0,
+      "x": 45,
+      "y": 61,
       "rotDeg": 90
     },
     {
       "id": "bridge_w",
       "atomId": "tile.m04.grating_bridge",
-      "x": 29.0,
-      "y": 45.0,
-      "rotDeg": 0
+      "x": 29,
+      "y": 45
     },
     {
       "id": "bridge_e",
       "atomId": "tile.m04.grating_bridge",
-      "x": 61.0,
-      "y": 45.0,
-      "rotDeg": 0
+      "x": 61,
+      "y": 45
     },
     {
       "id": "hub_center",
       "atomId": "tile.m04.helipad_hub",
-      "x": 45.0,
-      "y": 45.0
+      "x": 45,
+      "y": 45
     },
     {
       "id": "plat_n",
       "atomId": "tile.m04.platform_deck",
-      "x": 45.0,
+      "x": 45,
       "y": 17.5
     },
     {
       "id": "plat_s",
       "atomId": "tile.m04.platform_deck",
-      "x": 45.0,
+      "x": 45,
       "y": 72.5
     },
     {
       "id": "plat_w",
       "atomId": "tile.m04.platform_deck",
       "x": 17.5,
-      "y": 45.0
+      "y": 45
     },
     {
       "id": "plat_e",
       "atomId": "tile.m04.platform_deck",
       "x": 72.5,
-      "y": 45.0
+      "y": 45
     },
     {
       "id": "spire_n",
       "atomId": "prop.m04.spire",
-      "x": 45.0,
+      "x": 45,
       "y": 14.5
     },
     {
       "id": "rover_s",
       "atomId": "prop.m04.rover",
-      "x": 45.0,
+      "x": 45,
       "y": 73.5
     },
     {
       "id": "radar_e",
       "atomId": "prop.m04.radar",
-      "x": 74.0,
-      "y": 43.0
+      "x": 74,
+      "y": 43
     },
     {
       "id": "kelp_1",
       "atomId": "prop.m04.kelp_v1",
-      "x": 24.0,
-      "y": 24.0
+      "x": 24,
+      "y": 24
     },
     {
       "id": "kelp_2",
       "atomId": "prop.m04.kelp_v2",
-      "x": 66.0,
-      "y": 24.0
+      "x": 66,
+      "y": 24
     },
     {
       "id": "kelp_3",
       "atomId": "prop.m04.kelp_v3",
-      "x": 24.0,
-      "y": 66.0
+      "x": 24,
+      "y": 66
     },
     {
       "id": "kelp_4",
       "atomId": "prop.m04.kelp_v1",
-      "x": 66.0,
-      "y": 66.0
+      "x": 66,
+      "y": 66
     }
   ],
   "zoneRegions": [
     {
       "id": "tp_hub_safe",
       "shape": "circle",
-      "cx": 45.0,
-      "cy": 45.0,
+      "cx": 45,
+      "cy": 45,
       "r": 8.5,
       "tags": [
         "player_tp_safe",
@@ -142,51 +139,17 @@
         "y": 45
       }
     ],
-    "terrainZones": [
-      {"id":"m04_ocean_00","kind":"water_wadeable","style":"ocean","x":80.872,"y":45.0,"w":9.128,"h":8.951,"points":[{"x":81.575,"y":45.0},{"x":90.0,"y":45.0},{"x":90.0,"y":53.951},{"x":80.872,"y":52.135}]},
-      {"id":"m04_ocean_01","kind":"water_wadeable","style":"ocean","x":78.791,"y":52.135,"w":11.209,"h":11.505,"points":[{"x":80.872,"y":52.135},{"x":90.0,"y":53.951},{"x":90.0,"y":63.64},{"x":78.791,"y":58.997}]},
-      {"id":"m04_ocean_02","kind":"water_wadeable","style":"ocean","x":75.411,"y":58.997,"w":14.589,"h":16.071,"points":[{"x":78.791,"y":58.997},{"x":90.0,"y":63.64},{"x":90.0,"y":75.068},{"x":75.411,"y":65.32}]},
-      {"id":"m04_ocean_03","kind":"water_wadeable","style":"ocean","x":70.862,"y":65.32,"w":19.138,"h":24.68,"points":[{"x":75.411,"y":65.32},{"x":90.0,"y":75.068},{"x":90.0,"y":90.0},{"x":70.862,"y":70.862}]},
-      {"id":"m04_ocean_04","kind":"water_wadeable","style":"ocean","x":65.32,"y":70.862,"w":24.68,"h":19.138,"points":[{"x":70.862,"y":70.862},{"x":90.0,"y":90.0},{"x":75.068,"y":90.0},{"x":65.32,"y":75.411}]},
-      {"id":"m04_ocean_05","kind":"water_wadeable","style":"ocean","x":58.997,"y":75.411,"w":16.071,"h":14.589,"points":[{"x":65.32,"y":75.411},{"x":75.068,"y":90.0},{"x":63.64,"y":90.0},{"x":58.997,"y":78.791}]},
-      {"id":"m04_ocean_06","kind":"water_wadeable","style":"ocean","x":52.135,"y":78.791,"w":11.505,"h":11.209,"points":[{"x":58.997,"y":78.791},{"x":63.64,"y":90.0},{"x":53.951,"y":90.0},{"x":52.135,"y":80.872}]},
-      {"id":"m04_ocean_07","kind":"water_wadeable","style":"ocean","x":45.0,"y":80.872,"w":8.951,"h":9.128,"points":[{"x":52.135,"y":80.872},{"x":53.951,"y":90.0},{"x":45.0,"y":90.0},{"x":45.0,"y":81.575}]},
-      {"id":"m04_ocean_08","kind":"water_wadeable","style":"ocean","x":36.049,"y":80.872,"w":8.951,"h":9.128,"points":[{"x":45.0,"y":81.575},{"x":45.0,"y":90.0},{"x":36.049,"y":90.0},{"x":37.865,"y":80.872}]},
-      {"id":"m04_ocean_09","kind":"water_wadeable","style":"ocean","x":26.36,"y":78.791,"w":11.505,"h":11.209,"points":[{"x":37.865,"y":80.872},{"x":36.049,"y":90.0},{"x":26.36,"y":90.0},{"x":31.003,"y":78.791}]},
-      {"id":"m04_ocean_10","kind":"water_wadeable","style":"ocean","x":14.932,"y":75.411,"w":16.071,"h":14.589,"points":[{"x":31.003,"y":78.791},{"x":26.36,"y":90.0},{"x":14.932,"y":90.0},{"x":24.68,"y":75.411}]},
-      {"id":"m04_ocean_11","kind":"water_wadeable","style":"ocean","x":0.0,"y":70.862,"w":24.68,"h":19.138,"points":[{"x":24.68,"y":75.411},{"x":14.932,"y":90.0},{"x":0.0,"y":90.0},{"x":19.138,"y":70.862}]},
-      {"id":"m04_ocean_12","kind":"water_wadeable","style":"ocean","x":0.0,"y":65.32,"w":19.138,"h":24.68,"points":[{"x":19.138,"y":70.862},{"x":0.0,"y":90.0},{"x":0.0,"y":75.068},{"x":14.589,"y":65.32}]},
-      {"id":"m04_ocean_13","kind":"water_wadeable","style":"ocean","x":0.0,"y":58.997,"w":14.589,"h":16.071,"points":[{"x":14.589,"y":65.32},{"x":0.0,"y":75.068},{"x":0.0,"y":63.64},{"x":11.209,"y":58.997}]},
-      {"id":"m04_ocean_14","kind":"water_wadeable","style":"ocean","x":0.0,"y":52.135,"w":11.209,"h":11.505,"points":[{"x":11.209,"y":58.997},{"x":0.0,"y":63.64},{"x":0.0,"y":53.951},{"x":9.128,"y":52.135}]},
-      {"id":"m04_ocean_15","kind":"water_wadeable","style":"ocean","x":0.0,"y":45.0,"w":9.128,"h":8.951,"points":[{"x":9.128,"y":52.135},{"x":0.0,"y":53.951},{"x":0.0,"y":45.0},{"x":8.425,"y":45.0}]},
-      {"id":"m04_ocean_16","kind":"water_wadeable","style":"ocean","x":0.0,"y":36.049,"w":9.128,"h":8.951,"points":[{"x":8.425,"y":45.0},{"x":0.0,"y":45.0},{"x":0.0,"y":36.049},{"x":9.128,"y":37.865}]},
-      {"id":"m04_ocean_17","kind":"water_wadeable","style":"ocean","x":0.0,"y":26.36,"w":11.209,"h":11.505,"points":[{"x":9.128,"y":37.865},{"x":0.0,"y":36.049},{"x":0.0,"y":26.36},{"x":11.209,"y":31.003}]},
-      {"id":"m04_ocean_18","kind":"water_wadeable","style":"ocean","x":0.0,"y":14.932,"w":14.589,"h":16.071,"points":[{"x":11.209,"y":31.003},{"x":0.0,"y":26.36},{"x":0.0,"y":14.932},{"x":14.589,"y":24.68}]},
-      {"id":"m04_ocean_19","kind":"water_wadeable","style":"ocean","x":0.0,"y":0.0,"w":19.138,"h":24.68,"points":[{"x":14.589,"y":24.68},{"x":0.0,"y":14.932},{"x":0.0,"y":0.0},{"x":19.138,"y":19.138}]},
-      {"id":"m04_ocean_20","kind":"water_wadeable","style":"ocean","x":0.0,"y":0.0,"w":24.68,"h":19.138,"points":[{"x":19.138,"y":19.138},{"x":0.0,"y":0.0},{"x":14.932,"y":0.0},{"x":24.68,"y":14.589}]},
-      {"id":"m04_ocean_21","kind":"water_wadeable","style":"ocean","x":14.932,"y":0.0,"w":16.071,"h":14.589,"points":[{"x":24.68,"y":14.589},{"x":14.932,"y":0.0},{"x":26.36,"y":0.0},{"x":31.003,"y":11.209}]},
-      {"id":"m04_ocean_22","kind":"water_wadeable","style":"ocean","x":26.36,"y":0.0,"w":11.505,"h":11.209,"points":[{"x":31.003,"y":11.209},{"x":26.36,"y":0.0},{"x":36.049,"y":0.0},{"x":37.865,"y":9.128}]},
-      {"id":"m04_ocean_23","kind":"water_wadeable","style":"ocean","x":36.049,"y":0.0,"w":8.951,"h":9.128,"points":[{"x":37.865,"y":9.128},{"x":36.049,"y":0.0},{"x":45.0,"y":0.0},{"x":45.0,"y":8.425}]},
-      {"id":"m04_ocean_24","kind":"water_wadeable","style":"ocean","x":45.0,"y":0.0,"w":8.951,"h":9.128,"points":[{"x":45.0,"y":8.425},{"x":45.0,"y":0.0},{"x":53.951,"y":0.0},{"x":52.135,"y":9.128}]},
-      {"id":"m04_ocean_25","kind":"water_wadeable","style":"ocean","x":52.135,"y":0.0,"w":11.505,"h":11.209,"points":[{"x":52.135,"y":9.128},{"x":53.951,"y":0.0},{"x":63.64,"y":0.0},{"x":58.997,"y":11.209}]},
-      {"id":"m04_ocean_26","kind":"water_wadeable","style":"ocean","x":58.997,"y":0.0,"w":16.071,"h":14.589,"points":[{"x":58.997,"y":11.209},{"x":63.64,"y":0.0},{"x":75.068,"y":0.0},{"x":65.32,"y":14.589}]},
-      {"id":"m04_ocean_27","kind":"water_wadeable","style":"ocean","x":65.32,"y":0.0,"w":24.68,"h":19.138,"points":[{"x":65.32,"y":14.589},{"x":75.068,"y":0.0},{"x":90.0,"y":0.0},{"x":70.862,"y":19.138}]},
-      {"id":"m04_ocean_28","kind":"water_wadeable","style":"ocean","x":70.862,"y":0.0,"w":19.138,"h":24.68,"points":[{"x":70.862,"y":19.138},{"x":90.0,"y":0.0},{"x":90.0,"y":14.932},{"x":75.411,"y":24.68}]},
-      {"id":"m04_ocean_29","kind":"water_wadeable","style":"ocean","x":75.411,"y":14.932,"w":14.589,"h":16.071,"points":[{"x":75.411,"y":24.68},{"x":90.0,"y":14.932},{"x":90.0,"y":26.36},{"x":78.791,"y":31.003}]},
-      {"id":"m04_ocean_30","kind":"water_wadeable","style":"ocean","x":78.791,"y":26.36,"w":11.209,"h":11.505,"points":[{"x":78.791,"y":31.003},{"x":90.0,"y":26.36},{"x":90.0,"y":36.049},{"x":80.872,"y":37.865}]},
-      {"id":"m04_ocean_31","kind":"water_wadeable","style":"ocean","x":80.872,"y":36.049,"w":9.128,"h":8.951,"points":[{"x":80.872,"y":37.865},{"x":90.0,"y":36.049},{"x":90.0,"y":45.0},{"x":81.575,"y":45.0}]}
-    ],
     "chestPoints": [
       {
         "x": 41.2,
         "y": 19.8
       },
       {
-        "x": 70.0,
-        "y": 48.0
+        "x": 70,
+        "y": 48
       },
       {
-        "x": 49.0,
+        "x": 49,
         "y": 19.8
       },
       {
@@ -198,11 +161,873 @@
         "y": 48.2
       }
     ],
-    "obstacles": [],
-    "bushes": [],
-    "scenery": []
+    "terrainZones": [
+      {
+        "id": "m04_ocean_00",
+        "kind": "water_wadeable",
+        "style": "ocean",
+        "x": 80.872,
+        "y": 45,
+        "w": 9.128,
+        "h": 8.951,
+        "points": [
+          {
+            "x": 81.575,
+            "y": 45
+          },
+          {
+            "x": 90,
+            "y": 45
+          },
+          {
+            "x": 90,
+            "y": 53.951
+          },
+          {
+            "x": 80.872,
+            "y": 52.135
+          }
+        ]
+      },
+      {
+        "id": "m04_ocean_01",
+        "kind": "water_wadeable",
+        "style": "ocean",
+        "x": 78.791,
+        "y": 52.135,
+        "w": 11.209,
+        "h": 11.505,
+        "points": [
+          {
+            "x": 80.872,
+            "y": 52.135
+          },
+          {
+            "x": 90,
+            "y": 53.951
+          },
+          {
+            "x": 90,
+            "y": 63.64
+          },
+          {
+            "x": 78.791,
+            "y": 58.997
+          }
+        ]
+      },
+      {
+        "id": "m04_ocean_02",
+        "kind": "water_wadeable",
+        "style": "ocean",
+        "x": 75.411,
+        "y": 58.997,
+        "w": 14.589,
+        "h": 16.071,
+        "points": [
+          {
+            "x": 78.791,
+            "y": 58.997
+          },
+          {
+            "x": 90,
+            "y": 63.64
+          },
+          {
+            "x": 90,
+            "y": 75.068
+          },
+          {
+            "x": 75.411,
+            "y": 65.32
+          }
+        ]
+      },
+      {
+        "id": "m04_ocean_03",
+        "kind": "water_wadeable",
+        "style": "ocean",
+        "x": 70.862,
+        "y": 65.32,
+        "w": 19.138,
+        "h": 24.68,
+        "points": [
+          {
+            "x": 75.411,
+            "y": 65.32
+          },
+          {
+            "x": 90,
+            "y": 75.068
+          },
+          {
+            "x": 90,
+            "y": 90
+          },
+          {
+            "x": 70.862,
+            "y": 70.862
+          }
+        ]
+      },
+      {
+        "id": "m04_ocean_04",
+        "kind": "water_wadeable",
+        "style": "ocean",
+        "x": 65.32,
+        "y": 70.862,
+        "w": 24.68,
+        "h": 19.138,
+        "points": [
+          {
+            "x": 70.862,
+            "y": 70.862
+          },
+          {
+            "x": 90,
+            "y": 90
+          },
+          {
+            "x": 75.068,
+            "y": 90
+          },
+          {
+            "x": 65.32,
+            "y": 75.411
+          }
+        ]
+      },
+      {
+        "id": "m04_ocean_05",
+        "kind": "water_wadeable",
+        "style": "ocean",
+        "x": 58.997,
+        "y": 75.411,
+        "w": 16.071,
+        "h": 14.589,
+        "points": [
+          {
+            "x": 65.32,
+            "y": 75.411
+          },
+          {
+            "x": 75.068,
+            "y": 90
+          },
+          {
+            "x": 63.64,
+            "y": 90
+          },
+          {
+            "x": 58.997,
+            "y": 78.791
+          }
+        ]
+      },
+      {
+        "id": "m04_ocean_06",
+        "kind": "water_wadeable",
+        "style": "ocean",
+        "x": 52.135,
+        "y": 78.791,
+        "w": 11.505,
+        "h": 11.209,
+        "points": [
+          {
+            "x": 58.997,
+            "y": 78.791
+          },
+          {
+            "x": 63.64,
+            "y": 90
+          },
+          {
+            "x": 53.951,
+            "y": 90
+          },
+          {
+            "x": 52.135,
+            "y": 80.872
+          }
+        ]
+      },
+      {
+        "id": "m04_ocean_07",
+        "kind": "water_wadeable",
+        "style": "ocean",
+        "x": 45,
+        "y": 80.872,
+        "w": 8.951,
+        "h": 9.128,
+        "points": [
+          {
+            "x": 52.135,
+            "y": 80.872
+          },
+          {
+            "x": 53.951,
+            "y": 90
+          },
+          {
+            "x": 45,
+            "y": 90
+          },
+          {
+            "x": 45,
+            "y": 81.575
+          }
+        ]
+      },
+      {
+        "id": "m04_ocean_08",
+        "kind": "water_wadeable",
+        "style": "ocean",
+        "x": 36.049,
+        "y": 80.872,
+        "w": 8.951,
+        "h": 9.128,
+        "points": [
+          {
+            "x": 45,
+            "y": 81.575
+          },
+          {
+            "x": 45,
+            "y": 90
+          },
+          {
+            "x": 36.049,
+            "y": 90
+          },
+          {
+            "x": 37.865,
+            "y": 80.872
+          }
+        ]
+      },
+      {
+        "id": "m04_ocean_09",
+        "kind": "water_wadeable",
+        "style": "ocean",
+        "x": 26.36,
+        "y": 78.791,
+        "w": 11.505,
+        "h": 11.209,
+        "points": [
+          {
+            "x": 37.865,
+            "y": 80.872
+          },
+          {
+            "x": 36.049,
+            "y": 90
+          },
+          {
+            "x": 26.36,
+            "y": 90
+          },
+          {
+            "x": 31.003,
+            "y": 78.791
+          }
+        ]
+      },
+      {
+        "id": "m04_ocean_10",
+        "kind": "water_wadeable",
+        "style": "ocean",
+        "x": 14.932,
+        "y": 75.411,
+        "w": 16.071,
+        "h": 14.589,
+        "points": [
+          {
+            "x": 31.003,
+            "y": 78.791
+          },
+          {
+            "x": 26.36,
+            "y": 90
+          },
+          {
+            "x": 14.932,
+            "y": 90
+          },
+          {
+            "x": 24.68,
+            "y": 75.411
+          }
+        ]
+      },
+      {
+        "id": "m04_ocean_11",
+        "kind": "water_wadeable",
+        "style": "ocean",
+        "x": 0,
+        "y": 70.862,
+        "w": 24.68,
+        "h": 19.138,
+        "points": [
+          {
+            "x": 24.68,
+            "y": 75.411
+          },
+          {
+            "x": 14.932,
+            "y": 90
+          },
+          {
+            "x": 0,
+            "y": 90
+          },
+          {
+            "x": 19.138,
+            "y": 70.862
+          }
+        ]
+      },
+      {
+        "id": "m04_ocean_12",
+        "kind": "water_wadeable",
+        "style": "ocean",
+        "x": 0,
+        "y": 65.32,
+        "w": 19.138,
+        "h": 24.68,
+        "points": [
+          {
+            "x": 19.138,
+            "y": 70.862
+          },
+          {
+            "x": 0,
+            "y": 90
+          },
+          {
+            "x": 0,
+            "y": 75.068
+          },
+          {
+            "x": 14.589,
+            "y": 65.32
+          }
+        ]
+      },
+      {
+        "id": "m04_ocean_13",
+        "kind": "water_wadeable",
+        "style": "ocean",
+        "x": 0,
+        "y": 58.997,
+        "w": 14.589,
+        "h": 16.071,
+        "points": [
+          {
+            "x": 14.589,
+            "y": 65.32
+          },
+          {
+            "x": 0,
+            "y": 75.068
+          },
+          {
+            "x": 0,
+            "y": 63.64
+          },
+          {
+            "x": 11.209,
+            "y": 58.997
+          }
+        ]
+      },
+      {
+        "id": "m04_ocean_14",
+        "kind": "water_wadeable",
+        "style": "ocean",
+        "x": 0,
+        "y": 52.135,
+        "w": 11.209,
+        "h": 11.505,
+        "points": [
+          {
+            "x": 11.209,
+            "y": 58.997
+          },
+          {
+            "x": 0,
+            "y": 63.64
+          },
+          {
+            "x": 0,
+            "y": 53.951
+          },
+          {
+            "x": 9.128,
+            "y": 52.135
+          }
+        ]
+      },
+      {
+        "id": "m04_ocean_15",
+        "kind": "water_wadeable",
+        "style": "ocean",
+        "x": 0,
+        "y": 45,
+        "w": 9.128,
+        "h": 8.951,
+        "points": [
+          {
+            "x": 9.128,
+            "y": 52.135
+          },
+          {
+            "x": 0,
+            "y": 53.951
+          },
+          {
+            "x": 0,
+            "y": 45
+          },
+          {
+            "x": 8.425,
+            "y": 45
+          }
+        ]
+      },
+      {
+        "id": "m04_ocean_16",
+        "kind": "water_wadeable",
+        "style": "ocean",
+        "x": 0,
+        "y": 36.049,
+        "w": 9.128,
+        "h": 8.951,
+        "points": [
+          {
+            "x": 8.425,
+            "y": 45
+          },
+          {
+            "x": 0,
+            "y": 45
+          },
+          {
+            "x": 0,
+            "y": 36.049
+          },
+          {
+            "x": 9.128,
+            "y": 37.865
+          }
+        ]
+      },
+      {
+        "id": "m04_ocean_17",
+        "kind": "water_wadeable",
+        "style": "ocean",
+        "x": 0,
+        "y": 26.36,
+        "w": 11.209,
+        "h": 11.505,
+        "points": [
+          {
+            "x": 9.128,
+            "y": 37.865
+          },
+          {
+            "x": 0,
+            "y": 36.049
+          },
+          {
+            "x": 0,
+            "y": 26.36
+          },
+          {
+            "x": 11.209,
+            "y": 31.003
+          }
+        ]
+      },
+      {
+        "id": "m04_ocean_18",
+        "kind": "water_wadeable",
+        "style": "ocean",
+        "x": 0,
+        "y": 14.932,
+        "w": 14.589,
+        "h": 16.071,
+        "points": [
+          {
+            "x": 11.209,
+            "y": 31.003
+          },
+          {
+            "x": 0,
+            "y": 26.36
+          },
+          {
+            "x": 0,
+            "y": 14.932
+          },
+          {
+            "x": 14.589,
+            "y": 24.68
+          }
+        ]
+      },
+      {
+        "id": "m04_ocean_19",
+        "kind": "water_wadeable",
+        "style": "ocean",
+        "x": 0,
+        "y": 0,
+        "w": 19.138,
+        "h": 24.68,
+        "points": [
+          {
+            "x": 14.589,
+            "y": 24.68
+          },
+          {
+            "x": 0,
+            "y": 14.932
+          },
+          {
+            "x": 0,
+            "y": 0
+          },
+          {
+            "x": 19.138,
+            "y": 19.138
+          }
+        ]
+      },
+      {
+        "id": "m04_ocean_20",
+        "kind": "water_wadeable",
+        "style": "ocean",
+        "x": 0,
+        "y": 0,
+        "w": 24.68,
+        "h": 19.138,
+        "points": [
+          {
+            "x": 19.138,
+            "y": 19.138
+          },
+          {
+            "x": 0,
+            "y": 0
+          },
+          {
+            "x": 14.932,
+            "y": 0
+          },
+          {
+            "x": 24.68,
+            "y": 14.589
+          }
+        ]
+      },
+      {
+        "id": "m04_ocean_21",
+        "kind": "water_wadeable",
+        "style": "ocean",
+        "x": 14.932,
+        "y": 0,
+        "w": 16.071,
+        "h": 14.589,
+        "points": [
+          {
+            "x": 24.68,
+            "y": 14.589
+          },
+          {
+            "x": 14.932,
+            "y": 0
+          },
+          {
+            "x": 26.36,
+            "y": 0
+          },
+          {
+            "x": 31.003,
+            "y": 11.209
+          }
+        ]
+      },
+      {
+        "id": "m04_ocean_22",
+        "kind": "water_wadeable",
+        "style": "ocean",
+        "x": 26.36,
+        "y": 0,
+        "w": 11.505,
+        "h": 11.209,
+        "points": [
+          {
+            "x": 31.003,
+            "y": 11.209
+          },
+          {
+            "x": 26.36,
+            "y": 0
+          },
+          {
+            "x": 36.049,
+            "y": 0
+          },
+          {
+            "x": 37.865,
+            "y": 9.128
+          }
+        ]
+      },
+      {
+        "id": "m04_ocean_23",
+        "kind": "water_wadeable",
+        "style": "ocean",
+        "x": 36.049,
+        "y": 0,
+        "w": 8.951,
+        "h": 9.128,
+        "points": [
+          {
+            "x": 37.865,
+            "y": 9.128
+          },
+          {
+            "x": 36.049,
+            "y": 0
+          },
+          {
+            "x": 45,
+            "y": 0
+          },
+          {
+            "x": 45,
+            "y": 8.425
+          }
+        ]
+      },
+      {
+        "id": "m04_ocean_24",
+        "kind": "water_wadeable",
+        "style": "ocean",
+        "x": 45,
+        "y": 0,
+        "w": 8.951,
+        "h": 9.128,
+        "points": [
+          {
+            "x": 45,
+            "y": 8.425
+          },
+          {
+            "x": 45,
+            "y": 0
+          },
+          {
+            "x": 53.951,
+            "y": 0
+          },
+          {
+            "x": 52.135,
+            "y": 9.128
+          }
+        ]
+      },
+      {
+        "id": "m04_ocean_25",
+        "kind": "water_wadeable",
+        "style": "ocean",
+        "x": 52.135,
+        "y": 0,
+        "w": 11.505,
+        "h": 11.209,
+        "points": [
+          {
+            "x": 52.135,
+            "y": 9.128
+          },
+          {
+            "x": 53.951,
+            "y": 0
+          },
+          {
+            "x": 63.64,
+            "y": 0
+          },
+          {
+            "x": 58.997,
+            "y": 11.209
+          }
+        ]
+      },
+      {
+        "id": "m04_ocean_26",
+        "kind": "water_wadeable",
+        "style": "ocean",
+        "x": 58.997,
+        "y": 0,
+        "w": 16.071,
+        "h": 14.589,
+        "points": [
+          {
+            "x": 58.997,
+            "y": 11.209
+          },
+          {
+            "x": 63.64,
+            "y": 0
+          },
+          {
+            "x": 75.068,
+            "y": 0
+          },
+          {
+            "x": 65.32,
+            "y": 14.589
+          }
+        ]
+      },
+      {
+        "id": "m04_ocean_27",
+        "kind": "water_wadeable",
+        "style": "ocean",
+        "x": 65.32,
+        "y": 0,
+        "w": 24.68,
+        "h": 19.138,
+        "points": [
+          {
+            "x": 65.32,
+            "y": 14.589
+          },
+          {
+            "x": 75.068,
+            "y": 0
+          },
+          {
+            "x": 90,
+            "y": 0
+          },
+          {
+            "x": 70.862,
+            "y": 19.138
+          }
+        ]
+      },
+      {
+        "id": "m04_ocean_28",
+        "kind": "water_wadeable",
+        "style": "ocean",
+        "x": 70.862,
+        "y": 0,
+        "w": 19.138,
+        "h": 24.68,
+        "points": [
+          {
+            "x": 70.862,
+            "y": 19.138
+          },
+          {
+            "x": 90,
+            "y": 0
+          },
+          {
+            "x": 90,
+            "y": 14.932
+          },
+          {
+            "x": 75.411,
+            "y": 24.68
+          }
+        ]
+      },
+      {
+        "id": "m04_ocean_29",
+        "kind": "water_wadeable",
+        "style": "ocean",
+        "x": 75.411,
+        "y": 14.932,
+        "w": 14.589,
+        "h": 16.071,
+        "points": [
+          {
+            "x": 75.411,
+            "y": 24.68
+          },
+          {
+            "x": 90,
+            "y": 14.932
+          },
+          {
+            "x": 90,
+            "y": 26.36
+          },
+          {
+            "x": 78.791,
+            "y": 31.003
+          }
+        ]
+      },
+      {
+        "id": "m04_ocean_30",
+        "kind": "water_wadeable",
+        "style": "ocean",
+        "x": 78.791,
+        "y": 26.36,
+        "w": 11.209,
+        "h": 11.505,
+        "points": [
+          {
+            "x": 78.791,
+            "y": 31.003
+          },
+          {
+            "x": 90,
+            "y": 26.36
+          },
+          {
+            "x": 90,
+            "y": 36.049
+          },
+          {
+            "x": 80.872,
+            "y": 37.865
+          }
+        ]
+      },
+      {
+        "id": "m04_ocean_31",
+        "kind": "water_wadeable",
+        "style": "ocean",
+        "x": 80.872,
+        "y": 36.049,
+        "w": 9.128,
+        "h": 8.951,
+        "points": [
+          {
+            "x": 80.872,
+            "y": 37.865
+          },
+          {
+            "x": 90,
+            "y": 36.049
+          },
+          {
+            "x": 90,
+            "y": 45
+          },
+          {
+            "x": 81.575,
+            "y": 45
+          }
+        ]
+      }
+    ]
   },
-  "devices": [],
   "containers": [
     {
       "instanceId": "m04_ctr_1",
@@ -214,14 +1039,14 @@
     {
       "instanceId": "m04_ctr_2",
       "containerId": "m04_hazard_case",
-      "x": 70.0,
-      "y": 48.0,
+      "x": 70,
+      "y": 48,
       "capacityOverride": 5
     },
     {
       "instanceId": "m04_ctr_3",
       "containerId": "m04_orbital_pod",
-      "x": 49.0,
+      "x": 49,
       "y": 19.8,
       "capacityOverride": 5,
       "unlockStage": 2
@@ -241,95 +1066,234 @@
       "capacityOverride": 5
     }
   ],
+  "lootPools": [
+    {
+      "poolId": "maploot.m04_solaris.stage0.large_chest",
+      "scope": "exclusive",
+      "tags": [
+        "m04"
+      ],
+      "stage": 0,
+      "refreshMode": "initial",
+      "preserveOrder": true,
+      "entries": [
+        {
+          "item": {
+            "templateId": "arm_db_ab651ff6",
+            "originName": "【宇航服】",
+            "itemId": "arm_db_ab651ff6",
+            "name": "【宇航服】",
+            "kind": "DB",
+            "effect": 80,
+            "stack": 30,
+            "maxStack": 30,
+            "flags": [
+              "a"
+            ]
+          },
+          "count": 2
+        },
+        {
+          "item": {
+            "weaponClass": "wd_mine",
+            "templateId": "wep_wd_ied_bb0145ef",
+            "originName": "辐射IED",
+            "itemId": "wep_wd_ied_bb0145ef",
+            "name": "辐射IED",
+            "kind": "WD",
+            "effect": 120,
+            "stack": 5,
+            "maxStack": 5,
+            "flags": [
+              "e",
+              "d"
+            ]
+          },
+          "count": 5
+        }
+      ]
+    },
+    {
+      "poolId": "maploot.m04_solaris.stage0.small_chest",
+      "scope": "exclusive",
+      "tags": [
+        "m04"
+      ],
+      "stage": 0,
+      "refreshMode": "initial",
+      "preserveOrder": true,
+      "entries": [
+        {
+          "item": {
+            "weaponClass": "wc_lob",
+            "templateId": "wep_wc_bda94a60",
+            "originName": "手榴弹",
+            "itemId": "wep_wc_bda94a60",
+            "name": "手榴弹",
+            "kind": "WC",
+            "effect": 40,
+            "stack": 5,
+            "maxStack": 5,
+            "flags": [
+              "d"
+            ]
+          },
+          "count": 5
+        },
+        {
+          "item": {
+            "templateId": "con_hb_a9fa7138",
+            "originName": "索拉利斯之雨",
+            "itemId": "con_hb_a9fa7138",
+            "name": "索拉利斯之雨",
+            "kind": "HB",
+            "effect": 15,
+            "stack": 15,
+            "maxStack": 15
+          },
+          "count": 10
+        },
+        {
+          "item": {
+            "templateId": "con_pb_c1a854af",
+            "originName": "索拉利斯之雨",
+            "itemId": "con_pb_c1a854af",
+            "name": "索拉利斯之雨",
+            "kind": "PB",
+            "effect": 15,
+            "stack": 15,
+            "maxStack": 15
+          },
+          "count": 4
+        },
+        {
+          "item": {
+            "templateId": "itm_ew_e1c3bd32",
+            "originName": "天气控制器",
+            "itemId": "itm_ew_e1c3bd32",
+            "name": "天气控制器",
+            "kind": "EW",
+            "effect": 1,
+            "stack": 1,
+            "maxStack": 1,
+            "meta": "99"
+          },
+          "count": 1
+        },
+        {
+          "item": {
+            "templateId": "itm_er_b46e76b7",
+            "originName": "生命探测器",
+            "itemId": "itm_er_b46e76b7",
+            "name": "生命探测器",
+            "kind": "ER",
+            "effect": 1,
+            "stack": 1,
+            "maxStack": 1
+          },
+          "count": 5
+        },
+        {
+          "item": {
+            "templateId": "trp_tn_5c989718",
+            "originName": "钢琴线",
+            "itemId": "trp_tn_5c989718",
+            "name": "钢琴线",
+            "kind": "TN",
+            "effect": 140,
+            "stack": 1,
+            "maxStack": 1
+          },
+          "count": 4
+        },
+        {
+          "item": {
+            "templateId": "amm_gbe_552b3a42",
+            "originName": "枪械电池",
+            "itemId": "amm_gbe_552b3a42",
+            "name": "枪械电池",
+            "kind": "GBe",
+            "effect": 1,
+            "stack": 20,
+            "maxStack": 20
+          },
+          "count": 5
+        }
+      ]
+    },
+    {
+      "poolId": "maploot.m04_solaris.stage1.large_chest",
+      "scope": "exclusive",
+      "tags": [
+        "m04"
+      ],
+      "stage": 1,
+      "refreshMode": "restock",
+      "preserveOrder": true,
+      "entries": [
+        {
+          "item": {
+            "templateId": "arm_db_b0e1771f",
+            "originName": "【宇航服】",
+            "itemId": "arm_db_b0e1771f",
+            "name": "【宇航服】",
+            "kind": "DB",
+            "effect": 160,
+            "stack": 30,
+            "maxStack": 30,
+            "flags": [
+              "a"
+            ]
+          },
+          "count": 2
+        },
+        {
+          "item": {
+            "weaponClass": "wd_mine",
+            "templateId": "wep_wd_ied_bb0145ef",
+            "originName": "辐射IED",
+            "itemId": "wep_wd_ied_bb0145ef",
+            "name": "辐射IED",
+            "kind": "WD",
+            "effect": 120,
+            "stack": 5,
+            "maxStack": 5,
+            "flags": [
+              "e",
+              "d"
+            ]
+          },
+          "count": 5
+        }
+      ]
+    },
+    {
+      "poolId": "maploot.m04_solaris.stage2.small_chest",
+      "scope": "exclusive",
+      "tags": [
+        "m04"
+      ],
+      "stage": 2,
+      "refreshMode": "restock",
+      "preserveOrder": true,
+      "entries": [
+        {
+          "item": {
+            "templateId": "itm_er_b46e76b7",
+            "originName": "生命探测器",
+            "itemId": "itm_er_b46e76b7",
+            "name": "生命探测器",
+            "kind": "ER",
+            "effect": 1,
+            "stack": 1,
+            "maxStack": 1
+          },
+          "count": 5
+        }
+      ]
+    }
+  ],
   "itemSpawns": [
-    {
-      "areaStage": 0,
-      "count": 5,
-      "spawnTier": "ground",
-      "item": {
-        "templateId": "wep_wc_bda94a60"
-      }
-    },
-    {
-      "areaStage": 0,
-      "count": 2,
-      "spawnTier": "ground",
-      "item": {
-        "templateId": "arm_db_ab651ff6"
-      }
-    },
-    {
-      "areaStage": 1,
-      "count": 2,
-      "spawnTier": "ground",
-      "item": {
-        "templateId": "arm_db_b0e1771f"
-      }
-    },
-    {
-      "areaStage": 0,
-      "count": 10,
-      "spawnTier": "ground",
-      "item": {
-        "templateId": "con_hb_a9fa7138"
-      }
-    },
-    {
-      "areaStage": 99,
-      "count": 4,
-      "spawnTier": "ground",
-      "item": {
-        "templateId": "con_pb_c1a854af"
-      }
-    },
-    {
-      "areaStage": 0,
-      "count": 5,
-      "spawnTier": "ground",
-      "item": {
-        "templateId": "wep_wd_ied_bb0145ef"
-      }
-    },
-    {
-      "areaStage": 1,
-      "count": 5,
-      "spawnTier": "ground",
-      "item": {
-        "templateId": "wep_wd_ied_bb0145ef"
-      }
-    },
-    {
-      "areaStage": 0,
-      "count": 1,
-      "spawnTier": "ground",
-      "item": {
-        "templateId": "itm_ew_e1c3bd32"
-      }
-    },
-    {
-      "areaStage": 0,
-      "count": 5,
-      "spawnTier": "ground",
-      "item": {
-        "templateId": "itm_er_b46e76b7"
-      }
-    },
-    {
-      "areaStage": 2,
-      "count": 5,
-      "spawnTier": "ground",
-      "item": {
-        "templateId": "itm_er_b46e76b7"
-      }
-    },
-    {
-      "areaStage": 0,
-      "count": 4,
-      "spawnTier": "ground",
-      "item": {
-        "templateId": "trp_tn_5c989718"
-      }
-    },
     {
       "areaStage": 0,
       "count": 4,
@@ -337,16 +1301,6 @@
       "item": {
         "templateId": "trp_to_39cb9477"
       }
-    },
-    {
-      "areaStage": 0,
-      "count": 5,
-      "spawnTier": "ground",
-      "item": {
-        "templateId": "amm_gbe_552b3a42",
-        "stack": 20
-      }
     }
-  ],
-  "npcSpawns": {}
+  ]
 }

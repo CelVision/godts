@@ -13,10 +13,8 @@
   "weatherExposure": 1,
   "baseFloor": {
     "asset": "/assets/terrains/m23_desolate_snowfield.png",
-    "tileMeters": 15,
-    "isFullMap": false
+    "tileMeters": 15
   },
-  "buildings": [],
   "outdoorEntities": [
     {
       "id": "sr_1",
@@ -28,8 +26,8 @@
     {
       "id": "sr_2",
       "atomId": "tile.m23.snow_ridge",
-      "x": 22.0,
-      "y": 64.0,
+      "x": 22,
+      "y": 64,
       "rotDeg": 32
     },
     {
@@ -42,22 +40,22 @@
     {
       "id": "sr_4",
       "atomId": "tile.m23.snow_drift",
-      "x": 24.0,
+      "x": 24,
       "y": 26.5,
       "rotDeg": 15
     },
     {
       "id": "sr_5",
       "atomId": "tile.m23.snow_ridge",
-      "x": 74.0,
-      "y": 44.0,
+      "x": 74,
+      "y": 44,
       "rotDeg": 40
     },
     {
       "id": "sr_6",
       "atomId": "tile.m23.snow_drift",
-      "x": 45.0,
-      "y": 54.0,
+      "x": 45,
+      "y": 54,
       "rotDeg": -8
     },
     {
@@ -69,7 +67,7 @@
     {
       "id": "gear_1",
       "atomId": "prop.m23.gears",
-      "x": 38.0,
+      "x": 38,
       "y": 14.5,
       "rotDeg": 24
     },
@@ -83,20 +81,20 @@
     {
       "id": "airship_se",
       "atomId": "prop.m23.airship",
-      "x": 66.0,
+      "x": 66,
       "y": 61.5
     },
     {
       "id": "hull_sw",
       "atomId": "prop.m23.hull",
       "x": 22.5,
-      "y": 54.0,
+      "y": 54,
       "rotDeg": -12
     },
     {
       "id": "hull_s",
       "atomId": "prop.m23.hull",
-      "x": 42.0,
+      "x": 42,
       "y": 75.5,
       "rotDeg": 18
     },
@@ -129,33 +127,32 @@
       "id": "orb_se",
       "atomId": "prop.m23.orb_shrine",
       "x": 73.5,
-      "y": 79.0
+      "y": 79
     },
     {
       "id": "fr_00",
       "atomId": "prop.m23.frost_1",
       "x": 9.5,
-      "y": 12.0,
-      "rotDeg": 0
+      "y": 12
     },
     {
       "id": "fr_01",
       "atomId": "prop.m23.frost_2",
-      "x": 54.0,
-      "y": 12.0,
+      "x": 54,
+      "y": 12,
       "rotDeg": 39
     },
     {
       "id": "fr_02",
       "atomId": "prop.m23.frost_1",
-      "x": 63.0,
+      "x": 63,
       "y": 26.5,
       "rotDeg": 78
     },
     {
       "id": "fr_03",
       "atomId": "prop.m23.frost_2",
-      "x": 81.0,
+      "x": 81,
       "y": 14.5,
       "rotDeg": 117
     },
@@ -163,14 +160,14 @@
       "id": "fr_04",
       "atomId": "prop.m23.frost_1",
       "x": 80.5,
-      "y": 29.0,
+      "y": 29,
       "rotDeg": 156
     },
     {
       "id": "fr_05",
       "atomId": "prop.m23.frost_2",
       "x": 78.5,
-      "y": 49.0,
+      "y": 49,
       "rotDeg": 195
     },
     {
@@ -184,28 +181,28 @@
       "id": "fr_07",
       "atomId": "prop.m23.frost_2",
       "x": 10.5,
-      "y": 58.0,
+      "y": 58,
       "rotDeg": 273
     },
     {
       "id": "fr_08",
       "atomId": "prop.m23.frost_1",
       "x": 31.5,
-      "y": 43.0,
+      "y": 43,
       "rotDeg": 312
     },
     {
       "id": "fr_09",
       "atomId": "prop.m23.frost_2",
       "x": 53.5,
-      "y": 41.0,
+      "y": 41,
       "rotDeg": 351
     },
     {
       "id": "fr_10",
       "atomId": "prop.m23.frost_1",
       "x": 31.5,
-      "y": 67.0,
+      "y": 67,
       "rotDeg": 30
     },
     {
@@ -225,8 +222,8 @@
     {
       "id": "fr_13",
       "atomId": "prop.m23.frost_2",
-      "x": 12.0,
-      "y": 68.0,
+      "x": 12,
+      "y": 68,
       "rotDeg": 147
     },
     {
@@ -239,7 +236,7 @@
     {
       "id": "fr_15",
       "atomId": "prop.m23.frost_2",
-      "x": 65.0,
+      "x": 65,
       "y": 41.5,
       "rotDeg": 225
     }
@@ -248,9 +245,9 @@
     {
       "id": "tp_snow_safe",
       "shape": "circle",
-      "cx": 45.0,
-      "cy": 45.0,
-      "r": 8.0,
+      "cx": 45,
+      "cy": 45,
+      "r": 8,
       "tags": [
         "player_tp_safe",
         "no_trap_spawn"
@@ -275,18 +272,14 @@
       },
       {
         "x": 70.5,
-        "y": 71.0
+        "y": 71
       },
       {
         "x": 28.5,
         "y": 73.5
       }
-    ],
-    "obstacles": [],
-    "bushes": [],
-    "scenery": []
+    ]
   },
-  "devices": [],
   "containers": [
     {
       "instanceId": "m23_ctr_1",
@@ -300,7 +293,7 @@
       "instanceId": "m23_ctr_2",
       "containerId": "m23_light_orb_cradle",
       "x": 70.5,
-      "y": 71.0,
+      "y": 71,
       "capacityOverride": 4
     },
     {
@@ -311,102 +304,207 @@
       "capacityOverride": 4
     }
   ],
-  "itemSpawns": [
+  "lootPools": [
     {
-      "areaStage": 0,
-      "count": 1,
-      "spawnTier": "ground",
-      "item": {
-        "templateId": "arm_dh_a6e70310"
-      }
+      "poolId": "maploot.m23_fantasy_world.stage0.large_chest",
+      "scope": "exclusive",
+      "tags": [
+        "m23"
+      ],
+      "stage": 0,
+      "refreshMode": "initial",
+      "preserveOrder": true,
+      "entries": [
+        {
+          "item": {
+            "templateId": "arm_dh_a6e70310",
+            "originName": "幻之盔",
+            "itemId": "arm_dh_a6e70310",
+            "name": "幻之盔",
+            "kind": "DH",
+            "effect": 70,
+            "stack": 40,
+            "maxStack": 40
+          },
+          "count": 1
+        },
+        {
+          "item": {
+            "templateId": "arm_db_fbbf448f",
+            "originName": "幻之甲",
+            "itemId": "arm_db_fbbf448f",
+            "name": "幻之甲",
+            "kind": "DB",
+            "effect": 70,
+            "stack": 40,
+            "maxStack": 40,
+            "flags": [
+              "q"
+            ]
+          },
+          "count": 1
+        },
+        {
+          "item": {
+            "templateId": "arm_da_7295934d",
+            "originName": "幻之手镯",
+            "itemId": "arm_da_7295934d",
+            "name": "幻之手镯",
+            "kind": "DA",
+            "effect": 70,
+            "stack": 40,
+            "maxStack": 40
+          },
+          "count": 1
+        },
+        {
+          "item": {
+            "templateId": "arm_df_52908afc",
+            "originName": "幻之靴",
+            "itemId": "arm_df_52908afc",
+            "name": "幻之靴",
+            "kind": "DF",
+            "effect": 70,
+            "stack": 40,
+            "maxStack": 40
+          },
+          "count": 1
+        },
+        {
+          "item": {
+            "weaponClass": "wk_blade",
+            "templateId": "wep_wk_791094f0",
+            "originName": "幻之刃",
+            "itemId": "wep_wk_791094f0",
+            "name": "幻之刃",
+            "kind": "WK",
+            "effect": 80,
+            "stack": 40,
+            "maxStack": 40
+          },
+          "count": 1
+        }
+      ]
     },
     {
-      "areaStage": 0,
-      "count": 1,
-      "spawnTier": "ground",
-      "item": {
-        "templateId": "arm_db_fbbf448f"
-      }
+      "poolId": "maploot.m23_fantasy_world.stage0.small_chest",
+      "scope": "exclusive",
+      "tags": [
+        "m23"
+      ],
+      "stage": 0,
+      "refreshMode": "initial",
+      "preserveOrder": true,
+      "entries": [
+        {
+          "item": {
+            "templateId": "itm_x_5ed2001e",
+            "originName": "幻之使魔",
+            "itemId": "itm_x_5ed2001e",
+            "name": "幻之使魔",
+            "kind": "X",
+            "effect": 70,
+            "stack": 1,
+            "maxStack": 1
+          },
+          "count": 3
+        }
+      ]
     },
     {
-      "areaStage": 0,
-      "count": 1,
-      "spawnTier": "ground",
-      "item": {
-        "templateId": "arm_da_7295934d"
-      }
-    },
-    {
-      "areaStage": 0,
-      "count": 1,
-      "spawnTier": "ground",
-      "item": {
-        "templateId": "arm_df_52908afc"
-      }
-    },
-    {
-      "areaStage": 0,
-      "count": 1,
-      "spawnTier": "ground",
-      "item": {
-        "templateId": "wep_wk_791094f0"
-      }
-    },
-    {
-      "areaStage": 0,
-      "count": 3,
-      "spawnTier": "ground",
-      "item": {
-        "templateId": "itm_x_5ed2001e"
-      }
-    },
-    {
-      "areaStage": 1,
-      "count": 1,
-      "spawnTier": "ground",
-      "item": {
-        "templateId": "arm_dh_84e146ff"
-      }
-    },
-    {
-      "areaStage": 1,
-      "count": 1,
-      "spawnTier": "ground",
-      "item": {
-        "templateId": "arm_db_244054ca"
-      }
-    },
-    {
-      "areaStage": 1,
-      "count": 1,
-      "spawnTier": "ground",
-      "item": {
-        "templateId": "arm_da_91d564aa"
-      }
-    },
-    {
-      "areaStage": 1,
-      "count": 1,
-      "spawnTier": "ground",
-      "item": {
-        "templateId": "arm_df_fb891171"
-      }
-    },
-    {
-      "areaStage": 1,
-      "count": 1,
-      "spawnTier": "ground",
-      "item": {
-        "templateId": "wep_wk_791094f0"
-      }
-    },
-    {
-      "areaStage": 1,
-      "count": 1,
-      "spawnTier": "ground",
-      "item": {
-        "templateId": "wep_wd_0324d760"
-      }
+      "poolId": "maploot.m23_fantasy_world.stage1.large_chest",
+      "scope": "exclusive",
+      "tags": [
+        "m23"
+      ],
+      "stage": 1,
+      "refreshMode": "restock",
+      "preserveOrder": true,
+      "entries": [
+        {
+          "item": {
+            "templateId": "arm_dh_84e146ff",
+            "originName": "幻之盔",
+            "itemId": "arm_dh_84e146ff",
+            "name": "幻之盔",
+            "kind": "DH",
+            "effect": 80,
+            "stack": 40,
+            "maxStack": 40
+          },
+          "count": 1
+        },
+        {
+          "item": {
+            "templateId": "arm_db_244054ca",
+            "originName": "幻之甲",
+            "itemId": "arm_db_244054ca",
+            "name": "幻之甲",
+            "kind": "DB",
+            "effect": 80,
+            "stack": 40,
+            "maxStack": 40
+          },
+          "count": 1
+        },
+        {
+          "item": {
+            "templateId": "arm_da_91d564aa",
+            "originName": "幻之手镯",
+            "itemId": "arm_da_91d564aa",
+            "name": "幻之手镯",
+            "kind": "DA",
+            "effect": 80,
+            "stack": 40,
+            "maxStack": 40
+          },
+          "count": 1
+        },
+        {
+          "item": {
+            "templateId": "arm_df_fb891171",
+            "originName": "幻之靴",
+            "itemId": "arm_df_fb891171",
+            "name": "幻之靴",
+            "kind": "DF",
+            "effect": 80,
+            "stack": 40,
+            "maxStack": 40
+          },
+          "count": 1
+        },
+        {
+          "item": {
+            "weaponClass": "wk_blade",
+            "templateId": "wep_wk_791094f0",
+            "originName": "幻之刃",
+            "itemId": "wep_wk_791094f0",
+            "name": "幻之刃",
+            "kind": "WK",
+            "effect": 80,
+            "stack": 40,
+            "maxStack": 40
+          },
+          "count": 1
+        },
+        {
+          "item": {
+            "weaponClass": "wd_mine",
+            "templateId": "wep_wd_0324d760",
+            "originName": "幻之使魔",
+            "itemId": "wep_wd_0324d760",
+            "name": "幻之使魔",
+            "kind": "WD",
+            "effect": 80,
+            "stack": 40,
+            "maxStack": 40,
+            "flags": [
+              "d"
+            ]
+          },
+          "count": 1
+        }
+      ]
     }
   ],
   "npcSpawns": {

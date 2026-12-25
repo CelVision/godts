@@ -13,7 +13,6 @@
         >{{ totalCount }}</span>
       </div>
       <span v-if="isBagDroppingHere" class="text-[10px] text-amber-300 font-semibold">松手丢弃到地面</span>
-      <span v-else-if="unopenedChests.some((x) => !x.chest.dormant)" class="text-[10px] font-mono text-amber-300">[F]开箱</span>
     </div>
 
     <div class="flex-1 min-h-0 overflow-y-auto p-1.5 space-y-1 text-xs">
@@ -22,24 +21,18 @@
         v-for="nc in unopenedChests"
         :key="'nuc-' + nc.chest.id"
         type="button"
-        :disabled="Boolean(nc.chest.dormant)"
+        :disabled="nc.chest.dormant || nc.chest.id !== targetId"
+        :title="chestDetails(nc.chest)"
         class="w-full px-2 py-1 border flex items-center justify-between gap-1.5 rounded-xs"
-        :class="nc.chest.dormant
+        :class="nc.chest.dormant || nc.chest.id !== targetId
           ? 'border-slate-500/55 bg-slate-900/70 text-slate-400 cursor-not-allowed'
           : 'border-amber-400/65 bg-[#1b1408] hover:border-yellow-300 text-amber-100 cursor-pointer'"
         @click="!nc.chest.dormant && $emit('cmd', $event, 'interact')"
       >
-        <span class="font-bold truncate">
-          {{ nc.chest.dormant ? '[封锁]' : '[F]' }} {{ nc.chest.label || ((nc.chest.tier || 'large') === 'large' ? '稀有宝箱' : '小型补给箱') }}
+        <span class="truncate text-[10px]">
+          {{ nc.chest.dormant || nc.chest.id === targetId ? chestPrompt(nc.chest) : '未打开' }}
         </span>
-        <span
-          class="text-[10px] font-mono neo-tabular shrink-0"
-          :class="nc.chest.dormant ? 'text-slate-400' : 'text-amber-200'"
-        >
-          {{ nc.chest.dormant
-            ? `${nc.chest.unlockStage ?? 1}禁解锁`
-            : (nc.chest.tier || 'large') === 'large' ? '-10体' : `${nc.chest.itemCount ?? 0}格` }} · {{ nc.dist.toFixed(1) }}m
-        </span>
+        <span v-if="nc.dist != null" class="text-[10px] font-mono neo-tabular shrink-0">{{ nc.dist.toFixed(1) }}m</span>
       </button>
 
       <!-- Opened Chest Items (click to loot or drag anywhere into [1~7]) -->
@@ -186,7 +179,8 @@ import {
   type DropTarget,
 } from '../../game/dragDrop';
 import { computeDurabilityRatio, formatDurability, itemCategoryTheme, itemKindLabel } from '../../game/itemMeta';
-import type { BagItemView, ChestView, CorpseView, GroundItemView, WorldSnapshot } from '../../game/types';
+import { chestDetails, chestPrompt, chestTargetId, nearbyChestItems, nearbyChests } from '../../game/nearbyChests';
+import type { BagItemView, CorpseView, GroundItemView, WorldSnapshot } from '../../game/types';
 
 const props = defineProps<{
   snap: WorldSnapshot;
@@ -203,33 +197,9 @@ const isBagDroppingHere = computed(() =>
   dragState.target.kind === 'map',
 );
 
-const unopenedChests = computed<Array<{ chest: ChestView; dist: number }>>(() => {
-  const sx = props.snap.self.x;
-  const sy = props.snap.self.y;
-  const out: Array<{ chest: ChestView; dist: number }> = [];
-  for (const c of props.snap.chests ?? []) {
-    if (c.opened) continue;
-    const d = torusDist(sx, sy, c.x, c.y);
-    if (d <= 2.65) out.push({ chest: c, dist: d });
-  }
-  out.sort((a, b) => a.dist - b.dist || a.chest.id - b.chest.id);
-  return out;
-});
-
-const openedChestItems = computed<Array<{ chestId: number; item: BagItemView }>>(() => {
-  const sx = props.snap.self.x;
-  const sy = props.snap.self.y;
-  const chests = (props.snap.chests ?? [])
-    .filter((c) => c.opened && c.items && c.items.length > 0 && torusDist(sx, sy, c.x, c.y) <= 2.65)
-    .sort((a, b) => torusDist(sx, sy, a.x, a.y) - torusDist(sx, sy, b.x, b.y));
-  const out: Array<{ chestId: number; item: BagItemView }> = [];
-  for (const ch of chests) {
-    for (const it of ch.items ?? []) {
-      out.push({ chestId: ch.id, item: it });
-    }
-  }
-  return out;
-});
+const targetId = computed(() => chestTargetId(props.snap));
+const unopenedChests = computed(() => nearbyChests(props.snap, false));
+const openedChestItems = computed(() => nearbyChestItems(props.snap));
 
 const groundItems = computed<Array<{ item: GroundItemView; dist: number }>>(() => {
   const sx = props.snap.self.x;

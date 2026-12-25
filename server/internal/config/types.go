@@ -268,18 +268,19 @@ type MapDef struct {
 }
 
 type MapBranch struct {
-	BranchID    int            `json:"branchId"`
-	Name        string         `json:"name"`
-	GridCoord   string         `json:"gridCoord,omitempty"`
-	Description string         `json:"description,omitempty"`
-	BG          string         `json:"bg,omitempty"`
-	Events      []string       `json:"events,omitempty"`
-	IsIndoor    bool           `json:"isIndoor"`
-	Flags       []string       `json:"flags,omitempty"`
-	Tag         string         `json:"tag,omitempty"`
-	ItemSpawns  []MapItemSpawn `json:"itemSpawns,omitempty"`
-	NPCSpawns   map[int]int    `json:"npcSpawns,omitempty"`
-	Spatial     MapSpatial     `json:"spatial"`
+	BranchID       int                     `json:"branchId"`
+	Name           string                  `json:"name"`
+	GridCoord      string                  `json:"gridCoord,omitempty"`
+	Description    string                  `json:"description,omitempty"`
+	BG             string                  `json:"bg,omitempty"`
+	Events         []string                `json:"events,omitempty"`
+	IsIndoor       bool                    `json:"isIndoor"`
+	Flags          []string                `json:"flags,omitempty"`
+	Tag            string                  `json:"tag,omitempty"`
+	ItemSpawns     []MapItemSpawn          `json:"itemSpawns,omitempty"`
+	NPCSpawns      map[int]int             `json:"npcSpawns,omitempty"`
+	NPCSpawnPoints map[int][]NPCSpawnPoint `json:"npcSpawnPoints,omitempty"`
+	Spatial        MapSpatial              `json:"spatial"`
 }
 
 type MapItemSpawn struct {

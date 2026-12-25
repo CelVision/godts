@@ -13,29 +13,26 @@
   "weatherExposure": 1,
   "baseFloor": {
     "asset": "/assets/terrains/m22_emerald_meadow_grass.png",
-    "tileMeters": 15,
-    "isFullMap": false
+    "tileMeters": 15
   },
-  "buildings": [],
   "outdoorEntities": [
     {
       "id": "alt_n",
       "atomId": "tile.m22.altar_snow",
-      "x": 45.0,
-      "y": 14.5,
-      "rotDeg": 0
+      "x": 45,
+      "y": 14.5
     },
     {
       "id": "alt_e",
       "atomId": "tile.m22.altar_sakura",
       "x": 75.5,
-      "y": 45.0,
+      "y": 45,
       "rotDeg": -90
     },
     {
       "id": "alt_s",
       "atomId": "tile.m22.altar_sun",
-      "x": 45.0,
+      "x": 45,
       "y": 75.5,
       "rotDeg": 180
     },
@@ -43,13 +40,13 @@
       "id": "alt_w",
       "atomId": "tile.m22.altar_maple",
       "x": 14.5,
-      "y": 45.0,
+      "y": 45,
       "rotDeg": 90
     },
     {
       "id": "bk_n",
       "atomId": "tile.m22.blanket",
-      "x": 51.0,
+      "x": 51,
       "y": 18.8,
       "rotDeg": 18
     },
@@ -105,14 +102,14 @@
     {
       "id": "wt_roots",
       "atomId": "prop.m22.roots",
-      "x": 45.0,
-      "y": 45.0
+      "x": 45,
+      "y": 45
     },
     {
       "id": "wt_canopy",
       "atomId": "prop.m22.world_canopy",
-      "x": 45.0,
-      "y": 45.0
+      "x": 45,
+      "y": 45
     },
     {
       "id": "bl_1",
@@ -124,7 +121,7 @@
       "id": "bl_2",
       "atomId": "prop.m22.boulder_2",
       "x": 26.5,
-      "y": 28.0
+      "y": 28
     },
     {
       "id": "bl_3",
@@ -136,26 +133,26 @@
     {
       "id": "bl_4",
       "atomId": "prop.m22.boulder_2",
-      "x": 63.0,
+      "x": 63,
       "y": 24.5
     },
     {
       "id": "bl_5",
       "atomId": "prop.m22.boulder_1",
       "x": 15.5,
-      "y": 72.0,
+      "y": 72,
       "rotDeg": -28
     },
     {
       "id": "bl_6",
       "atomId": "prop.m22.boulder_2",
-      "x": 28.0,
+      "x": 28,
       "y": 65.5
     },
     {
       "id": "bl_7",
       "atomId": "prop.m22.boulder_1",
-      "x": 76.0,
+      "x": 76,
       "y": 71.5,
       "rotDeg": 18
     },
@@ -163,34 +160,33 @@
       "id": "bl_8",
       "atomId": "prop.m22.boulder_2",
       "x": 62.5,
-      "y": 66.0
+      "y": 66
     },
     {
       "id": "rt_1",
       "atomId": "prop.m22.root_cov",
-      "x": 29.0,
-      "y": 39.0,
+      "x": 29,
+      "y": 39,
       "rotDeg": 25
     },
     {
       "id": "rt_2",
       "atomId": "prop.m22.root_cov",
       "x": 61.5,
-      "y": 51.0,
+      "y": 51,
       "rotDeg": -25
     },
     {
       "id": "cl_00",
       "atomId": "prop.m22.clover_1",
       "x": 10.5,
-      "y": 10.5,
-      "rotDeg": 0
+      "y": 10.5
     },
     {
       "id": "cl_01",
       "atomId": "prop.m22.clover_2",
       "x": 24.5,
-      "y": 11.0,
+      "y": 11,
       "rotDeg": 43
     },
     {
@@ -203,7 +199,7 @@
     {
       "id": "cl_03",
       "atomId": "prop.m22.clover_2",
-      "x": 65.0,
+      "x": 65,
       "y": 9.5,
       "rotDeg": 129
     },
@@ -217,8 +213,8 @@
     {
       "id": "cl_05",
       "atomId": "prop.m22.clover_2",
-      "x": 80.0,
-      "y": 26.0,
+      "x": 80,
+      "y": 26,
       "rotDeg": 215
     },
     {
@@ -231,7 +227,7 @@
     {
       "id": "cl_07",
       "atomId": "prop.m22.clover_2",
-      "x": 10.0,
+      "x": 10,
       "y": 79.5,
       "rotDeg": 301
     },
@@ -239,7 +235,7 @@
       "id": "cl_08",
       "atomId": "prop.m22.clover_1",
       "x": 24.5,
-      "y": 80.0,
+      "y": 80,
       "rotDeg": 344
     },
     {
@@ -252,7 +248,7 @@
     {
       "id": "cl_10",
       "atomId": "prop.m22.clover_1",
-      "x": 80.0,
+      "x": 80,
       "y": 79.5,
       "rotDeg": 70
     },
@@ -260,20 +256,20 @@
       "id": "cl_11",
       "atomId": "prop.m22.clover_2",
       "x": 80.5,
-      "y": 63.0,
+      "y": 63,
       "rotDeg": 113
     },
     {
       "id": "cl_12",
       "atomId": "prop.m22.clover_1",
       "x": 31.5,
-      "y": 18.0,
+      "y": 18,
       "rotDeg": 156
     },
     {
       "id": "cl_13",
       "atomId": "prop.m22.clover_2",
-      "x": 59.0,
+      "x": 59,
       "y": 17.5,
       "rotDeg": 199
     },
@@ -288,7 +284,7 @@
       "id": "cl_15",
       "atomId": "prop.m22.clover_2",
       "x": 58.5,
-      "y": 73.0,
+      "y": 73,
       "rotDeg": 285
     }
   ],
@@ -296,7 +292,7 @@
     {
       "id": "tp_tree_safe",
       "shape": "circle",
-      "cx": 45.0,
+      "cx": 45,
       "cy": 28.5,
       "r": 5.5,
       "tags": [
@@ -326,7 +322,7 @@
         "y": 38.5
       },
       {
-        "x": 45.0,
+        "x": 45,
         "y": 56.5
       },
       {
@@ -335,14 +331,10 @@
       },
       {
         "x": 20.5,
-        "y": 45.0
+        "y": 45
       }
-    ],
-    "obstacles": [],
-    "bushes": [],
-    "scenery": []
+    ]
   },
-  "devices": [],
   "containers": [
     {
       "instanceId": "m22_ctr_1",
@@ -361,7 +353,7 @@
     {
       "instanceId": "m22_ctr_3",
       "containerId": "m22_miracle_root_hollow",
-      "x": 45.0,
+      "x": 45,
       "y": 56.5,
       "capacityOverride": 4
     },
@@ -376,130 +368,268 @@
       "instanceId": "m22_ctr_5",
       "containerId": "m22_season_doll_monument",
       "x": 20.5,
-      "y": 45.0,
+      "y": 45,
       "capacityOverride": 4
     }
   ],
-  "itemSpawns": [
+  "lootPools": [
     {
-      "areaStage": 0,
-      "count": 5,
-      "spawnTier": "ground",
-      "item": {
-        "templateId": "arm_dh_641291a2"
-      }
+      "poolId": "maploot.m22_origin_tree.stage0.small_chest",
+      "scope": "exclusive",
+      "tags": [
+        "m22"
+      ],
+      "stage": 0,
+      "refreshMode": "initial",
+      "preserveOrder": true,
+      "entries": [
+        {
+          "item": {
+            "templateId": "arm_dh_641291a2",
+            "originName": "红色的发圈",
+            "itemId": "arm_dh_641291a2",
+            "name": "红色的发圈",
+            "kind": "DH",
+            "effect": 37,
+            "stack": 17,
+            "maxStack": 17
+          },
+          "count": 5
+        },
+        {
+          "item": {
+            "templateId": "arm_da_e2ea61d3",
+            "originName": "带翅膀的书包",
+            "itemId": "arm_da_e2ea61d3",
+            "name": "带翅膀的书包",
+            "kind": "DA",
+            "effect": 37,
+            "stack": 17,
+            "maxStack": 17
+          },
+          "count": 5
+        },
+        {
+          "item": {
+            "templateId": "arm_db_1cc454fc",
+            "originName": "桔黄色的大衣",
+            "itemId": "arm_db_1cc454fc",
+            "name": "桔黄色的大衣",
+            "kind": "DB",
+            "effect": 37,
+            "stack": 17,
+            "maxStack": 17,
+            "flags": [
+              "I"
+            ]
+          },
+          "count": 5
+        },
+        {
+          "item": {
+            "templateId": "itm_x_f69eb2ad",
+            "originName": "天使玩偶",
+            "itemId": "itm_x_f69eb2ad",
+            "name": "天使玩偶",
+            "kind": "X",
+            "effect": 1,
+            "stack": 1,
+            "maxStack": 1
+          },
+          "count": 3
+        },
+        {
+          "item": {
+            "templateId": "itm_x_0d65ff3b",
+            "originName": "团子玩偶",
+            "itemId": "itm_x_0d65ff3b",
+            "name": "团子玩偶",
+            "kind": "X",
+            "effect": 1,
+            "stack": 1,
+            "maxStack": 1
+          },
+          "count": 3
+        },
+        {
+          "item": {
+            "templateId": "itm_x_4d3e2a3a",
+            "originName": "恐龙玩偶",
+            "itemId": "itm_x_4d3e2a3a",
+            "name": "恐龙玩偶",
+            "kind": "X",
+            "effect": 1,
+            "stack": 1,
+            "maxStack": 1
+          },
+          "count": 3
+        },
+        {
+          "item": {
+            "templateId": "con_hs_a5140466",
+            "originName": "柠檬汁",
+            "itemId": "con_hs_a5140466",
+            "name": "柠檬汁",
+            "kind": "HS",
+            "effect": 75,
+            "stack": 2,
+            "maxStack": 2
+          },
+          "count": 7
+        },
+        {
+          "item": {
+            "templateId": "con_hb_67673a46",
+            "originName": "杏仁豆腐",
+            "itemId": "con_hb_67673a46",
+            "name": "杏仁豆腐",
+            "kind": "HB",
+            "effect": 77,
+            "stack": 1,
+            "maxStack": 1
+          },
+          "count": 37
+        },
+        {
+          "item": {
+            "templateId": "con_hb_67673a46",
+            "originName": "杏仁豆腐",
+            "itemId": "con_hb_67673a46",
+            "name": "杏仁豆腐",
+            "kind": "HB",
+            "effect": 77,
+            "stack": 1,
+            "maxStack": 1
+          },
+          "count": 7
+        },
+        {
+          "item": {
+            "templateId": "con_hb_aa896a5e",
+            "originName": "奇迹-白魔法",
+            "itemId": "con_hb_aa896a5e",
+            "name": "奇迹-白魔法",
+            "kind": "HB",
+            "effect": 1232,
+            "stack": 1,
+            "maxStack": 1
+          },
+          "count": 3
+        }
+      ]
     },
     {
-      "areaStage": 0,
-      "count": 5,
-      "spawnTier": "ground",
-      "item": {
-        "templateId": "arm_da_e2ea61d3"
-      }
+      "poolId": "maploot.m22_origin_tree.stage1.small_chest",
+      "scope": "exclusive",
+      "tags": [
+        "m22"
+      ],
+      "stage": 1,
+      "refreshMode": "restock",
+      "preserveOrder": true,
+      "entries": [
+        {
+          "item": {
+            "templateId": "con_hb_7d739e6d",
+            "originName": "奇迹-幻想",
+            "itemId": "con_hb_7d739e6d",
+            "name": "奇迹-幻想",
+            "kind": "HB",
+            "effect": 2343,
+            "stack": 2,
+            "maxStack": 2
+          },
+          "count": 3
+        }
+      ]
     },
     {
-      "areaStage": 0,
-      "count": 5,
-      "spawnTier": "ground",
-      "item": {
-        "templateId": "arm_db_1cc454fc"
-      }
+      "poolId": "maploot.m22_origin_tree.stage2.small_chest",
+      "scope": "exclusive",
+      "tags": [
+        "m22"
+      ],
+      "stage": 2,
+      "refreshMode": "restock",
+      "preserveOrder": true,
+      "entries": [
+        {
+          "item": {
+            "templateId": "con_hs_a5140466",
+            "originName": "柠檬汁",
+            "itemId": "con_hs_a5140466",
+            "name": "柠檬汁",
+            "kind": "HS",
+            "effect": 75,
+            "stack": 2,
+            "maxStack": 2
+          },
+          "count": 5
+        },
+        {
+          "item": {
+            "templateId": "con_hb_a0d33684",
+            "originName": "奇迹-永恒",
+            "itemId": "con_hb_a0d33684",
+            "name": "奇迹-永恒",
+            "kind": "HB",
+            "effect": 3454,
+            "stack": 3,
+            "maxStack": 3
+          },
+          "count": 3
+        }
+      ]
     },
     {
-      "areaStage": 0,
-      "count": 3,
-      "spawnTier": "ground",
-      "item": {
-        "templateId": "itm_x_f69eb2ad"
-      }
+      "poolId": "maploot.m22_origin_tree.stage3.small_chest",
+      "scope": "exclusive",
+      "tags": [
+        "m22"
+      ],
+      "stage": 3,
+      "refreshMode": "restock",
+      "preserveOrder": true,
+      "entries": [
+        {
+          "item": {
+            "templateId": "con_hb_6ed26789",
+            "originName": "奇迹-希望",
+            "itemId": "con_hb_6ed26789",
+            "name": "奇迹-希望",
+            "kind": "HB",
+            "effect": 4565,
+            "stack": 4,
+            "maxStack": 4
+          },
+          "count": 3
+        }
+      ]
     },
     {
-      "areaStage": 0,
-      "count": 3,
-      "spawnTier": "ground",
-      "item": {
-        "templateId": "itm_x_0d65ff3b"
-      }
-    },
-    {
-      "areaStage": 0,
-      "count": 3,
-      "spawnTier": "ground",
-      "item": {
-        "templateId": "itm_x_4d3e2a3a"
-      }
-    },
-    {
-      "areaStage": 0,
-      "count": 7,
-      "spawnTier": "ground",
-      "item": {
-        "templateId": "con_hs_a5140466"
-      }
-    },
-    {
-      "areaStage": 2,
-      "count": 5,
-      "spawnTier": "ground",
-      "item": {
-        "templateId": "con_hs_a5140466"
-      }
-    },
-    {
-      "areaStage": 0,
-      "count": 37,
-      "spawnTier": "ground",
-      "item": {
-        "templateId": "con_hb_67673a46"
-      }
-    },
-    {
-      "areaStage": 99,
-      "count": 7,
-      "spawnTier": "ground",
-      "item": {
-        "templateId": "con_hb_67673a46"
-      }
-    },
-    {
-      "areaStage": 0,
-      "count": 3,
-      "spawnTier": "ground",
-      "item": {
-        "templateId": "con_hb_aa896a5e"
-      }
-    },
-    {
-      "areaStage": 1,
-      "count": 3,
-      "spawnTier": "ground",
-      "item": {
-        "templateId": "con_hb_7d739e6d"
-      }
-    },
-    {
-      "areaStage": 2,
-      "count": 3,
-      "spawnTier": "ground",
-      "item": {
-        "templateId": "con_hb_a0d33684"
-      }
-    },
-    {
-      "areaStage": 3,
-      "count": 3,
-      "spawnTier": "ground",
-      "item": {
-        "templateId": "con_hb_6ed26789"
-      }
-    },
-    {
-      "areaStage": 4,
-      "count": 3,
-      "spawnTier": "ground",
-      "item": {
-        "templateId": "con_hb_44a9e72b"
-      }
+      "poolId": "maploot.m22_origin_tree.stage4.small_chest",
+      "scope": "exclusive",
+      "tags": [
+        "m22"
+      ],
+      "stage": 4,
+      "refreshMode": "restock",
+      "preserveOrder": true,
+      "entries": [
+        {
+          "item": {
+            "templateId": "con_hb_44a9e72b",
+            "originName": "奇迹-友情",
+            "itemId": "con_hb_44a9e72b",
+            "name": "奇迹-友情",
+            "kind": "HB",
+            "effect": 5676,
+            "stack": 5,
+            "maxStack": 5
+          },
+          "count": 3
+        }
+      ]
     }
   ],
   "npcSpawns": {

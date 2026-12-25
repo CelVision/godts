@@ -19,52 +19,48 @@
     {
       "id": "bld_nw_lab",
       "buildingId": "bld.m01.corner_lab",
-      "x": 6.0,
-      "y": 6.0,
-      "rotDeg": 0
+      "x": 6,
+      "y": 6
     },
     {
       "id": "bld_ne_sub",
       "buildingId": "bld.m01.ne_substation",
-      "x": 66.0,
-      "y": 7.0,
-      "rotDeg": 0
+      "x": 66,
+      "y": 7
     },
     {
       "id": "bld_sw_holo",
       "buildingId": "bld.m01.corner_lab",
-      "x": 6.0,
-      "y": 66.0,
+      "x": 6,
+      "y": 66,
       "rotDeg": 270
     },
     {
       "id": "bld_se_ruin",
       "buildingId": "bld.m01.se_ruin_outpost",
-      "x": 64.0,
-      "y": 66.0,
-      "rotDeg": 0
+      "x": 64,
+      "y": 66
     }
   ],
   "outdoorEntities": [
     {
       "id": "lab_nw_floor",
       "atomId": "tile.m01.corner_lab_floor",
-      "x": 16.0,
-      "y": 15.0,
-      "rotDeg": 0
+      "x": 16,
+      "y": 15
     },
     {
       "id": "lab_sw_floor",
       "atomId": "tile.m01.corner_lab_floor",
-      "x": 16.0,
-      "y": 75.0,
+      "x": 16,
+      "y": 75,
       "rotDeg": 270
     },
     {
       "id": "plaza_center",
       "atomId": "tile.m01.alloy_plaza_pad",
-      "x": 45.0,
-      "y": 45.0
+      "x": 45,
+      "y": 45
     },
     {
       "id": "sub_floor",
@@ -96,15 +92,15 @@
     {
       "id": "bridge_se",
       "atomId": "tile.m01.metal_bridge",
-      "x": 61.0,
-      "y": 61.0,
+      "x": 61,
+      "y": 61,
       "rotDeg": -45
     },
     {
       "id": "core_center",
       "atomId": "device.m01.amplification_core",
-      "x": 45.0,
-      "y": 45.0
+      "x": 45,
+      "y": 45
     },
     {
       "id": "pylon_w_vis",
@@ -121,13 +117,13 @@
     {
       "id": "ridge_n",
       "atomId": "prop.m01.basalt_ridge",
-      "x": 45.0,
+      "x": 45,
       "y": 24.5
     },
     {
       "id": "ridge_s",
       "atomId": "prop.m01.basalt_ridge",
-      "x": 45.0,
+      "x": 45,
       "y": 65.5
     },
     {
@@ -145,131 +141,119 @@
     {
       "id": "bush_3",
       "atomId": "prop.m01.alien_bush_v3",
-      "x": 11.0,
-      "y": 36.0
+      "x": 11,
+      "y": 36
     },
     {
       "id": "bush_4",
       "atomId": "prop.m01.alien_bush_v1",
-      "x": 79.0,
-      "y": 36.0
+      "x": 79,
+      "y": 36
     },
     {
       "id": "bush_5",
       "atomId": "prop.m01.alien_bush_v2",
-      "x": 11.0,
-      "y": 54.0
+      "x": 11,
+      "y": 54
     },
     {
       "id": "bush_6",
       "atomId": "prop.m01.alien_bush_v3",
-      "x": 79.0,
-      "y": 54.0
+      "x": 79,
+      "y": 54
     },
     {
       "id": "rock-nw",
+      "shadowGroup": "ridge-corner",
       "atomId": "wall.m01.rock-nw",
       "x": 7.8662109375,
-      "y": 7.91015625,
-      "rotDeg": 0,
-      "shadowGroup": "ridge-corner"
+      "y": 7.91015625
     },
     {
       "id": "rock-north-1",
+      "shadowGroup": "ridge-ns-left",
       "atomId": "wall.m01.rock-north-1",
       "x": 31.640625,
-      "y": 3.0322265625,
-      "rotDeg": 0,
-      "shadowGroup": "ridge-ns-left"
+      "y": 3.0322265625
     },
     {
       "id": "rock-north-2",
+      "shadowGroup": "ridge-ns-right",
       "atomId": "wall.m01.rock-north-2",
       "x": 60.0732421875,
-      "y": 2.8564453125,
-      "rotDeg": 0,
-      "shadowGroup": "ridge-ns-right"
+      "y": 2.8564453125
     },
     {
       "id": "rock-ne",
+      "shadowGroup": "ridge-corner",
       "atomId": "wall.m01.rock-ne",
       "x": 82.0458984375,
-      "y": 6.7236328125,
-      "rotDeg": 0,
-      "shadowGroup": "ridge-corner"
+      "y": 6.7236328125
     },
     {
       "id": "rock-east-1",
+      "shadowGroup": "ridge-ew-top",
       "atomId": "wall.m01.rock-east-1",
       "x": 87.1435546875,
-      "y": 30.9375,
-      "rotDeg": 0,
-      "shadowGroup": "ridge-ew-top"
+      "y": 30.9375
     },
     {
       "id": "rock-east-2",
+      "shadowGroup": "ridge-ew-bottom",
       "atomId": "wall.m01.rock-east-2",
       "x": 86.8359375,
-      "y": 57.83203125,
-      "rotDeg": 0,
-      "shadowGroup": "ridge-ew-bottom"
+      "y": 57.83203125
     },
     {
       "id": "rock-se",
+      "shadowGroup": "ridge-corner",
       "atomId": "wall.m01.rock-se",
       "x": 83.2763671875,
-      "y": 82.3095703125,
-      "rotDeg": 0,
-      "shadowGroup": "ridge-corner"
+      "y": 82.3095703125
     },
     {
       "id": "rock-south-1",
+      "shadowGroup": "ridge-ns-right",
       "atomId": "wall.m01.rock-south-1",
       "x": 58.7109375,
-      "y": 87.099609375,
-      "rotDeg": 0,
-      "shadowGroup": "ridge-ns-right"
+      "y": 87.099609375
     },
     {
       "id": "rock-south-2",
+      "shadowGroup": "ridge-ns-left",
       "atomId": "wall.m01.rock-south-2",
       "x": 30.8056640625,
-      "y": 87.1435546875,
-      "rotDeg": 0,
-      "shadowGroup": "ridge-ns-left"
+      "y": 87.1435546875
     },
     {
       "id": "rock-sw",
+      "shadowGroup": "ridge-corner",
       "atomId": "wall.m01.rock-sw",
       "x": 8.349609375,
-      "y": 82.7490234375,
-      "rotDeg": 0,
-      "shadowGroup": "ridge-corner"
+      "y": 82.7490234375
     },
     {
       "id": "rock-west-1",
+      "shadowGroup": "ridge-ew-bottom",
       "atomId": "wall.m01.rock-west-1",
       "x": 3.515625,
-      "y": 58.0078125,
-      "rotDeg": 0,
-      "shadowGroup": "ridge-ew-bottom"
+      "y": 58.0078125
     },
     {
       "id": "rock-west-2",
+      "shadowGroup": "ridge-ew-top",
       "atomId": "wall.m01.rock-west-2",
       "x": 3.515625,
-      "y": 31.025390625,
-      "rotDeg": 0,
-      "shadowGroup": "ridge-ew-top"
+      "y": 31.025390625
     }
   ],
   "zoneRegions": [
     {
       "id": "tp_core_safe",
       "shape": "circle",
-      "cx": 45.0,
-      "cy": 45.0,
-      "r": 10.0,
+      "cx": 45,
+      "cy": 45,
+      "r": 10,
       "tags": [
         "player_tp_safe",
         "no_trap_spawn"
@@ -290,7 +274,7 @@
     "chestPoints": [
       {
         "x": 13.5,
-        "y": 13.0
+        "y": 13
       },
       {
         "x": 74.4,
@@ -301,13 +285,10 @@
         "y": 75.5
       },
       {
-        "x": 75.0,
-        "y": 76.0
+        "x": 75,
+        "y": 76
       }
-    ],
-    "obstacles": [],
-    "bushes": [],
-    "scenery": []
+    ]
   },
   "devices": [
     {
@@ -336,7 +317,7 @@
       "instanceId": "m01_ctr_1",
       "containerId": "m01_dormant_pod",
       "x": 13.5,
-      "y": 13.0,
+      "y": 13,
       "capacityOverride": 5,
       "unlockStage": 1
     },
@@ -357,36 +338,261 @@
     {
       "instanceId": "m01_ctr_4",
       "containerId": "m01_tech_cabinet",
-      "x": 75.0,
-      "y": 76.0,
+      "x": 75,
+      "y": 76,
       "capacityOverride": 5
     }
   ],
+  "lootPools": [
+    {
+      "poolId": "maploot.m01_terminus.stage0.large_chest",
+      "scope": "exclusive",
+      "tags": [
+        "m01"
+      ],
+      "stage": 0,
+      "refreshMode": "initial",
+      "preserveOrder": true,
+      "entries": [
+        {
+          "item": {
+            "weaponClass": "wc_lob",
+            "templateId": "wep_wc_061f8658",
+            "originName": "手榴弹",
+            "itemId": "wep_wc_061f8658",
+            "name": "手榴弹",
+            "kind": "WC",
+            "effect": 140,
+            "stack": 7,
+            "maxStack": 7,
+            "flags": [
+              "d"
+            ]
+          },
+          "count": 5
+        }
+      ]
+    },
+    {
+      "poolId": "maploot.m01_terminus.stage0.small_chest",
+      "scope": "exclusive",
+      "tags": [
+        "m01"
+      ],
+      "stage": 0,
+      "refreshMode": "initial",
+      "preserveOrder": true,
+      "entries": [
+        {
+          "item": {
+            "templateId": "itm_x_1213d9f8",
+            "originName": "增幅设备",
+            "itemId": "itm_x_1213d9f8",
+            "name": "增幅设备",
+            "kind": "X",
+            "effect": 1,
+            "stack": 1,
+            "maxStack": 1
+          },
+          "count": 3
+        },
+        {
+          "item": {
+            "templateId": "trp_tn_1f967461",
+            "originName": "脉冲防线",
+            "itemId": "trp_tn_1f967461",
+            "name": "脉冲防线",
+            "kind": "TN",
+            "effect": 200,
+            "stack": 1,
+            "maxStack": 1
+          },
+          "count": 6
+        },
+        {
+          "item": {
+            "templateId": "amm_gbe_552b3a42",
+            "originName": "枪械电池",
+            "itemId": "amm_gbe_552b3a42",
+            "name": "枪械电池",
+            "kind": "GBe",
+            "effect": 1,
+            "stack": 20,
+            "maxStack": 20
+          },
+          "count": 5
+        },
+        {
+          "item": {
+            "templateId": "amm_gbe_552b3a42",
+            "originName": "枪械电池",
+            "itemId": "amm_gbe_552b3a42",
+            "name": "枪械电池",
+            "kind": "GBe",
+            "effect": 1,
+            "stack": 20,
+            "maxStack": 20
+          },
+          "count": 5
+        },
+        {
+          "item": {
+            "templateId": "amm_gb_827ba73e",
+            "originName": "手枪子弹",
+            "itemId": "amm_gb_827ba73e",
+            "name": "手枪子弹",
+            "kind": "GB",
+            "effect": 1,
+            "stack": 12,
+            "maxStack": 12
+          },
+          "count": 5
+        },
+        {
+          "item": {
+            "templateId": "con_hs_46952f73",
+            "originName": "精神制剂",
+            "itemId": "con_hs_46952f73",
+            "name": "精神制剂",
+            "kind": "HS",
+            "effect": 75,
+            "stack": 1,
+            "maxStack": 1
+          },
+          "count": 7
+        },
+        {
+          "item": {
+            "templateId": "con_hs_46952f73",
+            "originName": "精神制剂",
+            "itemId": "con_hs_46952f73",
+            "name": "精神制剂",
+            "kind": "HS",
+            "effect": 75,
+            "stack": 1,
+            "maxStack": 1
+          },
+          "count": 7
+        },
+        {
+          "item": {
+            "templateId": "con_ps_4591cc36",
+            "originName": "精神制剂",
+            "itemId": "con_ps_4591cc36",
+            "name": "精神制剂",
+            "kind": "PS",
+            "effect": 75,
+            "stack": 1,
+            "maxStack": 1
+          },
+          "count": 3
+        },
+        {
+          "item": {
+            "weaponClass": "wd_mine",
+            "templateId": "wep_wd_ied_8d8f2ae0",
+            "originName": "电磁IED",
+            "itemId": "wep_wd_ied_8d8f2ae0",
+            "name": "电磁IED",
+            "kind": "WD",
+            "effect": 78,
+            "stack": 16,
+            "maxStack": 16,
+            "flags": [
+              "e",
+              "d"
+            ]
+          },
+          "count": 7
+        },
+        {
+          "item": {
+            "templateId": "acc_a_f2a25934",
+            "originName": "某种电子零件",
+            "itemId": "acc_a_f2a25934",
+            "name": "某种电子零件",
+            "kind": "A",
+            "effect": 1,
+            "stack": 1,
+            "maxStack": 1
+          },
+          "count": 3
+        }
+      ]
+    },
+    {
+      "poolId": "maploot.m01_terminus.stage1.large_chest",
+      "scope": "exclusive",
+      "tags": [
+        "m01"
+      ],
+      "stage": 1,
+      "refreshMode": "restock",
+      "preserveOrder": true,
+      "entries": [
+        {
+          "item": {
+            "weaponClass": "wd_mine",
+            "templateId": "wep_wd_ied_286ee2e0",
+            "originName": "电磁脉冲IED",
+            "itemId": "wep_wd_ied_286ee2e0",
+            "name": "电磁脉冲IED",
+            "kind": "WD",
+            "effect": 168,
+            "stack": 12,
+            "maxStack": 12,
+            "flags": [
+              "e",
+              "d"
+            ]
+          },
+          "count": 3
+        },
+        {
+          "item": {
+            "templateId": "arm_dh_21e4b7cd",
+            "originName": "精神界面",
+            "itemId": "arm_dh_21e4b7cd",
+            "name": "精神界面",
+            "kind": "DH",
+            "effect": 30,
+            "stack": 15,
+            "maxStack": 15,
+            "flags": [
+              "F"
+            ]
+          },
+          "count": 2
+        }
+      ]
+    },
+    {
+      "poolId": "maploot.m01_terminus.stage1.small_chest",
+      "scope": "exclusive",
+      "tags": [
+        "m01"
+      ],
+      "stage": 1,
+      "refreshMode": "restock",
+      "preserveOrder": true,
+      "entries": [
+        {
+          "item": {
+            "templateId": "itm_x_1213d9f8",
+            "originName": "增幅设备",
+            "itemId": "itm_x_1213d9f8",
+            "name": "增幅设备",
+            "kind": "X",
+            "effect": 1,
+            "stack": 1,
+            "maxStack": 1
+          },
+          "count": 3
+        }
+      ]
+    }
+  ],
   "itemSpawns": [
-    {
-      "areaStage": 0,
-      "count": 3,
-      "spawnTier": "ground",
-      "item": {
-        "templateId": "itm_x_1213d9f8"
-      }
-    },
-    {
-      "areaStage": 1,
-      "count": 3,
-      "spawnTier": "ground",
-      "item": {
-        "templateId": "itm_x_1213d9f8"
-      }
-    },
-    {
-      "areaStage": 0,
-      "count": 6,
-      "spawnTier": "ground",
-      "item": {
-        "templateId": "trp_tn_1f967461"
-      }
-    },
     {
       "areaStage": 0,
       "count": 4,
@@ -394,105 +600,6 @@
       "item": {
         "templateId": "trp_to_b5abdd76"
       }
-    },
-    {
-      "areaStage": 0,
-      "count": 5,
-      "spawnTier": "ground",
-      "item": {
-        "templateId": "amm_gbe_552b3a42",
-        "stack": 20
-      }
-    },
-    {
-      "areaStage": 99,
-      "count": 5,
-      "spawnTier": "ground",
-      "item": {
-        "templateId": "amm_gbe_552b3a42",
-        "stack": 20
-      }
-    },
-    {
-      "areaStage": 0,
-      "count": 5,
-      "spawnTier": "ground",
-      "item": {
-        "templateId": "amm_gb_827ba73e"
-      }
-    },
-    {
-      "areaStage": 99,
-      "count": 7,
-      "spawnTier": "ground",
-      "item": {
-        "templateId": "con_hs_46952f73"
-      }
-    },
-    {
-      "areaStage": 0,
-      "count": 7,
-      "spawnTier": "ground",
-      "item": {
-        "templateId": "con_hs_46952f73"
-      }
-    },
-    {
-      "areaStage": 1,
-      "count": 0,
-      "spawnTier": "ground",
-      "item": {
-        "templateId": "con_hs_46952f73"
-      }
-    },
-    {
-      "areaStage": 99,
-      "count": 3,
-      "spawnTier": "ground",
-      "item": {
-        "templateId": "con_ps_4591cc36"
-      }
-    },
-    {
-      "areaStage": 0,
-      "count": 5,
-      "spawnTier": "ground",
-      "item": {
-        "templateId": "wep_wc_061f8658"
-      }
-    },
-    {
-      "areaStage": 0,
-      "count": 7,
-      "spawnTier": "ground",
-      "item": {
-        "templateId": "wep_wd_ied_8d8f2ae0"
-      }
-    },
-    {
-      "areaStage": 1,
-      "count": 3,
-      "spawnTier": "ground",
-      "item": {
-        "templateId": "wep_wd_ied_286ee2e0"
-      }
-    },
-    {
-      "areaStage": 1,
-      "count": 2,
-      "spawnTier": "ground",
-      "item": {
-        "templateId": "arm_dh_21e4b7cd"
-      }
-    },
-    {
-      "areaStage": 0,
-      "count": 3,
-      "spawnTier": "ground",
-      "item": {
-        "templateId": "acc_a_f2a25934"
-      }
     }
-  ],
-  "npcSpawns": {}
+  ]
 }

@@ -13,50 +13,45 @@
   "weatherExposure": 1,
   "baseFloor": {
     "asset": "/assets/terrains/m25_fairy_glade_meadow.png",
-    "tileMeters": 15,
-    "isFullMap": false
+    "tileMeters": 15
   },
   "buildings": [
     {
       "id": "bld_nw_lodge",
       "buildingId": "bld.m25.nw_lodge",
       "x": 13.5,
-      "y": 10.0,
-      "rotDeg": 0
+      "y": 10
     },
     {
       "id": "bld_ne_lodge",
       "buildingId": "bld.m25.ne_lodge",
-      "x": 58.0,
-      "y": 10.0,
-      "rotDeg": 0
+      "x": 58,
+      "y": 10
     },
     {
       "id": "bld_sw_cabin",
       "buildingId": "bld.m25.sw_cabin",
-      "x": 13.0,
-      "y": 60.0,
-      "rotDeg": 0
+      "x": 13,
+      "y": 60
     },
     {
       "id": "bld_se_cabin",
       "buildingId": "bld.m25.se_cabin",
       "x": 61.5,
-      "y": 61.0,
-      "rotDeg": 0
+      "y": 61
     }
   ],
   "outdoorEntities": [
     {
       "id": "fl_nw",
       "atomId": "tile.m25.floor_nw",
-      "x": 23.0,
+      "x": 23,
       "y": 16.5
     },
     {
       "id": "fl_ne",
       "atomId": "tile.m25.floor_ne",
-      "x": 67.0,
+      "x": 67,
       "y": 16.5
     },
     {
@@ -74,25 +69,25 @@
     {
       "id": "holo_pad",
       "atomId": "tile.m25.holo_pad",
-      "x": 45.0,
-      "y": 46.0
+      "x": 45,
+      "y": 46
     },
     {
       "id": "pyl_n",
       "atomId": "prop.m25.pylon",
-      "x": 45.0,
+      "x": 45,
       "y": 37.8
     },
     {
       "id": "pyl_sw",
       "atomId": "prop.m25.pylon",
-      "x": 38.0,
+      "x": 38,
       "y": 50.8
     },
     {
       "id": "pyl_se",
       "atomId": "prop.m25.pylon",
-      "x": 52.0,
+      "x": 52,
       "y": 50.8
     },
     {
@@ -111,21 +106,19 @@
     {
       "id": "mw_2",
       "atomId": "prop.m25.moss_wall",
-      "x": 74.0,
-      "y": 33.0,
-      "rotDeg": 0
+      "x": 74,
+      "y": 33
     },
     {
       "id": "mw_3",
       "atomId": "prop.m25.moss_wall",
       "x": 73.5,
-      "y": 51.0,
-      "rotDeg": 0
+      "y": 51
     },
     {
       "id": "mw_4",
       "atomId": "prop.m25.moss_wall",
-      "x": 43.0,
+      "x": 43,
       "y": 76.5,
       "rotDeg": 12
     },
@@ -133,13 +126,13 @@
       "id": "dum_w",
       "atomId": "prop.m25.dummy",
       "x": 21.5,
-      "y": 39.0
+      "y": 39
     },
     {
       "id": "dum_e",
       "atomId": "prop.m25.dummy",
-      "x": 68.0,
-      "y": 42.0
+      "x": 68,
+      "y": 42
     },
     {
       "id": "ct_nw",
@@ -151,12 +144,12 @@
       "id": "cp_nw",
       "atomId": "prop.m25.props_cl",
       "x": 17.2,
-      "y": 14.0
+      "y": 14
     },
     {
       "id": "nb_nw",
       "atomId": "prop.m25.notice",
-      "x": 23.0,
+      "x": 23,
       "y": 26.2
     },
     {
@@ -193,21 +186,21 @@
       "id": "st_1",
       "atomId": "tile.m25.steps",
       "x": 34.5,
-      "y": 30.0,
+      "y": 30,
       "rotDeg": 25
     },
     {
       "id": "st_2",
       "atomId": "tile.m25.steps",
       "x": 55.5,
-      "y": 30.0,
+      "y": 30,
       "rotDeg": -25
     },
     {
       "id": "st_3",
       "atomId": "tile.m25.steps",
       "x": 33.5,
-      "y": 60.0,
+      "y": 60,
       "rotDeg": -20
     },
     {
@@ -220,7 +213,7 @@
       "id": "cf_w",
       "atomId": "prop.m25.hearth",
       "x": 9.8,
-      "y": 43.0
+      "y": 43
     },
     {
       "id": "cf_sw",
@@ -231,7 +224,7 @@
     {
       "id": "cf_ne",
       "atomId": "prop.m25.hearth",
-      "x": 82.0,
+      "x": 82,
       "y": 14.5
     },
     {
@@ -256,43 +249,43 @@
       "id": "rk_2",
       "atomId": "prop.m25.rocks",
       "x": 59.5,
-      "y": 78.0
+      "y": 78
     },
     {
       "id": "rk_3",
       "atomId": "prop.m25.rocks",
       "x": 31.5,
-      "y": 79.0
+      "y": 79
     },
     {
       "id": "flw_1",
       "atomId": "prop.m25.flowers",
-      "x": 32.0,
-      "y": 40.0
+      "x": 32,
+      "y": 40
     },
     {
       "id": "flw_2",
       "atomId": "prop.m25.flowers",
-      "x": 58.0,
+      "x": 58,
       "y": 27.5
     },
     {
       "id": "flw_3",
       "atomId": "prop.m25.flowers",
       "x": 58.5,
-      "y": 54.0
+      "y": 54
     },
     {
       "id": "flw_4",
       "atomId": "prop.m25.flowers",
-      "x": 28.0,
+      "x": 28,
       "y": 53.5
     },
     {
       "id": "flw_5",
       "atomId": "prop.m25.flowers",
-      "x": 45.0,
-      "y": 65.0
+      "x": 45,
+      "y": 65
     },
     {
       "id": "fn_1",
@@ -303,7 +296,7 @@
     {
       "id": "fn_2",
       "atomId": "prop.m25.fern_2",
-      "x": 54.0,
+      "x": 54,
       "y": 24.5,
       "rotDeg": 20
     },
@@ -324,15 +317,15 @@
     {
       "id": "fn_5",
       "atomId": "prop.m25.fern_1",
-      "x": 21.0,
+      "x": 21,
       "y": 78.5,
       "rotDeg": 12
     },
     {
       "id": "fn_6",
       "atomId": "prop.m25.fern_2",
-      "x": 70.0,
-      "y": 79.0,
+      "x": 70,
+      "y": 79,
       "rotDeg": -22
     },
     {
@@ -345,20 +338,20 @@
       "id": "cn_2",
       "atomId": "prop.m25.canopy_v2",
       "x": 83.2,
-      "y": 28.0,
+      "y": 28,
       "rotDeg": 30
     },
     {
       "id": "cn_3",
       "atomId": "prop.m25.canopy_v3",
-      "x": 7.0,
-      "y": 58.0,
+      "x": 7,
+      "y": 58,
       "rotDeg": -20
     },
     {
       "id": "cn_4",
       "atomId": "prop.m25.canopy_v1",
-      "x": 83.0,
+      "x": 83,
       "y": 58.5,
       "rotDeg": 45
     },
@@ -366,7 +359,7 @@
       "id": "cn_5",
       "atomId": "prop.m25.canopy_v2",
       "x": 36.5,
-      "y": 82.0,
+      "y": 82,
       "rotDeg": 18
     },
     {
@@ -381,9 +374,9 @@
     {
       "id": "tp_holo_safe",
       "shape": "circle",
-      "cx": 45.0,
-      "cy": 46.0,
-      "r": 9.0,
+      "cx": 45,
+      "cy": 46,
+      "r": 9,
       "tags": [
         "player_tp_safe",
         "no_trap_spawn"
@@ -404,7 +397,7 @@
     "chestPoints": [
       {
         "x": 14.5,
-        "y": 43.0
+        "y": 43
       },
       {
         "x": 72.5,
@@ -415,21 +408,17 @@
         "y": 17.5
       },
       {
-        "x": 54.0,
-        "y": 38.0
+        "x": 54,
+        "y": 38
       }
-    ],
-    "obstacles": [],
-    "bushes": [],
-    "scenery": []
+    ]
   },
-  "devices": [],
   "containers": [
     {
       "instanceId": "m25_ctr_1",
       "containerId": "m25_campfire_pack",
       "x": 14.5,
-      "y": 43.0,
+      "y": 43,
       "capacityOverride": 4
     },
     {
@@ -449,64 +438,114 @@
     {
       "instanceId": "m25_ctr_4",
       "containerId": "m25_holo_training_pod",
-      "x": 54.0,
-      "y": 38.0,
+      "x": 54,
+      "y": 38,
       "capacityOverride": 6,
       "unlockStage": 1
     }
   ],
-  "itemSpawns": [
+  "lootPools": [
     {
-      "areaStage": 0,
-      "count": 8,
-      "spawnTier": "ground",
-      "item": {
-        "templateId": "con_me_47c503a6"
-      }
+      "poolId": "maploot.m25_fairy_station.stage0.small_chest",
+      "scope": "exclusive",
+      "tags": [
+        "m25"
+      ],
+      "stage": 0,
+      "refreshMode": "initial",
+      "preserveOrder": true,
+      "entries": [
+        {
+          "item": {
+            "templateId": "con_me_47c503a6",
+            "originName": "奇异甜食",
+            "itemId": "con_me_47c503a6",
+            "name": "奇异甜食",
+            "kind": "ME",
+            "effect": 12,
+            "stack": 2,
+            "maxStack": 2
+          },
+          "count": 8
+        },
+        {
+          "item": {
+            "templateId": "con_ma_252a68ea",
+            "originName": "攻击之源",
+            "itemId": "con_ma_252a68ea",
+            "name": "攻击之源",
+            "kind": "MA",
+            "effect": 12,
+            "stack": 2,
+            "maxStack": 2
+          },
+          "count": 4
+        },
+        {
+          "item": {
+            "templateId": "con_md_9fa8169f",
+            "originName": "防御之源",
+            "itemId": "con_md_9fa8169f",
+            "name": "防御之源",
+            "kind": "MD",
+            "effect": 12,
+            "stack": 2,
+            "maxStack": 2
+          },
+          "count": 4
+        }
+      ]
     },
     {
-      "areaStage": 0,
-      "count": 4,
-      "spawnTier": "ground",
-      "item": {
-        "templateId": "con_ma_252a68ea"
-      }
-    },
-    {
-      "areaStage": 0,
-      "count": 4,
-      "spawnTier": "ground",
-      "item": {
-        "templateId": "con_md_9fa8169f"
-      }
-    },
-    {
-      "areaStage": 1,
-      "count": 4,
-      "spawnTier": "ground",
-      "item": {
-        "templateId": "con_me_47c503a6",
-        "stack": 4
-      }
-    },
-    {
-      "areaStage": 1,
-      "count": 4,
-      "spawnTier": "ground",
-      "item": {
-        "templateId": "con_ma_252a68ea",
-        "stack": 4
-      }
-    },
-    {
-      "areaStage": 1,
-      "count": 4,
-      "spawnTier": "ground",
-      "item": {
-        "templateId": "con_md_9fa8169f",
-        "stack": 4
-      }
+      "poolId": "maploot.m25_fairy_station.stage1.small_chest",
+      "scope": "exclusive",
+      "tags": [
+        "m25"
+      ],
+      "stage": 1,
+      "refreshMode": "restock",
+      "preserveOrder": true,
+      "entries": [
+        {
+          "item": {
+            "templateId": "con_me_47c503a6",
+            "originName": "奇异甜食",
+            "itemId": "con_me_47c503a6",
+            "name": "奇异甜食",
+            "kind": "ME",
+            "effect": 12,
+            "stack": 4,
+            "maxStack": 4
+          },
+          "count": 4
+        },
+        {
+          "item": {
+            "templateId": "con_ma_252a68ea",
+            "originName": "攻击之源",
+            "itemId": "con_ma_252a68ea",
+            "name": "攻击之源",
+            "kind": "MA",
+            "effect": 12,
+            "stack": 4,
+            "maxStack": 4
+          },
+          "count": 4
+        },
+        {
+          "item": {
+            "templateId": "con_md_9fa8169f",
+            "originName": "防御之源",
+            "itemId": "con_md_9fa8169f",
+            "name": "防御之源",
+            "kind": "MD",
+            "effect": 12,
+            "stack": 4,
+            "maxStack": 4
+          },
+          "count": 4
+        }
+      ]
     }
-  ],
-  "npcSpawns": {}
+  ]
 }

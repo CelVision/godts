@@ -23,28 +23,26 @@
   ],
   "baseFloor": {
     "asset": "/assets/terrains/m34_valhalla_marble_plaza.png",
-    "tileMeters": 15,
-    "isFullMap": false
+    "tileMeters": 15
   },
-  "buildings": [],
   "outdoorEntities": [
     {
       "id": "ave_ns",
       "atomId": "tile.m34.ave_ns",
-      "x": 45.0,
-      "y": 45.0
+      "x": 45,
+      "y": 45
     },
     {
       "id": "ave_ew",
       "atomId": "tile.m34.ave_ew",
-      "x": 45.0,
-      "y": 45.0
+      "x": 45,
+      "y": 45
     },
     {
       "id": "sunburst",
       "atomId": "tile.m34.sunburst",
-      "x": 45.0,
-      "y": 45.0
+      "x": 45,
+      "y": 45
     },
     {
       "id": "em_nw",
@@ -195,8 +193,8 @@
     {
       "id": "tp_shrine_safe",
       "shape": "circle",
-      "cx": 45.0,
-      "cy": 45.0,
+      "cx": 45,
+      "cy": 45,
       "r": 7.5,
       "tags": [
         "player_tp_safe",
@@ -214,11 +212,7 @@
         "x": 45,
         "y": 45
       }
-    ],
-    "chestPoints": [],
-    "obstacles": [],
-    "bushes": [],
-    "scenery": []
+    ]
   },
   "devices": [
     {
@@ -227,18 +221,112 @@
       "prefabId": "landmark.m34.valhalla_central_shrine",
       "x": 40.5,
       "y": 40.5,
-      "w": 9.0,
-      "h": 9.0,
+      "w": 9,
+      "h": 9,
       "interactRadiusM": 4.2
     }
   ],
-  "containers": [],
-  "itemSpawns": [],
   "npcSpawns": {
     "20": 10,
     "21": 5,
     "22": 2,
     "24": 3,
     "26": 1
+  },
+  "npcSpawnPoints": {
+    "20": [
+      {
+        "x": 22.5,
+        "y": 22.5
+      },
+      {
+        "x": 45,
+        "y": 10
+      },
+      {
+        "x": 67.5,
+        "y": 22.5
+      },
+      {
+        "x": 76,
+        "y": 30
+      },
+      {
+        "x": 76,
+        "y": 60
+      },
+      {
+        "x": 67.5,
+        "y": 67.5
+      },
+      {
+        "x": 45,
+        "y": 80
+      },
+      {
+        "x": 22.5,
+        "y": 67.5
+      },
+      {
+        "x": 14,
+        "y": 60
+      },
+      {
+        "x": 14,
+        "y": 30
+      }
+    ],
+    "21": [
+      {
+        "x": 32,
+        "y": 25
+      },
+      {
+        "x": 58,
+        "y": 25
+      },
+      {
+        "x": 69,
+        "y": 45
+      },
+      {
+        "x": 45,
+        "y": 69
+      },
+      {
+        "x": 21,
+        "y": 45
+      }
+    ],
+    "22": [
+      {
+        "x": 31,
+        "y": 42
+      },
+      {
+        "x": 59,
+        "y": 42
+      }
+    ],
+    "24": [
+      {
+        "x": 31,
+        "y": 58
+      },
+      {
+        "x": 45,
+        "y": 58
+      },
+      {
+        "x": 59,
+        "y": 58
+      }
+    ],
+    "26": [
+      {
+        "x": 45,
+        "y": 32
+      }
+    ]
   }
 }

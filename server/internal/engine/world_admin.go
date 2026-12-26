@@ -2,6 +2,7 @@ package engine
 
 import (
 	"fmt"
+	"math"
 	"sort"
 	"strings"
 
@@ -98,15 +99,19 @@ func (w *SimWorld) AdminResetMatchFresh() {
 
 // AdminActorSummary exposes active human player actors in a room for admin catalog/item tooling.
 type AdminActorSummary struct {
-	ActorID    uint64 `json:"actorId"`
-	UserID     int64  `json:"userId"`
-	Name       string `json:"name"`
-	Alive      bool   `json:"alive"`
-	MapID      int    `json:"mapId"`
-	MapName    string `json:"mapName"`
-	ClubID     int    `json:"clubId"`
-	WeaponName string `json:"weaponName"`
-	WeaponTID  string `json:"weaponTemplateId,omitempty"`
+	ActorID         uint64 `json:"actorId"`
+	UserID          int64  `json:"userId"`
+	Name            string `json:"name"`
+	Alive           bool   `json:"alive"`
+	MapID           int    `json:"mapId"`
+	MapName         string `json:"mapName"`
+	ClubID          int    `json:"clubId"`
+	WeaponName      string `json:"weaponName"`
+	WeaponTID       string `json:"weaponTemplateId,omitempty"`
+	Disconnected    bool   `json:"disconnected,omitempty"`
+	AwayInLobby     bool   `json:"awayInLobby,omitempty"`
+	IdleSec         int    `json:"idleSec,omitempty"`
+	AfkRemainingSec int    `json:"afkRemainingSec,omitempty"`
 }
 
 // ListPlayerActors returns a snapshot of non-bot actors currently registered in this room.
@@ -119,8 +124,20 @@ func (w *SimWorld) ListPlayerActors() []AdminActorSummary {
 			continue
 		}
 		var uid int64
+		var disconnected, awayInLobby bool
+		var idleSec, afkRemainingSec int
 		if a.Player != nil {
 			uid = a.Player.UserID
+			disconnected = a.Player.Disconnected
+			awayInLobby = a.Player.AwayInLobby
+			if a.Alive && !a.Player.Eliminated {
+				idle := math.Max(0, w.SimTimeSec-a.Player.LastInputSimSec)
+				idleSec = int(idle)
+				if w.Mode != "demo" {
+					rem := math.Max(0, InactivityAfkKillSec-idle)
+					afkRemainingSec = int(math.Ceil(rem))
+				}
+			}
 		}
 		mName := ""
 		if z := w.zones[a.MapID]; z != nil {
@@ -132,15 +149,19 @@ func (w *SimWorld) ListPlayerActors() []AdminActorSummary {
 			wepTID = a.Equipment["weapon"].TemplateID
 		}
 		out = append(out, AdminActorSummary{
-			ActorID:    a.ID,
-			UserID:     uid,
-			Name:       a.Name,
-			Alive:      a.Alive,
-			MapID:      a.MapID,
-			MapName:    mName,
-			ClubID:     a.ClubID,
-			WeaponName: wepName,
-			WeaponTID:  wepTID,
+			ActorID:         a.ID,
+			UserID:          uid,
+			Name:            a.Name,
+			Alive:           a.Alive,
+			MapID:           a.MapID,
+			MapName:         mName,
+			ClubID:          a.ClubID,
+			WeaponName:      wepName,
+			WeaponTID:       wepTID,
+			Disconnected:    disconnected,
+			AwayInLobby:     awayInLobby,
+			IdleSec:         idleSec,
+			AfkRemainingSec: afkRemainingSec,
 		})
 	}
 	sort.Slice(out, func(i, j int) bool { return out[i].ActorID < out[j].ActorID })
@@ -274,6 +295,7 @@ func (w *SimWorld) resetMatchLocked(requesterID uint64, logReset bool) {
 		a.Channel = ChannelState{}
 		if a.Player != nil {
 			a.Player.Eliminated = false
+			a.Player.Escaped = false
 			a.Player.DamageDealt = 0
 			a.Player.DamageTaken = 0
 			a.Player.SurvivalSec = 0
@@ -283,6 +305,11 @@ func (w *SimWorld) resetMatchLocked(requesterID uint64, logReset bool) {
 			a.Player.BgmEventReason = ""
 			a.Player.BgmEventLeft = 0
 			a.Player.JoinSimSec = w.SimTimeSec
+			a.Player.LastInputSimSec = w.SimTimeSec
+			a.Player.HasLastInputAim = false
+			a.Player.Disconnected = false
+			a.Player.AwayInLobby = false
+			a.Player.DisconnectLeftSec = 0
 			a.Player.UsedCraft = false
 			a.Player.UsedTeam = false
 			a.Player.UsedMobilePC = false

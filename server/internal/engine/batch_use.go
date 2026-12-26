@@ -2,6 +2,7 @@ package engine
 
 import (
 	"fmt"
+	"math"
 	"strings"
 
 	"dts2d/internal/config"
@@ -45,6 +46,8 @@ func (w *SimWorld) UseBagSlotBatch(id uint64, hotbarSlot, targetSlot int, textAr
 		w.useArmorPatchBatchLocked(a, hotbarSlot, itemPtr, "body", "身体防具", "打补丁", runs)
 	case "button":
 		w.useArmorPatchBatchLocked(a, hotbarSlot, itemPtr, "head", "头部防具", "钉纽扣", runs)
+	case "stat_att", "stat_def", "stat_mhp", "stat_msp", "stat_exp", "stat_all_prof", "book_prof":
+		w.useStatOrBookBatchLocked(a, hotbarSlot, itemPtr, policy.Mode, runs)
 	}
 }
 
@@ -190,6 +193,125 @@ func (w *SimWorld) useArmorPatchBatchLocked(a *Actor, hotbarSlot int, patch *con
 		w.pushLog(a.ID, "loot", fmt.Sprintf("批量使用「%s」×%d：为「%s」%s，防御 +%d（%d→%d）！", pName, usedCnt, eq.Name, verb, totalGain, startEff, eq.Effect))
 		if !a.IsBot && a.Player != nil && pBeh == config.BehaviorModNeedle {
 			w.emitGameEventLocked(GameEvent{Type: GameEventEnhanceItem, UserID: a.Player.UserID, ActorID: a.ID, Name: a.Name, EnhanceKind: "needle", DeltaEffect: totalGain, ItemName: pName})
+		}
+	}
+}
+
+func (w *SimWorld) useStatOrBookBatchLocked(a *Actor, hotbarSlot int, it *config.ItemSpec, mode string, runs int) {
+	if a == nil || it == nil || runs <= 0 {
+		return
+	}
+	name, kind, eff := it.Name, it.Kind, it.Effect
+	usedCnt, totalGain := 0, 0
+	switch mode {
+	case "stat_att":
+		startVal := a.BaseAtt
+		for i := 0; i < runs && it.Stack > 0; i++ {
+			gain := calcDiminishingBoost(w, a.BaseAtt, 500, 2500, eff, 5)
+			a.BaseAtt = maxInt(1, a.BaseAtt+gain)
+			usedCnt++
+			consumeOneItemStack(w, a, hotbarSlot, it)
+		}
+		if usedCnt > 0 {
+			w.pushLog(a.ID, "loot", fmt.Sprintf("批量服用「%s」×%d：基础攻击力 %+d（%d→%d）！", name, usedCnt, a.BaseAtt-startVal, startVal, a.BaseAtt))
+		}
+	case "stat_def":
+		startVal := a.BaseDef
+		for i := 0; i < runs && it.Stack > 0; i++ {
+			gain := calcDiminishingBoost(w, a.BaseDef, 500, 2500, eff, 5)
+			a.BaseDef = maxInt(1, a.BaseDef+gain)
+			usedCnt++
+			consumeOneItemStack(w, a, hotbarSlot, it)
+		}
+		if usedCnt > 0 {
+			w.pushLog(a.ID, "loot", fmt.Sprintf("批量服用「%s」×%d：基础防御力 %+d（%d→%d）！", name, usedCnt, a.BaseDef-startVal, startVal, a.BaseDef))
+		}
+	case "stat_mhp":
+		startVal := a.MaxHP
+		for i := 0; i < runs && it.Stack > 0; i++ {
+			a.MaxHP += eff
+			a.HP = minInt(a.MaxHP, a.HP+eff)
+			totalGain += eff
+			usedCnt++
+			consumeOneItemStack(w, a, hotbarSlot, it)
+		}
+		if usedCnt > 0 {
+			w.pushLog(a.ID, "loot", fmt.Sprintf("批量服用「%s」×%d：生命与最大生命 %+d（%d→%d）！", name, usedCnt, totalGain, startVal, a.MaxHP))
+		}
+	case "stat_msp":
+		startVal := a.MaxSP
+		for i := 0; i < runs && it.Stack > 0; i++ {
+			a.MaxSP += eff
+			a.SP = minInt(a.MaxSP, a.SP+eff)
+			totalGain += eff
+			usedCnt++
+			consumeOneItemStack(w, a, hotbarSlot, it)
+		}
+		if usedCnt > 0 {
+			w.pushLog(a.ID, "loot", fmt.Sprintf("批量服用「%s」×%d：体力与最大体力 %+d（%d→%d）！", name, usedCnt, totalGain, startVal, a.MaxSP))
+		}
+	case "stat_exp":
+		startLv := a.Level
+		for i := 0; i < runs && it.Stack > 0; i++ {
+			gain := int(math.Round(float64(LegacyBaseExp)*2.0*(float64(eff)/10.0))) + w.rng.Intn(6)
+			if gain < 1 {
+				gain = 1
+			}
+			a.Exp += gain
+			totalGain += gain
+			usedCnt++
+			consumeOneItemStack(w, a, hotbarSlot, it)
+		}
+		if usedCnt > 0 {
+			w.pushLog(a.ID, "loot", fmt.Sprintf("批量服用「%s」×%d：获得 +%d 经验！", name, usedCnt, totalGain))
+			w.checkLevelUpLocked(a)
+			_ = startLv
+		}
+	case "stat_all_prof", "book_prof":
+		if a.Proficiencies == nil {
+			a.Proficiencies = make(map[string]int)
+		}
+		const skillMin = 100
+		const skillLimit = 380
+		if mode == "stat_all_prof" || kind == "VV" || strings.HasPrefix(kind, "MV") {
+			allKeys := []string{"WP", "WK", "WG", "WC", "WD", "WF"}
+			for i := 0; i < runs && it.Stack > 0; i++ {
+				sum := 0
+				for _, k := range allKeys {
+					sum += a.Proficiencies[k]
+				}
+				gain := calcDiminishingBoost(w, sum, skillMin*5, skillLimit*5, eff, 10)
+				for _, k := range allKeys {
+					a.Proficiencies[k] = maxInt(0, a.Proficiencies[k]+gain)
+				}
+				totalGain += gain
+				usedCnt++
+				consumeOneItemStack(w, a, hotbarSlot, it)
+			}
+			if usedCnt > 0 {
+				w.pushLog(a.ID, "loot", fmt.Sprintf("批量使用「%s」×%d：全系熟练度 %+d！", name, usedCnt, totalGain))
+			}
+			return
+		}
+		profKeyMap := map[string]string{
+			"VP": "WP", "VK": "WK", "VG": "WG", "VC": "WC", "VD": "WD", "VF": "WF",
+		}
+		profNameMap := map[string]string{
+			"WP": "殴系", "WK": "斩系", "WG": "射系", "WC": "投系", "WD": "爆系", "WF": "灵系",
+		}
+		pk, ok := profKeyMap[kind]
+		if !ok {
+			return
+		}
+		startVal := a.Proficiencies[pk]
+		for i := 0; i < runs && it.Stack > 0; i++ {
+			gain := calcDiminishingBoost(w, a.Proficiencies[pk], skillMin, skillLimit, eff, 10)
+			a.Proficiencies[pk] = maxInt(0, a.Proficiencies[pk]+gain)
+			usedCnt++
+			consumeOneItemStack(w, a, hotbarSlot, it)
+		}
+		if usedCnt > 0 {
+			w.pushLog(a.ID, "loot", fmt.Sprintf("批量研读「%s」×%d：%s熟练度 %+d（%d→%d）！", name, usedCnt, profNameMap[pk], a.Proficiencies[pk]-startVal, startVal, a.Proficiencies[pk]))
 		}
 	}
 }

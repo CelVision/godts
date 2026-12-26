@@ -13,6 +13,7 @@
     :kill-msg="activeKillMsg"
     :last-word="activeLastWord"
     :token="token"
+    :session-token="activeSessionToken"
     @session-ready="onSessionReady"
     @detach-lobby="onDetachToLobby"
     @exit-lobby="onExitLobby"
@@ -27,7 +28,9 @@
     :user="user"
     :unread-messages="unreadMessages"
     :active-session="activeSession"
+    :primary-report-session="primaryReportSession"
     @resume-game="onResumeGame"
+    @view-report="onViewRoomReport"
   >
     <LobbyView
       v-if="currentPath === '/'"
@@ -37,11 +40,12 @@
       :avatar="activeAvatar"
       :club-id="activeClubId"
       :active-session="activeSession"
+      :room-sessions="roomSessions"
       @auth-success="onAuthSuccess"
       @logout="onLogout"
       @select-entry-room="onOpenEntry"
       @resume-game="onResumeGame"
-      @forfeit-game="onForfeitGame"
+      @view-report="onViewRoomReport"
     />
 
     <EntryView
@@ -53,9 +57,10 @@
       :initial-avatar="activeAvatar"
       :initial-club-id="activeClubId"
       :active-session="activeSession"
+      :room-sessions="roomSessions"
       @enter-room="onEnterRoom"
       @resume-game="onResumeGame"
-      @forfeit-game="onForfeitGame"
+      @view-report="onViewRoomReport"
     />
 
     <RegisterView
@@ -134,6 +139,19 @@
       mode="record"
     />
   </AppShell>
+
+  <!-- Lobby Investigation Report Viewer (eliminated / escaped / ended participants) -->
+  <InvestigationReportSheet
+    v-if="lobbyReportView"
+    :report="lobbyReportView"
+    :allow-manifesto-edit="Boolean(token && lobbyReportView.matchId && lobbyReportView.canEditManifesto)"
+    :save-manifesto-fn="submitLobbyManifesto"
+  >
+    <template #actions>
+      <button type="button" class="dossier-btn" @click="lobbyReportView = null; navigateTo('/winner')">查看优胜榜</button>
+      <button type="button" class="dossier-btn" @click="lobbyReportView = null">关闭</button>
+    </template>
+  </InvestigationReportSheet>
 </template>
 
 <script setup lang="ts">
@@ -141,16 +159,20 @@ import { onBeforeUnmount, onMounted, ref, watch } from 'vue';
 import AppShell from './components/AppShell.vue';
 import GameArena from './components/GameArena.vue';
 import LobbyView from './components/LobbyView.vue';
-import { apiMe, apiMessagesUnreadCount } from './game/api';
-import { invalidateAchievementsCatalogCache } from './game/configCache';
+import InvestigationReportSheet from './components/report/InvestigationReportSheet.vue';
+import { apiMe, apiMessagesUnreadCount, apiRoomMyReport, apiUpdateMatchManifesto } from './game/api';
+import { getConfigItemIcons, invalidateAchievementsCatalogCache } from './game/configCache';
 import {
   activeSession,
-  clearActiveSession,
-  forfeitActiveSession,
-  refreshActiveSession,
+  clearAllLocalSessions,
+  getRoomSession,
+  getStoredRoomToken,
+  primaryReportSession,
+  refreshAllRoomSessions,
+  roomSessions,
   saveActiveSession,
 } from './game/session';
-import type { AuthUser } from './game/types';
+import type { AuthUser, InvestigationReportView } from './game/types';
 import { currentPath, navigateTo } from './router';
 import EntryView from './views/EntryView.vue';
 import ExtraView from './views/ExtraView.vue';
@@ -176,6 +198,8 @@ const activeSpawnMapId = ref(0);
 const activeMotto = ref('');
 const activeKillMsg = ref('');
 const activeLastWord = ref('');
+const activeSessionToken = ref('');
+const lobbyReportView = ref<InvestigationReportView | null>(null);
 
 let sessionPollTimer: number | null = null;
 let sessionTickTimer: number | null = null;
@@ -187,6 +211,7 @@ function onAuthSuccess(newToken: string, newUser: AuthUser, unreadCount?: number
   activeAvatar.value = newUser.avatar || 'f_0.gif';
   localStorage.setItem(TOKEN_STORAGE_KEY, newToken);
   invalidateAchievementsCatalogCache();
+  void refreshAllRoomSessions(newToken);
   if (typeof unreadCount === 'number') {
     unreadMessages.value = unreadCount;
     return;
@@ -211,6 +236,9 @@ function onLogout(): void {
   token.value = '';
   user.value = null;
   unreadMessages.value = 0;
+  activeSessionToken.value = '';
+  lobbyReportView.value = null;
+  clearAllLocalSessions();
   localStorage.removeItem(TOKEN_STORAGE_KEY);
   invalidateAchievementsCatalogCache();
   if (currentPath.value === '/profile' || currentPath.value === '/messages') {
@@ -226,20 +254,35 @@ function onSessionReady(payload: {
   avatar: string;
   clubId: number;
 }): void {
+  activeSessionToken.value = payload.sessionToken;
   saveActiveSession({
     ...payload,
+    status: 'alive',
     awayInLobby: false,
     alive: true,
-    disconnectLeftSec: 900,
+    canRejoin: true,
+    canViewReport: false,
+    disconnectLeftSec: 1200,
   });
 }
 
 function onOpenEntry(roomId: string): void {
-  if (roomId) {
-    activeRoomId.value = roomId;
+  const targetId = roomId || activeRoomId.value;
+  const existing = getRoomSession(targetId);
+  if (existing && existing.status === 'alive' && existing.alive) {
+    onResumeGame(targetId);
+    return;
+  }
+  if (existing && existing.canViewReport) {
+    void onViewRoomReport(targetId);
+    return;
+  }
+  if (targetId) {
+    activeRoomId.value = targetId;
   }
   activeTicketId.value = '';
   activeSpawnMapId.value = 0;
+  activeSessionToken.value = getStoredRoomToken(targetId);
   navigateTo('/entry');
 }
 
@@ -255,9 +298,6 @@ function onEnterRoom(payload: {
   killMsg?: string;
   lastWord?: string;
 }): void {
-  if (activeSession.value && activeSession.value.roomId !== payload.roomId) {
-    clearActiveSession(activeSession.value.roomId);
-  }
   activeRoomId.value = payload.roomId;
   activeRoomName.value = payload.roomName;
   activePlayerName.value = payload.playerName;
@@ -268,18 +308,48 @@ function onEnterRoom(payload: {
   activeMotto.value = payload.motto || '';
   activeKillMsg.value = payload.killMsg || '';
   activeLastWord.value = payload.lastWord || '';
+  activeSessionToken.value = getStoredRoomToken(payload.roomId);
   navigateTo('/game');
 }
 
-function onResumeGame(): void {
-  const s = activeSession.value;
+function onResumeGame(roomId?: string): void {
+  const s = (roomId ? getRoomSession(roomId) : null) ?? activeSession.value;
   if (!s) return;
   activeRoomId.value = s.roomId;
   activeRoomName.value = s.roomName;
-  activePlayerName.value = s.playerName;
-  activeAvatar.value = s.avatar;
+  activePlayerName.value = s.playerName || activePlayerName.value;
+  activeAvatar.value = s.avatar || activeAvatar.value;
   activeClubId.value = s.clubId;
+  activeTicketId.value = '';
+  activeSpawnMapId.value = 0;
+  activeSessionToken.value = s.sessionToken || getStoredRoomToken(s.roomId);
   navigateTo('/game');
+}
+
+async function onViewRoomReport(roomId: string): Promise<void> {
+  const sess = getRoomSession(roomId);
+  const tok = sess?.sessionToken || getStoredRoomToken(roomId);
+  try {
+    const res = await apiRoomMyReport(roomId, token.value, tok);
+    if (res?.report) {
+      lobbyReportView.value = res.report;
+    }
+  } catch {
+    // Refresh session cache if report is no longer available (e.g. room restarted to next round)
+    await refreshAllRoomSessions(token.value);
+  }
+}
+
+async function submitLobbyManifesto(text: string): Promise<string> {
+  const rep = lobbyReportView.value;
+  if (!token.value || !rep?.matchId) {
+    throw new Error('当前对局档案尚未就绪，请稍后在历史优胜榜填写。');
+  }
+  const res = await apiUpdateMatchManifesto(token.value, rep.matchId, text);
+  if (lobbyReportView.value) {
+    lobbyReportView.value = { ...lobbyReportView.value, manifesto: res.manifesto };
+  }
+  return res.manifesto;
 }
 
 async function onDetachToLobby(payload?: {
@@ -300,63 +370,66 @@ async function onDetachToLobby(payload?: {
       avatar: payload.avatar,
       clubId: payload.clubId,
       mapName: payload.mapName,
+      status: 'alive',
       awayInLobby: true,
       alive: true,
-      disconnectLeftSec: 900,
+      canRejoin: true,
+      canViewReport: false,
+      disconnectLeftSec: 1200,
     });
   }
   navigateTo('/');
-  await refreshActiveSession();
+  await refreshAllRoomSessions(token.value);
 }
 
-function onExitLobby(): void {
-  clearActiveSession();
+async function onExitLobby(): Promise<void> {
   navigateTo('/');
+  await refreshAllRoomSessions(token.value);
 }
 
-function onViewWinners(): void {
-  clearActiveSession();
+async function onViewWinners(): Promise<void> {
   navigateTo('/winner');
-}
-
-async function onForfeitGame(): Promise<void> {
-  await forfeitActiveSession();
+  await refreshAllRoomSessions(token.value);
 }
 
 watch(
   () => currentPath.value,
   (nextPath) => {
-    if (nextPath !== '/game' && activeSession.value) {
-      void refreshActiveSession();
+    if (nextPath !== '/game') {
+      void refreshAllRoomSessions(token.value);
     }
   },
 );
 
 onMounted(async () => {
-  if (activeSession.value) {
-    void refreshActiveSession();
-  }
+  void getConfigItemIcons().catch(() => undefined);
   sessionPollTimer = window.setInterval(() => {
-    if (currentPath.value !== '/game' && activeSession.value) {
-      void refreshActiveSession();
+    if (currentPath.value !== '/game') {
+      void refreshAllRoomSessions(token.value);
     }
   }, 5000);
   sessionTickTimer = window.setInterval(() => {
-    if (currentPath.value !== '/game' && activeSession.value?.awayInLobby && activeSession.value.disconnectLeftSec > 0) {
-      activeSession.value.disconnectLeftSec -= 1;
+    if (currentPath.value !== '/game') {
+      for (const s of Object.values(roomSessions.value)) {
+        if (s.status === 'alive' && s.awayInLobby && s.disconnectLeftSec > 0) {
+          s.disconnectLeftSec -= 1;
+        }
+      }
     }
   }, 1000);
 
-  if (!token.value) return;
-  try {
-    const res = await apiMe(token.value);
-    user.value = res.user;
-    unreadMessages.value = res.unreadMessages ?? 0;
-    activePlayerName.value = res.user.displayName || res.user.username;
-    activeAvatar.value = res.user.avatar || 'f_0.gif';
-  } catch {
-    onLogout();
+  if (token.value) {
+    try {
+      const res = await apiMe(token.value);
+      user.value = res.user;
+      unreadMessages.value = res.unreadMessages ?? 0;
+      activePlayerName.value = res.user.displayName || res.user.username;
+      activeAvatar.value = res.user.avatar || 'f_0.gif';
+    } catch {
+      onLogout();
+    }
   }
+  await refreshAllRoomSessions(token.value);
 });
 
 onBeforeUnmount(() => {

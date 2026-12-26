@@ -1,5 +1,6 @@
 import { Container, Graphics } from 'pixi.js';
-import { getWeaponSpriteMeta, resolveSwingWeaponIconKey, resolveSwingWeaponTexture, type SpriteRegistry } from '../assets';
+import { resolveSwingWeaponIconKey, type SpriteRegistry } from '../assets';
+import { getOrLoadItemTexture, resolveCustomWeaponSpriteMeta } from '../itemArtRegistry';
 import type { ActorView, SlashView, SmokeView } from '../types';
 import { MAP_SIZE, parseHexColor, wrapCoord } from './math';
 import { SpritePool, type PoolStats } from './objectPool';
@@ -343,7 +344,8 @@ export class CombatFxPass {
     if (!anim && !this.seenSlashIds.has(s.id)) {
       this.seenSlashIds.set(s.id, nowMs);
       const iconKey = resolveSwingWeaponIconKey(s.subKind, s.kind);
-      const tex = resolveSwingWeaponTexture(reg, s.subKind, s.kind);
+      const artRef = { iconId: s.weaponIconId, weaponClass: s.subKind, kind: s.kind };
+      const tex = getOrLoadItemTexture(reg, artRef, false);
       let spr: ReturnType<SpritePool['acquire']> | undefined;
       if (tex && s.kind !== 'WN' && s.subKind !== 'wn_unarmed') {
         spr = this.swingPool.acquire(tex);
@@ -367,7 +369,7 @@ export class CombatFxPass {
         arcDeg: s.arcDeg,
         color: parseHexColor(s.color, 0x38bdf8),
         sprite: spr,
-        spriteMeta: getWeaponSpriteMeta(iconKey),
+        spriteMeta: resolveCustomWeaponSpriteMeta(artRef, iconKey),
       };
       this.slashAnims.set(s.id, anim);
     } else if (anim) {

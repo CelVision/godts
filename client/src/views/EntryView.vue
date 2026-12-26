@@ -54,17 +54,32 @@
         <div class="text-[12px] text-[#4d463c] flex flex-wrap gap-x-4 gap-y-0.5">
           <span>代号：<strong class="text-[#1e1b18]">{{ activeSession.playerName }}</strong></span>
           <span>区域：<strong class="text-[#1e1b18]">{{ activeSession.mapName || '虚拟幻境' }}</strong></span>
-          <span>离线判定倒计时：<strong class="font-mono text-[#b91c1c]">{{ formatAfkCountdown(activeSession.disconnectLeftSec) }}</strong></span>
+          <span>挂机处死倒计时：<strong class="font-mono text-[#b91c1c]">{{ formatAfkCountdown(activeSession.disconnectLeftSec) }}</strong></span>
         </div>
       </div>
       <div class="flex items-center gap-2 shrink-0">
-        <button type="button" class="neo-dossier-btn" @click="$emit('forfeit-game')">
-          放弃该角色
-        </button>
-        <button type="button" class="neo-dossier-seal-btn !h-9 !px-4 !text-[13px]" @click="$emit('resume-game')">
-          回到游戏
+        <button type="button" class="neo-dossier-seal-btn !h-9 !px-4 !text-[13px]" @click="$emit('resume-game', activeSession.roomId)">
+          返回游戏
         </button>
       </div>
+    </div>
+
+    <!-- Already Participated / Eliminated / Escaped Block Notice -->
+    <div
+      v-else-if="selectedRoomReportSession"
+      class="p-3 border-[1.5px] border-[#23201c] bg-[#ece5d6] flex flex-wrap items-center justify-between gap-3 text-[13px]"
+    >
+      <div class="space-y-0.5">
+        <div class="font-bold text-[#1e1b18]">
+          {{ selectedRoomReportLabel }}
+        </div>
+        <div class="text-[12px] text-[#4d463c]">
+          同一角色在本局不可重复入场，可查阅本局调查报告或切换其他未参战房间。
+        </div>
+      </div>
+      <button type="button" class="neo-dossier-seal-btn !h-9 !px-4 !text-[13px]" @click="$emit('view-report', selectedRoomReportSession.roomId)">
+        查看本局报告
+      </button>
     </div>
 
     <!-- STEP 1: Clipped Portrait Card + Reception Memo | Room & Declarations Form -->
@@ -280,7 +295,7 @@
             <button
               type="button"
               class="neo-dossier-seal-btn"
-              :disabled="loadingPreview || !selectedRoomId"
+              :disabled="loadingPreview || !selectedRoomId || Boolean(selectedRoomReportSession)"
               @click="proceedToStep2"
             >
               {{ loadingPreview ? '正在核验配给清单…' : '领取配给并查验装备 →' }}
@@ -585,13 +600,23 @@
         </span>
       </div>
       <div class="flex items-center gap-2">
-        <button type="button" class="dts-classic-btn dts-tab-active" @click="$emit('resume-game')">
-          &gt;&gt; 回到游戏
-        </button>
-        <button type="button" class="dts-classic-btn red" @click="$emit('forfeit-game')">
-          放弃该角色
+        <button type="button" class="dts-classic-btn dts-tab-active" @click="$emit('resume-game', activeSession.roomId)">
+          &gt;&gt; 返回游戏
         </button>
       </div>
+    </div>
+
+    <div
+      v-else-if="selectedRoomReportSession"
+      class="p-3 bg-[#1d190e] border border-[#fde047]/80 flex flex-wrap items-center justify-between gap-3 text-left"
+    >
+      <div class="text-xs leading-relaxed">
+        <span class="yellow font-bold">{{ selectedRoomReportLabel }}</span>
+        <span class="slate-300 ml-2">同一角色在本局不可重复入场，可点击查看报告。</span>
+      </div>
+      <button type="button" class="dts-classic-btn !border-[#fde047] !text-[#fde047] b" @click="$emit('view-report', selectedRoomReportSession.roomId)">
+        &gt;&gt; 查看报告
+      </button>
     </div>
 
     <!-- STEP 1: Identity, Avatar, Declarations & Room -->
@@ -777,7 +802,7 @@
                 <button
                   type="button"
                   class="b_button bc_black lime b"
-                  :disabled="loadingPreview || !selectedRoomId"
+                  :disabled="loadingPreview || !selectedRoomId || Boolean(selectedRoomReportSession)"
                   @click="proceedToStep2"
                 >
                   {{ loadingPreview ? '正在核验身份与抽取初始装备...' : '下一步：领取配给并查验全身装备 →' }}
@@ -989,7 +1014,7 @@ import StoryModal, { SKIP_OPENING_STORAGE_KEY } from '../components/StoryModal.v
 import { apiPrepareEntry } from '../game/api';
 import { ensureLobbyRooms } from '../game/lobbyRoom';
 import { formatDurability, formatItemFlags, itemKindLabel } from '../game/itemMeta';
-import { formatAfkCountdown, type ActiveBattleSession } from '../game/session';
+import { formatAfkCountdown, getStoredRoomToken, type ActiveBattleSession } from '../game/session';
 import { isNeoUi } from '../game/uiTheme';
 import type { AuthUser, EntryRoomPreviewResponse, ItemSpec, RoomSummary } from '../game/types';
 import { navigateTo, type AppRoutePath } from '../router';
@@ -1023,6 +1048,7 @@ const props = defineProps<{
   initialAvatar: string;
   initialClubId: number;
   activeSession?: ActiveBattleSession | null;
+  roomSessions?: Record<string, ActiveBattleSession>;
 }>();
 
 const emit = defineEmits<{
@@ -1038,8 +1064,8 @@ const emit = defineEmits<{
     killMsg: string;
     lastWord: string;
   }): void;
-  (e: 'resume-game'): void;
-  (e: 'forfeit-game'): void;
+  (e: 'resume-game', roomId?: string): void;
+  (e: 'view-report', roomId: string): void;
 }>();
 
 const femaleAvatars = Array.from({ length: 16 }, (_, i) => `f_${i}.gif`);
@@ -1165,7 +1191,43 @@ const nextRestrictCount = computed(() =>
   (preview.value?.maps ?? []).filter((m) => !m.restricted && m.nextRestricted).length,
 );
 
+const selectedRoomSession = computed<ActiveBattleSession | null>(() => {
+  const rid = selectedRoomId.value;
+  if (!rid) return null;
+  return props.roomSessions?.[rid] ?? (props.activeSession?.roomId === rid ? props.activeSession : null);
+});
+
+const selectedRoomReportSession = computed<ActiveBattleSession | null>(() => {
+  const s = selectedRoomSession.value;
+  if (!s) return null;
+  if (s.canViewReport || s.status === 'eliminated' || s.status === 'escaped' || s.status === 'ended') {
+    return s;
+  }
+  return null;
+});
+
+const selectedRoomReportLabel = computed(() => {
+  const s = selectedRoomReportSession.value;
+  if (!s) return '';
+  if (s.status === 'escaped') return `你在「${s.roomName}」已独自逃脱`;
+  if (s.status === 'ended') return `你在「${s.roomName}」本局已结束`;
+  return `你在「${s.roomName}」本局已出局`;
+});
+
+watch(
+  [selectedRoomId, () => props.roomSessions],
+  () => {
+    const s = selectedRoomSession.value;
+    if (s && s.status === 'alive' && s.alive) {
+      emit('resume-game', s.roomId);
+    }
+  },
+  { immediate: true },
+);
+
 const canEnter = computed(() => {
+  if (selectedRoomReportSession.value) return false;
+  if (selectedRoomSession.value?.status === 'alive') return false;
   if (!preview.value?.ticket?.ticketId) return false;
   if (preview.value.room.phase === 'ended' || preview.value.room.entryOpen === false) return false;
   return openMaps.value.length > 0;
@@ -1191,10 +1253,12 @@ async function fetchEntryPreview(allowRoomFallback = true): Promise<boolean> {
   previewError.value = '';
   try {
     const savedTicket = sessionStorage.getItem(ticketCacheKey(selectedRoomId.value)) || '';
+    const savedSessTok = selectedRoomSession.value?.sessionToken || getStoredRoomToken(selectedRoomId.value);
     const res = await apiPrepareEntry(
       selectedRoomId.value,
       {
         ticketId: savedTicket,
+        sessionToken: savedSessTok || undefined,
         gender: currentGender.value,
         motto: mottoInput.value.trim(),
         killMsg: killMsgInput.value.trim(),

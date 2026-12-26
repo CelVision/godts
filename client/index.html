@@ -13,10 +13,10 @@
     <link rel="apple-touch-icon" sizes="192x192" href="/acfun-dts2d-icon.png" />
     <script>
       try {
-        document.documentElement.dataset.uiTheme =
-          localStorage.getItem('dts2d_ui_theme') === 'neo' ? 'neo' : 'classic';
+        const storedTheme = localStorage.getItem('dts2d_ui_theme');
+        document.documentElement.dataset.uiTheme = storedTheme === 'classic' ? 'classic' : 'neo';
       } catch (_) {
-        document.documentElement.dataset.uiTheme = 'classic';
+        document.documentElement.dataset.uiTheme = 'neo';
       }
     </script>
   </head>

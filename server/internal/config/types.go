@@ -16,6 +16,7 @@ type ItemSpec struct {
 	WeaponClass string       `json:"weaponClass,omitempty"`
 	Barrage     *BarrageSpec `json:"barrage,omitempty"`
 	TemplateID  string       `json:"templateId,omitempty"`
+	IconID      string       `json:"iconId,omitempty"`
 	OriginName  string       `json:"originName,omitempty"`
 	EnhanceLv   int          `json:"enhanceLv,omitempty"`
 	ItemID      string       `json:"itemId,omitempty"`
@@ -48,6 +49,7 @@ func (it *ItemSpec) UnmarshalJSON(data []byte) error {
 	}
 	type rawItemSpec struct {
 		TemplateID string    `json:"templateId,omitempty"`
+		IconID     string    `json:"iconId,omitempty"`
 		OriginName string    `json:"originName,omitempty"`
 		EnhanceLv  int       `json:"enhanceLv,omitempty"`
 		ItemID     string    `json:"itemId,omitempty"`
@@ -64,6 +66,7 @@ func (it *ItemSpec) UnmarshalJSON(data []byte) error {
 	}
 	*it = ItemSpec{
 		TemplateID: raw.TemplateID,
+		IconID:     raw.IconID,
 		OriginName: raw.OriginName,
 		EnhanceLv:  raw.EnhanceLv,
 		ItemID:     raw.ItemID,
@@ -885,15 +888,22 @@ type DeathReportsFile struct {
 }
 
 type GameData struct {
-	DataDir         string `json:"-"`
-	CatalogLoaded   bool
-	Templates       []*ItemTemplate
-	TemplatesByID   map[string]*ItemTemplate
-	TemplatesByName map[string][]*ItemTemplate
-	TemplatesByKey  map[string]*ItemTemplate
-	TemplatesByTag  map[string][]*ItemTemplate
-	WhereUsed       map[string][]ItemUsageRef
-	Health          CatalogHealthReport
+	DataDir                string `json:"-"`
+	CatalogLoaded          bool
+	Templates              []*ItemTemplate
+	TemplatesByID          map[string]*ItemTemplate
+	TemplatesByName        map[string][]*ItemTemplate
+	TemplatesByKey         map[string]*ItemTemplate
+	TemplatesByTag         map[string][]*ItemTemplate
+	WhereUsed              map[string][]ItemUsageRef
+	Health                 CatalogHealthReport
+	ItemIcons              ItemIconsManifest
+	ItemIconsByID          map[string]*ItemIconAsset
+	IconByTemplateID       map[string]*ItemIconAsset
+	IconBySafeName         map[string]*ItemIconAsset
+	NpcOwnersByTemplateID  map[string][]NpcItemOwner
+	ProjectileSprites      ProjectileSpritesManifest
+	ProjectileSpritesByKey map[string]*ProjectileSpriteAsset
 
 	Containers          ContainersCatalog
 	ContainersByID      map[string]*ContainerPrefab

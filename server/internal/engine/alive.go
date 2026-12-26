@@ -86,10 +86,10 @@ func (w *SimWorld) ExportRoomAlive(summary RoomSummary, queryMode string) RoomAl
 			title = strings.TrimSpace(a.Player.ActiveTitle)
 			titleCss = strings.TrimSpace(a.Player.ActiveTitleCss)
 			motto = strings.TrimSpace(a.Player.Motto)
-			if a.Player.Disconnected {
-				afkState = "disconnected"
-			} else if a.Player.AwayInLobby {
+			if a.Player.AwayInLobby {
 				afkState = "away"
+			} else if a.Player.Disconnected {
+				afkState = "disconnected"
 			}
 			surv := int(a.Player.SurvivalSec)
 			if el := int(w.SimTimeSec - a.Player.JoinSimSec); el > surv {

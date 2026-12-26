@@ -174,6 +174,137 @@ func (w *SimWorld) tryConcludeMatchLocked(req MatchEndRequest) bool {
 	return true
 }
 
+func (w *SimWorld) enterStopEntryLocked(broadcast bool) bool {
+	if w.Match.IsEnded() || w.Match.Phase != MatchPhaseActive {
+		return false
+	}
+	w.Match.Phase = MatchPhaseStopEntry
+	if broadcast {
+		msg := "【停止激活】本局已停止新玩家激活入场。"
+		w.broadcastTypedNewsLocked("stopentry", "area", msg, "")
+		w.broadcastChatEventLocked("chat_system", "", "", msg)
+	}
+	return true
+}
+
+func (w *SimWorld) enterComboLocked(broadcast bool, reasonTag string) (bool, int) {
+	if w.Match.IsEnded() || w.Match.Phase == MatchPhaseCombo || w.Match.Phase == MatchPhaseDuel {
+		return false, 0
+	}
+	w.Match.Phase = MatchPhaseCombo
+	disbanded := 0
+	if w.Match.Rules.DisbandTeamsOnCombo {
+		disbanded = w.disbandAllTeamsLocked(broadcast)
+	}
+	if broadcast && reasonTag != "stage" {
+		msg := "【连斗开启】游戏进入连斗阶段！禁止新建或加入队伍。"
+		if disbanded > 0 {
+			msg = fmt.Sprintf("【连斗开启】游戏进入连斗阶段！已强制解散全部队伍（%d 人离队），关闭自动躲避禁区。", disbanded)
+		}
+		w.broadcastTypedNewsLocked("combo", "area", msg, "")
+		w.broadcastChatEventLocked("chat_system", "", "", msg)
+	}
+	return true, disbanded
+}
+
+func (w *SimWorld) checkAutoComboByDeathsLocked(broadcast bool) bool {
+	enterCombo, nextThreshold, updated := JudgeLegacyDeathComboStep(
+		w.Mode,
+		w.Match.Phase,
+		w.Match.TotalDeaths,
+		w.Match.ValidPlayers,
+		w.Match.ComboDeathThreshold,
+		w.Match.Rules.DeathLimit,
+		w.Match.Rules.DeathDeno,
+		w.Match.Rules.DeathNume,
+	)
+	if enterCombo {
+		w.Match.ComboDeathThreshold = nextThreshold
+		_, disbanded := w.enterComboLocked(false, "deaths")
+		if broadcast {
+			msg := fmt.Sprintf("【连斗开启】全图累计阵亡达 %d 人（阈值 %d 人），自动进入连斗阶段！", w.Match.TotalDeaths, nextThreshold)
+			if disbanded > 0 {
+				msg += fmt.Sprintf("（强制解散队伍 %d 人）", disbanded)
+			}
+			w.broadcastTypedNewsLocked("combo", "area", msg, "")
+			w.broadcastChatEventLocked("chat_system", "", "", msg)
+		}
+		return true
+	}
+	if updated {
+		w.Match.ComboDeathThreshold = nextThreshold
+		if broadcast {
+			msg := fmt.Sprintf("【连斗人数更新】累计阵亡已达 %d 人，连斗判定阈值更新为 %d 人！", w.Match.TotalDeaths, nextThreshold)
+			w.broadcastTypedNewsLocked("comboupdate", "area", msg, "")
+			w.broadcastChatEventLocked("chat_system", "", "", msg)
+		}
+	}
+	return false
+}
+
+// evaluateMatchLifecycleLocked mirrors legacy advance_gamestate() state transitions
+// with an O(1) fast path so calling it in the 30Hz Step() loop has zero allocations in steady state.
+func (w *SimWorld) evaluateMatchLifecycleLocked() bool {
+	if w.Mode == "demo" || w.Match.IsEnded() {
+		return false
+	}
+	if w.Match.Phase == MatchPhaseActive {
+		if w.Match.Rules.StopEntryStage > 0 && w.Match.RestrictStage >= w.Match.Rules.StopEntryStage {
+			if w.Match.ValidPlayers <= 0 {
+				return w.tryConcludeMatchLocked(MatchEndRequest{
+					EndingType: "end4_no_participants",
+					WinMode:    4,
+					Reason:     fmt.Sprintf("第 %d 禁开启且无人激活参战，本局以无人参加结束并进入下局倒计时。", w.Match.RestrictStage),
+					Broadcast:  true,
+				})
+			}
+			w.enterStopEntryLocked(true)
+		} else if w.Match.Rules.ValidLimit > 0 && w.Match.ValidPlayers >= w.Match.Rules.ValidLimit {
+			w.enterStopEntryLocked(true)
+		}
+	}
+	if w.Match.Phase == MatchPhaseStopEntry {
+		if (w.Match.Rules.ComboLimit > 0 && w.Match.AlivePlayers <= w.Match.Rules.ComboLimit) ||
+			(w.Match.Rules.ComboStage > 0 && w.Match.RestrictStage >= w.Match.Rules.ComboStage) {
+			w.enterComboLocked(true, "combolimit")
+		}
+	}
+	if w.Match.Phase == MatchPhaseActive || w.Match.Phase == MatchPhaseStopEntry {
+		w.checkAutoComboByDeathsLocked(true)
+	}
+	if w.Match.Phase == MatchPhaseStopEntry || w.Match.Phase == MatchPhaseCombo || w.Match.Phase == MatchPhaseDuel {
+		if w.Match.AlivePlayers <= 1 || (!w.Match.Rules.DisbandTeamsOnCombo && len(w.Match.Teams) > 0) {
+			return w.checkSurvivalEndingLocked()
+		}
+	}
+	return false
+}
+
+// executeAfkPlayerLocked executes an alive human player who had no meaningful input for 20 minutes.
+// Keeps the dead actor in w.actors so corpses, participation archives, and ValidPlayers remain accurate.
+func (w *SimWorld) executeAfkPlayerLocked(a *Actor) bool {
+	if a == nil || a.IsBot || !a.Alive || a.Player == nil || a.Player.Eliminated || w.Match.IsEnded() {
+		return false
+	}
+	a.HP = 0
+	a.Alive = false
+	a.Player.Eliminated = true
+	a.Player.DisconnectLeftSec = 0
+	w.Match.TotalDeaths++
+	w.zoneIndexDirty = true
+	w.spawnCorpseLocked(a)
+	w.clearAllNpcAggroLocked(a.ID)
+
+	lw, lwSuffix := w.actorLastWordLocked(a)
+	w.freezeDeathRecordLocked(a, 32, "长时间无操作（挂机超过20分钟）被系统处决", "反挂机处决系统", lw)
+	w.pushLog(a.ID, "combat", "你已超过 20 分钟没有任何输入，被系统判定挂机处死！")
+	w.broadcastTypedNewsLocked("death32", "kill", fmt.Sprintf("【挂机处决】「%s」超过 20 分钟无任何输入，已被系统立即处死！%s", a.Name, lwSuffix), lw)
+	w.broadcastLastWordToChatLocked(a, lw)
+	w.triggerKillAndLastWordSpeechLocked(nil, a)
+	w.recountPlayersLocked()
+	return true
+}
+
 func (w *SimWorld) canCheckSurvivalEndingLocked() bool {
 	return CanCheckSurvivalEnding(w.Mode, w.Match.IsEnded(), w.Match.Phase, w.Match.RestrictStage, w.Match.PeakPlayers)
 }
@@ -344,7 +475,7 @@ func (w *SimWorld) activateDuelModeLocked(a *Actor, hotbarSlot int, card *config
 		return
 	}
 	minDuelStage := 1
-	if w.Mode == "standard" && w.Match.Rules.StopEntryStage > minDuelStage {
+	if w.Match.Rules.StopEntryStage > minDuelStage {
 		minDuelStage = w.Match.Rules.StopEntryStage
 	}
 	if w.Mode != "demo" && w.Match.RestrictStage < minDuelStage && w.Match.Phase != MatchPhaseStopEntry && w.Match.Phase != MatchPhaseCombo {
@@ -388,5 +519,5 @@ func (w *SimWorld) activateDuelModeLocked(a *Actor, hotbarSlot int, card *config
 		ElapsedFromStart: maxFloat(0, w.SimTimeSec-w.Match.StartedAtSimSec),
 	})
 
-	w.checkSurvivalEndingLocked()
+	w.evaluateMatchLifecycleLocked()
 }

@@ -7,8 +7,10 @@ import {
   type BiomeId,
   type SpriteRegistry,
 } from './assets';
+import { getConfigItemIcons } from './configCache';
 import type { ActorView, SpeechEvent, WorldSnapshot } from './types';
 import { ActorPass } from './renderer/actorPass';
+import { FieldLabels } from './renderer/fieldLabels';
 import { AmbientFxPass } from './renderer/ambientFxPass';
 import { CanopyPass } from './renderer/canopyPass';
 import { CombatFxPass } from './renderer/combatFxPass';
@@ -57,6 +59,7 @@ export class ArenaRenderer {
   private readonly worldLayer = new Container();
   private readonly prefabs = new PrefabRegistry();
   private readonly scratch = new ScratchFrame();
+  private readonly fieldLabels = new FieldLabels();
   private readonly visibleActorsScratch: ActorView[] = [];
   private readonly frameRing = new FrameTimeRing();
 
@@ -120,6 +123,7 @@ export class ArenaRenderer {
     this.refreshCanvasRect();
 
     this.reg = await loadArenaTextures();
+    void getConfigItemIcons().catch(() => undefined);
     if (this.reg.groundMoonless) {
       this.groundTiling = new TilingSprite({ texture: this.reg.groundMoonless, width: 5000, height: 5000 });
       this.groundTiling.anchor.set(0.5);
@@ -456,10 +460,11 @@ export class ArenaRenderer {
       this.canopyPass.render(snap, selfX, selfY, visibleActors, toScreenX, toScreenY, ppm, clampedDt);
     }
 
+    this.fieldLabels.begin(sw, sh);
     const sxSelf = toScreenX(selfX);
     const sySelf = toScreenY(selfY);
     if (this.actorPass) {
-      this.actorPass.render(visibleActors, this.reg, snap.tick, this.interpTick, dtSec, nowMs, snap.self.id, snap.self.teamId ?? '', toScreenX, toScreenY, ppm, this.scratch.numSetA);
+      this.actorPass.render(visibleActors, this.reg, snap.tick, this.interpTick, dtSec, nowMs, snap.self.id, snap.self.teamId ?? '', toScreenX, toScreenY, ppm, this.scratch.numSetA, this.fieldLabels);
       this.actorPass.populateScreenPos(this.scratch.actorScreenPos, snap.self.id, sxSelf, sySelf);
       this.combatFxPass?.renderMobility(visibleActors, (a) => this.actorPass!.getMotion(a), dtSec, toScreenX, toScreenY, ppm);
     }
@@ -482,7 +487,7 @@ export class ArenaRenderer {
     this.weatherPass.render(snap.weatherId, wq, prefersReducedMotion.value, snap.mapId, clampedDt, nowSec, sw, sh, this.unwrappedCamX * ppm, this.unwrappedCamY * ppm, sxSelf, sySelf, baseVisionPx, bonusVisionPx, hasSector, renderSelf.aimYaw, (this.smoothSectorHalfDeg * Math.PI) / 180);
     this.screenFxPass?.render(clampedDt, sw, sh, nowSec, prefersReducedMotion.value);
 
-    this.propDevicePass?.syncItemSense(snap.items ?? [], this.reg, toScreenX, toScreenY, nowMs, this.scratch.numSetA);
+    this.propDevicePass?.syncItemSense(snap.items ?? [], this.reg, toScreenX, toScreenY, nowMs, this.scratch.numSetA, this.fieldLabels);
     this.reticlePass?.renderDebugRings(renderSelf, sxSelf, sySelf, this.smoothVisionM, ppm, this.showDebugRings);
     this.reticlePass?.renderReticle(renderSelf, this.reg, dtSec, nowSec, ppm);
     this.app.render();

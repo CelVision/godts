@@ -35,7 +35,7 @@
       :class="isNeoUi ? 'p-2 bg-[#060a12] border-slate-700/70' : 'p-3 border-[#3b4252] bg-[#0b0e14]/90'"
     >
       <img
-        src="/img/lock.png"
+        :src="'/img/lock.png'"
         alt="已锁定"
         class="object-contain border border-[#495264] bg-[#07090e] p-1 shrink-0 rounded-xs"
         :class="isNeoUi ? 'w-7 h-7' : 'w-10 h-10'"
@@ -182,7 +182,7 @@
           v-else
           class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-xs border border-[#3b4252] bg-[#0a0c11] text-[11px] text-slate-500"
         >
-          <img src="/img/lock.png" alt="locked" class="w-4 h-4 object-contain" />
+          <img :src="'/img/lock.png'" alt="locked" class="w-4 h-4 object-contain" />
           <span>危险按钮已脱落</span>
         </div>
 

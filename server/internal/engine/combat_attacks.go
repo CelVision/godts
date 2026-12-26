@@ -67,6 +67,9 @@ func (w *SimWorld) prepareMultiHitBurstLocked(a *Actor, wepKey string, postIniti
 	if (wepKey == "WG" || wepKey == "WJ") && extra > a.MagAmmo {
 		extra = a.MagAmmo
 	}
+	if wepKey == "WB" && wep.Stack >= 0 && extra > a.MagAmmo {
+		extra = a.MagAmmo
+	}
 	if (wepKey == "WF" || wepKey == "WC") && wep.Stack > 0 && extra > postInitialStackCap {
 		extra = postInitialStackCap
 	}
@@ -259,6 +262,22 @@ func (w *SimWorld) fireBurstFollowupLocked(z *MapZone, a *Actor) {
 		if a.MagAmmo == 0 && rule.CanReload && (a.IsBot || w.findCompatibleAmmoSlot(a, a.Equipment["weapon"]) >= 0) {
 			w.startReloadLocked(a, -1)
 		}
+	case "WB":
+		wep := a.Equipment["weapon"]
+		rule := gunAmmoRuleForItem(wep)
+		w.syncActorGunStateLocked(a)
+		if !rule.InfiniteAmmo && (a.MagAmmo <= 0 || a.ReloadLeft > 0) {
+			a.PendingBurstHits = 0
+			a.BurstTracker = nil
+			a.BurstWaveSeq = 0
+			return
+		}
+		w.consumeGunAmmoLocked(a, 1)
+		a.FireSlowLeft = 0.50
+		w.fireBowArrowLocked(z, a, prof, 0.55, baseFatigue, a.BurstArmedSkill, burst, waveSeq)
+		if !a.IsBot && !rule.InfiniteAmmo && a.MagAmmo == 0 && rule.CanReload && w.findCompatibleAmmoSlot(a, wep) >= 0 {
+			w.startReloadLocked(a, -1)
+		}
 	case "WC":
 		a.FireSlowLeft = 0.50
 		throwYaw := a.BurstAimYaw
@@ -315,9 +334,17 @@ func (w *SimWorld) triggerAttack(z *MapZone, a *Actor) {
 		fatigueMult, _ := w.spendAttackStaminaLocked(a, wepKey, prof, matched)
 		mult := 1.0 * fatigueMult
 		if matched {
-			a.ComboStep = (a.ComboStep % 3) + 1
-			a.ComboResetT = 0.9
-			if a.ComboStep == 3 {
+			maxSteps := prof.ComboSteps
+			if maxSteps <= 0 {
+				maxSteps = 3
+			}
+			winSec := prof.ComboWindowSec
+			if winSec <= 0 {
+				winSec = 0.9
+			}
+			a.ComboStep = (a.ComboStep % maxSteps) + 1
+			a.ComboResetT = winSec
+			if a.ComboStep == maxSteps {
 				mult *= 1.45
 			}
 		} else {
@@ -384,6 +411,12 @@ func (w *SimWorld) triggerAttack(z *MapZone, a *Actor) {
 		w.deliverWFAttackLocked(z, a, prof, hitRatio, fatigueMult, wfSpFactor, armedSkill, false, burstWF, 0)
 		w.consumeWeaponStackOnAttackLocked(a)
 		w.queueMultiHitFollowupsLocked(a, wepKey, burstWF, extraWF, armedSkill, fatigueMult, wfSpFactor)
+	case "WB":
+		charge := 0.35
+		if a.IsBot {
+			charge = 0.70
+		}
+		w.triggerWBBowAttackLocked(z, a, prof, charge, true)
 	case "WC": // WC: Guided lobbed throw (release distance)
 		maxR := prof.RangeM
 		if matched && actorHasSkill(a, "c3_pitchpow", 3) {
@@ -467,7 +500,7 @@ func (w *SimWorld) triggerAttack(z *MapZone, a *Actor) {
 				p.BurstWave = 0
 			}
 		}
-		z.SoundPings = append(z.SoundPings, SoundPing{ID: w.allocID(), Kind: "gunshot", X: a.X, Y: a.Y, TTL: 1.8})
+		w.emitGunshotPingLocked(z, a, 1.8)
 		w.queueMultiHitFollowupsLocked(a, wepKey, burstGun, extraGun, armedSkill, fatigueMult, 1.0)
 		if a.MagAmmo == 0 && rule.CanReload && (a.IsBot || w.findCompatibleAmmoSlot(a, wep) >= 0) {
 			w.startReloadLocked(a, -1)
@@ -520,6 +553,7 @@ func (w *SimWorld) triggerAttack(z *MapZone, a *Actor) {
 			ID:            mid,
 			OwnerID:       a.ID,
 			WeaponKey:     "WD",
+			IconID:        w.resolveItemIconID(wep),
 			DmgMult:       1.65 * fatigueMult,
 			X:             a.X,
 			Y:             a.Y,
@@ -608,7 +642,19 @@ func (w *SimWorld) finishDelayedAttack(z *MapZone, a *Actor) {
 		stun = 1.2
 		srcLabel = "重击破防"
 	} else if wepKey == "WN" {
-		a.ComboStep = (a.ComboStep + 1) % 2
+		maxSteps := prof.ComboSteps
+		if maxSteps <= 0 {
+			maxSteps = 2
+		}
+		winSec := prof.ComboWindowSec
+		if winSec <= 0 {
+			winSec = 0.55
+		}
+		if a.ComboStep > 0 {
+			dmgMult *= 1.15
+		}
+		a.ComboStep = (a.ComboStep + 1) % maxSteps
+		a.ComboResetT = winSec
 	}
 	armedSkill := a.PendingAtkSkill
 	a.PendingAtkCmd = ""

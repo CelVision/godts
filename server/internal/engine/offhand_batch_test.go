@@ -22,9 +22,16 @@ func TestJudgeBatchUsePolicyTable(t *testing.T) {
 		{"nail stack 10", config.BehaviorModNail, 10, true, 10, true, "nail"},
 		{"needle stack 4", config.BehaviorModNeedle, 4, true, 4, false, "needle"},
 		{"button stack 3", config.BehaviorModButton, 3, true, 3, false, "button"},
+		{"stat att stack 4", config.BehaviorStatAtt, 4, true, 4, false, "stat_att"},
+		{"stat def stack 3", config.BehaviorStatDef, 3, true, 3, false, "stat_def"},
+		{"stat mhp stack 2", config.BehaviorStatMHP, 2, true, 2, false, "stat_mhp"},
+		{"stat msp stack 2", config.BehaviorStatMSP, 2, true, 2, false, "stat_msp"},
+		{"stat exp stack 5", config.BehaviorStatExp, 5, true, 5, false, "stat_exp"},
+		{"stat all prof stack 2", config.BehaviorStatAllProf, 2, true, 2, false, "stat_all_prof"},
+		{"book prof stack 3", config.BehaviorBookProf, 3, true, 3, false, "book_prof"},
 		{"infinite stack rejected", config.BehaviorModWhetstone, -1, false, 0, false, ""},
 		{"zero stack rejected", config.BehaviorModNeedle, 0, false, 0, false, ""},
-		{"non-batch item rejected", config.BehaviorHealHP, 5, false, 0, false, ""},
+		{"heal item rejected", config.BehaviorHealHP, 5, false, 0, false, ""},
 	}
 	for _, tc := range tests {
 		t.Run(tc.name, func(t *testing.T) {
@@ -233,47 +240,146 @@ func TestAchievementHints501And504And68(t *testing.T) {
 	}
 }
 
-func TestInstantStatDrugsAndNoBatchUse(t *testing.T) {
+func TestInstantStatDrugsAndBatchUseAggregated(t *testing.T) {
 	gd := loadInternalTestData(t)
 	w := NewSimWorld(gd)
 	p := w.AddPlayer("drinker", "m_1.gif", 1)
 
 	w.mu.Lock()
 	a := w.actors[p]
-	expDrug := config.ItemSpec{Name: "经验药水", Kind: "ME", Effect: 10, Stack: 2}
+	expDrug := config.ItemSpec{Name: "经验药水", Kind: "ME", Effect: 10, Stack: 3}
 	_ = expDrug.Compile()
 	if _, _, _, isChan := w.channelRuleForItem(expDrug); isChan {
 		w.mu.Unlock()
 		t.Fatalf("expected ME drug to have no channel")
 	}
-	if JudgeBatchUsePolicy(expDrug).Eligible {
+	if !JudgeBatchUsePolicy(expDrug).Eligible {
 		w.mu.Unlock()
-		t.Fatalf("expected ME drug to be excluded from batch use")
+		t.Fatalf("expected ME drug to be eligible for batch use")
 	}
-	atkDrug := config.ItemSpec{Name: "力量药", Kind: "MA", Effect: 5, Stack: 1}
+	atkDrug := config.ItemSpec{Name: "力量药", Kind: "MA", Effect: 5, Stack: 3}
 	_ = atkDrug.Compile()
-	if JudgeBatchUsePolicy(atkDrug).Eligible {
+	if !JudgeBatchUsePolicy(atkDrug).Eligible {
 		w.mu.Unlock()
-		t.Fatalf("expected MA drug to be excluded from batch use")
+		t.Fatalf("expected MA drug to be eligible for batch use")
 	}
-	book := config.ItemSpec{Name: "殴系心得", Kind: "VP", Effect: 10, Stack: 1}
+	book := config.ItemSpec{Name: "殴系心得", Kind: "VP", Effect: 10, Stack: 3}
 	_ = book.Compile()
 	if _, _, _, isChan := w.channelRuleForItem(book); isChan {
 		w.mu.Unlock()
 		t.Fatalf("expected VP skill book to have no channel")
 	}
+	healFood := config.ItemSpec{Name: "面包", Kind: "HH", Effect: 30, Stack: 5}
+	_ = healFood.Compile()
+	if JudgeBatchUsePolicy(healFood).Eligible {
+		w.mu.Unlock()
+		t.Fatalf("expected HH healing food to remain excluded from batch use")
+	}
+
 	expBefore := a.Exp
+	attBefore := a.BaseAtt
+	profBefore := a.Proficiencies["WP"]
 	w.setBagSlotLocked(a, 2, expDrug)
+	w.setBagSlotLocked(a, 3, atkDrug)
+	w.setBagSlotLocked(a, 4, book)
 	w.mu.Unlock()
 
+	// Single-use ME remains instant without channel.
 	w.UseBagSlotWithTarget(p, 2, 0, "")
 	w.mu.Lock()
-	defer w.mu.Unlock()
 	if a.Channel.Active {
+		w.mu.Unlock()
 		t.Fatalf("expected instant ME drug to create no channel")
 	}
 	if a.Exp <= expBefore {
+		w.mu.Unlock()
 		t.Fatalf("expected instant ME drug to raise Exp > %d, got %d", expBefore, a.Exp)
+	}
+	// Batch-use remaining 2 ME first (may trigger level-up stat gains).
+	expAfterSingle := a.Exp
+	logsBefore := len(w.logs[p])
+	w.mu.Unlock()
+	w.UseBagSlotBatch(p, 2, 0, "", 2)
+
+	w.mu.Lock()
+	if a.Exp <= expAfterSingle && a.Level == 1 {
+		w.mu.Unlock()
+		t.Fatalf("expected batch ME x2 to raise Exp > %d (or level up), got lv=%d exp=%d", expAfterSingle, a.Level, a.Exp)
+	}
+	if _, ok := w.bagSlotPtrLocked(a, 2); ok {
+		w.mu.Unlock()
+		t.Fatalf("expected ME slot consumed after batch x2")
+	}
+	attBefore = a.BaseAtt
+	profBefore = a.Proficiencies["WP"]
+	w.mu.Unlock()
+
+	// Batch-use 3 MA and 3 VP -> each emits 1 aggregated log entry.
+	w.UseBagSlotBatch(p, 3, 0, "", 3)
+	w.UseBagSlotBatch(p, 4, 0, "", 3)
+
+	w.mu.Lock()
+	defer w.mu.Unlock()
+	if a.BaseAtt != attBefore+15 {
+		t.Fatalf("expected batch MA x3 to raise BaseAtt %d -> %d, got %d", attBefore, attBefore+15, a.BaseAtt)
+	}
+	if a.Proficiencies["WP"] != profBefore+30 {
+		t.Fatalf("expected batch VP x3 to raise WP prof %d -> %d, got %d", profBefore, profBefore+30, a.Proficiencies["WP"])
+	}
+	newLogs := w.logs[p][logsBefore:]
+	batchCount := 0
+	for _, lg := range newLogs {
+		if lg.Channel == "loot" && len(lg.Text) > 0 {
+			batchCount++
+		}
+	}
+	if batchCount != 3 {
+		t.Fatalf("expected exactly 3 aggregated loot logs (1 per batch item), got %d: %+v", batchCount, newLogs)
+	}
+}
+
+func TestOffhandStrictlyInactiveUntilSwapped(t *testing.T) {
+	gd := loadInternalTestData(t)
+	w := NewSimWorld(gd)
+	p := w.AddPlayer("carrier", "m_1.gif", 2)
+
+	w.mu.Lock()
+	a := w.actors[p]
+	a.ClubID = 2 // 见敌必斩 (WK)
+	a.Equipment["weapon"] = &config.ItemSpec{Name: "备用钝棍", Kind: "WP", Effect: 50, Stack: -1, Flags: []string{"S"}}
+	a.Equipment["offhand"] = &config.ItemSpec{Name: "名剑", Kind: "WK", Effect: 100, Stack: -1, Flags: []string{"d", "u"}}
+	if got := w.equippedWeaponKey(a); got != "WP" {
+		w.mu.Unlock()
+		t.Fatalf("expected main hand WP, got %s", got)
+	}
+	if w.isClubWeaponMatched(a) {
+		w.mu.Unlock()
+		t.Fatalf("offhand WK must NOT trigger Club 2 match")
+	}
+	// Offhand WP must NOT grant c1_def bonus while stowed in offhand.
+	a.ClubID = 1
+	a.SkillLevels["c1_def"] = 1
+	w.SyncActorClubSkillsLocked(a)
+	a.Equipment["weapon"] = &config.ItemSpec{Name: "主手剑", Kind: "WK", Effect: 40, Stack: -1}
+	a.Equipment["offhand"] = &config.ItemSpec{Name: "副手铁锤", Kind: "WP", Effect: 200, Stack: -1, Flags: []string{"d"}}
+	if def := calcClub1WeaponDef(a); def != 0 {
+		w.mu.Unlock()
+		t.Fatalf("offhand WP must NOT grant c1_def bonus, got %d", def)
+	}
+	activeFlags := collectFlagsFromSlots(a.Equipment, []string{"weapon", "accessory"})
+	if hasFlagToken(activeFlags, "d") {
+		w.mu.Unlock()
+		t.Fatalf("active combat flags must NOT include offhand flags")
+	}
+	w.mu.Unlock()
+
+	if !w.SwapOffhandWeapon(p) {
+		t.Fatalf("expected SwapOffhandWeapon to succeed")
+	}
+	w.mu.Lock()
+	defer w.mu.Unlock()
+	if def := calcClub1WeaponDef(a); def != 80 {
+		t.Fatalf("expected swapped WP effect=200 to grant c1_def=80, got %d", def)
 	}
 }
 

@@ -243,6 +243,10 @@ func (w *SimWorld) buildSnapshotLocked(tickNum, viewerID uint64, nextMapIDs []in
 		snap.RadarReport = viewer.Player.PendingRadarReport
 		viewer.Player.PendingRadarReport = nil
 	}
+	if viewer.Player != nil && viewer.Player.PendingItemPrompt != nil {
+		snap.ItemPrompt = viewer.Player.PendingItemPrompt
+		viewer.Player.PendingItemPrompt = nil
+	}
 	if viewer.Player != nil && viewer.Player.RadarLeftSec > 0 && len(viewer.Player.RadarMarkers) > 0 {
 		snap.RadarMarkers = append([]protocol.RadarMarkerView(nil), viewer.Player.RadarMarkers...)
 	}
@@ -284,6 +288,7 @@ func (w *SimWorld) buildSnapshotLocked(tickNum, viewerID uint64, nextMapIDs []in
 			snap.Items = append(snap.Items, protocol.GroundItemView{
 				ID:          gi.ID,
 				TemplateID:  gi.Item.TemplateID,
+				IconID:      w.resolveItemIconID(&gi.Item),
 				ItemID:      gi.Item.ItemID,
 				OriginName:  gi.Item.OriginName,
 				EnhanceLv:   gi.Item.EnhanceLv,
@@ -524,7 +529,7 @@ func (w *SimWorld) buildSnapshotLocked(tickNum, viewerID uint64, nextMapIDs []in
 		}
 		if visible {
 			pv := protocol.ProjectileView{
-				ID: p.ID, OwnerID: p.OwnerID, Kind: p.Kind, SubPattern: p.SubPattern,
+				ID: p.ID, OwnerID: p.OwnerID, Kind: p.Kind, IconID: p.IconID, SpriteKey: p.SpriteKey, SubPattern: p.SubPattern,
 				Shape: p.Shape, Color: p.Color, Colors: p.Colors, RadiusM: p.RadiusM,
 				X: p.X, Y: p.Y, VX: p.VX, VY: p.VY,
 				TargetX: p.TargetX, TargetY: p.TargetY, LandRadiusM: p.LandRadiusM,
@@ -556,7 +561,7 @@ func (w *SimWorld) buildSnapshotLocked(tickNum, viewerID uint64, nextMapIDs []in
 				pct = 1
 			}
 			snap.Mines = append(snap.Mines, protocol.MineView{
-				ID: m.ID, OwnerID: m.OwnerID, Elem: m.ElemEx, X: m.X, Y: m.Y, Armed: m.ArmLeft == 0, ArmPct: pct, RadiusM: m.RadiusM,
+				ID: m.ID, OwnerID: m.OwnerID, IconID: m.IconID, Elem: m.ElemEx, X: m.X, Y: m.Y, Armed: m.ArmLeft == 0, ArmPct: pct, RadiusM: m.RadiusM,
 			})
 		}
 	}
@@ -568,7 +573,7 @@ func (w *SimWorld) buildSnapshotLocked(tickNum, viewerID uint64, nextMapIDs []in
 			}
 		}
 		snap.Slashes = append(snap.Slashes, protocol.SlashView{
-			ID: s.ID, OwnerID: s.OwnerID, Kind: s.Kind, SubKind: s.SubKind, ComboStep: s.ComboStep, Elem: s.Elem, Color: s.Color, Colors: s.Colors,
+			ID: s.ID, OwnerID: s.OwnerID, Kind: s.Kind, SubKind: s.SubKind, WeaponIconID: s.WeaponIconID, ComboStep: s.ComboStep, Elem: s.Elem, Color: s.Color, Colors: s.Colors,
 			X: s.X, Y: s.Y, Yaw: s.Yaw, MinRadiusM: s.MinRadiusM, RadiusM: s.RadiusM, WidthM: s.WidthM, ArcDeg: s.ArcDeg, TTL: s.TTL,
 		})
 	}

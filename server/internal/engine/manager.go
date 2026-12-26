@@ -296,6 +296,48 @@ func (m *RoomManager) ListRooms() []RoomSummary {
 	return out
 }
 
+// ListUserRoomSessions returns all rooms where userID or a room-scoped sessionToken holds a character
+// in the current round, plus a preferred primary session (alive first, otherwise reportable permanent/first room).
+func (m *RoomManager) ListUserRoomSessions(userID int64, roomTokens map[string]string) ([]SessionStatusInfo, *SessionStatusInfo) {
+	m.mu.RLock()
+	rooms := make([]*Room, 0, len(m.order))
+	for _, id := range m.order {
+		if mr, ok := m.rooms[id]; ok && mr != nil && mr.room != nil {
+			rooms = append(rooms, mr.room)
+		}
+	}
+	m.mu.RUnlock()
+
+	sessions := make([]SessionStatusInfo, 0, 2)
+	var alivePrimary *SessionStatusInfo
+	var reportPrimary *SessionStatusInfo
+	for _, r := range rooms {
+		tok := ""
+		if roomTokens != nil {
+			tok = strings.TrimSpace(roomTokens[r.ID])
+		}
+		if userID <= 0 && tok == "" {
+			continue
+		}
+		st := r.ResolveSession(userID, tok)
+		if !st.Active {
+			continue
+		}
+		sessions = append(sessions, st)
+		if st.Status == ParticipationAlive && alivePrimary == nil {
+			cp := st
+			alivePrimary = &cp
+		} else if st.CanViewReport && reportPrimary == nil {
+			cp := st
+			reportPrimary = &cp
+		}
+	}
+	if alivePrimary != nil {
+		return sessions, alivePrimary
+	}
+	return sessions, reportPrimary
+}
+
 func (m *RoomManager) OnlinePlayerCount() int {
 	m.mu.RLock()
 	rooms := make([]*Room, 0, len(m.rooms))
@@ -440,9 +482,10 @@ func (m *RoomManager) ResetRoom(id string) error {
 		return ErrRoomNotFound
 	}
 	r.SetGameData(m.GameData())
+	round := r.ClearRestartTimers(r.Permanent)
+	r.Sim.SetRoundNum(round)
 	r.Sim.AdminResetMatch()
 	r.ClearEntryTickets()
-	r.ClearRestartTimers(r.Permanent)
 	var matchDBID int64
 	if m.repo != nil {
 		if matchRow, err := m.repo.CreateMatch(m.ctx, r.ID, r.Mode); err == nil {

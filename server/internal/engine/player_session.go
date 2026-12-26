@@ -2,6 +2,7 @@ package engine
 
 import (
 	"fmt"
+	"math"
 	"strings"
 
 	"dts2d/internal/config"
@@ -110,7 +111,7 @@ func (w *SimWorld) AddPlayerWithEntrySpec(userID int64, name, avatar string, clu
 		MapID:          spawnMapID,
 		Name:           name,
 		Tier:           "player",
-		Player:         &PlayerRuntime{UserID: userID, Gender: gender, Motto: motto, KillMsg: killMsg, LastWord: lastWord, JoinSimSec: w.SimTimeSec, CustomVars: make(map[string]any)},
+		Player:         &PlayerRuntime{UserID: userID, Gender: gender, Motto: motto, KillMsg: killMsg, LastWord: lastWord, JoinSimSec: w.SimTimeSec, LastInputSimSec: w.SimTimeSec, CustomVars: make(map[string]any)},
 		Level:          0,
 		RadiusM:        ActorRadius,
 		SpeedMult:      1.0,
@@ -156,6 +157,7 @@ func (w *SimWorld) AddPlayerWithEntrySpec(userID int64, name, avatar string, clu
 		w.checkLevelUpLocked(w.actors[id])
 	}
 	w.Match.ValidPlayers++
+	w.actors[id].Player.EntryNo = w.Match.ValidPlayers
 	w.Match.AlivePlayers++
 	if w.Match.AlivePlayers > w.Match.PeakPlayers {
 		w.Match.PeakPlayers = w.Match.AlivePlayers
@@ -163,19 +165,19 @@ func (w *SimWorld) AddPlayerWithEntrySpec(userID int64, name, avatar string, clu
 	if sz := w.zones[spawnMapID]; sz != nil && w.Mode == "standard" {
 		clubHint := ""
 		if clubID == 0 {
-			clubHint = " 当前暂未挂载社团，可在 [M] 技能页下拉选择社团。"
+			clubHint = " 可在「技能」页选择社团。"
 		}
 		w.pushLog(id, "system", fmt.Sprintf("降落至安全区「%s」，欢迎来到 35 图常驻大房间（30 分钟一禁 / 3 禁连斗｜天气：%s）。%s", sz.Meta.Name, WeatherName(w.Match.WeatherID), clubHint))
 	} else if sz := w.zones[spawnMapID]; sz != nil && w.Mode == "quick" {
 		clubHint := ""
 		if clubID == 0 {
-			clubHint = " 当前暂未挂载社团，可在 [M] 技能页下拉选择社团。"
+			clubHint = " 可在「技能」页选择社团。"
 		}
 		w.pushLog(id, "system", fmt.Sprintf("降落至安全区「%s」，欢迎来到 11 图快速小房间（10 分钟一禁｜天气：%s）。%s", sz.Meta.Name, WeatherName(w.Match.WeatherID), clubHint))
 	} else {
 		clubHint := ""
 		if clubID == 0 {
-			clubHint = " 当前无社团，可在 [M] 技能页下拉挂载社团。"
+			clubHint = " 可在「技能」页选择社团。"
 		}
 		w.pushLog(id, "system", fmt.Sprintf("进入练习训练房（可调试验证技能与道具｜当前天气：%s）。%s", WeatherName(w.Match.WeatherID), clubHint))
 	}
@@ -185,6 +187,9 @@ func (w *SimWorld) AddPlayerWithEntrySpec(userID int64, name, avatar string, clu
 	}
 	// Do NOT expose player spawnMapID/spawnZoneName in public news feed (anti-cheat parity).
 	w.recordTypedNewsLocked("newpc", "entry", "entry", name, 0, "", fmt.Sprintf("「%s」(%s%d号)进入了大逃杀战场。", name, genderLabel, w.Match.ValidPlayers), "")
+	if w.Mode != "demo" && w.Match.Rules.ValidLimit > 0 && w.Match.ValidPlayers >= w.Match.Rules.ValidLimit {
+		w.evaluateMatchLifecycleLocked()
+	}
 	return id
 }
 
@@ -207,7 +212,7 @@ func (w *SimWorld) removePlayerLocked(id uint64) {
 	w.cleanupEmptyTeamLocked(oldTeam)
 	w.recountPlayersLocked()
 	if removedHuman {
-		w.checkSurvivalEndingLocked()
+		w.evaluateMatchLifecycleLocked()
 	}
 }
 
@@ -347,6 +352,22 @@ func (w *SimWorld) SetPlayerCareerBrief(actorID uint64, username string, validGa
 	}
 }
 
+func (w *SimWorld) touchPlayerActivityLocked(a *Actor) {
+	if a == nil || a.IsBot || a.Player == nil {
+		return
+	}
+	a.Player.LastInputSimSec = w.SimTimeSec
+}
+
+// TouchPlayerActivity records a meaningful command/action from a human player to reset the 20-min AFK timer.
+func (w *SimWorld) TouchPlayerActivity(actorID uint64) {
+	w.mu.Lock()
+	defer w.mu.Unlock()
+	if a, ok := w.actors[actorID]; ok {
+		w.touchPlayerActivityLocked(a)
+	}
+}
+
 func (w *SimWorld) MarkPlayerDisconnected(id uint64) {
 	w.mu.Lock()
 	defer w.mu.Unlock()
@@ -356,7 +377,12 @@ func (w *SimWorld) MarkPlayerDisconnected(id uint64) {
 	}
 	a.Player.Disconnected = true
 	a.Player.AwayInLobby = false
-	a.Player.DisconnectLeftSec = DisconnectGraceSec
+	if w.Mode == "demo" {
+		a.Player.DisconnectLeftSec = DisconnectGraceSec
+	} else {
+		idle := math.Max(0, w.SimTimeSec-a.Player.LastInputSimSec)
+		a.Player.DisconnectLeftSec = math.Max(0, InactivityAfkKillSec-idle)
+	}
 	resetActorInputLocked(a)
 	a.Channel = ChannelState{}
 	a.IsCharging = false
@@ -366,13 +392,17 @@ func (w *SimWorld) MarkPlayerDisconnected(id uint64) {
 	if a.TeamID != "" {
 		for _, other := range w.actors {
 			if other.ID != a.ID && !other.IsBot && other.TeamID == a.TeamID {
-				w.pushLog(other.ID, "system", fmt.Sprintf("队友「%s」暂离断线（角色保留 %.0f 秒等待重连）。", a.Name, DisconnectGraceSec))
+				if w.Mode == "demo" {
+					w.pushLog(other.ID, "system", fmt.Sprintf("队友「%s」暂离断线（角色保留 %.0f 秒等待重连）。", a.Name, DisconnectGraceSec))
+				} else {
+					w.pushLog(other.ID, "system", fmt.Sprintf("队友「%s」暂离断线（连续无输入超过 %.0f 分钟将被系统处决）。", a.Name, InactivityAfkKillSec/60.0))
+				}
 			}
 		}
 	}
 }
 
-// MarkPlayerAwayInLobby marks an intentional return-to-lobby state with a 15-minute AFK execution countdown.
+// MarkPlayerAwayInLobby marks an intentional return-to-lobby state with a 20-minute AFK execution countdown.
 func (w *SimWorld) MarkPlayerAwayInLobby(id uint64) {
 	w.mu.Lock()
 	defer w.mu.Unlock()
@@ -382,6 +412,7 @@ func (w *SimWorld) MarkPlayerAwayInLobby(id uint64) {
 	}
 	a.Player.Disconnected = true
 	a.Player.AwayInLobby = true
+	a.Player.LastInputSimSec = w.SimTimeSec
 	a.Player.DisconnectLeftSec = LobbyAfkKillSec
 	resetActorInputLocked(a)
 	a.Channel = ChannelState{}
@@ -398,29 +429,55 @@ func (w *SimWorld) MarkPlayerAwayInLobby(id uint64) {
 	}
 }
 
+// ActorUserID returns the owning account ID for a human actor, or 0 for guest/bot/missing actors.
+func (w *SimWorld) ActorUserID(id uint64) int64 {
+	w.mu.Lock()
+	defer w.mu.Unlock()
+	if a, ok := w.actors[id]; ok && a != nil && !a.IsBot && a.Player != nil {
+		return a.Player.UserID
+	}
+	return 0
+}
+
 // GetPlayerSessionStatus returns live read-only actor & match status for reconnect/resume UI.
 func (w *SimWorld) GetPlayerSessionStatus(id uint64) (SessionStatusInfo, bool) {
 	w.mu.Lock()
 	defer w.mu.Unlock()
 	a, ok := w.actors[id]
 	if !ok || a.IsBot || a.Player == nil {
-		return SessionStatusInfo{Active: false}, false
+		return SessionStatusInfo{Active: false, Status: ParticipationNone}, false
 	}
 	mapName := ""
 	if z := w.zones[a.MapID]; z != nil {
 		mapName = z.Meta.Name
 	}
+	status := JudgeRoomParticipation(true, a.Alive, a.Player.Eliminated, a.Player.Escaped, w.Match.IsEnded())
+	discLeft := a.Player.DisconnectLeftSec
+	if w.Mode != "demo" && a.Alive && a.Player.Disconnected {
+		idle := math.Max(0, w.SimTimeSec-a.Player.LastInputSimSec)
+		discLeft = math.Max(0, InactivityAfkKillSec-idle)
+	}
 	return SessionStatusInfo{
 		Active:            true,
+		SessionToken:      a.Player.SessionToken,
+		Status:            status,
 		ActorID:           a.ID,
 		ActorName:         a.Name,
 		Alive:             a.Alive,
+		Eliminated:        a.Player.Eliminated,
+		Escaped:           a.Player.Escaped,
+		CanRejoin:         status == ParticipationAlive,
+		CanViewReport:     status == ParticipationEliminated || status == ParticipationEscaped || status == ParticipationEnded,
+		ClubID:            a.ClubID,
+		Avatar:            a.Avatar,
 		MapID:             a.MapID,
 		MapName:           mapName,
 		MatchPhase:        string(w.Match.Phase),
+		DeathCause:        a.Player.DeathCause,
+		EndingType:        w.Match.EndingType,
 		Disconnected:      a.Player.Disconnected,
 		AwayInLobby:       a.Player.AwayInLobby,
-		DisconnectLeftSec: a.Player.DisconnectLeftSec,
+		DisconnectLeftSec: discLeft,
 	}, true
 }
 
@@ -437,6 +494,9 @@ func (w *SimWorld) MarkPlayerReconnected(id uint64) {
 		a.Player.Disconnected = false
 		a.Player.AwayInLobby = false
 		a.Player.DisconnectLeftSec = 0
+		if wasAway {
+			w.touchPlayerActivityLocked(a)
+		}
 	}
 	resetActorInputLocked(a)
 	if wasAway {
@@ -466,20 +526,26 @@ func (w *SimWorld) DrainExpiredActors() []uint64 {
 }
 
 func (w *SimWorld) recountPlayersLocked() {
-	valid, alive, dead := 0, 0, 0
+	inWorld, alive, deadInWorld := 0, 0, 0
 	for _, a := range w.actors {
 		if a.IsBot {
 			continue
 		}
-		valid++
+		inWorld++
 		if a.Alive {
 			alive++
 		} else {
-			dead++
+			deadInWorld++
 		}
 	}
-	w.Match.ValidPlayers = valid
+	if inWorld > w.Match.ValidPlayers {
+		w.Match.ValidPlayers = inWorld
+	}
 	w.Match.AlivePlayers = alive
+	dead := deadInWorld
+	if byValid := w.Match.ValidPlayers - alive; byValid > dead {
+		dead = byValid
+	}
 	w.Match.DeadPlayers = dead
 }
 
@@ -512,6 +578,15 @@ func (w *SimWorld) SetInput(id uint64, in protocol.InputFrame) {
 	a, ok := w.actors[id]
 	if !ok {
 		return
+	}
+	if !a.IsBot && a.Player != nil {
+		meaningful := JudgeMeaningfulInputFrame(in, a.Player.HasLastInputAim, a.Player.LastInputAimYaw, a.Player.LastInputAimDistM)
+		a.Player.LastInputAimYaw = in.AimYaw
+		a.Player.LastInputAimDistM = in.AimDistM
+		a.Player.HasLastInputAim = true
+		if meaningful {
+			w.touchPlayerActivityLocked(a)
+		}
 	}
 	if in.Seq == 0 {
 		a.InputQueue = a.InputQueue[:0]
@@ -548,6 +623,7 @@ func (w *SimWorld) SwitchClub(id uint64, clubID int) {
 		return
 	}
 	a.ClubID = clubID
+	w.touchPlayerActivityLocked(a)
 	prof := w.gd.Weapons.Profiles[c.PrimaryWeaponKey]
 	if a.Equipment == nil {
 		a.Equipment = make(map[string]*config.ItemSpec)
@@ -609,6 +685,7 @@ func (w *SimWorld) CycleStance(id uint64) {
 		return
 	}
 	a.StanceIdx = (a.StanceIdx + 1) % len(stanceOrder)
+	w.touchPlayerActivityLocked(a)
 	st := w.gd.CombatMath.Stances[stanceOrder[a.StanceIdx]]
 	w.pushLog(id, "system", fmt.Sprintf("姿态切换为「%s」（遇敌视野 %.1fm｜探物圈 %.1fm）", st.Label, st.EnemyVisionM, st.ItemSenseM))
 }

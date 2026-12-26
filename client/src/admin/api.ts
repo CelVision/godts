@@ -1,6 +1,8 @@
 import type {
   AdminCatalogItemEntry,
+  AdminItemArtSummary,
   AdminOverview,
+  AdminProjectilesCatalogResponse,
   AuthUser,
   CatalogHealthReport,
   DevLootRebalanceRequest,
@@ -208,16 +210,47 @@ export function apiAdminCatalogHealth(token: string): Promise<{ health: CatalogH
 
 export function apiAdminCatalogItems(
   token: string,
-  params: { q?: string; category?: string; behavior?: string; deprecatedOnly?: boolean; limit?: number; offset?: number } = {},
-): Promise<{ total: number; offset: number; limit: number; items: AdminCatalogItemEntry[] }> {
+  params: {
+    q?: string;
+    category?: string;
+    kind?: string;
+    weaponClass?: string;
+    behavior?: string;
+    artStatus?: string;
+    npcId?: number;
+    seriesId?: string;
+    deprecatedOnly?: boolean;
+    limit?: number;
+    offset?: number;
+    sortBy?: string;
+    sortDir?: 'asc' | 'desc';
+  } = {},
+): Promise<{
+  total: number;
+  offset: number;
+  limit: number;
+  summary?: AdminItemArtSummary;
+  items: AdminCatalogItemEntry[];
+}> {
   const qs = new URLSearchParams();
   if (params.q) qs.set('q', params.q);
   if (params.category) qs.set('category', params.category);
+  if (params.kind) qs.set('kind', params.kind);
+  if (params.weaponClass) qs.set('weaponClass', params.weaponClass);
   if (params.behavior) qs.set('behavior', params.behavior);
+  if (params.artStatus) qs.set('artStatus', params.artStatus);
+  if (params.npcId && params.npcId > 0) qs.set('npcId', String(params.npcId));
+  if (params.seriesId) qs.set('seriesId', params.seriesId);
   if (params.deprecatedOnly) qs.set('deprecatedOnly', '1');
   if (params.limit !== undefined) qs.set('limit', String(params.limit));
   if (params.offset !== undefined) qs.set('offset', String(params.offset));
+  if (params.sortBy) qs.set('sortBy', params.sortBy);
+  if (params.sortDir) qs.set('sortDir', params.sortDir);
   return adminRequestJSON(`/api/admin/catalog/items?${qs.toString()}`, {}, token);
+}
+
+export function apiAdminCatalogProjectiles(token: string): Promise<AdminProjectilesCatalogResponse> {
+  return adminRequestJSON('/api/admin/catalog/projectiles', {}, token);
 }
 
 export function apiAdminCatalogValidate(

@@ -68,11 +68,11 @@
             <td class="b3 py-3 text-center space-x-3">
               <label class="inline-flex items-center gap-1 cursor-pointer">
                 <input type="radio" :checked="uiTheme === 'classic'" @change="setUiTheme('classic')" />
-                <span :class="{ 'evergreen b': uiTheme === 'classic' }">经典旧版界面（默认）</span>
+                <span :class="{ 'evergreen b': uiTheme === 'classic' }">经典旧版界面</span>
               </label>
               <label class="inline-flex items-center gap-1 cursor-pointer">
                 <input type="radio" :checked="uiTheme === 'neo'" @change="setUiTheme('neo')" />
-                <span :class="{ 'text-[#5eead4] b': uiTheme === 'neo' }">新版调查卷宗 (Neo)</span>
+                <span :class="{ 'text-[#5eead4] b': uiTheme === 'neo' }">新版调查卷宗 (Neo，默认)</span>
               </label>
             </td>
           </tr>

@@ -111,9 +111,12 @@ func TestPublicNewsPeekAndWinnerHistoryArchiveEndpoints(t *testing.T) {
 		t.Fatalf("expected afterSeq=%d to yield 0 events, got %d %s", entryResp.LatestSeq, recAfter.Code, recAfter.Body.String())
 	}
 
-	// 2. Eliminate second player after Stage 1 -> triggers end2_last_survivor settlement + archive
+	// 2. Eliminate second player after Stage 2 (combo) -> triggers end2_last_survivor settlement + archive
 	if err := rooms.AdvanceRoom(r.ID); err != nil {
-		t.Fatalf("AdvanceRoom failed: %v", err)
+		t.Fatalf("AdvanceRoom stage 1 failed: %v", err)
+	}
+	if err := rooms.AdvanceRoom(r.ID); err != nil {
+		t.Fatalf("AdvanceRoom stage 2 failed: %v", err)
 	}
 	r.Leave(sub2)
 

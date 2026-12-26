@@ -1,14 +1,17 @@
 import { Container, Graphics, Sprite, Text, TextStyle } from 'pixi.js';
 import { getOrLoadCircularPortrait, type SpriteRegistry } from '../assets';
+import { getOrLoadCustomTexture, resolveWorldOnlyAssetUrl } from '../itemArtRegistry';
 import type { ActorView } from '../types';
 import { MAP_SIZE, formatShortStatus, wrapCoord, wrapDelta } from './math';
 import { SpritePool, TextPool, setTextIfChanged, setTintIfChanged, type PoolStats } from './objectPool';
 import { drawActorAuraLayer } from './actorAuraDraw';
+import type { FieldLabels } from './fieldLabels';
 import type { SmoothedPos } from './vfxDraw';
 import type { ActorMotionSample } from './combatFxPass';
 
 interface ActorRenderState {
   portrait: Sprite | null;
+  heldWeapon: Sprite | null;
   label: Text;
   statusLabel: Text;
   smoothed: SmoothedPos;
@@ -34,6 +37,7 @@ interface ScreenActorHit {
  */
 export class ActorPass {
   private readonly portraitPool: SpritePool;
+  private readonly heldWeaponPool: SpritePool;
   private readonly labelPool: TextPool;
   private readonly statusPool: TextPool;
   private readonly states = new Map<number, ActorRenderState>();
@@ -48,6 +52,7 @@ export class ActorPass {
     labelLayer: Container,
   ) {
     this.portraitPool = new SpritePool(portraitLayer, 96);
+    this.heldWeaponPool = new SpritePool(portraitLayer, 32);
     const labelStyle = new TextStyle({
       fontFamily: 'Microsoft YaHei, Tahoma, sans-serif',
       fontSize: 11,
@@ -135,11 +140,14 @@ export class ActorPass {
     toScreenY: (wy: number) => number,
     ppm: number,
     aliveScratch: Set<number>,
+    labels?: FieldLabels,
   ): void {
     aliveScratch.clear();
     this.groundGfx.clear();
     this.hudGfx.clear();
     this.screenActorCount = 0;
+    let localActor: ActorView | undefined;
+    let localX = 0, localY = 0, localRadius = 0;
     const safeDt = Math.max(0.001, Math.min(0.1, dtSec));
 
     for (let i = 0; i < actors.length; i++) {
@@ -155,6 +163,7 @@ export class ActorPass {
         statusLabel.anchor.set(0.5, 0);
         st = {
           portrait: null,
+          heldWeapon: null,
           label,
           statusLabel,
           smoothed: { x: a.x, y: a.y },
@@ -244,43 +253,66 @@ export class ActorPass {
         st.portrait.visible = false;
       }
 
+      // Layer 12b+: Top-down held weapon slot (rendered only when a dual_side_top worldAsset exists)
+      const worldWepUrl = a.alive && a.weaponIconId ? resolveWorldOnlyAssetUrl({ iconId: a.weaponIconId }) : '';
+      const worldWepTex = worldWepUrl ? getOrLoadCustomTexture(reg, worldWepUrl) : null;
+      if (worldWepTex) {
+        if (!st.heldWeapon) {
+          st.heldWeapon = this.heldWeaponPool.acquire(worldWepTex);
+          st.heldWeapon.anchor.set(0.22, 0.5);
+        } else if (st.heldWeapon.texture !== worldWepTex) {
+          st.heldWeapon.texture = worldWepTex;
+        }
+        const wepSize = Math.max(22, radiusPx * 2.15);
+        const offsetPx = radiusPx * 0.62;
+        st.heldWeapon.visible = true;
+        st.heldWeapon.position.set(sx + Math.cos(a.aimYaw) * offsetPx, sy + Math.sin(a.aimYaw) * offsetPx);
+        st.heldWeapon.width = wepSize;
+        st.heldWeapon.height = wepSize;
+        st.heldWeapon.rotation = a.aimYaw;
+        st.heldWeapon.alpha = rootAlpha;
+      } else if (st.heldWeapon) {
+        st.heldWeapon.visible = false;
+      }
+
       // Layer 12c: HP bar & Damage Control ('h') cap notch
+      const bar = labels?.reserveActor(sx, sy, radiusPx);
+      const barX = bar?.x ?? sx;
       const barW = Math.max(38, radiusPx * 2.4);
-      const barY = sy - radiusPx - 9;
-      this.hudGfx.rect(sx - barW * 0.5, barY, barW, 5).fill({ color: 0x090d16, alpha: rootAlpha });
+      const barY = bar?.y ?? sy - radiusPx - 9;
+      this.hudGfx.rect(barX - barW * 0.5 - 1, barY - 1, barW + 2, 7).fill({ color: 0x090d16, alpha: rootAlpha });
       if (isSelf) {
         const pct = Math.max(0, Math.min(1, a.hp / Math.max(1, a.maxHp)));
-        this.hudGfx.rect(sx - barW * 0.5, barY, barW * pct, 5).fill({ color: 0x4ade80, alpha: rootAlpha });
+        this.hudGfx.rect(barX - barW * 0.5, barY, barW * pct, 5).fill({ color: pct <= 0.25 ? 0xff7765 : 0x58dab1, alpha: rootAlpha });
       } else {
         const col = a.hpState === '生命危险' ? 0xef4444 : a.hpState === '伤痕累累' ? 0xf59e0b : 0x38bdf8;
         const wRatio = a.hpState === '生命危险' ? 0.25 : a.hpState === '伤痕累累' ? 0.6 : 1.0;
-        this.hudGfx.rect(sx - barW * 0.5, barY, barW * wRatio, 5).fill({ color: col, alpha: rootAlpha });
+        this.hudGfx.rect(barX - barW * 0.5, barY, barW * wRatio, 5).fill({ color: col, alpha: rootAlpha });
       }
       if (((a.barrierMask ?? 0) & 4) !== 0) {
-        const tickX = sx + barW * 0.18;
+        const tickX = barX + barW * 0.18;
         this.hudGfx.moveTo(tickX, barY - 1.5).lineTo(tickX, barY + 6.5).stroke({ color: 0xfacc15, width: 1.8, alpha: 0.95 * rootAlpha });
       }
 
-      // Layer 12d: Shared-style pooled nameplates & status tags with dirty guards
-      const labelScale = isSelf ? 1 : 10 / 11;
-      const tierPrefix = isMate ? '[队]' : a.tier === 'boss' ? '★' : a.tier === 'artisan' ? '◆' : a.tier === 'hologram' ? '◈' : '';
-      const npcRoleTag = a.isBot && a.npcTypeName ? ` [${a.npcTypeName}]` : '';
-      st.label.position.set(sx, barY - 3);
-      st.label.scale.set(labelScale, labelScale);
       st.label.alpha = rootAlpha;
-      setTintIfChanged(st.label, 0xf1f5f9);
-      setTextIfChanged(st.label, `${tierPrefix}${a.name}${npcRoleTag}`);
+      if (!labels) this.placeLabels(st, a, sx, sy, radiusPx, isSelf, isMate);
+      else if (isSelf) {
+        localActor = a;
+        localX = sx;
+        localY = sy;
+        localRadius = radiusPx;
+      }
+    }
 
-      const shortSt = formatShortStatus(a);
-      if (shortSt) {
-        st.statusLabel.visible = true;
-        st.statusLabel.position.set(sx, sy + radiusPx + 4);
-        st.statusLabel.scale.set(labelScale, labelScale);
-        st.statusLabel.alpha = rootAlpha;
-        setTintIfChanged(st.statusLabel, 0xf87171);
-        setTextIfChanged(st.statusLabel, shortSt);
-      } else if (st.statusLabel.visible) {
-        st.statusLabel.visible = false;
+    // Reserve every portrait first. The local name gets first choice of remaining space.
+    if (labels) {
+      if (localActor) {
+        this.placeLabels(this.states.get(selfId)!, localActor, localX, localY, localRadius, true, false, labels);
+      }
+      for (let i = 0; i < this.screenActorCount; i++) {
+        const { actor, sx, sy, r } = this.screenActors[i];
+        const st = this.states.get(actor.id)!;
+        this.placeLabels(st, actor, sx, sy, r, false, !!selfTeamId && actor.teamId === selfTeamId, labels);
       }
     }
 
@@ -289,10 +321,58 @@ export class ActorPass {
         if (st.portrait) {
           this.portraitPool.release(st.portrait);
         }
+        if (st.heldWeapon) {
+          this.heldWeaponPool.release(st.heldWeapon);
+        }
         this.labelPool.release(st.label);
         this.statusPool.release(st.statusLabel);
         this.states.delete(id);
+      } else if (labels && st.statusLabel.visible) {
+        // Multi-status text is secondary to nearby portraits, bars and nameplates.
+        const tag = st.statusLabel;
+        tag.visible = labels.claim(tag.x, tag.y + 15, tag.text.length, 11);
       }
+    }
+  }
+
+  private placeLabels(
+    st: ActorRenderState, a: ActorView, x: number, y: number, r: number,
+    self: boolean, mate: boolean, labels?: FieldLabels,
+  ): void {
+    const size = self ? 11 : 10;
+    const prefix = mate ? '[队]' : a.tier === 'boss' ? '★' : a.tier === 'artisan' ? '◆' : a.tier === 'hologram' ? '◈' : '';
+    const role = a.isBot && a.npcTypeName ? ' [' + a.npcTypeName + ']' : '';
+    const name = prefix + a.name;
+    let caption = name + role;
+    let bottom = y - r - 13;
+    let free = !labels || labels.claim(x, bottom, caption.length, size);
+    if (labels && !free) {
+      caption = name;
+      if (role) free = labels.claim(x, bottom, name.length, size);
+      if (!free) {
+        bottom = y + r + size + 8;
+        free = labels.claim(x, bottom, name.length, size);
+        if (!free) {
+          bottom += 10;
+          free = labels.claim(x, bottom, name.length, size);
+        }
+      }
+    }
+    st.label.visible = free;
+    if (free) {
+      st.label.position.set(x, bottom);
+      st.label.scale.set(size / 11);
+      setTintIfChanged(st.label, self ? 0xfffaeb : mate ? 0x9beee7 : a.tier === 'boss' ? 0xffcc93 : 0xf1f5f9);
+      setTextIfChanged(st.label, caption);
+    }
+    const status = formatShortStatus(a);
+    st.statusLabel.visible = !!status;
+    if (st.statusLabel.visible) {
+      st.statusLabel.position.set(x, y + r + 4);
+      st.statusLabel.scale.set(size / 11);
+      st.statusLabel.alpha = st.label.alpha;
+      setTintIfChanged(st.statusLabel, 0xff917f);
+      setTextIfChanged(st.statusLabel, status);
     }
   }
 
@@ -374,6 +454,7 @@ export class ActorPass {
   destroy(): void {
     for (const st of this.states.values()) {
       if (st.portrait) this.portraitPool.release(st.portrait);
+      if (st.heldWeapon) this.heldWeaponPool.release(st.heldWeapon);
       this.labelPool.release(st.label);
       this.statusPool.release(st.statusLabel);
     }
@@ -381,6 +462,7 @@ export class ActorPass {
     this.screenActors.length = 0;
     this.screenActorCount = 0;
     this.portraitPool.clear();
+    this.heldWeaponPool.clear();
     this.labelPool.clear();
     this.statusPool.clear();
   }

@@ -1,3 +1,4 @@
+import { fieldKeys } from './fieldKeys';
 import type { BagItemView, ChestView, WorldSnapshot } from './types';
 
 // F resolves doors and devices before containers. Only advertise the actual target.
@@ -8,7 +9,7 @@ export function chestTargetId(snap: WorldSnapshot): number | undefined {
 export function chestPrompt(ch: ChestView): string {
   if (ch.dormant) return `${ch.unlockStage ?? 1}禁解锁`;
   if (ch.searchProgress) return `搜索 ${Math.round(ch.searchProgress * 100)}%`;
-  return ch.locked ? '按[F]解锁' : '按[F]打开';
+  return '按[' + fieldKeys.value.F + ']' + (ch.locked ? '解锁' : '打开');
 }
 
 export function chestDetails(ch: ChestView): string {

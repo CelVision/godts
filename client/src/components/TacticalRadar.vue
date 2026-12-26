@@ -1,5 +1,5 @@
 <template>
-  <div class="relative mx-auto select-none" :style="{ width: `${boxPx}px`, height: `${boxPx}px` }">
+  <div class="relative mx-auto select-none" :class="{ 'field-radar': neo }" :style="{ width: `${boxPx}px`, height: `${boxPx}px` }">
     <canvas
       ref="canvasRef"
       class="block w-full h-full rounded-full border shadow-[inset_0_0_16px_rgba(0,0,0,0.75)]"
@@ -113,7 +113,7 @@ function draw(snap: WorldSnapshot, selfX: number, selfY: number, nowMs: number):
 
   // Base background & soft radial depth
   const bgGrad = ctx.createRadialGradient(cx, cy, 4, cx, cy, R);
-  bgGrad.addColorStop(0, props.neo ? 'rgba(13, 33, 45, 0.92)' : 'rgba(15, 22, 32, 0.95)');
+  bgGrad.addColorStop(0, props.neo ? 'rgba(18, 50, 49, 0.94)' : 'rgba(15, 22, 32, 0.95)');
   bgGrad.addColorStop(1, '#04070d');
   ctx.fillStyle = bgGrad;
   ctx.fillRect(0, 0, cssSize, cssSize);
@@ -355,8 +355,8 @@ function draw(snap: WorldSnapshot, selfX: number, selfY: number, nowMs: number):
   }
 
   // Cardinal N/E/S/W micro labels
-  ctx.fillStyle = 'rgba(148, 163, 184, 0.55)';
-  ctx.font = 'bold 9px monospace';
+  ctx.fillStyle = props.neo ? '#e7d2a2' : 'rgba(148, 163, 184, 0.55)';
+  ctx.font = props.neo ? '600 10px sans-serif' : 'bold 9px monospace';
   ctx.textAlign = 'center';
   ctx.textBaseline = 'middle';
   ctx.fillText('N', cx, 9);
@@ -368,7 +368,7 @@ function draw(snap: WorldSnapshot, selfX: number, selfY: number, nowMs: number):
   ctx.save();
   ctx.translate(cx, cy);
   ctx.rotate(aimYaw);
-  ctx.fillStyle = '#98fb98';
+  ctx.fillStyle = props.neo ? '#76ffda' : '#98fb98';
   ctx.strokeStyle = '#020617';
   ctx.lineWidth = 1.4;
   ctx.beginPath();

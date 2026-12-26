@@ -67,9 +67,17 @@
                 v-if="activeSession"
                 type="button"
                 class="neo-dossier-btn !h-7 !border-[#b91c1c] !text-[#991b1b] !bg-[#fef2f2]"
-                @click="$emit('resume-game')"
+                @click="$emit('resume-game', activeSession.roomId)"
               >
-                回到游戏 ({{ formatAfkCountdown(activeSession.disconnectLeftSec) }})
+                返回游戏 ({{ formatAfkCountdown(activeSession.disconnectLeftSec) }})
+              </button>
+              <button
+                v-else-if="primaryReportSession"
+                type="button"
+                class="neo-dossier-btn !h-7 !border-[#23201c] !text-[#1e1b18] !bg-[#ece5d6]"
+                @click="$emit('view-report', primaryReportSession.roomId)"
+              >
+                查看报告
               </button>
               <span class="hidden sm:inline font-mono tabular-nums text-[#4c463d]">{{ dossierClockStr }}</span>
               <button
@@ -95,7 +103,28 @@
 
           <nav class="hidden md:flex neo-dossier-nav" aria-label="主导航">
             <a href="/" class="neo-dossier-nav-tab" data-nav-tab="home" :class="{ 'is-active': path === '/' }" @click.prevent="go('/')">首页</a>
-            <a href="/entry" class="neo-dossier-nav-tab" data-nav-tab="entry" :class="{ 'is-active': path === '/entry' }" @click.prevent="go('/entry')">进入游戏</a>
+            <a
+              v-if="activeSession"
+              href="/game"
+              class="neo-dossier-nav-tab !text-[#991b1b] font-bold"
+              data-nav-tab="entry"
+              @click.prevent="$emit('resume-game', activeSession.roomId)"
+            >返回游戏</a>
+            <a
+              v-else-if="primaryReportSession"
+              href="/entry"
+              class="neo-dossier-nav-tab"
+              data-nav-tab="entry"
+              @click.prevent="$emit('view-report', primaryReportSession.roomId)"
+            >查看报告</a>
+            <a
+              v-else
+              href="/entry"
+              class="neo-dossier-nav-tab"
+              data-nav-tab="entry"
+              :class="{ 'is-active': path === '/entry' }"
+              @click.prevent="go('/entry')"
+            >进入游戏</a>
             <a href="/profile" class="neo-dossier-nav-tab" data-nav-tab="profile" :class="{ 'is-active': path === '/profile' }" @click.prevent="go('/profile')">账号资料</a>
             <a href="/messages" class="neo-dossier-nav-tab" data-nav-tab="messages" :class="{ 'is-active': path === '/messages' }" @click.prevent="go('/messages')">
               <span>站内信箱</span><span v-if="(unreadMessages ?? 0) > 0" class="neo-dossier-nav-badge">{{ (unreadMessages ?? 0) > 99 ? '99+' : unreadMessages }}</span>
@@ -165,7 +194,9 @@
           class="md:hidden mb-4 p-2.5 border border-[#23201c] bg-[#efeae0] grid grid-cols-3 gap-1.5"
         >
           <button type="button" class="neo-dossier-btn" @click="goMobile('/')">首页</button>
-          <button type="button" class="neo-dossier-btn" @click="goMobile('/entry')">进入游戏</button>
+          <button v-if="activeSession" type="button" class="neo-dossier-btn !text-[#991b1b]" @click="mobileNavOpen = false; $emit('resume-game', activeSession.roomId)">返回游戏</button>
+          <button v-else-if="primaryReportSession" type="button" class="neo-dossier-btn" @click="mobileNavOpen = false; $emit('view-report', primaryReportSession.roomId)">查看报告</button>
+          <button v-else type="button" class="neo-dossier-btn" @click="goMobile('/entry')">进入游戏</button>
           <button type="button" class="neo-dossier-btn" @click="goMobile('/profile')">账号资料</button>
           <button type="button" class="neo-dossier-btn" @click="goMobile('/messages')">
             站内信箱{{ (unreadMessages ?? 0) > 0 ? ` (${unreadMessages})` : '' }}
@@ -292,7 +323,23 @@
             &gt;&gt;首页
           </a>
 
-          <a href="/entry" :class="{ 'is-active': path === '/entry' }" @click.prevent="go('/entry')">
+          <a
+            v-if="activeSession"
+            href="/game"
+            class="!text-[#98fb98] !font-bold"
+            @click.prevent="$emit('resume-game', activeSession.roomId)"
+          >
+            &gt;&gt;返回游戏
+          </a>
+          <a
+            v-else-if="primaryReportSession"
+            href="/entry"
+            class="!text-[#fde047] !font-bold"
+            @click.prevent="$emit('view-report', primaryReportSession.roomId)"
+          >
+            &gt;&gt;查看报告
+          </a>
+          <a v-else href="/entry" :class="{ 'is-active': path === '/entry' }" @click.prevent="go('/entry')">
             &gt;&gt;进入游戏
           </a>
 
@@ -362,9 +409,17 @@
             v-if="activeSession"
             href="/game"
             class="!text-[#98fb98] !font-bold !border !border-[#98fb98]/70 !bg-[#12261c] px-1.5"
-            @click.prevent="$emit('resume-game')"
+            @click.prevent="$emit('resume-game', activeSession.roomId)"
           >
-            &gt;&gt;回到游戏 [{{ activeSession.roomName }} · 挂机 {{ formatAfkCountdown(activeSession.disconnectLeftSec) }}]
+            &gt;&gt;返回游戏 [{{ activeSession.roomName }} · 挂机 {{ formatAfkCountdown(activeSession.disconnectLeftSec) }}]
+          </a>
+          <a
+            v-else-if="primaryReportSession"
+            href="/entry"
+            class="!text-[#fde047] !font-bold !border !border-[#fde047]/60 !bg-[#251f0e] px-1.5"
+            @click.prevent="$emit('view-report', primaryReportSession.roomId)"
+          >
+            &gt;&gt;查看报告 [{{ primaryReportSession.roomName }}]
           </a>
 
           <a
@@ -454,6 +509,7 @@ const props = defineProps<{
   user: AuthUser | null;
   unreadMessages?: number;
   activeSession?: ActiveBattleSession | null;
+  primaryReportSession?: ActiveBattleSession | null;
 }>();
 
 interface DossierPageMeta {
@@ -603,7 +659,8 @@ const DOSSIER_PAGE_META_MAP: Record<AppRoutePath, DossierPageMeta> = {
 const dossierPageMeta = computed<DossierPageMeta>(() => DOSSIER_PAGE_META_MAP[props.path] ?? DOSSIER_PAGE_META_MAP['/']);
 
 defineEmits<{
-  (e: 'resume-game'): void;
+  (e: 'resume-game', roomId?: string): void;
+  (e: 'view-report', roomId: string): void;
 }>();
 
 function go(target: AppRoutePath): void {

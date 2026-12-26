@@ -232,6 +232,8 @@ func (w *SimWorld) UseBagSlotWithTarget(id uint64, hotbarSlot int, targetSlot in
 		if !ok {
 			txt = "纸条字迹已经模糊，似乎蕴含着虚拟幻境的秘密。"
 		}
+		consumeOneItemStack(w, a, hotbarSlot, itemPtr)
+		w.queueItemPromptLocked(a, "hint", it.Name, txt, "")
 		w.pushLog(id, "system", fmt.Sprintf("【%s】%s", it.Name, txt))
 
 	case config.BehaviorPackInitWep, config.BehaviorPackInitEquip, config.BehaviorPackInitItem,

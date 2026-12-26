@@ -1,10 +1,12 @@
 import { Assets, Container, Graphics, Sprite, Text, TextStyle, type Texture } from 'pixi.js';
-import { getWeaponSpriteMeta, resolveItemIconKey, type SpriteRegistry } from '../assets';
+import { resolveItemIconKey, type SpriteRegistry } from '../assets';
+import { getOrLoadItemTexture, resolveCustomWeaponSpriteMeta } from '../itemArtRegistry';
 import type { GroundItemView, WorldSnapshot } from '../types';
 import { chestPrompt, chestTargetId } from '../nearbyChests';
 import { CONTAINER_ASSET_MAP } from './containerAssetMap';
 import { SpritePool, TextPool, setTextIfChanged, setTintIfChanged, type PoolStats } from './objectPool';
 import { resolvePrefabTexture, type PrefabRegistry } from './prefabRegistry';
+import type { FieldLabels } from './fieldLabels';
 
 interface ChestEntry {
   sprite: Sprite;
@@ -116,7 +118,7 @@ export class PropDevicePass {
       itemLabelLayer,
       new TextStyle({
         fontFamily: 'Microsoft YaHei, Tahoma, sans-serif',
-        fontSize: 9.5,
+        fontSize: 11,
         fill: 0xffffff,
         stroke: { color: 0x020617, width: 2 },
       }),
@@ -339,6 +341,7 @@ export class PropDevicePass {
     toScreenY: (wy: number) => number,
     nowMs: number,
     activeScratch: Set<number>,
+    labels?: FieldLabels,
   ): void {
     activeScratch.clear();
     this.itemGroundGfx.clear();
@@ -349,14 +352,15 @@ export class PropDevicePass {
       activeScratch.add(it.id);
       const sx = toScreenX(it.x);
       const sy = toScreenY(it.y);
+      const overPortrait = labels?.reserveLoot(sx, sy) ?? false;
       const isOrbXP = it.tier === 'xp_orb';
       const isOrbGold = it.tier === 'gold_orb';
       const isChestLoot = it.tier === 'chest';
       const isHidden = it.tier === 'ground_hidden';
-      const col = isOrbXP ? 0x38bdf8 : isOrbGold ? 0xfacc15 : isChestLoot ? 0xfacc15 : 0x98fb98;
+      const col = isOrbXP ? 0x38bdf8 : isOrbGold ? 0xfacc15 : isChestLoot ? 0xfacc15 : 0xbeefcd;
       const iconKey = resolveItemIconKey(it);
-      const iconTex = reg.itemIcons[iconKey] ?? null;
-      const groundRotation = getWeaponSpriteMeta(iconKey).groundRotation;
+      const iconTex = isOrbXP || isOrbGold ? null : getOrLoadItemTexture(reg, it, false);
+      const groundRotation = resolveCustomWeaponSpriteMeta(it, iconKey).groundRotation;
 
       let entry = this.itemEntries.get(it.id);
       if (!entry) {
@@ -372,6 +376,11 @@ export class PropDevicePass {
         label.anchor.set(0.5, 1);
         entry = { sprite, label, groundRotation };
         this.itemEntries.set(it.id, entry);
+      } else {
+        entry.groundRotation = groundRotation;
+        if (entry.sprite && iconTex && entry.sprite.texture !== iconTex) {
+          entry.sprite.texture = iconTex;
+        }
       }
       if (!entry.sprite && iconTex && !isOrbXP && !isOrbGold) {
         const spr = this.itemSpritePool.acquire(iconTex);
@@ -389,18 +398,18 @@ export class PropDevicePass {
           entry.sprite.position.set(sx, sy);
           entry.sprite.width = 16;
           entry.sprite.height = 16;
-          entry.sprite.alpha = 0.56;
+          entry.sprite.alpha = overPortrait ? 0.15 : 0.56;
           setTintIfChanged(entry.sprite, 0x94a3b8);
         } else {
-          this.itemGroundGfx.circle(sx, sy, 3.8).fill({ color: 0x64748b, alpha: 0.45 });
+          this.itemGroundGfx.circle(sx, sy, 3.8).fill({ color: 0x64748b, alpha: overPortrait ? 0.14 : 0.45 });
         }
         entry.label.visible = false;
         continue;
       }
 
       if (isOrbXP || isOrbGold) {
-        this.itemGroundGfx.circle(sx, sy, isOrbGold ? 5.5 : 6.2).fill({ color: col, alpha: 0.9 }).stroke({ color: 0xffffff, width: 1.2, alpha: 0.85 });
-      } else {
+        this.itemGroundGfx.circle(sx, sy, isOrbGold ? 5.5 : 6.2).fill({ color: col, alpha: overPortrait ? 0.25 : 0.9 }).stroke({ color: 0xffffff, width: 1.2, alpha: overPortrait ? 0.25 : 0.85 });
+      } else if (!overPortrait) {
         this.itemGroundGfx.ellipse(sx, sy + 9, 10, 4).fill({ color: 0x020617, alpha: 0.45 });
       }
 
@@ -408,19 +417,24 @@ export class PropDevicePass {
         entry.sprite.visible = true;
         entry.sprite.width = 24;
         entry.sprite.height = 24;
-        entry.sprite.alpha = 1.0;
+        entry.sprite.alpha = overPortrait ? 0.2 : 1.0;
         setTintIfChanged(entry.sprite, 0xffffff);
         entry.sprite.position.set(sx, sy + Math.sin(bobSec + it.id * 0.7) * 1.3);
         entry.sprite.rotation = entry.groundRotation;
       }
 
+      entry.label.position.set(sx, sy - 14);
       entry.label.visible = true;
-      entry.label.position.set(sx, sy - 13);
       setTintIfChanged(entry.label, col);
       setTextIfChanged(entry.label, it.name);
     }
 
     for (const [id, entry] of this.itemEntries.entries()) {
+      // Check after every icon has a position, including items later in the snapshot.
+      const label = entry.label;
+      if (labels && label.visible && activeScratch.has(id)) {
+        label.visible = labels.claim(label.x, label.y, label.text.length, 11, true);
+      }
       if (!activeScratch.has(id)) {
         if (entry.sprite) this.itemSpritePool.release(entry.sprite);
         this.itemLabelPool.release(entry.label);

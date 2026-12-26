@@ -71,28 +71,23 @@ func EndingTitle(endingType string) string {
 }
 
 // CanCheckSurvivalEnding reports whether match phase rules permit end1/end2/end4 evaluation.
+// Strictly aligns with legacy PHPDTS ($gamestate >= 30: stop_entry / combo / duel).
 // Pure predicate: mutates no state and acquires no locks.
 func CanCheckSurvivalEnding(mode string, ended bool, phase MatchPhase, restrictStage, peakPlayers int) bool {
 	if mode == "demo" || ended {
 		return false
 	}
-	if peakPlayers < 1 {
-		return false
-	}
-	if mode == "standard" {
-		return phase == MatchPhaseStopEntry ||
-			phase == MatchPhaseCombo ||
-			phase == MatchPhaseDuel
-	}
-	return restrictStage >= 1 ||
-		phase == MatchPhaseStopEntry ||
+	_ = restrictStage
+	_ = peakPlayers
+	return phase == MatchPhaseStopEntry ||
 		phase == MatchPhaseCombo ||
 		phase == MatchPhaseDuel
 }
 
 // JudgeSurvivalEnding evaluates end1 / end2 / end4 from read-only survival candidates.
-// Prevents solo-player rooms from falsely crowning a winner while closing dead zombie rooms (end1_all_dead).
-// Also resolves quick-mode combo teammate deadlocks via shared team victory when teams are not disbanded.
+// Strictly aligns with legacy PHPDTS gameover(): once in stop_entry / combo / duel, a sole survivor
+// immediately wins end2_last_survivor regardless of PeakPlayers.
+// Also resolves quick-mode combo/duel teammate deadlocks via shared team victory when teams are not disbanded.
 // Pure predicate: mutates no state, touches no locks, and emits no side effects.
 func JudgeSurvivalEnding(in SurvivalJudgeInput) VictoryDecision {
 	if !CanCheckSurvivalEnding(in.Mode, in.Ended, in.Phase, in.RestrictStage, in.PeakPlayers) {
@@ -125,9 +120,6 @@ func JudgeSurvivalEnding(in SurvivalJudgeInput) VictoryDecision {
 			Reason:     "所有参战者均已阵亡，无人生还。",
 		}
 	case 1:
-		if in.PeakPlayers < 2 {
-			return VictoryDecision{}
-		}
 		win := alive[0]
 		var uids []int64
 		if win.UserID > 0 {
@@ -144,8 +136,8 @@ func JudgeSurvivalEnding(in SurvivalJudgeInput) VictoryDecision {
 			WinnerName: win.Name,
 		}
 	default:
-		// Quick-mode combo keeps teams intact: if all remaining survivors belong to the same team, award shared victory.
-		if in.PeakPlayers >= 2 && !in.DisbandTeamsOnCombo && alive[0].TeamID != "" {
+		// Quick-mode combo/duel keeps teams intact: if all remaining survivors belong to the same team, award shared victory.
+		if !in.DisbandTeamsOnCombo && (in.Phase == MatchPhaseCombo || in.Phase == MatchPhaseDuel) && alive[0].TeamID != "" {
 			sharedTeam := alive[0].TeamID
 			allSame := true
 			ids := make([]uint64, 0, len(alive))

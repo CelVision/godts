@@ -231,17 +231,19 @@ func JudgeDamageRecordTier(attName, targetName string, dmg int) string {
 	}
 }
 
-// GunAmmoRule captures the legacy PHPDTS firearm ammo classification & reload cap rules (item.func.php:386-458).
+// GunAmmoRule captures firearm ammo and bow quiver classification & reload cap rules.
 type GunAmmoRule struct {
 	IsGun        bool
+	IsBow        bool
+	InfiniteAmmo bool
 	CanReload    bool
-	AllowedKind  string // "GB" | "GBr" | "GBi" | "GBe" | "GBh"
+	AllowedKind  string // "GB" | "GBr" | "GBi" | "GBe" | "GBh" | "GA"
 	AllowedLabel string
 	ReloadCap    int
 }
 
 func isAmmoKind(kind string) bool {
-	return strings.HasPrefix(kind, "GB")
+	return strings.HasPrefix(kind, "GB") || strings.HasPrefix(kind, "GA")
 }
 
 func ammoKindLabel(kind string) string {
@@ -256,21 +258,72 @@ func ammoKindLabel(kind string) string {
 		return "重型弹药 (GBh)"
 	case "GB":
 		return "手枪弹药 (GB)"
+	case "GA":
+		return "箭矢 (GA)"
 	default:
 		return kind
 	}
+}
+
+// JudgeBowArrowElement resolves the elemental or special flag imbued by a GA arrow item.
+// Pure predicate: mutates no state and acquires no locks.
+func JudgeBowArrowElement(arrow config.ItemSpec) string {
+	for _, tok := range []string{"u", "e", "p", "d", "c"} {
+		if hasFlagToken(arrow.Flags, tok) {
+			return tok
+		}
+	}
+	switch {
+	case strings.Contains(arrow.Name, "火焰"):
+		return "u"
+	case strings.Contains(arrow.Name, "毒"):
+		return "p"
+	case strings.Contains(arrow.Name, "爆裂"):
+		return "d"
+	case strings.Contains(arrow.Name, "蓄能"):
+		return "c"
+	default:
+		return ""
+	}
+}
+
+// JudgeWeaponSilenced reports whether an equipped weapon suppresses gunshot sound pings ('S' flag).
+// Pure predicate: mutates no state and acquires no locks.
+func JudgeWeaponSilenced(wep *config.ItemSpec) bool {
+	return wep != nil && hasFlagToken(wep.Flags, "S")
 }
 
 func gunAmmoRuleForItem(wep *config.ItemSpec) GunAmmoRule {
 	if wep == nil || wep.Kind == "" {
 		return GunAmmoRule{}
 	}
+	isWB := strings.HasPrefix(wep.Kind, "WB")
 	isWJ := strings.HasPrefix(wep.Kind, "WJ")
 	isWG := strings.HasPrefix(wep.Kind, "WG")
-	if !isWJ && !isWG {
+	if !isWB && !isWJ && !isWG {
 		if p, s, ok := ParseCompoundWeaponKeys(wep.Kind); ok {
+			isWB = p == "WB" || s == "WB"
 			isWJ = p == "WJ" || s == "WJ"
 			isWG = p == "WG" || s == "WG"
+		}
+	}
+	if isWB && !isWJ && !isWG {
+		_ = wep.Compile()
+		if wep.Stack < 0 {
+			return GunAmmoRule{
+				IsBow:        true,
+				InfiniteAmmo: true,
+				CanReload:    false,
+				AllowedKind:  "GA",
+				AllowedLabel: "无限箭矢",
+			}
+		}
+		return GunAmmoRule{
+			IsBow:        true,
+			CanReload:    !hasFlagToken(wep.Flags, "o"),
+			AllowedKind:  "GA",
+			AllowedLabel: ammoKindLabel("GA"),
+			ReloadCap:    12,
 		}
 	}
 	if !isWJ && !isWG {
@@ -329,12 +382,17 @@ func gunAmmoRuleForItem(wep *config.ItemSpec) GunAmmoRule {
 	}
 }
 
-// weaponAmmoCount returns live remaining shots in a firearm (Stack == -1/$nosta means 0 / empty chamber).
+// weaponAmmoCount returns live remaining shots in a firearm or arrows in a finite bow.
+// For firearms, Stack <= 0 means empty chamber; for bows, Stack < 0 means infinite arrows.
 func weaponAmmoCount(wep *config.ItemSpec) int {
 	if wep == nil {
 		return 0
 	}
-	if !strings.HasPrefix(wep.Kind, "WG") && !strings.HasPrefix(wep.Kind, "WJ") {
+	rule := gunAmmoRuleForItem(wep)
+	if !rule.IsGun && !rule.IsBow {
+		return 0
+	}
+	if rule.InfiniteAmmo {
 		return 0
 	}
 	if wep.Stack <= 0 {

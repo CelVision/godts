@@ -1,4 +1,5 @@
 import { Assets, Texture } from 'pixi.js';
+import { resolveItemAssetUrl } from './itemArtRegistry';
 
 export type BiomeId =
   | 'moonless'
@@ -146,6 +147,11 @@ export type ItemIconKey =
   | 'item_armor'
   | 'item_accessory'
   | 'item_heal'
+  | 'item_bread'
+  | 'item_water'
+  | 'item_cordial'
+  | 'item_can'
+  | 'item_syringe'
   | 'item_poison'
   | 'item_electronic'
   | 'item_potion'
@@ -181,6 +187,11 @@ const ITEM_ICON_KEYS: ItemIconKey[] = [
   'item_armor',
   'item_accessory',
   'item_heal',
+  'item_bread',
+  'item_water',
+  'item_cordial',
+  'item_can',
+  'item_syringe',
   'item_poison',
   'item_electronic',
   'item_potion',
@@ -276,14 +287,28 @@ export function resolveItemIconKey(item: { kind?: string; weaponClass?: string; 
     return 'item_poison';
   }
   if (k.startsWith('H') || k.startsWith('PH') || k.startsWith('PS') || k.startsWith('PB') || k.startsWith('PR') || k.startsWith('PM') || k.startsWith('PT')) {
+    // Both ordinary and disguised supplies use only their visible name for the artwork.
+    const label = item.name ?? '';
+    if (/面包|三明治|饼干/.test(label)) return 'item_bread';
+    if (/罐头/.test(label)) return 'item_can';
+    if (/治疗针/.test(label)) return 'item_syringe';
+    if (/酒|潘趣|威士忌/.test(label)) return 'item_cordial';
+    if (/水$|饮料|果汁|牛奶/.test(label)) return 'item_water';
     return 'item_heal';
   }
   if (k.startsWith('M') || k.startsWith('C')) return 'item_potion';
   return 'item_special';
 }
 
-export function itemIconUrl(item: { kind?: string; weaponClass?: string; name?: string }): string {
-  return `/assets/items/${resolveItemIconKey(item)}.png`;
+export function itemIconUrl(item: {
+  iconId?: string;
+  templateId?: string;
+  originName?: string;
+  kind?: string;
+  weaponClass?: string;
+  name?: string;
+}): string {
+  return resolveItemAssetUrl(item, false);
 }
 
 export function weaponKeyIconName(key?: string): string {
@@ -392,6 +417,7 @@ export interface SpriteRegistry {
   archProps: Partial<Record<'torii' | 'fountain' | 'tree_forest' | 'tree_sakura' | 'tree_snow' | 'runic_circle', Texture>>;
   portraits: Map<string, Texture>;
   circularPortraits: Map<string, Texture>;
+  customTextures: Map<string, Texture>;
 }
 
 const loadingPortraits = new Set<string>();
@@ -429,6 +455,7 @@ export function createEmptySpriteRegistry(): SpriteRegistry {
     archProps: {},
     portraits: new Map(),
     circularPortraits: new Map(),
+    customTextures: new Map(),
   };
 }
 

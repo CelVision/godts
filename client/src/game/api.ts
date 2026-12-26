@@ -2,6 +2,7 @@ import type {
   AchievementsCatalog,
   AuthUser,
   ConfigCombatMathResponse,
+  ConfigItemIconsResponse,
   ConfigItemsResponse,
   ConfigMapsResponse,
   ConfigNpcsResponse,
@@ -15,7 +16,9 @@ import type {
   MessagesClaimResponse,
   MessagesListResponse,
   MessagesSendRequest,
+  MyRoomSessionsResponse,
   PlayerProfileResponse,
+  PlayerRoomReportResponse,
   RankResponse,
   RankTab,
   RegisterChallengeResponse,
@@ -29,6 +32,12 @@ import type {
   TitlesCatalogResponse,
   UserRewardLog,
 } from './types';
+
+export async function loadSoundEffect(url: string): Promise<ArrayBuffer> {
+  const response = await fetch(url);
+  if (!response.ok) throw new Error('sfx fetch failed');
+  return response.arrayBuffer();
+}
 
 async function requestJSON<T>(url: string, opts: RequestInit = {}, token?: string): Promise<T> {
   const headers = new Headers(opts.headers);
@@ -113,6 +122,7 @@ export function apiPrepareEntry(
   roomId: string,
   body: {
     ticketId?: string;
+    sessionToken?: string;
     gender?: string;
     motto?: string;
     killMsg?: string;
@@ -127,16 +137,38 @@ export function apiPrepareEntry(
   );
 }
 
-export function apiSessionStatus(roomId: string, sessionToken: string): Promise<SessionStatusResponse> {
-  const qs = new URLSearchParams({ roomId, sessionToken });
-  return requestJSON(`/api/session/status?${qs.toString()}`);
+export function apiSessionStatus(roomId: string, sessionToken: string, token?: string): Promise<SessionStatusResponse> {
+  const qs = new URLSearchParams({ roomId });
+  if (sessionToken) qs.set('sessionToken', sessionToken);
+  return requestJSON(`/api/session/status?${qs.toString()}`, {}, token);
 }
 
-export function apiSessionLeave(roomId: string, sessionToken: string): Promise<{ left: boolean }> {
+export function apiMyRoomSessions(token?: string, roomTokens?: Record<string, string>): Promise<MyRoomSessionsResponse> {
+  const qs = new URLSearchParams();
+  if (roomTokens) {
+    const pairs = Object.entries(roomTokens)
+      .filter(([rid, tok]) => Boolean(rid && tok))
+      .map(([rid, tok]) => `${rid}:${tok}`);
+    if (pairs.length > 0) {
+      qs.set('roomTokens', pairs.join(','));
+    }
+  }
+  const suffix = qs.toString() ? `?${qs.toString()}` : '';
+  return requestJSON(`/api/session/my-rooms${suffix}`, {}, token);
+}
+
+export function apiRoomMyReport(roomId: string, token?: string, sessionToken?: string): Promise<PlayerRoomReportResponse> {
+  const qs = new URLSearchParams();
+  if (sessionToken) qs.set('sessionToken', sessionToken);
+  const suffix = qs.toString() ? `?${qs.toString()}` : '';
+  return requestJSON(`/api/rooms/${encodeURIComponent(roomId)}/my-report${suffix}`, {}, token);
+}
+
+export function apiSessionLeave(roomId: string, sessionToken: string, token?: string): Promise<{ left: boolean; detached?: boolean }> {
   return requestJSON('/api/session/leave', {
     method: 'POST',
     body: JSON.stringify({ roomId, sessionToken }),
-  });
+  }, token);
 }
 
 export function apiTitlesCatalog(): Promise<TitlesCatalogResponse> {
@@ -278,6 +310,10 @@ export function apiConfigNpcs(): Promise<ConfigNpcsResponse> {
 
 export function apiConfigItems(): Promise<ConfigItemsResponse> {
   return requestJSON('/api/config/items');
+}
+
+export function apiConfigItemIcons(): Promise<ConfigItemIconsResponse> {
+  return requestJSON('/api/config/item-icons');
 }
 
 export function apiConfigCombatMath(): Promise<ConfigCombatMathResponse> {

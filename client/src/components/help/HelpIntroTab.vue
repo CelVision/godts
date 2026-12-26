@@ -33,24 +33,24 @@
       <div class="overflow-x-auto">
         <table class="dts-table w-full text-center">
           <tbody>
-            <tr><td class="b1" colspan="4">核心按键与交互总览</td></tr>
+            <tr><td class="b1" colspan="4">默认按键与交互总览（Neo 可按 Esc 在「按键绑定」中改键）</td></tr>
             <tr>
               <td class="b2 whitespace-nowrap">移动与姿态</td>
-              <td class="b3 text-left">WASD / 方向键移动；Ctrl 循环切换姿态；Space / Shift 触发社团身法位移</td>
+              <td class="b3 text-left">WASD / 方向键移动，Ctrl 切换姿态，Space / Shift 位移。疾跑和潜行需按住。</td>
               <td class="b2 whitespace-nowrap">普攻与连段</td>
               <td class="b3 text-left">鼠标左键 / J 普攻（殴蓄力 / 投长按抛物 / 射狙开镜瞄准 / 灵符幕切换）</td>
             </tr>
             <tr>
               <td class="b2 whitespace-nowrap">社团技能</td>
-              <td class="b3 text-left">E 触发防御/战术技（斩系偏折、爆系烟雾弹等）；Z / X / C 释放消耗怒气的觉醒技能</td>
+              <td class="b3 text-left">E 使用战术技，如偏折、烟雾弹。Z / X / C 使用社团技能，未选分支时会打开对应路线。</td>
               <td class="b2 whitespace-nowrap">换弹与起爆</td>
-              <td class="b3 text-left">R 手动换弹；爆系鼠标右键同步遥控引爆已部署爆炸物</td>
+              <td class="b3 text-left">Q 切换主副武器，R 换弹，滚轮切换复合武器模组。战场内右键引爆已部署的爆炸物。</td>
             </tr>
             <tr>
               <td class="b2 whitespace-nowrap">搜刮与终端</td>
-              <td class="b3 text-left">F 交互开箱/摸尸/拾取；M / Tab 打开战术终端（传送、商店、合成、队伍、社团）；2~7 快捷使用</td>
+              <td class="b3 text-left">F 交互、开箱或拾取。Tab 开关战术终端，Neo 按 M 开关传送地图。2～7 使用背包物品。</td>
               <td class="b2 whitespace-nowrap">快捷操作</td>
-              <td class="b3 text-left">支持附近掉落物与背包互拖，背包右键或点击直接穿戴/触发使用流程</td>
+              <td class="b3 text-left">单击使用背包物品，右键查看更多操作。战场单击拾取，整备页单击查看、双击拾取，也可拖动换位或合并。L 锁定或释放光标。Neo 按 Enter 聊天，Esc 收起当前面板。</td>
             </tr>
           </tbody>
         </table>
@@ -65,7 +65,7 @@
         <table class="dts-table w-full text-center">
           <thead>
             <tr>
-              <td class="b1" colspan="5">基础六系与进阶社团一览（进场后在技能树下拉挂载）</td>
+              <td class="b1" colspan="5">社团一览（进场后在技能页预览并确认加入）</td>
             </tr>
             <tr>
               <td class="b2">社团名称</td>

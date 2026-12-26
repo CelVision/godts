@@ -20,14 +20,15 @@
 | **胜利与结局** | [victory_judge_and_endings_design.md](./victory_judge_and_endings_design.md) | Victory Judge 全结局条件（`end1~end7`/死斗）与多幕 `StoryModal` 规则 |
 | **房间生态** | [standard_big_room_34maps_plan.md](./standard_big_room_34maps_plan.md) | 35 图常驻公共大房间 + 11 图自建小房间规则与演进缺口盘点 |
 | **门户接入** | [portal_pages_integration_plan.md](./portal_pages_integration_plan.md) | 门户子页面接入、大厅情报合集与卷宗迁移动向 |
-| **视觉规范** | [neo_dossier_ui_design_system.md](./neo_dossier_ui_design_system.md) | Neo 写实调查卷宗大厅 UI 设计规范、版式与字体规范 |
-| **战斗布局** | [neo_battle_arena_docked_layout_design.md](./neo_battle_arena_docked_layout_design.md) | Neo 战斗页面四边外置边框与方案 B 瘦身交互规范 |
+| **视觉规范** | [neo_dossier_ui_design_system.md](./neo_dossier_ui_design_system.md) | Neo 默认界面、调查卷宗大厅与战场配色 |
+| **战斗布局** | [neo_battle_arena_docked_layout_design.md](./neo_battle_arena_docked_layout_design.md) | 悬浮布局、旧版角色属性对照、整备拾取与 Esc 设置 |
 | **战场渲染** | [battlefield_rendering_architecture.md](./battlefield_rendering_architecture.md) | PixiJS v8 26 层战场渲染栈、地图装置/NPC/弹幕/迷雾管线与天气系统一~三期工作记录 |
 | **渲染重构** | [render_pipeline_prefab_migration_plan.md](./render_pipeline_prefab_migration_plan.md) | 方案 B 战场渲染管线性能优化与迁移施工案：声明式 Prefab 注册表、Split-Layer 合批、零 GC 对象池与 B1~B4 拆解路线 |
 | **地图预制体** | [map_prefab_and_rotation_plan.md](./map_prefab_and_rotation_plan.md) | 整图 Prefab 模板化（35 主图 + 7 命名双分支独立建档）、轮换直载与前后端群系/天气解耦方案（MP1~MP4） |
 | **容器与掉落** | [container_prefab_and_loot_pool_plan.md](./container_prefab_and_loot_pool_plan.md) | 容器模板 Prefab、有限库存多池、禁区广播休眠解锁/补货与 4 种交互脚本重构规范（`#35` 前置底座，L1~L4） |
 | **42图设计台账** | [map_42_design_and_art_manifest.md](./map_42_design_and_art_manifest.md) | 全量 42 套独立地图（`00 → 34`）逐图空间布局、容器/多池设计稿与去重美术素材生产总清单 |
 | **实体与资产治理** | [map_entity_and_asset_governance.md](./map_entity_and_asset_governance.md) | 四级嵌套 Prefab（L1 原子件 → L2 房屋单元 → L3 建筑整体 → L4 地图）、先组装后生 L3 外观贴图 IoU 验收、9 项语义区域属性与三级工坊长期规范 |
+| **道具贴图治理** | [item_and_projectile_art_governance.md](./item_and_projectile_art_governance.md) | 道具/武器/防具/饰品/射弹 1 对 N 解耦绑定、Neta 考据与 NPC 头像双参考套装锁风、上下 2×1 双视图、角度校对校准与灵系 A/B/C 分级规范 |
 | **重构工作日志** | [map_logic_refactor_worklog.md](./map_logic_refactor_worklog.md) | 地图逻辑重构阶段进度、改动锚点、验证命令结果与实机抽检记录（省去跨轮重复验证） |
 | **美术资产** | [dts2d_asset_manifest.md](./dts2d_asset_manifest.md) | 道具/武器/地形/UI 贴图清单、复用路径与 `assets.ts` 对应关系 |
 

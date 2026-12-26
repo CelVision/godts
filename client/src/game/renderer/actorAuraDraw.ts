@@ -30,6 +30,10 @@ export function drawActorAuraLayer(g: Graphics, p: ActorAuraParams): void {
   const { actor: a, sx, sy, radiusPx, isSelf, isMate, phaseLeft, windupPct, moveYaw, moveIdleSec, alpha, nowMs, ppm } = p;
   const clubColor = CLUB_COLORS[a.clubId] ?? 0x98fb98;
 
+  // A dark keyline makes the local character legible on bright portals and snow.
+  if (isSelf) {
+    g.circle(sx, sy, radiusPx + 1.5).stroke({ color: 0x081113, width: 3, alpha: 0.95 * alpha });
+  }
   g.circle(sx, sy, radiusPx).fill({ color: 0x111827, alpha: 0.85 * alpha }).stroke({
     color: a.superArmor ? 0xfef08a : a.deflecting ? 0x38bdf8 : clubColor,
     width: a.superArmor || a.deflecting ? 3.5 : 2.5,
@@ -52,7 +56,12 @@ export function drawActorAuraLayer(g: Graphics, p: ActorAuraParams): void {
   }
   if (a.dashing) {
     const dy = moveIdleSec < 0.15 ? moveYaw : a.aimYaw;
-    g.arc(sx, sy, radiusPx + 8, dy - 1.05, dy + 1.05).stroke({ color: 0xf8fafc, width: 2.8, alpha: 0.86 * alpha }).beginPath();
+    // Start the dash arc as its own path. Without this, Pixi connects it to
+    // the last aura circle and strokes a stray line across the battlefield.
+    g.beginPath();
+    g.arc(sx, sy, radiusPx + 8, dy - 1.05, dy + 1.05)
+      .stroke({ color: 0xf8fafc, width: 2.8, alpha: 0.86 * alpha })
+      .beginPath();
   }
   if (a.charging) {
     const fy = moveIdleSec < 0.12 ? moveYaw : a.aimYaw;
@@ -88,14 +97,15 @@ export function drawActorAuraLayer(g: Graphics, p: ActorAuraParams): void {
     drawArcProgress(g, sx, sy, radiusPx + 8, a.channelPct ?? 0, { color: 0x34d399, width: 3, alpha });
   }
 
-  const tipR = radiusPx + 8.5;
+  const tipR = radiusPx + (isSelf ? 11 : 8.5);
   const baseR = radiusPx + 2.2;
   const spreadAng = 0.22;
   g.moveTo(sx + Math.cos(a.aimYaw) * tipR, sy + Math.sin(a.aimYaw) * tipR)
     .lineTo(sx + Math.cos(a.aimYaw - spreadAng) * baseR, sy + Math.sin(a.aimYaw - spreadAng) * baseR)
     .lineTo(sx + Math.cos(a.aimYaw + spreadAng) * baseR, sy + Math.sin(a.aimYaw + spreadAng) * baseR)
     .closePath()
-    .fill({ color: isSelf ? 0xfef08a : 0xe2e8f0, alpha: (isSelf ? 0.92 : 0.72) * alpha });
+    .fill({ color: isSelf ? 0xffdf93 : 0xe2e8f0, alpha: (isSelf ? 1 : 0.72) * alpha });
+  if (isSelf) g.stroke({ color: 0x251d15, alpha, width: 1.25 });
 
   if (a.stunned) {
     g.circle(sx, sy, radiusPx + 6).stroke({ color: 0xfacc15, width: 2, alpha });

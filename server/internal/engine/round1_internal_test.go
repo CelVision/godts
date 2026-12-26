@@ -344,6 +344,8 @@ func TestMultiWepSwap_MobilePC_Anya_SoulGem_AndSinging(t *testing.T) {
 		t.Fatalf("expected restricted Shop Map 0 teleport to lock again after Stage 1 cleared hack")
 	}
 	// Re-hack in Stage 2, then verify Stage 3 clears hack & leaves 1 final map open, and Stage 4 forces end1_all_restricted (全部禁死)
+	// Add a second player so Stage 2 combo does not auto-crown the solo tester via end2_last_survivor.
+	_ = w.AddPlayerWithUser(89, "bystander", "m_0.gif", 1)
 	w.AdvanceRestrictionStage(pid) // 1禁 -> 2禁
 	w.Match.Hacked = true
 	w.AdvanceRestrictionStage(pid) // 2禁 -> 3禁 (1-map final showdown)

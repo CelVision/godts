@@ -234,15 +234,6 @@ func (w *SimWorld) resolveActorFatalLocked(req ActorFatalRequest) (evolved bool)
 		w.pushLog(target.ID, "combat", req.VictimLog)
 	}
 	w.recountPlayersLocked()
-	if JudgeAutoComboByDeaths(w.Mode, w.Match.Phase, w.Match.TotalDeaths) {
-		w.Match.Phase = MatchPhaseCombo
-		disbanded := 0
-		if w.Match.Rules.DisbandTeamsOnCombo {
-			disbanded = w.disbandAllTeamsLocked(true)
-		}
-		w.broadcastTypedNewsLocked("combo", "area", fmt.Sprintf("【连斗开启】全图累计阵亡达 %d 人，自动进入连斗阶段！（强制解散队伍 %d 人）", w.Match.TotalDeaths, disbanded), "")
-		w.broadcastChatEventLocked("chat_system", "", "", "累计阵亡达到 180 人，自动开启连斗模式！")
-	}
-	w.checkSurvivalEndingLocked()
+	w.evaluateMatchLifecycleLocked()
 	return false
 }

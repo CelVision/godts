@@ -31,6 +31,20 @@ func JudgeBatchUsePolicy(it config.ItemSpec) BatchUsePolicy {
 		return BatchUsePolicy{Eligible: true, MaxQty: maxQty, Risky: false, Mode: "needle"}
 	case config.BehaviorModButton:
 		return BatchUsePolicy{Eligible: true, MaxQty: maxQty, Risky: false, Mode: "button"}
+	case config.BehaviorStatAtt:
+		return BatchUsePolicy{Eligible: true, MaxQty: maxQty, Risky: false, Mode: "stat_att"}
+	case config.BehaviorStatDef:
+		return BatchUsePolicy{Eligible: true, MaxQty: maxQty, Risky: false, Mode: "stat_def"}
+	case config.BehaviorStatMHP:
+		return BatchUsePolicy{Eligible: true, MaxQty: maxQty, Risky: false, Mode: "stat_mhp"}
+	case config.BehaviorStatMSP:
+		return BatchUsePolicy{Eligible: true, MaxQty: maxQty, Risky: false, Mode: "stat_msp"}
+	case config.BehaviorStatExp:
+		return BatchUsePolicy{Eligible: true, MaxQty: maxQty, Risky: false, Mode: "stat_exp"}
+	case config.BehaviorStatAllProf:
+		return BatchUsePolicy{Eligible: true, MaxQty: maxQty, Risky: false, Mode: "stat_all_prof"}
+	case config.BehaviorBookProf:
+		return BatchUsePolicy{Eligible: true, MaxQty: maxQty, Risky: false, Mode: "book_prof"}
 	default:
 		return BatchUsePolicy{}
 	}

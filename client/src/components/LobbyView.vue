@@ -15,15 +15,12 @@
         <div class="text-[12px] text-[#4c463d] flex flex-wrap gap-x-4 gap-y-0.5">
           <span>调查员：<strong class="text-[#1d1b18]">{{ activeSession.playerName }}</strong></span>
           <span>当前区域：<strong class="text-[#1d1b18]">{{ activeSession.mapName || '虚拟幻境' }}</strong></span>
-          <span>离线判定倒计时：<strong class="font-mono text-[#b91c1c]">{{ formatAfkCountdown(activeSession.disconnectLeftSec) }}</strong></span>
+          <span>挂机处死倒计时：<strong class="font-mono text-[#b91c1c]">{{ formatAfkCountdown(activeSession.disconnectLeftSec) }}</strong></span>
         </div>
       </div>
       <div class="flex items-center gap-2 shrink-0">
-        <button type="button" class="neo-dossier-btn" @click="$emit('forfeit-game')">
-          放弃本局
-        </button>
-        <button type="button" class="neo-dossier-seal-btn !h-9 !px-4 !text-[13px]" @click="$emit('resume-game')">
-          回到游戏
+        <button type="button" class="neo-dossier-seal-btn !h-9 !px-4 !text-[13px]" @click="$emit('resume-game', activeSession.roomId)">
+          返回游戏
         </button>
       </div>
     </div>
@@ -342,20 +339,12 @@
 
           <div class="flex items-center gap-1.5 shrink-0">
             <button
-              v-if="selectedQuickRoom && activeSession && activeSession.roomId === selectedQuickRoom.id"
-              type="button"
-              class="neo-dossier-btn !h-[30px] !px-2.5 !text-[#991b1b] !border-[#b91c1c]"
-              @click="handleExitActiveQuickRoom"
-            >
-              退出战局
-            </button>
-            <button
-              v-else-if="selectedQuickRoom"
+              v-if="selectedQuickRoom && !(getRoomSessionFor(selectedQuickRoom.id)?.status === 'alive')"
               type="button"
               class="neo-dossier-btn !h-[30px] !px-2.5"
               @click="exitQuickRoomSelection"
             >
-              退出
+              切换
             </button>
             <button
               v-if="selectedQuickRoom && canCloseSmallRoom(selectedQuickRoom)"
@@ -387,12 +376,20 @@
               </div>
               <div class="flex items-center gap-1.5 shrink-0">
                 <button
-                  v-if="activeSession && activeSession.roomId === selectedQuickRoom.id"
+                  v-if="getRoomSessionFor(selectedQuickRoom.id)?.status === 'alive'"
                   type="button"
                   class="neo-dossier-btn !h-6 !px-2 !text-[11px] !bg-[#b91c1c] !text-[#fffdf9] !border-[#991b1b]"
-                  @click="quickDropdownOpen = false; $emit('resume-game')"
+                  @click="quickDropdownOpen = false; $emit('resume-game', selectedQuickRoom.id)"
                 >
-                  回到游戏
+                  返回游戏
+                </button>
+                <button
+                  v-else-if="getRoomSessionFor(selectedQuickRoom.id)?.canViewReport"
+                  type="button"
+                  class="neo-dossier-btn !h-6 !px-2 !text-[11px] !bg-[#ece5d6] !text-[#1e1b18] !border-[#23201c]"
+                  @click="quickDropdownOpen = false; $emit('view-report', selectedQuickRoom.id)"
+                >
+                  查看报告
                 </button>
                 <button
                   v-else
@@ -404,11 +401,12 @@
                   {{ selectedQuickRoom.entryOpen === false ? '已停入' : '进入' }}
                 </button>
                 <button
+                  v-if="!(getRoomSessionFor(selectedQuickRoom.id)?.status === 'alive')"
                   type="button"
                   class="neo-dossier-btn !h-6 !px-2 !text-[11px]"
-                  @click="activeSession && activeSession.roomId === selectedQuickRoom.id ? handleExitActiveQuickRoom() : exitQuickRoomSelection()"
+                  @click="exitQuickRoomSelection()"
                 >
-                  退出
+                  收起
                 </button>
               </div>
             </div>
@@ -629,12 +627,20 @@
           </div>
           <div class="flex flex-wrap items-center gap-2 shrink-0">
             <button
-              v-if="activeSession"
+              v-if="activeMode === 'quick' && selectedQuickRoom && getRoomSessionFor(selectedQuickRoom.id)?.status === 'alive'"
               type="button"
               class="neo-dossier-seal-btn"
-              @click="$emit('resume-game')"
+              @click="$emit('resume-game', selectedQuickRoom.id)"
             >
-              回到游戏
+              返回游戏
+            </button>
+            <button
+              v-else-if="activeMode === 'quick' && selectedQuickRoom && getRoomSessionFor(selectedQuickRoom.id)?.canViewReport"
+              type="button"
+              class="neo-dossier-btn !h-10 !px-5 !text-[14px] !font-bold !border-[#23201c] !bg-[#ece5d6] !text-[#1e1b18]"
+              @click="$emit('view-report', selectedQuickRoom.id)"
+            >
+              查看报告
             </button>
             <button
               v-else-if="activeMode === 'quick'"
@@ -646,6 +652,22 @@
               {{ selectedQuickRoom
                 ? (selectedQuickRoom.entryOpen === false ? '本房停激活' : '进入快速房间')
                 : (smallRooms.length > 0 ? '请先选定房间' : '暂无开放房间') }}
+            </button>
+            <button
+              v-else-if="bigRoom && getRoomSessionFor(bigRoom.id)?.status === 'alive'"
+              type="button"
+              class="neo-dossier-seal-btn"
+              @click="$emit('resume-game', bigRoom.id)"
+            >
+              返回游戏
+            </button>
+            <button
+              v-else-if="bigRoom && getRoomSessionFor(bigRoom.id)?.canViewReport"
+              type="button"
+              class="neo-dossier-btn !h-10 !px-5 !text-[14px] !font-bold !border-[#23201c] !bg-[#ece5d6] !text-[#1e1b18]"
+              @click="$emit('view-report', bigRoom.id)"
+            >
+              查看报告
             </button>
             <button
               v-else
@@ -672,7 +694,7 @@
         <tr>
           <td class="b1 text-left">
             <span class="lime b">正在进行的战局（大厅挂机中）</span>
-            <span class="yellow ml-2">15 分钟未返回将触发挂机离线斩杀</span>
+            <span class="yellow ml-2">连续超过 20 分钟无输入将被系统处死</span>
           </td>
         </tr>
         <tr>
@@ -691,12 +713,9 @@
                 <button
                   type="button"
                   class="dts-classic-btn !border-[#98fb98] !text-[#98fb98] b"
-                  @click="$emit('resume-game')"
+                  @click="$emit('resume-game', activeSession.roomId)"
                 >
-                  &gt;&gt; 回到游戏
-                </button>
-                <button type="button" class="dts-classic-btn red" @click="$emit('forfeit-game')">
-                  放弃本局
+                  &gt;&gt; 返回游戏
                 </button>
               </div>
             </div>
@@ -878,12 +897,20 @@
               <td class="b3 text-center" colspan="2" style="padding: 10px;">
                 <div class="flex flex-wrap justify-center items-center gap-3">
                   <button
-                    v-if="activeSession && bigRoom && activeSession.roomId === bigRoom.id"
+                    v-if="bigRoom && getRoomSessionFor(bigRoom.id)?.status === 'alive'"
                     type="button"
                     class="b_button bc_black lime b"
-                    @click="$emit('resume-game')"
+                    @click="$emit('resume-game', bigRoom.id)"
                   >
-                    &gt;&gt; 回到公共大房间
+                    &gt;&gt; 返回游戏
+                  </button>
+                  <button
+                    v-else-if="bigRoom && getRoomSessionFor(bigRoom.id)?.canViewReport"
+                    type="button"
+                    class="b_button bc_black yellow b"
+                    @click="$emit('view-report', bigRoom.id)"
+                  >
+                    &gt;&gt; 查看报告
                   </button>
                   <button
                     v-else
@@ -1002,12 +1029,20 @@
               </td>
               <td class="b3 text-right space-x-1">
                 <button
-                  v-if="activeSession && activeSession.roomId === rm.id"
+                  v-if="getRoomSessionFor(rm.id)?.status === 'alive'"
                   type="button"
                   class="dts-classic-btn !border-[#98fb98] !text-[#98fb98] b"
-                  @click="$emit('resume-game')"
+                  @click="$emit('resume-game', rm.id)"
                 >
-                  回到
+                  返回游戏
+                </button>
+                <button
+                  v-else-if="getRoomSessionFor(rm.id)?.canViewReport"
+                  type="button"
+                  class="dts-classic-btn !border-[#fde047] !text-[#fde047] b"
+                  @click="$emit('view-report', rm.id)"
+                >
+                  查看报告
                 </button>
                 <button
                   v-else
@@ -1062,15 +1097,21 @@ const props = defineProps<{
   avatar: string;
   clubId: number;
   activeSession?: ActiveBattleSession | null;
+  roomSessions?: Record<string, ActiveBattleSession>;
 }>();
 
 const emit = defineEmits<{
   (e: 'auth-success', token: string, user: AuthUser, unreadMessages?: number): void;
   (e: 'logout'): void;
   (e: 'select-entry-room', roomId: string): void;
-  (e: 'resume-game'): void;
-  (e: 'forfeit-game'): void;
+  (e: 'resume-game', roomId?: string): void;
+  (e: 'view-report', roomId: string): void;
 }>();
+
+function getRoomSessionFor(roomId?: string): ActiveBattleSession | null {
+  if (!roomId) return null;
+  return props.roomSessions?.[roomId] ?? (props.activeSession?.roomId === roomId ? props.activeSession : null);
+}
 
 const overview = ref<LobbyOverview | null>(null);
 const roomNews = ref<RoomNewsSnapshot | null>(null);
@@ -1467,11 +1508,6 @@ function exitQuickRoomSelection(): void {
   quickRoomExited.value = true;
   quickDropdownOpen.value = false;
   void fetchActiveRoomNews();
-}
-
-function handleExitActiveQuickRoom(): void {
-  exitQuickRoomSelection();
-  emit('forfeit-game');
 }
 
 function openQuickCreateMenu(): void {

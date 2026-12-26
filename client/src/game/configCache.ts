@@ -1,6 +1,7 @@
 import {
   apiAchievementsCatalog,
   apiConfigCombatMath,
+  apiConfigItemIcons,
   apiConfigItems,
   apiConfigMaps,
   apiConfigNpcs,
@@ -10,6 +11,7 @@ import type {
   AchievementsCatalog,
   ClubInfoSummary,
   ConfigCombatMathResponse,
+  ConfigItemIconsResponse,
   ConfigItemsResponse,
   ConfigMapsResponse,
   ConfigNpcsResponse,
@@ -74,7 +76,15 @@ const clubsLoader = makeCachedLoader<{ clubs?: ClubInfoSummary[]; universalSkill
 );
 const mapsLoader = makeCachedLoader<ConfigMapsResponse>(() => apiConfigMaps());
 const npcsLoader = makeCachedLoader<ConfigNpcsResponse>(() => apiConfigNpcs());
+import { setItemIconManifest } from './itemArtRegistry';
+
 const itemsLoader = makeCachedLoader<ConfigItemsResponse>(() => apiConfigItems());
+const itemIconsLoader = makeCachedLoader<ConfigItemIconsResponse>(() =>
+  apiConfigItemIcons().then((data) => {
+    setItemIconManifest(data);
+    return data;
+  }),
+);
 const combatMathLoader = makeCachedLoader<ConfigCombatMathResponse>(() => apiConfigCombatMath());
 
 let achCacheKey = '';
@@ -166,6 +176,14 @@ export function getConfigNpcs(): Promise<ConfigNpcsResponse> {
 
 export function getConfigItems(): Promise<ConfigItemsResponse> {
   return itemsLoader.get();
+}
+
+export function getConfigItemIcons(): Promise<ConfigItemIconsResponse> {
+  return itemIconsLoader.get();
+}
+
+export function invalidateItemIconsCache(): void {
+  itemIconsLoader.clear();
 }
 
 export function getConfigCombatMath(): Promise<ConfigCombatMathResponse> {

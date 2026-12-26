@@ -4,7 +4,6 @@ import (
 	"encoding/json"
 	"errors"
 	"net/http"
-	"sort"
 	"strconv"
 	"strings"
 
@@ -378,9 +377,10 @@ func (s *Server) handleAdminUserDispatch(w http.ResponseWriter, r *http.Request)
 }
 
 type adminCatalogItemEntry struct {
-	Template       *config.ItemTemplate  `json:"template"`
-	WhereUsedCount int                   `json:"whereUsedCount"`
-	WhereUsed      []config.ItemUsageRef `json:"whereUsed,omitempty"`
+	Template       *config.ItemTemplate         `json:"template"`
+	WhereUsedCount int                          `json:"whereUsedCount"`
+	WhereUsed      []config.ItemUsageRef        `json:"whereUsed,omitempty"`
+	Codex          *protocol.AdminItemCodexMeta `json:"codex,omitempty"`
 }
 
 // handleAdminCatalogDispatch handles /api/admin/catalog/{items,health,validate,reload}.
@@ -405,83 +405,10 @@ func (s *Server) handleAdminCatalogDispatch(w http.ResponseWriter, r *http.Reque
 			writeError(w, http.StatusMethodNotAllowed, "method not allowed")
 			return
 		}
-		qp := r.URL.Query()
-		q := strings.ToLower(strings.TrimSpace(qp.Get("q")))
-		cat := strings.TrimSpace(qp.Get("category"))
-		beh := strings.TrimSpace(qp.Get("behavior"))
-		depOnly := qp.Get("deprecatedOnly") == "true" || qp.Get("deprecatedOnly") == "1"
-		limit := 50
-		if lv, err := strconv.Atoi(qp.Get("limit")); err == nil && lv > 0 {
-			if lv > 200 {
-				lv = 200
-			}
-			limit = lv
-		}
-		offset := 0
-		if ov, err := strconv.Atoi(qp.Get("offset")); err == nil && ov >= 0 {
-			offset = ov
-		}
+		s.handleAdminCatalogCodexItems(w, r, gd)
 
-		var matched []*config.ItemTemplate
-		if exact, ok := gd.TemplatesByID[strings.TrimSpace(qp.Get("q"))]; ok && exact != nil {
-			matched = []*config.ItemTemplate{exact}
-		} else {
-			for _, tmpl := range gd.Templates {
-				if cat != "" {
-					dom, _ := config.CatalogDomainForKind(tmpl.Kind)
-					if dom != cat {
-						continue
-					}
-				}
-				if beh != "" && tmpl.BehaviorID != beh {
-					continue
-				}
-				if depOnly && !tmpl.Deprecated {
-					continue
-				}
-				if q != "" {
-					if !strings.Contains(strings.ToLower(tmpl.TemplateID), q) &&
-						!strings.Contains(strings.ToLower(tmpl.Name), q) &&
-						!strings.Contains(strings.ToLower(tmpl.Kind), q) &&
-						!strings.Contains(strings.ToLower(tmpl.BehaviorID), q) {
-						continue
-					}
-				}
-				matched = append(matched, tmpl)
-			}
-			sort.Slice(matched, func(i, j int) bool {
-				return matched[i].TemplateID < matched[j].TemplateID
-			})
-		}
-
-		total := len(matched)
-		if offset > total {
-			offset = total
-		}
-		end := offset + limit
-		if end > total {
-			end = total
-		}
-		slice := matched[offset:end]
-		entries := make([]adminCatalogItemEntry, len(slice))
-		for i, t := range slice {
-			refs := gd.WhereUsed[t.TemplateID]
-			shownRefs := refs
-			if len(shownRefs) > 40 && len(slice) > 1 {
-				shownRefs = refs[:40]
-			}
-			entries[i] = adminCatalogItemEntry{
-				Template:       t,
-				WhereUsedCount: len(refs),
-				WhereUsed:      shownRefs,
-			}
-		}
-		writeJSON(w, http.StatusOK, protocol.AdminCatalogItemsResponse[adminCatalogItemEntry]{
-			Total:  total,
-			Offset: offset,
-			Limit:  limit,
-			Items:  entries,
-		})
+	case "projectiles":
+		s.handleAdminCatalogProjectiles(w, r, gd)
 
 	case "validate":
 		if r.Method != http.MethodPost {

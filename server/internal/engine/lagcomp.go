@@ -2,7 +2,7 @@ package engine
 
 const (
 	DisconnectGraceSec = 60.0
-	LobbyAfkKillSec    = 900.0
+	LobbyAfkKillSec    = 1200.0
 	HistoryRingSize    = 18
 	MaxRewindTicks     = 8
 )

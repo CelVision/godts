@@ -9,9 +9,14 @@ type ErrorResponse struct {
 
 // EntryClosedResponse reports that entry into a room is closed or forbidden.
 type EntryClosedResponse[R any] struct {
-	Error       string `json:"error"`
-	EntryClosed bool   `json:"entryClosed"`
-	Room        *R     `json:"room,omitempty"`
+	Error         string `json:"error"`
+	EntryClosed   bool   `json:"entryClosed"`
+	Code          string `json:"code,omitempty"`
+	Status        string `json:"status,omitempty"`
+	SessionToken  string `json:"sessionToken,omitempty"`
+	CanRejoin     bool   `json:"canRejoin,omitempty"`
+	CanViewReport bool   `json:"canViewReport,omitempty"`
+	Room          *R     `json:"room,omitempty"`
 }
 
 // HealthzResponse reports live server health and tick telemetry.
@@ -33,9 +38,16 @@ type DeletedResponse[ID any] struct {
 	Deleted ID `json:"deleted"`
 }
 
-// LeftResponse confirms whether a player session left a room.
+// LeftResponse confirms whether a player session left or detached to lobby AFK mode.
 type LeftResponse struct {
-	Left bool `json:"left"`
+	Left     bool `json:"left"`
+	Detached bool `json:"detached,omitempty"`
+}
+
+// MyRoomSessionsResponse serves GET /api/session/my-rooms.
+type MyRoomSessionsResponse[S any] struct {
+	Sessions []S `json:"sessions"`
+	Primary  *S  `json:"primary,omitempty"`
 }
 
 // WelcomePayload is the initial WebSocket handshake payload after connection acceptance.

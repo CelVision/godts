@@ -15,8 +15,11 @@ func TestJudgeVictoryTableDriven(t *testing.T) {
 	if !CanCheckSurvivalEnding("standard", false, MatchPhaseCombo, 3, 2) {
 		t.Fatalf("standard combo phase with peak>=2 should evaluate survival endings")
 	}
-	if !CanCheckSurvivalEnding("quick", false, MatchPhaseActive, 1, 2) {
-		t.Fatalf("quick mode stage>=1 should evaluate survival endings")
+	if CanCheckSurvivalEnding("quick", false, MatchPhaseActive, 1, 2) {
+		t.Fatalf("quick active phase before stop_entry/combo must not evaluate survival endings")
+	}
+	if !CanCheckSurvivalEnding("quick", false, MatchPhaseCombo, 2, 1) {
+		t.Fatalf("quick combo phase must evaluate survival endings even with peakPlayers=1")
 	}
 
 	cases := []struct {
@@ -70,6 +73,31 @@ func TestJudgeVictoryTableDriven(t *testing.T) {
 			shouldEnd: true,
 			ending:    "end4_no_participants",
 			winMode:   4,
+		},
+		{
+			name: "solo_survivor_peak_one_in_combo_wins_end2",
+			in: SurvivalJudgeInput{
+				Mode: "standard", Phase: MatchPhaseCombo, RestrictStage: 3, PeakPlayers: 1, ValidPlayers: 1,
+				Candidates: []SurvivalCandidate{{ActorID: 99, UserID: 42, Name: "孤影", Alive: true}},
+			},
+			shouldEnd: true,
+			ending:    "end2_last_survivor",
+			winMode:   2,
+			winnerID:  99,
+		},
+		{
+			name: "solo_survivor_peak_one_in_duel_wins_end2",
+			in: SurvivalJudgeInput{
+				Mode: "quick", Phase: MatchPhaseDuel, RestrictStage: 2, PeakPlayers: 1, ValidPlayers: 2,
+				Candidates: []SurvivalCandidate{
+					{ActorID: 7, UserID: 17, Name: "决斗者", Alive: true},
+					{ActorID: 8, UserID: 18, Name: "先行阵亡", Alive: false, Eliminated: true},
+				},
+			},
+			shouldEnd: true,
+			ending:    "end2_last_survivor",
+			winMode:   2,
+			winnerID:  7,
 		},
 	}
 

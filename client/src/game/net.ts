@@ -58,6 +58,7 @@ export class GameNetClient {
   private lastParams: {
     roomId?: string;
     token?: string;
+    sessionToken?: string;
     name: string;
     club: number;
     avatar: string;
@@ -95,6 +96,7 @@ export class GameNetClient {
     params: {
       roomId?: string;
       token?: string;
+      sessionToken?: string;
       name: string;
       club: number;
       avatar: string;
@@ -109,8 +111,17 @@ export class GameNetClient {
     this.intentionalClose = false;
     this.lastParams = { ...params };
     this.lastCb = cb;
-    if (!this.sessionToken) {
-      this.sessionToken = sessionStorage.getItem(this.sessionStorageKey()) || '';
+    if (params.sessionToken !== undefined) {
+      this.sessionToken = params.sessionToken;
+    } else {
+      try {
+        this.sessionToken =
+          localStorage.getItem(this.sessionStorageKey()) ||
+          sessionStorage.getItem(this.sessionStorageKey()) ||
+          '';
+      } catch {
+        this.sessionToken = '';
+      }
     }
     this.clearTimers();
     this.openSocket();
@@ -169,7 +180,12 @@ export class GameNetClient {
           this.resetSnapshotCaches();
           if (msg.payload.sessionToken) {
             this.sessionToken = msg.payload.sessionToken;
-            sessionStorage.setItem(this.sessionStorageKey(), this.sessionToken);
+            try {
+              localStorage.setItem(this.sessionStorageKey(), this.sessionToken);
+              sessionStorage.removeItem(this.sessionStorageKey());
+            } catch {
+              // ignore storage errors
+            }
           }
           cb.onWelcome(msg.payload.actorId, msg.payload.clubs?.clubs ?? [], {
             roomId: msg.payload.roomId || params.roomId || 'room-1',
@@ -298,7 +314,12 @@ export class GameNetClient {
   }
 
   getSessionToken(): string {
-    return this.sessionToken || sessionStorage.getItem(this.sessionStorageKey()) || '';
+    if (this.sessionToken) return this.sessionToken;
+    try {
+      return localStorage.getItem(this.sessionStorageKey()) || sessionStorage.getItem(this.sessionStorageKey()) || '';
+    } catch {
+      return '';
+    }
   }
 
   detachToLobby(): void {
@@ -309,10 +330,19 @@ export class GameNetClient {
     this.disconnect();
   }
 
+  disconnectKeepSession(): void {
+    this.disconnect();
+  }
+
   explicitLeave(): void {
     this.intentionalClose = true;
     if (this.lastParams) {
-      sessionStorage.removeItem(this.sessionStorageKey());
+      try {
+        localStorage.removeItem(this.sessionStorageKey());
+        sessionStorage.removeItem(this.sessionStorageKey());
+      } catch {
+        // ignore
+      }
     }
     this.sessionToken = '';
     if (this.ws && this.ws.readyState === WebSocket.OPEN) {

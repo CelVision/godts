@@ -539,7 +539,7 @@ func (w *SimWorld) UseSkill(id uint64, skillID, choice string) {
 
 		// Club 5 special: if player already has armed mines and presses 高能/双响, optionally notify
 		if a.ClubID == 5 {
-			w.pushLog(id, "combat", fmt.Sprintf("已耗能预备「%s」：下次部署或按 E 引爆将附带高能/连爆强化！", sk.Name))
+			w.pushLog(id, "combat", fmt.Sprintf("已耗能预备「%s」：下次部署或右键引爆时将附带强化！", sk.Name))
 		} else {
 			w.pushLog(id, "combat", fmt.Sprintf("已预备「%s」（消耗 %d 怒气）：下一次攻击将触发对应强化效果！", sk.Name, sk.RageCost))
 		}

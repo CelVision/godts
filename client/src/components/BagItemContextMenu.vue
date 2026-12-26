@@ -4,7 +4,9 @@
       v-if="open && item"
       ref="menuEl"
       data-ui-panel="true"
-      class="fixed z-50 min-w-[184px] rounded-xs border border-teal-400/50 bg-[#0b1019]/98 shadow-[0_12px_32px_rgba(0,0,0,0.75)] p-1.5 text-xs text-slate-200 select-none"
+      role="group"
+      aria-label="背包物品操作"
+      class="bag-context fixed z-50 min-w-[184px] rounded-xs border border-teal-400/50 bg-[#0b1019]/98 shadow-[0_12px_32px_rgba(0,0,0,0.75)] p-1.5 text-xs text-slate-200 select-none"
       :style="menuStyle"
       @click.stop
       @contextmenu.prevent
@@ -170,18 +172,20 @@ function onGlobalPointerDown(ev: PointerEvent): void {
 }
 
 function onKeyDown(ev: KeyboardEvent): void {
-  if (props.open && ev.key === 'Escape') {
+  if (props.open && ev.key === 'Escape' && !ev.isComposing) {
+    ev.preventDefault();
+    ev.stopPropagation();
     emit('close');
   }
 }
 
 onMounted(() => {
   window.addEventListener('pointerdown', onGlobalPointerDown, true);
-  window.addEventListener('keydown', onKeyDown);
+  window.addEventListener('keydown', onKeyDown, true);
 });
 
 onBeforeUnmount(() => {
   window.removeEventListener('pointerdown', onGlobalPointerDown, true);
-  window.removeEventListener('keydown', onKeyDown);
+  window.removeEventListener('keydown', onKeyDown, true);
 });
 </script>

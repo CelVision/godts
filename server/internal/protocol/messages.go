@@ -126,6 +126,17 @@ type EventStoryView struct {
 	Pages       []config.StoryPage `json:"pages"`
 }
 
+// ItemPromptView is a one-shot foreground prompt raised by an item use.
+// The payload is intentionally generic so hint notes and future alert items
+// can share the same client modal without coupling the engine to UI details.
+type ItemPromptView struct {
+	PromptSeq  uint64 `json:"promptSeq"`
+	Kind       string `json:"kind"` // "hint" | "notice" | "alert"
+	Title      string `json:"title"`
+	Body       string `json:"body"`
+	DeviceName string `json:"deviceName,omitempty"`
+}
+
 // ZoneRegionView exposes compiled semantic regions (map-level + inherited L2/L3 + mirrored water)
 // in full-zone inspection snapshots without inflating 30Hz gameplay snapshots.
 type ZoneRegionView struct {
@@ -204,6 +215,7 @@ type WorldSnapshot struct {
 	ConsoleAPIMax      int               `json:"consoleApiMax,omitempty"`
 	EventStory         *EventStoryView   `json:"eventStory,omitempty"`
 	RadarReport        *RadarReportView  `json:"radarReport,omitempty"`
+	ItemPrompt         *ItemPromptView   `json:"itemPrompt,omitempty"`
 	LastInputSq        uint32            `json:"lastInputSeq"`
 	ServerTimeMs       int64             `json:"serverTimeMs,omitempty"`
 }
@@ -238,6 +250,7 @@ type MapListEntry struct {
 type EquipSlotView struct {
 	Slot        string   `json:"slot"` // weapon/body/head/arm/foot/accessory
 	TemplateID  string   `json:"templateId,omitempty"`
+	IconID      string   `json:"iconId,omitempty"`
 	ItemID      string   `json:"itemId,omitempty"`
 	OriginName  string   `json:"originName,omitempty"`
 	EnhanceLv   int      `json:"enhanceLv,omitempty"`
@@ -252,6 +265,8 @@ type EquipSlotView struct {
 }
 
 type ActorView struct {
+	EntryNo         int      `json:"entryNo,omitempty"`
+	Gender          string   `json:"gender,omitempty"`
 	ID              uint64   `json:"id"`
 	Name            string   `json:"name"`
 	ActiveTitle     string   `json:"activeTitle,omitempty"`
@@ -273,6 +288,7 @@ type ActorView struct {
 	Relation        string   `json:"relation,omitempty"`    // "self" | "ally" | "friendly" | "neutral" | "hostile"
 	Interactive     bool     `json:"interactive,omitempty"` // true when NPC supports talk/trade/quest interaction
 	WeaponKey       string   `json:"weaponKey"`
+	WeaponIconID    string   `json:"weaponIconId,omitempty"`
 	WeaponModeIdx   int      `json:"weaponModeIdx,omitempty"`
 	WeaponAltKey    string   `json:"weaponAltKey,omitempty"`
 	WeaponClass     string   `json:"weaponClass,omitempty"`
@@ -285,6 +301,7 @@ type ActorView struct {
 	WeaponMaxStack  int      `json:"weaponMaxStack,omitempty"`
 	WeaponFlags     []string `json:"weaponFlags,omitempty"`
 	OffhandKey      string   `json:"offhandKey,omitempty"`
+	OffhandIconID   string   `json:"offhandIconId,omitempty"`
 	OffhandName     string   `json:"offhandName,omitempty"`
 	OffhandClass    string   `json:"offhandClass,omitempty"`
 	OffhandEffect   int      `json:"offhandEffect,omitempty"`
@@ -405,6 +422,7 @@ type ActorView struct {
 type GroundItemView struct {
 	ID          uint64   `json:"id"`
 	TemplateID  string   `json:"templateId,omitempty"`
+	IconID      string   `json:"iconId,omitempty"`
 	ItemID      string   `json:"itemId,omitempty"`
 	OriginName  string   `json:"originName,omitempty"`
 	EnhanceLv   int      `json:"enhanceLv,omitempty"`
@@ -563,7 +581,9 @@ type SceneryView struct {
 type ProjectileView struct {
 	ID          uint64   `json:"id"`
 	OwnerID     uint64   `json:"ownerId"`
-	Kind        string   `json:"kind"` // "bullet" | "talisman" | "thrown" | "shotgun" | "gas" | "cannon" | "wf_orb"
+	Kind        string   `json:"kind"` // "bullet" | "talisman" | "thrown" | "shotgun" | "gas" | "cannon" | "wf_orb" | "arrow"
+	IconID      string   `json:"iconId,omitempty"`
+	SpriteKey   string   `json:"spriteKey,omitempty"`
 	SubPattern  string   `json:"subPattern,omitempty"`
 	Shape       string   `json:"shape,omitempty"`
 	Color       string   `json:"color,omitempty"`
@@ -585,6 +605,7 @@ type ProjectileView struct {
 type MineView struct {
 	ID      uint64  `json:"id"`
 	OwnerID uint64  `json:"ownerId"`
+	IconID  string  `json:"iconId,omitempty"`
 	Elem    string  `json:"elem,omitempty"`
 	X       float64 `json:"x"`
 	Y       float64 `json:"y"`
@@ -594,22 +615,23 @@ type MineView struct {
 }
 
 type SlashView struct {
-	ID         uint64   `json:"id"`
-	OwnerID    uint64   `json:"ownerId"`
-	Kind       string   `json:"kind"` // "WK" | "WP" | "WN" | "gunbutt" | "deflect" | "explosion" | "mini_explosion" | "beam" | "wf_wave" | "WC_land"
-	SubKind    string   `json:"subKind,omitempty"`
-	ComboStep  int      `json:"comboStep,omitempty"`
-	Elem       string   `json:"elem,omitempty"`
-	Color      string   `json:"color,omitempty"`
-	Colors     []string `json:"colors,omitempty"`
-	X          float64  `json:"x"`
-	Y          float64  `json:"y"`
-	Yaw        float64  `json:"yaw"`
-	MinRadiusM float64  `json:"minRadiusM,omitempty"`
-	RadiusM    float64  `json:"radiusM"`
-	WidthM     float64  `json:"widthM,omitempty"`
-	ArcDeg     float64  `json:"arcDeg"`
-	TTL        float64  `json:"ttl"`
+	ID           uint64   `json:"id"`
+	OwnerID      uint64   `json:"ownerId"`
+	Kind         string   `json:"kind"` // "WK" | "WP" | "WN" | "gunbutt" | "deflect" | "explosion" | "mini_explosion" | "beam" | "wf_wave" | "WC_land"
+	SubKind      string   `json:"subKind,omitempty"`
+	WeaponIconID string   `json:"weaponIconId,omitempty"`
+	ComboStep    int      `json:"comboStep,omitempty"`
+	Elem         string   `json:"elem,omitempty"`
+	Color        string   `json:"color,omitempty"`
+	Colors       []string `json:"colors,omitempty"`
+	X            float64  `json:"x"`
+	Y            float64  `json:"y"`
+	Yaw          float64  `json:"yaw"`
+	MinRadiusM   float64  `json:"minRadiusM,omitempty"`
+	RadiusM      float64  `json:"radiusM"`
+	WidthM       float64  `json:"widthM,omitempty"`
+	ArcDeg       float64  `json:"arcDeg"`
+	TTL          float64  `json:"ttl"`
 }
 
 type SmokeView struct {
@@ -657,6 +679,7 @@ type SpeechEvent struct {
 type BagItemView struct {
 	Slot        int      `json:"slot"` // 2..7
 	TemplateID  string   `json:"templateId,omitempty"`
+	IconID      string   `json:"iconId,omitempty"`
 	ItemID      string   `json:"itemId,omitempty"`
 	OriginName  string   `json:"originName,omitempty"`
 	EnhanceLv   int      `json:"enhanceLv,omitempty"`

@@ -472,7 +472,7 @@ func (w *SimWorld) stepActorWithDt(a *Actor, dt float64) {
 			if (in.ActionBit&protocol.ActionMobilityTap) != 0 && a.MobilityCD == 0 && !a.IsCharging && a.DashLeft == 0 && a.RollLeft == 0 && a.PhaseWindup == 0 && a.PhaseLeft == 0 {
 				if club == nil {
 					if !a.IsBot {
-						w.pushLog(a.ID, "system", "尚未加入社团，请按 [M] 打开「技能」页下拉选择社团！")
+						w.pushLog(a.ID, "system", "尚未加入社团，请打开「技能」页选择社团。")
 					}
 				} else if !matched {
 					if !a.IsBot {

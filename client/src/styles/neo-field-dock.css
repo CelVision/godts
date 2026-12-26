@@ -1,0 +1,83 @@
+/* Region, countdown, field controls and chat. */
+.field-region { position: relative; text-shadow: 0 1px 4px #000, 0 0 12px #000, 1px 1px 1px #111; }
+.scope-main { display: flex; justify-content: flex-end; align-items: center; gap: 15px; padding: 10px 12px 6px 0; }
+.scope-circle { position: relative; }
+.scope-circle .scope-map { position: absolute; bottom: -8px; left: -3px; }
+.scope-map kbd { line-height: 20px; padding-inline: 8px; }
+.scope-meta { display: grid; gap: 6px; justify-items: end; text-align: right; max-width: 106px; font-size: 14px; }
+.scope-meta:hover strong { color: var(--field-gold); }
+.scope-meta strong { font-size: 22px; line-height: 1.2; width: 100%; overflow-wrap: anywhere; }
+.scope-meta span { display: flex; align-items: center; gap: 5px; }
+.scope-meta span:first-of-type, .scope-meta small { color: var(--field-gold); }
+.scope-meta b { font: 700 18px var(--field-numbers); }
+.scope-tools { display: flex; justify-content: flex-end; gap: 6px; margin-top: 16px; }
+.scope-tools button { background: #0c171ac9; padding: 6px 8px; border-radius: 3px; border: 1px solid #53626791; }
+.scope-tools button:hover, .scope-tools button[aria-pressed=true] { color: var(--field-gold); border-color: var(--field-gold); }
+.scope-tools kbd { margin-right: 4px; }
+.scope-enemy { position: absolute; top: calc(100% + 12px); right: 0; width: 258px; background: #101c20f2; pointer-events: none; }
+.field-radar { flex: none; isolation: isolate; }
+.field-radar::before {
+  content: "";
+  position: absolute;
+  inset: -7%;
+  z-index: -1;
+  pointer-events: none;
+  background: url('/assets/ui/frames/radar_bezel.png') center / contain no-repeat;
+  filter: saturate(.75) drop-shadow(0 3px 4px #000a);
+}
+.field-radar canvas { border: 1px solid #909677; box-shadow: 0 0 0 2px #101717; }
+.field-radar button {
+  bottom: -6px;
+  right: -5px;
+  padding: 2px 5px;
+  background: #172325;
+  border: 1px solid #827352;
+  border-radius: 3px;
+  font: 600 12px/1.4 var(--field-numbers);
+  color: #e6d6af;
+  box-shadow: 0 1px 4px #000a;
+}
+.field-radar button:hover { border-color: #ebc88a; }
+
+.field-clock { display: flex; align-items: center; justify-content: center; gap: 10px; color: var(--field-gold); font-size: 15px; white-space: nowrap; }
+.field-clock time { font: bold 23px/1.1 var(--field-numbers); }
+.field-clock small { border-left: 1px solid #74808080; color: #cedad9; padding-left: 11px; font-size: 14px; }
+.field-clock.urgent { color: var(--field-danger); }
+.field-clock.battle-clock {
+  position: absolute; top: calc(21px * var(--scale)); left: 50%;
+  transform-origin: center top; transform: translateX(-50%) scale(var(--scale));
+  background: linear-gradient(90deg, transparent, #081317ec 19% 81%, transparent);
+  width: 318px; height: 44px; text-shadow: 0 2px 5px #000a;
+}
+.battle-clock::after { position: absolute; content: ""; bottom: 0; height: 1px; width: 100%; background: linear-gradient(90deg, transparent, currentColor, transparent); }
+.battle-clock time { color: var(--field-paper); }
+.battle-clock.urgent { background: linear-gradient(90deg,transparent, #4c1918ed 20% 80%, transparent); }
+.battle-clock.urgent time { color: var(--field-danger); }
+
+.neo-area-bottom {
+  position: absolute; bottom: 0; left: 0; right: 0; padding: 0 2%;
+  height: clamp(25px, 3.8vh, 34px); background: linear-gradient(transparent, #0009); color: #c0cecc;
+  z-index: 29; pointer-events: none; text-shadow: 0 1px 4px #000, 0 1px 1px #000;
+}
+.mini-comms, .mini-comms button, .mini-zoom { display: flex; align-items: center; gap: 8px; height: 100%; }
+.mini-comms button { pointer-events: auto; min-width: 0; white-space: nowrap; }
+.mini-comms button:hover { color: #fff; }
+.mini-comms { font-size: 12px; gap: 16px; }
+.mini-comms b, .mini-comms small { color: var(--field-signal); }
+.mini-feed { max-width: min(58%, 680px); }
+.mini-zoom { margin-left: auto; }
+.mini-zoom button { padding-inline: 4px; }
+.mini-zoom span { color: var(--field-signal); margin-right: 5px; }
+.neo-area-bottom.opened {
+  height: 44px; padding: 3px 5px; width: min(1060px,96vw); margin-inline: auto;
+  background: #172427; border: 1px solid #777560; pointer-events: auto;
+}
+.neo-area-bottom .field-history { bottom: 100%; left: -1px; right: -1px; }
+.neo-area-bottom .field-speech { bottom: calc(100% + 158px); left: 20%; right: 20%; }
+@media (max-width: 720px) {
+  .mini-feed { max-width: 35%; }
+  .mini-zoom span { display: none; }
+  .neo-area-bottom.opened { height: 80px; }
+  .neo-area-bottom.opened .field-comms { flex-wrap: wrap; }
+  .neo-area-bottom.opened .field-chat { min-width: 100%; }
+}

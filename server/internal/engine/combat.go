@@ -84,8 +84,29 @@ func (w *SimWorld) weaponCycleNorm(wepKey string) float64 {
 	}
 	cycle := prof.WindupSec + prof.RecoverySec
 	norm := cycle / 0.55
-	if norm < 0.55 {
-		norm = 0.55
+	if norm < 0.30 {
+		norm = 0.30
+	} else if norm > 1.35 {
+		norm = 1.35
+	}
+	return norm
+}
+
+func (w *SimWorld) weaponCycleNormForActor(a *Actor, wepKey string) float64 {
+	if w.gd == nil {
+		return 1.0
+	}
+	if a == nil {
+		return w.weaponCycleNorm(wepKey)
+	}
+	prof := w.weaponProfileForActor(a)
+	cycle := prof.WindupSec + prof.RecoverySec
+	if cycle <= 0 {
+		return w.weaponCycleNorm(wepKey)
+	}
+	norm := cycle / 0.55
+	if norm < 0.30 {
+		norm = 0.30
 	} else if norm > 1.35 {
 		norm = 1.35
 	}
@@ -602,7 +623,7 @@ func (w *SimWorld) ResolveCombatHit(att, target *Actor, opts CombatOpts) CombatO
 	if skillDmg <= 0 {
 		skillDmg = 0.6
 	}
-	cycleNorm := w.weaponCycleNorm(wepKey)
+	cycleNorm := w.weaponCycleNormForActor(att, wepKey)
 	flucPct := w.gd.CombatMath.DmgFluc[mk]
 	flucMaxAdd := 0
 	if att != nil && actorHasSkill(att, "c2_intuit", 2) && wepKey == "WK" {
@@ -692,8 +713,14 @@ func (w *SimWorld) ResolveCombatHit(att, target *Actor, opts CombatOpts) CombatO
 		wjBonus := float64(wepe)*2.0/3.0 + math.Min(10000.0, float64(target.MaxHP)/3.0)
 		physF += wjBonus
 	}
-	if w.equippedWeaponKey(target) == "WJ" {
-		physF *= 1.30
+	if target != nil {
+		defProf := w.weaponProfileForActor(target)
+		if defProf.VulnMult > 1.0 {
+			physF *= defProf.VulnMult
+			if defProf.VulnMult >= 1.15 {
+				out.Tags = append(out.Tags, "重武破绽")
+			}
+		}
 	}
 	if wepKey == "WF" {
 		spFactor := opts.WfSpFactor

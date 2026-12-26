@@ -24,6 +24,11 @@ type MatchRules struct {
 	MaxRestrictStages     int
 	StopEntryStage        int
 	ComboStage            int
+	ValidLimit            int
+	ComboLimit            int
+	DeathLimit            int
+	DeathDeno             int
+	DeathNume             int
 	DisbandTeamsOnCombo   bool
 	DisableAreaEscOnCombo bool
 	RestrictIntervalSec   float64
@@ -41,6 +46,11 @@ func StandardModeRules() MatchRules {
 		MaxRestrictStages:     12,
 		StopEntryStage:        3,
 		ComboStage:            3,
+		ValidLimit:            LegacyValidLimit,
+		ComboLimit:            LegacyComboLimit,
+		DeathLimit:            LegacyDeathLimit,
+		DeathDeno:             LegacyDeathDeno,
+		DeathNume:             LegacyDeathNume,
 		DisbandTeamsOnCombo:   true,
 		DisableAreaEscOnCombo: true,
 		RestrictIntervalSec:   1800.0,
@@ -58,6 +68,8 @@ func QuickModeRules() MatchRules {
 		MaxRestrictStages:     4, // 0禁:9开 -> 1禁:6开 -> 2禁:3开 -> 3禁:1开决赛圈 -> 4禁:全封闭
 		StopEntryStage:        2,
 		ComboStage:            2,
+		ValidLimit:            LegacyValidLimit,
+		ComboLimit:            LegacyComboLimit,
 		DisbandTeamsOnCombo:   false,
 		DisableAreaEscOnCombo: false,
 		RestrictIntervalSec:   600.0,
@@ -93,11 +105,12 @@ type MatchState struct {
 	Hacked          bool
 	HackLeftSec     float64
 
-	ValidPlayers int
-	AlivePlayers int
-	DeadPlayers  int
-	PeakPlayers  int
-	TotalDeaths  int
+	ValidPlayers        int
+	AlivePlayers        int
+	DeadPlayers         int
+	PeakPlayers         int
+	TotalDeaths         int
+	ComboDeathThreshold int
 
 	HighDamage        int
 	HighPlayer        string
@@ -228,6 +241,7 @@ type PlayerRuntime struct {
 	ActiveTitleCss     string
 	TitleEntryApplied  bool
 	TitleCheater       bool
+	EntryNo            int
 	JoinSimSec         float64
 	UsedCraft          bool
 	UsedTeam           bool
@@ -252,17 +266,24 @@ type PlayerRuntime struct {
 	Disconnected       bool
 	AwayInLobby        bool
 	DisconnectLeftSec  float64
+	LastInputSimSec    float64
+	LastInputAimYaw    float64
+	LastInputAimDistM  float64
+	HasLastInputAim    bool
 	DamageDealt        int
 	MaxDamage          int
 	DamageTaken        int
 	NpcKills           protocol.NpcTierKillsView
 	SurvivalSec        float64
 	Eliminated         bool
+	Escaped            bool
 	OpenedVol1Pack     bool
 	RadarLeftSec       float64
 	RadarMarkers       []protocol.RadarMarkerView
 	RadarScanSeq       uint64
 	PendingRadarReport *protocol.RadarReportView
+	PromptSeq          uint64
+	PendingItemPrompt  *protocol.ItemPromptView
 	BgmCombatTag       string
 	BgmCombatMapID     int
 	BgmCombatLeft      float64

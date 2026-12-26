@@ -1263,20 +1263,20 @@ func TestFixedBagSlotsSmartPickupSwapAndAfkKill(t *testing.T) {
 		t.Fatalf("expected Interact to place picked item into lowest empty slot [2], inv=%+v", snap3.Inventory)
 	}
 
-	// Keep match open beyond 15 minutes (simulating longer room cadence) and verify 15-min AFK kill spawns corpse & purges actor
-	room.Sim.Match.RestrictSec = 1000
+	// Keep match open beyond 20 minutes (simulating longer room cadence) and verify 20-min AFK kill spawns corpse & purges actor
+	room.Sim.Match.RestrictSec = 1300
 	room.DetachToLobby(sub)
 	st := room.SessionStatus(sub.SessionToken)
-	if !st.Active || !st.AwayInLobby || !st.Alive || st.DisconnectLeftSec < 899 {
-		t.Fatalf("expected active AFK status with ~900s timer, got %+v", st)
+	if !st.Active || !st.AwayInLobby || !st.Alive || st.DisconnectLeftSec < 1199 {
+		t.Fatalf("expected active AFK status with ~1200s timer, got %+v", st)
 	}
 
-	// Advance 901 seconds -> should trigger 15-min AFK kill
-	for i := 0; i < 901*engine.TickRate; i++ {
+	// Advance 1201 seconds -> should trigger 20-min AFK kill
+	for i := 0; i < 1201*engine.TickRate; i++ {
 		room.Step()
 	}
 	if room.Sim.HasActor(p) {
-		t.Fatalf("expected actor %d to be executed and purged after 15-min lobby AFK", p)
+		t.Fatalf("expected actor %d to be executed and purged after 20-min lobby AFK", p)
 	}
 	stEnd := room.SessionStatus(sub.SessionToken)
 	if stEnd.Active {

@@ -4,7 +4,8 @@ export type UiThemeMode = 'neo' | 'classic';
 
 const STORAGE_KEY = 'dts2d_ui_theme';
 
-export const uiTheme = ref<UiThemeMode>('classic');
+// Neo is the supported default. A previously saved classic preference still wins.
+export const uiTheme = ref<UiThemeMode>('neo');
 export const isNeoUi = computed(() => uiTheme.value === 'neo');
 
 function applyThemeDom(mode: UiThemeMode): void {
@@ -14,13 +15,12 @@ function applyThemeDom(mode: UiThemeMode): void {
 }
 
 export function initUiTheme(): UiThemeMode {
-  let mode: UiThemeMode = 'classic';
+  let mode: UiThemeMode = 'neo';
   try {
-    if (typeof window !== 'undefined' && window.localStorage.getItem(STORAGE_KEY) === 'neo') {
-      mode = 'neo';
-    }
+    const stored = typeof window !== 'undefined' ? window.localStorage.getItem(STORAGE_KEY) : null;
+    if (stored === 'classic' || stored === 'neo') mode = stored;
   } catch {
-    mode = 'classic';
+    mode = 'neo';
   }
   uiTheme.value = mode;
   applyThemeDom(mode);

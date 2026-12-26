@@ -84,9 +84,9 @@
                 </div>
               </div>
 
-              <div class="cause-box" :class="{ 'is-victory': report.kind === 'victory', 'is-dissolve': isDissolve }">
+              <div class="cause-box" :class="{ 'is-victory': report.kind === 'victory' || isEscape, 'is-dissolve': isDissolve }">
                 <div class="lbl">
-                  <span>{{ isDeath ? '死因记录' : '终局结局' }}</span>
+                  <span>{{ isDeath ? '死因记录' : isEscape ? '逃脱记录' : '终局结局' }}</span>
                   <span class="state-code">{{ codeBadge }}</span>
                 </div>
                 <div class="txt">{{ report.headline }}</div>
@@ -215,7 +215,20 @@
                   </div>
                 </aside>
 
-                <!-- NON-DEATH: Victory / Dissolve Manifesto Box (NO E/P commentary) -->
+                <!-- NON-DEATH: Escape Archive Card OR Victory / Dissolve Manifesto Box (NO E/P commentary) -->
+                <div
+                  v-else-if="isEscape"
+                  class="manifesto-box"
+                >
+                  <div class="manifesto-hdr">
+                    <span>独自逃脱 · 归档记录</span>
+                    <span class="text-[10px] font-mono opacity-75">ESCAPE</span>
+                  </div>
+                  <div class="manifesto-readonly">
+                    {{ report.narrative || '已通过【E.S.C.A.P.E】孤身脱离虚拟幻境，同一角色本局不可再次入场。' }}
+                  </div>
+                </div>
+
                 <div
                   v-else
                   class="manifesto-box"
@@ -301,17 +314,20 @@ watch(
 );
 
 const isDeath = computed(() => props.report.kind === 'death');
+const isEscape = computed(() => props.report.kind === 'escape');
 const isDissolve = computed(() => props.report.kind === 'dissolve');
 const showStickyNote = computed(() => isDeath.value && (props.report.comments?.length ?? 0) > 0);
-const canEdit = computed(() => Boolean(!isDeath.value && props.allowManifestoEdit && props.report.canEditManifesto && props.report.matchId && props.saveManifestoFn));
+const canEdit = computed(() => Boolean(!isDeath.value && !isEscape.value && props.allowManifestoEdit && props.report.canEditManifesto && props.report.matchId && props.saveManifestoFn));
 
 const stampText = computed(() => {
+  if (isEscape.value) return '独自逃脱 · 归还';
   if (isDissolve.value) return '幻境解离 · 归档';
   if (props.report.kind === 'victory') return '任务达成 · 归还';
   return '已阵亡 · 记忆复原';
 });
 
 const codeBadge = computed(() => {
+  if (isEscape.value) return 'ESCAPE';
   if (isDeath.value) return `STATE #${props.report.stateCode || 10}`;
   const m = String(props.report.endingType || '').match(/^end(\d+)/i);
   return m ? `END #${m[1]}` : 'ENDED';

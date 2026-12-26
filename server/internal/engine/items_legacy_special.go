@@ -784,9 +784,16 @@ func (w *SimWorld) useSoloEscapeLocked(a *Actor, hotbarSlot int, it *config.Item
 	a.Alive = false
 	if a.Player != nil {
 		a.Player.Eliminated = true
+		a.Player.Escaped = true
+		a.Player.DeathCause = fmt.Sprintf("启动「%s」独自逃离虚拟幻境", itemName)
+		a.Player.FinalMapID = a.MapID
+		if z := w.zones[a.MapID]; z != nil {
+			a.Player.FinalMapName = z.Meta.Name
+		}
+		a.Player.FinalWeatherName = WeatherName(w.Match.WeatherID)
 	}
 	w.recountPlayersLocked()
-	w.checkSurvivalEndingLocked()
+	w.evaluateMatchLifecycleLocked()
 }
 
 func (w *SimWorld) useSelfDestructCoolLocked(a *Actor, hotbarSlot int, it *config.ItemSpec) {

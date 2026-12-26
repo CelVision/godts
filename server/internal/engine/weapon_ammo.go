@@ -15,7 +15,12 @@ func (w *SimWorld) syncActorGunStateLocked(a *Actor) {
 		wep = a.Equipment["weapon"]
 	}
 	rule := gunAmmoRuleForItem(wep)
-	if !rule.IsGun {
+	if !rule.IsGun && !rule.IsBow {
+		a.MagAmmo = 0
+		a.MagMax = 0
+		return
+	}
+	if rule.InfiniteAmmo {
 		a.MagAmmo = 0
 		a.MagMax = 0
 		return
@@ -38,7 +43,11 @@ func (w *SimWorld) syncActorGunStateLocked(a *Actor) {
 	cur := weaponAmmoCount(wep)
 	a.MagAmmo = cur
 	if rule.CanReload {
-		a.MagMax = rule.ReloadCap
+		if rule.IsBow {
+			a.MagMax = maxInt(rule.ReloadCap, cur)
+		} else {
+			a.MagMax = rule.ReloadCap
+		}
 	} else {
 		a.MagMax = cur
 	}
@@ -54,12 +63,21 @@ func (w *SimWorld) consumeGunAmmoLocked(a *Actor, shots int) {
 	}
 	wep := a.Equipment["weapon"]
 	rule := gunAmmoRuleForItem(wep)
-	if !rule.IsGun {
+	if (!rule.IsGun && !rule.IsBow) || rule.InfiniteAmmo {
 		return
 	}
 	cur := weaponAmmoCount(wep)
 	next := cur - shots
 	if next <= 0 {
+		if rule.IsBow {
+			wep.Stack = 0 // finite bow keeps Stack=0 so it reloads with GA and never shatters or turns infinite
+			a.MagAmmo = 0
+			a.PendingBurstHits = 0
+			a.BurstTracker = nil
+			a.BurstWaveSeq = 0
+			w.pushLog(a.ID, "combat", fmt.Sprintf("「%s」箭矢用光了！按 R 或拾取箭矢 (GA) 装填。", wep.Name))
+			return
+		}
 		wep.Stack = -1 // legacy $weps = $nosta when ammo runs dry
 		a.MagAmmo = 0
 		a.PendingBurstHits = 0
@@ -99,7 +117,7 @@ func (w *SimWorld) findCompatibleAmmoSlot(a *Actor, wep *config.ItemSpec) int {
 		return -1
 	}
 	rule := gunAmmoRuleForItem(wep)
-	if !rule.IsGun || !rule.CanReload || rule.AllowedKind == "" {
+	if (!rule.IsGun && !rule.IsBow) || !rule.CanReload || rule.AllowedKind == "" {
 		return -1
 	}
 	for i, it := range a.Inventory {
@@ -131,10 +149,16 @@ func (w *SimWorld) startReloadLocked(a *Actor, bagIdx int) bool {
 		wep = a.Equipment["weapon"]
 	}
 	rule := gunAmmoRuleForItem(wep)
-	if !rule.IsGun {
+	if !rule.IsGun && !rule.IsBow {
 		return false
 	}
 	w.syncActorGunStateLocked(a)
+	if rule.InfiniteAmmo {
+		if !a.IsBot {
+			w.pushLog(a.ID, "combat", fmt.Sprintf("「%s」自带无限箭矢，无需装填。", wep.Name))
+		}
+		return false
+	}
 	if !rule.CanReload {
 		if !a.IsBot {
 			w.pushLog(a.ID, "combat", fmt.Sprintf("「%s」带有【一发】属性，不能装填弹药。", wep.Name))
@@ -180,9 +204,12 @@ func (w *SimWorld) startReloadLocked(a *Actor, bagIdx int) bool {
 	prof := w.gd.Weapons.Profiles[wepKey]
 	reloadSec := prof.ReloadSec
 	if reloadSec <= 0 {
-		if wepKey == "WJ" {
+		switch wepKey {
+		case "WJ":
 			reloadSec = 2.2
-		} else {
+		case "WB":
+			reloadSec = 1.2
+		default:
 			reloadSec = 1.8
 		}
 	}
@@ -208,7 +235,7 @@ func (w *SimWorld) completeReloadLocked(a *Actor) {
 		wep = a.Equipment["weapon"]
 	}
 	rule := gunAmmoRuleForItem(wep)
-	if !rule.IsGun || !rule.CanReload {
+	if (!rule.IsGun && !rule.IsBow) || !rule.CanReload {
 		a.ReloadAmmoSlot = -1
 		return
 	}
@@ -230,6 +257,7 @@ func (w *SimWorld) completeReloadLocked(a *Actor) {
 		return
 	}
 	loaded := 0
+	imbuedFlag := ""
 	// Try preferred slot first, then fall back to any matching ammo slot of exact AllowedKind
 	trySlot := func(idx int) {
 		if need <= 0 || idx < 0 || idx >= len(a.Inventory) {
@@ -238,6 +266,9 @@ func (w *SimWorld) completeReloadLocked(a *Actor) {
 		it := &a.Inventory[idx]
 		if it.Name == "" || it.Kind != rule.AllowedKind {
 			return
+		}
+		if rule.IsBow && imbuedFlag == "" {
+			imbuedFlag = JudgeBowArrowElement(*it)
 		}
 		if it.Stack < 0 {
 			loaded += need
@@ -265,8 +296,21 @@ func (w *SimWorld) completeReloadLocked(a *Actor) {
 	a.ReloadAmmoSlot = -1
 	if loaded > 0 {
 		wep.Stack = cur + loaded
+		if rule.IsBow && imbuedFlag != "" && !hasFlagToken(wep.Flags, imbuedFlag) {
+			cloned := append([]string(nil), wep.Flags...)
+			wep.Flags = append(cloned, imbuedFlag)
+			_ = wep.Compile()
+		}
 		w.syncActorGunStateLocked(a)
-		w.pushLog(a.ID, "combat", fmt.Sprintf("为「%s」装填完成：装入 %d 发 %s，当前残弹 %d/%d。", wep.Name, loaded, rule.AllowedLabel, wep.Stack, rule.ReloadCap))
+		if rule.IsBow {
+			if imbuedFlag != "" {
+				w.pushLog(a.ID, "combat", fmt.Sprintf("为「%s」补充了 %d 支 %s（附加特性），当前箭袋 %d/%d。", wep.Name, loaded, rule.AllowedLabel, wep.Stack, a.MagMax))
+			} else {
+				w.pushLog(a.ID, "combat", fmt.Sprintf("为「%s」补充了 %d 支 %s，当前箭袋 %d/%d。", wep.Name, loaded, rule.AllowedLabel, wep.Stack, a.MagMax))
+			}
+		} else {
+			w.pushLog(a.ID, "combat", fmt.Sprintf("为「%s」装填完成：装入 %d 发 %s，当前残弹 %d/%d。", wep.Name, loaded, rule.AllowedLabel, wep.Stack, rule.ReloadCap))
+		}
 	} else {
 		w.syncActorGunStateLocked(a)
 		w.pushLog(a.ID, "combat", fmt.Sprintf("换弹结束，但背包内缺少可用的 %s。", rule.AllowedLabel))

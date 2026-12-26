@@ -26,6 +26,8 @@
 
 ## 二、基础设施与实时战场通道
 
+战局连接的 `welcome.payload.clubs.clubs[]` 和 `GET /api/config/clubs` 共用社团配置。客户端 `ClubInfoSummary.mobility` 读取已有的可选字段 `cooldownSec`（冷却总秒数）、`staminaCost`（启动体力）和 `holdToSustain`（是否需要按住）。战斗栏据此配合自身快照的 `mobilityCd`、`activeCd`、`skillCds` 显示剩余时间。无冷却总时长时仅按剩余秒数提示。自定义键位只存在于浏览器，技能槽位、`input.actionBit` 和服务端技能判定不变。
+
 战局首帧、静态更新与地图检查快照的 `ObstacleView`（`obstacles` 和 `terrainZones`）可带 `points`。顶点为世界坐标 `{x, y}`，单位为米，按屏幕顺时针排列，首尾自动闭合成凸多边形。存在时以该轮廓为准，`x、y、w、h` 保留外接矩形供快速筛选。省略时沿用原矩形判定。一个静态预制体可以拆成多个凸块，首块保留原实例 ID，其余块追加 `#1`、`#2` 等序号。碰撞使用全部块的并集，按预制体统计时需合并同源块。
 
 `terrainZones[].kind = "void"` 表示深坑或墙外无落脚点的区域。与深水共用实体移动阻挡，禁止传送、NPC、掉落和陷阱刷新。它不触发涉水效果，不遮光，也不阻挡射击和爆炸。客户端预测与雷达按同一轮廓处理，环面边缘以最近副本判定。
@@ -41,7 +43,7 @@
 | Method | Path | 鉴权 | DB / 缓存策略 | 前端主调用点 | 用途说明 |
 | :--- | :--- | :--- | :--- | :--- | :--- |
 | `GET` | `/healthz` | 公开 | 0 DB（纯内存） | 运维健康检查 | 返回 `tickRate`、`tick`、`mapSize`、`roomCount` |
-| `GET` | `/ws` | 可选 Token + Query 参数 | Join 时按 `userID` 预载 1 次生涯胜率到 `PlayerRuntime` 内存，战斗过程 0 DB；`WorldSnapshot` 对静态地形（`obstacles`/`bushes`/`terrainZones`/`scenery`，由 `staticIncluded` 标识）与 `maps` 列表（由 `mapsIncluded` 标识）按连接游标差量复用，仅在首帧/切图/地图状态或区内 NPC 数变更时下发；新增 `doors[]`/`nearDoorId`（`DoorView`）与 `devices[]`/`nearDeviceId`（`DeviceView`）承载可开关防爆/铁门/玻璃门与交互地标装置；`ActorView` 新增 `camoStealth`、`attackWindup`、`inWater`（涉水 `×0.60` 移速/`×0.68` 视野与脚下水纹水花物理反馈），新增可选语义字段 `relation`（`self`/`ally`/`friendly`/`neutral`/`hostile`）与 `interactive`，以及 `#22` 战斗对策可视字段 `barrierMask`（`1=B`/`2=b`/`4=h`/`8=broken`）、`barrierHeatPct`（`0..1`）与 `drainAuraMask`（`1=+`/`2=*`/`4=-`）；`buy_item` 指令通过 `BuyItemPayload` 支持可选 `quantity` 批量购买（可堆叠≤99、非堆叠≤20）；新增 `toggle_door`（`{ doorId }`）与 `use_device`（`{ deviceId }`）指令（`[F]` `interact` 亦自动优先响应最近门禁/装置）；新增 `use_deathnote` 指令（`UseDeathNotePayload`：`slot`, `targetName`, `gender`, `avatar`, `deathCause`）承载 `■DeathNote■` 与假笔记跨图/反杀判定 | `net.ts`（`GameArena.vue`） | 30Hz 实时战场双向 WebSocket（移动/攻击/交互门禁/合成/商店/传送/聊天等） |
+| `GET` | `/ws` | 可选 Token + Query 参数 | Join 时按 `userID` 预载 1 次生涯胜率到 `PlayerRuntime` 内存，战斗过程 0 DB；`WorldSnapshot` 对静态地形（`obstacles`/`bushes`/`terrainZones`/`scenery`，由 `staticIncluded` 标识）与 `maps` 列表（由 `mapsIncluded` 标识）按连接游标差量复用，仅在首帧/切图/地图状态或区内 NPC 数变更时下发；新增 `doors[]`/`nearDoorId`（`DoorView`）与 `devices[]`/`nearDeviceId`（`DeviceView`）承载可开关防爆/铁门/玻璃门与交互地标装置；`ActorView` 新增 `camoStealth`、`attackWindup`、`inWater`（涉水 `×0.60` 移速/`×0.68` 视野与脚下水纹水花物理反馈），新增可选语义字段 `relation`（`self`/`ally`/`friendly`/`neutral`/`hostile`）与 `interactive`，以及 `#22` 战斗对策可视字段 `barrierMask`（`1=B`/`2=b`/`4=h`/`8=broken`）、`barrierHeatPct`（`0..1`）与 `drainAuraMask`（`1=+`/`2=*`/`4=-`）；`buy_item` 指令通过 `BuyItemPayload` 支持可选 `quantity` 批量购买（可堆叠≤99、非堆叠≤20）；新增 `toggle_door`（`{ doorId }`）与 `use_device`（`{ deviceId }`）指令（`[F]` `interact` 亦自动优先响应最近门禁/装置）；新增 `use_deathnote` 指令（`UseDeathNotePayload`：`slot`, `targetName`, `gender`, `avatar`, `deathCause`）承载 `■DeathNote■` 与假笔记跨图/反杀判定；`WorldSnapshot.itemPrompt`（`ItemPromptView`）为提示纸条和未来提示道具提供一次性前景弹窗入口，`radarReport` 继续承载生命探测器/广域扫描的详细结果弹窗 | `net.ts`（`GameArena.vue`） | 30Hz 实时战场双向 WebSocket（移动/攻击/交互门禁/合成/商店/传送/聊天等） |
 
 ---
 
@@ -113,6 +115,7 @@
 | `GET` | `/api/config/maps` | **帮手预留（/help/map）** | `getConfigMaps()` | 计划接入 `HelpView.vue`（目前待接通） |
 | `GET` | `/api/config/npcs` | **帮手预留（/help/npc）** | `getConfigNpcs()` | 计划接入 `HelpView.vue`（目前待接通） |
 | `GET` | `/api/config/items` | **帮手预留（/help/items）** | `getConfigItems()` | 计划接入 `HelpView.vue`（目前待接通） |
+| `GET` | `/api/config/item-icons` | **实时渲染/工坊** | `getConfigItemIcons()` | 道具 `1:N` 自定义贴图索引（含 `worldAsset` 俯视件）与射弹精灵清单 |
 | `GET` | `/api/config/combat-math` | **帮手预留（/help/calculator）** | `getConfigCombatMath()` | 计划接入 `HelpView.vue`（目前待接通） |
 | `GET` | `/api/config/summary` | **运维诊断只读** | 暂无前端调用 | 数据集条目规模核查（与 `config/catalog` 健康检查同源） |
 | `GET` | `/api/config/audio` | **扩展预留** | 暂无前端调用 | 服务端 `audio.json` 外部索引 |
@@ -141,7 +144,8 @@
 | `POST` | `/api/admin/messages/send` | `AdminUsersMailView.vue` | 以系统名义发送私信、全服群发广播及奖励附件 |
 | `POST` | `/api/admin/rewards/settle` | `AdminUsersMailView.vue` | 手动颁发头衔或结算成就进度 |
 | `GET` | `/api/admin/catalog/health` | `AdminOpsView.vue` | 物品目录完整性与失效引用体检 |
-| `GET` | `/api/admin/catalog/items` | `AdminOpsView.vue`、`Dev*Editor` | 条件分页查询全量物品模板 |
+| `GET` | `/api/admin/catalog/items` | `AdminOpsView.vue`、`DevItemEditor`、`DevItemCodexTable` | 完整分页（≤500）与多维筛选（分域/细类/武器子类/贴图状态/NPC/系列）查询物品图鉴，附 `codex` 与 `summary` 进度统计 |
+| `GET` | `/api/admin/catalog/projectiles` | `DevItemCodexTable` | 查询已注册射弹贴图及 `weapons.json` 全量灵系 `barrage.shape` A/B/C 分级汇总 |
 | `POST` | `/api/admin/catalog/validate` / `/reload` | `AdminOpsView.vue` | 校验或热重载 `server/data`（会递增静态配置 `ETag` 版本） |
 | `GET` | `/api/admin/db/tables` / `/{table}` | `AdminDbExplorerView.vue` | 白名单数据表结构与分页浏览（`password_hash` 强制脱敏） |
 | `POST` | `/api/admin/db/query` | `AdminDbExplorerView.vue` | 受限只读 SQL 诊断（`mode=ro`、`2s` 超时、200 行上限、`password_hash` 脱敏） |
@@ -177,6 +181,12 @@
 ---
 
 ## 九、变更登记（协作用）
+
+- **2026-12-25（Neo 战斗界面与拾取）**
+  - `WorldSnapshot.self` 新增可选 `gender`（`m`、`f`）和 `entryNo`（本次入场播报的编号，正整数）。两项仅随本人快照下发，重连沿用，不用作角色 ID。旧快照缺失时隐藏编号。`enemyVisionM` 与圆形索敌判定统一，包含天气、涉水地形和被动效果，`sectorBonusM` 仍单列。
+  - `pickup_item`、`loot_chest`、`loot_corpse` 使用 [LootPayload](../server/internal/protocol/loot.go)，前端对应 [types.ts](../client/src/game/types.ts)。分别传 `itemId`、`chestId + itemIdx`、`corpseId + itemIdx`。物品索引从 0 起，遗体的 `-1` 代表取钱。`targetSlot` 为 0 时自动合并或选空格，1 和 8 分别为主副手，2～7 为指定背包格。
+  - 可选的 `source`（容器或遗体物品）和 `destination`（指定背包格原物）传 `{name, kind, effect, stack, templateId?, enhanceLv?, flags?}`。服务器在转移物品的同一把锁内核验。地面物品只按场景 ID 定位，拒绝带 `source` 的请求。`requireEmpty` 要求目标格仍为空，`requireMerge` 要求仍能安全合并，防止属性差异造成未经确认的替换。旧客户端可省略这些条件。满包自动拾取失败时物品保留原处，指定格替换时旧物回箱或落在脚边。
+  - 移除上行 `heal_ailment` 及扣除 200 体力的执行路径。`heal_injury` 每次消耗 50 体力处理一处部位伤。物品配置的同名药物行为仍由 `use_slot` 触发。
 
 - **2026-12-24（固定出生点与场景交互）**
   - 地图模板可在 `npcSpawnPoints` 中按 `npcSpawns` 的类型号配置有序的 `{x, y, name?}` 站位。数量不超过该类出生数。指定名称时须唯一匹配该类 NPC，未配站位的名额保留原有随机规则。该配置仅供地图编辑和模拟使用。

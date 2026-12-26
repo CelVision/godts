@@ -219,6 +219,14 @@ func (w *SimWorld) buildInvestigationReportLocked(viewer *Actor, isDeath bool, e
 			rep.WeatherName = p.FinalWeatherName
 		}
 		if isDeath {
+			if p.Escaped {
+				rep.Kind = "escape"
+				rep.StateCode = 0
+				rep.Headline = "独自逃脱 · 【E.S.C.A.P.E】"
+				rep.Narrative = "万事俱备，只欠逃离！你已孤身一人成功脱离虚拟幻境。"
+				rep.Comments = nil
+				return rep
+			}
 			code := p.DeathStateCode
 			if code < 10 {
 				code = 10
@@ -259,6 +267,62 @@ func (w *SimWorld) buildInvestigationReportLocked(viewer *Actor, isDeath bool, e
 	rep.Narrative = w.Match.EndingReason
 	rep.CanEditManifesto = w.isActorWinnerLocked(viewer) && viewer.Player != nil && viewer.Player.UserID > 0
 	return rep
+}
+
+// FindHumanActorByUserID returns the live/recorded human actor bound to userID in this match round.
+func (w *SimWorld) FindHumanActorByUserID(userID int64) (uint64, bool) {
+	if w == nil || userID <= 0 {
+		return 0, false
+	}
+	w.mu.Lock()
+	defer w.mu.Unlock()
+	for id, a := range w.actors {
+		if a != nil && !a.IsBot && a.Player != nil && a.Player.UserID == userID {
+			return id, true
+		}
+	}
+	return 0, false
+}
+
+// BuildPlayerReportFor returns the archival investigation report for an eliminated, escaped, or ended actor.
+func (w *SimWorld) BuildPlayerReportFor(actorID uint64) (*PlayerRoomReport, bool) {
+	if w == nil || actorID == 0 {
+		return nil, false
+	}
+	w.mu.Lock()
+	defer w.mu.Unlock()
+	a, ok := w.actors[actorID]
+	if !ok || a == nil || a.IsBot || a.Player == nil {
+		return nil, false
+	}
+	status := JudgeRoomParticipation(true, a.Alive, a.Player.Eliminated, a.Player.Escaped, w.Match.IsEnded())
+	if status == ParticipationNone || status == ParticipationAlive {
+		return nil, false
+	}
+	out := &PlayerRoomReport{
+		Status: status,
+	}
+	switch {
+	case w.Match.IsEnded():
+		endView := w.buildEndingViewForLocked(a)
+		out.Ending = endView
+		if endView != nil && endView.Report != nil {
+			out.Report = endView.Report
+		} else {
+			out.Report = w.buildInvestigationReportLocked(a, false, w.Match.EndingType)
+		}
+	case a.Player.Escaped:
+		out.Report = w.buildInvestigationReportLocked(a, true, "")
+	default:
+		deathView := w.buildDeathViewForLocked(a)
+		out.Death = deathView
+		if deathView != nil && deathView.Report != nil {
+			out.Report = deathView.Report
+		} else {
+			out.Report = w.buildInvestigationReportLocked(a, true, "")
+		}
+	}
+	return out, out.Report != nil
 }
 
 // Helper kept exported internally for tests verifying legacy death lookup.

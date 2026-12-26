@@ -142,6 +142,7 @@ func (s *Server) Routes() http.Handler {
 	mux.HandleFunc("/api/config/maps", s.handleConfigMaps)
 	mux.HandleFunc("/api/config/npcs", s.handleConfigNpcs)
 	mux.HandleFunc("/api/config/items", s.handleConfigItems)
+	mux.HandleFunc("/api/config/item-icons", s.handleConfigItemIcons)
 	mux.HandleFunc("/api/config/combat-math", s.handleConfigCombatMath)
 	mux.HandleFunc("/api/rank", s.handleRank)
 	mux.HandleFunc("/api/messages", s.handleMessagesList)
@@ -166,6 +167,7 @@ func (s *Server) Routes() http.Handler {
 	mux.HandleFunc("/api/rooms", s.handleRooms)
 	mux.HandleFunc("/api/rooms/", s.handleRoomAction)
 	mux.HandleFunc("/api/session/status", s.handleSessionStatus)
+	mux.HandleFunc("/api/session/my-rooms", s.handleMyRoomSessions)
 	mux.HandleFunc("/api/session/leave", s.handleSessionLeave)
 
 	mux.HandleFunc("/ws", s.handleWS)
@@ -540,6 +542,11 @@ func (s *Server) handleRoomAction(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 
+	if action == "my-report" {
+		s.handleRoomMyReport(w, r, roomID)
+		return
+	}
+
 	if action == "close" {
 		if r.Method != http.MethodPost {
 			writeError(w, http.StatusMethodNotAllowed, "method not allowed")
@@ -584,16 +591,6 @@ func (s *Server) handleRoomAction(w http.ResponseWriter, r *http.Request) {
 		writeError(w, http.StatusNotFound, "房间不存在")
 		return
 	}
-	if okOpen, reason := room.CanAcceptNewEntry(); !okOpen {
-		summary := room.Summary()
-		writeJSON(w, http.StatusConflict, protocol.EntryClosedResponse[engine.RoomSummary]{
-			Error:       reason,
-			EntryClosed: true,
-			Room:        &summary,
-		})
-		return
-	}
-
 	var userID int64
 	if s.Auth != nil {
 		if user, err := s.Auth.ExtractUser(r); err == nil && user != nil {
@@ -601,18 +598,39 @@ func (s *Server) handleRoomAction(w http.ResponseWriter, r *http.Request) {
 		}
 	}
 	var req struct {
-		TicketID string  `json:"ticketId"`
-		Gender   string  `json:"gender"`
-		Motto    *string `json:"motto"`
-		KillMsg  *string `json:"killMsg"`
-		LastWord *string `json:"lastWord"`
+		TicketID     string  `json:"ticketId"`
+		SessionToken string  `json:"sessionToken"`
+		Gender       string  `json:"gender"`
+		Motto        *string `json:"motto"`
+		KillMsg      *string `json:"killMsg"`
+		LastWord     *string `json:"lastWord"`
 	}
 	if r.Method == http.MethodPost {
 		_ = json.NewDecoder(r.Body).Decode(&req)
 	} else {
 		q := r.URL.Query()
 		req.TicketID = strings.TrimSpace(q.Get("ticketId"))
+		req.SessionToken = strings.TrimSpace(q.Get("sessionToken"))
 		req.Gender = strings.TrimSpace(q.Get("gender"))
+	}
+	st := room.ResolveSession(userID, strings.TrimSpace(req.SessionToken))
+	open, openReason := room.CanAcceptNewEntry()
+	if allowed, code, reason := engine.JudgeAllowNewEntry(room.Mode, st.Status, open); !allowed {
+		if code == "entry_closed" && openReason != "" {
+			reason = openReason
+		}
+		summary := room.Summary()
+		writeJSON(w, http.StatusConflict, protocol.EntryClosedResponse[engine.RoomSummary]{
+			Error:         reason,
+			EntryClosed:   true,
+			Code:          code,
+			Status:        string(st.Status),
+			SessionToken:  st.SessionToken,
+			CanRejoin:     st.CanRejoin,
+			CanViewReport: st.CanViewReport,
+			Room:          &summary,
+		})
+		return
 	}
 	preview := room.PrepareEntry(userID, strings.TrimSpace(req.TicketID), strings.TrimSpace(req.Gender))
 	if req.Motto != nil || req.KillMsg != nil || req.LastWord != nil {
@@ -623,28 +641,105 @@ func (s *Server) handleRoomAction(w http.ResponseWriter, r *http.Request) {
 	writeJSON(w, http.StatusOK, preview)
 }
 
+func (s *Server) handleRoomMyReport(w http.ResponseWriter, r *http.Request, roomID string) {
+	if r.Method != http.MethodGet {
+		writeError(w, http.StatusMethodNotAllowed, "method not allowed")
+		return
+	}
+	room, ok := s.Rooms.GetRoom(roomID)
+	if !ok || room == nil {
+		writeError(w, http.StatusNotFound, "房间不存在")
+		return
+	}
+	var userID int64
+	if s.Auth != nil {
+		if user, err := s.Auth.ExtractUser(r); err == nil && user != nil {
+			userID = user.ID
+		}
+	}
+	sessionToken := strings.TrimSpace(r.URL.Query().Get("sessionToken"))
+	rep, found := room.BuildPlayerReport(userID, sessionToken)
+	if !found || rep == nil {
+		writeError(w, http.StatusNotFound, "暂未找到可查阅的本局调查报告")
+		return
+	}
+	writeJSON(w, http.StatusOK, rep)
+}
+
+func parseRoomTokensQuery(raw string) map[string]string {
+	raw = strings.TrimSpace(raw)
+	if raw == "" {
+		return nil
+	}
+	out := make(map[string]string)
+	for _, pair := range strings.Split(raw, ",") {
+		pair = strings.TrimSpace(pair)
+		idx := strings.IndexByte(pair, ':')
+		if idx <= 0 || idx >= len(pair)-1 {
+			continue
+		}
+		rid := strings.TrimSpace(pair[:idx])
+		tok := strings.TrimSpace(pair[idx+1:])
+		if rid != "" && tok != "" {
+			out[rid] = tok
+		}
+	}
+	return out
+}
+
+func (s *Server) handleMyRoomSessions(w http.ResponseWriter, r *http.Request) {
+	if r.Method != http.MethodGet {
+		writeError(w, http.StatusMethodNotAllowed, "method not allowed")
+		return
+	}
+	if s.Rooms == nil {
+		writeJSON(w, http.StatusOK, protocol.MyRoomSessionsResponse[engine.SessionStatusInfo]{
+			Sessions: []engine.SessionStatusInfo{},
+		})
+		return
+	}
+	var userID int64
+	if s.Auth != nil {
+		if user, err := s.Auth.ExtractUser(r); err == nil && user != nil {
+			userID = user.ID
+		}
+	}
+	roomTokens := parseRoomTokensQuery(r.URL.Query().Get("roomTokens"))
+	sessions, primary := s.Rooms.ListUserRoomSessions(userID, roomTokens)
+	writeJSON(w, http.StatusOK, protocol.MyRoomSessionsResponse[engine.SessionStatusInfo]{
+		Sessions: sessions,
+		Primary:  primary,
+	})
+}
+
 func (s *Server) handleSessionStatus(w http.ResponseWriter, r *http.Request) {
 	if r.Method != http.MethodGet {
 		writeError(w, http.StatusMethodNotAllowed, "method not allowed")
 		return
 	}
 	if s.Rooms == nil {
-		writeJSON(w, http.StatusOK, engine.SessionStatusInfo{Active: false})
+		writeJSON(w, http.StatusOK, engine.SessionStatusInfo{Active: false, Status: engine.ParticipationNone})
 		return
+	}
+	var userID int64
+	if s.Auth != nil {
+		if user, err := s.Auth.ExtractUser(r); err == nil && user != nil {
+			userID = user.ID
+		}
 	}
 	q := r.URL.Query()
 	roomID := strings.TrimSpace(q.Get("roomId"))
 	sessionToken := strings.TrimSpace(q.Get("sessionToken"))
-	if roomID == "" || sessionToken == "" {
-		writeJSON(w, http.StatusOK, engine.SessionStatusInfo{Active: false})
+	if roomID == "" || (userID <= 0 && sessionToken == "") {
+		writeJSON(w, http.StatusOK, engine.SessionStatusInfo{Active: false, Status: engine.ParticipationNone})
 		return
 	}
 	room, ok := s.Rooms.GetRoom(roomID)
 	if !ok || room == nil {
-		writeJSON(w, http.StatusOK, engine.SessionStatusInfo{Active: false})
+		writeJSON(w, http.StatusOK, engine.SessionStatusInfo{Active: false, Status: engine.ParticipationNone})
 		return
 	}
-	writeJSON(w, http.StatusOK, room.SessionStatus(sessionToken))
+	writeJSON(w, http.StatusOK, room.ResolveSession(userID, sessionToken))
 }
 
 func (s *Server) handleSessionLeave(w http.ResponseWriter, r *http.Request) {
@@ -664,9 +759,20 @@ func (s *Server) handleSessionLeave(w http.ResponseWriter, r *http.Request) {
 		writeJSON(w, http.StatusOK, protocol.LeftResponse{Left: false})
 		return
 	}
+	var userID int64
+	if s.Auth != nil {
+		if user, err := s.Auth.ExtractUser(r); err == nil && user != nil {
+			userID = user.ID
+		}
+	}
 	room, ok := s.Rooms.GetRoom(strings.TrimSpace(req.RoomID))
 	if !ok || room == nil {
 		writeJSON(w, http.StatusOK, protocol.LeftResponse{Left: false})
+		return
+	}
+	if room.Mode != "demo" {
+		detached := room.DetachToLobbyByToken(userID, strings.TrimSpace(req.SessionToken))
+		writeJSON(w, http.StatusOK, protocol.LeftResponse{Left: false, Detached: detached})
 		return
 	}
 	left := room.LeaveByToken(strings.TrimSpace(req.SessionToken))

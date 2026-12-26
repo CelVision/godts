@@ -17,5 +17,8 @@ export default defineConfig({
     outDir: 'dist',
     emptyOutDir: true,
     sourcemap: false,
+    rollupOptions: {
+      input: { index: 'index.html', 'ui-preview': 'ui-preview.html' },
+    },
   },
 });

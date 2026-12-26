@@ -10,7 +10,7 @@ func normalizeCompoundSubKey(ch byte) (string, bool) {
 	case 'P', 'K', 'C', 'G', 'J', 'D', 'F':
 		return "W" + string(ch), true
 	case 'B':
-		return "WC", true
+		return "WB", true
 	default:
 		return "", false
 	}

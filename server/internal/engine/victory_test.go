@@ -36,14 +36,14 @@ func TestSurvivalEndingRequiresTwoPeakPlayersAndRestrictStage(t *testing.T) {
 	var events []GameEvent
 	w.SetEventSink(func(ev GameEvent) { events = append(events, ev) })
 
-	// Single player enters: even advancing to Stage 1 should NOT auto-win end2 (PeakPlayers < 2).
+	// Single player enters: Stage 1 is still active (entry open) -> must NOT end.
 	p1 := w.AddPlayerWithUser(101, "SoloRunner", "f_0.gif", 0)
 	w.AdminAdvanceRestriction()
 	if ms := w.MatchSnapshot(); ms.IsEnded() {
-		t.Fatalf("single player should not trigger survival ending at Stage 1, got %+v", ms)
+		t.Fatalf("active Stage 1 should not trigger survival ending, got %+v", ms)
 	}
 
-	// Second player enters (PeakPlayers reaches 2), then dies -> sole survivor wins end2 with 5-act story.
+	// Second player enters and dies during active Stage 1 -> still entry open, wait for Stage 2 combo.
 	p2 := w.AddPlayerWithUser(102, "SecondPlayer", "m_0.gif", 0)
 	w.mu.Lock()
 	a2 := w.actors[p2]
@@ -53,6 +53,12 @@ func TestSurvivalEndingRequiresTwoPeakPlayersAndRestrictStage(t *testing.T) {
 	w.recountPlayersLocked()
 	w.checkSurvivalEndingLocked()
 	w.mu.Unlock()
+	if ms := w.MatchSnapshot(); ms.IsEnded() {
+		t.Fatalf("active Stage 1 with 1 survivor must wait until stop_entry/combo, got %+v", ms)
+	}
+
+	// Advance to Stage 2 (combo) -> sole survivor immediately wins end2 with 5-act story.
+	w.AdminAdvanceRestriction()
 
 	ms := w.MatchSnapshot()
 	if !ms.IsEnded() || ms.EndingType != "end2_last_survivor" || ms.WinMode != 2 {
@@ -90,7 +96,8 @@ func TestSurvivalAllDeadAndSameTickIdempotency(t *testing.T) {
 
 	p1 := w.AddPlayerWithUser(201, "Alice", "f_0.gif", 0)
 	p2 := w.AddPlayerWithUser(202, "Bob", "m_0.gif", 0)
-	w.AdminAdvanceRestriction()
+	w.AdminAdvanceRestriction() // Stage 1 (active)
+	w.AdminAdvanceRestriction() // Stage 2 (combo)
 
 	w.mu.Lock()
 	for _, id := range []uint64{p1, p2} {
@@ -178,12 +185,13 @@ func TestStrangeButtonOutcomes(t *testing.T) {
 		}
 	}
 
-	// 2. Self-destruct bucket (8..10) -> kills detonator and triggers end2 for survivor after Stage 1
+	// 2. Self-destruct bucket (8..10) -> kills detonator and triggers end2 for survivor in Stage 2 combo
 	{
 		w := NewSimWorldWithMode(gd, 9105, "quick")
 		p1 := w.AddPlayerWithUser(403, "Unlucky", "f_0.gif", 0)
 		_ = w.AddPlayerWithUser(404, "LuckySurvivor", "m_0.gif", 0)
-		w.AdminAdvanceRestriction()
+		w.AdminAdvanceRestriction() // Stage 1 (active)
+		w.AdminAdvanceRestriction() // Stage 2 (combo)
 		w.mu.Lock()
 		slot := putBagItemForTest(w.actors[p1], gd, "奇怪的按钮", "Z")
 		w.rng = rand.New(rand.NewSource(findSeedForBucket(8, 10)))
@@ -230,13 +238,18 @@ func TestDuelCardEvacuatesNPCsAndHaltsSpawns(t *testing.T) {
 	slot := putBagItemForTest(w.actors[p1], gd, "杏仁豆腐的ID卡", "Z")
 	w.mu.Unlock()
 
-	// Should reject before Stage 1
+	// Should reject before StopEntry/Combo (Stage 0 and Stage 1 in quick mode)
 	w.UseBagSlot(p1, slot)
 	if ms := w.MatchSnapshot(); ms.Phase == MatchPhaseDuel {
-		t.Fatalf("duel mode should require Stage >= 1 in quick mode")
+		t.Fatalf("duel mode should require Stage >= 2 in quick mode")
+	}
+	w.AdminAdvanceRestriction() // Stage 1 (still active)
+	w.UseBagSlot(p1, slot)
+	if ms := w.MatchSnapshot(); ms.Phase == MatchPhaseDuel {
+		t.Fatalf("duel mode should reject Stage 1 active phase in quick mode")
 	}
 
-	// Advance to Stage 1 and activate
+	// Advance to Stage 2 (combo) and activate
 	w.AdminAdvanceRestriction()
 	w.UseBagSlot(p1, slot)
 

@@ -1,327 +1,121 @@
 <template>
-  <section
-    data-drop-zone="ground"
-    class="flex-1 min-h-0 flex flex-col overflow-hidden bg-[#070a0f] transition-colors"
-    :class="isBagDroppingHere ? 'ring-1 ring-inset ring-amber-400/75 bg-amber-950/15' : ''"
-  >
-    <div class="neo-dock-hdr px-2 flex items-center justify-between shrink-0">
-      <div class="flex items-center gap-1.5">
-        <span :class="totalCount > 0 ? 'text-slate-200' : 'text-slate-500'">附近掉落</span>
-        <span
-          v-if="totalCount > 0"
-          class="px-1 py-0 text-[10px] font-mono neo-tabular rounded-xs bg-amber-400/90 text-black font-bold"
-        >{{ totalCount }}</span>
-      </div>
-      <span v-if="isBagDroppingHere" class="text-[10px] text-amber-300 font-semibold">松手丢弃到地面</span>
-    </div>
-
-    <div class="flex-1 min-h-0 overflow-y-auto p-1.5 space-y-1 text-xs">
-      <!-- Unopened Chests -->
-      <button
-        v-for="nc in unopenedChests"
-        :key="'nuc-' + nc.chest.id"
-        type="button"
-        :disabled="nc.chest.dormant || nc.chest.id !== targetId"
-        :title="chestDetails(nc.chest)"
-        class="w-full px-2 py-1 border flex items-center justify-between gap-1.5 rounded-xs"
-        :class="nc.chest.dormant || nc.chest.id !== targetId
-          ? 'border-slate-500/55 bg-slate-900/70 text-slate-400 cursor-not-allowed'
-          : 'border-amber-400/65 bg-[#1b1408] hover:border-yellow-300 text-amber-100 cursor-pointer'"
-        @click="!nc.chest.dormant && $emit('cmd', $event, 'interact')"
-      >
-        <span class="truncate text-[10px]">
-          {{ nc.chest.dormant || nc.chest.id === targetId ? chestPrompt(nc.chest) : '未打开' }}
-        </span>
-        <span v-if="nc.dist != null" class="text-[10px] font-mono neo-tabular shrink-0">{{ nc.dist.toFixed(1) }}m</span>
+  <div v-if="!listing && pending" data-ui-panel="true" class="field-tray" :style="trayStyle">
+    <FieldExchange />
+  </div>
+  <section v-else-if="listing || total || dropping" data-drop-zone="ground" data-ui-panel="true"
+    class="field-nearby" :class="{ listing, 'is-dropping': dropping }"
+    :style="listing ? undefined : trayStyle" aria-label="附近物资" @wheel="wheel">
+    <header class="kit-heading">
+      <template v-if="listing"><FieldIcon name="aim" /><h3>附近物资</h3><i></i><span>{{ total }} 件</span></template>
+      <template v-else>
+        <button type="button" @click="compact = !compact" :aria-expanded="!compact">
+          <FieldIcon name="cube" :size="16" />附近物资 <span>{{ total }}</span>
+          <FieldIcon :name="compact ? 'down' : 'lift'" :size="14" />
+        </button>
+        <button v-if="rows.length || interactFirst" type="button" @click="interact()"><kbd>{{ fieldKeys.F }}</kbd> {{ interactFirst ? '交互' : plan }}</button>
+      </template>
+    </header>
+    <div ref="list" class="field-loot-scroll" :style="{ '--rows': tray.rows }">
+      <button v-for="nc in visible.chests" :key="'ch-' + nc.chest.id" type="button" class="field-chest"
+        :class="{ current: !listing && nc.chest.id === chests[chestIndex]?.chest.id }"
+        :disabled="nc.chest.dormant || nc.chest.id !== chestTargetId(snap)" :title="chestDetails(nc.chest)"
+        @click="emit('cmd', $event, 'interact')">
+        <FieldIcon name="cube" /><span class="truncate">{{ nc.chest.label || '容器' }}</span>
+        <small>{{ nc.chest.dormant || nc.chest.id === chestTargetId(snap) ? chestPrompt(nc.chest) : '未打开' }}</small>
+        <span v-if="nc.dist != null">{{ nc.dist.toFixed(1) }}m</span>
       </button>
-
-      <!-- Opened Chest Items (click to loot or drag anywhere into [1~7]) -->
-      <div
-        v-for="ci in openedChestItems"
-        :key="'noc-' + ci.chestId + '-' + ci.item.slot"
-        class="neo-item-bar-row border flex items-stretch rounded-xs h-[26px]"
-        :style="itemRowStyle(ci.item.kind)"
-        :title="itemTooltip('[箱]', ci.item.name, ci.item.kind, ci.item.effect, ci.item.stack, ci.item.maxStack)"
-        @pointerdown="onChestRowPointerDown($event, ci.chestId, ci.item)"
-      >
-        <div
-          class="absolute inset-y-0 left-0 pointer-events-none transition-[width] duration-150"
-          :style="itemFillStyle(ci.item.kind, ci.item.stack, ci.item.maxStack)"
-        ></div>
-        <div
-          class="relative z-10 w-5 flex items-center justify-center border-r border-black/35 bg-black/30 text-cyan-300 cursor-grab active:cursor-grabbing select-none shrink-0 text-[10px]"
-          title="拖到上方 [1~7] 包裹槽位"
-          @pointerdown="onChestDrag($event, ci.chestId, ci.item)"
-        >⋮⋮</div>
-        <div class="relative z-10 flex-1 min-w-0 px-1.5 flex items-center justify-between gap-1 cursor-pointer">
-          <div class="flex items-center gap-1 min-w-0">
-            <img
-              :src="itemIconUrl(ci.item)"
-              alt=""
-              draggable="false"
-              class="w-[15px] h-[15px] object-contain shrink-0 drop-shadow-[0_1px_2px_rgba(0,0,0,0.9)] pointer-events-none"
-            />
-            <span class="truncate text-[11.5px] text-slate-100"><b class="text-cyan-300/90">[箱]</b> {{ ci.item.name }}</span>
-          </div>
-          <span class="text-[10px] font-mono neo-tabular text-slate-200/90 shrink-0">
-            {{ ci.item.effect }}/{{ formatDurability(ci.item.stack, ci.item.kind) }}
-          </span>
-        </div>
-      </div>
-
-      <!-- Ground Items (click to pickup or drag anywhere into [1~7]) -->
-      <div
-        v-for="ng in groundItems"
-        :key="'ngi-' + ng.item.id"
-        class="neo-item-bar-row border flex items-stretch rounded-xs h-[26px]"
-        :style="itemRowStyle(ng.item.kind)"
-        :title="itemTooltip('[地]', ng.item.name, ng.item.kind, ng.item.effect, ng.item.stack, ng.item.maxStack)"
-        @pointerdown="onGroundRowPointerDown($event, ng.item)"
-      >
-        <div
-          class="absolute inset-y-0 left-0 pointer-events-none transition-[width] duration-150"
-          :style="itemFillStyle(ng.item.kind, ng.item.stack, ng.item.maxStack)"
-        ></div>
-        <div
-          class="relative z-10 w-5 flex items-center justify-center border-r border-black/35 bg-black/30 text-amber-300 cursor-grab active:cursor-grabbing select-none shrink-0 text-[10px]"
-          title="拖到上方 [1~7] 包裹槽位"
-          @pointerdown="onGroundDrag($event, ng.item)"
-        >⋮⋮</div>
-        <div class="relative z-10 flex-1 min-w-0 px-1.5 flex items-center justify-between gap-1 cursor-pointer">
-          <div class="flex items-center gap-1 min-w-0">
-            <img
-              :src="itemIconUrl(ng.item)"
-              alt=""
-              draggable="false"
-              class="w-[15px] h-[15px] object-contain shrink-0 drop-shadow-[0_1px_2px_rgba(0,0,0,0.9)] pointer-events-none"
-            />
-            <span class="truncate text-[11.5px] text-slate-100"><b class="text-amber-300/90">[地]</b> {{ ng.item.name }}</span>
-          </div>
-          <span class="text-[10px] font-mono neo-tabular text-slate-200/90 shrink-0">
-            {{ ng.item.effect }}/{{ formatDurability(ng.item.stack, ng.item.kind) }}
-          </span>
-        </div>
-      </div>
-
-      <!-- Corpses -->
-      <div
-        v-for="nc in nearbyCorpses"
-        :key="'ncp-' + nc.corpse.id"
-        class="border border-rose-500/45 bg-[#130a0f] rounded-xs p-1 space-y-1"
-      >
-        <div class="flex items-center justify-between gap-1 text-[10.5px] px-0.5">
-          <span class="font-bold text-rose-300 truncate">[尸] {{ nc.corpse.name }}</span>
-          <div class="flex items-center gap-1 shrink-0">
-            <span class="font-mono text-[9.5px] text-slate-500">{{ nc.corpse.ttl.toFixed(0) }}s</span>
-            <button
-              v-if="nc.corpse.money > 0"
-              type="button"
-              class="px-1.5 py-0 rounded-xs border border-amber-500/55 bg-amber-950/60 text-amber-200 hover:border-amber-300 cursor-pointer text-[10px] font-mono"
-              @click="$emit('cmd', $event, 'loot_corpse', { corpseId: nc.corpse.id, itemIdx: -1, targetSlot: 0 })"
-            >￥{{ nc.corpse.money }}</button>
-          </div>
-        </div>
-        <div
-          v-for="ci in nc.corpse.items"
-          :key="'nci-' + nc.corpse.id + '-' + ci.slot"
-          class="neo-item-bar-row border flex items-stretch rounded-xs h-[25px]"
-          :style="itemRowStyle(ci.kind)"
-          :title="itemTooltip('[尸]', ci.name, ci.kind, ci.effect, ci.stack, ci.maxStack)"
-          @pointerdown="onCorpseRowPointerDown($event, nc.corpse.id, ci)"
-        >
-          <div
-            class="absolute inset-y-0 left-0 pointer-events-none transition-[width] duration-150"
-            :style="itemFillStyle(ci.kind, ci.stack, ci.maxStack)"
-          ></div>
-          <div
-            class="relative z-10 w-5 flex items-center justify-center border-r border-black/35 bg-black/30 text-amber-300 cursor-grab active:cursor-grabbing select-none shrink-0 text-[10px]"
-            title="摸取并拖到包裹槽位"
-            @pointerdown="onCorpseDrag($event, nc.corpse.id, ci)"
-          >⋮⋮</div>
-          <div class="relative z-10 flex-1 min-w-0 px-1.5 flex items-center justify-between gap-1 cursor-pointer">
-            <div class="flex items-center gap-1 min-w-0">
-              <img
-                :src="itemIconUrl(ci)"
-                alt=""
-                draggable="false"
-                class="w-[15px] h-[15px] object-contain shrink-0 drop-shadow-[0_1px_2px_rgba(0,0,0,0.9)] pointer-events-none"
-              />
-              <span class="truncate text-[11px] text-slate-100">{{ ci.name }}</span>
-            </div>
-            <span class="text-[10px] font-mono neo-tabular text-slate-200/90 shrink-0">
-              {{ ci.effect }}/{{ formatDurability(ci.stack, ci.kind) }}
-            </span>
-          </div>
-        </div>
-      </div>
-
-      <!-- Ultra-quiet empty state (recedes visually during combat, lights up when dragging bag items to drop) -->
-      <div
-        v-if="totalCount === 0"
-        class="h-full min-h-[40px] flex items-center justify-center text-center px-2 text-[10.5px] transition-colors"
-        :class="isBagDroppingHere ? 'text-amber-300 font-semibold' : 'text-slate-700'"
-      >
-        {{ isBagDroppingHere ? '松手丢弃至脚边地面' : '靠近掉落可拖入包裹 · 包裹可拖出丢弃' }}
-      </div>
+      <NeoLootRow v-for="row in visible.rows" :key="row.key" :equipment="snap.self.equipment" :row="row"
+        :selected="(listing || chestIndex < 0) && row.key === selected?.key" :plan="plan" :listing="listing" @pointerdown="start($event, row)"
+        @pointerenter="listing && !pending && !dragState.active && choose(row)" @focus="listing && !pending && choose(row)"
+        @keydown.enter.stop.prevent="!pending && take(row)" />
+      <div v-if="!total" class="field-empty"><FieldIcon v-if="listing" name="aim" :size="28" />{{ dropping ? '松手丢弃至脚边地面' : '附近没有物资' }}</div>
     </div>
+    <footer v-if="listing && visible.pages > 1" aria-label="附近物资分页">
+      <button :disabled="visible.page === 0" aria-label="上一页附近物资" @click="turn(-1)"><FieldIcon name="arrow" class="rotate-180" /></button>
+      {{ visible.page + 1 }} / {{ visible.pages }} · 每页 12 件
+      <button :disabled="visible.page + 1 === visible.pages" aria-label="下一页附近物资" @click="turn(1)"><FieldIcon name="arrow" /></button>
+    </footer>
+    <footer v-if="!listing && total > tray.rows">
+      <button aria-label="上一件" @click="step(-1)"><FieldIcon name="lift" :size="15" /></button>
+      {{ visibleIndex + 1 }} / {{ total }} {{ chests.length ? '滚轮浏览' : '滚轮选择' }}
+      <button aria-label="下一件" @click="step(1)"><FieldIcon name="down" :size="15" /></button>
+    </footer>
+    <div v-if="dropping" class="drop-hint">松手丢弃到脚边</div>
   </section>
 </template>
 
 <script setup lang="ts">
-import { computed, type CSSProperties } from 'vue';
-import { itemIconUrl } from '../../game/assets';
-import {
-  dragState,
-  startDragImmediate,
-  startDragWithThreshold,
-  torusDist,
-  type DragSource,
-  type DropTarget,
-} from '../../game/dragDrop';
-import { computeDurabilityRatio, formatDurability, itemCategoryTheme, itemKindLabel } from '../../game/itemMeta';
-import { chestDetails, chestPrompt, chestTargetId, nearbyChestItems, nearbyChests } from '../../game/nearbyChests';
-import type { BagItemView, CorpseView, GroundItemView, WorldSnapshot } from '../../game/types';
+import { computed, ref, watch } from 'vue';
+import { dragState, startDragWithThreshold, type DragCommitHandler } from '../../game/dragDrop';
+import { chestDetails, chestPrompt, chestTargetId } from '../../game/nearbyChests';
+import { useFieldLoot, pickupPlan, lootPage, type LootRow } from '../../game/fieldLoot';
+import { fieldKeys } from '../../game/fieldKeys';
+import { useFieldLayout, boxStyle, nearbyPosition } from '../../game/fieldLayout';
+import type { WorldSnapshot } from '../../game/types';
+import NeoLootRow from './NeoLootRow.vue';
+import FieldIcon from './FieldIcon.vue';
+import FieldExchange from './FieldExchange.vue';
 
-const props = defineProps<{
-  snap: WorldSnapshot;
-  onDragCommit: (src: DragSource, target: DropTarget) => void;
-}>();
-
-const emit = defineEmits<{
-  (e: 'cmd', ev: Event, type: string, payload?: unknown): void;
-}>();
-
-const isBagDroppingHere = computed(() =>
-  dragState.active &&
-  (dragState.source?.sourceKind === 'bag' || dragState.source?.sourceKind === 'weapon') &&
-  dragState.target.kind === 'map',
-);
-
-const targetId = computed(() => chestTargetId(props.snap));
-const unopenedChests = computed(() => nearbyChests(props.snap, false));
-const openedChestItems = computed(() => nearbyChestItems(props.snap));
-
-const groundItems = computed<Array<{ item: GroundItemView; dist: number }>>(() => {
-  const sx = props.snap.self.x;
-  const sy = props.snap.self.y;
-  const out: Array<{ item: GroundItemView; dist: number }> = [];
-  for (const gi of props.snap.items ?? []) {
-    const d = torusDist(sx, sy, gi.x, gi.y);
-    if (d <= 2.55) out.push({ item: gi, dist: d });
-  }
-  out.sort((a, b) => a.dist - b.dist || a.item.id - b.item.id);
-  return out;
+const props = defineProps<{ snap: WorldSnapshot; listing?: boolean; onDragCommit: DragCommitHandler }>();
+const emit = defineEmits<{ (e: 'cmd', ev: Event, type: string, payload?: unknown): void }>();
+const { rows, chests, selected, pending, compact, index, interactFirst, interact, shift, take, choose } = useFieldLoot();
+const { boxes, metrics, prefs } = useFieldLayout();
+const list = ref<HTMLElement>();
+const chestIndex = ref(-1);
+const visibleIndex = computed(() => chestIndex.value >= 0 ? chestIndex.value : Math.max(0, chests.value.length + index.value));
+const total = computed(() => rows.value.length + chests.value.length);
+const page = ref(0);
+const visible = computed(() => props.listing ? lootPage(chests.value, rows.value, page.value) :
+  { chests: chests.value, rows: rows.value, page: 0, pages: 1 });
+function turn(delta: number) {
+  page.value = visible.value.page + delta;
+  if (visible.value.rows.length && !pending.value) choose(visible.value.rows[0]);
+}
+watch(() => props.snap.mapId, () => { page.value = 0; });
+watch(() => visible.value.page, n => { page.value = n; });
+watch(() => visible.value.rows.map(r => r.key).join(','), () => {
+  if (!props.listing || pending.value || !visible.value.rows.length) return;
+  if (!visible.value.rows.some(row => row.key === selected.value?.key)) choose(visible.value.rows[0]);
 });
-
-const nearbyCorpses = computed<Array<{ corpse: CorpseView; dist: number }>>(() => {
-  const sx = props.snap.self.x;
-  const sy = props.snap.self.y;
-  const out: Array<{ corpse: CorpseView; dist: number }> = [];
-  for (const cp of props.snap.corpses ?? []) {
-    const d = torusDist(sx, sy, cp.x, cp.y);
-    if (d <= 2.55) out.push({ corpse: cp, dist: d });
+const tray = computed(() => nearbyPosition(metrics.value, boxes.value, compact.value ? 1 : prefs.value.rows));
+const trayStyle = computed(() => ({ ...boxStyle(tray.value.box, metrics.value.scale), height: 'auto' }));
+const plan = computed(() => selected.value && pickupPlan(props.snap, selected.value, prefs.value.merge) < 0 ? '替换' : '拾取');
+const dropping = computed(() => dragState.active && ['weapon', 'bag', 'offhand'].includes(dragState.source?.sourceKind ?? ''));
+function start(ev: PointerEvent, row: LootRow) {
+  if (ev.button !== 0 || pending.value) return;
+  if (row.money) { take(row); return; }
+  startDragWithThreshold(ev, row.source, props.onDragCommit, () => take(row));
+}
+function step(delta: number) {
+  if (!chests.value.length) return shift(delta);
+  const n = (visibleIndex.value + delta + total.value) % total.value;
+  if (n < chests.value.length) chestIndex.value = n;
+  else {
+    chestIndex.value = -1;
+    choose(rows.value[n - chests.value.length]);
   }
-  out.sort((a, b) => a.dist - b.dist || a.corpse.id - b.corpse.id);
-  return out;
-});
-
-const totalCount = computed(() =>
-  unopenedChests.value.length +
-  openedChestItems.value.length +
-  groundItems.value.length +
-  nearbyCorpses.value.length,
-);
-
-function itemRowStyle(kind: string): CSSProperties {
-  const theme = itemCategoryTheme(kind);
-  return {
-    backgroundColor: theme.trackBg,
-    borderColor: theme.borderColor,
-  };
 }
-
-function itemFillStyle(kind: string, stack: number, maxStack?: number): CSSProperties {
-  const theme = itemCategoryTheme(kind);
-  const r = computeDurabilityRatio(stack, maxStack, kind);
-  if (r.pct <= 0) return { width: '0%' };
-  return {
-    width: `${r.pct}%`,
-    background: theme.fillBg,
-    borderRight: r.pct > 0 && r.pct < 100 ? `1px solid ${theme.edgeColor}` : undefined,
-  };
+let last = 0;
+function wheel(ev: WheelEvent) {
+  if (props.listing || !ev.deltaY || ev.ctrlKey) return;
+  ev.preventDefault();
+  ev.stopPropagation();
+  const now = performance.now();
+  if (now - last > 60) {
+    step(Math.sign(ev.deltaY));
+    last = now;
+  }
 }
-
-function itemTooltip(prefix: string, name: string, kind: string, effect: number, stack: number, maxStack?: number): string {
-  const r = computeDurabilityRatio(stack, maxStack, kind);
-  const durStr = r.isInfinite ? '耐久 ∞' : `${r.curLabel}/${r.maxLabel}`;
-  return `${prefix} [${itemKindLabel(kind)}] ${name} · 效${effect} · ${durStr}（点击拾取，拖动放入 [1~7]）`;
-}
-
-function buildGroundSource(gi: GroundItemView): DragSource {
-  return {
-    sourceKind: 'ground',
-    itemId: gi.id,
-    item: {
-      templateId: gi.templateId,
-      itemId: gi.itemId,
-      originName: gi.originName,
-      enhanceLv: gi.enhanceLv,
-      behaviorId: gi.behaviorId,
-      name: gi.name,
-      kind: gi.kind,
-      effect: gi.effect,
-      stack: gi.stack,
-      flags: gi.flags,
-      isEquipment: gi.kind.startsWith('W') || gi.kind.startsWith('D') || gi.kind.startsWith('A') || gi.kind.startsWith('ss'),
-      isAmmo: gi.kind.startsWith('GB') || gi.kind === 'GA',
-    },
-  };
-}
-
-function onChestDrag(ev: PointerEvent, chestId: number, ci: BagItemView): void {
-  startDragImmediate(
-    ev,
-    { sourceKind: 'chest', chestId, chestItemIdx: ci.slot, item: { ...ci } },
-    props.onDragCommit,
-  );
-}
-
-function onChestRowPointerDown(ev: PointerEvent, chestId: number, ci: BagItemView): void {
-  startDragWithThreshold(
-    ev,
-    { sourceKind: 'chest', chestId, chestItemIdx: ci.slot, item: { ...ci } },
-    props.onDragCommit,
-    () => emit('cmd', ev, 'loot_chest', { chestId, itemIdx: ci.slot, targetSlot: 0 }),
-  );
-}
-
-function onGroundDrag(ev: PointerEvent, gi: GroundItemView): void {
-  startDragImmediate(ev, buildGroundSource(gi), props.onDragCommit);
-}
-
-function onGroundRowPointerDown(ev: PointerEvent, gi: GroundItemView): void {
-  startDragWithThreshold(
-    ev,
-    buildGroundSource(gi),
-    props.onDragCommit,
-    () => emit('cmd', ev, 'pickup_item', { itemId: gi.id, targetSlot: 0 }),
-  );
-}
-
-function onCorpseDrag(ev: PointerEvent, corpseId: number, ci: BagItemView): void {
-  startDragImmediate(
-    ev,
-    { sourceKind: 'corpse', corpseId, corpseItemIdx: ci.slot, item: { ...ci } },
-    props.onDragCommit,
-  );
-}
-
-function onCorpseRowPointerDown(ev: PointerEvent, corpseId: number, ci: BagItemView): void {
-  startDragWithThreshold(
-    ev,
-    { sourceKind: 'corpse', corpseId, corpseItemIdx: ci.slot, item: { ...ci } },
-    props.onDragCommit,
-    () => emit('cmd', ev, 'loot_corpse', { corpseId, itemIdx: ci.slot, targetSlot: 0 }),
-  );
-}
+watch([() => chestTargetId(props.snap), () => chests.value.map(e => e.chest.id).join(','), () => rows.value.length > 0], () => {
+  const target = chests.value.findIndex(e => e.chest.id === chestTargetId(props.snap));
+  chestIndex.value = target >= 0 ? target : !rows.value.length && chests.value.length ? 0 : -1;
+}, { immediate: true });
+watch([visibleIndex, () => tray.value.rows, total, list], () => {
+  if (!list.value || props.listing) return;
+  const row = visibleIndex.value;
+  const top = list.value.scrollTop;
+  const height = tray.value.rows * 51;
+  if (row * 51 < top) list.value.scrollTop = row * 51;
+  else if ((row + 1) * 51 > top + height) list.value.scrollTop = (row + 1) * 51 - height;
+}, { flush: 'post' });
 </script>

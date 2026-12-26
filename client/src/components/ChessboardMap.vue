@@ -211,7 +211,7 @@
           <span v-else-if="inspectedMap.isDeepZone" class="px-1 text-[10px] bg-slate-900 text-slate-300 border border-slate-700">深区</span>
           <span v-else class="px-1 text-[10px] bg-emerald-950 text-[#98fb98] border border-emerald-700/70">开放</span>
         </div>
-        <div v-if="!dense" class="text-[11px] text-slate-400 truncate">
+        <div class="text-[11px] text-slate-400" :class="dense ? 'line-clamp-2' : ''">
           {{ inspectedMap.description || '暂无区域说明。' }}
         </div>
         <div class="flex items-center justify-between gap-2 text-[11px] text-slate-300">

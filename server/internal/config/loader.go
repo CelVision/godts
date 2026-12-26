@@ -14,18 +14,23 @@ import (
 // flag bitmasks, builds lookup indexes, and validates core invariants.
 func LoadAll(dataDir string) (*GameData, error) {
 	gd := &GameData{
-		DataDir:             dataDir,
-		TemplatesByID:       make(map[string]*ItemTemplate),
-		TemplatesByName:     make(map[string][]*ItemTemplate),
-		TemplatesByKey:      make(map[string]*ItemTemplate),
-		TemplatesByTag:      make(map[string][]*ItemTemplate),
-		WhereUsed:           make(map[string][]ItemUsageRef),
-		ContainersByID:      make(map[string]*ContainerPrefab),
-		RoomShellsByID:      make(map[string]*RoomShellDef),
-		MapPropsByID:        make(map[string]*MapPropDef),
-		DevicesByID:         make(map[string]*DeviceDef),
-		GlobalLootPoolsByID: make(map[string]*LootPoolDef),
-		PoolSourcesByItem:   make(map[string][]ItemPoolSourceRef),
+		DataDir:                dataDir,
+		TemplatesByID:          make(map[string]*ItemTemplate),
+		TemplatesByName:        make(map[string][]*ItemTemplate),
+		TemplatesByKey:         make(map[string]*ItemTemplate),
+		TemplatesByTag:         make(map[string][]*ItemTemplate),
+		WhereUsed:              make(map[string][]ItemUsageRef),
+		ItemIconsByID:          make(map[string]*ItemIconAsset),
+		IconByTemplateID:       make(map[string]*ItemIconAsset),
+		IconBySafeName:         make(map[string]*ItemIconAsset),
+		NpcOwnersByTemplateID:  make(map[string][]NpcItemOwner),
+		ProjectileSpritesByKey: make(map[string]*ProjectileSpriteAsset),
+		ContainersByID:         make(map[string]*ContainerPrefab),
+		RoomShellsByID:         make(map[string]*RoomShellDef),
+		MapPropsByID:           make(map[string]*MapPropDef),
+		DevicesByID:            make(map[string]*DeviceDef),
+		GlobalLootPoolsByID:    make(map[string]*LootPoolDef),
+		PoolSourcesByItem:      make(map[string][]ItemPoolSourceRef),
 		Health: CatalogHealthReport{
 			CategoryCounts: make(map[string]int),
 		},
@@ -43,6 +48,12 @@ func LoadAll(dataDir string) (*GameData, error) {
 
 	if err := loadItemCatalog(dataDir, gd); err != nil {
 		return nil, fmt.Errorf("load item catalog: %w", err)
+	}
+	if err := loadItemIconsManifest(dataDir, gd); err != nil {
+		return nil, fmt.Errorf("load item icons manifest: %w", err)
+	}
+	if err := loadProjectileSpritesManifest(dataDir, gd); err != nil {
+		return nil, fmt.Errorf("load projectile sprites manifest: %w", err)
 	}
 	for _, tmpl := range gd.Templates {
 		for _, tg := range tmpl.Tags {
@@ -128,6 +139,14 @@ func LoadAll(dataDir string) (*GameData, error) {
 			if eq.ptr != nil {
 				if err := gd.ResolveItemSpec(eq.ptr, srcPrefix+":equip", eq.slot); err != nil {
 					return nil, fmt.Errorf("resolve npc %d equip %s: %w", n.ID, eq.slot, err)
+				}
+				if eq.ptr.TemplateID != "" {
+					gd.NpcOwnersByTemplateID[eq.ptr.TemplateID] = append(gd.NpcOwnersByTemplateID[eq.ptr.TemplateID], NpcItemOwner{
+						NpcID:  n.ID,
+						Name:   n.Name,
+						Avatar: fmt.Sprintf("n_%d.gif", n.Avatar),
+						Slot:   eq.slot,
+					})
 				}
 			}
 		}
@@ -427,6 +446,83 @@ func loadItemCatalog(dataDir string, gd *GameData) error {
 	return nil
 }
 
+func loadItemIconsManifest(dataDir string, gd *GameData) error {
+	path := filepath.Join(dataDir, "item_icons.json")
+	var manifest ItemIconsManifest
+	if err := readJSON(path, &manifest); err != nil {
+		if os.IsNotExist(err) {
+			return nil
+		}
+		return err
+	}
+	gd.ItemIcons = manifest
+	nameIcons := make(map[string]map[string]*ItemIconAsset)
+	for i := range gd.ItemIcons.Items {
+		entry := &gd.ItemIcons.Items[i]
+		id := strings.TrimSpace(entry.IconID)
+		if id == "" {
+			continue
+		}
+		gd.ItemIconsByID[id] = entry
+		for _, tid := range entry.TemplateIDs {
+			clean := strings.TrimSpace(tid)
+			if clean == "" {
+				continue
+			}
+			gd.IconByTemplateID[clean] = entry
+			if tmpl := gd.TemplatesByID[clean]; tmpl != nil {
+				tmpl.IconID = id
+				nm := strings.TrimSpace(tmpl.Name)
+				if nm != "" {
+					if nameIcons[nm] == nil {
+						nameIcons[nm] = make(map[string]*ItemIconAsset)
+					}
+					nameIcons[nm][id] = entry
+				}
+			}
+		}
+		for _, orig := range entry.OriginNames {
+			nm := strings.TrimSpace(orig)
+			if nm == "" {
+				continue
+			}
+			if nameIcons[nm] == nil {
+				nameIcons[nm] = make(map[string]*ItemIconAsset)
+			}
+			nameIcons[nm][id] = entry
+		}
+	}
+	for nm, set := range nameIcons {
+		if len(set) == 1 {
+			for _, only := range set {
+				gd.IconBySafeName[nm] = only
+			}
+		}
+	}
+	return nil
+}
+
+func loadProjectileSpritesManifest(dataDir string, gd *GameData) error {
+	path := filepath.Join(dataDir, "projectile_sprites.json")
+	var manifest ProjectileSpritesManifest
+	if err := readJSON(path, &manifest); err != nil {
+		if os.IsNotExist(err) {
+			return nil
+		}
+		return err
+	}
+	gd.ProjectileSprites = manifest
+	for i := range gd.ProjectileSprites.Sprites {
+		sp := &gd.ProjectileSprites.Sprites[i]
+		key := strings.TrimSpace(sp.SpriteKey)
+		if key == "" {
+			continue
+		}
+		gd.ProjectileSpritesByKey[key] = sp
+	}
+	return nil
+}
+
 func computeCatalogHealth(gd *GameData) {
 	if !gd.CatalogLoaded {
 		return
@@ -557,6 +653,12 @@ func (gd *GameData) ValidateCatalogStrict() error {
 		if err := check(fmt.Sprintf("wepchange %d", i), &wc.Result); err != nil {
 			return err
 		}
+	}
+	if errs := JudgeValidateItemIconsManifest(&gd.ItemIcons, gd.TemplatesByID, gd.TemplatesByName); len(errs) > 0 {
+		return fmt.Errorf("item_icons.json validation failed: %v", errs[:minIntCfg(5, len(errs))])
+	}
+	if errs := JudgeValidateProjectileSpritesManifest(&gd.ProjectileSprites); len(errs) > 0 {
+		return fmt.Errorf("projectile_sprites.json validation failed: %v", errs[:minIntCfg(5, len(errs))])
 	}
 	return nil
 }

@@ -1,5 +1,6 @@
 import { Assets, Container, Graphics, Sprite, Text, TextStyle, type Texture } from 'pixi.js';
 import type { DeviceView, DoorView, WorldSnapshot } from '../types';
+import { fieldKeys } from '../fieldKeys';
 import { doorOutline } from './doorOutline';
 import { setTextIfChanged, setTintIfChanged } from './objectPool';
 
@@ -283,7 +284,7 @@ export class DoorDevicePass {
         doorOutline(this.gfx, dr, cx + ox, cy + oy, ppm).stroke({ color: strokeCol, width: 2, alpha: 0.88 });
         entry.label.visible = true;
         entry.label.position.set(cx, cy - Math.max(ph * 0.5, 10) - 6);
-        setTextIfChanged(entry.label, dr.open ? '按[F]关闭' : dr.locked ? '按[F]解锁' : '按[F]打开');
+        setTextIfChanged(entry.label, '按[' + fieldKeys.value.F + ']' + (dr.open ? '关闭' : dr.locked ? '解锁' : '打开'));
         setTintIfChanged(entry.label, dr.open ? 0x86efac : dr.locked ? 0xfca5a5 : 0xfef08a);
       } else {
         entry.label.visible = false;
@@ -359,7 +360,7 @@ export class DoorDevicePass {
       if (isNear) {
         entry.label.visible = true;
         entry.label.position.set(cx, cy - ph * 0.5 - 6);
-        setTextIfChanged(entry.label, `按[F]${dev.verb || '交互'}`);
+        setTextIfChanged(entry.label, `按[${fieldKeys.value.F}]${dev.verb || '交互'}`);
         setTintIfChanged(entry.label, isBtn ? 0xfca5a5 : 0xfef08a);
       } else {
         entry.label.visible = false;

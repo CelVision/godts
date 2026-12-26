@@ -4,6 +4,7 @@ import (
 	"fmt"
 	"math"
 	"math/rand"
+	"sort"
 	"strings"
 
 	"dts2d/internal/config"
@@ -333,8 +334,12 @@ func (w *SimWorld) initMatchScheduleLocked() {
 	w.Match.WinnerNames = nil
 	w.Match.WinnerUserIDs = nil
 	w.Match.DuelStarted = false
+	w.Match.ValidPlayers = 0
+	w.Match.AlivePlayers = 0
+	w.Match.DeadPlayers = 0
 	w.Match.PeakPlayers = 0
 	w.Match.TotalDeaths = 0
+	w.Match.ComboDeathThreshold = w.Match.Rules.DeathLimit
 	w.Match.ShopStock = make(map[int]int, len(w.gd.Shops.Items))
 	for i, it := range w.gd.Shops.Items {
 		if it.Num > 0 {
@@ -388,7 +393,9 @@ func (w *SimWorld) equippedWeaponKey(a *Actor) string {
 		return "WP"
 	case strings.HasPrefix(k, "WN"):
 		return "WN"
-	case strings.HasPrefix(k, "WC") || strings.HasPrefix(k, "WB"):
+	case strings.HasPrefix(k, "WB"):
+		return "WB"
+	case strings.HasPrefix(k, "WC"):
 		return "WC"
 	case strings.HasPrefix(k, "WJ"):
 		return "WJ"
@@ -440,33 +447,59 @@ func (w *SimWorld) Step(tickNum uint64) {
 		return
 	}
 
-	// Process disconnect grace / 15-min lobby AFK kill timers before physics step.
-	var expiredIDs []uint64
-	for id, a := range w.actors {
-		if a.IsBot || a.Player == nil || !a.Player.Disconnected {
-			continue
-		}
-		a.Player.DisconnectLeftSec -= Dt
-		if a.Player.DisconnectLeftSec <= 0 {
-			expiredIDs = append(expiredIDs, id)
-		}
-	}
-	for _, eid := range expiredIDs {
-		if a, ok := w.actors[eid]; ok && a.Player != nil && a.Player.AwayInLobby {
-			if a.Alive {
-				a.HP = 0
-				a.Alive = false
-				a.Player.Eliminated = true
-				w.spawnCorpseLocked(a)
-				lw, lwSuffix := w.actorLastWordLocked(a)
-				w.broadcastTypedNewsLocked("death32", "kill", fmt.Sprintf("【挂机斩杀】「%s」长时间离线挂机（15分钟），已被系统强制处决！%s", a.Name, lwSuffix), lw)
-				w.triggerKillAndLastWordSpeechLocked(nil, a)
+	// Process disconnect grace (demo sandbox) or universal 20-min no-input AFK execution (live matches).
+	if w.Mode == "demo" {
+		var expiredIDs []uint64
+		for id, a := range w.actors {
+			if a.IsBot || a.Player == nil || !a.Player.Disconnected {
+				continue
+			}
+			a.Player.DisconnectLeftSec -= Dt
+			if a.Player.DisconnectLeftSec <= 0 {
+				expiredIDs = append(expiredIDs, id)
 			}
 		}
-		w.removePlayerLocked(eid)
-		w.expiredActors = append(w.expiredActors, eid)
-		if w.Match.IsEnded() {
-			return
+		for _, eid := range expiredIDs {
+			if a, ok := w.actors[eid]; ok && a.Player != nil && a.Player.AwayInLobby {
+				if a.Alive {
+					a.HP = 0
+					a.Alive = false
+					a.Player.Eliminated = true
+					w.spawnCorpseLocked(a)
+					lw, lwSuffix := w.actorLastWordLocked(a)
+					w.broadcastTypedNewsLocked("death32", "kill", fmt.Sprintf("【挂机斩杀】「%s」长时间离线挂机（20分钟），已被系统强制处决！%s", a.Name, lwSuffix), lw)
+					w.triggerKillAndLastWordSpeechLocked(nil, a)
+				}
+			}
+			w.removePlayerLocked(eid)
+			w.expiredActors = append(w.expiredActors, eid)
+			if w.Match.IsEnded() {
+				return
+			}
+		}
+	} else {
+		var afkKillIDs []uint64
+		for id, a := range w.actors {
+			if a == nil || a.IsBot || a.Player == nil || !a.Alive || a.Player.Eliminated {
+				continue
+			}
+			idleSec := math.Max(0, w.SimTimeSec-a.Player.LastInputSimSec)
+			if a.Player.Disconnected {
+				a.Player.DisconnectLeftSec = math.Max(0, InactivityAfkKillSec-idleSec)
+			}
+			if JudgePlayerAFKKill(w.Mode, w.Match.IsEnded(), a.IsBot, a.Alive, a.Player.Eliminated, idleSec, InactivityAfkKillSec) {
+				afkKillIDs = append(afkKillIDs, id)
+			}
+		}
+		if len(afkKillIDs) > 0 {
+			sort.Slice(afkKillIDs, func(i, j int) bool { return afkKillIDs[i] < afkKillIDs[j] })
+			for _, kid := range afkKillIDs {
+				w.executeAfkPlayerLocked(w.actors[kid])
+			}
+			w.evaluateMatchLifecycleLocked()
+			if w.Match.IsEnded() {
+				return
+			}
 		}
 	}
 
@@ -601,6 +634,7 @@ func (w *SimWorld) Step(tickNum uint64) {
 	if w.aliveHumanCount > 0 {
 		w.history.RecordZones(tickNum, w.zones, w.isZoneActiveLocked)
 	}
+	w.evaluateMatchLifecycleLocked()
 }
 
 func isTeleportInvuln(a *Actor) bool {

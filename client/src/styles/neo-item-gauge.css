@@ -1,0 +1,32 @@
+/* One full-height progress layer. A separate edge and baseline keep small amounts readable. */
+.item-gauge {
+  isolation: isolate;
+  position: relative;
+}
+.item-gauge::before, .item-gauge::after {
+  content: "";
+  position: absolute;
+  pointer-events: none;
+  z-index: -1;
+  inset: 0;
+  border-radius: inherit;
+}
+.item-gauge::before {
+  background: var(--item-track);
+  box-shadow: inset 0 0 0 1px var(--item-border);
+}
+.item-gauge::after {
+  right: auto;
+  width: var(--item-remaining);
+  background: var(--item-fill);
+  box-shadow: inset -1px 0 var(--item-edge), inset 0 -2px var(--item-accent);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .item-gauge::after { transition: width 150ms ease-out; }
+}
+.item-gauge:is(.is-valid,.is-invalid,.is-swap)::before { opacity: .46; }
+.item-gauge:is(.is-valid,.is-invalid,.is-swap)::after { opacity: .46; }
+.item-gauge .field-item-count,
+.item-gauge .gear-amount { color: var(--item-accent); text-shadow: 0 1px 3px #000, 0 0 4px #000; }
+.item-gauge .field-item-count { background: #041012ad; padding: 1px 3px; border-radius: 2px; }
+.item-gauge .field-item-count:empty { display: none; }

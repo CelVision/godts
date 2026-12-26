@@ -1,0 +1,248 @@
+/* Character, equipment and carried items in the Neo field HUD. */
+.neo-arena-shell :is(button, kbd) { font-family: inherit; }
+.neo-arena-shell button:not(:disabled) { cursor: pointer; }
+.neo-arena-shell kbd {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 18px;
+  padding: 0 4px;
+  font: 600 12px/17px var(--field-numbers);
+  color: #ead9b8;
+  background: #101617;
+  border: 1px solid #686150;
+  border-bottom-width: 2px;
+  border-radius: 3px;
+  white-space: nowrap;
+}
+.neo-arena-shell .field-control,
+.neo-arena-shell .field-promote {
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  gap: 5px;
+  border: 1px solid #576267;
+  background: linear-gradient(#2e393c, #20292c);
+  padding: 0 6px;
+  height: 28px;
+  min-width: 26px;
+  border-radius: 3px;
+  color: var(--field-paper);
+  font-weight: 600;
+}
+.neo-arena-shell .field-control:not(:disabled):hover { border-color: var(--field-gold); color: #ffe5b0; }
+.neo-arena-shell .field-promote {
+  background: linear-gradient(110deg,#f8d998,#d9ad61);
+  color: #271e10;
+  border-color: #dec69e;
+}
+.neo-arena-shell .field-promote:hover { filter: brightness(1.14); }
+.neo-arena-shell .field-control:disabled { opacity: .52; }
+.neo-arena-shell :is(.field-note, .field-bag-help) { font-size: 12px; color: var(--field-muted); }
+.field-line {
+  font-size: 12px;
+  color: var(--field-muted);
+  justify-content: space-between;
+  font-family: var(--field-numbers);
+  white-space: nowrap;
+}
+.field-line > span:not(.truncate) { display: inline-flex; align-items: center; gap: 4px; flex-shrink: 0; }
+.field-photo {
+  position: relative;
+  flex: 0 0 56px;
+  height: 58px;
+  border: 1px solid #c1a571;
+  padding: 3px;
+  background: #1a2021;
+  box-shadow: inset 0 0 0 1px #403928, 0 2px 5px #0006;
+}
+.field-photo img { width: 100%; height: 100%; object-fit: cover; }
+.field-photo span {
+  position: absolute;
+  bottom: 3px;
+  left: 3px;
+  padding: 1px 5px 1px 3px;
+  font: 700 12px/1.12 var(--field-numbers);
+  color: #f4dbac;
+  background: #111819eb;
+  clip-path: polygon(0 0, 85% 0, 100% 100%, 0 100%);
+}
+.field-track { background: #070e10; position: relative; margin-top: 2px; height: 7px; border-radius: 1px; }
+.field-health .field-track { height: 11px; }
+.field-track i {
+  display: block;
+  height: 100%;
+  background: linear-gradient(to right, #0003, transparent), var(--meter);
+  border-top: 1px solid #ffffff38;
+}
+.field-track::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: repeating-linear-gradient(90deg, transparent 0 calc(10% - 1px), #04151b66 calc(10% - 1px) 10%);
+}
+.neo-vitals { display: grid; align-content: end; gap: 8px; }
+.life-card {
+  padding: 12px 14px 10px; border: 1px solid #60716f70; border-left: 3px solid var(--field-signal);
+  border-radius: 3px; background: linear-gradient(120deg,#16262af7,#0e1b1ff2);
+  box-shadow: var(--field-shadow); font-size: 13px;
+}
+.is-critical .life-card { border-left-color: var(--field-danger); background: linear-gradient(120deg,#3d2221f7,#151c21f2); }
+.life-head { display: grid; grid-template-columns: 72px minmax(0,1fr); gap: 14px; }
+.life-head .field-photo { height: 76px; padding: 0; border-color: #748784; }
+.field-photo:hover { border-color: var(--field-gold); }
+.field-photo span { bottom: 0; left: 0; padding: 4px 10px 3px 6px; }
+.life-id, .life-meter, .life-detail, .life-detail > *, .life-id span { display: flex; align-items: center; gap: 6px; }
+.life-id { height: 24px; gap: 10px; }
+.life-id strong { font-size: 18px; }
+.life-id span { flex: none; margin-left: auto; font: 600 14px var(--field-numbers); }
+.life-id button { color: var(--field-muted); flex: none; max-width: 110px; }
+.life-id button:hover, .life-detail button:hover { color: var(--field-gold); }
+.life-id em { color: var(--field-danger); font-style: normal; font-weight: bold; }
+.life-meter { --meter: var(--field-signal); height: 26px; color: var(--meter); }
+.life-meter span { min-width: 71px; text-align: right; font: 12px var(--field-numbers); color: var(--field-muted); }
+.life-meter b { color: var(--meter); font-size: 18px; }
+.life-meter .field-track, .life-detail .field-track { flex: 1; margin: 0; }
+.hp .field-track { height: 10px; }
+.is-critical .hp { --meter: var(--field-danger); }
+.sp { --meter: #79caf2; }
+.life-detail { justify-content: space-between; gap: 10px; color: #cddad9; margin-top: 10px; }
+.life-detail:not(.xp) { padding-top: 9px; border-top: 1px solid #8898865c; }
+.life-detail > * { gap: 4px; white-space: nowrap; }
+.life-detail b { font: bold 15px var(--field-numbers); color: var(--field-paper); }
+.life-detail > span svg { color: #fa9f70; }
+.life-detail > span:nth-child(3) svg { color: #d9acea; }
+.life-detail.xp { font: 13px var(--field-numbers); }
+.xp .field-track { height: 4px; --meter: #efd29a; }
+.life-detail.xp > span:last-child, .life-detail.xp > span:last-child svg { color: var(--field-gold); }
+.field-status { display: flex; gap: 5px; }
+.field-status:empty { display: none; }
+.field-status button {
+  font-size: 13px; padding: 4px 8px; color: #ffd4ab; border: 1px solid #895538;
+  border-radius: 2px; background: #341e16f5; white-space: nowrap;
+}
+.field-status.compact { gap: 2px; }
+.field-status.compact button { padding-inline: 4px; }
+.field-status .affected { background: #39233d; border-color: #71507e; color: #efbcfa; }
+.field-status .danger { background: #702b2b; border-color: #b94a4a; color: #fff; }
+.field-status button:hover { border-color: #fff; }
+
+.field-weapons { display: grid; gap: 3px; }
+.field-weapon {
+  position: relative;
+  min-height: 36px;
+  padding: 3px 4px;
+  border: 1px solid var(--field-rule);
+  background: #202b2e;
+  cursor: grab;
+}
+.field-weapon.main-hand { min-height: 49px; background: linear-gradient(118deg,#3e3729,#252e2f 60%); border-color: #635843; }
+.field-weapon img { width: 28px; height: 28px; object-fit: contain; pointer-events: none; }
+.field-weapon.main-hand img { width: 38px; height: 38px; }
+.skill-credit { color: var(--field-signal); font: 600 13px var(--field-numbers); margin-left: 3px; }
+.field-side-value, .field-weapon-info { font: 12px/1.45 var(--field-numbers); color: #bbc6c5; }
+.field-weapon-info b { font-size: 14px; color: var(--field-gold); }
+.field-weapon .field-mismatch { color: #ffb18d; }
+.field-weapon .field-control { padding: 0 4px; min-width: 24px; height: 25px; color: var(--field-gold); }
+.field-unload { font-size: 12px; width: 22px; height: 26px; background: #10161766; color: #adbcbd; }
+.field-unload:hover { color: #ffc1ab; background: #56352c; }
+.field-weapon > :is(button, span:not(.truncate)) { flex-shrink: 0; }
+.field-weapon :is(img, span) { user-select: none; }
+.field-weapon, .field-line, .field-bag-slot, .field-loot { display: flex; align-items: center; min-width: 0; gap: 7px; }
+.field-weapons { display: flex; flex-direction: column-reverse; align-items: flex-end; gap: 5px; }
+.field-weapon { padding: 5px 8px; width: 92%; border: 0; border-right: 2px solid #93968d; background: #0a1519cc; border-radius: 2px; }
+.field-weapon.main-hand { width: 100%; padding: 9px 10px; background: linear-gradient(108deg,#0e171aeb,#0e1e22f5); border-right: 3px solid var(--field-gold); }
+.field-weapon .field-line strong { font-size: 18px; }
+.field-weapon.main-hand img { height: 46px; width: 46px; }
+.field-weapon .field-unload { display: none; }
+.field-weapon:hover .field-unload { display: inline-block; }
+.field-weapon-info { font-size: 13px; gap: 6px; }
+.field-weapon-info span:last-child { color: var(--field-gold); font-size: 15px; font-weight: 600; }
+
+.kit-heading, .kit-heading button { display: flex; align-items: center; }
+.kit-heading { justify-content: space-between; gap: 16px; height: 32px; }
+.kit-heading button { gap: 7px; text-shadow: 0 1px 3px #000,0 1px 6px #000; }
+.kit-heading button:hover { color: var(--field-gold); }
+.kit-heading svg, .kit-heading .pack-open, .kit-heading .full { color: var(--field-gold); }
+.kit-heading button:first-child { font-size: 16px; font-weight: 600; }
+.kit-heading button span { font: 15px var(--field-numbers); }
+.kit-heading i { height: 1px; flex: 1; background: linear-gradient(90deg, #9c895e9e, #83775744); }
+.kit-heading h3 { font-size: clamp(18px,1.5vw,24px); font-weight: bold; letter-spacing: 1px; }
+.kit-heading > span { color: var(--field-gold); font: 16px var(--field-numbers); }
+.neo-bag-grid { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 5px; margin-top: 6px; }
+.field-bag-slot {
+  position: relative;
+  height: 58px;
+  border: 1px solid #445054;
+  border-radius: 3px;
+  background: radial-gradient(ellipse at 50% 42%, #243437f5, #0e191dec 85%);
+  cursor: pointer;
+  touch-action: none;
+}
+.field-bag-slot:not(.is-empty):hover, .field-weapon:hover, .field-loot:hover {
+  border-color: var(--field-gold);
+  background-color: #344042;
+  box-shadow: inset 0 0 12px #fcd58619;
+}
+.field-bag-slot.is-source { opacity: .5; }
+.field-bag-slot.is-empty {
+  cursor: default;
+  border-color: #354044;
+  border-style: dashed;
+  background: #0e161a99;
+}
+.field-bag-slot.is-empty kbd { opacity: .62; }
+.neo-bag-grid:not(.is-list) .field-bag-slot { flex-direction: column; justify-content: flex-end; gap: 2px; padding: 2px 2px 5px; }
+.neo-bag-grid:not(.is-list) kbd { position: absolute; top: 2px; left: 2px; z-index: 1; }
+.neo-bag-grid:not(.is-list) .field-item-count {
+  position: absolute;
+  right: 3px;
+  bottom: 3px;
+  text-shadow: 0 1px 2px #000, 1px 0 #000, 0 0 4px #000, 0 0 4px #000;
+}
+.field-bag-slot img { width: 79%; height: 84%; object-fit: contain; pointer-events: none; filter: drop-shadow(0 2px 2px #0007); }
+.field-item-count { color: white; font: 600 13px/1.2 var(--field-numbers); white-space: nowrap; }
+.field-item-name { max-width: 100%; font-size: 12px; line-height: 17px; color: #f1f2ed; }
+.field-cross { position: absolute; inset: 0; margin: auto; width: 14px; height: 14px; }
+.field-cross::before, .field-cross::after { content: ""; position: absolute; left: 0; top: 50%; width: 100%; height: 1px; background: #435357; }
+.field-cross::after { transform: rotate(90deg); }
+
+.field-bag-slot { box-shadow: 0 2px 6px #0007; }
+.field-pack.named:not(.listing) .field-item-name { position: absolute; top: calc(100% + 2px); text-shadow: 0 1px 4px #000, 0 1px 1px #000; }
+.field-pack.replacing .field-bag-slot { border-color: #e6be73; cursor: pointer; }
+.field-pack.replacing .field-bag-slot:is(:hover,.chosen) { box-shadow: inset 0 0 0 2px #f2c879; background: #4f402c; }
+.neo-arena-shell .is-valid, .neo-arena-shell .is-invalid, .neo-arena-shell .is-swap {
+  border-color: var(--drag-color);
+  box-shadow: inset 0 0 0 1px var(--drag-color), inset 0 0 22px color-mix(in srgb,var(--drag-color) 28%,transparent);
+}
+.neo-arena-shell .is-valid { --drag-color: #80e3b8; }
+.neo-arena-shell .is-invalid { --drag-color: #ff7575; }
+.neo-arena-shell .is-swap { --drag-color: #f5ca7e; }
+.field-tray, .field-nearby:not(.listing) {
+  position: absolute; color: var(--field-paper); border-radius: 3px; background: #0b181ce8;
+  box-shadow: var(--field-shadow); z-index: 3;
+}
+.field-nearby:not(.listing) .kit-heading { padding-inline: 12px; height: 36px; border-bottom: 1px solid #45606196; }
+.field-nearby:not(.listing) .kit-heading button:first-child { font-size: 14px; color: var(--field-gold); }
+.field-nearby:not(.listing) .kit-heading span { color: #c2d1d1; }
+.field-loot-scroll { max-height: calc(var(--rows) * 51px); overflow-y: auto; scrollbar-width: thin; overscroll-behavior: contain; }
+.field-nearby:not(.listing) .field-loot-scroll { scrollbar-width: none; }
+.field-loot, .field-chest { width: 100%; height: 51px; padding: 5px 12px; position: relative; border-left: 3px solid transparent;
+  border-bottom: 1px solid #5263664a; cursor: pointer; touch-action: none; gap: 12px; }
+.field-chest.current, .field-loot.current { border-left-color: var(--field-signal); background: #47615c80; }
+.field-loot img { width: 34px; height: 34px; object-fit: contain; pointer-events: none; }
+.loot-copy { flex: 1; min-width: 0; text-align: left; }
+.loot-copy strong, .loot-copy small { display: block; }
+.loot-copy strong { font-size: 14px; font-weight: 500; }
+.loot-copy small { font-size: 12px; color: var(--field-muted); margin-top: 1px; }
+.field-loot b { font: bold 14px var(--field-numbers); white-space: nowrap; }
+.loot-verb { color: var(--field-gold); font-size: 12px; white-space: nowrap; }
+.field-chest { display: flex; align-items: center; color: var(--field-gold); }
+.field-chest small { margin-left: auto; font-size: 13px; white-space: nowrap; }
+.field-chest:disabled { color: var(--field-muted); }
+.field-empty { padding: 14px; text-align: center; color: var(--field-muted); }
+.field-nearby footer { height: 28px; display: flex; align-items: center; justify-content: space-between; font-size: 12px; color: var(--field-muted); }
+.field-nearby footer button { padding: 4px 14px; }
+.field-nearby footer button:hover { color: var(--field-gold); }
+.field-nearby.is-dropping { outline: 1px dashed var(--field-gold); }
+.drop-hint { pointer-events: none; position: absolute; inset: 0; display: grid; place-items: center; background: #301f15d9; color: #ffda9e; }

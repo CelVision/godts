@@ -41,6 +41,7 @@ func (p *ItemParams) Clone() *ItemParams {
 // ItemTemplate represents the single source of truth prototype for an item in server/data/items/*.json.
 type ItemTemplate struct {
 	TemplateID  string       `json:"templateId"`
+	IconID      string       `json:"iconId,omitempty"`
 	Name        string       `json:"name"`
 	Kind        string       `json:"kind"`
 	Effect      int          `json:"effect"`
@@ -117,6 +118,7 @@ func (t *ItemTemplate) NewInstance() ItemSpec {
 	}
 	return ItemSpec{
 		TemplateID:  t.TemplateID,
+		IconID:      t.IconID,
 		OriginName:  t.Name,
 		ItemID:      t.TemplateID,
 		Name:        t.Name,

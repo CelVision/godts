@@ -135,8 +135,15 @@ export interface DragSource {
 }
 
 export interface DropTarget {
-  kind: 'bag' | 'weapon' | 'offhand' | 'map' | 'panel' | 'none';
+  kind: 'bag' | 'weapon' | 'offhand' | 'gear' | 'craft' | 'map' | 'panel' | 'none';
   slot?: number;
+  gear?: string;
+}
+
+export function wearableSlot(kind: string): string | undefined {
+  if (/^(A|ss)/.test(kind)) return 'accessory';
+  const slots: Record<string, string> = { DH: 'head', DB: 'body', DA: 'arm', DF: 'foot' };
+  return slots[kind.slice(0, 2)];
 }
 
 export const dragState = reactive<{
@@ -154,6 +161,12 @@ export const dragState = reactive<{
 });
 
 let lastDragEndMs = 0;
+let cancelPointer: (() => void) | undefined;
+export function cancelFieldDrag(): boolean {
+  if (!cancelPointer) return false;
+  cancelPointer();
+  return true;
+}
 
 /**
  * Returns true while dragging or within `windowMs` after a UI drag/slot interaction ended
@@ -190,13 +203,12 @@ export function detectDropTarget(clientX: number, clientY: number): DropTarget {
     if (zone === 'offhand') {
       return { kind: 'offhand', slot: 8 };
     }
+    if (zone === 'gear') return { kind: 'gear', gear: html.dataset.gear };
+    if (zone === 'craft') return { kind: 'craft' };
     if (zone === 'ground') {
       return { kind: 'map' };
     }
-  }
-  for (const el of els) {
-    const html = el as HTMLElement;
-    if (html.dataset?.uiPanel === 'true') {
+    if (html.dataset?.uiPanel === 'true' || html.getAttribute?.('role') === 'dialog') {
       return { kind: 'panel' };
     }
   }
@@ -222,6 +234,7 @@ function beginActiveDrag(startX: number, startY: number, src: DragSource, onComm
   };
 
   const cleanup = () => {
+    cancelPointer = undefined;
     window.removeEventListener('pointermove', onMove);
     window.removeEventListener('pointerup', onUp);
     window.removeEventListener('pointercancel', onCancel);
@@ -245,6 +258,7 @@ function beginActiveDrag(startX: number, startY: number, src: DragSource, onComm
     cleanup();
   };
 
+  cancelPointer = onCancel;
   window.addEventListener('pointermove', onMove);
   window.addEventListener('pointerup', onUp);
   window.addEventListener('pointercancel', onCancel);
@@ -271,14 +285,18 @@ export function startDragWithThreshold(
 ): void {
   if (ev.button !== 0) return;
   const targetEl = ev.target as HTMLElement | null;
-  if (targetEl?.closest('button, input, select')) return;
+  const control = targetEl?.closest('button, input, select');
+  if (control && control !== ev.currentTarget) return;
 
   ev.preventDefault();
   const startX = ev.clientX;
   const startY = ev.clientY;
   let promoted = false;
 
+  cancelFieldDrag();
   const cleanupPre = () => {
+    cancelPointer = undefined;
+    window.removeEventListener('blur', onPreCancel);
     window.removeEventListener('pointermove', onPreMove);
     window.removeEventListener('pointerup', onPreUp);
     window.removeEventListener('pointercancel', onPreCancel);
@@ -305,6 +323,8 @@ export function startDragWithThreshold(
     cleanupPre();
   };
 
+  cancelPointer = onPreCancel;
+  window.addEventListener('blur', onPreCancel);
   window.addEventListener('pointermove', onPreMove);
   window.addEventListener('pointerup', onPreUp);
   window.addEventListener('pointercancel', onPreCancel);

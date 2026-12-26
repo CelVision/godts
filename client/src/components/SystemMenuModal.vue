@@ -2,53 +2,39 @@
   <div
     v-if="open"
     data-ui-panel="true"
+    role="dialog" aria-labelledby="system-menu-title" aria-modal="true"
     class="fixed inset-0 z-[60] bg-black/72 flex items-center justify-center p-4"
     @mousedown.stop
   >
     <div
       data-ui-panel="true"
-      class="w-full max-w-[500px] max-h-[92vh] overflow-y-auto p-5 space-y-3.5 shadow-2xl"
-      :class="isNeoUi ? 'neo-frame-9slice' : 'dts-panel border-[#6b768f] bg-[#10141d]/98'"
+      class="w-full max-w-[500px] max-h-[92vh] overflow-y-auto p-5 space-y-3.5 shadow-2xl dts-panel border-[#6b768f] bg-[#10141d]/98"
     >
       <div
-        class="flex items-center justify-between border-b pb-2.5"
-        :class="isNeoUi ? 'border-teal-400/20' : 'border-[#3b4252]'"
+        class="flex items-center justify-between border-b pb-2.5 border-[#3b4252]"
       >
         <div>
-          <div v-if="isNeoUi" class="neo-eyebrow text-teal-300/80 mb-0.5">SYSTEM // CONSOLE</div>
-          <div class="text-lg font-bold text-[#cceafa]">系统菜单</div>
+          <div id="system-menu-title" class="text-lg font-bold text-[#cceafa]">系统菜单</div>
           <div class="text-xs text-slate-400">{{ roomName }} · {{ playerName }}</div>
         </div>
         <button class="dts-btn text-xs" @click="$emit('close')">[Esc] 返回</button>
       </div>
 
-      <!-- Real-time multiplayer non-pause reminder -->
-      <div class="p-2.5 bg-amber-950/55 border border-amber-500/60 text-xs text-amber-200 leading-relaxed rounded-xs">
-        <b>联机实时提醒：</b>战场不会因为打开菜单或返回大厅而暂停。暂离回大厅期间角色仍留在原地（可受毒圈与敌人攻击），并启动 <b>15 分钟挂机离线斩杀</b>倒计时。
+      <div class="p-2.5 bg-amber-950/55 border border-amber-500/60 text-[13px] text-amber-200 leading-relaxed rounded-xs">
+        返回大厅后角色仍留在战场，可能受敌人或禁区伤害；连续超过 20 分钟无输入将被系统处死，期间可随时点击「返回游戏」直接回到战场。
       </div>
-
-      <!-- Primary Navigation Actions -->
       <div class="space-y-2">
-        <button
-          class="w-full py-2.5 text-base font-bold"
-          :class="isNeoUi ? 'neo-cta-primary' : 'dts-btn active'"
-          @click="$emit('close')"
-        >
+        <button class="dts-btn active w-full py-2.5 text-base font-bold" @click="$emit('close')">
           继续游戏 [Esc]
         </button>
-
-        <button
-          class="dts-btn w-full py-2 text-sm font-bold text-cyan-200 border-cyan-500/60 hover:border-cyan-300"
-          @click="$emit('detach-lobby')"
-        >
-          返回主界面大厅（进入挂机状态 · 15分钟内可随时回到游戏）
+        <button class="dts-btn w-full py-2 text-sm font-bold text-cyan-200" @click="$emit('detach-lobby')">
+          返回大厅（默认挂机）
         </button>
       </div>
 
       <!-- UI Style / Preset Switcher (Instant live switch without disconnect) -->
       <div
-        class="p-3 space-y-2"
-        :class="isNeoUi ? 'neo-panel-soft' : 'bg-[#0b0e15] border border-[#2c3342]'"
+        class="p-3 space-y-2 bg-[#0b0e15] border border-[#2c3342]"
       >
         <div class="flex items-center justify-between gap-2">
           <span class="text-xs font-bold text-[#cceafa]">界面风格与布局方案</span>
@@ -62,10 +48,10 @@
             @click="setUiTheme('neo')"
           >
             <div class="font-bold flex items-center justify-between">
-              <span>✦ 新版战术终端 UI</span>
+              <span>调查卷宗 Neo（默认）</span>
               <span v-if="uiTheme === 'neo'" class="text-[10px] text-[#98fb98]">当前</span>
             </div>
-            <div class="text-[11px] text-slate-400 font-normal">四边外置边框 · 中央纯净战场</div>
+            <div class="text-[11px] text-slate-400 font-normal">悬浮面板 · 全屏整备</div>
           </button>
           <button
             type="button"
@@ -74,18 +60,17 @@
             @click="setUiTheme('classic')"
           >
             <div class="font-bold flex items-center justify-between">
-              <span>▤ 经典旧版 UI（默认）</span>
+              <span>▤ 经典旧版 UI</span>
               <span v-if="uiTheme === 'classic'" class="text-[10px] text-[#98fb98]">当前</span>
             </div>
-            <div class="text-[11px] text-slate-400 font-normal">经典怀旧布局 · 左侧竖排 1~7 槽位</div>
+            <div class="text-[11px] text-slate-400 font-normal">悬浮面板 · 竖排背包</div>
           </button>
         </div>
       </div>
 
       <!-- Weather & Atmosphere Rendering Quality -->
       <div
-        class="p-3 space-y-2"
-        :class="isNeoUi ? 'neo-panel-soft' : 'bg-[#0b0e15] border border-[#2c3342]'"
+        class="p-3 space-y-2 bg-[#0b0e15] border border-[#2c3342]"
       >
         <div class="flex items-center justify-between gap-2">
           <span class="text-xs font-bold text-[#cceafa]">天气与环境渲染</span>
@@ -117,7 +102,7 @@
         </div>
         <div class="flex items-center justify-between gap-2 text-[11px] pt-1 border-t border-[#1d2330]">
           <span class="text-slate-400 leading-relaxed">
-            浓雾/雨雪着重渲染于视野外，不遮挡中心战斗；支持实时切换。
+            雾、雨雪主要显示在视野外围。
           </span>
           <button
             type="button"
@@ -132,8 +117,7 @@
 
       <!-- Audio & Dynamic Event BGM Controls -->
       <div
-        class="p-3 space-y-2.5"
-        :class="isNeoUi ? 'neo-panel-soft' : 'bg-[#0b0e15] border border-[#2c3342]'"
+        class="p-3 space-y-2.5 bg-[#0b0e15] border border-[#2c3342]"
       >
         <div class="flex items-center justify-between gap-2">
           <span class="text-xs font-bold text-[#cceafa]">背景音乐与事件音轨</span>
@@ -192,7 +176,7 @@
         </div>
 
         <div class="flex items-center justify-between gap-2 text-[11px] pt-1 border-t border-[#1d2330]">
-          <span class="text-slate-400">按原版地图（无月/雏菊）、红暮/Boss 战斗与光玉雨自动切歌</span>
+          <span class="text-slate-400">地图、首领战和光玉雨可触发切歌</span>
           <button
             class="dts-btn !py-0.5 !px-2 text-[11px] shrink-0"
             :class="{ active: audioState.autoEvent }"
@@ -208,10 +192,10 @@
         <div class="text-xs font-bold text-[#cceafa]">快捷功能与键位说明</div>
         <div class="grid grid-cols-2 gap-2 text-xs">
           <button class="dts-btn py-1.5" @click="$emit('open-tactical')">
-            打开战术终端 [Tab / M]
+            打开战术终端 [Tab]
           </button>
           <button class="dts-btn py-1.5" :class="{ active: showRings }" @click="$emit('toggle-rings')">
-            范围探测圈 ({{ (trapDetectRadiusM ?? 1.3).toFixed(1) }}m雷): {{ showRings ? '开' : '关' }}
+            探雷范围 {{ (trapDetectRadiusM ?? 1.3).toFixed(1) }}m · {{ showRings ? '开' : '关' }}
           </button>
           <button class="dts-btn py-1.5" @click="$emit('reset-zoom')">
             重置镜头缩放 ({{ zoomPct }}%)
@@ -220,41 +204,16 @@
             {{ showControls ? '收起操作键位' : '查看操作键位' }}
           </button>
         </div>
-        <div v-if="showControls" class="pt-2 border-t border-[#232938] text-[11px] text-slate-300 space-y-1 leading-relaxed">
-          <div><b class="text-[#98fb98]">WASD / 方向键</b> 移动 · <b class="text-[#98fb98]">左键 / J</b> 攻击与投掷 · <b class="text-[#98fb98]">R</b> 换弹</div>
-          <div><b class="text-[#98fb98]">Shift / Space</b> 社团位移 · <b class="text-[#98fb98]">E</b> 战术主动（斩偏折 / 爆烟雾）· <b class="text-[#98fb98]">Z / X / C</b> 怒气技</div>
-          <div><b class="text-[#98fb98]">Ctrl</b> 切换姿态 · <b class="text-[#98fb98]">F</b> 开箱/拾取/附近 · <b class="text-[#98fb98]">鼠标右键</b> 爆系起爆地雷（其余武器暂空）</div>
-          <div><b class="text-[#98fb98]">Tab / M</b> 战术背包/商店/合成 · <b class="text-[#98fb98]">2~7</b> 使用/装弹 · <b class="text-[#98fb98]">- / +</b> 镜头缩放</div>
-          <div><b class="text-[#98fb98]">槽位拖动条 ⋮⋮</b> 可拖入指定 `[2~7]` 槽位合并/替换，或直接拖到地图空白处丢弃</div>
+        <div v-if="showControls" class="pt-2 border-t border-[#232938] text-[13px] text-slate-300 space-y-1 leading-relaxed">
+          <div><b class="text-[#98fb98]">WASD / 方向键</b> 移动 · <b class="text-[#98fb98]">左键 / {{ fieldKeys.J }}</b> 攻击与投掷 · <b class="text-[#98fb98]">{{ fieldKeys.R }}</b> 换弹</div>
+          <div><b class="text-[#98fb98]">Shift / Space</b> 位移（疾跑、潜行需按住） · <b class="text-[#98fb98]">{{ fieldKeys.E }}</b> 主动技 · <b class="text-[#98fb98]">{{ fieldKeys.Z }} / {{ fieldKeys.X }} / {{ fieldKeys.C }}</b> 社团技能</div>
+          <div><b class="text-[#98fb98]">Ctrl</b> 切换姿态 · <b class="text-[#98fb98]">{{ fieldKeys.F }}</b> 交互、拾取 · <b class="text-[#98fb98]">{{ fieldKeys.Q }}</b> 切换主副武器 · <b class="text-[#98fb98]">右键</b> 起爆地雷</div>
+          <div><b class="text-[#98fb98]">2～7</b> 使用背包物品 · <b class="text-[#98fb98]">滚轮</b> 切换复合武器模组 · <b class="text-[#98fb98]">L</b> 锁定或释放光标</div>
+          <div><b class="text-[#98fb98]">− / + / 0</b> 缩小、放大、复位 · <b class="text-[#98fb98]">Esc</b> 收起面板、取消读条或打开系统菜单</div>
+          <div><b class="text-[#98fb98]">Tab / M</b> 开关战术终端。拖动物品换位或合并，拖到地面丢弃。</div>
         </div>
       </div>
 
-      <!-- Dangerous Forfeit Match -->
-      <div class="pt-1 border-t border-[#2c3342]">
-        <button
-          v-if="!confirmLeave"
-          class="w-full py-2 text-[12px] cursor-pointer"
-          :class="isNeoUi ? 'neo-btn-danger' : 'dts-btn text-rose-300 border-rose-700/60 hover:border-rose-400'"
-          @click="confirmLeave = true"
-        >
-          退出本局并返回大厅（彻底放弃当前角色）
-        </button>
-        <div v-else class="flex items-center gap-2">
-          <button
-            class="flex-1 py-2 text-[12px] font-bold cursor-pointer"
-            :class="isNeoUi ? 'neo-btn-danger' : 'dts-btn bg-rose-950/90 text-rose-200 border-rose-400'"
-            @click="$emit('leave-room')"
-          >
-            确认放弃角色并退出本局
-          </button>
-          <button
-            class="dts-btn px-3 py-2 text-xs"
-            @click="confirmLeave = false"
-          >
-            取消
-          </button>
-        </div>
-      </div>
     </div>
   </div>
 </template>
@@ -262,7 +221,8 @@
 <script setup lang="ts">
 import { ref, watch } from 'vue';
 import type { AudioStateView } from '../game/audio';
-import { isNeoUi, setUiTheme, uiTheme } from '../game/uiTheme';
+import { fieldKeys } from '../game/fieldKeys';
+import { setUiTheme, uiTheme } from '../game/uiTheme';
 import { prefersReducedMotion, setWeatherQuality, weatherQuality } from '../game/weatherSettings';
 
 const props = defineProps<{
@@ -278,7 +238,6 @@ const props = defineProps<{
 const emit = defineEmits<{
   (e: 'close'): void;
   (e: 'detach-lobby'): void;
-  (e: 'leave-room'): void;
   (e: 'open-tactical'): void;
   (e: 'toggle-rings'): void;
   (e: 'reset-zoom'): void;
@@ -291,7 +250,6 @@ const emit = defineEmits<{
   (e: 'audio-toggle-weather-amb'): void;
 }>();
 
-const confirmLeave = ref(false);
 const showControls = ref(false);
 
 function onVolumeInput(ev: Event): void {
@@ -303,7 +261,9 @@ function onVolumeInput(ev: Event): void {
 watch(
   () => props.open,
   (val) => {
-    if (!val) confirmLeave.value = false;
+    if (!val) {
+      showControls.value = false;
+    }
   },
 );
 </script>

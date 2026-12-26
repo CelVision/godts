@@ -2,36 +2,10 @@
   <div
     :class="
       isNeoUi
-        ? ['neo-arena-shell', { 'neo-right-expanded': neoRightExpanded }]
+        ? ['neo-arena-shell', { 'terminal-open': terminalOpen }]
         : 'relative w-full h-full overflow-hidden bg-[#05060a] text-[14px]'
     "
   >
-    <!-- NEO MODE: Docked Left 3-Section Rail (Vitals / Bag / Nearby) -->
-    <aside
-      v-if="isNeoUi && snap"
-      data-ui-panel="true"
-      class="neo-area-left neo-dock-panel border-r flex flex-col min-h-0 overflow-hidden select-none"
-    >
-      <NeoLeftVitals
-        :snap="snap"
-        :ailment-border-class="ailmentBorderClass"
-        @cmd="sendCmd"
-        @open-skills="openSkillsTab"
-        @open-equip="openEquipTab"
-      />
-      <NeoLeftBag
-        :snap="snap"
-        :on-drag-commit="handleDragCommit"
-        @cmd="sendCmd"
-        @slot-click="onBagSlotClick"
-      />
-      <NeoLeftNearby
-        :snap="snap"
-        :on-drag-commit="handleDragCommit"
-        @cmd="sendCmd"
-      />
-    </aside>
-
     <!-- PERSISTENT CENTER STAGE: Single canvasHost across Classic <-> Neo (no disconnect / no WebGL reset) -->
     <div :class="isNeoUi ? 'neo-area-center flex flex-col min-w-0 min-h-0 overflow-hidden' : 'contents'">
       <div
@@ -59,7 +33,7 @@
         <!-- NEO MODE: Strictly Transient Center Overlays Only (Reconnect / Teleport-Channel Bar / Achievement Toast) -->
         <div
           v-if="isNeoUi"
-          class="absolute top-2 left-1/2 -translate-x-1/2 z-30 flex flex-col items-center gap-1.5 pointer-events-none max-w-[92%]"
+          class="field-transient absolute left-1/2 -translate-x-1/2 z-30 flex flex-col items-center gap-1.5 pointer-events-none max-w-[92%]"
         >
           <div
             v-if="reconnecting || (!connected && snap)"
@@ -116,64 +90,56 @@
           </div>
         </div>
 
-        <!-- NEO MODE: Compact Cursor Lock (Pointer Lock) Toggle -->
-        <button
-          v-if="isNeoUi && snap"
-          type="button"
-          data-ui-panel="true"
-          class="absolute bottom-2 right-2 z-20 px-2 py-0.5 text-[10px] font-mono rounded-xs border cursor-pointer transition-colors"
-          :class="cursorLocked ? 'border-emerald-400/80 bg-emerald-950/85 text-emerald-200' : 'border-slate-600/70 bg-[#070a0f]/80 text-slate-300 hover:border-teal-400'"
-          :title="cursorLocked ? '已锁定光标到战场画布，按 Esc 或 L 解除' : '将光标锁定到战场画布内（快捷键 L）'"
-          @click="onCursorLockBtnClick($event)"
-        >
-          {{ cursorLocked ? '已锁光标 · Esc' : '[L] 光标锁定' }}
-        </button>
       </div>
 
-      <!-- NEO MODE: Docked Action Bar directly below the pure viewport -->
-      <NeoActionBar
-        v-if="isNeoUi && snap"
-        :snap="snap"
-        :active-club="activeClub"
-        :hotbar-tree-slots="hotbarTreeSlots"
-        :quick-switch-skill="quickSwitchSkill"
-        :equipped-song-card="equippedSongCardHud"
-        :wep-change-info="equippedWepChangeHud"
-        @click-active="clickClubActive"
-        @trigger-skill="handleHotbarClick"
-        @quick-switch="clickQuickSwitch"
-        @open-skills="openSkillsTab"
-        @sing="clickSingHud"
-        @weapon-swap="clickWeaponSwapHud"
-        @compound-switch="clickCompoundSwitchHud"
-        @detonate="sendCmd($event, 'detonate')"
-      />
     </div>
 
-    <!-- NEO MODE: Collapsible Right Dock (Slim Radar + 6-Icon Rail <-> Expanded 6-Tab Terminal) -->
-    <NeoRightDock
-      v-if="isNeoUi && snap"
-      ref="neoRightDockRef"
-      :snap="snap"
-      :clubs="clubs"
-      v-model:active-tab="menuTab"
-      v-model:expanded="neoRightExpanded"
-      :hovered-enemy="hoveredEnemy"
-      :viewport-w="viewportW"
-      :room-label="activeRoomName || roomId"
-      :zoom-pct="zoomPct"
-      :connected="connected"
-      :rtt-ms="rttMs"
-      :rollback-count="rollbackCount"
-      :on-drag-commit="handleDragCommit"
-      @open-teleport-modal="openTeleportTab"
-      @cycle-tab="cycleNeoTabRight"
-      @cmd="sendMenuCmd"
-      @use-slot="triggerBagSlotUse"
-      @zoom="doZoom"
-      @zoom-reset="doZoomReset"
-      @open-system-menu="openSystemMenu"
-    />
+    <template v-if="isNeoUi && snap">
+      <div class="field-panels" v-show="!terminalOpen" :inert="overlayOpen || layoutEditing">
+        <FieldClock :snap="snap" class="battle-clock" :style="{ '--scale': metrics.scale }" />
+        <FieldPanel panel="pack">
+          <NeoLeftBag :snap="snap" :on-drag-commit="handleDragCommit" :inactive="overlayOpen || terminalOpen"
+            @cmd="sendCmd" @open="openEquipTab" @slot-click="onBagSlotClick" />
+        </FieldPanel>
+        <NeoLeftNearby v-if="!layoutEditing && !terminalOpen" :snap="snap" :on-drag-commit="handleDragCommit" @cmd="sendCmd" />
+        <FieldPanel panel="life">
+          <NeoLeftVitals :snap="snap" :ailment-border-class="ailmentBorderClass"
+            @cmd="sendCmd" @open-skills="openSkillsTab" @open-equip="openEquipTab" @open-profile="openEquipTab($event); profileOpen = true" />
+        </FieldPanel>
+        <FieldPanel panel="radar">
+          <NeoRightDock ref="neoRightDockRef" :snap="snap" :hovered-enemy="hoveredEnemy"
+            :cursor-locked="cursorLocked" @cursor-lock="onCursorLockBtnClick"
+            @open-teleport-modal="openTeleportTab" @open-system-menu="openSystemMenu" />
+        </FieldPanel>
+        <FieldPanel panel="arms">
+          <NeoWeapons :snap="snap" :on-drag-commit="handleDragCommit" @cmd="sendCmd" />
+        </FieldPanel>
+        <FieldPanel panel="actions">
+          <NeoActionBar
+            :snap="snap"
+            :active-club="activeClub"
+            :hotbar-tree-slots="hotbarTreeSlots"
+            :quick-switch-skill="quickSwitchSkill"
+            :equipped-song-card="equippedSongCardHud"
+            :wep-change-info="equippedWepChangeHud"
+            @mobility="onHudMobility"
+            @click-active="clickClubActive"
+            @trigger-skill="handleHotbarClick"
+            @quick-switch="clickQuickSwitch"
+            @open-skills="openSkillsTab"
+            @sing="clickSingHud"
+            @weapon-swap="clickWeaponSwapHud"
+            @compound-switch="clickCompoundSwitchHud"
+            @detonate="sendCmd($event, 'detonate')"
+          />
+        </FieldPanel>
+      </div>
+
+      <FieldTerminal v-if="terminalOpen" ref="terminalRef" :snap="snap" :clubs="clubs"
+        :inert="overlayOpen" v-model:active-tab="menuTab" :on-drag-commit="handleDragCommit"
+        @close="terminalOpen = false" @map="openTeleportTab"
+        @cmd="sendMenuCmd" @use-slot="triggerBagSlotUse" />
+    </template>
 
     <!-- NEO MODE: Centered Large 10x10 Chessboard Teleport Modal ([M] or Rail Teleport) -->
     <NeoTeleportModal
@@ -187,7 +153,12 @@
     <!-- NEO MODE: Bottom Bar (Speech + Merged Status/News | Chat) -->
     <NeoBottomComms
       v-if="isNeoUi"
+      v-show="!layoutEditing && !terminalOpen"
+      :inert="overlayOpen"
       ref="neoBottomCommsRef"
+      :network="connected ? (rttMs ? rttMs + ' ms' : '在线') : '重连'"
+      :room="(activeRoomName || roomId) + ' · 回滚 ' + rollbackCount"
+      :zoom-pct="zoomPct" @zoom="doZoom" @zoom-reset="doZoomReset"
       :status-logs="statusLogs"
       :news-logs="newsLogs"
       :chat-logs="chatLogs"
@@ -201,8 +172,8 @@
       class="dts-panel fixed top-16 left-1/2 -translate-x-1/2 px-5 py-2 rounded-sm z-40 border-amber-400 bg-amber-950/90 text-amber-200 text-sm font-bold"
     >
       {{ reconnecting
-        ? `连接已断开，正在自动重连（第 ${reconnectAttempt} 次，角色保留 60 秒）...`
-        : '网络连接已中断（若需重新加入可点击返回大厅）' }}
+        ? `连接已断开，正在自动重连（第 ${reconnectAttempt} 次，连续 20 分钟无输入将被处死）...`
+        : '网络连接已中断（若需返回可点击返回大厅）' }}
     </div>
 
     <!-- Achievement Unlock Toast Stack (Classic; Neo renders cleanly inside top-center HUD stack) -->
@@ -277,7 +248,6 @@
       >
         撰写调查报告
       </button>
-      <button type="button" class="dts-btn py-2 px-3 text-xs font-bold" @click="onReEntry">重新登记</button>
       <button type="button" class="dts-btn py-2 px-3 text-xs font-bold" @click="onLeaveRoom">返回大厅</button>
     </div>
 
@@ -306,8 +276,8 @@
         >
           重看结局剧情
         </button>
-        <button type="button" class="dossier-btn" @click="onReEntry">
-          {{ snap?.matchPhase === 'ended' ? '前往整备登记' : '重新登记参战' }}
+        <button v-if="snap?.matchPhase === 'ended'" type="button" class="dossier-btn" @click="onReEntry">
+          前往整备登记
         </button>
         <button type="button" class="dossier-btn" @click="onViewWinners">查看优胜榜</button>
         <button type="button" class="dossier-btn" @click="onLeaveRoom">返回大厅</button>
@@ -791,7 +761,7 @@
     >
       <span class="text-slate-300">尚未挂载社团</span>
       <button type="button" class="dts-btn active !py-0.5 !px-2 text-xs" @click="openSkillsTab($event)">
-        打开 [M] 技能页下拉选择社团
+        打开技能页选择社团
       </button>
     </div>
     <div
@@ -1014,9 +984,10 @@
     </div>
     </template>
 
-    <!-- Right-Side Slide-Out Half-Screen Menu (Classic Only; Neo uses permanent NeoRightDock) -->
+    <!-- Right-Side Slide-Out Half-Screen Menu (Classic Only) -->
     <RightMenu
       v-if="!isNeoUi && snap"
+      ref="classicMenuRef"
       mode="drawer"
       :open="menuOpen"
       v-model:active-tab="menuTab"
@@ -1093,6 +1064,12 @@
       @teleport="onRadarTeleport"
     />
 
+    <ItemPromptModal
+      :open="itemPromptOpen"
+      :prompt="activeItemPrompt"
+      @close="itemPromptOpen = false"
+    />
+
     <!-- ■DeathNote■ Interactive Target Entry Modal -->
     <DeathNoteModal
       :open="Boolean(deathNoteModal)"
@@ -1104,7 +1081,11 @@
     />
 
     <!-- In-Game System Menu Overlay (Esc) -->
-    <SystemMenuModal
+    <FieldSettings ref="settingsRef" v-if="systemMenuOpen && isNeoUi && snap" :snap="snap" :audio="audioMgr" :connected="connected"
+      :zoom="zoomPct" :rings="showRings" @close="systemMenuOpen = false" @detach-lobby="onDetachToLobby"
+      @toggle-rings="toggleRingsFromSystem" @reset-zoom="resetZoomFromSystem"
+      @preview="requestPreview" />
+    <SystemMenuModal v-else
       :open="systemMenuOpen"
       :room-name="activeRoomName || roomId"
       :player-name="snap?.self.name || playerName"
@@ -1114,7 +1095,6 @@
       :audio-state="audioState"
       @close="systemMenuOpen = false"
       @detach-lobby="onDetachToLobby"
-      @leave-room="onLeaveRoom"
       @open-tactical="openTacticalFromSystem"
       @toggle-rings="toggleRingsFromSystem"
       @reset-zoom="resetZoomFromSystem"
@@ -1154,6 +1134,7 @@ import BattleSpeechBar from './BattleSpeechBar.vue';
 import DeathNoteModal from './DeathNoteModal.vue';
 import EnemyIntelCard from './EnemyIntelCard.vue';
 import RadarScanModal from './RadarScanModal.vue';
+import ItemPromptModal from './ItemPromptModal.vue';
 import RightMenu, { type MenuTabId } from './RightMenu.vue';
 import DeathMomentModal from './report/DeathMomentModal.vue';
 import InvestigationReportSheet from './report/InvestigationReportSheet.vue';
@@ -1163,6 +1144,13 @@ import StoryModal from './StoryModal.vue';
 import SystemMenuModal from './SystemMenuModal.vue';
 import TacticalRadar from './TacticalRadar.vue';
 import TitleBadge from './TitleBadge.vue';
+import { provideFieldLayout } from '../game/fieldLayout';
+import { provideFieldLoot } from '../game/fieldLoot';
+import FieldPanel from './neo/FieldPanel.vue';
+import FieldTerminal from './neo/FieldTerminal.vue';
+import FieldSettings from './neo/FieldSettings.vue';
+import FieldClock from './neo/FieldClock.vue';
+import NeoWeapons from './neo/NeoWeapons.vue';
 import NeoActionBar from './neo/NeoActionBar.vue';
 import NeoBottomComms from './neo/NeoBottomComms.vue';
 import NeoLeftBag from './neo/NeoLeftBag.vue';
@@ -1172,23 +1160,21 @@ import NeoRightDock from './neo/NeoRightDock.vue';
 import NeoTeleportModal from './neo/NeoTeleportModal.vue';
 import {
   canMergeItemsPreview,
+  cancelFieldDrag,
   dragState,
   isDragOrRecent,
   startDragImmediate,
   startDragWithThreshold,
   torusDist,
+  wearableSlot,
   type DragItemPreview,
   type DragSource,
   type DropTarget,
 } from '../game/dragDrop';
-import {
-  ACTION_ACTIVE,
-  ACTION_ATTACK,
-  ACTION_HOLD_ATTACK,
-  ACTION_HOLD_MOBILITY,
-  ACTION_MOBILITY_TAP,
-  GameNetClient,
-} from '../game/net';
+import { actionCode, fieldKeys, normalizeFieldHint } from '../game/fieldKeys';
+import { ArenaControls, isFieldEditor } from '../game/arenaControls';
+import type { ActionHotbarSlot } from '../game/fieldActions';
+import { GameNetClient } from '../game/net';
 import { ClientPredictor } from '../game/predictor';
 import { ArenaRenderer, MAP_SIZE } from '../game/renderer';
 import { getMapWeatherExposure } from '../game/renderer/weatherProfiles';
@@ -1198,7 +1184,12 @@ import { ammoKindLabel, formatDurability, formatItemFlags, itemKindLabel, weapon
 import { getWepChangeInfo, loadSpecialCraftCatalog } from '../game/crafting';
 import { isNeoUi } from '../game/uiTheme';
 import { chestDetails, chestPrompt, chestTargetId, nearbyChestItems, nearbyChests } from '../game/nearbyChests';
-import type { ActorView, BagItemView, ClubInfoSummary, ClubTreeSkill, EventStoryView, GroundItemView, LogEntry, RadarReportView, SpecialCraftCatalog, WorldSnapshot } from '../game/types';
+import type { ActorView, BagItemView, ClubInfoSummary, ClubTreeSkill, EventStoryView, GroundItemView, ItemPromptView, LogEntry, RadarReportView, SpecialCraftCatalog, WorldSnapshot } from '../game/types';
+
+const LIVE_MENU_KEYS = new Set([
+  'KeyW', 'KeyA', 'KeyS', 'KeyD', 'ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight',
+  'ShiftLeft', 'ShiftRight', 'Space', 'KeyJ', 'KeyE', 'KeyZ', 'KeyX', 'KeyC', 'KeyR', 'KeyL',
+]);
 
 const props = defineProps<{
   roomId: string;
@@ -1212,6 +1203,7 @@ const props = defineProps<{
   killMsg?: string;
   lastWord?: string;
   token?: string;
+  sessionToken?: string;
 }>();
 
 const emit = defineEmits<{
@@ -1238,6 +1230,7 @@ const emit = defineEmits<{
 }>();
 
 const canvasHost = ref<HTMLElement | null>(null);
+const classicMenuRef = ref<InstanceType<typeof RightMenu> | null>(null);
 const neoRightDockRef = ref<InstanceType<typeof NeoRightDock> | null>(null);
 const neoBottomCommsRef = ref<InstanceType<typeof NeoBottomComms> | null>(null);
 const classicRadarRef = ref<InstanceType<typeof TacticalRadar> | null>(null);
@@ -1251,8 +1244,10 @@ const rollbackCount = ref(0);
 const activeRoomName = ref(props.roomName);
 const roomMode = ref<'standard' | 'quick' | 'demo' | string>('quick');
 const snap = shallowRef<WorldSnapshot | null>(null);
-const viewportW = ref(typeof window !== 'undefined' ? window.innerWidth : 1920);
-const neoRightExpanded = ref(false);
+const terminalOpen = ref(false);
+const terminalRef = ref<InstanceType<typeof FieldTerminal>>();
+const { prefs, save: saveField, metrics, profileOpen, editing: layoutEditing } = provideFieldLayout();
+const loot = provideFieldLoot(snap, sendMenuCmd, isNeoUi, prefs);
 const neoTeleportModalOpen = ref(false);
 const clubs = ref<ClubInfoSummary[]>([]);
 const pendingTargetItem = ref<{ source: BagItemView } | null>(null);
@@ -1274,6 +1269,9 @@ const activeEventStory = ref<EventStoryView | null>(null);
 const radarModalOpen = ref(false);
 const activeRadarReport = ref<RadarReportView | null>(null);
 let lastSeenRadarSeq = 0;
+const itemPromptOpen = ref(false);
+const activeItemPrompt = ref<ItemPromptView | null>(null);
+let lastSeenItemPromptSeq = 0;
 
 const reportTransitionActive = computed(() =>
   (snap.value?.matchPhase === 'ended' && endingStage.value === 'transition') ||
@@ -1398,7 +1396,7 @@ const unreadNews = ref(0);
 const unreadChat = ref(0);
 const chatScope = ref<'public' | 'team'>('public');
 const chatInput = ref('');
-const showRings = ref(false);
+const showRings = ref(prefs.value.rings);
 const logMinimized = ref(false);
 const zoomPct = ref(100);
 const audioMgr = new GameAudioManager();
@@ -1409,29 +1407,26 @@ watch(weatherQuality, (q) => {
   }
 });
 
-const NEO_DOCK_TABS: MenuTabId[] = ['equip', 'craft', 'teleport', 'skills', 'shop', 'team'];
 const systemMenuOpen = ref(false);
+const settingsRef = ref<InstanceType<typeof FieldSettings>>();
 const menuOpen = ref(false);
 const menuTab = ref<MenuTabId>('equip');
-const lastNonTeleportTab = ref<MenuTabId>('equip');
 const hoveredEnemy = ref<ActorView | null>(null);
 const canvasHovered = ref(false);
 const cursorLocked = ref(false);
 let lockedMouseX = 0;
 let lockedMouseY = 0;
 let lastWheelSwitchMs = 0;
-const hideSystemCursorForReticle = computed(() => {
-  return (
-    canvasHovered.value &&
-    snap.value?.self.alive !== false &&
-    !systemMenuOpen.value &&
-    !neoTeleportModalOpen.value &&
-    !radarModalOpen.value &&
-    !dragState.active &&
-    !pendingTargetItem.value &&
-    !deathNoteModal.value
-  );
-});
+const editing = ref(false);
+const presentationOpen = computed(() => endingStoryOpen.value || eventStoryOpen.value ||
+  deathStage.value === 'modal' || reportTransitionActive.value || !!activeReportSheetView.value ||
+  snap.value?.matchPhase === 'ended');
+const overlayOpen = computed(() => presentationOpen.value || systemMenuOpen.value || neoTeleportModalOpen.value ||
+  radarModalOpen.value || itemPromptOpen.value || !!pendingTargetItem.value || !!deathNoteModal.value);
+const combatInputBlocked = computed(() => overlayOpen.value || editing.value || layoutEditing.value);
+const hideSystemCursorForReticle = computed(() =>
+  canvasHovered.value && snap.value?.self.alive !== false && !combatInputBlocked.value && !dragState.active,
+);
 
 const visibleLogs = computed(() => {
   if (logTab.value === 'news') return newsLogs.value;
@@ -1633,6 +1628,13 @@ const dragGhostHint = computed<{ text: string; textClass: string; borderClass: s
   if (!src) {
     return { text: '', textClass: 'text-slate-300', borderClass: 'border-slate-500 bg-[#10141c]/95' };
   }
+  if (tgt.kind === 'gear' || tgt.kind === 'craft') {
+    const craft = tgt.kind === 'craft';
+    const valid = src.sourceKind === 'bag' && (craft ? src.item.stack !== 0 : tgt.gear === wearableSlot(src.item.kind));
+    return valid
+      ? { text: craft ? '松手放入材料池' : '松手穿戴装备', textClass: 'text-emerald-200', borderClass: 'border-emerald-400 bg-[#12261a]/95' }
+      : { text: craft ? '请从背包选择有效材料' : '请拖入此部位的背包装备', textClass: 'text-rose-300', borderClass: 'border-rose-500 bg-[#251015]/95' };
+  }
   if (tgt.kind === 'weapon') {
     if (src.sourceKind === 'weapon') {
       return { text: '原槽位（拖到空位卸下、拖到武器槽互换、拖到地图丢弃）', textClass: 'text-slate-300', borderClass: 'border-slate-400 bg-[#10141c]/95' };
@@ -1650,7 +1652,7 @@ const dragGhostHint = computed<{ text: string; textClass: string; borderClass: s
       return { text: '副手槽仅限武器放入', textClass: 'text-rose-300', borderClass: 'border-rose-500 bg-[#251015]/95' };
     }
     if (src.sourceKind === 'weapon') {
-      return { text: '松手交换主手与副手武器 [Q]', textClass: 'text-cyan-200', borderClass: 'border-cyan-400 bg-[#10212b]/95' };
+      return { text: '松手交换主手与副手武器 [' + fieldKeys.value.Q + ']', textClass: 'text-cyan-200', borderClass: 'border-cyan-400 bg-[#10212b]/95' };
     }
     return { text: '松手装备至 [Q/副] 副手武器槽', textClass: 'text-cyan-200', borderClass: 'border-cyan-400 bg-[#10212b]/95' };
   }
@@ -1743,39 +1745,34 @@ watch(hideSystemCursorForReticle, (visible) => {
   renderer.setCursorReticleVisible(visible);
 }, { immediate: true });
 
-watch(
-  [systemMenuOpen, neoTeleportModalOpen, radarModalOpen, () => Boolean(pendingTargetItem.value), () => Boolean(deathNoteModal.value)],
-  ([sys, tp, rad, tgt, dn]) => {
-    if (sys || tp || rad || tgt || dn) {
-      exitCursorLock();
-      return;
-    }
-    if (hasLastMouse) {
-      nextTick(() => {
-        canvasHovered.value = isArenaCanvasTarget(document.elementFromPoint(lastMouseX, lastMouseY));
-      });
-    }
-  },
-);
+const controls = new ArenaControls();
+watch(combatInputBlocked, (blocked) => {
+  if (blocked) {
+    controls.reset();
+    cancelFieldDrag();
+    exitCursorLock();
+    hoveredEnemy.value = null;
+  }
+}, { flush: 'sync' });
 
-function clearHeldControls(): void {
-  keys.clear();
-  shiftHeld = false;
-  lmbHeld = false;
-  reverseAimLockUntilSend = false;
-  pendingAttack = false;
-  pendingActive = false;
-  pendingMobTap = false;
-  ctrlTapPending = false;
+watch(() => dragState.active, (active) => {
+  if (active) controls.cancelAttack();
+});
+
+function onFocusChange(ev: FocusEvent): void {
+  editing.value = isFieldEditor(ev.type === 'focusin' ? ev.target : ev.relatedTarget);
+}
+
+function onHudMobility(held: boolean): void {
+  controls.setHudMobility(held && !combatInputBlocked.value && !dragState.active);
 }
 
 function openSkillsTab(ev?: Event): void {
   blurTarget(ev);
   menuTab.value = 'skills';
-  lastNonTeleportTab.value = 'skills';
   if (isNeoUi.value) {
     neoTeleportModalOpen.value = false;
-    neoRightExpanded.value = true;
+    terminalOpen.value = true;
   } else {
     menuOpen.value = true;
   }
@@ -1794,29 +1791,12 @@ function openTeleportTab(ev?: Event): void {
 function openEquipTab(ev?: Event): void {
   blurTarget(ev);
   menuTab.value = 'equip';
-  lastNonTeleportTab.value = 'equip';
   if (isNeoUi.value) {
     neoTeleportModalOpen.value = false;
-    neoRightExpanded.value = true;
+    terminalOpen.value = true;
   } else {
     menuOpen.value = true;
   }
-}
-
-function cycleNeoTabRight(): void {
-  if (!neoRightExpanded.value) {
-    if (menuTab.value === 'nearby' || menuTab.value === 'teleport') {
-      menuTab.value = lastNonTeleportTab.value;
-    }
-    neoRightExpanded.value = true;
-    return;
-  }
-  const idx = NEO_DOCK_TABS.indexOf(menuTab.value);
-  const next = NEO_DOCK_TABS[(idx >= 0 ? idx + 1 : 0) % NEO_DOCK_TABS.length];
-  if (next !== 'teleport') {
-    lastNonTeleportTab.value = next;
-  }
-  menuTab.value = next;
 }
 
 function toggleNeoTeleportModal(): void {
@@ -1827,7 +1807,7 @@ function clickClubActive(ev: Event): void {
   blurTarget(ev);
   if (!activeClub.value?.active?.id) return;
   if ((snap.value?.self.activeCd ?? 0) <= 0) {
-    pendingActive = true;
+    controls.active();
   }
 }
 
@@ -1837,17 +1817,11 @@ const activeClub = computed(() => {
   return clubs.value.find((c) => c.id === s.self.clubId) ?? null;
 });
 
-interface HotbarSlotItem {
-  key: 'Z' | 'X' | 'C';
-  skill: ClubTreeSkill | null;
-  needsBranchChoice?: boolean;
-}
-
-const hotbarTreeSlots = computed<HotbarSlotItem[]>(() => {
+const hotbarTreeSlots = computed<ActionHotbarSlot[]>(() => {
   const s = snap.value;
   const club = activeClub.value;
   if (!s || !club?.skillTree?.length) return [];
-  const out: HotbarSlotItem[] = [];
+  const out: ActionHotbarSlot[] = [];
   for (const key of ['Z', 'X', 'C'] as const) {
     const cands = club.skillTree.filter((sk) => sk.slotKey === key);
     if (cands.length === 0) continue;
@@ -1908,6 +1882,19 @@ function clickCompoundSwitchHud(ev: Event): void {
   net.sendCommand('compound_mode_switch', { delta: 1 });
 }
 
+let previewCanvas: HTMLCanvasElement | undefined;
+function requestPreview(canvas?: HTMLCanvasElement) { previewCanvas = canvas; }
+
+// Copy only when the layout preview opens or resizes, before WebGL discards the frame.
+function capturePreview(target: HTMLCanvasElement) {
+  const source = getArenaCanvasEl();
+  if (!source?.width || !source.height) return;
+  previewCanvas = undefined;
+  target.width = 680;
+  target.height = Math.min(1024, Math.round(680 * source.height / source.width));
+  target.getContext('2d')?.drawImage(source, 0, 0, target.width, target.height);
+}
+
 function getArenaCanvasEl(): HTMLCanvasElement | null {
   return canvasHost.value?.querySelector('canvas') ?? null;
 }
@@ -1943,9 +1930,7 @@ function toggleCursorLock(): void {
     document.exitPointerLock?.();
     return;
   }
-  if (systemMenuOpen.value || neoTeleportModalOpen.value || radarModalOpen.value || pendingTargetItem.value || deathNoteModal.value) {
-    return;
-  }
+  if (combatInputBlocked.value || terminalOpen.value) return;
   initLockedMouseCoords();
   try {
     const res = canvas.requestPointerLock?.() as unknown as Promise<void> | undefined;
@@ -1978,7 +1963,7 @@ function clickQuickSwitch(ev: Event, skillId: string): void {
   net.sendCommand('use_skill', { skillId });
 }
 
-function skillBarSlotClass(item: HotbarSlotItem): string {
+function skillBarSlotClass(item: ActionHotbarSlot): string {
   const s = snap.value;
   if (!s || !item.skill) return 'border-slate-700 bg-[#0b0e14] opacity-55';
   if (!s.self.weaponMatched) return 'border-slate-700 bg-[#0b0e14] opacity-55';
@@ -1990,7 +1975,7 @@ function skillBarSlotClass(item: HotbarSlotItem): string {
   return 'border-[#334155] bg-[#0f1622] hover:border-cyan-400';
 }
 
-function hotbarSubText(item: HotbarSlotItem): string {
+function hotbarSubText(item: ActionHotbarSlot): string {
   const s = snap.value;
   if (!s || !item.skill) return '--';
   if (item.needsBranchChoice) return '点此抉择';
@@ -2003,7 +1988,7 @@ function hotbarSubText(item: HotbarSlotItem): string {
   return '可释放';
 }
 
-function hotbarSubTextClass(item: HotbarSlotItem): string {
+function hotbarSubTextClass(item: ActionHotbarSlot): string {
   const s = snap.value;
   if (!s || !item.skill) return 'text-slate-500';
   if (s.self.armedSkillId === item.skill.id) return 'text-amber-300 font-bold';
@@ -2017,19 +2002,15 @@ function triggerSkillSlot(key: 'Z' | 'X' | 'C'): void {
   const item = hotbarTreeSlots.value.find((it) => it.key === key);
   if (!item || !item.skill) return;
   if (item.needsBranchChoice) {
-    menuTab.value = 'skills';
-    lastNonTeleportTab.value = 'skills';
-    if (isNeoUi.value) {
-      neoRightExpanded.value = true;
-    } else {
-      menuOpen.value = true;
-    }
+    const skillId = item.skill.id;
+    openSkillsTab();
+    nextTick(() => (isNeoUi.value ? terminalRef.value : classicMenuRef.value)?.revealSkill(skillId));
     return;
   }
   net.sendCommand('use_skill', { skillId: item.skill.id });
 }
 
-function handleHotbarClick(ev: Event, item: HotbarSlotItem): void {
+function handleHotbarClick(ev: Event, item: ActionHotbarSlot): void {
   blurTarget(ev);
   triggerSkillSlot(item.key);
 }
@@ -2037,13 +2018,13 @@ function handleHotbarClick(ev: Event, item: HotbarSlotItem): void {
 function openSystemMenu(ev: Event): void {
   blurTarget(ev);
   systemMenuOpen.value = true;
-  clearHeldControls();
+  controls.reset();
 }
 
 function openTacticalFromSystem(): void {
   systemMenuOpen.value = false;
   if (isNeoUi.value) {
-    neoRightExpanded.value = true;
+    terminalOpen.value = true;
   } else {
     menuOpen.value = true;
   }
@@ -2051,6 +2032,7 @@ function openTacticalFromSystem(): void {
 
 function toggleRingsFromSystem(): void {
   showRings.value = !showRings.value;
+  if (isNeoUi.value) saveField({ rings: showRings.value });
   renderer.showDebugRings = showRings.value;
 }
 
@@ -2060,6 +2042,11 @@ function resetZoomFromSystem(): void {
 
 function onDetachToLobby(): void {
   systemMenuOpen.value = false;
+  if (snap.value && (!snap.value.self.alive || snap.value.matchPhase === 'ended')) {
+    net.disconnectKeepSession();
+    emit('exit-lobby');
+    return;
+  }
   const tok = net.getSessionToken();
   net.detachToLobby();
   emit('detach-lobby', {
@@ -2074,60 +2061,31 @@ function onDetachToLobby(): void {
 }
 
 function onLeaveRoom(): void {
-  systemMenuOpen.value = false;
-  net.explicitLeave();
-  emit('exit-lobby');
+  onDetachToLobby();
 }
 
 function onViewWinners(): void {
   systemMenuOpen.value = false;
-  net.explicitLeave();
+  net.disconnectKeepSession();
   emit('view-winners');
 }
 
-const keys = new Set<string>();
-let shiftHeld = false;
-let lmbHeld = false;
-let holdSentTick = false;
-let reverseAimLockUntilSend = false;
-let aimYaw = 0;
+let rawAimYaw = 0;
 let aimDistM = 6.5;
 let lastMouseX = 0;
 let lastMouseY = 0;
 let hasLastMouse = false;
 const seenSoundPingIds = new Set<number>();
 
-const WP_CHARGE_CLASSES = new Set(['wp_club', 'wp_heavy_club', 'wp_gauntlet', 'wp_whip', 'wp_brick']);
-function isChargeAttackWeapon(self: ActorView | undefined): boolean {
-  return !!self?.weaponClass && WP_CHARGE_CLASSES.has(self.weaponClass);
-}
-function isReverseSlingshotWeapon(self: ActorView | undefined): boolean {
-  return self?.weaponKey === 'WC' && self?.weaponClass !== 'wb_default';
-}
-function normYaw(rad: number): number {
-  let a = rad;
-  while (a > Math.PI) a -= Math.PI * 2;
-  while (a < -Math.PI) a += Math.PI * 2;
-  return a;
-}
 function updateAimFromPointer(clientX: number, clientY: number): void {
   lastMouseX = clientX;
   lastMouseY = clientY;
   hasLastMouse = true;
   renderer.setCursorFromScreen(clientX, clientY);
-  const rawYaw = renderer.getAimYawFromScreen(clientX, clientY);
-  const rawDist = renderer.getAimDistMetersFromScreen(clientX, clientY);
-  const self = snap.value?.self;
-  if (isReverseSlingshotWeapon(self) && (lmbHeld || keys.has('KeyJ') || reverseAimLockUntilSend)) {
-    aimYaw = normYaw(rawYaw + Math.PI);
-  } else {
-    aimYaw = rawYaw;
-  }
-  aimDistM = rawDist;
+  rawAimYaw = renderer.getAimYawFromScreen(clientX, clientY);
+  aimDistM = renderer.getAimDistMetersFromScreen(clientX, clientY);
 }
-let pendingAttack = false;
-let pendingActive = false;
-let pendingMobTap = false;
+
 let rafId: number | null = null;
 
 function pct(cur: number, max: number): number {
@@ -2217,6 +2175,14 @@ function hotbarSlotClass(slotNum: number): string {
 }
 
 function handleDragCommit(src: DragSource, target: DropTarget): void {
+  if (isNeoUi.value && (overlayOpen.value || loot.pending.value)) return;
+  if (isNeoUi.value && ['ground', 'chest', 'corpse'].includes(src.sourceKind) &&
+      target.slot && ['bag', 'weapon', 'offhand'].includes(target.kind)) {
+    if (target.kind === 'offhand' && !src.item.kind.startsWith('W')) return;
+    if (target.kind === 'weapon' && !/^(W|GB)/.test(src.item.kind)) return;
+    loot.drop(src, target.slot);
+    return;
+  }
   if (target.kind === 'weapon') {
     if (src.sourceKind === 'weapon') return;
     if (src.sourceKind === 'offhand') {
@@ -2300,18 +2266,14 @@ function handleDragCommit(src: DragSource, target: DropTarget): void {
 function onWeaponHandlePointerDown(ev: PointerEvent): void {
   const s = snap.value?.self;
   if (!s?.weaponKey || s.weaponKey === 'WN' || !equippedWeaponView.value) return;
-  lmbHeld = false;
-  pendingAttack = false;
-  holdSentTick = false;
+  controls.cancelAttack();
   startDragImmediate(ev, { sourceKind: 'weapon', fromSlot: 1, item: { ...equippedWeaponView.value } }, handleDragCommit);
 }
 
 function onWeaponHotbarPointerDown(ev: PointerEvent): void {
   const s = snap.value?.self;
   if (!s?.weaponKey || s.weaponKey === 'WN' || !equippedWeaponView.value) return;
-  lmbHeld = false;
-  pendingAttack = false;
-  holdSentTick = false;
+  controls.cancelAttack();
   startDragWithThreshold(ev, { sourceKind: 'weapon', fromSlot: 1, item: { ...equippedWeaponView.value } }, handleDragCommit);
 }
 
@@ -2323,18 +2285,14 @@ function onRadarTeleport(mapId: number): void {
 function onHotbarHandlePointerDown(ev: PointerEvent, slotNum: number): void {
   const it = bagItemAt(slotNum);
   if (!it) return;
-  lmbHeld = false;
-  pendingAttack = false;
-  holdSentTick = false;
+  controls.cancelAttack();
   startDragImmediate(ev, { sourceKind: 'bag', fromSlot: slotNum, item: { ...it } }, handleDragCommit);
 }
 
 function onHotbarSlotPointerDown(ev: PointerEvent, slotNum: number): void {
   const it = bagItemAt(slotNum);
   if (!it) return;
-  lmbHeld = false;
-  pendingAttack = false;
-  holdSentTick = false;
+  controls.cancelAttack();
   startDragWithThreshold(
     ev,
     { sourceKind: 'bag', fromSlot: slotNum, item: { ...it } },
@@ -2344,9 +2302,7 @@ function onHotbarSlotPointerDown(ev: PointerEvent, slotNum: number): void {
 }
 
 function onGroundHandlePointerDown(ev: PointerEvent, gi: GroundItemView): void {
-  lmbHeld = false;
-  pendingAttack = false;
-  holdSentTick = false;
+  controls.cancelAttack();
   startDragImmediate(
     ev,
     {
@@ -2498,12 +2454,12 @@ function triggerBagSlotUse(slotNum: number): void {
   const item = bagItemAt(slotNum);
   if (!item) return;
   if (item.needsTarget && item.targetKind === 'deathnote') {
-    clearHeldControls();
+    controls.reset();
     deathNoteModal.value = { slot: item.slot, itemName: item.name };
     return;
   }
   if (item.needsTarget) {
-    clearHeldControls();
+    controls.reset();
     targetTextArg.value = '';
     pendingTargetItem.value = { source: item };
     return;
@@ -2532,13 +2488,17 @@ function confirmTargetItemUse(targetSlot: number): void {
 }
 
 function onReEntry(): void {
-  clearHeldControls();
-  net.explicitLeave();
+  controls.reset();
+  net.disconnectKeepSession();
   emit('re-entry');
 }
 
 function handleInteractKey(): void {
-  if (isNeoUi.value || snap.value?.nearDoorId || snap.value?.nearDeviceId) {
+  if (isNeoUi.value) {
+    loot.interact();
+    return;
+  }
+  if (snap.value?.nearDoorId || snap.value?.nearDeviceId) {
     net.sendCommand('interact');
     return;
   }
@@ -2568,142 +2528,132 @@ function toggleLogCollapse(ev: Event): void {
   }
 }
 
-let ctrlTapPending = false;
+function closeTopPanel(): void {
+  if (cancelFieldDrag()) return;
+  if (settingsRef.value) settingsRef.value.back();
+  else if (systemMenuOpen.value) systemMenuOpen.value = false;
+  else if (radarModalOpen.value) radarModalOpen.value = false;
+  else if (itemPromptOpen.value) itemPromptOpen.value = false;
+  else if (deathNoteModal.value) deathNoteModal.value = null;
+  else if (pendingTargetItem.value) pendingTargetItem.value = null;
+  else if (neoTeleportModalOpen.value) neoTeleportModalOpen.value = false;
+  else if (profileOpen.value) profileOpen.value = false;
+  else if (loot.pending.value) loot.cancel();
+  else if (cursorLocked.value) exitCursorLock();
+  else if (isNeoUi.value && neoBottomCommsRef.value?.isHistoryOpen()) neoBottomCommsRef.value.closeHistory();
+  else if (isNeoUi.value && terminalOpen.value) terminalOpen.value = false;
+  else if (!isNeoUi.value && menuOpen.value) menuOpen.value = false;
+  else if (snap.value?.self.channelKind) net.sendCommand('cancel_channel');
+  else systemMenuOpen.value = true;
+}
 
 function onKeyDown(e: KeyboardEvent): void {
-  const tag = (e.target as HTMLElement)?.tagName;
-  if (tag === 'INPUT' || tag === 'SELECT' || tag === 'TEXTAREA') {
-    if (e.code === 'Escape') (e.target as HTMLElement).blur();
+  if (e.isComposing || e.defaultPrevented || presentationOpen.value) return;
+  const code = actionCode(e.code);
+  if (isFieldEditor(e.target)) {
+    if (code === 'Escape') e.target.blur();
     return;
   }
-  shiftHeld = e.shiftKey;
-  const code = e.code;
-  if (code !== 'ControlLeft' && code !== 'ControlRight') {
-    ctrlTapPending = false;
-  } else if (!e.repeat) {
-    ctrlTapPending = true;
+  if (code === 'Escape') {
+    e.preventDefault();
+    if (!e.repeat) closeTopPanel();
+    return;
   }
+  if (code === 'KeyM' && neoTeleportModalOpen.value && !systemMenuOpen.value && !radarModalOpen.value) {
+    if (!e.repeat) neoTeleportModalOpen.value = false;
+    return;
+  }
+  if (isNeoUi.value && !overlayOpen.value && !layoutEditing.value && !dragState.active &&
+      !e.altKey && !e.ctrlKey && !e.metaKey) {
+    if (code === 'Tab') {
+      e.preventDefault();
+      if (e.repeat) return;
+      if (terminalOpen.value) terminalOpen.value = false;
+      else openEquipTab();
+      return;
+    }
+    if (profileOpen.value) return;
+    if (loot.pending.value) {
+      if (!e.repeat && /^(Digit|Numpad)[2-7]$/.test(code)) loot.replace(Number(code.slice(-1)));
+      if (!e.repeat && code === 'KeyF') loot.confirm();
+      if (/^(Digit|Numpad)[2-7]$/.test(code) || code === 'KeyF') return;
+    }
+    if (terminalOpen.value) {
+      if (e.repeat) return;
+      if (code === 'KeyM') openTeleportTab();
+      if (!loot.pending.value && code === 'KeyQ') net.sendCommand('swap_offhand');
+      if (!loot.pending.value && code === 'KeyF') loot.interact(true);
+      if (!loot.pending.value && /^(Digit|Numpad)[2-7]$/.test(code)) triggerBagSlotUse(Number(code.slice(-1)));
+      if (!LIVE_MENU_KEYS.has(code)) return;
+    }
+  }
+  if (combatInputBlocked.value || dragState.active) return;
+  if (code === 'ControlLeft' || code === 'ControlRight') {
+    if (!e.repeat) controls.ctrlTapPending = true;
+    return;
+  }
+  controls.ctrlTapPending = false;
+  if (!code || e.ctrlKey || e.altKey || e.metaKey) return;
   if (['Space', 'ShiftLeft', 'ShiftRight', 'Tab', 'ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight'].includes(code)) {
     e.preventDefault();
   }
-  if (!keys.has(code) && code === 'Escape') {
-    if (deathNoteModal.value) {
-      deathNoteModal.value = null;
-      clearHeldControls();
-    } else if (pendingTargetItem.value) {
-      pendingTargetItem.value = null;
-      clearHeldControls();
-    } else if (radarModalOpen.value) {
-      radarModalOpen.value = false;
-    } else if (isNeoUi.value && neoTeleportModalOpen.value) {
-      neoTeleportModalOpen.value = false;
-    } else if (snap.value?.self.channelKind) {
-      net.sendCommand('cancel_channel');
-    } else if (isNeoUi.value && neoBottomCommsRef.value?.isHistoryOpen()) {
-      neoBottomCommsRef.value.closeHistory();
-    } else if (isNeoUi.value && neoRightExpanded.value) {
-      neoRightExpanded.value = false;
-    } else if (!isNeoUi.value && menuOpen.value) {
-      menuOpen.value = false;
-    } else {
-      systemMenuOpen.value = !systemMenuOpen.value;
-      if (systemMenuOpen.value) clearHeldControls();
-    }
-    keys.add(code);
+  if (code === 'Equal' || code === 'NumpadAdd' || code === 'Minus' || code === 'NumpadSubtract') {
+    e.preventDefault();
+    zoomPct.value = renderer.zoomBy(code === 'Equal' || code === 'NumpadAdd' ? 4 : -4);
     return;
   }
-  if (systemMenuOpen.value || pendingTargetItem.value || deathNoteModal.value) {
-    return;
-  }
-  if (code === 'Enter' && !e.repeat && isNeoUi.value && !neoTeleportModalOpen.value && !radarModalOpen.value && !deathNoteModal.value) {
+  // Repeats from a key held through chat, a modal or a window blur must not resume an action.
+  if (e.repeat || controls.keys.has(code)) return;
+  if (code === 'Enter' && isNeoUi.value) {
     e.preventDefault();
     neoBottomCommsRef.value?.focusChatInput();
     return;
   }
-  if (code === 'Equal' || code === 'NumpadAdd') {
-    e.preventDefault();
-    zoomPct.value = renderer.zoomBy(4);
+  if (code === 'KeyJ') {
+    controls.pressAttack('keyboard', snap.value?.self);
+    return;
   }
-  if (code === 'Minus' || code === 'NumpadSubtract') {
-    e.preventDefault();
-    zoomPct.value = renderer.zoomBy(-4);
-  }
-  if (code === 'Digit0' || code === 'Numpad0') {
-    zoomPct.value = renderer.resetZoom();
-  }
-  if (!keys.has(code)) {
-    if (code === 'Tab') {
-      if (isNeoUi.value) cycleNeoTabRight();
-      else menuOpen.value = !menuOpen.value;
-    }
-    if (code === 'KeyM') {
+  controls.keys.add(code);
+  switch (code) {
+    case 'Digit0': case 'Numpad0': zoomPct.value = renderer.resetZoom(); break;
+    case 'Tab':
+      menuOpen.value = !menuOpen.value;
+      break;
+    case 'KeyM':
       if (isNeoUi.value) toggleNeoTeleportModal();
       else menuOpen.value = !menuOpen.value;
-    }
-    if (code === 'ShiftLeft' || code === 'ShiftRight' || code === 'Space') pendingMobTap = true;
-    if (code === 'KeyJ') {
-      keys.add(code);
-      holdSentTick = false;
-      reverseAimLockUntilSend = false;
-      const self = snap.value?.self;
-      if (!isReverseSlingshotWeapon(self) && !isChargeAttackWeapon(self)) pendingAttack = true;
-      if (hasLastMouse) updateAimFromPointer(lastMouseX, lastMouseY);
-      return;
-    }
-    if (code === 'KeyZ') triggerSkillSlot('Z');
-    if (code === 'KeyX') triggerSkillSlot('X');
-    if (code === 'KeyC') triggerSkillSlot('C');
-    if (code === 'KeyL' && !e.ctrlKey && !e.metaKey && !e.altKey) {
-      e.preventDefault();
-      toggleCursorLock();
-      return;
-    }
-    if (code === 'KeyQ' && !e.ctrlKey && !e.metaKey && !e.altKey) {
-      net.sendCommand('swap_offhand');
-      return;
-    }
-    if (code === 'KeyR') net.sendCommand('reload');
-    if (code === 'KeyF') handleInteractKey();
-    if (code === 'KeyE' && activeClub.value?.active?.id) pendingActive = true;
-    if (['Digit2', 'Digit3', 'Digit4', 'Digit5', 'Digit6', 'Digit7'].includes(code)) {
-      triggerBagSlotUse(Number(code.replace('Digit', '')));
-    }
+      break;
+    case 'ShiftLeft': case 'ShiftRight': case 'Space': controls.mobilityTap(); break;
+    case 'KeyZ': case 'KeyX': case 'KeyC': triggerSkillSlot(code === 'KeyZ' ? 'Z' : code === 'KeyX' ? 'X' : 'C'); break;
+    case 'KeyL': e.preventDefault(); toggleCursorLock(); break;
+    case 'KeyQ': net.sendCommand('swap_offhand'); break;
+    case 'KeyR': net.sendCommand('reload'); break;
+    case 'KeyF': handleInteractKey(); break;
+    case 'KeyE': if (activeClub.value?.active?.id) controls.active(); break;
+    default:
+      if (/^(Digit|Numpad)[2-7]$/.test(code)) triggerBagSlotUse(Number(code.slice(-1)));
   }
-  keys.add(code);
 }
 
 function onKeyUp(e: KeyboardEvent): void {
-  shiftHeld = e.shiftKey;
-  const self = snap.value?.self;
-  if (e.code === 'KeyJ') {
-    if (isReverseSlingshotWeapon(self)) {
-      reverseAimLockUntilSend = true;
-      if (hasLastMouse) updateAimFromPointer(lastMouseX, lastMouseY);
-      if (!holdSentTick) pendingAttack = true;
-    } else if (isChargeAttackWeapon(self) && !holdSentTick) {
-      pendingAttack = true;
-    }
-    keys.delete(e.code);
-    if (!isReverseSlingshotWeapon(self) && hasLastMouse) {
-      updateAimFromPointer(lastMouseX, lastMouseY);
-    }
+  const code = actionCode(e.code);
+  if (code === 'KeyJ') {
+    controls.releaseAttack('keyboard', snap.value?.self);
     return;
   }
-  if ((e.code === 'ControlLeft' || e.code === 'ControlRight') && ctrlTapPending && !systemMenuOpen.value) {
-    net.sendCommand('stance_cycle');
+  if (code === 'ControlLeft' || code === 'ControlRight') {
+    if (controls.ctrlTapPending && !combatInputBlocked.value && !dragState.active) net.sendCommand('stance_cycle');
+    controls.ctrlTapPending = false;
   }
-  if (e.code === 'ControlLeft' || e.code === 'ControlRight') {
-    ctrlTapPending = false;
-  }
-  keys.delete(e.code);
+  controls.keys.delete(code);
 }
 
 function onWindowBlur(): void {
-  clearHeldControls();
+  controls.reset();
   hoveredEnemy.value = null;
   canvasHovered.value = false;
   if (connected.value && snap.value) {
-    const seq = net.sendInput(0, 0, aimYaw, 0, aimDistM);
+    const seq = net.sendInput(0, 0, rawAimYaw, 0, aimDistM);
     predictor.predictStep(seq, 0, 0, snap.value);
   }
 }
@@ -2714,7 +2664,11 @@ function isArenaCanvasTarget(target: EventTarget | null): boolean {
 }
 
 function onPointerMove(e: PointerEvent): void {
-  shiftHeld = e.shiftKey;
+  canvasHovered.value = cursorLocked.value || isArenaCanvasTarget(e.target);
+  if (combatInputBlocked.value || dragState.active) {
+    hoveredEnemy.value = null;
+    return;
+  }
   if (cursorLocked.value) {
     const host = canvasHost.value;
     if (host) {
@@ -2726,22 +2680,12 @@ function onPointerMove(e: PointerEvent): void {
       lockedMouseX = Math.max(minX, Math.min(maxX, lockedMouseX + e.movementX));
       lockedMouseY = Math.max(minY, Math.min(maxY, lockedMouseY + e.movementY));
     }
-    canvasHovered.value = true;
-    updateAimFromPointer(lockedMouseX, lockedMouseY);
-    if (!systemMenuOpen.value && !dragState.active) {
-      hoveredEnemy.value = renderer.hitTestEnemyAtScreen(lockedMouseX, lockedMouseY);
-    } else {
-      hoveredEnemy.value = null;
-    }
-    return;
   }
-  canvasHovered.value = isArenaCanvasTarget(e.target);
-  updateAimFromPointer(e.clientX, e.clientY);
-  if (!systemMenuOpen.value && !dragState.active && canvasHovered.value) {
-    hoveredEnemy.value = renderer.hitTestEnemyAtScreen(e.clientX, e.clientY);
-  } else {
-    hoveredEnemy.value = null;
-  }
+  const px = cursorLocked.value ? lockedMouseX : e.clientX;
+  const py = cursorLocked.value ? lockedMouseY : e.clientY;
+  // A click on a HUD action must use the last aim on the battlefield.
+  if (canvasHovered.value || controls.mouseDown) updateAimFromPointer(px, py);
+  hoveredEnemy.value = canvasHovered.value ? renderer.hitTestEnemyAtScreen(px, py) : null;
 }
 
 function onViewportRectDirty(): void {
@@ -2756,73 +2700,29 @@ function isUiInteractionTarget(target: EventTarget | null): boolean {
 }
 
 function onMouseDown(e: MouseEvent): void {
-  if (systemMenuOpen.value || pendingTargetItem.value || isDragOrRecent()) return;
+  if (combatInputBlocked.value || isDragOrRecent()) return;
   if (!cursorLocked.value && isUiInteractionTarget(e.target)) return;
-  const px = cursorLocked.value ? lockedMouseX : e.clientX;
-  const py = cursorLocked.value ? lockedMouseY : e.clientY;
+  if (e.ctrlKey) controls.ctrlTapPending = false;
+  updateAimFromPointer(cursorLocked.value ? lockedMouseX : e.clientX, cursorLocked.value ? lockedMouseY : e.clientY);
   const self = snap.value?.self;
-  if (e.button === 0) {
-    lmbHeld = true;
-    holdSentTick = false;
-    reverseAimLockUntilSend = false;
-    updateAimFromPointer(px, py);
-    if (!isReverseSlingshotWeapon(self) && !isChargeAttackWeapon(self)) {
-      pendingAttack = true;
-    }
-  } else {
-    updateAimFromPointer(px, py);
-  }
-  if (e.button === 2) {
-    if (self && (self.weaponKey === 'WD' || (self.armedMines + self.pendingMines) > 0)) {
-      net.sendCommand('detonate');
-    }
+  if (e.button === 0) controls.pressAttack('mouse', self);
+  if (e.button === 2 && self && (self.weaponKey === 'WD' || (self.armedMines + self.pendingMines) > 0)) {
+    net.sendCommand('detonate');
   }
 }
 
 function onMouseUp(e: MouseEvent): void {
-  if (e.button === 0) {
-    // Only a press that began cleanly on the battlefield canvas (lmbHeld) may trigger an attack on release
-    if (!lmbHeld) {
-      reverseAimLockUntilSend = false;
-      return;
-    }
-    if (systemMenuOpen.value || pendingTargetItem.value || isDragOrRecent()) {
-      lmbHeld = false;
-      reverseAimLockUntilSend = false;
-      return;
-    }
-    const px = cursorLocked.value ? lockedMouseX : e.clientX;
-    const py = cursorLocked.value ? lockedMouseY : e.clientY;
-    const self = snap.value?.self;
-    if (isReverseSlingshotWeapon(self)) {
-      reverseAimLockUntilSend = true;
-      updateAimFromPointer(px, py);
-      if (!holdSentTick) {
-        pendingAttack = true;
-      }
-      lmbHeld = false;
-    } else {
-      if (isChargeAttackWeapon(self) && !holdSentTick) {
-        pendingAttack = true;
-      }
-      lmbHeld = false;
-      updateAimFromPointer(px, py);
-    }
+  if (e.button !== 0 || !controls.mouseDown) return;
+  if (combatInputBlocked.value || isDragOrRecent()) {
+    controls.cancelAttack();
+    return;
   }
+  updateAimFromPointer(cursorLocked.value ? lockedMouseX : e.clientX, cursorLocked.value ? lockedMouseY : e.clientY);
+  controls.releaseAttack('mouse', snap.value?.self);
 }
 
 function onWheel(e: WheelEvent): void {
-  if (e.deltaY === 0 || !snap.value?.self.weaponAltKey) return;
-  if (
-    systemMenuOpen.value ||
-    neoTeleportModalOpen.value ||
-    radarModalOpen.value ||
-    pendingTargetItem.value ||
-    deathNoteModal.value ||
-    snap.value.matchPhase === 'ended'
-  ) {
-    return;
-  }
+  if (e.deltaY === 0 || !snap.value?.self.weaponAltKey || combatInputBlocked.value || dragState.active) return;
   if (!cursorLocked.value) {
     const el = e.target as HTMLElement | null;
     if (el?.closest('[data-ui-panel="true"], input, textarea, select, .dts-panel, .neo-hud-frame')) {
@@ -2845,7 +2745,6 @@ function onContextMenu(e: MouseEvent): void {
 }
 
 function onWindowResize(): void {
-  viewportW.value = window.innerWidth;
   scheduleRendererResize();
 }
 
@@ -2867,17 +2766,37 @@ function scheduleRendererResize(): void {
 }
 
 watch(isNeoUi, (neo) => {
+  controls.reset();
   if (neo && menuTab.value === 'nearby') {
     menuTab.value = 'equip';
   }
+  loot.cancel();
+  cancelFieldDrag();
+  terminalOpen.value = false;
+  menuOpen.value = false;
+  layoutEditing.value = false;
   if (!neo) {
     neoTeleportModalOpen.value = false;
   }
   nextTick(() => scheduleRendererResize());
 });
 
-watch(neoRightExpanded, () => {
-  nextTick(() => scheduleRendererResize());
+watch(terminalOpen, (open) => {
+  cancelFieldDrag();
+  if (open) {
+    controls.cancelAttack();
+    exitCursorLock();
+    neoBottomCommsRef.value?.closeHistory();
+    if (menuTab.value !== 'equip') loot.cancel();
+  }
+});
+watch(presentationOpen, (open) => {
+  if (!open) return;
+  terminalOpen.value = false;
+  layoutEditing.value = false;
+  systemMenuOpen.value = false;
+  neoTeleportModalOpen.value = false;
+  loot.cancel();
 });
 
 onMounted(async () => {
@@ -2903,6 +2822,8 @@ onMounted(async () => {
   window.addEventListener('keydown', onKeyDown);
   window.addEventListener('keyup', onKeyUp);
   window.addEventListener('blur', onWindowBlur);
+  document.addEventListener('focusin', onFocusChange);
+  document.addEventListener('focusout', onFocusChange);
   window.addEventListener('pointermove', onPointerMove, { passive: true });
   window.addEventListener('mousedown', onMouseDown);
   window.addEventListener('mouseup', onMouseUp);
@@ -2914,6 +2835,7 @@ onMounted(async () => {
     {
       roomId: props.roomId,
       token: props.token,
+      sessionToken: props.sessionToken,
       name: props.playerName,
       club: props.clubId,
       avatar: props.avatar,
@@ -2933,8 +2855,11 @@ onMounted(async () => {
       onWelcome: (_id, list, info) => {
         clubs.value = list;
         lastSeenRadarSeq = 0;
+        lastSeenItemPromptSeq = 0;
         activeRadarReport.value = null;
+        activeItemPrompt.value = null;
         radarModalOpen.value = false;
+        itemPromptOpen.value = false;
         deathNoteModal.value = null;
         if (info?.roomName) activeRoomName.value = info.roomName;
         if (info?.roomMode) roomMode.value = info.roomMode;
@@ -2969,6 +2894,11 @@ onMounted(async () => {
           lastSeenRadarSeq = s.radarReport.scanSeq;
           activeRadarReport.value = s.radarReport;
           radarModalOpen.value = true;
+        }
+        if (s.itemPrompt && s.itemPrompt.promptSeq > lastSeenItemPromptSeq) {
+          lastSeenItemPromptSeq = s.itemPrompt.promptSeq;
+          activeItemPrompt.value = s.itemPrompt;
+          itemPromptOpen.value = true;
         }
         if (s.matchPhase === 'ended') {
           deathStage.value = 'none';
@@ -3051,7 +2981,7 @@ onMounted(async () => {
           destTab = 'chat';
           targetList = chatLogs.value;
         }
-        targetList.push(entry);
+        targetList.push(normalizeFieldHint(entry));
         if (targetList.length > 80) targetList.shift();
         if (logTab.value !== destTab) {
           if (destTab === 'status') unreadStatus.value += 1;
@@ -3072,39 +3002,12 @@ onMounted(async () => {
   let simAccum = 0;
 
   const emitFixedInputStep = () => {
-    if (systemMenuOpen.value || dragState.active || Boolean(pendingTargetItem.value)) {
-      pendingAttack = false;
-      pendingActive = false;
-      pendingMobTap = false;
-      const seq = net.sendInput(0, 0, aimYaw, 0, aimDistM);
-      predictor.predictStep(seq, 0, 0, snap.value);
-      return;
-    }
-
-    let mx = 0;
-    let my = 0;
-    if (keys.has('KeyA') || keys.has('ArrowLeft')) mx -= 1;
-    if (keys.has('KeyD') || keys.has('ArrowRight')) mx += 1;
-    if (keys.has('KeyW') || keys.has('ArrowUp')) my -= 1;
-    if (keys.has('KeyS') || keys.has('ArrowDown')) my += 1;
-
-    let bits = 0;
-    if (pendingAttack) { bits |= ACTION_ATTACK; pendingAttack = false; }
-    if (pendingActive) { bits |= ACTION_ACTIVE; pendingActive = false; }
-    if (pendingMobTap) { bits |= ACTION_MOBILITY_TAP; pendingMobTap = false; }
-    if (shiftHeld || keys.has('ShiftLeft') || keys.has('ShiftRight') || keys.has('Space')) {
-      bits |= ACTION_HOLD_MOBILITY;
-    }
-    if (lmbHeld || keys.has('KeyJ')) {
-      bits |= ACTION_HOLD_ATTACK;
-      holdSentTick = true;
-    }
-
-    const seq = net.sendInput(mx, my, aimYaw, bits, aimDistM);
-    if (reverseAimLockUntilSend && !(bits & ACTION_HOLD_ATTACK)) {
-      reverseAimLockUntilSend = false;
-      if (hasLastMouse) updateAimFromPointer(lastMouseX, lastMouseY);
-    }
+    const blocked = combatInputBlocked.value || dragState.active;
+    const mx = blocked ? 0 : controls.moveX;
+    const my = blocked ? 0 : controls.moveY;
+    const yaw = controls.aimYaw(rawAimYaw, snap.value?.self);
+    const bits = controls.consumeActions();
+    const seq = net.sendInput(mx, my, yaw, blocked ? 0 : bits, aimDistM);
     predictor.predictStep(seq, mx, my, snap.value);
   };
 
@@ -3130,8 +3033,9 @@ onMounted(async () => {
         snap.value,
         predPos,
         dtSec,
-        hasLastMouse ? { yaw: aimYaw, distM: aimDistM } : undefined,
+        hasLastMouse ? { yaw: controls.aimYaw(rawAimYaw, snap.value.self), distM: aimDistM } : undefined,
       );
+      if (previewCanvas) capturePreview(previewCanvas);
       const selfX = predPos?.x ?? snap.value.self.x;
       const selfY = predPos?.y ?? snap.value.self.y;
       if (isNeoUi.value) {
@@ -3146,11 +3050,14 @@ onMounted(async () => {
 });
 
 onBeforeUnmount(() => {
+  cancelFieldDrag();
   window.removeEventListener('resize', onWindowResize);
   window.removeEventListener('scroll', onViewportRectDirty);
   window.removeEventListener('keydown', onKeyDown);
   window.removeEventListener('keyup', onKeyUp);
   window.removeEventListener('blur', onWindowBlur);
+  document.removeEventListener('focusin', onFocusChange);
+  document.removeEventListener('focusout', onFocusChange);
   window.removeEventListener('pointermove', onPointerMove);
   window.removeEventListener('mousedown', onMouseDown);
   window.removeEventListener('mouseup', onMouseUp);

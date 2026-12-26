@@ -23,18 +23,40 @@ var stanceOrder = []string{"loot", "combat", "stealth_defend", "heal"}
 
 // SessionStatusInfo summarizes a player's live room/AFK session state for lobby resume checks.
 type SessionStatusInfo struct {
-	Active            bool    `json:"active"`
-	RoomID            string  `json:"roomId,omitempty"`
-	RoomName          string  `json:"roomName,omitempty"`
-	ActorID           uint64  `json:"actorId,omitempty"`
-	ActorName         string  `json:"actorName,omitempty"`
-	Alive             bool    `json:"alive"`
-	MapID             int     `json:"mapId,omitempty"`
-	MapName           string  `json:"mapName,omitempty"`
-	MatchPhase        string  `json:"matchPhase,omitempty"`
-	Disconnected      bool    `json:"disconnected"`
-	AwayInLobby       bool    `json:"awayInLobby"`
-	DisconnectLeftSec float64 `json:"disconnectLeftSec"`
+	Active            bool                   `json:"active"`
+	RoomID            string                 `json:"roomId,omitempty"`
+	RoomName          string                 `json:"roomName,omitempty"`
+	SessionToken      string                 `json:"sessionToken,omitempty"`
+	Status            RoomParticipationState `json:"status,omitempty"`
+	ActorID           uint64                 `json:"actorId,omitempty"`
+	ActorName         string                 `json:"actorName,omitempty"`
+	Alive             bool                   `json:"alive"`
+	Eliminated        bool                   `json:"eliminated,omitempty"`
+	Escaped           bool                   `json:"escaped,omitempty"`
+	CanRejoin         bool                   `json:"canRejoin"`
+	CanViewReport     bool                   `json:"canViewReport"`
+	ClubID            int                    `json:"clubId,omitempty"`
+	Avatar            string                 `json:"avatar,omitempty"`
+	RoundNum          int                    `json:"roundNum,omitempty"`
+	MapID             int                    `json:"mapId,omitempty"`
+	MapName           string                 `json:"mapName,omitempty"`
+	MatchPhase        string                 `json:"matchPhase,omitempty"`
+	DeathCause        string                 `json:"deathCause,omitempty"`
+	EndingType        string                 `json:"endingType,omitempty"`
+	Disconnected      bool                   `json:"disconnected"`
+	AwayInLobby       bool                   `json:"awayInLobby"`
+	DisconnectLeftSec float64                `json:"disconnectLeftSec"`
+}
+
+// PlayerRoomReport packages an eliminated, escaped, or ended participant's archival report for lobby viewing.
+type PlayerRoomReport struct {
+	RoomID   string                            `json:"roomId"`
+	RoomName string                            `json:"roomName"`
+	RoundNum int                               `json:"roundNum"`
+	Status   RoomParticipationState            `json:"status"`
+	Report   *protocol.InvestigationReportView `json:"report"`
+	Ending   *protocol.MatchEndingView         `json:"ending,omitempty"`
+	Death    *protocol.DeathReportView         `json:"death,omitempty"`
 }
 
 // ChannelState tracks unified timed channeling (supply consumption, corpse looting, shop buy).
@@ -316,6 +338,8 @@ type Projectile struct {
 	OwnerID         uint64
 	Kind            string // "bullet" | "talisman" | "thrown"
 	WeaponKey       string
+	IconID          string
+	SpriteKey       string
 	DmgMult         float64
 	WfSpFactor      float64
 	X, Y            float64
@@ -360,6 +384,7 @@ type Mine struct {
 	ID            uint64
 	OwnerID       uint64
 	WeaponKey     string
+	IconID        string
 	DmgMult       float64
 	X, Y          float64
 	PlantedAt     float64
@@ -376,21 +401,22 @@ type Mine struct {
 }
 
 type SlashFX struct {
-	ID         uint64
-	OwnerID    uint64
-	Kind       string
-	SubKind    string
-	ComboStep  int
-	Elem       string
-	Color      string
-	Colors     []string
-	X, Y       float64
-	Yaw        float64
-	MinRadiusM float64
-	RadiusM    float64
-	WidthM     float64
-	ArcDeg     float64
-	TTL        float64
+	ID           uint64
+	OwnerID      uint64
+	Kind         string
+	SubKind      string
+	WeaponIconID string
+	ComboStep    int
+	Elem         string
+	Color        string
+	Colors       []string
+	X, Y         float64
+	Yaw          float64
+	MinRadiusM   float64
+	RadiusM      float64
+	WidthM       float64
+	ArcDeg       float64
+	TTL          float64
 }
 
 type SmokeCloud struct {

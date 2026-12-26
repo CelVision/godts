@@ -179,7 +179,7 @@ func (s *Server) handleWS(w http.ResponseWriter, r *http.Request) {
 		spawnMapID = sm
 	}
 
-	if sessionToken == "" || !room.HasActiveSession(sessionToken) {
+	if !room.HasExistingParticipant(userID, sessionToken) {
 		if okOpen, reason := room.CanAcceptNewEntry(); !okOpen {
 			writeJSON(w, http.StatusConflict, protocol.EntryClosedResponse[engine.RoomSummary]{
 				Error:       reason,
@@ -309,9 +309,16 @@ func (s *Server) handleWS(w http.ResponseWriter, r *http.Request) {
 		if err := json.Unmarshal(data, &env); err != nil {
 			continue
 		}
+		if isPlayerActivityCommand(env.Type) {
+			room.Sim.TouchPlayerActivity(sub.ActorID)
+		}
 		switch env.Type {
 		case "leave_room":
-			explicitLeave = true
+			if room.Mode == "demo" {
+				explicitLeave = true
+			} else {
+				detachedToLobby = true
+			}
 			return
 		case "detach_to_lobby":
 			detachedToLobby = true
@@ -405,8 +412,6 @@ func (s *Server) handleWS(w http.ResponseWriter, r *http.Request) {
 			room.Sim.Sing(sub.ActorID)
 		case "heal_injury":
 			room.Sim.HealInjury(sub.ActorID)
-		case "heal_ailment":
-			room.Sim.HealAilment(sub.ActorID)
 		case "craft":
 			var p struct {
 				RecipeIdx int `json:"recipeIdx"`
@@ -513,23 +518,10 @@ func (s *Server) handleWS(w http.ResponseWriter, r *http.Request) {
 			}
 		case "reload":
 			room.Sim.ManualReload(sub.ActorID)
-		case "loot_corpse":
-			var p struct {
-				CorpseID   uint64 `json:"corpseId"`
-				ItemIdx    int    `json:"itemIdx"`
-				TargetSlot int    `json:"targetSlot"`
-			}
+		case "loot_corpse", "loot_chest", "pickup_item":
+			var p protocol.LootPayload
 			if err := json.Unmarshal(env.Payload, &p); err == nil {
-				room.Sim.StartLootCorpse(sub.ActorID, p.CorpseID, p.ItemIdx, p.TargetSlot)
-			}
-		case "loot_chest":
-			var p struct {
-				ChestID    uint64 `json:"chestId"`
-				ItemIdx    int    `json:"itemIdx"`
-				TargetSlot int    `json:"targetSlot"`
-			}
-			if err := json.Unmarshal(env.Payload, &p); err == nil {
-				room.Sim.LootChestItem(sub.ActorID, p.ChestID, p.ItemIdx, p.TargetSlot)
+				room.Sim.HandleLoot(sub.ActorID, env.Type, p)
 			}
 		case "toggle_door":
 			var p struct {
@@ -544,14 +536,6 @@ func (s *Server) handleWS(w http.ResponseWriter, r *http.Request) {
 			}
 			if err := json.Unmarshal(env.Payload, &p); err == nil {
 				room.Sim.UseDevice(sub.ActorID, p.DeviceID)
-			}
-		case "pickup_item":
-			var p struct {
-				ItemID     uint64 `json:"itemId"`
-				TargetSlot int    `json:"targetSlot"`
-			}
-			if err := json.Unmarshal(env.Payload, &p); err == nil {
-				room.Sim.PickupGroundItem(sub.ActorID, p.ItemID, p.TargetSlot)
 			}
 		case "swap_bag_slots":
 			var p struct {
@@ -597,6 +581,24 @@ func (s *Server) handleWS(w http.ResponseWriter, r *http.Request) {
 		case "team_leave":
 			room.Sim.LeaveTeam(sub.ActorID)
 		}
+	}
+}
+
+func isPlayerActivityCommand(envType string) bool {
+	switch envType {
+	case "select_club", "switch_club", "stance_cycle", "toggle_talent",
+		"interact", "detonate", "use_slot", "use_deathnote",
+		"equip_slot", "unequip_slot", "weapon_swap", "swap_offhand", "compound_mode_switch",
+		"sing", "heal_injury", "craft", "craft_mix",
+		"upgrade_skill", "use_skill", "buy_item", "teleport",
+		"console_weather", "console_search", "console_radar", "console_area", "console_dbutton",
+		"demo_inflict", "respawn_bots", "advance_restrict", "admin_spawn_item", "admin_inspect_item",
+		"reload", "loot_corpse", "loot_chest", "pickup_item",
+		"toggle_door", "use_device", "swap_bag_slots", "drop_slot", "cancel_channel",
+		"chat", "team_create", "team_join", "team_leave":
+		return true
+	default:
+		return false
 	}
 }
 

@@ -380,20 +380,21 @@ func (w *SimWorld) performMeleeGeometryLocked(z *MapZone, att *Actor, shape, sla
 		ttl = 0.26
 	}
 	z.Slashes = append(z.Slashes, SlashFX{
-		ID:         w.allocID(),
-		OwnerID:    att.ID,
-		Kind:       slashKind,
-		SubKind:    subKind,
-		ComboStep:  att.ComboStep,
-		Color:      color,
-		X:          att.X,
-		Y:          att.Y,
-		Yaw:        att.AimYaw,
-		MinRadiusM: minRangeM,
-		RadiusM:    rangeM,
-		WidthM:     widthM,
-		ArcDeg:     arcDeg,
-		TTL:        ttl,
+		ID:           w.allocID(),
+		OwnerID:      att.ID,
+		Kind:         slashKind,
+		SubKind:      subKind,
+		WeaponIconID: w.resolveActorWeaponIconID(att),
+		ComboStep:    att.ComboStep,
+		Color:        color,
+		X:            att.X,
+		Y:            att.Y,
+		Yaw:          att.AimYaw,
+		MinRadiusM:   minRangeM,
+		RadiusM:      rangeM,
+		WidthM:       widthM,
+		ArcDeg:       arcDeg,
+		TTL:          ttl,
 	})
 	dashBackM := opts.DistM
 	opts.DistM = 0
@@ -451,7 +452,117 @@ func (w *SimWorld) sweepHitsTarget(att *Actor, sw *ActiveMeleeSweep, tx, ty, tr 
 	return math.Abs(normalizeAngle(ang-sw.Yaw)) <= halfRad
 }
 
+func (w *SimWorld) emitGunshotPingLocked(z *MapZone, a *Actor, ttl float64) {
+	if z == nil || a == nil || JudgeWeaponSilenced(a.Equipment["weapon"]) {
+		return
+	}
+	z.SoundPings = append(z.SoundPings, SoundPing{
+		ID: w.allocID(), Kind: "gunshot", X: a.X, Y: a.Y, TTL: ttl,
+	})
+}
+
+func (w *SimWorld) fireBowArrowLocked(z *MapZone, a *Actor, prof config.WeaponActionSpec, chargeRatio, dmgMult float64, armedSkill string, burst *BurstTracker, burstWave int) {
+	if z == nil || a == nil {
+		return
+	}
+	chargeRatio = clampFloat(chargeRatio, 0, 1)
+	hitRatio := w.ComputeHitRatio(a, "WB")
+	minRangeR := prof.MinRangeRatio
+	if minRangeR <= 0 {
+		minRangeR = 0.55
+	}
+	rangeM := prof.RangeM * (minRangeR + (1.0-minRangeR)*chargeRatio) * (0.85 + 0.15*hitRatio)
+	baseSpd := prof.ProjectileMps
+	if baseSpd <= 0 {
+		baseSpd = 28.0
+	}
+	spd := baseSpd * (0.65 + 0.50*chargeRatio)
+	radiusM := math.Max(0.22, prof.WidthM*0.5)
+	pierceTargets := 0
+	if chargeRatio >= 0.95 {
+		pierceTargets = 1
+	}
+	wep := a.Equipment["weapon"]
+	elem := primaryElemForItem(wep, "")
+	color := "#67e8f9"
+	if elem != "" {
+		color = elemColorHex(elem)
+	}
+	sx := WrapCoord(a.X+math.Cos(a.AimYaw)*(ActorRadius+0.25), MapSize)
+	sy := WrapCoord(a.Y+math.Sin(a.AimYaw)*(ActorRadius+0.25), MapSize)
+	if p := w.spawnStyledProjectileLocked(z, a, "arrow", sx, sy, a.AimYaw, spd, rangeM, radiusM, "WB", dmgMult, 0, 1.0, armedSkill, "bullet", "", "", color, nil, pierceTargets == 0, 0, nil); p != nil {
+		p.SpriteKey = JudgeProjectileSpriteKey("arrow", "WB", "bullet", elem)
+		p.PierceRemaining = pierceTargets
+		p.Burst = burst
+		p.BurstWave = burstWave
+	}
+}
+
+func (w *SimWorld) triggerWBBowAttackLocked(z *MapZone, a *Actor, prof config.WeaponActionSpec, chargeRatio float64, fromTap bool) {
+	chargeRatio = clampFloat(chargeRatio, 0, 1)
+	if fromTap && !a.IsBot {
+		chargeRatio = math.Min(chargeRatio, 0.35)
+	}
+	wep := a.Equipment["weapon"]
+	rule := gunAmmoRuleForItem(wep)
+	w.syncActorGunStateLocked(a)
+	if a.ReloadLeft > 0 {
+		return
+	}
+	armedSkill := w.consumeArmedSkillLocked(a)
+	if !a.IsBot && !rule.InfiniteAmmo && a.MagAmmo <= 0 {
+		if armedSkill != "" {
+			a.ArmedSkillID = armedSkill
+		}
+		if rule.CanReload && w.findCompatibleAmmoSlot(a, wep) >= 0 {
+			w.startReloadLocked(a, -1)
+			return
+		}
+		a.AttackCD = 0.45
+		a.FireSlowLeft = 0.50
+		if a.SP >= 6 {
+			a.SP -= 6
+		}
+		w.performMeleeGeometryLocked(z, a, "sector", "gunbutt", prof.WeaponClass, "", 0, 1.75, 0, 95, CombatOpts{
+			WeaponKey:   "WP",
+			IsGunButt:   true,
+			DmgMult:     0.9,
+			SourceLabel: "弓身砸击",
+		}, 0)
+		return
+	}
+	matched := w.isClubWeaponMatched(a)
+	hitRatio := w.ComputeHitRatio(a, "WB")
+	fatigueMult, _ := w.spendAttackStaminaLocked(a, "WB", prof, matched)
+	w.consumeGunAmmoLocked(a, 1)
+	a.AttackCD = (prof.WindupSec + prof.RecoverySec) / hitRatio
+	a.FireSlowLeft = 0.50
+	minDmg := prof.MinDmgMult
+	if minDmg <= 0 {
+		minDmg = 0.55
+	}
+	maxDmg := prof.MaxDmgMult
+	if maxDmg <= 0 {
+		maxDmg = 1.35
+	}
+	dmgMult := (minDmg + (maxDmg-minDmg)*chargeRatio) * fatigueMult
+	postCap := 0
+	if wep != nil && wep.Stack > 0 && !rule.InfiniteAmmo {
+		postCap = wep.Stack
+	}
+	burst, extra := w.prepareMultiHitBurstLocked(a, "WB", postCap)
+	w.fireBowArrowLocked(z, a, prof, chargeRatio, dmgMult, armedSkill, burst, 0)
+	w.queueMultiHitFollowupsLocked(a, "WB", burst, extra, armedSkill, fatigueMult, 1.0)
+	if !a.IsBot && !rule.InfiniteAmmo && a.MagAmmo == 0 && rule.CanReload && w.findCompatibleAmmoSlot(a, wep) >= 0 {
+		w.startReloadLocked(a, -1)
+	}
+}
+
 func (w *SimWorld) triggerWPChargeAttackLocked(z *MapZone, a *Actor, prof config.WeaponActionSpec, chargeRatio float64, fromTap bool) {
+	if w.equippedWeaponKey(a) == "WB" {
+		w.triggerWBBowAttackLocked(z, a, prof, chargeRatio, fromTap)
+		return
+	}
 	chargeRatio = clampFloat(chargeRatio, 0, 1)
 	if fromTap {
 		chargeRatio = 0
@@ -510,8 +621,16 @@ func (w *SimWorld) triggerWPChargeAttackLocked(z *MapZone, a *Actor, prof config
 	} else if a.ComboStep == 1 {
 		dmgMult *= 1.25
 	}
-	a.ComboStep = (a.ComboStep + 1) % 2
-	a.ComboResetT = 0.6
+	maxSteps := prof.ComboSteps
+	if maxSteps <= 0 {
+		maxSteps = 2
+	}
+	winSec := prof.ComboWindowSec
+	if winSec <= 0 {
+		winSec = 0.6
+	}
+	a.ComboStep = (a.ComboStep + 1) % maxSteps
+	a.ComboResetT = winSec
 
 	minRangeR := prof.MinRangeRatio
 	if minRangeR <= 0 {
@@ -616,7 +735,7 @@ func (w *SimWorld) fireBeamStrikeLocked(z *MapZone, att *Actor, ox, oy, yaw, ran
 		ArcDeg:  0,
 		TTL:     0.22,
 	})
-	if opts.WeaponKey == "WG" || opts.WeaponKey == "WJ" {
+	if (opts.WeaponKey == "WG" || opts.WeaponKey == "WJ") && !JudgeWeaponSilenced(att.Equipment["weapon"]) {
 		z.SoundPings = append(z.SoundPings, SoundPing{
 			ID: w.allocID(), Kind: "laser", X: ox, Y: oy, TTL: 1.8,
 		})
@@ -741,6 +860,8 @@ func (w *SimWorld) spawnStyledProjectileLocked(z *MapZone, att *Actor, kind stri
 		OwnerID:         att.ID,
 		Kind:            kind,
 		WeaponKey:       wepKey,
+		IconID:          w.resolveActorWeaponIconID(att),
+		SpriteKey:       JudgeProjectileSpriteKey(kind, wepKey, shape, ""),
 		DmgMult:         dmgMult,
 		WfSpFactor:      wfSpFactor,
 		SubPattern:      subPattern,
@@ -882,7 +1003,7 @@ func (w *SimWorld) deliverGunSubclassLocked(z *MapZone, a *Actor, prof config.We
 				p.BurstWave = burstWave
 			}
 		}
-		z.SoundPings = append(z.SoundPings, SoundPing{ID: w.allocID(), Kind: "gunshot", X: a.X, Y: a.Y, TTL: 2.0})
+		w.emitGunshotPingLocked(z, a, 2.0)
 	case "proj_gas":
 		if color == "#f97316" && elem == "" {
 			color = "#94a3b8"
@@ -897,7 +1018,7 @@ func (w *SimWorld) deliverGunSubclassLocked(z *MapZone, a *Actor, prof config.We
 			p.Burst = burst
 			p.BurstWave = burstWave
 		}
-		z.SoundPings = append(z.SoundPings, SoundPing{ID: w.allocID(), Kind: "gunshot", X: a.X, Y: a.Y, TTL: 1.6})
+		w.emitGunshotPingLocked(z, a, 1.6)
 	case "proj_cannon":
 		dist := a.LastInput.AimDistM
 		if isFollowup && a.BurstRangeM > 0 {
@@ -927,6 +1048,8 @@ func (w *SimWorld) deliverGunSubclassLocked(z *MapZone, a *Actor, prof config.We
 			OwnerID:         a.ID,
 			Kind:            "cannon",
 			WeaponKey:       wepKey,
+			IconID:          w.resolveActorWeaponIconID(a),
+			SpriteKey:       JudgeProjectileSpriteKey("cannon", wepKey, "cannon", ""),
 			DmgMult:         dmgMult * 1.15,
 			WfSpFactor:      1.0,
 			Shape:           "cannon",
@@ -952,9 +1075,9 @@ func (w *SimWorld) deliverGunSubclassLocked(z *MapZone, a *Actor, prof config.We
 			Burst:           burst,
 			BurstWave:       burstWave,
 		}
-		z.SoundPings = append(z.SoundPings, SoundPing{ID: w.allocID(), Kind: "gunshot", X: a.X, Y: a.Y, TTL: 2.2})
+		w.emitGunshotPingLocked(z, a, 2.2)
 	default:
-		// proj_flat (wg_semi, wg_burst, wj_heavy, wb_default)
+		// proj_flat (wg_semi, wg_burst, wj_heavy)
 		if !isFollowup && wepKey != "WB" {
 			opts := CombatOpts{
 				WeaponKey:   wepKey,
@@ -965,7 +1088,7 @@ func (w *SimWorld) deliverGunSubclassLocked(z *MapZone, a *Actor, prof config.We
 				BurstWave:   burstWave,
 			}
 			if w.tryLagCompBulletHit(z, a, a.AimYaw, prof.ProjectileMps, rangeM, opts) {
-				z.SoundPings = append(z.SoundPings, SoundPing{ID: w.allocID(), Kind: "gunshot", X: a.X, Y: a.Y, TTL: 2.2})
+				w.emitGunshotPingLocked(z, a, 2.2)
 				return
 			}
 		}
@@ -982,7 +1105,7 @@ func (w *SimWorld) deliverGunSubclassLocked(z *MapZone, a *Actor, prof config.We
 			p.Burst = burst
 			p.BurstWave = burstWave
 		}
-		z.SoundPings = append(z.SoundPings, SoundPing{ID: w.allocID(), Kind: "gunshot", X: a.X, Y: a.Y, TTL: 2.2})
+		w.emitGunshotPingLocked(z, a, 2.2)
 	}
 }
 
@@ -1384,6 +1507,7 @@ func (w *SimWorld) deliverWFAttackLocked(z *MapZone, a *Actor, prof config.Weapo
 			pid := w.allocID()
 			z.Projectiles[pid] = &Projectile{
 				ID: pid, OwnerID: a.ID, Kind: "wf_orb", WeaponKey: "WF",
+				IconID: w.resolveActorWeaponIconID(a), SpriteKey: JudgeProjectileSpriteKey("wf_orb", "WF", spec.Shape, ""),
 				DmgMult: dmgMult, WfSpFactor: wfFactor, Shape: spec.Shape, Color: primaryCol, Colors: spec.Colors, RadiusM: rad,
 				X: sx, Y: sy, StartX: sx, StartY: sy, VX: math.Cos(yaw) * spd, VY: math.Sin(yaw) * spd,
 				TargetX: tx, TargetY: ty, LandRadiusM: blastR, Lobbed: true,

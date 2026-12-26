@@ -1,11 +1,11 @@
 <template>
   <footer
     data-ui-panel="true"
-    class="neo-area-bottom neo-dock-panel border-t relative flex items-center min-h-0 overflow-visible bg-[#070a0f]"
+    class="neo-area-bottom" :class="{ opened: historyOpen }"
   >
     <!-- Floating Battle Speech Subtitle (completely hidden when idle: 0px wasted!) -->
     <div
-      class="absolute bottom-full left-2 right-2 mb-1.5 z-30 pointer-events-none flex justify-center"
+      class="field-speech absolute z-30 pointer-events-none flex justify-center"
       :class="historyOpen ? 'hidden' : ''"
     >
       <BattleSpeechBar ref="speechBarRef" compact hide-when-idle class="max-w-2xl w-full" />
@@ -15,9 +15,9 @@
     <div
       v-if="historyOpen"
       data-ui-panel="true"
-      class="absolute bottom-full left-0 right-0 z-30 h-[228px] bg-[#070b11]/96 backdrop-blur-md border-t border-r border-slate-700/80 shadow-[0_-12px_32px_rgba(0,0,0,0.72)] flex flex-col overflow-hidden"
+      class="field-history absolute z-30 flex flex-col overflow-hidden"
     >
-      <div class="h-6 px-2 border-b border-slate-800/80 bg-[#0a0f18] flex items-center justify-between text-[11px] shrink-0">
+      <div class="field-feed-header px-2 flex items-center justify-between shrink-0">
         <div class="flex items-center gap-2">
           <button
             type="button"
@@ -100,10 +100,23 @@
     </div>
 
     <!-- Ultra-Slim Single-Row Comms Bar (Default 40~44px height) -->
-    <div class="w-full h-full px-2 flex items-center justify-between gap-2 text-xs min-w-0">
+    <div v-if="!historyOpen" class="mini-comms">
+      <button type="button" class="mini-feed" title="展开战况与聊天记录" @click="toggleHistory($event)">
+        <b>战况</b><span class="truncate">{{ latestFeedEntry?.text || '查看记录' }}</span>
+        <small v-if="unreadNews || unreadStatus">+{{ unreadNews + unreadStatus }}</small>
+      </button>
+      <button type="button" @click="focusChatInput"><kbd>Enter</kbd> 聊天 <b v-if="unreadChat">{{ unreadChat }}</b></button>
+      <div class="mini-zoom">
+        <span :title="room">{{ network }}</span>
+        <button title="缩小 [-]" @click="$emit('zoom', $event, -4)">−</button>
+        <button title="重置镜头 [0]" @click="$emit('zoom-reset', $event)">{{ zoomPct }}%</button>
+        <button title="放大 [+]" @click="$emit('zoom', $event, 4)">＋</button>
+      </div>
+    </div>
+    <div v-show="historyOpen" class="field-comms w-full h-full px-2 flex items-center justify-between gap-2 min-w-0">
       <!-- Left: Compact Tab Pills + Latest Single-Line Ticker + Expand History Button -->
       <div class="flex-1 min-w-0 flex items-center gap-1.5">
-        <div class="flex items-center gap-0.5 shrink-0">
+        <div class="field-feed-tabs flex items-center gap-0.5 shrink-0">
           <button
             type="button"
             class="px-1.5 py-0.5 text-[11px] rounded-xs border transition-colors cursor-pointer flex items-center gap-1"
@@ -119,7 +132,7 @@
             :class="feedTab === 'news' ? 'border-slate-600 bg-[#121926] text-amber-200 font-semibold' : 'border-transparent text-slate-400 hover:text-slate-200'"
             @click="switchFeedTab('news')"
           >
-            <span>进行</span>
+            <span>快讯</span>
             <span v-if="unreadNews > 0" class="px-1 bg-amber-500 text-black text-[9.5px] rounded-xs font-mono font-bold">{{ unreadNews }}</span>
           </button>
         </div>
@@ -140,11 +153,11 @@
 
         <button
           type="button"
-          class="px-1.5 py-0.5 rounded-xs border border-slate-800 bg-[#0b1018] hover:border-slate-600 text-slate-400 hover:text-slate-100 text-[10.5px] shrink-0 cursor-pointer flex items-center gap-1"
+          class="field-history-toggle shrink-0 flex items-center gap-1" :aria-expanded="historyOpen"
           :title="historyOpen ? '收起历史记录' : '展开战况与聊天记录'"
           @click="toggleHistory($event)"
         >
-          <span>{{ historyOpen ? '▼' : '▲' }}</span>
+          <span>{{ historyOpen ? '收起 ▾' : '记录 ▴' }}</span>
           <span v-if="!historyOpen && unreadChat > 0" class="px-1 bg-cyan-500 text-black text-[9.5px] rounded-xs font-mono font-bold">
             聊{{ unreadChat }}
           </span>
@@ -155,17 +168,19 @@
       <span class="h-4 w-px bg-slate-800 shrink-0"></span>
 
       <!-- Right: Speech Mute Toggle + Single-Line Chat Input -->
-      <div class="w-[34%] min-w-[216px] max-w-[360px] flex items-center gap-1 shrink-0">
+      <div class="field-chat flex items-center gap-1 shrink-0">
         <button
           type="button"
           class="px-1 py-0.5 rounded-xs border text-[10px] shrink-0 cursor-pointer transition-colors"
           :class="speechEnabled ? 'border-slate-700 bg-[#101824] text-emerald-300/90' : 'border-slate-800 bg-[#090d14] text-slate-600'"
           :title="speechEnabled ? '交战台词已开启（仅演出时浮现）' : '交战台词已静音'"
           @click="toggleSpeechMute($event)"
-        >{{ speechEnabled ? '词' : '静' }}</button>
+        >{{ speechEnabled ? '台词' : '静音' }}</button>
 
         <select
           v-model="chatScope"
+          aria-label="聊天频道"
+          @change="($event.currentTarget as HTMLSelectElement).blur()"
           class="bg-[#0a0f18] border border-slate-800 px-1 py-0.5 text-[10.5px] text-slate-300 rounded-xs outline-none focus:border-slate-500 shrink-0"
         >
           <option value="public">公频</option>
@@ -180,15 +195,16 @@
           :placeholder="chatScope === 'team' ? '[Enter] 队内聊天...' : '[Enter] 聊天...'"
           class="flex-1 min-w-0 bg-[#0a0f18] border border-slate-800 px-2 py-0.5 text-[11.5px] text-slate-100 placeholder:text-slate-600 rounded-xs outline-none focus:border-slate-500"
           @focus="onChatInputFocus"
-          @keydown.enter.prevent="submit"
-          @keydown.escape.prevent="onChatInputEsc"
+          aria-label="聊天消息"
+          @keydown.enter="onChatKey"
+          @keydown.escape="onChatKey"
         />
 
         <button
           type="button"
           class="px-2 py-0.5 rounded-xs border border-slate-700/80 bg-[#111926] hover:border-slate-500 text-slate-200 text-[11px] shrink-0 cursor-pointer"
           @click="submit"
-        >发</button>
+        >发送</button>
       </div>
     </div>
   </footer>
@@ -200,6 +216,9 @@ import type { LogEntry, SpeechEvent } from '../../game/types';
 import BattleSpeechBar from '../BattleSpeechBar.vue';
 
 const props = defineProps<{
+  network: string;
+  room: string;
+  zoomPct: number;
   statusLogs: LogEntry[];
   newsLogs: LogEntry[];
   chatLogs: LogEntry[];
@@ -207,6 +226,8 @@ const props = defineProps<{
 }>();
 
 const emit = defineEmits<{
+  (e: 'zoom', ev: Event, delta: number): void;
+  (e: 'zoom-reset', ev: Event): void;
   (e: 'send-chat', scope: 'public' | 'team', text: string): void;
 }>();
 
@@ -222,7 +243,8 @@ const unreadNews = ref(0);
 const unreadChat = ref(0);
 const pinnedFeed = ref(true);
 const pinnedChat = ref(true);
-const speechEnabled = ref(localStorage.getItem('dts2d_battle_speech_enabled') !== '0');
+const speechEnabled = ref(true);
+try { speechEnabled.value = localStorage.getItem('dts2d_battle_speech_enabled') !== '0'; } catch { /* Session only. */ }
 
 const chatScope = ref<'public' | 'team'>('public');
 const chatInput = ref('');
@@ -305,12 +327,12 @@ function toggleSpeechMute(ev: Event): void {
     speechEnabled.value = speechBarRef.value.toggleEnabledByApi();
   } else {
     speechEnabled.value = !speechEnabled.value;
-    localStorage.setItem('dts2d_battle_speech_enabled', speechEnabled.value ? '1' : '0');
+    try { localStorage.setItem('dts2d_battle_speech_enabled', speechEnabled.value ? '1' : '0'); } catch { /* Session only. */ }
   }
 }
 
 function focusChatInput(): void {
-  if (!historyOpen.value && props.chatLogs.length > 0) {
+  if (!historyOpen.value) {
     historyOpen.value = true;
     unreadChat.value = 0;
     lastSeenChatEntry = props.chatLogs[props.chatLogs.length - 1];
@@ -327,7 +349,15 @@ function onChatInputFocus(): void {
   lastSeenChatEntry = props.chatLogs[props.chatLogs.length - 1];
 }
 
-function onChatInputEsc(): void {
+function onChatKey(ev: KeyboardEvent): void {
+  if (ev.isComposing || ev.keyCode === 229) return;
+  ev.preventDefault();
+  ev.stopPropagation();
+  if (ev.repeat) return;
+  if (ev.key === 'Enter') {
+    submit();
+    return;
+  }
   chatInputRef.value?.blur();
   historyOpen.value = false;
 }
@@ -381,11 +411,14 @@ function submit(): void {
   const txt = chatInput.value.trim();
   if (!txt) {
     chatInputRef.value?.blur();
+    historyOpen.value = false;
     return;
   }
   const scope = chatScope.value === 'team' && props.teamId ? 'team' : 'public';
   emit('send-chat', scope, txt);
   chatInput.value = '';
+  chatInputRef.value?.blur();
+  historyOpen.value = false;
 }
 
 function logClass(ch: string): string {

@@ -85,6 +85,11 @@ func TestWaterZoneWadingAndDeepPoolPhysics(t *testing.T) {
 	if !snap.Self.InWater {
 		t.Fatalf("expected snapshot self.inWater=true while wading")
 	}
+	stance := gd.CombatMath.Stances[stanceOrder[a.StanceIdx]]
+	wantVision := JudgeVisionRangeM(stance.EnemyVisionM, WeatherVisionMult(w.Match.WeatherID)*WaterWadeVisionMult, w.actorVisionBonusM(a))
+	if math.Abs(snap.Self.EnemyVisionM-wantVision) > 1e-6 {
+		t.Fatalf("expected wading snapshot vision %.3f, got %.3f", wantVision, snap.Self.EnemyVisionM)
+	}
 	if len(snap.TerrainZones) != 2 {
 		t.Fatalf("expected 2 terrainZones on static snapshot, got %d", len(snap.TerrainZones))
 	}

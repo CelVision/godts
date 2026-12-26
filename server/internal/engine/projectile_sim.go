@@ -94,7 +94,7 @@ func (w *SimWorld) performMeleeArc(z *MapZone, att *Actor, rangeM, arcDeg float6
 
 func (w *SimWorld) performMeleeArcWithStun(z *MapZone, att *Actor, rangeM, arcDeg float64, slashKind string, opts CombatOpts, stunSec float64) {
 	z.Slashes = append(z.Slashes, SlashFX{
-		ID: w.allocID(), OwnerID: att.ID, Kind: slashKind, SubKind: w.weaponClassForActor(att), ComboStep: att.ComboStep, X: att.X, Y: att.Y, Yaw: att.AimYaw, RadiusM: rangeM, ArcDeg: arcDeg, TTL: 0.24,
+		ID: w.allocID(), OwnerID: att.ID, Kind: slashKind, SubKind: w.weaponClassForActor(att), WeaponIconID: w.resolveActorWeaponIconID(att), ComboStep: att.ComboStep, X: att.X, Y: att.Y, Yaw: att.AimYaw, RadiusM: rangeM, ArcDeg: arcDeg, TTL: 0.24,
 	})
 	sweep := ActiveMeleeSweep{
 		ID:      w.allocID(),
@@ -331,6 +331,8 @@ func (w *SimWorld) spawnLobbedProjectileEx(z *MapZone, att *Actor, yaw, speed, d
 		OwnerID:     att.ID,
 		Kind:        "thrown",
 		WeaponKey:   wepKey,
+		IconID:      w.resolveActorWeaponIconID(att),
+		SpriteKey:   JudgeProjectileSpriteKey("thrown", wepKey, "thrown", ""),
 		DmgMult:     dmgMult,
 		X:           sx,
 		Y:           sy,
@@ -456,6 +458,8 @@ func (w *SimWorld) spawnProjectileEx(z *MapZone, att *Actor, kind string, yaw, s
 		OwnerID:         att.ID,
 		Kind:            kind,
 		WeaponKey:       wepKey,
+		IconID:          w.resolveActorWeaponIconID(att),
+		SpriteKey:       JudgeProjectileSpriteKey(kind, wepKey, "", ""),
 		DmgMult:         dmgMult,
 		X:               WrapCoord(att.X+math.Cos(yaw)*(ActorRadius+0.25), MapSize),
 		Y:               WrapCoord(att.Y+math.Sin(yaw)*(ActorRadius+0.25), MapSize),

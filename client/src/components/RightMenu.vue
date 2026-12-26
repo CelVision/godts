@@ -4,35 +4,13 @@
     data-ui-panel="true"
     :class="[
       mode === 'docked'
-        ? 'relative w-full h-full min-h-0 flex flex-col bg-[#070a0f] text-[13px]'
+        ? 'field-menu relative w-full h-full min-h-0 flex flex-col'
         : 'dts-panel fixed top-0 right-0 bottom-0 z-30 flex flex-col border-l text-[13px] ' +
           (isNeoUi ? 'neo-drawer border-teal-400/35' : 'border-[#5b657d] bg-[#10131a]/95 w-[640px] max-w-[56vw]'),
     ]"
   >
-    <!-- Header + Tabs (Deduplicated in docked mode: Money lives in LeftVitals) -->
     <div
-      v-if="mode === 'docked'"
-      class="flex items-center justify-between px-2 py-1 border-b border-slate-800/80 bg-[#090d14] shrink-0"
-    >
-      <div class="flex items-center gap-2 flex-wrap text-[11px]">
-        <span class="text-slate-300 font-mono neo-tabular">
-          技能点 <b :class="(snap.self.skillPoints ?? 0) > 0 ? 'text-emerald-300' : 'text-slate-400'">{{ snap.self.skillPoints ?? 0 }}</b>
-        </span>
-        <span v-if="snap.self.consoleUnlocked" class="text-[10.5px] font-mono neo-tabular px-1.5 py-0 rounded-xs bg-emerald-950/75 border border-emerald-500/45 text-emerald-300">
-          信道 {{ snap.consoleApi ?? 0 }}/{{ snap.consoleApiMax ?? 0 }}
-        </span>
-      </div>
-      <div class="flex items-center gap-1 shrink-0">
-        <button
-          type="button"
-          class="px-1.5 py-0.5 rounded-xs border border-slate-700/80 bg-[#0e141f] hover:border-slate-500 text-slate-300 text-[10.5px] font-mono cursor-pointer"
-          title="Tab 向右切换"
-          @click="$emit('cycle-tab')"
-        >Tab ▸</button>
-      </div>
-    </div>
-    <div
-      v-else
+      v-if="mode !== 'docked'"
       class="flex items-center justify-between px-3.5 py-2.5 border-b"
       :class="isNeoUi ? 'border-teal-400/20 bg-[#080d17]/95' : 'border-[#3b4252] bg-[#161b26]'"
     >
@@ -51,20 +29,20 @@
     </div>
 
     <div
+      v-if="mode !== 'docked'"
       class="grid border-b text-xs shrink-0"
-      :class="[
-        mode === 'docked' ? 'grid-cols-6 border-slate-800/80 bg-[#070a0f]' : 'grid-cols-7 ' + (isNeoUi ? 'border-teal-400/20 bg-[#070b14]' : 'border-[#3b4252] bg-[#131720]'),
-      ]"
+      :class="['grid-cols-7', isNeoUi ? 'border-teal-400/20 bg-[#070b14]' : 'border-[#3b4252] bg-[#131720]']"
     >
       <button
-        v-for="t in visibleTabs"
+        v-for="t in tabs"
         :key="t.id"
+        :aria-pressed="t.id === activeTab"
         class="text-center border-r last:border-r-0 hover:text-slate-100 cursor-pointer relative transition-colors whitespace-nowrap"
         :class="[
-          mode === 'docked' ? 'py-1.5 px-0.5 text-[11.5px]' : 'py-2.5',
-          isNeoUi || mode === 'docked' ? 'border-slate-800/70' : 'border-[#2c3342]',
+          'py-2.5',
+          isNeoUi ? 'border-slate-800/70' : 'border-[#2c3342]',
           activeTab === t.id
-            ? (mode === 'docked' ? 'bg-slate-800/65 text-slate-100 font-bold border-b-2 border-b-emerald-400/80' : isNeoUi ? 'bg-teal-950/45 text-teal-200 font-bold border-b-2 border-b-teal-300' : 'bg-[#1f2937] text-[#98fb98] font-bold border-b-2 border-b-[#98fb98]')
+            ? (isNeoUi ? 'bg-teal-950/45 text-teal-200 font-bold border-b-2 border-b-teal-300' : 'bg-[#1f2937] text-[#98fb98] font-bold border-b-2 border-b-[#98fb98]')
             : 'text-slate-400',
         ]"
         @click="$emit('update:activeTab', t.id)"
@@ -74,27 +52,22 @@
           v-if="t.id === 'nearby' && nearbyCount > 0"
           class="inline-block px-1 min-w-4 text-[10px] rounded-xs bg-amber-400 text-black font-bold ml-0.5 align-middle"
         >{{ nearbyCount }}</span>
-        <span
-          v-else-if="mode === 'docked' && t.id === 'skills' && (snap.self.skillPoints ?? 0) > 0"
-          class="inline-block w-1.5 h-1.5 rounded-full bg-[#98fb98] ml-0.5 align-middle"
-        ></span>
-        <span
-          v-else-if="mode === 'docked' && t.id === 'shop' && currentMapIsShop"
-          class="inline-block w-1.5 h-1.5 rounded-full bg-amber-300 ml-0.5 align-middle"
-        ></span>
       </button>
     </div>
 
     <!-- Tab Body -->
     <div
-      class="flex-1 overflow-y-auto text-[13px]"
-      :class="mode === 'docked' ? 'p-2.5 space-y-2.5' : 'p-3.5 space-y-3.5'"
+      ref="menuBody"
+      class="flex-1 overflow-y-auto"
+      :class="mode === 'docked' ? ['field-menu-body', { 'gear-page': activeTab === 'equip' }] : 'p-3.5 space-y-3.5 text-[13px]'"
     >
       <!-- 1. 装备 / 状态 -->
-      <template v-if="activeTab === 'equip'">
+      <FieldLoadout v-if="activeTab === 'equip' && mode === 'docked'" :snap="snap" :on-drag-commit="onDragCommit"
+        :irreversible="isIrreversibleSwap" :swap-title="wepSwapTitle" @cmd="(type, data) => $emit('cmd', type, data)" />
+      <template v-else-if="activeTab === 'equip'">
         <div
           class="p-3 space-y-2"
-          :class="isNeoUi ? 'neo-panel-soft' : 'bg-[#0c0f15] border border-[#2c3342]'"
+          :class="mode === 'docked' ? 'field-attributes' : isNeoUi ? 'neo-panel-soft' : 'bg-[#0c0f15] border border-[#2c3342]'"
         >
           <div class="grid grid-cols-2 sm:grid-cols-3 gap-2 text-xs font-mono neo-tabular">
             <div>总攻击: <b class="text-rose-300">{{ snap.self.att }}</b></div>
@@ -120,12 +93,12 @@
           <table class="dts-table w-full text-xs">
             <thead>
               <tr>
-                <th class="b1 py-1" :class="mode === 'docked' ? 'w-14' : 'w-20'">类别</th>
+                <th class="b1 py-1 w-20">类别</th>
                 <th class="b1 py-1 text-left">名称</th>
                 <th class="b1 w-10 py-1">效</th>
                 <th class="b1 w-10 py-1">耐</th>
-                <th v-if="mode !== 'docked'" class="b1 w-28 py-1">词条</th>
-                <th class="b1 py-1" :class="mode === 'docked' ? 'w-14' : 'w-20'">操作</th>
+                <th class="b1 w-28 py-1">词条</th>
+                <th class="b1 py-1 w-20">操作</th>
               </tr>
             </thead>
             <tbody>
@@ -136,7 +109,7 @@
                 <td class="b3 py-1 px-1.5 text-left">
                   <div v-if="eq.name" class="flex items-center gap-1.5 flex-wrap">
                     <img
-                      v-if="mode === 'docked' || isNeoUi"
+                      v-if="isNeoUi"
                       :src="itemIconUrl(eq)"
                       alt=""
                       draggable="false"
@@ -152,7 +125,7 @@
                       :title="`原名: ${eq.originName}`"
                     >原:{{ eq.originName }}</span>
                     <span
-                      v-if="mode !== 'docked' && eq.slot === 'weapon' && snap.self.clubId === 0"
+                      v-if="eq.slot === 'weapon' && snap.self.clubId === 0"
                       class="px-1 py-0.2 text-[10px] bg-cyan-950/80 text-cyan-200 border border-cyan-500/60 cursor-pointer"
                       @click="$emit('update:activeTab', 'skills')"
                     >
@@ -164,14 +137,6 @@
                     >
                       非本系(需{{ weaponKeyLabel(snap.self.clubWeaponKey) }})
                     </span>
-                    <template v-if="mode === 'docked' && eq.flags?.length">
-                      <span
-                        v-for="fl in formatItemFlags(eq.flags)"
-                        :key="'df-' + fl.code"
-                        class="px-1 py-0.2 text-[10px] bg-[#1a2234] border border-[#475569] text-cyan-200"
-                        :title="fl.code"
-                      >{{ fl.label }}</span>
-                    </template>
                   </div>
                   <span v-else class="text-slate-500">无</span>
                 </td>
@@ -181,7 +146,7 @@
                 <td class="b3 py-1 px-1 text-center font-mono text-amber-200">
                   {{ eq.name ? formatDurability(eq.stack, eq.kind) : '-' }}
                 </td>
-                <td v-if="mode !== 'docked'" class="b3 py-1.5 px-1 text-center">
+                <td class="b3 py-1.5 px-1 text-center">
                   <div v-if="eq.flags?.length" class="flex flex-wrap justify-center gap-0.5">
                     <span
                       v-for="fl in formatItemFlags(eq.flags)"
@@ -410,9 +375,10 @@
 
         <div
           class="p-3 space-y-2"
-          :class="isNeoUi ? 'neo-panel-soft' : 'bg-[#0c0f15] border border-[#2c3342]'"
+          :class="mode === 'docked' ? ['field-treatment', { 'needs-care': snap.self.injuries || snap.self.ailments }] :
+            isNeoUi ? 'neo-panel-soft' : 'bg-[#0c0f15] border border-[#2c3342]'"
         >
-          <div class="font-bold text-[#cceafa]">部位致伤与异常状态清理</div>
+          <div class="font-bold text-[#cceafa]">{{ mode === 'docked' ? '伤病处理' : '部位包扎与异常状态' }}</div>
           <div class="flex items-center gap-3">
             <TacticalBodySilhouette
               v-if="isNeoUi || mode === 'docked'"
@@ -433,7 +399,9 @@
                   </span>
                 </template>
                 <b v-else class="text-emerald-300/85">无</b>
-                <button class="dts-btn !py-0.5 !px-2 text-xs" @click="$emit('cmd', 'heal_injury')">50体力包扎</button>
+                <button class="dts-btn !py-0.5 !px-2 text-xs" title="每次包扎第一处负伤"
+                  :disabled="!snap.self.injuries || snap.self.sp < 50"
+                  @click="$emit('cmd', 'heal_injury')">包扎 · 50 体力</button>
               </div>
               <div class="flex flex-wrap items-center gap-1.5">
                 <span class="text-slate-300">异常:</span>
@@ -448,7 +416,7 @@
                   </span>
                 </template>
                 <b v-else class="text-emerald-300/85">无</b>
-                <button class="dts-btn !py-0.5 !px-2 text-xs" @click="$emit('cmd', 'heal_ailment')">200体力净化</button>
+                <small v-if="snap.self.ailments" class="text-slate-300">可使用对应药物</small>
               </div>
             </div>
           </div>
@@ -456,307 +424,49 @@
       </template>
 
       <!-- 2. 自动合成 / 同调 / 超量 -->
-      <template v-else-if="activeTab === 'craft'">
-        <div class="flex items-center gap-2">
-          <input
-            v-model="craftQuery"
-            type="text"
-            placeholder="搜索配方、同调、超量产物或材料..."
-            class="flex-1 bg-[#0b0e14] border border-[#3b4252] px-2.5 py-1.5 text-sm text-slate-100 outline-none focus:border-[#98fb98]"
-          />
-          <span class="text-slate-400">总 {{ recipes.length }} + 特召 {{ (specialCraft?.synchro?.length ?? 0) + (specialCraft?.overlay?.length ?? 0) }} 条</span>
-        </div>
+      <CraftPanel v-else-if="activeTab === 'craft'" ref="workbench" :docked="mode === 'docked'"
+        :inventory="snap.inventory ?? []" :recipes="recipes" :special-craft="specialCraft"
+        @cmd="(t, data) => emit('cmd', t, data)" @reveal="revealWorkbench" />
 
-        <!-- 手选背包素材合成台 (支持同调 / 超量多结果选择) -->
-        <div class="p-2.5 bg-[#0c1018] border border-cyan-700/50 space-y-2">
-          <div class="flex items-center justify-between">
-            <span class="font-bold text-cyan-300">自由组合台（手选 2+ 包裹素材：常规 / 同调 / 超量）</span>
-            <button v-if="effectiveMixSlots.length" class="dts-btn !py-0.5 !px-1.5 text-[11px]" @click="selectedMixSlots = []">清空勾选</button>
-          </div>
-          <div v-if="bagMixItems.length" class="grid grid-cols-2 gap-1.5 text-xs">
-            <label
-              v-for="it in bagMixItems"
-              :key="'mix-slot-' + it.slot"
-              class="flex items-center gap-1.5 px-2 py-1 border cursor-pointer select-none"
-              :class="effectiveMixSlots.includes(it.slot) ? 'border-cyan-400 bg-cyan-950/35 text-cyan-100' : 'border-[#2c3342] bg-[#111520] text-slate-300'"
-            >
-              <input
-                type="checkbox"
-                class="accent-cyan-400"
-                :checked="effectiveMixSlots.includes(it.slot)"
-                @change="toggleMixSlot(it.slot)"
-              />
-              <span class="font-mono text-slate-400">[{{ it.slot }}]</span>
-              <span class="truncate font-semibold">{{ it.name }}</span>
-              <span v-if="extractStar(it.kind) > 0" class="shrink-0 text-amber-300 font-mono">★{{ extractStar(it.kind) }}</span>
-              <span v-if="it.flags?.includes('s')" class="shrink-0 px-1 bg-fuchsia-950 border border-fuchsia-500/60 text-fuchsia-300 text-[10px]">调</span>
-              <span v-if="it.flags?.includes('J')" class="shrink-0 px-1 bg-amber-950 border border-amber-500/60 text-amber-300 text-[10px]">材</span>
-            </label>
-          </div>
-          <div v-else class="text-xs text-slate-500">背包暂无可用素材。</div>
-
-          <div v-if="effectiveMixSlots.length >= 2" class="space-y-1.5 pt-1 border-t border-[#263042]">
-            <div v-if="selectedMixCandidates.length" class="text-xs">
-              <div class="font-bold mb-1" :class="selectedMixCandidates.length > 1 ? 'text-amber-300' : 'text-[#98fb98]'">
-                {{ selectedMixCandidates.length > 1 ? `请选择召唤 / 合成结果（共 ${selectedMixCandidates.length} 种可选）：` : '可执行以下合成：' }}
-              </div>
-              <div class="space-y-1">
-                <div
-                  v-for="(cand, cIdx) in selectedMixCandidates"
-                  :key="'cand-' + cand.type + '-' + (cand.result.templateId || cand.result.name) + '-' + cIdx"
-                  class="flex items-center justify-between gap-2 p-2 border bg-[#121c24]"
-                  :class="cand.type === 'synchro' ? 'border-slate-300/60' : cand.type === 'overlay' ? 'border-amber-500/60' : 'border-emerald-500/50'"
-                >
-                  <div class="min-w-0">
-                    <div class="font-bold text-slate-100">
-                      <span
-                        class="inline-block px-1 mr-1 text-[10px] border"
-                        :class="cand.type === 'synchro' ? 'border-white/60 bg-slate-800 text-white' : cand.type === 'overlay' ? 'border-amber-400/70 bg-amber-950 text-amber-200' : 'border-emerald-400/70 bg-emerald-950 text-emerald-200'"
-                      >{{ cand.type === 'synchro' ? '同调' : cand.type === 'overlay' ? '超量' : '通常' }}</span>
-                      {{ cand.result.name }}
-                      <span class="text-xs font-normal text-slate-300">({{ itemKindLabel(cand.result.kind) }} 效{{ cand.result.effect }} 耐{{ formatDurability(cand.result.stack, cand.result.kind) }})</span>
-                    </div>
-                  </div>
-                  <button class="dts-btn active shrink-0 text-xs" @click="executeSelectedMix(cand)">
-                    {{ cand.type === 'synchro' ? '同调召唤' : cand.type === 'overlay' ? '超量召唤' : '合成' }}
-                  </button>
-                </div>
-              </div>
-            </div>
-            <div v-else class="text-xs text-rose-300/90">
-              当前所选素材未匹配任何常规、同调（需全员有星级且恰有 1 名带「调整」属性）或超量（需同星 2+ 张且带「超量素材」属性或真实★卡）公式。
-            </div>
-          </div>
-        </div>
-
-        <!-- 自动检测到的同调 / 超量可召唤组合 -->
-        <div v-if="readySpecialGroups.length">
-          <div class="font-bold text-amber-300 mb-1.5">当前可直接特召（同调 / 超量 {{ readySpecialGroups.length }} 组）</div>
-          <div class="space-y-1.5">
-            <div
-              v-for="grp in readySpecialGroups"
-              :key="grp.key"
-              class="p-2.5 bg-[#171422] border border-amber-500/50 space-y-1.5"
-            >
-              <div class="flex items-center justify-between text-xs">
-                <span class="font-bold text-amber-200">
-                  {{ grp.type === 'synchro' ? `同调 ★${grp.star}` : `超量 ☆${grp.star} × ${grp.bagSlots.length}` }}
-                  · {{ grp.candidates.length }} 种结果可选
-                </span>
-                <span class="text-slate-300">{{ grp.materialNames.join(' + ') }}</span>
-              </div>
-              <div class="flex flex-wrap gap-1.5">
-                <button
-                  v-for="(c, ci) in grp.candidates"
-                  :key="grp.key + '-' + ci"
-                  class="dts-btn !py-1 !px-2 text-xs border-amber-400/70 text-amber-100 hover:bg-amber-900/40"
-                  :title="`${itemKindLabel(c.result.kind)} 效${c.result.effect} 耐${formatDurability(c.result.stack, c.result.kind)}`"
-                  @click="executeGroupMix(grp.bagSlots, c)"
-                >{{ c.result.name }} ({{ itemKindLabel(c.result.kind) }} 效{{ c.result.effect }})</button>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        <div>
-          <div class="font-bold text-[#98fb98] mb-1.5">当前可直接常规合成 ({{ readyRecipes.length }})</div>
-          <div class="space-y-1.5">
-            <div
-              v-for="r in readyRecipes"
-              :key="r.idx"
-              class="flex items-center justify-between p-2.5 bg-[#12221a] border border-[#98fb98]/50"
-            >
-              <div class="min-w-0">
-                <div class="font-bold text-[#98fb98]">{{ r.rec.result.name }} <span class="text-xs font-normal text-slate-300">({{ itemKindLabel(r.rec.result.kind) }} 效{{ r.rec.result.effect }})</span></div>
-                <div class="text-xs text-emerald-200">{{ r.rec.stuff.join(' + ') }}</div>
-              </div>
-              <button class="dts-btn active shrink-0" @click="$emit('cmd', 'craft', { recipeIdx: r.idx })">合成</button>
-            </div>
-            <div v-if="!readyRecipes.length" class="text-slate-500 py-1">当前背包暂无凑齐材料的常规配方（可在无月之影中心拾取 杂炊+松茸 或 咖喱+面包 测试）。</div>
-          </div>
-        </div>
-
-        <div>
-          <div class="font-bold text-slate-300 mb-1.5">已有部分材料的潜力配方 ({{ partialRecipes.length }})</div>
-          <div class="space-y-1.5">
-            <div
-              v-for="r in partialRecipes.slice(0, 25)"
-              :key="r.idx"
-              class="p-2.5 bg-[#0e1118] border border-[#2c3342] opacity-80"
-            >
-              <div class="text-slate-200 font-bold">{{ r.rec.result.name }} <span class="font-normal text-slate-400">({{ itemKindLabel(r.rec.result.kind) }})</span></div>
-              <div class="flex flex-wrap gap-1 mt-1 text-xs">
-                <span
-                  v-for="(m, mi) in r.rec.stuff"
-                  :key="mi"
-                  class="px-1.5 py-0.5 border"
-                  :class="bagProcNames.has(processMixName(m)) ? 'border-emerald-500/60 text-emerald-300 bg-emerald-950/40' : 'border-slate-700 text-slate-500'"
-                >{{ m }}</span>
-              </div>
-            </div>
-            <div v-if="!partialRecipes.length" class="text-slate-500 py-1">未匹配到部分材料配方。</div>
-          </div>
-        </div>
-
-        <div v-if="filteredSynchroList.length || filteredOverlayList.length" class="space-y-1.5 pt-1 border-t border-[#2c3342]">
-          <div class="font-bold text-slate-300">游戏王同调 / 超量图鉴 ({{ filteredSynchroList.length + filteredOverlayList.length }})</div>
-          <div class="grid grid-cols-1 gap-1 text-xs">
-            <div
-              v-for="(sr, si) in filteredSynchroList"
-              :key="'syn-' + si"
-              class="flex items-center justify-between px-2 py-1.5 bg-[#0d1017] border border-[#2c3342]"
-            >
-              <span class="text-slate-100 font-semibold">[同调 ★{{ sr.star }}] {{ sr.result.name }} <span class="text-slate-400 font-normal">({{ itemKindLabel(sr.result.kind) }} 效{{ sr.result.effect }})</span></span>
-              <span class="text-cyan-300">{{ sr.reqTuner && sr.reqTuner !== '-1' ? `指定: ${sr.reqTuner}` : '1 调整 + 任意同星差素材' }}</span>
-            </div>
-            <div
-              v-for="(ov, oi) in filteredOverlayList"
-              :key="'ovl-' + oi"
-              class="flex items-center justify-between px-2 py-1.5 bg-[#0d1017] border border-[#2c3342]"
-            >
-              <span class="text-amber-100 font-semibold">[超量 ☆{{ ov.star }}] {{ ov.result.name }} <span class="text-slate-400 font-normal">({{ itemKindLabel(ov.result.kind) }} 效{{ ov.result.effect }})</span></span>
-              <span class="text-amber-300">{{ ov.materialCount }} 张 ★{{ ov.star }} 素材</span>
-            </div>
-          </div>
-        </div>
-      </template>
-
-      <!-- 3. 区域传送 (3s+1s) -->
+      <!-- 区域传送使用二维坐标棋盘，悬停时显示区域说明。 -->
       <template v-else-if="activeTab === 'teleport'">
-        <div
-          v-if="mode === 'docked'"
-          class="flex items-center justify-between gap-2 px-2 py-1 border text-[11px]"
-          :class="snap.self.hacked ? 'border-cyan-500/60 bg-cyan-950/20 text-cyan-200' : 'border-slate-800 bg-[#0a0f18] text-slate-300'"
-        >
-          <span class="truncate">{{ snap.self.hacked ? '已黑入 · 全图可传 (3s+1s)' : '点击区域传送 (3s+1s)' }}</span>
-          <div class="flex items-center gap-1 shrink-0">
-            <button
-              type="button"
-              class="px-1.5 py-0.2 text-[10px] border border-emerald-500/55 bg-emerald-950/40 text-emerald-300 hover:border-emerald-300 cursor-pointer font-mono"
-              title="打开居中大棋盘 [M]"
-              @click="$emit('open-teleport-modal', $event)"
-            >[M] 大图</button>
-            <button
-              type="button"
-              class="px-1.5 py-0.2 text-[10px] border cursor-pointer"
-              :class="teleportViewMode === 'board' ? 'border-[#98fb98] bg-[#13291d] text-[#98fb98] font-bold' : 'border-[#2c3342] bg-[#0e1118] text-slate-300'"
-              @click="teleportViewMode = 'board'"
-            >棋盘</button>
-            <button
-              type="button"
-              class="px-1.5 py-0.2 text-[10px] border cursor-pointer"
-              :class="teleportViewMode === 'list' ? 'border-[#98fb98] bg-[#13291d] text-[#98fb98] font-bold' : 'border-[#2c3342] bg-[#0e1118] text-slate-300'"
-              @click="teleportViewMode = 'list'"
-            >列表</button>
-          </div>
+        <div class="field-map-intro">
+          <span>{{ snap.self.hacked ? '已解除禁区限制' : '点击地图格传送 · 悬停查看区域简介' }}</span>
+          <button class="dts-btn" @click="$emit('open-teleport-modal')">M · 地图大图</button>
         </div>
-        <div v-else class="text-xs text-slate-300 bg-[#0c0f15] p-2.5 border border-[#2c3342] flex items-start justify-between gap-2" :class="snap.self.hacked ? 'border-cyan-500/60 bg-cyan-950/20 text-cyan-200' : ''">
-          <div class="min-w-0 flex-1 leading-relaxed">
-            <template v-if="snap.self.hacked">
-              <b>【移动PC 已黑入解除禁区】</b>全部禁区限制（含无月之影商店区等原禁区）已解除，可自由传送进入！
-            </template>
-            <template v-else>
-              {{ (snap.maps?.length ?? 0) > 15 ? '公共大房间开放全量 35 张地图（30 分钟一禁，3 禁连斗）。' : '小房间已从全图池随机抽取 11 张地图（10 分钟一禁）。' }}传送耗时 <b>3s + 1s</b>（前 1s 移动或受击打断；使用「移动PC」可黑入解除禁区）。
-            </template>
-          </div>
-          <div class="flex items-center gap-1 shrink-0">
-            <button
-              type="button"
-              class="px-2 py-0.5 text-[11px] border cursor-pointer"
-              :class="teleportViewMode === 'board' ? 'border-[#98fb98] bg-[#13291d] text-[#98fb98] font-bold' : 'border-[#2c3342] bg-[#0e1118] text-slate-300'"
-              @click="teleportViewMode = 'board'"
-            >
-              棋盘视图
-            </button>
-            <button
-              type="button"
-              class="px-2 py-0.5 text-[11px] border cursor-pointer"
-              :class="teleportViewMode === 'list' ? 'border-[#98fb98] bg-[#13291d] text-[#98fb98] font-bold' : 'border-[#2c3342] bg-[#0e1118] text-slate-300'"
-              @click="teleportViewMode = 'list'"
-            >
-              列表视图
-            </button>
-          </div>
-        </div>
-
         <ChessboardMap
-          v-if="teleportViewMode === 'board'"
           :maps="snap.maps ?? []"
           :current-map-id="snap.mapId"
           :hacked="Boolean(snap.self.hacked)"
           :interactive="true"
           :compact="true"
-          :dense="mode === 'docked'"
+          :dense="true"
           :teleport-target-name="snap.self.teleportPhase ? snap.self.teleportTarget : ''"
           @select="onTeleportMapSelect"
         />
-
-        <template v-else>
-          <div class="flex flex-wrap gap-1.5">
-            <button
-              v-for="ft in mapFilterTabs"
-              :key="ft.id"
-              type="button"
-              class="px-2 py-0.5 text-[11px] border cursor-pointer"
-              :class="mapFilter === ft.id ? 'border-[#98fb98] bg-[#13291d] text-[#98fb98] font-bold' : 'border-[#2c3342] bg-[#0e1118] text-slate-300'"
-              @click="mapFilter = ft.id"
-            >
-              {{ ft.label }}
-            </button>
-          </div>
-          <div class="space-y-2 max-h-[540px] overflow-y-auto pr-1">
-            <div
-              v-for="m in filteredTeleportMaps"
-              :key="m.id"
-              class="flex items-center gap-3 p-2.5 border"
-              :class="m.id === snap.mapId ? 'bg-[#13221c] border-[#98fb98]/70' : 'bg-[#0e1118] border-[#2c3342]'"
-            >
-              <img :src="`/img/location/${m.id}.jpg`" alt="loc" class="w-18 h-12 object-cover border border-[#495264] shrink-0" />
-              <div class="flex-1 min-w-0">
-                <div class="flex items-center gap-1.5 flex-wrap">
-                  <span class="font-bold text-[#cceafa]">[{{ m.id }}] {{ m.name }}</span>
-                  <span v-if="m.gridCoord" class="font-mono text-[11px] text-slate-400">({{ m.gridCoord }})</span>
-                  <span v-if="m.isShop" class="px-1 py-0.2 text-[11px] bg-amber-950 text-amber-300 border border-amber-700">商店</span>
-                  <span v-if="m.restricted && !snap.self.hacked" class="px-1 py-0.2 text-[11px] bg-rose-950 text-rose-300 border border-rose-700">已禁区</span>
-                  <span v-else-if="m.restricted && snap.self.hacked" class="px-1 py-0.2 text-[11px] bg-cyan-950 text-cyan-300 border border-cyan-600">已黑入解禁</span>
-                  <span v-else-if="m.nextRestricted" class="px-1 py-0.2 text-[11px] bg-amber-950/90 text-amber-300 border border-amber-500/70">即将禁区</span>
-                  <span v-else-if="m.isDeepZone" class="px-1 py-0.2 text-[11px] bg-slate-900 text-slate-400 border border-slate-700">深区</span>
-                </div>
-                <div class="text-xs text-slate-400 truncate">{{ m.description }}</div>
-                <div class="text-xs text-slate-400 mt-0.5">NPC: {{ m.npcCount }}</div>
-              </div>
-              <button
-                v-if="m.id !== snap.mapId && (!m.restricted || snap.self.hacked)"
-                class="dts-btn shrink-0"
-                @click="$emit('cmd', 'teleport', { mapId: m.id })"
-              >传送</button>
-              <span v-else-if="m.id === snap.mapId" class="text-[#98fb98] text-xs shrink-0 font-bold">当前所在</span>
-            </div>
-          </div>
-        </template>
-
-        <!-- Isolated Sub-Panel: Battlefield Control Module (placed under Map Teleport only, locked initially until Poem of Ruin) -->
         <ConsoleSubPanel :snap="snap" @cmd="(t, p) => $emit('cmd', t, p)" />
       </template>
 
       <!-- 4. 技能树 -->
       <template v-else-if="activeTab === 'skills'">
+        <ClubPicker v-if="!snap.self.clubId" :clubs="clubs" :self="snap.self" :docked="mode === 'docked'"
+          @select="$emit('cmd', 'select_club', { clubId: $event })" />
+
         <!-- Detailed player metrics & Song Soul panel (not shown in compact HUD) -->
         <div
           class="p-2.5 space-y-2 text-xs"
           :class="isNeoUi ? 'neo-panel-soft' : 'bg-[#0e1118] border border-[#2c3342]'"
         >
-          <div class="flex items-center justify-between flex-wrap gap-2">
-            <span class="text-slate-300">
-              等级 <b class="text-amber-300 font-mono">Lv.{{ snap.self.level }}</b>
-              <span class="text-slate-400 font-mono ml-1">(EXP {{ snap.self.exp ?? 0 }}/{{ snap.self.expNext ?? 0 }})</span>
-              · 怒气 <b class="text-rose-300 font-mono">{{ snap.self.rage ?? 0 }}/255</b>
-            </span>
-            <span class="text-slate-300">可用技能点 <b class="text-[#98fb98] font-mono text-sm">{{ snap.self.skillPoints ?? 0 }}</b></span>
+          <div class="skill-resource-strip">
+            <div><small>等级</small><b>Lv.{{ snap.self.level }}</b><span>EXP {{ snap.self.exp ?? 0 }}/{{ snap.self.expNext ?? 0 }}</span></div>
+            <div class="skill-rage"><small>怒气</small><b>{{ snap.self.rage ?? 0 }}<i>/255</i></b>
+              <span class="skill-rage-track"><i :style="{ width: `${Math.max(0, Math.min(100, ((snap.self.rage ?? 0) / 255) * 100))}%` }"></i></span>
+            </div>
+            <div class="skill-points"><small>可用技能点</small><b>{{ snap.self.skillPoints ?? 0 }}</b></div>
           </div>
-          <div class="grid grid-cols-2 sm:grid-cols-3 gap-x-3 gap-y-1 text-[11px] text-slate-300 border-t border-[#202736] pt-1.5">
-            <div>总攻: <b class="text-rose-300 font-mono">{{ snap.self.att ?? 0 }}</b> <span class="text-slate-500">(基{{ snap.self.baseAtt ?? 0 }}+武{{ snap.self.weaponEffect ?? 0 }})</span></div>
-            <div>总防: <b class="text-sky-300 font-mono">{{ snap.self.def ?? 0 }}</b> <span class="text-slate-500">(基{{ snap.self.baseDef ?? 0 }})</span></div>
+          <div class="skill-attributes grid grid-cols-2 sm:grid-cols-3 gap-x-3 gap-y-1 text-[11px] text-slate-300 border-t border-[#202736] pt-1.5">
+            <div>总攻 <b class="text-rose-300 font-mono">{{ snap.self.att ?? 0 }}</b> <span class="text-slate-500">(基 {{ snap.self.baseAtt ?? 0 }} · 武 {{ snap.self.weaponEffect ?? 0 }})</span></div>
+            <div>总防 <b class="text-sky-300 font-mono">{{ snap.self.def ?? 0 }}</b> <span class="text-slate-500">(基 {{ snap.self.baseDef ?? 0 }})</span></div>
             <div>击杀: <b class="text-amber-200 font-mono">{{ snap.self.kills }}</b> · RP: <b class="text-slate-200 font-mono">{{ snap.self.rp ?? 0 }}</b></div>
           </div>
           <!-- Six weapon proficiencies -->
@@ -791,9 +501,16 @@
           </div>
         </div>
 
-        <div class="font-bold text-[#cceafa]">通用基础技能（无上限，消耗 1 技能点）</div>
+        <nav class="skill-section-nav" aria-label="技能分类">
+          <button type="button" @click="scrollSkillSection('universal')"><b>通用技能</b><small>{{ universalSkills.length }} 项</small></button>
+          <button type="button" :disabled="!currentClub" @click="scrollSkillSection('club')"><b>社团路线</b><small>{{ currentClub?.skillTree?.length ?? 0 }} 项</small></button>
+          <button type="button" :disabled="!currentClub" @click="scrollSkillSection('actions')"><b>战斗动作</b><small>位移与战术技</small></button>
+        </nav>
+
+        <section class="skill-section" data-skill-section="universal">
+        <div class="skill-section-heading"><span>通用基础技能</span><small>每次升级消耗 1 技能点</small></div>
         <div class="space-y-2">
-          <div v-for="u in universalSkills" :key="u.id" class="flex items-center justify-between p-2.5 bg-[#0e1118] border border-[#2c3342]">
+          <div v-for="u in universalSkills" :key="u.id" class="field-skill-card flex items-center justify-between p-2.5 bg-[#0e1118] border border-[#2c3342]">
             <div>
               <div class="font-bold text-slate-100">
                 {{ u.name }}
@@ -810,8 +527,10 @@
             >{{ u.id === 'f_heal' ? '1点 治疗' : '1点 升级' }}</button>
           </div>
         </div>
+        </section>
 
         <template v-if="currentClub">
+          <section class="skill-section" data-skill-section="club">
           <div class="flex items-center justify-between gap-2 pt-1">
             <div class="font-bold text-[#cceafa]">
               社团技能树 ({{ currentClub.name }} · {{ weaponShortLabel(currentClub.primaryWeaponKey) }})
@@ -831,7 +550,8 @@
             <div
               v-for="sk in currentClub.skillTree"
               :key="sk.id"
-              class="p-2.5 bg-[#0e1118] border space-y-1.5"
+              :data-skill-id="sk.id"
+              class="field-skill-card p-2.5 bg-[#0e1118] border space-y-1.5"
               :class="treeSkillCardClass(sk)"
             >
               <div class="flex items-start justify-between gap-2">
@@ -840,7 +560,7 @@
                     <span
                       v-if="sk.slotKey"
                       class="px-1.5 py-0.2 text-[11px] font-mono bg-[#1b2436] border border-cyan-500/70 text-cyan-200"
-                    >{{ sk.slotKey }}</span>
+                    >{{ fieldKeyLabel(sk.slotKey) }}</span>
                     <span v-else class="px-1.5 py-0.2 text-[11px] bg-[#161c28] border border-[#3b4252] text-slate-300">
                       {{ sk.kind === 'switch' ? '切换' : '被动' }}
                     </span>
@@ -897,6 +617,7 @@
                     <button
                       v-else
                       class="dts-btn active text-xs"
+                      :disabled="(sk.unlockLevel ?? 0) > snap.self.level"
                       @click="$emit('cmd', 'upgrade_skill', { skillId: sk.id })"
                     >选择路线</button>
                   </template>
@@ -904,7 +625,7 @@
                     <button
                       class="dts-btn text-xs"
                       :class="{ active: snap.self.armedSkillId === sk.id }"
-                      :disabled="(sk.unlockLevel ?? 0) > snap.self.level || !snap.self.weaponMatched"
+                      :disabled="(sk.unlockLevel ?? 0) > snap.self.level || (!snap.self.weaponMatched && sk.id !== 'c9_charge')"
                       @click="$emit('cmd', 'use_skill', { skillId: sk.id })"
                     >
                       {{ (snap.self.skillCds?.[sk.id] ?? 0) > 0 ? `${(snap.self.skillCds?.[sk.id] ?? 0).toFixed(0)}s` : (sk.kind === 'active' ? '发动' : '预备') }}
@@ -927,7 +648,10 @@
             </div>
           </div>
 
-          <div class="font-bold text-slate-400 text-xs pt-2">2D 基础动作模块 (Shift 位移 / E 战术技)</div>
+          </section>
+
+          <section class="skill-section" data-skill-section="actions">
+          <div class="skill-section-heading"><span>战斗动作</span><small>Shift 位移{{ currentClub.active?.id ? ' · ' + fieldKeys.E + ' 战术技' : '' }}</small></div>
           <div class="space-y-1.5">
             <div
               v-for="s in [currentClub.mobility, currentClub.active].filter((x): x is NonNullable<typeof x> => Boolean(x?.id))"
@@ -936,7 +660,11 @@
             >
               <div class="pr-2">
                 <div class="font-bold text-slate-200">{{ s.name }} <span class="text-[#98fb98] font-mono">Lv.{{ snap.self.skillLevels?.[s.id] ?? 0 }}/5</span></div>
-                <div class="text-[11px] text-slate-400">{{ (s as any).description || '强化位移距离/速度与基础攻击 (+4 BaseAtt)' }}</div>
+                <div class="text-[11px] text-slate-400">
+                  <template v-if="'description' in s && s.description">{{ s.description }} · </template>
+                  <template v-if="'holdToSustain' in s && s.holdToSustain">按住持续 · </template>
+                  冷却 {{ s.cooldownSec ?? 0 }} 秒 · 体力 {{ s.staminaCost ?? 0 }}
+                </div>
               </div>
               <button
                 class="dts-btn !py-0.5 !px-2 text-xs shrink-0"
@@ -945,89 +673,9 @@
               >1点</button>
             </div>
           </div>
+          </section>
         </template>
 
-        <!-- Club Selection Dropdown when ClubID == 0 (Legacy No-Club Entry) -->
-        <template v-else>
-          <div class="p-3 bg-[#0e141f] border border-cyan-500/50 space-y-2.5 text-xs">
-            <div class="flex items-center justify-between gap-2">
-              <span class="font-bold text-cyan-200 text-[13px]">社团挂载选择（当前：无社团）</span>
-              <span class="px-1.5 py-0.2 text-[10px] bg-slate-900 border border-slate-600 text-slate-300">
-                可依据当前武器或战局需求挂载
-              </span>
-            </div>
-            <div class="text-slate-300 leading-relaxed">
-              进场默认不锁定社团；请从下方下拉菜单中选择要挂载的社团并确认。基础社团挂载后即可获得对应系别熟练度加成并解锁专属技能树与动作模块（留有上级/特殊社团扩展位）。
-            </div>
-
-            <div class="flex flex-wrap items-center gap-2">
-              <select
-                v-model.number="pendingClubId"
-                class="flex-1 min-w-[220px] bg-[#090d14] border border-cyan-600/70 px-2.5 py-1.5 text-xs text-slate-100 outline-none focus:border-[#98fb98]"
-              >
-                <option :value="0">-- 请选择要挂载的社团（无社团）--</option>
-                <optgroup label="基础社团（六系武器专精）">
-                  <option v-for="c in selectableBaseClubs" :key="'base-club-' + c.id" :value="c.id">
-                    [{{ weaponShortLabel(c.primaryWeaponKey) }}] {{ c.name }}{{ isSuggestedClub(c) ? ' ★契合当前主手' : '' }}
-                  </option>
-                </optgroup>
-                <optgroup label="上级 / 特殊社团">
-                  <option
-                    v-for="c in selectableSpecialClubs"
-                    :key="'sp-club-' + c.id"
-                    :value="c.id"
-                  >
-                    [{{ clubTierLabel(c.tier) }}] {{ c.name }}
-                  </option>
-                  <option v-if="selectableSpecialClubs.length === 0" disabled value="-1">
-                    上级 / 特殊社团（预留扩展槽 · 局内特定条件或道具解锁）
-                  </option>
-                </optgroup>
-              </select>
-
-              <button
-                type="button"
-                class="dts-btn active shrink-0 px-3 py-1.5"
-                :disabled="pendingClubId <= 0 || !pendingPreviewClub"
-                @click="confirmSelectClub"
-              >
-                确认挂载社团
-              </button>
-            </div>
-
-            <!-- Selected Dropdown Club Preview -->
-            <div v-if="pendingPreviewClub" class="p-2.5 bg-[#0b0e15] border border-[#2c364a] space-y-1.5">
-              <div class="flex items-center justify-between gap-2">
-                <div class="font-bold text-[#98fb98]">
-                  {{ pendingPreviewClub.name }}
-                  <span class="text-amber-300 font-normal ml-1">({{ weaponShortLabel(pendingPreviewClub.primaryWeaponKey) }}系 · 克制 {{ pendingPreviewClub.countersTarget }})</span>
-                </div>
-                <span v-if="isSuggestedClub(pendingPreviewClub)" class="px-1.5 py-0.2 text-[10px] bg-emerald-950 border border-emerald-400 text-emerald-200">
-                  与主手「{{ snap.self.weaponName }}」契合
-                </span>
-              </div>
-              <div v-if="pendingPreviewClub.summary" class="text-slate-200">
-                {{ pendingPreviewClub.summary }}
-              </div>
-              <div class="text-[11px] text-slate-300">
-                动作模块：Shift {{ pendingPreviewClub.mobility.name }}
-                <template v-if="pendingPreviewClub.active?.id"> / E {{ pendingPreviewClub.active.name }}</template>
-                <template v-if="pendingPreviewClub.primaryWeaponKey === 'WD'"> / 右键 起爆</template>
-                ｜ 被动：{{ pendingPreviewClub.passive.name }}
-              </div>
-              <div v-if="pendingPreviewClub.skillTree?.length" class="flex flex-wrap gap-1 pt-1 border-t border-[#1e2636]">
-                <span
-                  v-for="psk in pendingPreviewClub.skillTree"
-                  :key="'prev-' + psk.id"
-                  class="px-1.5 py-0.5 text-[10px] bg-[#131926] border border-[#2c3548] text-slate-300"
-                  :title="psk.description"
-                >
-                  <b v-if="psk.slotKey" class="text-cyan-300 mr-0.5">[{{ psk.slotKey }}]</b>{{ psk.name }}<template v-if="psk.unlockLevel">(Lv{{ psk.unlockLevel }})</template>
-                </span>
-              </div>
-            </div>
-          </div>
-        </template>
       </template>
 
       <!-- 5. 商店 (0.6s 读条购买，分类与实时库存) -->
@@ -1320,7 +968,7 @@
       :y="ctxMenu.y"
       :item="ctxMenu.slot ? bagItemAt(ctxMenu.slot) ?? null : null"
       @close="ctxMenu.open = false"
-      @use-batch="(slot, quantity) => $emit('cmd', 'use_slot', { slot, quantity })"
+      @use-batch="(slot, quantity) => quantity === 1 ? $emit('use-slot', slot) : $emit('cmd', 'use_slot', { slot, quantity })"
       @drop="(slot) => $emit('cmd', 'drop_slot', { slot })"
     />
   </aside>
@@ -1334,23 +982,20 @@ import {
   getShopsCatalog,
   getSpecialCraftCatalog,
 } from '../game/configCache';
-import {
-  evaluateBagSelection,
-  extractStar,
-  getWepChangeInfo,
-  processMixName,
-  scanReadySpecialMixGroups,
-  type MixCandidateView,
-} from '../game/crafting';
-import { canMergeItemsPreview, dragState, startDragImmediate, torusDist, type DragSource, type DropTarget } from '../game/dragDrop';
+import { getWepChangeInfo } from '../game/crafting';
 import { itemIconUrl } from '../game/assets';
+import CraftPanel from './CraftPanel.vue';
+import { canMergeItemsPreview, dragState, startDragImmediate, torusDist, type DragSource, type DropTarget } from '../game/dragDrop';
 import { chestTargetId, nearbyChests } from '../game/nearbyChests';
 import { formatDurability, formatItemFlags, itemKindLabel, weaponKeyLabel, weaponShortLabel } from '../game/itemMeta';
+import { fieldKeyLabel, fieldKeys } from '../game/fieldKeys';
 import { isNeoUi } from '../game/uiTheme';
 import ChessboardMap from './ChessboardMap.vue';
 import BagItemContextMenu from './BagItemContextMenu.vue';
 import ConsoleSubPanel from './ConsoleSubPanel.vue';
 import ShopPanel from './ShopPanel.vue';
+import ClubPicker from './ClubPicker.vue';
+import FieldLoadout from './neo/FieldLoadout.vue';
 import TacticalBodySilhouette from './neo/TacticalBodySilhouette.vue';
 import UiIcon from './neo/UiIcon.vue';
 import type { BagItemView, ChestView, ClubInfoSummary, CorpseView, EquipSlotView, GroundItemView, MapListEntry, RecipeDef, ShopCatalog, SpecialCraftCatalog, WorldSnapshot } from '../game/types';
@@ -1373,7 +1018,6 @@ const props = withDefaults(
 
 const emit = defineEmits<{
   (e: 'close'): void;
-  (e: 'cycle-tab'): void;
   (e: 'open-teleport-modal', ev?: Event): void;
   (e: 'collapse-dock'): void;
   (e: 'update:activeTab', tab: MenuTabId): void;
@@ -1391,37 +1035,27 @@ const tabs: Array<{ id: MenuTabId; label: string }> = [
   { id: 'team', label: '队伍' },
 ];
 
-const dockedTabs: Array<{ id: MenuTabId; label: string }> = [
-  { id: 'equip', label: '装备' },
-  { id: 'craft', label: '合成' },
-  { id: 'teleport', label: '传送' },
-  { id: 'skills', label: '技能' },
-  { id: 'shop', label: '商店' },
-  { id: 'team', label: '队伍' },
-];
+const menuBody = ref<HTMLElement | null>(null);
+watch(() => props.activeTab, () => {
+  if (menuBody.value) menuBody.value.scrollTop = 0;
+}, { flush: 'post' });
 
-const visibleTabs = computed(() => (props.mode === 'docked' ? dockedTabs : tabs));
-const currentMapIsShop = computed(() => Boolean(props.snap.maps?.find((m) => m.id === props.snap.mapId)?.isShop));
-
-const teleportViewMode = ref<'board' | 'list'>('board');
-const mapFilter = ref<'all' | 'open' | 'shop' | 'next' | 'restricted'>('all');
-const mapFilterTabs: Array<{ id: 'all' | 'open' | 'shop' | 'next' | 'restricted'; label: string }> = [
-  { id: 'all', label: '全部' },
-  { id: 'open', label: '开放中' },
-  { id: 'shop', label: '商店' },
-  { id: 'next', label: '即将禁区' },
-  { id: 'restricted', label: '已禁区' },
-];
-const filteredTeleportMaps = computed(() => {
-  const list = props.snap.maps ?? [];
-  switch (mapFilter.value) {
-    case 'open': return list.filter((m) => !m.restricted);
-    case 'shop': return list.filter((m) => m.isShop);
-    case 'next': return list.filter((m) => m.nextRestricted);
-    case 'restricted': return list.filter((m) => m.restricted);
-    default: return list;
-  }
+function revealSkill(id: string): void {
+  const card = menuBody.value?.querySelector<HTMLElement>('[data-skill-id="' + CSS.escape(id) + '"]');
+  card?.scrollIntoView({ block: 'start' });
+}
+function scrollSkillSection(id: 'universal' | 'club' | 'actions'): void {
+  menuBody.value?.querySelector<HTMLElement>(`[data-skill-section="${id}"]`)
+    ?.scrollIntoView({ block: 'start', behavior: 'smooth' });
+}
+const workbench = ref<InstanceType<typeof CraftPanel>>();
+function revealWorkbench() { if (menuBody.value) menuBody.value.scrollTop = 0; }
+defineExpose({
+  revealSkill, isIrreversibleSwap, wepSwapTitle,
+  addMaterial: (slot: number) => workbench.value?.add(slot),
+  mixSlots: computed(() => workbench.value?.slots),
 });
+
 
 function onTeleportMapSelect(m: MapListEntry): void {
   if (m.id === props.snap.mapId) return;
@@ -1431,10 +1065,8 @@ function onTeleportMapSelect(m: MapListEntry): void {
 
 const recipes = ref<RecipeDef[]>([]);
 const specialCraft = ref<SpecialCraftCatalog | null>(null);
-const selectedMixSlots = ref<number[]>([]);
 const shop = ref<ShopCatalog | null>(null);
 const universalSkills = ref<Array<{ id: string; name: string; description: string; maxLevel: number }>>([]);
-const craftQuery = ref('');
 const ctxMenu = reactive({ open: false, x: 0, y: 0, slot: 0 });
 function openBagContextMenu(ev: MouseEvent, slotNum: number): void {
   if (!bagItemAt(slotNum)) return;
@@ -1447,7 +1079,6 @@ const teamCreateName = ref('');
 const teamCreatePass = ref('');
 const teamJoinName = ref('');
 const teamJoinPass = ref('');
-const pendingClubId = ref<number>(0);
 
 function submitCreateTeam(): void {
   if (!teamCreateName.value.trim() || !teamCreatePass.value.trim()) return;
@@ -1656,73 +1287,6 @@ function onDragChestItem(ev: PointerEvent, chestId: number, ci: BagItemView): vo
   );
 }
 
-const bagProcNames = computed(() => new Set((props.snap.inventory ?? []).map((x) => processMixName(x.name))));
-
-const bagMixItems = computed(() => (props.snap.inventory ?? []).filter((x) => x.name.trim() !== '' && x.stack !== 0));
-
-const effectiveMixSlots = computed(() =>
-  selectedMixSlots.value.filter((slotNum) => bagMixItems.value.some((it) => it.slot === slotNum)),
-);
-
-const selectedMixItems = computed(() =>
-  effectiveMixSlots.value
-    .map((slotNum) => bagItemAt(slotNum))
-    .filter((it): it is BagItemView => Boolean(it)),
-);
-
-const selectedMixCandidates = computed(() =>
-  evaluateBagSelection(selectedMixItems.value, recipes.value, specialCraft.value),
-);
-
-const readySpecialGroups = computed(() => {
-  const groups = scanReadySpecialMixGroups(props.snap.inventory ?? [], recipes.value, specialCraft.value);
-  const q = craftQuery.value.trim().toLowerCase();
-  if (!q) return groups;
-  return groups.filter(
-    (g) =>
-      g.materialNames.some((nm) => nm.toLowerCase().includes(q)) ||
-      g.candidates.some((c) => c.result.name.toLowerCase().includes(q)),
-  );
-});
-
-const filteredSynchroList = computed(() => {
-  const list = specialCraft.value?.synchro ?? [];
-  const q = craftQuery.value.trim().toLowerCase();
-  if (!q) return list;
-  return list.filter((s) => s.result.name.toLowerCase().includes(q) || (s.reqTuner ?? '').toLowerCase().includes(q));
-});
-
-const filteredOverlayList = computed(() => {
-  const list = specialCraft.value?.overlay ?? [];
-  const q = craftQuery.value.trim().toLowerCase();
-  if (!q) return list;
-  return list.filter((o) => o.result.name.toLowerCase().includes(q));
-});
-
-function toggleMixSlot(slotNum: number): void {
-  const cur = new Set(effectiveMixSlots.value);
-  if (cur.has(slotNum)) cur.delete(slotNum);
-  else cur.add(slotNum);
-  selectedMixSlots.value = [...cur].sort((a, b) => a - b);
-}
-
-function executeSelectedMix(cand: MixCandidateView): void {
-  emit('cmd', 'craft_mix', {
-    bagSlots: [...effectiveMixSlots.value],
-    mixType: cand.type,
-    resultTemplateId: cand.result.templateId || '',
-  });
-  selectedMixSlots.value = [];
-}
-
-function executeGroupMix(bagSlots: number[], cand: MixCandidateView): void {
-  emit('cmd', 'craft_mix', {
-    bagSlots,
-    mixType: cand.type,
-    resultTemplateId: cand.result.templateId || '',
-  });
-}
-
 function isIrreversibleSwap(item: Pick<BagItemView | EquipSlotView, 'templateId' | 'name' | 'originName'> | undefined): boolean {
   const wc = getWepChangeInfo(item, specialCraft.value);
   return Boolean(wc && !wc.reversible);
@@ -1736,67 +1300,7 @@ function wepSwapTitle(item: Pick<BagItemView | EquipSlotView, 'templateId' | 'na
     : `不可逆素材化：转为「${wc.result.name}」（不可逆转回原卡）`;
 }
 
-const categorizedRecipes = computed(() => {
-  const counts = new Map<string, number>();
-  for (const it of props.snap.inventory ?? []) {
-    const nm = processMixName(it.name);
-    if (!nm) continue;
-    counts.set(nm, (counts.get(nm) ?? 0) + 1);
-  }
-  const q = craftQuery.value.trim().toLowerCase();
-  const ready: Array<{ idx: number; rec: RecipeDef }> = [];
-  const partial: Array<{ idx: number; rec: RecipeDef }> = [];
-
-  for (let i = 0; i < recipes.value.length; i++) {
-    const rec = recipes.value[i];
-    if (q && !rec.result.name.toLowerCase().includes(q) && !rec.stuff.some((s) => s.toLowerCase().includes(q))) {
-      continue;
-    }
-    const rem = new Map(counts);
-    let matched = 0;
-    for (const rawS of rec.stuff) {
-      const s = processMixName(rawS);
-      const cur = rem.get(s) ?? 0;
-      if (cur > 0) {
-        rem.set(s, cur - 1);
-        matched++;
-      }
-    }
-    if (matched === rec.stuff.length) {
-      ready.push({ idx: i, rec });
-    } else if (matched > 0) {
-      partial.push({ idx: i, rec });
-    }
-  }
-  return { ready, partial };
-});
-
-const readyRecipes = computed(() => categorizedRecipes.value.ready);
-const partialRecipes = computed(() => categorizedRecipes.value.partial);
-
 const currentClub = computed(() => props.clubs.find((c) => c.id === props.snap.self.clubId) ?? null);
-
-const selectableBaseClubs = computed(() =>
-  props.clubs.filter((c) => (c.tier === undefined || c.tier === '' || c.tier === 'base') && c.selectable !== false),
-);
-
-const selectableSpecialClubs = computed(() =>
-  props.clubs.filter((c) => (c.tier === 'advanced' || c.tier === 'special') && c.selectable === true),
-);
-
-const pendingPreviewClub = computed(() =>
-  props.clubs.find((c) => c.id === pendingClubId.value) ?? null,
-);
-
-function isSuggestedClub(c: ClubInfoSummary): boolean {
-  const wk = props.snap.self.weaponKey || '';
-  if (!wk || !c.primaryWeaponKey) return false;
-  if (wk === c.primaryWeaponKey) return true;
-  if (c.primaryWeaponKey === 'WP' && wk === 'WN') return true;
-  if (c.primaryWeaponKey === 'WC' && wk === 'WB') return true;
-  if (c.primaryWeaponKey === 'WG' && wk === 'WJ') return true;
-  return false;
-}
 
 function clubTierLabel(tier?: string): string {
   switch (tier) {
@@ -1808,28 +1312,6 @@ function clubTierLabel(tier?: string): string {
       return '基础社团';
   }
 }
-
-function confirmSelectClub(): void {
-  if (pendingClubId.value <= 0 || !pendingPreviewClub.value) return;
-  emit('cmd', 'select_club', { clubId: pendingClubId.value });
-}
-
-watch(
-  () => [props.open, props.activeTab, props.snap.self.clubId, props.snap.self.weaponKey, props.clubs.length],
-  () => {
-    if (props.snap.self.clubId > 0) {
-      pendingClubId.value = 0;
-      return;
-    }
-    if (pendingClubId.value === 0 && props.clubs.length > 0) {
-      const sug = selectableBaseClubs.value.find((c) => isSuggestedClub(c));
-      if (sug) {
-        pendingClubId.value = sug.id;
-      }
-    }
-  },
-  { immediate: true },
-);
 
 const profDisplayList = [
   { key: 'WP', label: '殴熟' },

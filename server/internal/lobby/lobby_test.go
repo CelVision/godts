@@ -190,7 +190,7 @@ func TestAuthMultiRoomRBACAndMatchSettlement(t *testing.T) {
 		t.Fatalf("expected room %s to be ended after 4禁 advance, got %+v", roomID, rm.Summary())
 	}
 	matches, err := repo.ListRecentMatches(ctx, 10)
-	if err != nil || len(matches) != 1 || matches[0].RoomID != roomID || matches[0].EndingType != "end1_all_restricted" {
+	if err != nil || len(matches) != 1 || matches[0].RoomID != roomID || matches[0].EndingType != "end4_no_participants" {
 		t.Fatalf("expected 1 settled match in SQLite for %s, got %+v (err=%v)", roomID, matches, err)
 	}
 
@@ -304,15 +304,19 @@ func TestWSReconnectSessionAndPingPong(t *testing.T) {
 		t.Fatalf("expected reconnect resume same actor/session (%d/%q), got (%d/%q resumed=%v)", actor1, tok1, actor2, tok2, resumed2)
 	}
 
-	// Explicit leave_room cleans up actor and invalidates sessionToken
+	// Live match converts leave_room into lobby AFK detach (forfeit removed per legacy parity).
 	leaveEnv, _ := json.Marshal(map[string]any{"type": "leave_room"})
 	_ = c2.Write(ctx, websocket.MessageText, leaveEnv)
 	_ = c2.Close(websocket.StatusNormalClosure, "bye")
 	time.Sleep(80 * time.Millisecond)
 
 	rm, _ := rooms.GetRoom("room-1")
-	if rm.Sim.HasActor(actor1) {
-		t.Fatalf("expected explicit leave_room to remove actor %d immediately", actor1)
+	if !rm.Sim.HasActor(actor1) {
+		t.Fatalf("expected live-match leave_room to keep actor %d in AFK mode instead of deleting", actor1)
+	}
+	stAfter := rm.ResolveSession(0, tok1)
+	if !stAfter.Active || !stAfter.AwayInLobby || !stAfter.CanRejoin || stAfter.Status != engine.ParticipationAlive {
+		t.Fatalf("expected actor %d detached to lobby AFK after leave_room, got %+v", actor1, stAfter)
 	}
 }
 
@@ -344,7 +348,7 @@ func TestLobbyDetachSessionStatusAndForfeit(t *testing.T) {
 	_ = c1.Close(websocket.StatusNormalClosure, "lobby")
 	time.Sleep(80 * time.Millisecond)
 
-	// Verify /api/session/status reports AFK state (~900s) and alive=true
+	// Verify /api/session/status reports AFK state (~1200s) and alive=true
 	stRec := doJSONReq(t, srv.Routes(), http.MethodGet, "/api/session/status?roomId=room-1&sessionToken="+tok1, "", nil)
 	if stRec.Code != http.StatusOK {
 		t.Fatalf("/api/session/status expected 200, got %d", stRec.Code)
@@ -353,8 +357,8 @@ func TestLobbyDetachSessionStatusAndForfeit(t *testing.T) {
 	if err := json.Unmarshal(stRec.Body.Bytes(), &st); err != nil {
 		t.Fatalf("decode session status failed: %v", err)
 	}
-	if !st.Active || !st.AwayInLobby || !st.Alive || st.DisconnectLeftSec < 890 {
-		t.Fatalf("expected active lobby AFK session (~900s), got %+v", st)
+	if !st.Active || !st.AwayInLobby || !st.Alive || st.DisconnectLeftSec < 1190 {
+		t.Fatalf("expected active lobby AFK session (~1200s), got %+v", st)
 	}
 
 	// Player clicks "回到游戏" and reconnects seamlessly with tok1
@@ -370,7 +374,7 @@ func TestLobbyDetachSessionStatusAndForfeit(t *testing.T) {
 	_ = c2.Close(websocket.StatusNormalClosure, "lobby2")
 	time.Sleep(80 * time.Millisecond)
 
-	// Player forfeits from lobby via POST /api/session/leave
+	// Live match converts POST /api/session/leave into lobby AFK detach (no character forfeit).
 	lvRec := doJSONReq(t, srv.Routes(), http.MethodPost, "/api/session/leave", "", map[string]any{
 		"roomId":       "room-1",
 		"sessionToken": tok1,
@@ -378,9 +382,17 @@ func TestLobbyDetachSessionStatusAndForfeit(t *testing.T) {
 	if lvRec.Code != http.StatusOK {
 		t.Fatalf("/api/session/leave expected 200, got %d", lvRec.Code)
 	}
+	var lvBody struct {
+		Left     bool `json:"left"`
+		Detached bool `json:"detached"`
+	}
+	_ = json.Unmarshal(lvRec.Body.Bytes(), &lvBody)
+	if lvBody.Left || !lvBody.Detached {
+		t.Fatalf("expected live-match /api/session/leave to return {left:false, detached:true}, got %s", lvRec.Body.String())
+	}
 	rm, _ := rooms.GetRoom("room-1")
-	if rm.Sim.HasActor(actor1) {
-		t.Fatalf("expected actor %d removed after /api/session/leave", actor1)
+	if !rm.Sim.HasActor(actor1) {
+		t.Fatalf("expected actor %d kept in AFK mode after /api/session/leave", actor1)
 	}
 }
 

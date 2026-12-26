@@ -147,12 +147,19 @@ func (w *SimWorld) advanceRestrictionStageLocked(broadcast bool) {
 
 	enteredComboNow := false
 	disbandedCnt := 0
-	if w.Match.Phase != MatchPhaseDuel && w.Match.Phase != MatchPhaseCombo &&
-		w.Match.Rules.ComboStage > 0 && w.Match.RestrictStage >= w.Match.Rules.ComboStage {
-		w.Match.Phase = MatchPhaseCombo
-		enteredComboNow = true
-		if w.Match.Rules.DisbandTeamsOnCombo {
-			disbandedCnt = w.disbandAllTeamsLocked(broadcast)
+	if w.Match.Phase != MatchPhaseDuel && w.Match.Phase != MatchPhaseCombo {
+		if w.Mode == "demo" {
+			if w.Match.Rules.ComboStage > 0 && w.Match.RestrictStage >= w.Match.Rules.ComboStage {
+				enteredComboNow, disbandedCnt = w.enterComboLocked(false, "stage")
+			}
+		} else {
+			if w.Match.Rules.StopEntryStage > 0 && w.Match.RestrictStage >= w.Match.Rules.StopEntryStage && w.Match.ValidPlayers > 0 {
+				w.enterStopEntryLocked(false)
+			}
+			if (w.Match.Rules.ComboStage > 0 && w.Match.RestrictStage >= w.Match.Rules.ComboStage && w.Match.ValidPlayers > 0) ||
+				(w.Match.Phase == MatchPhaseStopEntry && w.Match.Rules.ComboLimit > 0 && w.Match.AlivePlayers <= w.Match.Rules.ComboLimit) {
+				enteredComboNow, disbandedCnt = w.enterComboLocked(false, "stage")
+			}
 		}
 	}
 
@@ -192,7 +199,7 @@ func (w *SimWorld) advanceRestrictionStageLocked(broadcast bool) {
 	}
 
 	w.recountPlayersLocked()
-	if w.Mode == "standard" && w.Match.Rules.StopEntryStage > 0 && w.Match.RestrictStage >= w.Match.Rules.StopEntryStage && w.Match.ValidPlayers <= 0 {
+	if w.Mode != "demo" && w.Match.Rules.StopEntryStage > 0 && w.Match.RestrictStage >= w.Match.Rules.StopEntryStage && w.Match.ValidPlayers <= 0 {
 		reason := fmt.Sprintf("第 %d 禁（%s）开启且无人激活参战，本局以无人参加结束并进入下局倒计时。", w.Match.RestrictStage, closedStr)
 		w.tryConcludeMatchLocked(MatchEndRequest{
 			EndingType: "end4_no_participants",
@@ -210,7 +217,7 @@ func (w *SimWorld) advanceRestrictionStageLocked(broadcast bool) {
 			w.broadcastTypedNewsLocked("addarea", "area", fmt.Sprintf("【%d禁 · 死斗禁区推进｜新增禁区: %s｜天气: %s】死斗模式持续中，不补充任何 NPC！", w.Match.RestrictStage, closedStr, WeatherName(w.Match.WeatherID)), "")
 			w.broadcastChatEventLocked("chat_system", "", "", fmt.Sprintf("增加禁区：%s（死斗模式）", closedStr))
 		}
-		w.checkSurvivalEndingLocked()
+		w.evaluateMatchLifecycleLocked()
 		return
 	}
 	openMaps := w.openMapIDsLocked()
@@ -234,7 +241,7 @@ func (w *SimWorld) advanceRestrictionStageLocked(broadcast bool) {
 			w.broadcastChatEventLocked("chat_system", "", "", fmt.Sprintf("增加禁区：%s（天气：%s）", closedStr, WeatherName(w.Match.WeatherID)))
 			w.storyPutChatLocked("areaadd20")
 		}
-		w.checkSurvivalEndingLocked()
+		w.evaluateMatchLifecycleLocked()
 
 	case 2: // 2禁：杏仁豆腐 (Type 5) + 黑幕 (Type 6) + 数据碎片三女主 (Type 14 Phase-1)；quick 模式同步进连斗
 		tofus := w.npcDefsByType(5)
@@ -287,7 +294,7 @@ func (w *SimWorld) advanceRestrictionStageLocked(broadcast bool) {
 			}
 			w.storyPutChatLocked("areaadd40")
 		}
-		w.checkSurvivalEndingLocked()
+		w.evaluateMatchLifecycleLocked()
 
 	default: // 3禁及以上（35图大房间长局持续推进禁区）
 		if broadcast {
@@ -300,7 +307,7 @@ func (w *SimWorld) advanceRestrictionStageLocked(broadcast bool) {
 				w.broadcastChatEventLocked("chat_system", "", "", fmt.Sprintf("增加禁区：%s（天气：%s）", closedStr, WeatherName(w.Match.WeatherID)))
 			}
 		}
-		w.checkSurvivalEndingLocked()
+		w.evaluateMatchLifecycleLocked()
 	}
 }
 

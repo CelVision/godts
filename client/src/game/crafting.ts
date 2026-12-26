@@ -53,6 +53,23 @@ export interface MixCandidateView {
   result: RecipeDef['result'];
 }
 
+// Each material consumes a distinct bag slot, even if a single stack has several uses.
+export function matchRecipeSlots(inventory: BagItemView[], stuff: string[]) {
+  const remaining = inventory.filter(it => it.stack !== 0 && it.name.trim());
+  const slots: number[] = [];
+  const missing: string[] = [];
+  for (const name of stuff) {
+    const index = remaining.findIndex(it => processMixName(it.name) === name.trim());
+    if (index < 0) missing.push(name);
+    else slots.push(remaining.splice(index, 1)[0].slot);
+  }
+  return { slots, missing };
+}
+
+export function materialSignature(it: BagItemView) {
+  return JSON.stringify([it.slot, it.templateId, it.name, it.kind, it.effect, it.stack, it.flags, it.enhanceLv]);
+}
+
 function synchroRequirementsMet(
   items: BagItemView[],
   procNames: string[],
@@ -192,7 +209,6 @@ export interface ReadySpecialMixGroup {
 
 export function scanReadySpecialMixGroups(
   inventory: BagItemView[],
-  recipes: RecipeDef[],
   specialCraft: SpecialCraftCatalog | null,
 ): ReadySpecialMixGroup[] {
   if (!specialCraft) return [];
@@ -208,7 +224,7 @@ export function scanReadySpecialMixGroups(
     }
     if (subset.length < 2) continue;
 
-    const cands = evaluateBagSelection(subset, recipes, specialCraft).filter((c) => c.type !== 'normal');
+    const cands = evaluateBagSelection(subset, [], specialCraft);
     if (cands.length === 0) continue;
 
     const byType: Record<'synchro' | 'overlay', MixCandidateView[]> = { synchro: [], overlay: [] };

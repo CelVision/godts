@@ -1,6 +1,7 @@
 export interface EquipSlotView {
   slot: string;
   templateId?: string;
+  iconId?: string;
   itemId?: string;
   originName?: string;
   enhanceLv?: number;
@@ -15,6 +16,8 @@ export interface EquipSlotView {
 }
 
 export interface ActorView {
+  entryNo?: number;
+  gender?: 'm' | 'f' | string;
   id: number;
   name: string;
   activeTitle?: string;
@@ -36,6 +39,7 @@ export interface ActorView {
   relation?: string;
   interactive?: boolean;
   weaponKey: string;
+  weaponIconId?: string;
   weaponModeIdx?: number;
   weaponAltKey?: string;
   weaponClass?: string;
@@ -48,6 +52,7 @@ export interface ActorView {
   weaponMaxStack?: number;
   weaponFlags?: string[];
   offhandKey?: string;
+  offhandIconId?: string;
   offhandName?: string;
   offhandClass?: string;
   offhandEffect?: number;
@@ -179,9 +184,23 @@ export interface MapListEntry {
   npcCount: number;
 }
 
+export type LootExpectation = Pick<BagItemView, 'name' | 'kind' | 'stack' | 'effect' | 'templateId' | 'enhanceLv' | 'flags'>;
+export interface LootPayload {
+  itemId?: number;
+  chestId?: number;
+  corpseId?: number;
+  itemIdx?: number;
+  targetSlot: number;
+  source?: LootExpectation;
+  destination?: LootExpectation;
+  requireEmpty?: boolean;
+  requireMerge?: boolean;
+}
+
 export interface GroundItemView {
   id: number;
   templateId?: string;
+  iconId?: string;
   itemId?: string;
   originName?: string;
   enhanceLv?: number;
@@ -248,6 +267,14 @@ export interface RadarReportView {
   rows: RadarMapRowView[];
   totals?: Record<string, number>;
   scannedAt: number;
+}
+
+export interface ItemPromptView {
+  promptSeq: number;
+  kind: 'hint' | 'notice' | 'alert' | string;
+  title: string;
+  body: string;
+  deviceName?: string;
 }
 
 export interface ChestView {
@@ -355,6 +382,8 @@ export interface ProjectileView {
   id: number;
   ownerId: number;
   kind: string;
+  iconId?: string;
+  spriteKey?: string;
   subPattern?: string;
   shape?: string;
   color?: string;
@@ -376,6 +405,7 @@ export interface ProjectileView {
 export interface MineView {
   id: number;
   ownerId: number;
+  iconId?: string;
   elem?: string;
   x: number;
   y: number;
@@ -389,6 +419,7 @@ export interface SlashView {
   ownerId: number;
   kind: string;
   subKind?: string;
+  weaponIconId?: string;
   comboStep?: number;
   elem?: string;
   color?: string;
@@ -472,6 +503,7 @@ export interface EntryStoryBundle {
 export interface BagItemView {
   slot: number;
   templateId?: string;
+  iconId?: string;
   itemId?: string;
   originName?: string;
   enhanceLv?: number;
@@ -648,6 +680,7 @@ export interface WorldSnapshot {
   consoleApiMax?: number;
   eventStory?: EventStoryView;
   radarReport?: RadarReportView;
+  itemPrompt?: ItemPromptView;
   lastInputSeq: number;
   serverTimeMs?: number;
 }
@@ -682,6 +715,7 @@ export interface ItemParams {
 
 export interface ItemTemplate {
   templateId: string;
+  iconId?: string;
   name: string;
   kind: string;
   effect: number;
@@ -693,6 +727,127 @@ export interface ItemTemplate {
   tags?: string[];
   deprecated?: boolean;
   weaponClass?: string;
+  barrage?: {
+    preset: string;
+    subPattern?: string;
+    shape?: string;
+    colors?: string[];
+  };
+}
+
+export interface ItemIconSpriteMeta {
+  nativeAngle?: number;
+  anchorX?: number;
+  anchorY?: number;
+  lengthSpan?: number;
+  groundRotation?: number;
+}
+
+export interface PublicItemIconEntry {
+  asset: string;
+  worldAsset?: string;
+  viewLayout?: string;
+  resolution?: number;
+  spriteMeta?: ItemIconSpriteMeta;
+}
+
+export interface PublicProjectileSpriteEntry {
+  asset: string;
+  group: string;
+  shape: string;
+  tintable: boolean;
+  nativeAngle: number;
+  scale?: number;
+  spinRadPerSec?: number;
+}
+
+export interface ConfigItemIconsResponse {
+  version: string;
+  icons: Record<string, PublicItemIconEntry>;
+  templateToIcon: Record<string, string>;
+  nameToIcon: Record<string, string>;
+  projectiles: Record<string, PublicProjectileSpriteEntry>;
+}
+
+export interface NpcItemOwner {
+  npcId: number;
+  name: string;
+  avatar: string;
+  slot: string;
+}
+
+export interface AdminItemCodexMeta {
+  category: string;
+  iconId?: string;
+  asset?: string;
+  worldAsset?: string;
+  viewLayout?: string;
+  resolution?: number;
+  artStatus: 'custom' | 'missing' | string;
+  seriesId?: string;
+  netaSource?: string;
+  anglePolicy?: string;
+  expectedAngleDeg?: number;
+  measuredAngleDeg?: number;
+  calibratedDeg?: number;
+  angleStatus?: string;
+  sharedTemplateCount?: number;
+  sharedTemplateIds?: string[];
+  npcOwners?: NpcItemOwner[];
+  poisonDisguiseOf?: string;
+  barrageShape?: string;
+}
+
+export interface AdminCategoryArtStat {
+  total: number;
+  mapped: number;
+}
+
+export interface AdminNpcFilterOption {
+  npcId: number;
+  name: string;
+  avatar: string;
+}
+
+export interface AdminItemArtSummary {
+  totalTemplates: number;
+  customMappedCount: number;
+  uniqueIconsCount: number;
+  dualViewCount: number;
+  warnAngleCount: number;
+  byCategory: Record<string, AdminCategoryArtStat>;
+  npcOptions: AdminNpcFilterOption[];
+}
+
+export interface ProjectileSpriteAsset {
+  spriteKey: string;
+  group: string;
+  shape: string;
+  asset: string;
+  resolution?: number;
+  tintable: boolean;
+  nativeAngle: number;
+  scale?: number;
+  spinRadPerSec?: number;
+  status?: string;
+  tier?: string;
+  note?: string;
+}
+
+export interface AdminBarrageShapeSummary {
+  shape: string;
+  tier: string;
+  count: number;
+  examples: string[];
+  spriteKey?: string;
+  asset?: string;
+  tintable?: boolean;
+}
+
+export interface AdminProjectilesCatalogResponse {
+  version: string;
+  sprites: ProjectileSpriteAsset[];
+  barrageShapes: AdminBarrageShapeSummary[];
 }
 
 export interface ItemUsageRef {
@@ -704,6 +859,7 @@ export interface AdminCatalogItemEntry {
   template: ItemTemplate;
   whereUsedCount: number;
   whereUsed?: ItemUsageRef[];
+  codex?: AdminItemCodexMeta;
 }
 
 export interface CatalogHealthReport {
@@ -791,6 +947,9 @@ export interface ClubInfoSummary {
     id: string;
     name: string;
     type: string;
+    cooldownSec?: number;
+    staminaCost?: number;
+    holdToSustain?: boolean;
   };
   passive: { id: string; name: string; description: string };
   active?: { id: string; name: string; description?: string; cooldownSec?: number; staminaCost?: number } | null;
@@ -1260,19 +1419,47 @@ export interface EntryRoomPreviewResponse {
   entryStories?: EntryStoryBundle;
 }
 
+export type RoomParticipationStatus = 'none' | 'alive' | 'eliminated' | 'escaped' | 'ended';
+
 export interface SessionStatusResponse {
   active: boolean;
   roomId?: string;
   roomName?: string;
+  sessionToken?: string;
+  status?: RoomParticipationStatus;
   actorId?: number;
   actorName?: string;
   alive: boolean;
+  eliminated?: boolean;
+  escaped?: boolean;
+  canRejoin?: boolean;
+  canViewReport?: boolean;
+  clubId?: number;
+  avatar?: string;
+  roundNum?: number;
   mapId?: number;
   mapName?: string;
   matchPhase?: string;
+  deathCause?: string;
+  endingType?: string;
   disconnected: boolean;
   awayInLobby: boolean;
   disconnectLeftSec: number;
+}
+
+export interface MyRoomSessionsResponse {
+  sessions: SessionStatusResponse[];
+  primary?: SessionStatusResponse | null;
+}
+
+export interface PlayerRoomReportResponse {
+  roomId: string;
+  roomName: string;
+  roundNum: number;
+  status: RoomParticipationStatus;
+  report: InvestigationReportView;
+  ending?: MatchEndingView;
+  death?: DeathReportView;
 }
 
 export interface AudioTrack {

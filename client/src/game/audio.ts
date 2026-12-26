@@ -6,7 +6,12 @@ export interface PlaylistTrack extends AudioTrack {
   id: number;
 }
 
+export type SoundChannel = 'master' | 'fx' | 'amb' | 'bgm';
+type SubChannel = Exclude<SoundChannel, 'master'>;
+const mixKeys = { fx: 'dts2d_fx_level', amb: 'dts2d_amb_level', bgm: 'dts2d_bgm_level' };
+
 export interface AudioStateView {
+  levels: Record<SubChannel, number>;
   ready: boolean;
   playing: boolean;
   pausedByUser: boolean;
@@ -53,6 +58,10 @@ function readNumLS(key: string, fallback: number | null): number | null {
   return fallback;
 }
 
+function readLevel(channel: SubChannel): number {
+  return Math.max(0, Math.min(100, Math.round(readNumLS(mixKeys[channel], 100) ?? 100)));
+}
+
 function writeLS(key: string, val: string): void {
   try {
     localStorage.setItem(key, val);
@@ -90,6 +99,7 @@ export class GameAudioManager {
   private ambTargetQuality: WeatherQualityMode = 'full';
 
   public state = reactive<AudioStateView>({
+    levels: { fx: readLevel('fx'), amb: readLevel('amb'), bgm: readLevel('bgm') },
     ready: false,
     playing: false,
     pausedByUser: readBoolLS(KEY_PAUSED, false),
@@ -186,6 +196,10 @@ export class GameAudioManager {
     if (this.ambGain) {
       this.ambGain.disconnect();
       this.ambGain = null;
+    }
+    if (this.sfxCtx) {
+      void this.sfxCtx.close();
+      this.sfxCtx = null;
     }
   }
 
@@ -391,9 +405,44 @@ export class GameAudioManager {
     }
   }
 
-  private effectiveVolume(): number {
+  effectiveVolume(channel: SoundChannel = 'bgm'): number {
     if (this.state.muted) return 0;
-    return Math.max(0, Math.min(1, this.state.volumePct / 100));
+    const ratio = channel === 'master' ? 1 : this.state.levels[channel] / 100;
+    return Math.max(0, Math.min(1, this.state.volumePct * ratio / 100));
+  }
+
+  setLevel(channel: SoundChannel, pct: number): void {
+    if (!Number.isFinite(pct)) return;
+    const value = Math.max(0, Math.min(100, Math.round(pct)));
+    if (channel === 'master') {
+      this.state.volumePct = value;
+      writeLS(KEY_VOL, String(value));
+    } else {
+      this.state.levels[channel] = value;
+      writeLS(mixKeys[channel], String(value));
+    }
+    this.applyVolume();
+  }
+
+  preview(channel: SoundChannel): boolean {
+    const volume = this.effectiveVolume(channel);
+    if (!volume || typeof window === 'undefined') return false;
+    try {
+      const ctx = this.sfxCtx ??= new AudioContext();
+      if (ctx.state === 'suspended') void ctx.resume();
+      const now = ctx.currentTime;
+      const tone = ctx.createOscillator();
+      const gain = ctx.createGain();
+      tone.frequency.value = { master: 540, fx: 790, amb: 340, bgm: 480 }[channel];
+      tone.type = channel === 'fx' ? 'triangle' : 'sine';
+      gain.gain.setValueAtTime(0, now);
+      gain.gain.linearRampToValueAtTime(volume * 0.18, now + 0.015);
+      gain.gain.linearRampToValueAtTime(0, now + 0.32);
+      tone.connect(gain).connect(ctx.destination);
+      tone.start(now);
+      tone.stop(now + 0.34);
+      return true;
+    } catch { return false; }
   }
 
   private applyVolume(): void {
@@ -445,7 +494,7 @@ export class GameAudioManager {
     const prof = this.resolveAmbienceProfile(this.ambTargetWeatherId);
     const active = this.state.weatherAmbience && !this.state.muted && this.ambTargetQuality !== 'off' && prof.gain > 0;
     const finalGain = active
-      ? prof.gain * this.effectiveVolume() * (this.ambTargetQuality === 'simple' ? 0.65 : 1.0) * (0.25 + 0.75 * this.ambTargetExposure)
+      ? prof.gain * this.effectiveVolume('amb') * (this.ambTargetQuality === 'simple' ? 0.65 : 1.0) * (0.25 + 0.75 * this.ambTargetExposure)
       : 0;
 
     if (finalGain <= 0.0005) {
@@ -503,7 +552,8 @@ export class GameAudioManager {
 
   /** Synthesize concise zero-asset combat sound effects (explosion, laser, gunshot, deflect). */
   playSoundPing(kind: string, distM = 0): void {
-    if (typeof window === 'undefined' || this.state.muted) return;
+    const volume = this.effectiveVolume('fx');
+    if (typeof window === 'undefined' || volume === 0) return;
     const AC = window.AudioContext || (window as unknown as { webkitAudioContext?: typeof AudioContext }).webkitAudioContext;
     if (!AC) return;
     try {
@@ -514,7 +564,7 @@ export class GameAudioManager {
       const ctx = this.sfxCtx;
       const now = ctx.currentTime;
       const atten = Math.max(0.18, 1 - Math.min(20, distM) / 24);
-      const gainVal = Math.max(0.03, Math.min(0.45, (this.state.volumePct / 100) * 0.45 * atten));
+      const gainVal = volume * 0.45 * atten;
 
       if (kind === 'explosion') {
         // Noise burst + lowpunch sweep
@@ -531,7 +581,7 @@ export class GameAudioManager {
         filt.frequency.exponentialRampToValueAtTime(90, now + dur);
         const g = ctx.createGain();
         g.gain.setValueAtTime(gainVal, now);
-        g.gain.exponentialRampToValueAtTime(0.001, now + dur);
+        g.gain.exponentialRampToValueAtTime(gainVal * 0.002, now + dur);
         noise.connect(filt).connect(g).connect(ctx.destination);
         noise.start(now);
         return;
@@ -544,7 +594,7 @@ export class GameAudioManager {
         osc.frequency.setValueAtTime(920, now);
         osc.frequency.exponentialRampToValueAtTime(240, now + 0.14);
         g.gain.setValueAtTime(gainVal * 0.55, now);
-        g.gain.exponentialRampToValueAtTime(0.001, now + 0.15);
+        g.gain.exponentialRampToValueAtTime(gainVal * 0.002, now + 0.15);
         osc.connect(g).connect(ctx.destination);
         osc.start(now);
         osc.stop(now + 0.16);
@@ -553,7 +603,7 @@ export class GameAudioManager {
         osc.frequency.setValueAtTime(1100, now);
         osc.frequency.exponentialRampToValueAtTime(1760, now + 0.09);
         g.gain.setValueAtTime(gainVal * 0.6, now);
-        g.gain.exponentialRampToValueAtTime(0.001, now + 0.10);
+        g.gain.exponentialRampToValueAtTime(gainVal * 0.002, now + 0.10);
         osc.connect(g).connect(ctx.destination);
         osc.start(now);
         osc.stop(now + 0.11);
@@ -563,7 +613,7 @@ export class GameAudioManager {
         osc.frequency.setValueAtTime(360, now);
         osc.frequency.exponentialRampToValueAtTime(110, now + 0.07);
         g.gain.setValueAtTime(gainVal * 0.45, now);
-        g.gain.exponentialRampToValueAtTime(0.001, now + 0.08);
+        g.gain.exponentialRampToValueAtTime(gainVal * 0.002, now + 0.08);
         osc.connect(g).connect(ctx.destination);
         osc.start(now);
         osc.stop(now + 0.09);

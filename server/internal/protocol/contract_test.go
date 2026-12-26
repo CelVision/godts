@@ -113,6 +113,7 @@ func TestProtocolGoTSContract(t *testing.T) {
 		{BagItemView{}, "BagItemView"},
 		{MatchEndingView{}, "MatchEndingView"},
 		{EventStoryView{}, "EventStoryView"},
+		{ItemPromptView{}, "ItemPromptView"},
 		{WorldSnapshot{}, "WorldSnapshot"},
 		{TeammateView{}, "TeammateView"},
 		{LogEventPayload{}, "LogEntry"},

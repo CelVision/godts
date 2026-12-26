@@ -178,6 +178,7 @@ func (w *SimWorld) BuildFullZoneInspectSnapshot(templateID string) (protocol.Wor
 		snap.Items = append(snap.Items, protocol.GroundItemView{
 			ID:          gi.ID,
 			TemplateID:  gi.Item.TemplateID,
+			IconID:      w.resolveItemIconID(&gi.Item),
 			ItemID:      gi.Item.ItemID,
 			OriginName:  gi.Item.OriginName,
 			EnhanceLv:   gi.Item.EnhanceLv,

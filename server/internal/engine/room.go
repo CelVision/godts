@@ -73,6 +73,8 @@ type RoomSummary struct {
 	AlivePlayers          int        `json:"alivePlayers"`
 	ValidPlayers          int        `json:"validPlayers"`
 	DeadPlayers           int        `json:"deadPlayers"`
+	TotalDeaths           int        `json:"totalDeaths,omitempty"`
+	ComboDeathThreshold   int        `json:"comboDeathThreshold,omitempty"`
 	OnlineSubscribers     int        `json:"onlineSubscribers"`
 	HighDamage            int        `json:"highDamage"`
 	HighPlayer            string     `json:"highPlayer,omitempty"`
@@ -129,6 +131,7 @@ type Room struct {
 	subs         map[uint64]*Subscriber
 	sessions     map[string]uint64
 	actorSession map[uint64]string
+	userActors   map[int64]uint64
 	sessionSeq   atomic.Uint64
 
 	entryMu      sync.Mutex
@@ -170,6 +173,7 @@ func NewRoomFull(id, name, mode, createdBy string, ownerUserID int64, permanent 
 		subs:         make(map[uint64]*Subscriber),
 		sessions:     make(map[string]uint64),
 		actorSession: make(map[uint64]string),
+		userActors:   make(map[int64]uint64),
 		entryTickets: make(map[string]EntryRollTicket),
 		userTickets:  make(map[int64]string),
 	}
@@ -359,6 +363,7 @@ func (r *Room) CloseAllSubscribers() {
 	r.subs = make(map[uint64]*Subscriber)
 	r.sessions = make(map[string]uint64)
 	r.actorSession = make(map[uint64]string)
+	r.userActors = make(map[int64]uint64)
 	r.subMu.Unlock()
 	for _, s := range subs {
 		s.closeSignal()
@@ -439,6 +444,8 @@ func (r *Room) Summary() RoomSummary {
 		AlivePlayers:          ms.AlivePlayers,
 		ValidPlayers:          ms.ValidPlayers,
 		DeadPlayers:           ms.DeadPlayers,
+		TotalDeaths:           ms.TotalDeaths,
+		ComboDeathThreshold:   ms.ComboDeathThreshold,
 		OnlineSubscribers:     r.SubscriberCount(),
 		HighDamage:            ms.HighDamage,
 		HighPlayer:            ms.HighPlayer,
@@ -601,38 +608,169 @@ func (r *Room) JoinOrResumeWithEntry(sessionToken string, userID int64, name, av
 	return sub, resumed
 }
 
-// TryJoinOrResumeWithEntry enforces stop-entry / combo / ended room entry locks for new arrivals
-// while allowing existing session holders to reconnect seamlessly.
-func (r *Room) TryJoinOrResumeWithEntry(sessionToken string, userID int64, name, avatar string, clubID int, ticketID string, spawnMapID int) (*Subscriber, bool, error) {
+func (r *Room) roundNumber() int {
+	r.metaMu.RLock()
+	round := r.roundNum
+	r.metaMu.RUnlock()
+	if round <= 0 {
+		return 1
+	}
+	return round
+}
+
+func (r *Room) deleteUserActorByActorLocked(actorID uint64) {
+	for uid, aid := range r.userActors {
+		if aid == actorID {
+			delete(r.userActors, uid)
+		}
+	}
+}
+
+// resolveActorLocked resolves a participant strictly by authenticated userID first, then by sessionToken
+// (rejecting cross-account reuse when a logged-in user holds a different user's token).
+// Caller MUST hold r.subMu.Lock().
+func (r *Room) resolveActorLocked(userID int64, sessionToken string) (actorID uint64, canonicalToken string) {
+	if userID > 0 {
+		if aid, ok := r.userActors[userID]; ok {
+			if r.Sim.HasActor(aid) {
+				tok := r.actorSession[aid]
+				if tok == "" {
+					tok = r.newSessionToken()
+					r.actorSession[aid] = tok
+					r.sessions[tok] = aid
+					r.Sim.SetPlayerSessionToken(aid, tok)
+				}
+				return aid, tok
+			}
+			delete(r.userActors, userID)
+		}
+		if aid, found := r.Sim.FindHumanActorByUserID(userID); found {
+			r.userActors[userID] = aid
+			tok := r.actorSession[aid]
+			if tok == "" {
+				tok = r.newSessionToken()
+				r.actorSession[aid] = tok
+				r.sessions[tok] = aid
+				r.Sim.SetPlayerSessionToken(aid, tok)
+			}
+			return aid, tok
+		}
+	}
 	if sessionToken != "" {
-		r.subMu.Lock()
-		actorID, exists := r.sessions[sessionToken]
-		var prevSub *Subscriber
-		if exists && r.Sim.HasActor(actorID) {
-			prevSub = r.subs[actorID]
+		if aid, exists := r.sessions[sessionToken]; exists {
+			if r.Sim.HasActor(aid) {
+				ownerUID := r.Sim.ActorUserID(aid)
+				if userID > 0 && ownerUID > 0 && ownerUID != userID {
+					return 0, ""
+				}
+				return aid, sessionToken
+			}
+			delete(r.sessions, sessionToken)
+			delete(r.actorSession, aid)
+			r.deleteUserActorByActorLocked(aid)
+		}
+	}
+	return 0, ""
+}
+
+// ResolveSession looks up a player's participation status by authenticated account ID or session token.
+func (r *Room) ResolveSession(userID int64, sessionToken string) SessionStatusInfo {
+	r.subMu.Lock()
+	actorID, tok := r.resolveActorLocked(userID, sessionToken)
+	r.subMu.Unlock()
+	if actorID == 0 {
+		return SessionStatusInfo{Active: false, Status: ParticipationNone}
+	}
+	st, found := r.Sim.GetPlayerSessionStatus(actorID)
+	if !found {
+		return SessionStatusInfo{Active: false, Status: ParticipationNone}
+	}
+	st.RoomID = r.ID
+	st.RoomName = r.Name
+	st.RoundNum = r.roundNumber()
+	if tok != "" {
+		st.SessionToken = tok
+	}
+	return st
+}
+
+// HasExistingParticipant reports whether userID or sessionToken already owns a character in this round.
+func (r *Room) HasExistingParticipant(userID int64, sessionToken string) bool {
+	r.subMu.Lock()
+	actorID, _ := r.resolveActorLocked(userID, sessionToken)
+	r.subMu.Unlock()
+	return actorID > 0
+}
+
+// DetachToLobbyByToken moves an existing alive player into lobby AFK mode without deleting the character.
+func (r *Room) DetachToLobbyByToken(userID int64, sessionToken string) bool {
+	r.subMu.Lock()
+	actorID, _ := r.resolveActorLocked(userID, sessionToken)
+	if actorID == 0 {
+		r.subMu.Unlock()
+		return false
+	}
+	sub := r.subs[actorID]
+	delete(r.subs, actorID)
+	r.subMu.Unlock()
+	if sub != nil {
+		sub.closeSignal()
+	}
+	r.Sim.MarkPlayerAwayInLobby(actorID)
+	return true
+}
+
+// BuildPlayerReport returns the player's archival investigation report when eliminated, escaped, or ended.
+func (r *Room) BuildPlayerReport(userID int64, sessionToken string) (*PlayerRoomReport, bool) {
+	r.subMu.Lock()
+	actorID, _ := r.resolveActorLocked(userID, sessionToken)
+	r.subMu.Unlock()
+	if actorID == 0 {
+		return nil, false
+	}
+	rep, ok := r.Sim.BuildPlayerReportFor(actorID)
+	if !ok || rep == nil {
+		return nil, false
+	}
+	rep.RoomID = r.ID
+	rep.RoomName = r.Name
+	rep.RoundNum = r.roundNumber()
+	return rep, true
+}
+
+// TryJoinOrResumeWithEntry binds at most one character per account/session in live matches
+// (always resuming the existing actor instead of spawning duplicates) while guarding new arrivals.
+func (r *Room) TryJoinOrResumeWithEntry(sessionToken string, userID int64, name, avatar string, clubID int, ticketID string, spawnMapID int) (*Subscriber, bool, error) {
+	r.subMu.Lock()
+	actorID, canonicalTok := r.resolveActorLocked(userID, sessionToken)
+	if actorID > 0 {
+		st, found := r.Sim.GetPlayerSessionStatus(actorID)
+		if found && (r.Mode != "demo" || st.Alive) {
+			prevSub := r.subs[actorID]
 			sub := &Subscriber{
 				ActorID:      actorID,
 				UserID:       userID,
-				SessionToken: sessionToken,
+				SessionToken: canonicalTok,
 				Out:          make(chan protocol.WorldSnapshot, 4),
 				Logs:         make(chan protocol.LogEventPayload, 16),
 				Closed:       make(chan struct{}),
 			}
 			r.subs[actorID] = sub
+			if userID > 0 {
+				r.userActors[userID] = actorID
+			}
 			r.subMu.Unlock()
 
 			if prevSub != nil {
 				prevSub.closeSignal()
 			}
-			r.Sim.MarkPlayerReconnected(actorID)
+			if st.Alive {
+				r.Sim.MarkPlayerReconnected(actorID)
+			}
 			return sub, true, nil
 		}
-		if exists {
-			delete(r.sessions, sessionToken)
-			delete(r.actorSession, actorID)
-		}
-		r.subMu.Unlock()
 	}
+	r.subMu.Unlock()
 
 	if okOpen, reason := r.CanAcceptNewEntry(); !okOpen {
 		return nil, false, fmt.Errorf("%w: %s", ErrEntryClosed, reason)
@@ -660,11 +798,11 @@ func (r *Room) TryJoinOrResumeWithEntry(sessionToken string, userID int64, name,
 		r.entryMu.Unlock()
 	}
 
-	actorID := r.Sim.AddPlayerWithEntrySpec(userID, name, avatar, clubID, ticketPtr, spawnMapID)
+	newActorID := r.Sim.AddPlayerWithEntrySpec(userID, name, avatar, clubID, ticketPtr, spawnMapID)
 	tok := r.newSessionToken()
-	r.Sim.SetPlayerSessionToken(actorID, tok)
+	r.Sim.SetPlayerSessionToken(newActorID, tok)
 	sub := &Subscriber{
-		ActorID:      actorID,
+		ActorID:      newActorID,
 		UserID:       userID,
 		SessionToken: tok,
 		Out:          make(chan protocol.WorldSnapshot, 4),
@@ -672,9 +810,12 @@ func (r *Room) TryJoinOrResumeWithEntry(sessionToken string, userID int64, name,
 		Closed:       make(chan struct{}),
 	}
 	r.subMu.Lock()
-	r.subs[actorID] = sub
-	r.sessions[tok] = actorID
-	r.actorSession[actorID] = tok
+	r.subs[newActorID] = sub
+	r.sessions[tok] = newActorID
+	r.actorSession[newActorID] = tok
+	if userID > 0 {
+		r.userActors[userID] = newActorID
+	}
 	r.subMu.Unlock()
 	return sub, false, nil
 }
@@ -777,6 +918,7 @@ func (r *Room) LeaveByToken(sessionToken string) bool {
 	delete(r.subs, actorID)
 	delete(r.sessions, sessionToken)
 	delete(r.actorSession, actorID)
+	r.deleteUserActorByActorLocked(actorID)
 	r.subMu.Unlock()
 	if sub != nil {
 		sub.closeSignal()
@@ -800,6 +942,7 @@ func (r *Room) Leave(sub *Subscriber) {
 		delete(r.sessions, tok)
 		delete(r.actorSession, sub.ActorID)
 	}
+	r.deleteUserActorByActorLocked(sub.ActorID)
 	r.subMu.Unlock()
 	sub.closeSignal()
 	r.Sim.RemovePlayer(sub.ActorID)
@@ -834,6 +977,7 @@ func (r *Room) Step() {
 				delete(r.sessions, tok)
 				delete(r.actorSession, aid)
 			}
+			r.deleteUserActorByActorLocked(aid)
 			delete(r.subs, aid)
 		}
 		r.subMu.Unlock()

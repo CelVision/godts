@@ -20,6 +20,43 @@ func ensureItemCompiled(it *config.ItemSpec) {
 	_ = it.Compile()
 }
 
+func (w *SimWorld) resolveItemIconID(it *config.ItemSpec) string {
+	if it == nil {
+		return ""
+	}
+	if id := strings.TrimSpace(it.IconID); id != "" {
+		return id
+	}
+	if w == nil || w.gd == nil {
+		return ""
+	}
+	if tid := strings.TrimSpace(it.TemplateID); tid != "" && w.gd.IconByTemplateID != nil {
+		if entry := w.gd.IconByTemplateID[tid]; entry != nil {
+			return entry.IconID
+		}
+	}
+	if w.gd.IconBySafeName != nil {
+		if orig := strings.TrimSpace(it.OriginName); orig != "" {
+			if entry := w.gd.IconBySafeName[orig]; entry != nil {
+				return entry.IconID
+			}
+		}
+		if nm := strings.TrimSpace(it.Name); nm != "" {
+			if entry := w.gd.IconBySafeName[nm]; entry != nil {
+				return entry.IconID
+			}
+		}
+	}
+	return ""
+}
+
+func (w *SimWorld) resolveActorWeaponIconID(a *Actor) string {
+	if a == nil || a.Equipment == nil {
+		return ""
+	}
+	return w.resolveItemIconID(a.Equipment["weapon"])
+}
+
 func (w *SimWorld) toActorView(a *Actor, isSelf bool) protocol.ActorView {
 	return w.toActorViewFor(nil, a, isSelf)
 }
@@ -31,6 +68,8 @@ func (w *SimWorld) toActorViewFor(viewer, a *Actor, isSelf bool) protocol.ActorV
 	prof := w.weaponProfileForActor(a)
 	stance := w.gd.CombatMath.Stances[stanceOrder[a.StanceIdx]]
 
+	terrain, _ := terrainZoneAt(w.zones[a.MapID], a.X, a.Y)
+	visionMult := WeatherVisionMult(w.Match.WeatherID) * JudgeTerrainZoneVisionMult(terrain.Kind)
 	var sectorBonus, sectorHalf float64
 	if a.ClubID == 4 && matched {
 		sectorBonus = 7.5
@@ -45,9 +84,11 @@ func (w *SimWorld) toActorViewFor(viewer, a *Actor, isSelf bool) protocol.ActorV
 	wepStack := -1
 	var wepFlags []string
 	wepName := prof.Name
+	wepIconID := ""
 	if wItem := a.Equipment["weapon"]; wItem != nil {
 		wepEff = wItem.Effect
 		wepStack = wItem.Stack
+		wepIconID = w.resolveItemIconID(wItem)
 		if len(wItem.Flags) > 0 {
 			wepFlags = append([]string(nil), wItem.Flags...)
 		}
@@ -159,6 +200,7 @@ func (w *SimWorld) toActorViewFor(viewer, a *Actor, isSelf bool) protocol.ActorV
 		Relation:          relation,
 		Interactive:       interactive,
 		WeaponKey:         wepKey,
+		WeaponIconID:      wepIconID,
 		WeaponClass:       prof.WeaponClass,
 		WeaponName:        wepName,
 		WeaponModeIdx:     a.WeaponModeIdx,
@@ -179,7 +221,7 @@ func (w *SimWorld) toActorViewFor(viewer, a *Actor, isSelf bool) protocol.ActorV
 		ReloadLeft:        a.ReloadLeft,
 		MobilityCD:        a.MobilityCD,
 		ActiveCD:          a.ActiveCD,
-		EnemyVisionM:      stance.EnemyVisionM*WeatherVisionMult(w.Match.WeatherID) + w.actorVisionBonusM(a),
+		EnemyVisionM:      JudgeVisionRangeM(stance.EnemyVisionM, visionMult, w.actorVisionBonusM(a)),
 		ItemSenseM:        w.actorItemSenseM(a, stance.ItemSenseM),
 		SectorBonusM:      sectorBonus,
 		SectorHalfDeg:     sectorHalf,
@@ -191,7 +233,7 @@ func (w *SimWorld) toActorViewFor(viewer, a *Actor, isSelf bool) protocol.ActorV
 		CamoStealth:       a.IsStealthing,
 		BushRevealed:      inBushNow && a.BushRevealLeft > 0,
 		AttackWindup:      a.AttackWindup > 0,
-		InWater:           actorInWater(w.zones[a.MapID], a),
+		InWater:           terrain.Kind == "water_wadeable",
 		Sprinting:         a.IsSprinting,
 		Dashing:           a.DashLeft > 0,
 		Rolling:           a.RollLeft > 0,
@@ -234,6 +276,8 @@ func (w *SimWorld) toActorViewFor(viewer, a *Actor, isSelf bool) protocol.ActorV
 		view.RP = a.RP
 		view.Hacked = w.Match.Hacked || w.Match.HackLeftSec > 0
 		if a.Player != nil {
+			view.Gender = a.Player.Gender
+			view.EntryNo = a.Player.EntryNo
 			view.ConsoleUnlocked = a.Player.ConsoleUnlocked
 			view.ConsoleNoButton = a.Player.ConsoleNoButton
 			view.ConsoleLastResult = a.Player.ConsoleLastResult
@@ -255,6 +299,7 @@ func (w *SimWorld) toActorViewFor(viewer, a *Actor, isSelf bool) protocol.ActorV
 			if off := a.Equipment["offhand"]; off != nil && off.Name != "" && off.Kind != "WN" {
 				ensureItemCompiled(off)
 				view.OffhandKey = off.Kind
+				view.OffhandIconID = w.resolveItemIconID(off)
 				view.OffhandName = off.Name
 				view.OffhandClass = weaponClassForItem(off)
 				view.OffhandEffect = off.Effect
@@ -325,7 +370,7 @@ func (w *SimWorld) toActorViewFor(viewer, a *Actor, isSelf bool) protocol.ActorV
 			if eq := a.Equipment[slot]; eq != nil {
 				ensureItemCompiled(eq)
 				view.Equipment = append(view.Equipment, protocol.EquipSlotView{
-					Slot: slot, TemplateID: eq.TemplateID, ItemID: eq.ItemID, OriginName: eq.OriginName, EnhanceLv: eq.EnhanceLv, BehaviorID: eq.BehaviorID, WeaponClass: weaponClassForItem(eq), Name: eq.Name, Kind: eq.Kind, Effect: eq.Effect, Stack: eq.Stack, MaxStack: resolveItemMaxStack(w.gd, eq), Flags: append([]string(nil), eq.Flags...),
+					Slot: slot, TemplateID: eq.TemplateID, IconID: w.resolveItemIconID(eq), ItemID: eq.ItemID, OriginName: eq.OriginName, EnhanceLv: eq.EnhanceLv, BehaviorID: eq.BehaviorID, WeaponClass: weaponClassForItem(eq), Name: eq.Name, Kind: eq.Kind, Effect: eq.Effect, Stack: eq.Stack, MaxStack: resolveItemMaxStack(w.gd, eq), Flags: append([]string(nil), eq.Flags...),
 				})
 			} else {
 				view.Equipment = append(view.Equipment, protocol.EquipSlotView{Slot: slot})
@@ -445,6 +490,7 @@ func (w *SimWorld) buildBagItemView(slot int, it config.ItemSpec) protocol.BagIt
 	return protocol.BagItemView{
 		Slot:        slot,
 		TemplateID:  it.TemplateID,
+		IconID:      w.resolveItemIconID(&it),
 		ItemID:      it.ItemID,
 		OriginName:  it.OriginName,
 		EnhanceLv:   it.EnhanceLv,

@@ -1,6 +1,7 @@
 import { Container, Graphics, Sprite, Texture } from 'pixi.js';
 import type { SpriteRegistry } from '../assets';
-import type { WorldSnapshot } from '../types';
+import { getOrLoadItemTexture, getOrLoadProjectileSprite } from '../itemArtRegistry';
+import type { ProjectileView, WorldSnapshot } from '../types';
 import { drawWcThrowGuide, drawWpChargeGuide } from './aimGuideDraw';
 import { BASE_PPM, ELEM_HEX, MAP_SIZE, parseHexColor, wrapCoord, wrapDelta } from './math';
 import type { PoolStats } from './objectPool';
@@ -27,6 +28,8 @@ export class ProjectilePass {
   private readonly projInterp = new Map<number, ProjInterpEntry>();
   private readonly telegraphSprites: Sprite[] = [];
   private telegraphSpriteUsed = 0;
+  private readonly entitySprites: Sprite[] = [];
+  private entitySpriteUsed = 0;
 
   constructor(
     private readonly mineGfx: Graphics,
@@ -43,6 +46,39 @@ export class ProjectilePass {
     this.projInterp.clear();
     this.telegraphSprites.length = 0;
     this.telegraphSpriteUsed = 0;
+    this.entitySprites.length = 0;
+    this.entitySpriteUsed = 0;
+  }
+
+  private placeEntitySprite(
+    tex: Texture | null,
+    x: number,
+    y: number,
+    sizePx: number,
+    rotation: number,
+    tint: number,
+    alpha: number,
+  ): boolean {
+    if (!tex || sizePx <= 2 || alpha <= 0.01) return false;
+    let sp = this.entitySprites[this.entitySpriteUsed];
+    if (!sp) {
+      sp = new Sprite(tex);
+      sp.anchor.set(0.5);
+      this.telegraphLayer.addChild(sp);
+      this.entitySprites.push(sp);
+    } else if (sp.texture !== tex) {
+      sp.texture = tex;
+    }
+    sp.visible = true;
+    sp.position.set(x, y);
+    sp.width = sizePx;
+    sp.height = sizePx;
+    sp.rotation = rotation;
+    sp.tint = tint;
+    sp.alpha = alpha;
+    sp.blendMode = 'normal';
+    this.entitySpriteUsed++;
+    return true;
   }
 
   getPoolStats(): PoolStats {
@@ -103,6 +139,7 @@ export class ProjectilePass {
     this.mineGfx.clear();
     this.telegraphGfx.clear();
     this.telegraphSpriteUsed = 0;
+    this.entitySpriteUsed = 0;
 
     this.drawMinesAndTraps(snap, reg, toScreenX, toScreenY, ppm, nowSec, showDebugRings);
 
@@ -139,6 +176,9 @@ export class ProjectilePass {
     for (let i = this.telegraphSpriteUsed; i < this.telegraphSprites.length; i++) {
       this.telegraphSprites[i].visible = false;
     }
+    for (let i = this.entitySpriteUsed; i < this.entitySprites.length; i++) {
+      this.entitySprites[i].visible = false;
+    }
 
     this.drawSlashHazardsAndBeams(snap, toScreenX, toScreenY, ppm, nowMs);
   }
@@ -158,6 +198,7 @@ export class ProjectilePass {
       const mx = toScreenX(m.x);
       const my = toScreenY(m.y);
       const elemCol = (m.elem && ELEM_HEX[m.elem]) || 0xdc2626;
+      const mineTex = getOrLoadItemTexture(reg, { iconId: m.iconId, kind: 'WD' }, false);
       if (m.armed) {
         if (showDebugRings) {
           const rPx = m.radiusM * ppm;
@@ -165,11 +206,16 @@ export class ProjectilePass {
             drawDashedCircle(this.telegraphGfx, mx, my, rPx, 16, 0.55, { color: elemCol, width: 1.2, alpha: 0.36 });
           }
         }
-        this.mineGfx.circle(mx, my, 7.5).fill({ color: elemCol, alpha: 0.9 }).stroke({ color: 0xfef08a, width: 1.6 });
-        this.mineGfx.circle(mx, my, 11.5).stroke({ color: elemCol, width: 1.1, alpha: 0.45 });
+        this.mineGfx.circle(mx, my, 12.5).fill({ color: elemCol, alpha: 0.22 }).stroke({ color: elemCol, width: 1.4, alpha: 0.65 });
+        if (!this.placeEntitySprite(mineTex, mx, my, 22, 0, 0xffffff, 0.96)) {
+          this.mineGfx.circle(mx, my, 7.5).fill({ color: elemCol, alpha: 0.9 }).stroke({ color: 0xfef08a, width: 1.6 });
+        }
       } else {
-        this.mineGfx.circle(mx, my, 8.5).stroke({ color: elemCol, width: 1.6, alpha: 0.85 });
-        drawArcProgress(this.mineGfx, mx, my, 12.5, m.armPct, { color: 0xfde047, width: 2.2 });
+        this.mineGfx.circle(mx, my, 11.5).fill({ color: 0x0f172a, alpha: 0.35 }).stroke({ color: elemCol, width: 1.4, alpha: 0.72 });
+        if (!this.placeEntitySprite(mineTex, mx, my, 20, 0, 0xe2e8f0, 0.85)) {
+          this.mineGfx.circle(mx, my, 8.5).stroke({ color: elemCol, width: 1.6, alpha: 0.85 });
+        }
+        drawArcProgress(this.mineGfx, mx, my, 13.5, m.armPct, { color: 0xfde047, width: 2.2 });
       }
     }
 
@@ -239,9 +285,16 @@ export class ProjectilePass {
           }
           this.telegraphGfx.circle(tx, ty, Math.max(3, rPx * (1 - prog * 0.85))).stroke({ color: 0xfef08a, width: 1.0, alpha: 0.16 + prog * 0.34 });
         }
-        drawStyledProjectileFX(this.vfxGfx, p, px, py - elevPx, ppm, nowSec);
+        const drawY = py - elevPx;
+        const projDrawn = this.tryDrawProjectileSprite(reg, p, px, drawY, ppm, nowSec);
+        if (!projDrawn) {
+          drawStyledProjectileFX(this.vfxGfx, p, px, drawY, ppm, nowSec);
+        }
       } else {
-        drawStyledProjectileFX(this.vfxGfx, p, px, py, ppm, nowSec);
+        const projDrawn = this.tryDrawProjectileSprite(reg, p, px, py, ppm, nowSec);
+        if (!projDrawn) {
+          drawStyledProjectileFX(this.vfxGfx, p, px, py, ppm, nowSec);
+        }
         if ((p.kind === 'thrown' || p.kind === 'cannon' || p.kind === 'wf_orb') && p.targetX !== undefined && p.targetY !== undefined && p.landRadiusM) {
           const ringCol = p.kind === 'cannon' ? 0xf87171 : 0xfbbf24;
           const rPx = p.landRadiusM * ppm;
@@ -258,6 +311,32 @@ export class ProjectilePass {
         this.projInterp.delete(id);
       }
     }
+  }
+
+  private tryDrawProjectileSprite(
+    reg: SpriteRegistry,
+    p: ProjectileView,
+    px: number,
+    py: number,
+    ppm: number,
+    nowSec: number,
+  ): boolean {
+    const ang = Math.atan2(p.vy, p.vx);
+    const baseCol = parseHexColor(p.color, 0xffffff);
+    if (p.kind === 'thrown') {
+      const wepTex = getOrLoadItemTexture(reg, { iconId: p.iconId, kind: 'WC' }, false);
+      if (!wepTex) return false;
+      const sz = Math.max(18, (p.radiusM ?? 0.35) * ppm * 1.45);
+      return this.placeEntitySprite(wepTex, px, py, sz, nowSec * 10 + p.id, 0xffffff, 0.98);
+    }
+    const found = getOrLoadProjectileSprite(reg, p.spriteKey);
+    if (!found) return false;
+    const { texture, meta } = found;
+    const scale = meta.scale && meta.scale > 0 ? meta.scale : 1.0;
+    const sz = Math.max(14, (p.radiusM ?? 0.25) * ppm * 1.9 * scale);
+    const rot = meta.spinRadPerSec ? nowSec * meta.spinRadPerSec + p.id : ang - (meta.nativeAngle || 0);
+    const tint = meta.tintable ? baseCol : 0xffffff;
+    return this.placeEntitySprite(texture, px, py, sz, rot, tint, 0.96);
   }
 
   private drawSlashHazardsAndBeams(

@@ -93,8 +93,8 @@ func TestPhase1APurePredicates(t *testing.T) {
 }
 
 func TestPhase1AVictoryZombieAndSharedTeam(t *testing.T) {
-	// Single player zombie room closes with end1_all_dead rather than lingering or crowning solo winner.
-	decAlive := JudgeSurvivalEnding(SurvivalJudgeInput{
+	// Active phase (before stop_entry/combo) must never conclude by survival count.
+	decActive := JudgeSurvivalEnding(SurvivalJudgeInput{
 		Mode:          "quick",
 		Phase:         MatchPhaseActive,
 		RestrictStage: 1,
@@ -104,13 +104,28 @@ func TestPhase1AVictoryZombieAndSharedTeam(t *testing.T) {
 			{ActorID: 1, UserID: 10, Name: "Solo", Alive: true},
 		},
 	})
-	if decAlive.ShouldEnd {
-		t.Fatalf("single alive player must not be crowned winner, got %+v", decAlive)
+	if decActive.ShouldEnd {
+		t.Fatalf("active phase must not trigger survival ending, got %+v", decActive)
 	}
+	// Legacy parity: once in combo, sole survivor automatically wins end2 even when PeakPlayers == 1.
+	decSoloWin := JudgeSurvivalEnding(SurvivalJudgeInput{
+		Mode:          "quick",
+		Phase:         MatchPhaseCombo,
+		RestrictStage: 2,
+		PeakPlayers:   1,
+		ValidPlayers:  1,
+		Candidates: []SurvivalCandidate{
+			{ActorID: 1, UserID: 10, Name: "Solo", Alive: true},
+		},
+	})
+	if !decSoloWin.ShouldEnd || decSoloWin.EndingType != "end2_last_survivor" || decSoloWin.WinMode != 2 || decSoloWin.WinnerID != 1 {
+		t.Fatalf("expected sole survivor in combo to win end2_last_survivor, got %+v", decSoloWin)
+	}
+	// Dead solo room in combo closes with end1_all_dead.
 	decDead := JudgeSurvivalEnding(SurvivalJudgeInput{
 		Mode:          "quick",
-		Phase:         MatchPhaseActive,
-		RestrictStage: 1,
+		Phase:         MatchPhaseCombo,
+		RestrictStage: 2,
 		PeakPlayers:   1,
 		ValidPlayers:  1,
 		Candidates: []SurvivalCandidate{
@@ -118,7 +133,7 @@ func TestPhase1AVictoryZombieAndSharedTeam(t *testing.T) {
 		},
 	})
 	if !decDead.ShouldEnd || decDead.EndingType != "end1_all_dead" {
-		t.Fatalf("expected dead solo room to close as end1_all_dead, got %+v", decDead)
+		t.Fatalf("expected dead solo room in combo to close as end1_all_dead, got %+v", decDead)
 	}
 
 	// Quick-mode combo shared team victory.
